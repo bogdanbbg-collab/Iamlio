@@ -10,10 +10,10 @@
     "pagina-07.mp3": "e4be14cfc3c38ac20d9a9a60fcf833cc19fd5a58",
     "pagina-08.mp3": "5c30d483b52bab55756507da96241245f1e86023",
     "pagina-09.mp3": "148339b88646e00af1516527044548d1bac9139f",
-    "final.mp3": "47ee3460a5c309313dcb57c1ed8b585e5e4f14de",
-    "intrebare-1.mp3": "a0f0583955e4060cd25489fdacdbb59307aaea7e",
-    "raspuns-1.mp3": "ea9029d78690971fcfca1a786cfc9abee150714f",
-    "intrebare-2.mp3": "b338e42a95620b0e1f2b2c79543ef109108e6e9b",
+    "final.mp3": "a604b31757d78c2222b960d25dafce779ba6e490",
+    "intrebare-1.mp3": "f81437bcb3ee20cb2ca9eacc0a6fadc7e6429d10",
+    "raspuns-1.mp3": "ba632e1364d44483ff4d758c42a579016bbf4341",
+    "intrebare-2.mp3": "e80d1531f7e3c1b2f3d85eb174b8f1c8ba8dce8d",
     "raspuns-2.mp3": "8ac445d19149d554010ad9c8f6efeee9e7a0e33b"
   },
   "masculin": {
@@ -298,41 +298,41 @@
       "final.mp3": [
         [
           0.6,
-          2.31
+          1.23
         ],
         [
-          2.91,
-          8.9
+          1.23,
+          6.8
         ],
         [
-          9.7,
-          13.36
+          6.8,
+          10.65
         ]
       ],
       "intrebare-1.mp3": [
         [
           0.6,
-          2.51
+          3.18
         ],
         [
-          3.01,
-          7.04
+          3.18,
+          8.51
         ]
       ],
       "raspuns-1.mp3": [
         [
           0.6,
-          7.07
+          8.81
         ]
       ],
       "intrebare-2.mp3": [
         [
           0.6,
-          3.17
+          4.58
         ],
         [
-          3.67,
-          5.36
+          4.58,
+          7.03
         ]
       ],
       "raspuns-2.mp3": [
@@ -663,10 +663,10 @@
       "pagina-07.mp3": "gemini",
       "pagina-08.mp3": "gemini",
       "pagina-09.mp3": "gemini",
-      "final.mp3": "chirp",
-      "intrebare-1.mp3": "chirp",
-      "raspuns-1.mp3": "chirp",
-      "intrebare-2.mp3": "chirp",
+      "final.mp3": "gemini",
+      "intrebare-1.mp3": "gemini",
+      "raspuns-1.mp3": "gemini",
+      "intrebare-2.mp3": "gemini",
       "raspuns-2.mp3": "chirp"
     },
     "masculin": {

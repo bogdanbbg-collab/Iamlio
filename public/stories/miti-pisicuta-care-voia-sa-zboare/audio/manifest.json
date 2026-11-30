@@ -11,10 +11,10 @@
     "pagina-08.mp3": "dfe5b1c68cf72350f60489e23be7ed2c187d2a58",
     "pagina-09.mp3": "5248dac95f663d7097a8c633ff5a43d57d18417d",
     "final.mp3": "9201fbec324cb6a8997ab4678104c79edaad9b48",
-    "intrebare-1.mp3": "9bfe3ec43411ae54e704aa03fbe2ac23f0f53af1",
-    "raspuns-1.mp3": "e0c6d31cdaae49075ca039aab2df0fa826662e24",
-    "intrebare-2.mp3": "eb9e5d8570663ee8e99aee3a78be19867c4d984a",
-    "raspuns-2.mp3": "155e3a4b13796b603ebdfc85106189e57b46ef88"
+    "intrebare-1.mp3": "c9fc9b8ada8d2e7a18e5a20a8fff629dec1e4ab7",
+    "raspuns-1.mp3": "84a13ff5c4f6f33beefd72598cf8cef7150b9c23",
+    "intrebare-2.mp3": "24bc1b4d1f5234e9f7b9b9fa469ca1e2801c7ea6",
+    "raspuns-2.mp3": "5b107ec71ea0052e863bda289061b1fdc42aec06"
   },
   "masculin": {
     "coperta.mp3": "36f68e2e8e5187691a03471074ae0c7fd56674f7",
@@ -328,33 +328,33 @@
       "intrebare-1.mp3": [
         [
           0.6,
-          2.83
+          3.39
         ],
         [
-          3.33,
-          6.12
+          3.39,
+          7.91
         ]
       ],
       "raspuns-1.mp3": [
         [
           0.6,
-          5.95
+          6.87
         ]
       ],
       "intrebare-2.mp3": [
         [
           0.6,
-          2.08
+          2.69
         ],
         [
-          2.58,
-          5.01
+          2.69,
+          6.31
         ]
       ],
       "raspuns-2.mp3": [
         [
           0.6,
-          9.96
+          10.0
         ]
       ]
     },
@@ -696,10 +696,10 @@
       "pagina-08.mp3": "gemini",
       "pagina-09.mp3": "gemini",
       "final.mp3": "gemini",
-      "intrebare-1.mp3": "chirp",
-      "raspuns-1.mp3": "chirp",
-      "intrebare-2.mp3": "chirp",
-      "raspuns-2.mp3": "chirp"
+      "intrebare-1.mp3": "gemini",
+      "raspuns-1.mp3": "gemini",
+      "intrebare-2.mp3": "gemini",
+      "raspuns-2.mp3": "gemini"
     },
     "masculin": {
       "coperta.mp3": "chirp",
