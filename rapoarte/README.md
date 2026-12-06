@@ -2,12 +2,12 @@
 
 Generate automat la fiecare publicare. Un AI care a adăugat sau a modificat o poveste citește raportul ei și corectează tot ce scrie la „De corectat”, până când raportul spune „publicată”.
 
-Ultima verificare: 2026-12-06 07:45 UTC
+Ultima verificare: 2026-12-06 17:29 UTC
 
 | Poveste | Stare | De corectat | Reparate automat |
 | --- | --- | --- | --- |
 | [Aricel și visul de a zbura](aricel-si-visul-de-a-zbura.md) | ✅ publicată | 0 | 0 |
-| [Bip, robotul care nu știa să zâmbească](bip-robotul-care-nu-stia-sa-zambeasca.md) | ⏳ în verificare | 0 | 10 |
+| [Bip, robotul care nu știa să zâmbească](bip-robotul-care-nu-stia-sa-zambeasca.md) | ⏳ în verificare | 0 | 0 |
 | [Bubu, dragonul care strănuta bule](bubu-dragonul-care-stranuta-bule.md) | ✅ publicată | 0 | 0 |
 | [Fifi, fantomița care se temea de întuneric](fifi-fantomita-care-se-temea-de-intuneric.md) | ✅ publicată | 0 | 0 |
 | [Fulguța și primul înot](fulguta-puiul-de-pinguin-care-se-temea-de-apa.md) | ✅ publicată | 0 | 0 |
