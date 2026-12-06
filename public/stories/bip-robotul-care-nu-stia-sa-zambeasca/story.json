@@ -1,0 +1,513 @@
+{
+  "id": "bip-robotul-care-nu-stia-sa-zambeasca",
+  "title": "Bip, robotul care nu știa să zâmbească",
+  "summary": "Lio construiește un robot care vorbește, dar nu știe să zâmbească; împreună descoperă bucuria, tristețea, frica și furia, iar antena lui Bip se colorează cu fiecare, până când zâmbetul apare singur, când nimeni nu se aștepta.",
+  "age": "3-7",
+  "moral": "Toate simțirile sunt bune de cunoscut, iar zâmbetul adevărat vine singur lângă un prieten drag.",
+  "learning": [
+    "emoțiile de bază: bucuria, tristețea, frica și furia, și cum se văd pe față",
+    "ce ne ajută: o îmbrățișare când suntem triști, respirația adâncă când ne e frică sau suntem furioși",
+    "a cere iertare când strici ceva din greșeală"
+  ],
+  "created": "2026-12-06",
+  "tags": [
+    "robot",
+    "emoții",
+    "zâmbet",
+    "prietenie",
+    "grădină"
+  ],
+  "illustrationStyle": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered.",
+  "characters": [
+    {
+      "name": "Lio",
+      "description": "a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression",
+      "voice": {
+        "pitch": 12,
+        "rate": 3
+      }
+    },
+    {
+      "name": "Bip",
+      "description": "a small friendly round robot as tall as Lio, made of smooth shiny pale-blue metal, a round head with two big round glowing light-blue eyes and a small straight flat line of soft light for a mouth, a short spring antenna with one little round glowing light-ball on top, a round body with one big round white button on the belly, short arms with round mitten hands, short sturdy legs",
+      "voice": {
+        "type": "masculin",
+        "pitch": 18,
+        "rate": -6
+      }
+    }
+  ],
+  "cover": {
+    "image": "images/coperta.png",
+    "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Bip: a small friendly round robot as tall as Lio, made of smooth shiny pale-blue metal, a round head with two big round glowing light-blue eyes and a small straight flat line of soft light for a mouth, a short spring antenna with one little round glowing light-ball on top, a round body with one big round white button on the belly, short arms with round mitten hands, short sturdy legs. Setting: a sunny green garden at the end of summer with a big leafy walnut tree, soft green grass, colorful flowers and a wooden swing hanging from a thick branch, clear blue sky. Action: exactly one lion cub, Lio, with a turquoise scarf with little yellow stars, stands on the grass next to exactly one robot, Bip, the small round pale-blue metal robot, whose antenna ball glows warm yellow; Lio points happily at his own big smile while Bip looks at him with curious glowing eyes and a tiny hopeful smile; only Lio and Bip in the scene. Emotions: warm, joyful, curious. Important details: the glowing yellow antenna ball, the walnut tree and the swing. Camera: wide cinematic cover shot, both characters centered and fully visible.",
+    "animation": {
+      "camera": "zoom-in",
+      "effect": "sparkles"
+    }
+  },
+  "pages": [
+    {
+      "text": "Într-o dimineață, Lio a construit în grădină un robot. Avea capul rotund ca o oală și ochi mari, luminoși. În vârf avea o antenă cu o bilă. Lio a apăsat butonul de pe burtica robotului… — Bip-bip! Bună ziua, ghiveci! a spus robotul, către un ghiveci cu o floare. Lio a chicotit: — Eu sunt aici! Și tu te numești Bip.",
+      "narration": [
+        {
+          "text": "Într-o dimineață, Lio a construit în grădină un robot.",
+          "mood": "calm"
+        },
+        {
+          "text": "Avea capul rotund ca o oală și ochi mari, luminoși. În vârf avea o antenă cu o bilă.",
+          "mood": "calm"
+        },
+        {
+          "text": "Lio a apăsat butonul de pe burtica robotului…",
+          "mood": "misterios",
+          "pause": 0.6
+        },
+        {
+          "text": "— Bip-bip! Bună ziua, ghiveci!",
+          "mood": "vesel",
+          "speaker": "Bip"
+        },
+        {
+          "text": "a spus robotul, către un ghiveci cu o floare.",
+          "mood": "calm",
+          "pause": 0.5
+        },
+        {
+          "text": "Lio a chicotit:",
+          "mood": "vesel"
+        },
+        {
+          "text": "— Eu sunt aici! Și tu te numești Bip.",
+          "mood": "vesel",
+          "speaker": "Lio"
+        }
+      ],
+      "image": "images/pagina-01.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Bip: a small friendly round robot as tall as Lio, made of smooth shiny pale-blue metal, a round head with two big round glowing light-blue eyes and a small straight flat line of soft light for a mouth, a short spring antenna with one little round glowing light-ball on top, a round body with one big round white button on the belly, short arms with round mitten hands, short sturdy legs. Setting: a sunny green garden at the end of summer with a big leafy walnut tree, soft green grass, colorful flowers and a wooden swing hanging from a thick branch, clear blue sky, a terracotta flowerpot with one red flower on the grass. Action: exactly one robot, Bip, the small round pale-blue metal robot, has just woken up, its eyes glowing, and it bows politely toward a terracotta flowerpot with a red flower, greeting the flower; exactly one lion cub, Lio, with a turquoise scarf with little yellow stars, stands behind the robot, giggling with a paw over his mouth, eyes sparkling with laughter; a few magic sparkles around the robot's antenna. Emotions: Lio amused and delighted, Bip polite and a little confused. Important details: the flowerpot with the red flower, the big white button on the robot's belly. Camera: medium wide shot.",
+      "animation": {
+        "camera": "zoom-out",
+        "effect": "sparkles"
+      }
+    },
+    {
+      "text": "Bip s-a întors spre Lio. Fața lui stătea nemișcată, ca un capac de oală. — Tu ai pe față ceva care se îndoaie în sus, a spus Bip. Ce e asta? — Un zâmbet! a râs Lio. Fața arată ce simțim înăuntru. — Eu nu știu ce simt, a zis Bip încet. — Atunci învățăm împreună, a spus Lio.",
+      "narration": [
+        {
+          "text": "Bip s-a întors spre Lio. Fața lui stătea nemișcată, ca un capac de oală.",
+          "mood": "calm"
+        },
+        {
+          "text": "— Tu ai pe față ceva care se îndoaie în sus,",
+          "mood": "mirat",
+          "speaker": "Bip"
+        },
+        {
+          "text": "a spus Bip.",
+          "mood": "calm"
+        },
+        {
+          "text": "Ce e asta?",
+          "mood": "mirat",
+          "speaker": "Bip"
+        },
+        {
+          "text": "— Un zâmbet!",
+          "mood": "vesel",
+          "speaker": "Lio"
+        },
+        {
+          "text": "a râs Lio.",
+          "mood": "calm"
+        },
+        {
+          "text": "Fața arată ce simțim înăuntru.",
+          "mood": "calm",
+          "speaker": "Lio"
+        },
+        {
+          "text": "— Eu nu știu ce simt,",
+          "mood": "trist",
+          "speaker": "Bip"
+        },
+        {
+          "text": "a zis Bip încet.",
+          "mood": "calm"
+        },
+        {
+          "text": "— Atunci învățăm împreună,",
+          "mood": "hotărât",
+          "speaker": "Lio"
+        },
+        {
+          "text": "a spus Lio.",
+          "mood": "calm"
+        }
+      ],
+      "image": "images/pagina-02.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Bip: a small friendly round robot as tall as Lio, made of smooth shiny pale-blue metal, a round head with two big round glowing light-blue eyes and a small straight flat line of soft light for a mouth, a short spring antenna with one little round glowing light-ball on top, a round body with one big round white button on the belly, short arms with round mitten hands, short sturdy legs. Setting: a sunny green garden at the end of summer with a big leafy walnut tree, soft green grass, colorful flowers and a wooden swing hanging from a thick branch, clear blue sky. Action: exactly one lion cub, Lio, with a turquoise scarf with little yellow stars, sits on the grass smiling warmly and pointing gently at his own smile; exactly one robot, Bip, the small round pale-blue metal robot, sits in front of him with a still, puzzled face, one mitten hand raised curiously; only Lio and Bip. Emotions: Lio kind and encouraging, Bip curious and a little lost. Important details: the soft grass, the flowers around them. Camera: medium shot, both faces visible.",
+      "animation": {
+        "camera": "pan-right",
+        "effect": "none"
+      }
+    },
+    {
+      "text": "Lio s-a urcat pe leagăn și a zburat sus, tot mai sus. — Iuhuu! a râs el. Uite, Bip: când sunt bucuros, colțurile gurii urcă, iar ochii strălucesc. Deodată, bila din antena lui Bip s-a aprins galben, ca o lămâie. Bip a încercat să zâmbească, dar i-a ieșit un zâmbet strâmb, doar pe o parte. — E un început bun! a râs Lio.",
+      "narration": [
+        {
+          "text": "Lio s-a urcat pe leagăn și a zburat sus, tot mai sus.",
+          "mood": "entuziasmat"
+        },
+        {
+          "text": "— Iuhuu!",
+          "mood": "entuziasmat",
+          "speaker": "Lio"
+        },
+        {
+          "text": "a râs el.",
+          "mood": "calm"
+        },
+        {
+          "text": "Uite, Bip: când sunt bucuros, colțurile gurii urcă, iar ochii strălucesc.",
+          "mood": "vesel",
+          "speaker": "Lio",
+          "pause": 0.5
+        },
+        {
+          "text": "Deodată, bila din antena lui Bip s-a aprins galben, ca o lămâie.",
+          "mood": "mirat"
+        },
+        {
+          "text": "Bip a încercat să zâmbească, dar i-a ieșit un zâmbet strâmb, doar pe o parte.",
+          "mood": "vesel",
+          "pause": 0.5
+        },
+        {
+          "text": "— E un început bun!",
+          "mood": "vesel",
+          "speaker": "Lio"
+        },
+        {
+          "text": "a râs Lio.",
+          "mood": "calm"
+        }
+      ],
+      "image": "images/pagina-03.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Bip: a small friendly round robot as tall as Lio, made of smooth shiny pale-blue metal, a round head with two big round glowing light-blue eyes and a small straight flat line of soft light for a mouth, a short spring antenna with one little round glowing light-ball on top, a round body with one big round white button on the belly, short arms with round mitten hands, short sturdy legs. Setting: a sunny green garden at the end of summer with a big leafy walnut tree, soft green grass, colorful flowers and a wooden swing hanging from a thick branch, clear blue sky. Action: exactly one lion cub, Lio, with a turquoise scarf with little yellow stars, swings high on the wooden swing hanging from the walnut tree, laughing with joy; exactly one robot, Bip, the small round pale-blue metal robot, stands on the grass watching him, its antenna ball glowing bright lemon yellow, trying to smile with a funny crooked smile on one side of its face. Emotions: Lio joyful and laughing, Bip amazed. Important details: the wooden swing, the bright yellow glowing antenna ball. Camera: wide shot from a low angle.",
+      "animation": {
+        "camera": "pan-up",
+        "effect": "none"
+      }
+    },
+    {
+      "text": "Lio avea un balon roșu, legat cu o sfoară. Deodată, vântul i l-a smuls și balonul a zburat spre nori. Lio a lăsat urechile în jos și ochii i s-au umplut de lacrimi. — Asta e tristețea, a spus el încet. Antena lui Bip s-a făcut albastră. Bip l-a îmbrățișat stângaci: scârț, scârț! — Mulțumesc, a zâmbit Lio. Îmbrățișările ajută.",
+      "narration": [
+        {
+          "text": "Lio avea un balon roșu, legat cu o sfoară. Deodată, vântul i l-a smuls și balonul a zburat spre nori.",
+          "mood": "trist"
+        },
+        {
+          "text": "Lio a lăsat urechile în jos și ochii i s-au umplut de lacrimi.",
+          "mood": "trist"
+        },
+        {
+          "text": "— Asta e tristețea,",
+          "mood": "trist",
+          "speaker": "Lio"
+        },
+        {
+          "text": "a spus el încet.",
+          "mood": "calm",
+          "pause": 0.5
+        },
+        {
+          "text": "Antena lui Bip s-a făcut albastră. Bip l-a îmbrățișat stângaci: scârț, scârț!",
+          "mood": "calm",
+          "pause": 0.4
+        },
+        {
+          "text": "— Mulțumesc,",
+          "mood": "calm",
+          "speaker": "Lio"
+        },
+        {
+          "text": "a zâmbit Lio.",
+          "mood": "calm"
+        },
+        {
+          "text": "Îmbrățișările ajută.",
+          "mood": "calm",
+          "speaker": "Lio"
+        }
+      ],
+      "image": "images/pagina-04.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Bip: a small friendly round robot as tall as Lio, made of smooth shiny pale-blue metal, a round head with two big round glowing light-blue eyes and a small straight flat line of soft light for a mouth, a short spring antenna with one little round glowing light-ball on top, a round body with one big round white button on the belly, short arms with round mitten hands, short sturdy legs. Setting: a sunny green garden at the end of summer with a big leafy walnut tree, soft green grass, colorful flowers and a wooden swing hanging from a thick branch, clear blue sky, a single small red balloon floating far away high in the blue sky. Action: exactly one robot, Bip, the small round pale-blue metal robot, hugs exactly one lion cub, Lio, with a turquoise scarf with little yellow stars, a little clumsily with its short metal arms; Lio has teary eyes and a sad face but starts to smile; Bip's antenna ball glows soft blue; the small red balloon floats away high in the sky behind them. Emotions: Lio sad but comforted, Bip caring. Important details: the soft blue glowing antenna ball, the red balloon far up in the sky. Camera: medium shot.",
+      "animation": {
+        "camera": "still",
+        "effect": "hearts"
+      }
+    },
+    {
+      "text": "Ceva a căzut din nuc: bong! O nucă i-a sărit lui Bip în cap, dar Bip n-a pățit nimic. Lio a tresărit, cu ochii mari și umerii sus. Inima îi bătea: tuc-tuc-tuc! Antena lui Bip s-a făcut mov. — Asta e frica, a spus Lio. Când ți-e frică, respiri adânc și îi spui cuiva drag. Au respirat amândoi încet, apoi au râs de nuca poznașă.",
+      "narration": [
+        {
+          "text": "Ceva a căzut din nuc: bong!",
+          "mood": "speriat",
+          "pause": 0.5
+        },
+        {
+          "text": "O nucă i-a sărit lui Bip în cap, dar Bip n-a pățit nimic.",
+          "mood": "mirat"
+        },
+        {
+          "text": "Lio a tresărit, cu ochii mari și umerii sus. Inima îi bătea: tuc-tuc-tuc!",
+          "mood": "speriat"
+        },
+        {
+          "text": "Antena lui Bip s-a făcut mov.",
+          "mood": "mirat"
+        },
+        {
+          "text": "— Asta e frica,",
+          "mood": "calm",
+          "speaker": "Lio"
+        },
+        {
+          "text": "a spus Lio.",
+          "mood": "calm"
+        },
+        {
+          "text": "Când ți-e frică, respiri adânc și îi spui cuiva drag.",
+          "mood": "calm",
+          "speaker": "Lio",
+          "pause": 0.4
+        },
+        {
+          "text": "Au respirat amândoi încet, apoi au râs de nuca poznașă.",
+          "mood": "vesel"
+        }
+      ],
+      "image": "images/pagina-05.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Bip: a small friendly round robot as tall as Lio, made of smooth shiny pale-blue metal, a round head with two big round glowing light-blue eyes and a small straight flat line of soft light for a mouth, a short spring antenna with one little round glowing light-ball on top, a round body with one big round white button on the belly, short arms with round mitten hands, short sturdy legs. Setting: under the big leafy walnut tree in the sunny green garden, soft green grass. Action: a single round walnut bounces off the top of the metal head of exactly one robot, Bip, the small round pale-blue metal robot, with little cartoon motion lines; Bip's antenna ball glows purple; exactly one lion cub, Lio, with a turquoise scarf with little yellow stars, jumps back startled with big wide eyes and raised shoulders, paws at his chest. Emotions: a funny surprised fright, nothing scary, comic moment. Important details: the single walnut in the air above Bip's head, the purple glowing antenna ball. Camera: medium shot.",
+      "animation": {
+        "camera": "pan-down",
+        "effect": "none"
+      }
+    },
+    {
+      "text": "Bip a clădit un turn înalt din cuburi colorate. Dar coada lui Lio s-a învârtit și… pac! Turnul s-a prăbușit. Antena lui Bip s-a făcut roșie, iar pe lângă ea ieșeau aburi: fsss! — Sunt… sunt…! — Ești furios, a spus Lio. Iartă-mă, n-am vrut! Hai să respirăm: miroși o floare, apoi sufli într-o păpădie.",
+      "narration": [
+        {
+          "text": "Bip a clădit un turn înalt din cuburi colorate.",
+          "mood": "vesel"
+        },
+        {
+          "text": "Dar coada lui Lio s-a învârtit și… pac! Turnul s-a prăbușit.",
+          "mood": "mirat",
+          "pause": 0.5
+        },
+        {
+          "text": "Antena lui Bip s-a făcut roșie, iar pe lângă ea ieșeau aburi: fsss!",
+          "mood": "calm"
+        },
+        {
+          "text": "— Sunt… sunt…!",
+          "mood": "hotărât",
+          "speaker": "Bip"
+        },
+        {
+          "text": "— Ești furios,",
+          "mood": "calm",
+          "speaker": "Lio"
+        },
+        {
+          "text": "a spus Lio.",
+          "mood": "calm"
+        },
+        {
+          "text": "Iartă-mă, n-am vrut!",
+          "mood": "trist",
+          "speaker": "Lio"
+        },
+        {
+          "text": "Hai să respirăm: miroși o floare, apoi sufli într-o păpădie.",
+          "mood": "calm",
+          "speaker": "Lio"
+        }
+      ],
+      "image": "images/pagina-06.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Bip: a small friendly round robot as tall as Lio, made of smooth shiny pale-blue metal, a round head with two big round glowing light-blue eyes and a small straight flat line of soft light for a mouth, a short spring antenna with one little round glowing light-ball on top, a round body with one big round white button on the belly, short arms with round mitten hands, short sturdy legs. Setting: a sunny green garden at the end of summer with a big leafy walnut tree, soft green grass, colorful flowers and a wooden swing hanging from a thick branch, clear blue sky. Action: exactly one robot, Bip, the small round pale-blue metal robot, stands with its arms stiff at its sides, its antenna ball glowing red and little white puffs of steam rising beside the antenna; plain colored wooden cubes with smooth blank sides tumble on the grass in front of it; exactly one lion cub, Lio, with a turquoise scarf with little yellow stars, stands next to it with an apologetic face, paws pressed together, his tail with the caramel tuft still swishing behind him. Emotions: Bip angry in a funny cartoon way, Lio sorry and kind. Important details: the tumbling plain wooden cubes, the red antenna ball, the puffs of steam. Camera: medium shot.",
+      "animation": {
+        "camera": "zoom-in",
+        "effect": "none"
+      }
+    },
+    {
+      "text": "Bip a mirosit o floare și a suflat într-o păpădie. Antena s-a făcut verde, liniștită. Au clădit turnul din nou, împreună. — Acum știu patru simțiri: bucuria, tristețea, frica și furia, a numărat Bip. Dar tot nu știu să zâmbesc! S-a strâmbat din toate puterile: un ochi mic, unul mare. Iar antena se învârtea ca o morișcă!",
+      "narration": [
+        {
+          "text": "Bip a mirosit o floare și a suflat într-o păpădie.",
+          "mood": "calm"
+        },
+        {
+          "text": "Antena s-a făcut verde, liniștită. Au clădit turnul din nou, împreună.",
+          "mood": "calm"
+        },
+        {
+          "text": "— Acum știu patru simțiri: bucuria, tristețea, frica și furia,",
+          "mood": "vesel",
+          "speaker": "Bip"
+        },
+        {
+          "text": "a numărat Bip.",
+          "mood": "calm"
+        },
+        {
+          "text": "Dar tot nu știu să zâmbesc!",
+          "mood": "hotărât",
+          "speaker": "Bip"
+        },
+        {
+          "text": "S-a strâmbat din toate puterile: un ochi mic, unul mare. Iar antena se învârtea ca o morișcă!",
+          "mood": "vesel"
+        }
+      ],
+      "image": "images/pagina-07.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Bip: a small friendly round robot as tall as Lio, made of smooth shiny pale-blue metal, a round head with two big round glowing light-blue eyes and a small straight flat line of soft light for a mouth, a short spring antenna with one little round glowing light-ball on top, a round body with one big round white button on the belly, short arms with round mitten hands, short sturdy legs. Setting: a sunny green garden at the end of summer with a big leafy walnut tree, soft green grass, colorful flowers and a wooden swing hanging from a thick branch, clear blue sky, a rebuilt tower of plain colored wooden cubes with smooth blank sides on the grass, white dandelion seeds floating in the air. Action: exactly one robot, Bip, the small round pale-blue metal robot, makes a very funny face, trying hard to smile: one eye small and one eye big, its antenna ball glowing green and the antenna spinning like a little pinwheel; exactly one lion cub, Lio, with a turquoise scarf with little yellow stars, watches next to the tower, covering his mouth with a paw, about to burst out laughing. Emotions: Bip determined and silly, Lio trying not to laugh. Important details: the spinning antenna, the green antenna ball, the floating dandelion seeds. Camera: medium shot.",
+      "animation": {
+        "camera": "pan-left",
+        "effect": "none"
+      }
+    },
+    {
+      "text": "Lio a râs atât de tare, încât s-a rostogolit în iarbă. — Ha-ha-ha! Bip, ce strâmbătură grozavă! Bip s-a uitat la prietenul lui care râdea. Înăuntru, ceva s-a încălzit, ca un soare mic. Antena s-a aprins aurie și, fără să încerce, colțurile gurii lui au urcat singure. — Lio… zâmbesc! a strigat Bip.",
+      "narration": [
+        {
+          "text": "Lio a râs atât de tare, încât s-a rostogolit în iarbă.",
+          "mood": "entuziasmat"
+        },
+        {
+          "text": "— Ha-ha-ha! Bip, ce strâmbătură grozavă!",
+          "mood": "entuziasmat",
+          "speaker": "Lio",
+          "pause": 0.5
+        },
+        {
+          "text": "Bip s-a uitat la prietenul lui care râdea. Înăuntru, ceva s-a încălzit, ca un soare mic.",
+          "mood": "calm",
+          "pause": 0.5
+        },
+        {
+          "text": "Antena s-a aprins aurie și, fără să încerce, colțurile gurii lui au urcat singure.",
+          "mood": "mirat",
+          "pause": 0.6
+        },
+        {
+          "text": "— Lio… zâmbesc!",
+          "mood": "entuziasmat",
+          "speaker": "Bip"
+        },
+        {
+          "text": "a strigat Bip.",
+          "mood": "entuziasmat"
+        }
+      ],
+      "image": "images/pagina-08.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Bip: a small friendly round robot as tall as Lio, made of smooth shiny pale-blue metal, a round head with two big round glowing light-blue eyes and a small straight flat line of soft light for a mouth, a short spring antenna with one little round glowing light-ball on top, a round body with one big round white button on the belly, short arms with round mitten hands, short sturdy legs. Setting: a sunny green garden at the end of summer with a big leafy walnut tree, soft green grass, colorful flowers and a wooden swing hanging from a thick branch, clear blue sky. Action: exactly one lion cub, Lio, with a turquoise scarf with little yellow stars, rolls on his back in the soft grass, laughing happily with his paws in the air; exactly one robot, Bip, the small round pale-blue metal robot, stands beside him with a big warm curved smile of soft light, its eyes shining, its antenna ball glowing bright golden; a few golden sparkles around the robot. Emotions: pure joy, Bip happily surprised, Lio laughing. Important details: the golden glowing antenna ball, Bip's big curved smile. Camera: medium wide shot, faces not too close.",
+      "animation": {
+        "camera": "zoom-in",
+        "effect": "sparkles"
+      }
+    },
+    {
+      "text": "Seara, cei doi stăteau pe bancă și priveau apusul. Lio făcea fețe, iar Bip ghicea: bucurie, tristețe, frică, furie. Le-a ghicit pe toate! — Un zâmbet nu se face cu forța, a spus Lio. Vine singur când ești lângă cineva drag. Bip a zâmbit larg, iar antena lui strălucea galben, ca o steluță aurie.",
+      "narration": [
+        {
+          "text": "Seara, cei doi stăteau pe bancă și priveau apusul.",
+          "mood": "calm"
+        },
+        {
+          "text": "Lio făcea fețe, iar Bip ghicea: bucurie, tristețe, frică, furie. Le-a ghicit pe toate!",
+          "mood": "vesel",
+          "pause": 0.5
+        },
+        {
+          "text": "— Un zâmbet nu se face cu forța,",
+          "mood": "calm",
+          "speaker": "Lio"
+        },
+        {
+          "text": "a spus Lio.",
+          "mood": "calm"
+        },
+        {
+          "text": "Vine singur când ești lângă cineva drag.",
+          "mood": "calm",
+          "speaker": "Lio",
+          "pause": 0.6
+        },
+        {
+          "text": "Bip a zâmbit larg, iar antena lui strălucea galben, ca o steluță aurie.",
+          "mood": "calm"
+        }
+      ],
+      "image": "images/pagina-09.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Bip: a small friendly round robot as tall as Lio, made of smooth shiny pale-blue metal, a round head with two big round glowing light-blue eyes and a small straight flat line of soft light for a mouth, a short spring antenna with one little round glowing light-ball on top, a round body with one big round white button on the belly, short arms with round mitten hands, short sturdy legs. Setting: the same garden at sunset, warm orange and pink sky, a wooden bench under the big walnut tree, a few fireflies glowing softly. Action: exactly one lion cub, Lio, with a turquoise scarf with little yellow stars, and exactly one robot, Bip, the small round pale-blue metal robot, sit side by side on the wooden bench, seen from the front; Lio makes a playful surprised face and Bip smiles widely, its antenna ball glowing golden like a little star. Emotions: cozy, peaceful, happy friendship. Important details: the wooden bench, the warm sunset, the golden glowing antenna ball. Camera: wide shot.",
+      "animation": {
+        "camera": "zoom-out",
+        "effect": "fireflies"
+      }
+    }
+  ],
+  "categories": [
+    "prietenie",
+    "invatam",
+    "amuzante"
+  ],
+  "review": {
+    "imaginatie": "Lio construiește un robot care prinde viață, iar antena lui Bip se colorează după ce simte: galben la bucurie, albastru la tristețe, mov la frică, roșu la furie, verde când se liniștește și aurie când zâmbește.",
+    "invatare": "Cele patru emoții apar pe rând, în acțiune: bucuria pe leagăn (pagina 3), tristețea când zboară balonul și îmbrățișarea care ajută (pagina 4), frica la nuca neașteptată și respirația adâncă făcută împreună (pagina 5), furia la turnul dărâmat, cu cererea de iertare și respirația „floare–păpădie” (paginile 6–7). Lio arată de fiecare dată cum se vede emoția pe față, iar la final Bip le recunoaște pe toate (pagina 9).",
+    "umor": [
+      "pagina 1: robotul abia trezit salută politicos un ghiveci cu floare: „Bună ziua, ghiveci!”",
+      "pagina 3: primul zâmbet al lui Bip iese strâmb, doar pe o parte",
+      "pagina 5: o nucă îi sare lui Bip în cap: bong!",
+      "pagina 7: Bip se strâmbă din toate puterile, cu un ochi mic, unul mare și antena învârtindu-se ca o morișcă"
+    ],
+    "emotie": "Problema: Bip nu știe ce simte și nu poate zâmbi. Încercări: zâmbetul strâmb (pagina 3), învățarea emoțiilor una câte una (paginile 4–6), strâmbătura din toate puterile (pagina 7). Rezolvarea vine din prietenie: văzându-l pe Lio râzând, Bip zâmbește singur (pagina 8). Finalul e o seară liniștită pe bancă, la apus.",
+    "siguranta": "Fără pericole reale: frica vine de la o nucă ce cade, iar momentul se încheie cu râs; tristețea pentru balon e alinată imediat cu o îmbrățișare; furia lui Bip e comică (aburi „fsss!”) și se liniștește prin respirație și iertare. Nimeni nu e certat sau rușinat.",
+    "imagini": "Doar Lio și robotul Bip (fără oameni), cel mult două personaje pe imagine, „exactly one lion cub” și „exactly one robot” în fiecare prompt. Emoția lui Bip se vede prin culoarea bilei din antenă, scrisă explicit pe fiecare pagină. Fără numere, litere sau text: cuburile sunt „plain … with smooth blank sides”, iar „patru simțiri” rămâne doar în text. Fără guri de aproape: zâmbetele se văd în plan mediu. Voi privi fiecare imagine după publicare și o voi reface pe cea care nu se potrivește.",
+    "voce": "Narațiunea e calmă, cu tonuri vesele și entuziasmate pe leagăn și la râsul de pe pagina 8, ton mirat și speriat la nucă, trist la balon și la „Iartă-mă”, hotărât la furia lui Bip. Pauze înainte de trezirea robotului, după „bong!” și înainte de primul zâmbet. Bip are o voce masculină subțire și mai rară, de robot (pitch 18, rate −6), diferită de a lui Lio."
+  },
+  "verified": false,
+  "questions": [
+    {
+      "text": "Ce l-a ajutat pe Lio când era trist?",
+      "options": [
+        {
+          "text": "O îmbrățișare",
+          "image": "images/pagina-04.png"
+        },
+        {
+          "text": "Un turn de cuburi",
+          "image": "images/pagina-06.png"
+        }
+      ],
+      "answer": 0,
+      "explanation": "Da! Bip l-a îmbrățișat, iar o îmbrățișare ajută când ești trist."
+    },
+    {
+      "text": "Ce putem face când suntem furioși?",
+      "options": [
+        {
+          "text": "Respirăm adânc, ca și cum am sufla într-o păpădie",
+          "emoji": "🌼"
+        },
+        {
+          "text": "Aruncăm cuburile",
+          "emoji": "💥"
+        }
+      ],
+      "answer": 0,
+      "explanation": "Corect! Respirăm adânc și furia se face mai mică."
+    }
+  ]
+}
