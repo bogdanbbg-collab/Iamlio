@@ -49,5 +49,17 @@
         "cloudflare": 13
       }
     }
+  },
+  "2026-12": {
+    "furnizori": {
+      "cloudflare": 10
+    },
+    "imagini": 10,
+    "lei": 0.0,
+    "zile": {
+      "2026-12-06": {
+        "cloudflare": 10
+      }
+    }
   }
 }

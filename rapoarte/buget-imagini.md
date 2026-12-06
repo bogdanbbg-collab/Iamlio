@@ -6,3 +6,4 @@ Limita lunară: 200 imagini cu plată și 100 lei (variabilele MAX_IMAGES_MONTH 
 | --- | --- | --- |
 | 2026-10 | 271 | 0.00 lei |
 | 2026-11 | 370 | 0.00 lei |
+| 2026-12 | 10 | 0.00 lei |

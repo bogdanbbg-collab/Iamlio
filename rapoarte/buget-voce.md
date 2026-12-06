@@ -6,3 +6,4 @@ Gratuit: 1.000.000 de caractere pe lună. Limita pusă aici: 800.000 (variabila 
 | --- | --- |
 | 2026-10 | 106.956 |
 | 2026-11 | 97.228 |
+| 2026-12 | 6.458 |
