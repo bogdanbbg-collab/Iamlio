@@ -8,16 +8,16 @@
     "pagina-05.mp3": "e8ac744b5cd8f16c0435229ada2349e7a5eea410",
     "pagina-06.mp3": "d9851718d2e8be17afcb2c0acebc513292d9d156",
     "pagina-07.mp3": "5607f9d55e0d8cbf0e4658ba9bb570f61ecd0231",
-    "pagina-08.mp3": "55a7fb80fbe652239174b5721345de1b8f68bbe9",
-    "pagina-09.mp3": "5f194541e6643cfdef97a56afdaee4552ebfb076",
-    "pagina-10.mp3": "9fcd1f3aa180d673dd75b87abd8452dd4bf3a8be",
-    "pagina-11.mp3": "2698c03ebcd3b37abf52bf93d24dfb27b4bbca32",
-    "pagina-12.mp3": "919e7aeb63376a1fad1db20423189bdde5837b5a",
-    "final.mp3": "c45e4bd77d20b37780ea0db8c4e7963e53b3fd8a",
-    "intrebare-1.mp3": "9278233df27405ff8e21afc8424492e80a5e0df4",
-    "raspuns-1.mp3": "3f0cb070c587acf3b3204b2c5bd96deca170edda",
-    "intrebare-2.mp3": "fd0ce3f287ae0e39ee80202f87302128ba24163a",
-    "raspuns-2.mp3": "51d3db43d83bf06bf493b9f0bd8f1f52a3a08e9f"
+    "pagina-08.mp3": "b2a68791a063815552a7ecfecb24054d2067802a",
+    "pagina-09.mp3": "aba8b349b974e5d342328d739805fed7202c3d18",
+    "pagina-10.mp3": "77a23908a76a4bde4c7ad12fcc64d1dd2f430e1d",
+    "pagina-11.mp3": "81aab4681a636799ec30fd9acc60469a0ae4a3f9",
+    "pagina-12.mp3": "1b391a06cd221a2b587bf33c75dbe39081492373",
+    "final.mp3": "847696506124dded72ea0cdd6b26ea1a49780803",
+    "intrebare-1.mp3": "a4cfccf8b37b6d2d50d4d32e04f7bc909c6f0f66",
+    "raspuns-1.mp3": "414258f111d0988c44eb528f09f335f1a4af2511",
+    "intrebare-2.mp3": "d168c78b2d541fe4f825fcc4dbc4edb5a2f1e26d",
+    "raspuns-2.mp3": "4c1903d4586f9a1a1157fb67cc0fed225cb7da6e"
   },
   "masculin": {
     "coperta.mp3": "e0c6e1d9841431e9bf75092c8612b227920c20e5",
@@ -228,153 +228,153 @@
       "pagina-08.mp3": [
         [
           0.6,
-          3.06
+          3.19
         ],
         [
-          3.36,
-          5.59
+          3.19,
+          5.68
         ],
         [
-          5.89,
-          8.76
+          5.68,
+          8.82
         ],
         [
-          9.06,
-          12.33
+          8.82,
+          11.41
         ],
         [
-          12.73,
-          16.45
+          11.41,
+          16.21
         ]
       ],
       "pagina-09.mp3": [
         [
           0.6,
-          4.12
+          3.73
         ],
         [
-          4.42,
-          10.75
+          3.73,
+          11.11
         ],
         [
-          11.05,
-          14.38
+          11.11,
+          13.68
         ],
         [
-          14.68,
-          18.42
+          13.68,
+          17.77
         ]
       ],
       "pagina-10.mp3": [
         [
           0.6,
-          4.42
+          3.78
         ],
         [
-          4.72,
-          9.79
+          3.78,
+          9.28
         ],
         [
-          10.09,
-          16.66
+          9.28,
+          15.28
         ],
         [
-          16.96,
-          22.86
+          15.28,
+          20.55
         ],
         [
-          23.16,
-          24.39
+          20.55,
+          21.42
         ]
       ],
       "pagina-11.mp3": [
         [
           0.6,
-          4.15
+          4.4
         ],
         [
-          4.45,
-          7.79
+          4.4,
+          9.49
         ],
         [
-          8.09,
-          12.87
+          9.49,
+          16.48
         ],
         [
-          13.17,
-          14.18
+          16.48,
+          17.78
         ],
         [
-          14.48,
-          19.9
+          17.78,
+          24.07
         ]
       ],
       "pagina-12.mp3": [
         [
           0.6,
-          5.49
+          6.05
         ],
         [
-          5.79,
-          10.23
+          6.05,
+          11.14
         ],
         [
-          10.53,
-          17.35
+          11.14,
+          16.05
         ],
         [
-          17.65,
-          19.24
+          16.05,
+          17.5
         ],
         [
-          19.54,
-          24.41
+          17.5,
+          21.59
         ]
       ],
       "final.mp3": [
         [
           0.6,
-          1.78
+          1.29
         ],
         [
-          2.38,
-          8.85
+          1.29,
+          8.2
         ],
         [
-          9.65,
-          13.37
+          8.2,
+          12.43
         ]
       ],
       "intrebare-1.mp3": [
         [
           0.6,
-          2.68
+          2.92
         ],
         [
-          3.18,
-          6.19
+          2.92,
+          7.09
         ]
       ],
       "raspuns-1.mp3": [
         [
           0.6,
-          7.5
+          7.62
         ]
       ],
       "intrebare-2.mp3": [
         [
           0.6,
-          2.89
+          3.61
         ],
         [
-          3.39,
-          7.05
+          3.61,
+          8.48
         ]
       ],
       "raspuns-2.mp3": [
         [
           0.6,
-          8.07
+          8.56
         ]
       ]
     },
@@ -727,16 +727,16 @@
       "pagina-05.mp3": "gemini",
       "pagina-06.mp3": "gemini",
       "pagina-07.mp3": "gemini",
-      "pagina-08.mp3": "chirp",
-      "pagina-09.mp3": "chirp",
-      "pagina-10.mp3": "chirp",
-      "pagina-11.mp3": "chirp",
-      "pagina-12.mp3": "chirp",
-      "final.mp3": "chirp",
-      "intrebare-1.mp3": "chirp",
-      "raspuns-1.mp3": "chirp",
-      "intrebare-2.mp3": "chirp",
-      "raspuns-2.mp3": "chirp"
+      "pagina-08.mp3": "gemini",
+      "pagina-09.mp3": "gemini",
+      "pagina-10.mp3": "gemini",
+      "pagina-11.mp3": "gemini",
+      "pagina-12.mp3": "gemini",
+      "final.mp3": "gemini",
+      "intrebare-1.mp3": "gemini",
+      "raspuns-1.mp3": "gemini",
+      "intrebare-2.mp3": "gemini",
+      "raspuns-2.mp3": "gemini"
     },
     "masculin": {
       "coperta.mp3": "chirp",
