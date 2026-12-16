@@ -1,7 +1,7 @@
 {
   "feminin": {
-    "coperta.mp3": "3176039d6bb63facb13797727c888afbd1c9755c",
-    "pagina-01.mp3": "fa5a51206bc0fbfbda41b89308a2afa5dbbf3787",
+    "coperta.mp3": "1f059d96a99d76589ef4402b4ef9f2da8832f0c8",
+    "pagina-01.mp3": "f635b19a8af5efb81e379b5714a25b355a17f30b",
     "pagina-02.mp3": "3014a0362fbb81d2ae5110784c1a4ca99169588e",
     "pagina-03.mp3": "94a5930d94a01ecc5cf3aba39043021d474c386d",
     "pagina-04.mp3": "799366a0bace8f068430cb12205548d25cb51f15",
@@ -42,41 +42,41 @@
       "coperta.mp3": [
         [
           0.6,
-          4.35
+          4.07
         ],
         [
-          4.95,
-          7.03
+          4.07,
+          6.27
         ]
       ],
       "pagina-01.mp3": [
         [
           0.6,
-          5.44
+          7.27
         ],
         [
-          5.74,
-          9.13
+          7.27,
+          11.43
         ],
         [
-          9.43,
-          12.41
+          11.43,
+          14.76
         ],
         [
-          12.71,
-          14.24
+          14.76,
+          15.8
         ],
         [
-          14.54,
-          16.29
+          15.8,
+          18.3
         ],
         [
-          16.59,
-          18.24
+          18.3,
+          19.45
         ],
         [
-          18.54,
-          21.08
+          19.45,
+          24.03
         ]
       ],
       "pagina-02.mp3": [
@@ -737,8 +737,8 @@
   },
   "motor": {
     "feminin": {
-      "coperta.mp3": "chirp",
-      "pagina-01.mp3": "chirp",
+      "coperta.mp3": "gemini",
+      "pagina-01.mp3": "gemini",
       "pagina-02.mp3": "chirp",
       "pagina-03.mp3": "chirp",
       "pagina-04.mp3": "chirp",
