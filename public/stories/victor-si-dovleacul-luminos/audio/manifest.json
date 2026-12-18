@@ -1,6 +1,6 @@
 {
   "feminin": {
-    "coperta.mp3": "4d020c8d5ef4d6564af0c54fbced29e752ce9ac0",
+    "coperta.mp3": "eed4023d98d817b6c822b6ed17019e83f69b1df5",
     "pagina-01.mp3": "e504406ffae4e556195967673a8d8eff90f24f1f",
     "pagina-02.mp3": "d32100992cc634a087b53d0b316a8e2ca7f59db4",
     "pagina-03.mp3": "be6aa0780f3279877f8798f75b6f1b635eb17be8",
@@ -42,11 +42,11 @@
       "coperta.mp3": [
         [
           0.6,
-          4.32
+          4.09
         ],
         [
-          4.92,
-          6.99
+          4.09,
+          6.31
         ]
       ],
       "pagina-01.mp3": [
@@ -729,7 +729,7 @@
   },
   "motor": {
     "feminin": {
-      "coperta.mp3": "chirp",
+      "coperta.mp3": "gemini",
       "pagina-01.mp3": "chirp",
       "pagina-02.mp3": "chirp",
       "pagina-03.mp3": "chirp",
