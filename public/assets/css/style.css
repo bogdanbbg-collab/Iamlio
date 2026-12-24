@@ -109,6 +109,24 @@ body.home {
 }
 .brand strong { color: var(--orange); font-weight: 800; }
 
+/* Trecerea între povești și jocuri */
+.header-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  margin-left: auto;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 0 var(--teal-dark);
+}
+.header-link:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--teal-dark); }
+
 /* Prezentarea e scurtă, ca poveștile să se vadă din primul ecran, și pe telefon. */
 .hero {
   display: flex;

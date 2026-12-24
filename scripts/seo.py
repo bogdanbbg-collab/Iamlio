@@ -356,7 +356,8 @@ def category_page(category, members, others, base, css_version):
 
 def write_sitemap(site, entries, by_id, base, categories=()):
     newest = max((e["lastmod"] for e in entries if e.get("lastmod")), default=None)
-    rows = [url_row(f"{base}/", newest), url_row(f"{base}/despre.html", file_changed("public/despre.html")),
+    rows = [url_row(f"{base}/", newest), url_row(f"{base}/games/", file_changed("public/games/index.html")),
+            url_row(f"{base}/despre.html", file_changed("public/despre.html")),
             url_row(f"{base}/confidentialitate.html", file_changed("public/confidentialitate.html"))]
     for category, members in categories:
         newest_in = max((e["lastmod"] for e in members if e.get("lastmod")), default=None)
@@ -417,6 +418,7 @@ def write_llms(site, entries, by_id, base, categories=()):
                   for c, m in categories]
     lines += ["", "## Despre site", "",
               f"- [Biblioteca de povești]({base}/): toate poveștile, cu filtre după categorie și durată",
+              f"- [Jocurile lui Lio]({base}/games/): jocuri educative explicate cu voce, pentru 3–4, 5–6 și 7–8 ani",
               f"- [Despre Iamlio]({base}/despre.html): cum sunt făcute poveștile (reguli de calitate și siguranță)",
               f"- [Confidențialitate]({base}/confidentialitate.html): ce date se folosesc (doar totaluri, fără "
               "reclame, fără urmărire)",

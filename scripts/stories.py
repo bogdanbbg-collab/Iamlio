@@ -38,6 +38,8 @@ STORIES_DIR = ROOT / "public" / "stories"
 INDEX_FILE = STORIES_DIR / "index.json"
 LIO_LINES_FILE = ROOT / "public" / "assets" / "lio-replici.json"
 LIO_AUDIO_DIR = ROOT / "public" / "assets" / "audio"
+GAMES_LINES_FILE = ROOT / "public" / "assets" / "jocuri-replici.json"
+GAMES_AUDIO_DIR = LIO_AUDIO_DIR / "jocuri"
 
 # Fiecare poveste primește ambele voci; cititorul alege una.
 VOICES = voce.VOICES
@@ -985,7 +987,7 @@ def write_admin_info(entries, personal, invalid, waiting=()):
 
 def add_asset_versions(site):
     """style.css → style.css?v=<amprentă>: după o actualizare, browserele iau sigur fișierele noi, toate odată."""
-    for page in site.glob("*.html"):
+    for page in [*site.glob("*.html"), *site.glob("games/*.html")]:  # games/ are <base href="../">
         html = page.read_text(encoding="utf-8")
         for asset in sorted((site / "assets").rglob("*")):
             if asset.suffix in (".css", ".js"):
@@ -1208,6 +1210,21 @@ def lio_items():
     return items
 
 
+def games_items():
+    """Ce spune Lio în jocuri (/games/): assets/jocuri-replici.json, grupat după ton → {id: text}."""
+    if not GAMES_LINES_FILE.exists():
+        return []
+    moods = json.loads(GAMES_LINES_FILE.read_text(encoding="utf-8"))
+    return [(f"{name}.mp3", [voce.Segment(text, mood, "Lio")]) for mood, lines in moods.items()
+            for name, text in lines.items()]
+
+
+def shared_audio():
+    """Vocile care nu țin de o poveste: (nume, folder, fișiere)."""
+    return [group for group in (("replicile lui Lio", LIO_AUDIO_DIR, lio_items()),
+                                ("jocurile lui Lio", GAMES_AUDIO_DIR, games_items())) if group[2]]
+
+
 def story_characters(data):
     characters = list(data.get("characters") or [])
     if not any(c.get("name") == "Lio" for c in characters):
@@ -1264,14 +1281,13 @@ def cmd_audio():
             except Exception as exc:  # rețea, ffmpeg, limită de cereri
                 failed.append(label)
                 print(f"::warning::vocea pentru {label} nu s-a putut genera complet: {exc}")
-    items = lio_items()
-    if items:
-        print("[audio] replicile lui Lio")
+    for label, audio_dir, items in shared_audio():
+        print(f"[audio] {label}")
         try:
-            asyncio.run(generate_audio_set(LIO_AUDIO_DIR, items, [LIO_PROFILE], chirp))
+            asyncio.run(generate_audio_set(audio_dir, items, [LIO_PROFILE], chirp))
         except Exception as exc:  # noqa: BLE001
-            failed.append("replicile lui Lio")
-            print(f"::warning::vocea pentru replicile lui Lio nu s-a putut genera complet: {exc}")
+            failed.append(label)
+            print(f"::warning::vocea pentru {label} nu s-a putut genera complet: {exc}")
     if chirp:
         chirp.budget.save()
         write_voice_report(chirp)
@@ -1398,9 +1414,7 @@ def missing_audio(audio_dir, names):
 def cmd_verify_audio():
     failed = False
     groups = [(folder.name, folder / "audio", [n for n, _ in narration_items(data)]) for folder, data in valid_stories()]
-    items = lio_items()
-    if items:
-        groups.append(("replicile lui Lio", LIO_AUDIO_DIR, [n for n, _ in items]))
+    groups += [(label, audio_dir, [n for n, _ in items]) for label, audio_dir, items in shared_audio()]
     for label, audio_dir, names in groups:
         missing = missing_audio(audio_dir, names)
         print(f"[{'LIPSĂ' if missing else 'OK'}] audio {label}")

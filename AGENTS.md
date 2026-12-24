@@ -65,6 +65,8 @@ codul site-ului (`public/*.html`, `public/assets/`, `scripts/`, `.github/`) — 
 - `public/` — tot ce se urcă pe host (site-ul propriu-zis)
   - `index.html` + `assets/js/library.js` — biblioteca de povești
   - `poveste.html` + `assets/js/reader.js` — cititorul cu întoarcere de pagină și voce
+  - `games/index.html` + `assets/js/games.js` + `assets/css/games.css` — jocurile pe vârste (3–4, 5–6, 7–8 ani); ce spune
+    Lio e în `assets/jocuri-replici.json`, vocile în `assets/audio/jocuri/` (generate automat)
   - `assets/js/iamlio.js` — funcții comune (vocea aleasă, contorul de citiri, Lio animat)
   - `assets/css/style.css` — stilurile (responsive: telefon, tabletă, calculator)
   - `assets/img/lio*.svg`, `favicon.svg` — Lio, generat din `scripts/lio_svg.py` (nu edita SVG-urile de mână)
