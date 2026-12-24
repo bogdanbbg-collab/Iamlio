@@ -1,6 +1,6 @@
 # Iamlio — instrucțiuni pentru agenți AI
 
-Iamlio („I Am Lio”) este un site static cu povești ilustrate pentru copii de 3–7 ani, în limba română.
+Iamlio („I Am Lio”) este un site static pentru copii, în limba română: povești ilustrate (3–7 ani), jocuri și lecții (3–8 ani).
 Lio, un pui de leu, „citește” poveștile cu voce (feminină sau masculină), iar paginile se întorc ca într-o carte.
 
 ## Regula principală
@@ -63,10 +63,14 @@ codul site-ului (`public/*.html`, `public/assets/`, `scripts/`, `.github/`) — 
 ## Structura proiectului
 
 - `public/` — tot ce se urcă pe host (site-ul propriu-zis)
-  - `index.html` + `assets/js/library.js` — biblioteca de povești
+  - `index.html` + `assets/js/acasa.js` — prima pagină, „Lumea lui Lio”: ușile către povești, jocuri și lecții, albumul
+  - `povesti/index.html` + `assets/js/library.js` — biblioteca de povești
   - `poveste.html` + `assets/js/reader.js` — cititorul cu întoarcere de pagină și voce
-  - `games/index.html` + `assets/js/games.js` + `assets/css/games.css` — jocurile pe vârste (3–4, 5–6, 7–8 ani); ce spune
-    Lio e în `assets/jocuri-replici.json`, vocile în `assets/audio/jocuri/` (generate automat)
+  - `jocuri/index.html` + `assets/js/jocuri.js` — jocurile pe vârste (3–4, 5–6, 7–8 ani); replicile în `assets/jocuri-replici.json`
+  - `invata/index.html` + `assets/js/invata.js` — lecțiile pe materii și vârste; tot conținutul e în `assets/invata.json`
+    (o noțiune: `teach` = explicația, `ask` = întrebarea, `options` = variantele, **prima e cea corectă**)
+  - `assets/js/joaca.js` + `assets/css/joaca.css` — motorul comun al jocurilor și lecțiilor (voce, runde, stele)
+  - vocile lor sunt în `assets/audio/jocuri|invata|engleza/` (generate automat); subpaginile au `<base href="../">`
   - `assets/js/iamlio.js` — funcții comune (vocea aleasă, contorul de citiri, Lio animat)
   - `assets/css/style.css` — stilurile (responsive: telefon, tabletă, calculator)
   - `assets/img/lio*.svg`, `favicon.svg` — Lio, generat din `scripts/lio_svg.py` (nu edita SVG-urile de mână)

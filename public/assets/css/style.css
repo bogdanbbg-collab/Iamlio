@@ -109,23 +109,28 @@ body.home {
 }
 .brand strong { color: var(--orange); font-weight: 800; }
 
-/* Trecerea între povești și jocuri */
-.header-link {
+/* Trecerea între povești, jocuri și lecții */
+.site-nav { display: flex; gap: 8px; margin-left: auto; }
+.site-nav a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 52px;
-  margin-left: auto;
-  padding: 0 20px;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 16px;
   border-radius: 999px;
-  background: var(--teal);
-  color: #fff;
-  font-size: 1.2rem;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.1rem;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 4px 0 var(--teal-dark);
+  box-shadow: 0 3px 0 var(--paper-edge);
 }
-.header-link:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--teal-dark); }
+.site-nav a[aria-current] { background: var(--teal); color: #fff; box-shadow: 0 3px 0 var(--teal-dark); }
+@media (max-width: 600px) {
+  .site-header { flex-wrap: wrap; justify-content: center; gap: 8px; padding: 10px 12px; }
+  .site-nav { width: 100%; margin: 0; }
+  .site-nav a { flex: 1; justify-content: center; padding: 0 4px; font-size: 1rem; }
+}
 
 /* Prezentarea e scurtă, ca poveștile să se vadă din primul ecran, și pe telefon. */
 .hero {

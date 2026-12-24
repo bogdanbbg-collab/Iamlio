@@ -105,6 +105,14 @@ test("Apache: vizitele pe http:// sunt trimise pe https://", { skip: SKIP }, asy
     "în spatele unui proxy HTTPS nu redirecționează la nesfârșit");
 });
 
+test("Apache: adresa veche /games/ duce la /jocuri/", { skip: SKIP }, async () => {
+  for (const path of ["games", "games/"]) {
+    const response = await getWithHost(path, { Host: "iamlio.ro", "X-Forwarded-Proto": "https" });
+    assert.equal(response.status, 301);
+    assert.match(response.headers.location, /\/jocuri\/$/);
+  }
+});
+
 test("Apache: PHP funcționează (contor, panou fără parolă refuzat)", { skip: SKIP || (!PHP && "PHP pentru Apache nu e instalat") }, async () => {
   const reads = await get("api/citiri.php");
   assert.equal(reads.status, 200, reads.body);
@@ -117,7 +125,7 @@ test("Apache: biblioteca și o poveste se deschid în browser fără erori și f
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
   p.on("console", (m) => { if (/Content[ -]Security[ -]Policy/i.test(m.text())) errors.push(m.text()); });
-  await p.goto(`${BASE}/`);
+  await p.goto(`${BASE}/povesti/`);
   await p.waitForSelector(".story-card");
   await p.goto(`${BASE}/poveste.html?id=${STORY.id}`);
   await p.waitForSelector(".sheet.is-current img");

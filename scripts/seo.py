@@ -7,8 +7,8 @@ Se generează la `stories.py stage`, din poveștile publicate:
 - sitemap.xml — toate paginile, cu data ultimei modificări și coperta fiecărei povești (pentru Google Imagini);
 - robots.txt — ce se poate indexa și unde e sitemap-ul;
 - llms.txt și llms-full.txt — rezumatul site-ului și textul poveștilor pentru asistenții AI (https://llmstxt.org);
-- în index.html: lista tuturor poveștilor ca legături simple (vizibilă și fără JavaScript), datele structurate ale
-  site-ului și, dacă sunt setate, codurile de verificare Google Search Console / Bing Webmaster Tools.
+- în povesti/index.html: lista tuturor poveștilor ca legături simple (vizibilă și fără JavaScript), datele structurate, iar
+  în index.html descrierea site-ului și, dacă sunt setate, codurile de verificare Google Search Console / Bing Webmaster Tools.
 """
 
 import hashlib
@@ -24,6 +24,8 @@ SITE_NAME = "Iamlio"
 TAGLINE = "Lio îți citește o poveste"
 DESCRIPTION = ("Povești ilustrate pentru copii, în limba română, citite cu voce de Lio, puiul de leu: "
                "cu imaginație, umor, ceva de învățat și un final liniștitor. Gratuit, fără reclame și fără cont.")
+SITE_DESCRIPTION = ("Lumea lui Lio, puiul de leu: povești citite cu voce, jocuri și lecții interactive pentru copii de 3–8 ani, "
+                    "în limba română. Gratuit, fără reclame și fără cont.")
 CONTACT = "contact@iamlio.ro"
 
 
@@ -253,7 +255,7 @@ def story_page(story, entry, others, base, css_version, card_version):
       <ul>
 {more}
       </ul>
-      <p><a href="../">Toate poveștile</a></p>
+      <p><a href="../povesti/">Toate poveștile</a></p>
     </nav>
   </main>
   <footer>{SITE_NAME} · povești pentru copii · <a href="../despre.html">Despre</a> · <a href="../confidentialitate.html">Confidențialitate</a> · <a href="mailto:{CONTACT}">{CONTACT}</a></footer>
@@ -294,7 +296,8 @@ def category_page(category, members, others, base, css_version):
                                  for n, e in enumerate(members, start=1)]},
             {"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": f"{base}/"},
-                {"@type": "ListItem", "position": 2, "name": heading, "item": url}]},
+                {"@type": "ListItem", "position": 2, "name": "Poveștile lui Lio", "item": f"{base}/povesti/"},
+                {"@type": "ListItem", "position": 3, "name": heading, "item": url}]},
         ],
     }
     json_ld = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
@@ -335,7 +338,7 @@ def category_page(category, members, others, base, css_version):
     <a class="brand" href="./"><img src="favicon.svg" alt="" width="40" height="40"><span>I am <strong>Lio</strong></span></a>
   </header>
   <main>
-    <nav class="crumbs" aria-label="Unde ești"><a href="./">Toate poveștile</a> › {escape(heading)}</nav>
+    <nav class="crumbs" aria-label="Unde ești"><a href="povesti/">Toate poveștile</a> › {escape(heading)}</nav>
     <h1>{emoji} {escape(heading)}</h1>
     <p class="lead">{escape(intro)}</p>
     <ul class="cards">
@@ -343,7 +346,7 @@ def category_page(category, members, others, base, css_version):
     </ul>
     <nav class="more" aria-label="Alte categorii">
       <h2>Alte categorii</h2>
-      <p>{more or '<a href="./">Toate poveștile</a>'}</p>
+      <p>{more or '<a href="povesti/">Toate poveștile</a>'}</p>
     </nav>
   </main>
   <footer>{SITE_NAME} · povești pentru copii · <a href="despre.html">Despre</a> · <a href="confidentialitate.html">Confidențialitate</a> · <a href="mailto:{CONTACT}">{CONTACT}</a></footer>
@@ -356,7 +359,9 @@ def category_page(category, members, others, base, css_version):
 
 def write_sitemap(site, entries, by_id, base, categories=()):
     newest = max((e["lastmod"] for e in entries if e.get("lastmod")), default=None)
-    rows = [url_row(f"{base}/", newest), url_row(f"{base}/games/", file_changed("public/games/index.html")),
+    rows = [url_row(f"{base}/", file_changed("public/index.html")), url_row(f"{base}/povesti/", newest),
+            url_row(f"{base}/jocuri/", file_changed("public/assets/js/jocuri.js")),
+            url_row(f"{base}/invata/", file_changed("public/assets/invata.json")),
             url_row(f"{base}/despre.html", file_changed("public/despre.html")),
             url_row(f"{base}/confidentialitate.html", file_changed("public/confidentialitate.html"))]
     for category, members in categories:
@@ -417,8 +422,9 @@ def write_llms(site, entries, by_id, base, categories=()):
         lines += [f"- [{CATEGORY_PAGES[c][1]}]({category_url(base, c)}): {CATEGORY_PAGES[c][2]} ({len(m)} povești)"
                   for c, m in categories]
     lines += ["", "## Despre site", "",
-              f"- [Biblioteca de povești]({base}/): toate poveștile, cu filtre după categorie și durată",
-              f"- [Jocurile lui Lio]({base}/games/): jocuri educative explicate cu voce, pentru 3–4, 5–6 și 7–8 ani",
+              f"- [Biblioteca de povești]({base}/povesti/): toate poveștile, cu filtre după categorie și durată",
+              f"- [Jocurile lui Lio]({base}/jocuri/): jocuri educative explicate cu voce, pentru 3–4, 5–6 și 7–8 ani",
+              f"- [Învață cu Lio]({base}/invata/): lecții interactive de română, matematică, engleză, geografie și biologie, pe vârste",
               f"- [Despre Iamlio]({base}/despre.html): cum sunt făcute poveștile (reguli de calitate și siguranță)",
               f"- [Confidențialitate]({base}/confidentialitate.html): ce date se folosesc (doar totaluri, fără "
               "reclame, fără urmărire)",
@@ -521,9 +527,9 @@ def prerender_library(html, entries):
 
 
 def update_home(site, entries, base, categories=()):
-    """În index.html: lista poveștilor ca legături simple (pentru cine nu rulează JavaScript, ca roboții AI),
-    datele structurate ale site-ului și codurile de verificare pentru Google și Bing (dacă sunt setate)."""
-    page = site / "index.html"
+    """În povesti/index.html: lista poveștilor ca legături simple (pentru cine nu rulează JavaScript, ca roboții AI);
+    în index.html: datele structurate ale site-ului și codurile de verificare pentru Google și Bing (dacă sunt setate)."""
+    page = site / "povesti" / "index.html"
     html = page.read_text(encoding="utf-8")
     html = prerender_library(html, entries)
     links = " · ".join(f'<a href="p/{escape(e["id"])}.html">{escape(e["title"])}</a>' for e in entries)
@@ -533,23 +539,27 @@ def update_home(site, entries, base, categories=()):
     nav = (f'  <nav class="story-index" aria-label="Toate poveștile">\n    <p><strong>Toate poveștile:</strong> {links}</p>'
            f'{category_line}\n  </nav>\n\n  <footer class="site-footer">')
     html = html.replace('  <footer class="site-footer">', nav, 1)
-    data = {
-        "@context": "https://schema.org",
-        "@graph": [
-            {"@type": "WebSite", "name": SITE_NAME, "alternateName": "I am Lio", "url": f"{base}/",
-             "inLanguage": "ro", "description": DESCRIPTION},
-            {"@type": "Organization", "name": SITE_NAME, "url": f"{base}/", "email": CONTACT,
-             "logo": f"{base}/assets/img/icon-512.png"},
-            {"@type": "ItemList", "name": "Poveștile lui Lio",
-             "itemListElement": [{"@type": "ListItem", "position": n, "url": story_url(base, e["id"]), "name": e["title"]}
-                                 for n, e in enumerate(entries, start=1)]},
-        ],
-    }
-    json_ld = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    head = [f'  <script type="application/ld+json">{json_ld}</script>']
+    write_head(page, html, [
+        {"@type": "CollectionPage", "name": "Poveștile lui Lio", "url": f"{base}/povesti/", "inLanguage": "ro",
+         "description": DESCRIPTION, "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": f"{base}/"}},
+        {"@type": "ItemList", "name": "Poveștile lui Lio",
+         "itemListElement": [{"@type": "ListItem", "position": n, "url": story_url(base, e["id"]), "name": e["title"]}
+                             for n, e in enumerate(entries, start=1)]}])
+    codes = []
     for variable, name in (("GOOGLE_SITE_VERIFICATION", "google-site-verification"), ("BING_SITE_VERIFICATION", "msvalidate.01")):
         code = (os.environ.get(variable) or "").strip()
         if code:
-            head.append(f'  <meta name="{name}" content="{escape(code)}">')
-    html = html.replace("</head>", "\n".join(head) + "\n</head>", 1)
-    page.write_text(html, encoding="utf-8")
+            codes.append(f'  <meta name="{name}" content="{escape(code)}">')
+    home = site / "index.html"
+    write_head(home, home.read_text(encoding="utf-8"), [
+        {"@type": "WebSite", "name": SITE_NAME, "alternateName": ["Lumea lui Lio", "I am Lio"], "url": f"{base}/",
+         "inLanguage": "ro", "description": SITE_DESCRIPTION},
+        {"@type": "Organization", "name": SITE_NAME, "url": f"{base}/", "email": CONTACT,
+         "logo": f"{base}/assets/img/icon-512.png"}], codes)
+
+
+def write_head(page, html, graph, extra=()):
+    """Scrie pagina cu datele structurate (și alte rânduri) la sfârșitul lui <head>."""
+    json_ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+    head = [f'  <script type="application/ld+json">{json_ld}</script>', *extra]
+    page.write_text(html.replace("</head>", "\n".join(head) + "\n</head>", 1), encoding="utf-8")

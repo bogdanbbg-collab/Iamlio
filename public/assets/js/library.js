@@ -44,7 +44,7 @@
     if (filters.cauta.trim()) params.set("cauta", filters.cauta.trim());
     var search = params.toString();
     try {
-      history.replaceState(null, "", search ? "?" + search : location.pathname);
+      history.replaceState(null, "", location.pathname + (search ? "?" + search : ""));
     } catch (e) { /* unele browsere refuză în previzualizări; filtrul merge oricum */ }
   }
 

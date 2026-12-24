@@ -61,7 +61,7 @@ async function page(options = {}) {
 
 test("accesibilitate: biblioteca", async () => {
   const p = await page();
-  await p.goto(`${BASE}/`);
+  await p.goto(`${BASE}/povesti/`);
   await p.waitForSelector(".story-card");
   await audit(p, "biblioteca");
 });

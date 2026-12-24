@@ -1,0 +1,324 @@
+/* Lecțiile lui Lio (/invata/), pe materii și vârste. Conținutul e în assets/invata.json; ecranul, vocea și stelele în joaca.js.
+   O lecție: 3 noțiuni explicate → 3 întrebări despre ele → alte 3 noțiuni → 3 întrebări → ce a fost greșit se mai
+   întreabă o dată → o provocare (sortare sau ordonare). La o greșeală, Lio explică din nou noțiunea. */
+(function () {
+  "use strict";
+
+  var J = window.Joaca;
+  var el = J.el;
+  var button = J.button;
+  var subjects = [];
+  var lessons = [];
+
+  // „🐱 pisică” → { icon, text }; „@ro România” → steag; „carte” → doar text.
+  var FLAGS = { ro: ["v", "#002B7F", "#FCD116", "#CE1126"], fr: ["v", "#0055A4", "#FFFFFF", "#EF4135"],
+    it: ["v", "#009246", "#FFFFFF", "#CE2B37"], de: ["h", "#000000", "#DD0000", "#FFCE00"],
+    hu: ["h", "#CD2A3E", "#FFFFFF", "#436F4D"], bg: ["h", "#FFFFFF", "#00966E", "#D62612"], ua: ["h", "#0057B7", "#FFD700"] };
+
+  function parse(value) {
+    var at = value.indexOf(" ");
+    var first = at === -1 ? value : value.slice(0, at);
+    if (first[0] === "@") return { flag: first.slice(1), text: at === -1 ? "" : value.slice(at + 1) };
+    if (/[\p{L}\p{N}?.,…]/u.test(first)) return { text: value };
+    return { icon: first, text: at === -1 ? "" : value.slice(at + 1) };
+  }
+
+  function flag(code) {
+    var colors = FLAGS[code].slice(1);
+    var vertical = FLAGS[code][0] === "v";
+    var node = el("span", "flag");
+    node.style.background = "linear-gradient(" + (vertical ? "to right" : "to bottom") + "," + colors.map(function (c, i) {
+      return c + " " + (100 * i / colors.length) + "% " + (100 * (i + 1) / colors.length) + "%";
+    }).join(",") + ")";
+    return node;
+  }
+
+  // Imaginea mare (emoji, socoteală sau steag) de deasupra întrebării.
+  function picture(value) {
+    var node = el("div", "lesson-picture");
+    if (value[0] === "@") node.appendChild(flag(value.slice(1)));
+    else {
+      node.textContent = value;
+      // lățimea aproximativă, în „em”: imaginile sunt cam de două ori mai late decât literele
+      var width = Array.from(value.replace(/[\uFE0F\u200D]/g, "")).reduce(function (sum, c) {
+        return sum + (c === " " ? 0.3 : c.codePointAt(0) > 0x2000 ? 1.3 : 0.65);
+      }, 0);
+      node.style.setProperty("--em", width.toFixed(2));
+    }
+    node.setAttribute("aria-hidden", "true"); // ce contează se spune și se scrie în balon
+    J.area.appendChild(node);
+    return node;
+  }
+
+  function face(value) {
+    var parts = parse(value);
+    var node = el("span", "opt");
+    if (parts.flag) node.appendChild(flag(parts.flag));
+    if (parts.icon) {
+      var icon = el("span", "opt-icon", parts.icon);
+      icon.setAttribute("aria-hidden", "true");
+      if (/^(.+?)\1+$/u.test(parts.icon)) icon.classList.add("is-many"); // „🍎🍎🍎”: același obiect de mai multe ori
+      node.appendChild(icon);
+    }
+    if (parts.text) node.appendChild(el("span", "opt-text", parts.text));
+    return node;
+  }
+
+  function options(list, right, onRight) {
+    var texts = !list.some(function (o) { var p = parse(o); return p.icon || p.flag; });
+    var long = texts && list.some(function (o) { return o.length > 3; });
+    J.choices(J.shuffle(list).map(function (o) {
+      return { node: face(o), right: o === right };
+    }), "answers" + (long ? " answers-long" : texts ? " answers-short" : ""), onRight);
+  }
+
+  // ---------- pașii unei lecții ----------
+
+  function build(lesson) {
+    var steps = [];
+    var again = []; // noțiunile greșite, întrebate încă o dată
+    var items = lesson.words || lesson.facts;
+
+    function teach(n) {
+      return function () {
+        var item = items[n];
+        var id = lesson.id + "-" + (n + 1);
+        if (lesson.words) {
+          id = "en-" + slug(item.en);
+          J.ask(n ? id : ["en-spune", id], "În engleză, „" + item.ro + "” se spune:");
+        } else J.ask(id);
+        var big = picture(item.pic);
+        if (lesson.words) {
+          var word = button("word", item.en, "Ascultă: " + item.en);
+          word.setAttribute("lang", "en");
+          word.addEventListener("click", function () { J.say(id); });
+          J.area.appendChild(word);
+        }
+        big.classList.add("is-teaching");
+        var go = button("pill go", "Am înțeles ▶");
+        go.addEventListener("click", J.advance);
+        J.area.appendChild(go);
+      };
+    }
+
+    function missed(n, count) {
+      if (count && again.indexOf(n) === -1) {
+        again.push(n);
+        steps.splice(steps.length - (challenge ? 1 : 0), 0, quiz(n)); // înainte de provocare
+        activity.rounds = steps.length;
+      }
+    }
+
+    function quiz(n) {
+      return function () {
+        var item = items[n];
+        var id = lesson.id + "-" + (n + 1);
+        if (lesson.words) {
+          var sound = "en-" + slug(item.en);
+          var others = J.withOthers(item, items, 3);
+          if (lesson.age === "7-8") { // citește și alege cuvântul
+            J.ask("en-alege", "Cum se spune în engleză „" + item.ro + "”?");
+            picture(item.pic);
+            options(others.map(function (w) { return w.en; }), item.en, function (count) {
+              missed(n, count);
+              J.won([sound, J.praise()]);
+            });
+          } else { // ascultă și alege imaginea
+            J.ask(["en-asculta", sound], "Ascultă: „" + item.en + "”");
+            options(others.map(function (w) { return w.pic; }), item.pic, function (count) {
+              missed(n, count);
+              J.won([sound, J.praise()]);
+            });
+          }
+          return;
+        }
+        J.ask(id + "-q");
+        if (item.askPic) picture(item.askPic);
+        options(item.options, item.options[0], function (count) {
+          missed(n, count);
+          J.won(count ? id : J.praise()); // după o greșeală, explicația se aude din nou
+        });
+      };
+    }
+
+    var challenge = lesson.sort ? sorting(lesson) : lesson.order ? ordering(lesson) : null;
+    [[0, 1, 2], [3, 4, 5]].forEach(function (group) {
+      group.forEach(function (n) { steps.push(teach(n)); });
+      J.shuffle(group).forEach(function (n) { steps.push(quiz(n)); });
+    });
+    if (challenge) steps.push(challenge);
+
+    var activity = { id: lesson.id, title: lesson.title, color: subjectOf(lesson).color, rounds: steps.length,
+      play: function (n) { steps[n](); } };
+    return activity;
+  }
+
+  // Câte un obiect pe rând, de pus în unul din cele două coșuri (tras sau atins coșul).
+  function sorting(lesson) {
+    return function () {
+      var groups = lesson.sort.groups;
+      var queue = J.shuffle(groups[0].items.concat(groups[1].items));
+      var at = 0;
+      var holder = el("div", "sort-item");
+      var baskets = el("div", "baskets");
+      var nodes = groups.map(function (group) {
+        var node = button("bin");
+        var name = parse(group.name);
+        node.appendChild(el("span", "bin-name", (name.icon ? name.icon + " " : "") + name.text));
+        node.appendChild(el("span", "bin-items"));
+        node.addEventListener("click", function () { drop(node); });
+        baskets.appendChild(node);
+        return node;
+      });
+      var current = null;
+      var tries = 0;
+
+      function drop(bin) {
+        if (J.isLocked() || !current) return;
+        var item = queue[at];
+        var right = nodes[groups[0].items.indexOf(item) !== -1 ? 0 : 1];
+        if (bin !== right) {
+          J.wrong(current);
+          tries++;
+          right.classList.add("is-hint"); // cu două coșuri, a doua încercare e deja răspunsul
+          return;
+        }
+        nodes.forEach(function (b) { b.classList.remove("is-hint"); });
+        var parts = parse(item);
+        bin.lastChild.appendChild(el("span", "", parts.icon || parts.text));
+        at++;
+        if (at === queue.length) {
+          holder.textContent = "";
+          J.won(J.praise());
+        } else {
+          J.notes(J.SOUND.good);
+          show();
+        }
+      }
+
+      function show() {
+        holder.textContent = "";
+        current = button("piece-big");
+        current.appendChild(face(queue[at]));
+        J.draggable(current, function () { return nodes; }, drop, function () { J.say(lesson.id + "-final"); });
+        holder.appendChild(current);
+      }
+
+      J.ask(lesson.id + "-final");
+      J.area.appendChild(holder);
+      J.area.appendChild(baskets);
+      show();
+    };
+  }
+
+  // Atinge totul în ordinea corectă.
+  function ordering(lesson) {
+    return function () {
+      var items = lesson.order.items;
+      var at = 0;
+      var tries = 0;
+      var done = el("div", "order-done");
+      items.forEach(function (x, i) { done.appendChild(el("span", "order-slot", String(i + 1))); });
+      var box = el("div", "order-items");
+      var mixed = J.shuffle(items);
+      while (mixed.join() === items.join()) mixed = J.shuffle(items);
+      var nodes = mixed.map(function (item) {
+        var node = button("order-item");
+        node.dataset.item = item;
+        node.appendChild(face(item));
+        node.addEventListener("click", function () {
+          if (J.isLocked() || node.disabled) return;
+          if (item !== items[at]) {
+            J.wrong(node);
+            tries++;
+            if (tries >= J.HINT_AFTER) nodes.filter(function (x) { return x.dataset.item === items[at]; })[0].classList.add("is-hint");
+            return;
+          }
+          tries = 0;
+          nodes.forEach(function (x) { x.classList.remove("is-hint"); });
+          node.disabled = true;
+          node.classList.add("is-gone");
+          var slot = done.children[at];
+          slot.textContent = "";
+          slot.appendChild(face(item));
+          slot.classList.add("is-full");
+          at++;
+          if (at === items.length) J.won(J.praise());
+          else J.notes(J.SOUND.tap);
+        });
+        box.appendChild(node);
+        return node;
+      });
+      J.ask(lesson.id + "-final");
+      J.area.appendChild(done);
+      J.area.appendChild(box);
+    };
+  }
+
+  // ---------- conținutul și meniul ----------
+
+  function slug(text) { return text.replace(/ /g, "-"); }
+
+  function subjectOf(lesson) { return subjects.filter(function (s) { return s.id === lesson.subject; })[0]; }
+
+  function drawMenu(age) {
+    var box = document.getElementById("subjects");
+    box.textContent = "";
+    subjects.forEach(function (subject) {
+      var section = el("section", "subject");
+      section.style.setProperty("--tint", subject.color);
+      var heading = el("h2", "", subject.name);
+      var icon = el("span", "", subject.icon + " ");
+      icon.setAttribute("aria-hidden", "true");
+      heading.insertBefore(icon, heading.firstChild);
+      section.appendChild(heading);
+      var list = el("div", "lessons");
+      lessons.filter(function (l) { return l.age === age && l.subject === subject.id; }).forEach(function (l) {
+        var node = button("lesson");
+        node.dataset.lesson = l.id;
+        var picture = el("span", "lesson-icon", l.icon);
+        picture.setAttribute("aria-hidden", "true");
+        node.appendChild(picture);
+        node.appendChild(el("span", "lesson-title", l.title));
+        node.appendChild(J.starRow(Iamlio.starsFor("lectie-" + l.id)));
+        node.addEventListener("click", function () { location.hash = l.id; });
+        list.appendChild(node);
+      });
+      section.appendChild(list);
+      box.appendChild(section);
+    });
+  }
+
+  var load = Promise.all([J.json("assets/invata.json"), J.json("assets/audio/invata/manifest.json"),
+    J.json("assets/audio/engleza/manifest.json")]).then(function (data) {
+    subjects = data[0].materii || [];
+    lessons = data[0].lectii || [];
+    var lines = {};
+    var english = {};
+    lessons.forEach(function (l) {
+      (l.facts || []).forEach(function (f, i) {
+        lines[l.id + "-" + (i + 1)] = f.teach;
+        lines[l.id + "-" + (i + 1) + "-q"] = f.ask;
+      });
+      (l.words || []).forEach(function (w) { english["en-" + slug(w.en)] = w.en; });
+      if (l.sort || l.order) lines[l.id + "-final"] = (l.sort || l.order).ask;
+    });
+    var extra = data[0].replici || {};
+    Object.keys(extra).forEach(function (mood) { Object.assign(lines, extra[mood]); });
+    J.addLines("invata", lines, data[1]);
+    J.addLines("engleza", english, data[2]);
+  });
+
+  J.start({
+    greeting: "meniu-invata",
+    load: load,
+    drawMenu: drawMenu,
+    find: function (id) {
+      var lesson = lessons.filter(function (l) { return l.id === id; })[0];
+      if (!lesson) return null;
+      var activity = build(lesson);
+      activity.starsId = "lectie-" + id;
+      return activity;
+    }
+  });
+})();

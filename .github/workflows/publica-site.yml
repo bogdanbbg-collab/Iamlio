@@ -376,7 +376,7 @@ jobs:
         run: |
           set -e
           fetch() { curl -fsS --retry 4 --retry-delay 5 --retry-all-errors -H "Cache-Control: no-cache" "$SITE_URL/$1"; }
-          fetch "" | grep -q "Lio îți citește o poveste"
+          fetch "" | grep -Eq "Lumea lui Lio|Lio îți citește o poveste"
           fetch "confidentialitate.html" | grep -q "Confidențialitate"
           fetch "stories/index.json" | diff -q - build/site/stories/index.json
           fetch "sitemap.xml" | diff -q - build/site/sitemap.xml

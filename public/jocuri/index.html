@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <!-- Toate adresele din pagină (și din iamlio.js) pornesc de la rădăcina site-ului, nu de la /jocuri/ -->
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Jocuri educative pentru copii de 3–8 ani, online și gratuit | Iamlio</title>
+  <meta name="description" content="Jocuri pentru copii, explicate cu voce de Lio, puiul de leu: animale, culori, forme, litere, numere și logică, pe vârste: 3–4, 5–6 și 7–8 ani. Fără reclame și fără cont.">
+  <meta name="theme-color" content="#FFF4E0">
+  <link rel="canonical" href="https://iamlio.ro/jocuri/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:site_name" content="Iamlio">
+  <meta property="og:title" content="Jocurile lui Lio, pe vârste">
+  <meta property="og:description" content="Animale, culori, litere, numere și logică pentru copii de 3–8 ani, explicate cu voce de Lio.">
+  <meta property="og:url" content="https://iamlio.ro/jocuri/">
+  <meta property="og:image" content="https://iamlio.ro/assets/img/og-image.png?v=2">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+  <link rel="preload" href="assets/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/joaca.css">
+</head>
+<body class="joaca" data-pagina="jocuri">
+  <div id="menu">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <img src="favicon.svg" alt="" width="44" height="44">
+        <span>I am <strong>Lio</strong></span>
+      </a>
+      <nav class="site-nav" aria-label="Lumea lui Lio">
+        <a href="povesti/"><span aria-hidden="true">📖</span> Povești</a>
+        <a href="jocuri/" aria-current="page"><span aria-hidden="true">🎲</span> Jocuri</a>
+        <a href="invata/"><span aria-hidden="true">🎓</span> Învață</a>
+      </nav>
+    </header>
+    <main class="menu-main">
+      <div class="menu-hello">
+        <button class="menu-lio" id="menu-lio" type="button" aria-label="Lio îți spune ce să faci">
+          <img src="assets/img/lio.svg" alt="" width="270" height="300">
+        </button>
+        <h1>Jocurile lui Lio</h1>
+      </div>
+      <div class="ages" id="ages" role="group" aria-label="Câți ani ai?"></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="menu-voice">
+        <span id="voice-label">Vocea lui Lio</span>
+        <div class="voice-switch" id="voice-switch" role="group" aria-labelledby="voice-label">
+          <button type="button" data-voice="feminin">Feminină</button>
+          <button type="button" data-voice="masculin">Masculină</button>
+        </div>
+      </div>
+      <noscript><p>Jocurile au nevoie de JavaScript. Poveștile te așteaptă pe prima pagină.</p></noscript>
+    </main>
+    <footer class="site-footer">
+      <p>Iamlio · jocuri pentru copii · <a href="despre.html">Despre</a> · <a href="confidentialitate.html">Confidențialitate</a></p>
+    </footer>
+  </div>
+
+  <script src="assets/js/iamlio.js" defer></script>
+  <script src="assets/js/joaca.js" defer></script>
+  <script src="assets/js/jocuri.js" defer></script>
+</body>
+</html>

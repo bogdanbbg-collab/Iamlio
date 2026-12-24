@@ -1,4 +1,4 @@
-// Jocurile (/games/): fiecare joc se poate termina, încape pe ecran, are voce și e accesibil.
+// Prima pagină, jocurile (/jocuri/) și lecțiile (/invata/): totul se poate termina, încape pe ecran, are voce și e accesibil.
 // Rulare: python3 scripts/stories.py stage && node --test tests/e2e/jocuri.test.mjs
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
@@ -46,6 +46,8 @@ async function page([width, height], quick = true) {
   if (quick) {
     await p.addInitScript(() => {
       window.spoken = [];
+      const wait = window.setTimeout; // pauzele dintre runde, de zece ori mai scurte
+      window.setTimeout = (f, ms, ...rest) => wait(f, (ms || 0) / 10, ...rest);
       HTMLMediaElement.prototype.play = function () {
         window.spoken.push(this.src);
         setTimeout(() => this.onended && this.onended(), 20);
@@ -56,8 +58,8 @@ async function page([width, height], quick = true) {
   return p;
 }
 
-async function open(p, game) {
-  await p.goto(`${BASE}/games/#${game}`);
+async function open(p, game, section = "jocuri") {
+  await p.goto(`${BASE}/${section}/#${game}`);
   await p.waitForSelector("#area button");
 }
 
@@ -65,12 +67,15 @@ async function open(p, game) {
 const layoutProblems = (p) => p.evaluate(() => {
   const found = [];
   const boxes = [];
-  for (const e of document.querySelectorAll("#game button, #area .picture, #area .sum, #area .sequence, #area .slots, #ask, #game-title")) {
+  for (const e of document.querySelectorAll("#game button, #area .picture, #area .sum, #area .sequence, #area .slots, #area .lesson-picture, #area .order-done, #area .opt, #ask, #game-title")) {
     const r = e.getBoundingClientRect();
     if (!r.width || getComputedStyle(e).visibility === "hidden") continue;
     const name = `${e.className || e.id} ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}`;
     if (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1) found.push(`iese din ecran: ${name}`);
     if (e.tagName === "BUTTON" && Math.min(r.width, r.height) < 44) found.push(`prea mic: ${name}`);
+    // textul nu are voie să iasă din butonul lui
+    if (e.tagName === "BUTTON" && (e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 2)) found.push(`textul nu încape: ${name}`);
+    if (e.classList.contains("opt")) continue;
     for (const [other, o] of boxes) {
       if (Math.min(r.right, o.right) - Math.max(r.left, o.left) > 4 && Math.min(r.bottom, o.bottom) - Math.max(r.top, o.top) > 4) {
         found.push(`suprapuse: ${name} / ${other}`);
@@ -92,7 +97,7 @@ async function playRound(p, game) {
     const start = stars();
     const done = () => stars() > start;
     if (id === "forme") {
-      for (const piece of all(".piece")) for (const home of all(".home")) {
+      for (const piece of all(".piece")) for (const home of all(".nest")) {
         if (piece.disabled || done()) break;
         piece.click();
         home.click();
@@ -135,7 +140,8 @@ for (const [name, size] of Object.entries(SCREENS)) {
       assert.deepEqual(p.problems, [], game);
       const spoken = await p.evaluate(() => window.spoken);
       for (const src of spoken) assert.ok(existsSync(join(BUILT, decodeURIComponent(new URL(src).pathname))), src);
-      await p.click("text=Alt joc");
+      assert.ok(await p.locator(".final-stars .is-on").count() >= 1);
+      await p.click("text=Altceva");
       assert.equal(new URL(p.url()).hash, "");
       await p.context().close();
     }));
@@ -145,7 +151,7 @@ for (const [name, size] of Object.entries(SCREENS)) {
 test("jocuri: fiecare replică folosită în cod are text și voce", () => {
   const moods = JSON.parse(readFileSync(join(BUILT, "assets/jocuri-replici.json"), "utf-8"));
   const ids = new Set(Object.values(moods).flatMap((lines) => Object.keys(lines)));
-  const code = readFileSync(join(BUILT, "assets/js/games.js"), "utf-8");
+  const code = readFileSync(join(BUILT, "assets/js/jocuri.js"), "utf-8");
   const list = (name) => [...code.match(new RegExp(`var ${name} = \\[[\\s\\S]*?\\];`))[0].matchAll(/\["([a-z]+)"/g)].map((m) => m[1]);
   const used = [
     ...list("FOODS").map((x) => `vreau-${x}`), ...list("ANIMALS").flatMap((x) => [`cine-${x}`, `face-${x}`]),
@@ -160,7 +166,7 @@ test("jocuri: mâncarea se poate trage cu degetul până la Lio, iar vocea se au
   const p = await page(SCREENS.telefon, false);
   const audio = [];
   p.on("response", (r) => { if (r.url().includes("/audio/jocuri/") && r.url().includes(".mp3")) audio.push(r.status()); });
-  await p.goto(`${BASE}/games/`);
+  await p.goto(`${BASE}/jocuri/`);
   await p.click(".tile >> nth=0");
   await p.waitForSelector(".food");
   const lio = await p.locator("#game-lio").boundingBox();
@@ -173,7 +179,8 @@ test("jocuri: mâncarea se poate trage cu degetul până la Lio, iar vocea se au
   }
   assert.equal(await starsOf(p), 1);
   await p.waitForFunction(() => document.querySelectorAll("#area .food:not(.is-eaten)").length === 2, null, { timeout: 12000 });
-  assert.ok(audio.length && audio.every((s) => s === 200 || s === 206), String(audio));
+  // WebKit raportează și câte un răspuns intermediar cu starea 0, înaintea celui adevărat
+  assert.ok(audio.some((s) => s === 200 || s === 206) && audio.every((s) => s < 400), String(audio));
   assert.deepEqual(p.problems, []);
   await p.goBack();
   await p.waitForSelector("#menu:not([hidden])");
@@ -182,7 +189,7 @@ test("jocuri: mâncarea se poate trage cu degetul până la Lio, iar vocea se au
 test("jocuri: vârsta aleasă se ține minte, iar de pe prima pagină se ajunge la jocuri", async () => {
   const p = await page(SCREENS.telefon);
   await p.goto(`${BASE}/`);
-  await p.click("text=Jocuri");
+  await p.click("text=Jocurile lui Lio");
   await p.waitForSelector(".tile");
   await p.click('.age[data-age="7-8"]');
   await p.reload();
@@ -190,14 +197,126 @@ test("jocuri: vârsta aleasă se ține minte, iar de pe prima pagină se ajunge 
 });
 
 test("jocuri: accesibilitate (axe, WCAG 2.1 AA)", async () => {
-  await Promise.all(["", ...GAMES].map(async (game) => {
+  const pages = ["", "jocuri/", "invata/", ...GAMES.map((g) => `jocuri/#${g}`), "invata/#opuse", "invata/#en-animale", "invata/#corect"];
+  await Promise.all(pages.map(async (path) => {
     const p = await page(SCREENS.telefon);
-    await p.goto(`${BASE}/games/${game && "#" + game}`);
-    await p.waitForSelector(game ? "#area button" : ".tile");
+    await p.goto(`${BASE}/${path}`);
+    await p.waitForSelector(path.includes("#") ? "#area button" : ".tile, .lesson, .sticker");
     await p.addScriptTag({ path: AXE });
     const bad = await p.evaluate(async () => (await window.axe.run(document, {
       runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] } })).violations
       .map((v) => `${v.id}: ${v.nodes[0].target}`));
-    assert.deepEqual(bad, [], game || "meniu");
+    assert.deepEqual(bad, [], path || "acasă");
   }));
+});
+
+// ---------- lecțiile ----------
+
+const CONTENT = JSON.parse(readFileSync(join(BUILT, "assets/invata.json"), "utf-8"));
+
+// Parcurge o lecție întreagă; `mistakes`: greșește o dată la prima întrebare. Întoarce câte ecrane au fost.
+async function playLesson(p, lesson, mistakes) {
+  await open(p, lesson.id, "invata");
+  let steps = 0;
+  for (; steps < 25; steps++) {
+    await p.waitForSelector("#area .final-actions, #area:not(:has(.is-right)) button:not(:disabled):not(.is-old)");
+    if (await p.locator(".final-actions").count()) break;
+    assert.deepEqual(await layoutProblems(p), [], `${lesson.id}, ecranul ${steps + 1}`);
+    await p.evaluate(({ content, wrong }) => {
+      const all = (s) => [...document.querySelectorAll(`#area ${s}`)];
+      const ask = document.querySelector("#ask").textContent;
+      all("button").forEach((b) => b.classList.add("is-old")); // ecranul următor are butoane noi
+      const label = (n) => n.textContent.trim();
+      const flat = (o) => o.replace(/^@\w+ /, "").replace(/ /g, "");
+      const go = document.querySelector("#area .go");
+      if (go) return go.click();
+      if (all(".bin").length) {
+        for (let i = 0; i < 6; i++) {
+          const item = label(document.querySelector(".piece-big"));
+          const side = content.sort.groups.findIndex((g) => g.items.some((x) => flat(x) === item.replace(/ /g, "")));
+          all(".bin")[side].click();
+        }
+        return;
+      }
+      if (all(".order-item").length) {
+        content.order.items.forEach((x) => all(".order-item").find((b) => b.dataset.item === x).click());
+        return;
+      }
+      const fact = (content.facts || []).find((f) => f.ask === ask);
+      const word = (content.words || []).find((w) => ask.includes(`„${w.en}”`) || ask.includes(`„${w.ro}”`));
+      const right = fact ? flat(fact.options[0]) : null;
+      const isRight = (b) => fact ? label(b).replace(/ /g, "") === right : [word.en, word.pic].includes(label(b));
+      if (wrong) all(".choice").find((b) => !isRight(b)).click();
+      all(".choice").find(isRight).click();
+    }, { content: lesson, wrong: mistakes && steps === 3 });
+  }
+  await p.waitForSelector(".final-actions");
+  assert.deepEqual(await layoutProblems(p), [], `${lesson.id}, final`);
+  assert.deepEqual(p.problems, [], lesson.id);
+  for (const src of await p.evaluate(() => window.spoken)) {
+    assert.ok(existsSync(join(BUILT, decodeURIComponent(new URL(src).pathname))), src);
+  }
+  return steps;
+}
+
+for (const [name, size] of Object.entries(SCREENS)) {
+  test(`lecții, ${name}: toate se termină și încap pe ecran`, { timeout: 180000 }, async () => {
+    const queue = [...CONTENT.lectii];
+    await Promise.all(Array.from({ length: 10 }, async () => {
+      for (let lesson = queue.shift(); lesson; lesson = queue.shift()) {
+        const p = await page(size);
+        const challenge = lesson.sort || lesson.order ? 1 : 0;
+        assert.equal(await playLesson(p, lesson, false), 12 + challenge, lesson.id);
+        assert.equal(await p.locator(".final-stars .is-on").count(), 3, lesson.id);
+        await p.context().close();
+      }
+    }));
+  });
+}
+
+test("lecții: ce a greșit copilul se explică din nou și se mai întreabă o dată", async () => {
+  const lesson = CONTENT.lectii.find((l) => l.id === "ferma");
+  const p = await page(SCREENS.telefon);
+  assert.equal(await playLesson(p, lesson, true), 14);
+});
+
+test("lecții: conținut complet pentru fiecare materie și vârstă, cu voce pentru toate replicile", () => {
+  for (const subject of CONTENT.materii) for (const age of ["3-4", "5-6", "7-8"]) {
+    assert.equal(CONTENT.lectii.filter((l) => l.subject === subject.id && l.age === age).length, 2, `${subject.id} ${age}`);
+  }
+  const audio = (folder, id) => existsSync(join(BUILT, "assets/audio", folder, "feminin", `${id}.mp3`));
+  const missing = [];
+  for (const l of CONTENT.lectii) {
+    assert.equal((l.facts || l.words).length, 6, l.id);
+    for (const f of l.facts || []) assert.equal(new Set(f.options).size, f.options.length, `${l.id}: ${f.ask}`);
+    if (l.sort) assert.equal(new Set(l.sort.groups.flatMap((g) => g.items)).size, 6, l.id);
+    (l.facts || []).forEach((_, i) => { for (const id of [`${l.id}-${i + 1}`, `${l.id}-${i + 1}-q`]) if (!audio("invata", id)) missing.push(id); });
+    (l.words || []).forEach((w) => { const id = `en-${w.en.replace(/ /g, "-")}`; if (!audio("engleza", id)) missing.push(id); });
+    if ((l.sort || l.order) && !audio("invata", `${l.id}-final`)) missing.push(`${l.id}-final`);
+  }
+  assert.deepEqual(missing, []);
+});
+
+test("acasă: trei uși, stelele strânse dau abțibilduri, iar legăturile vechi duc la bibliotecă", async () => {
+  const p = await page(SCREENS.telefon);
+  await p.goto(`${BASE}/`);
+  assert.deepEqual(await p.$$eval(".door", (d) => d.map((x) => new URL(x.href).pathname)), ["/povesti/", "/jocuri/", "/invata/"]);
+  assert.equal(await p.locator(".sticker.is-mine").count(), 0);
+  await p.goto(`${BASE}/jocuri/#animale`);
+  await p.waitForSelector(".choice");
+  for (let i = 0; i < 5; i++) {
+    await p.waitForFunction((n) => document.querySelectorAll("#progress .is-on").length === n && document.querySelector(".choice:not(:disabled)") && !document.querySelector(".is-right"), i);
+    const animal = (await p.evaluate(() => window.spoken)).filter((s) => s.includes("/cine-")).pop().match(/cine-(\w+)/)[1];
+    const animals = readFileSync(join(BUILT, "assets/js/jocuri.js"), "utf-8").match(/var ANIMALS = [\s\S]*?;/)[0];
+    const icon = animals.match(new RegExp(`"${animal}", "([^"]+)"`))[1];
+    await p.click(`.choice:has-text("${icon}")`);
+  }
+  await p.waitForSelector(".final-sticker");
+  await p.goto(`${BASE}/`);
+  assert.equal(await p.textContent("#total"), "3");
+  assert.equal(await p.locator(".sticker.is-mine").count(), 1);
+  await p.goto(`${BASE}/?categorie=de-culcare`);
+  await p.waitForURL(/\/povesti\/\?categorie=de-culcare/);
+  await p.waitForSelector('.chip[data-value="de-culcare"][aria-pressed="true"]');
+  assert.match(p.url(), /\/povesti\/\?categorie=de-culcare/, "filtrele rămân pe adresa bibliotecii");
 });

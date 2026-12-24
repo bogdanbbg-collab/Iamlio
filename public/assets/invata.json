@@ -1,0 +1,2392 @@
+{
+ "materii": [
+  {
+   "id": "romana",
+   "name": "Română",
+   "icon": "📖",
+   "color": "#FFDDB8"
+  },
+  {
+   "id": "matematica",
+   "name": "Matematică",
+   "icon": "🔢",
+   "color": "#DCE6FF"
+  },
+  {
+   "id": "engleza",
+   "name": "Engleză",
+   "icon": "💬",
+   "color": "#FFD6DE"
+  },
+  {
+   "id": "geografie",
+   "name": "Geografie",
+   "icon": "🌍",
+   "color": "#CFEAF7"
+  },
+  {
+   "id": "biologie",
+   "name": "Natură și corp",
+   "icon": "🌱",
+   "color": "#D8F0D2"
+  }
+ ],
+ "lectii": [
+  {
+   "id": "opuse",
+   "age": "3-4",
+   "subject": "romana",
+   "title": "Cuvinte opuse",
+   "icon": "🐘",
+   "facts": [
+    {
+     "pic": "🐘 🐜",
+     "teach": "Elefantul este mare. Furnica este mică.",
+     "ask": "Cine este mare?",
+     "options": [
+      "🐘 elefant",
+      "🐜 furnică",
+      "🐞 buburuză"
+     ]
+    },
+    {
+     "pic": "☀️ 🌙",
+     "teach": "Ziua este lumină. Noaptea este întuneric.",
+     "ask": "Când este întuneric?",
+     "options": [
+      "🌙 noaptea",
+      "☀️ ziua"
+     ]
+    },
+    {
+     "pic": "☕ ⛄",
+     "teach": "Ceaiul este cald. Omul de zăpadă este rece.",
+     "ask": "Ce este rece?",
+     "options": [
+      "⛄ om de zăpadă",
+      "☕ ceai"
+     ]
+    },
+    {
+     "pic": "🐢 🐰",
+     "teach": "Țestoasa merge încet. Iepurele fuge repede.",
+     "ask": "Cine fuge repede?",
+     "options": [
+      "🐰 iepure",
+      "🐢 țestoasă",
+      "🐌 melc"
+     ]
+    },
+    {
+     "pic": "😀 😢",
+     "teach": "Copilul vesel râde. Copilul trist plânge.",
+     "ask": "Cine este trist?",
+     "options": [
+      "😢 plânge",
+      "😀 râde"
+     ]
+    },
+    {
+     "pic": "🐳 🐟",
+     "teach": "Balena este grea. Peștișorul este ușor.",
+     "ask": "Cine este ușor?",
+     "options": [
+      "🐟 peștișor",
+      "🐳 balenă",
+      "🐘 elefant"
+     ]
+    }
+   ],
+   "sort": {
+    "ask": "Ce este mare și ce este mic?",
+    "groups": [
+     {
+      "name": "🐘 Mare",
+      "items": [
+       "🐳 balenă",
+       "🏠 casă",
+       "🚌 autobuz"
+      ]
+     },
+     {
+      "name": "🐜 Mic",
+      "items": [
+       "🐞 buburuză",
+       "🐝 albină",
+       "🍒 cireșe"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "obiecte",
+   "age": "3-4",
+   "subject": "romana",
+   "title": "La ce folosesc?",
+   "icon": "✏️",
+   "facts": [
+    {
+     "pic": "☂️",
+     "teach": "Umbrela ne apără de ploaie.",
+     "ask": "Ce luăm când plouă?",
+     "options": [
+      "☂️ umbrelă",
+      "⚽ minge",
+      "🔑 cheie"
+     ]
+    },
+    {
+     "pic": "🔑",
+     "teach": "Cheia descuie ușa.",
+     "ask": "Cu ce descuiem ușa?",
+     "options": [
+      "🔑 cheie",
+      "✏️ creion",
+      "🎈 balon"
+     ]
+    },
+    {
+     "pic": "✏️",
+     "teach": "Cu creionul desenăm.",
+     "ask": "Cu ce desenăm?",
+     "options": [
+      "✏️ creion",
+      "☂️ umbrelă",
+      "🍎 măr"
+     ]
+    },
+    {
+     "pic": "⏰",
+     "teach": "Ceasul ne arată cât este ora.",
+     "ask": "Ce ne arată ora?",
+     "options": [
+      "⏰ ceas",
+      "📖 carte",
+      "⚽ minge"
+     ]
+    },
+    {
+     "pic": "📖",
+     "teach": "În carte găsim povești.",
+     "ask": "Unde găsim povești?",
+     "options": [
+      "📖 în carte",
+      "⏰ în ceas",
+      "🔑 în cheie"
+     ]
+    },
+    {
+     "pic": "🎒",
+     "teach": "În ghiozdan punem caietele.",
+     "ask": "În ce punem caietele?",
+     "options": [
+      "🎒 ghiozdan",
+      "☂️ umbrelă",
+      "⏰ ceas"
+     ]
+    }
+   ],
+   "sort": {
+    "ask": "Ce mâncăm și cu ce ne jucăm?",
+    "groups": [
+     {
+      "name": "🍴 Mâncăm",
+      "items": [
+       "🍎 măr",
+       "🍞 pâine",
+       "🧀 brânză"
+      ]
+     },
+     {
+      "name": "🎲 Ne jucăm",
+      "items": [
+       "⚽ minge",
+       "🎈 balon",
+       "🚂 trenuleț"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "vocale",
+   "age": "5-6",
+   "subject": "romana",
+   "title": "Vocalele",
+   "icon": "🎵",
+   "facts": [
+    {
+     "pic": "✈️ A",
+     "teach": "Vocalele se pot cânta lung: aaa! Vocala A se aude la începutul cuvântului avion.",
+     "ask": "Cu ce vocală începe cuvântul avion?",
+     "options": [
+      "A",
+      "E",
+      "O"
+     ],
+     "askPic": "✈️"
+    },
+    {
+     "pic": "🐘 E",
+     "teach": "Vocala E se aude la începutul cuvântului elefant.",
+     "ask": "Cu ce vocală începe cuvântul elefant?",
+     "options": [
+      "E",
+      "A",
+      "U"
+     ],
+     "askPic": "🐘"
+    },
+    {
+     "pic": "❤️ I",
+     "teach": "Vocala I se aude la începutul cuvântului inimă.",
+     "ask": "Cu ce vocală începe cuvântul inimă?",
+     "options": [
+      "I",
+      "O",
+      "A"
+     ],
+     "askPic": "❤️"
+    },
+    {
+     "pic": "👀 O",
+     "teach": "Vocala O se aude la începutul cuvântului ochi.",
+     "ask": "Cu ce vocală începe cuvântul ochi?",
+     "options": [
+      "O",
+      "U",
+      "E"
+     ],
+     "askPic": "👀"
+    },
+    {
+     "pic": "🐻 U",
+     "teach": "Vocala U se aude la începutul cuvântului urs.",
+     "ask": "Cu ce vocală începe cuvântul urs?",
+     "options": [
+      "U",
+      "I",
+      "O"
+     ],
+     "askPic": "🐻"
+    },
+    {
+     "pic": "🍦 Î",
+     "teach": "Și Î este o vocală. Se aude la începutul cuvântului înghețată.",
+     "ask": "Cu ce vocală începe cuvântul înghețată?",
+     "options": [
+      "Î",
+      "A",
+      "U"
+     ],
+     "askPic": "🍦"
+    }
+   ],
+   "sort": {
+    "ask": "Vocalele se cântă ușor. Celelalte litere sunt consoane. Pune fiecare literă la locul ei!",
+    "groups": [
+     {
+      "name": "🎵 Vocale",
+      "items": [
+       "A",
+       "E",
+       "O"
+      ]
+     },
+     {
+      "name": "🧱 Consoane",
+      "items": [
+       "M",
+       "S",
+       "T"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "silabe",
+   "age": "5-6",
+   "subject": "romana",
+   "title": "Silabe",
+   "icon": "👏",
+   "facts": [
+    {
+     "pic": "🐻 urs",
+     "teach": "Batem din palme când spunem un cuvânt. Fiecare bătaie este o silabă. Urs: o singură bătaie, o silabă.",
+     "ask": "Câte silabe are cuvântul urs?",
+     "options": [
+      "1",
+      "2",
+      "3"
+     ],
+     "askPic": "🐻"
+    },
+    {
+     "pic": "🏠 ca-să",
+     "teach": "Ca, să. Cuvântul casă are două silabe.",
+     "ask": "Câte silabe are cuvântul casă?",
+     "options": [
+      "2",
+      "1",
+      "3"
+     ],
+     "askPic": "🏠"
+    },
+    {
+     "pic": "🐱 pi-si-că",
+     "teach": "Pi, si, că. Cuvântul pisică are trei silabe.",
+     "ask": "Câte silabe are cuvântul pisică?",
+     "options": [
+      "3",
+      "2",
+      "1"
+     ],
+     "askPic": "🐱"
+    },
+    {
+     "pic": "🌙 lu-nă",
+     "teach": "Lu, nă. Cuvântul lună are două silabe.",
+     "ask": "Câte silabe are cuvântul lună?",
+     "options": [
+      "2",
+      "3",
+      "1"
+     ],
+     "askPic": "🌙"
+    },
+    {
+     "pic": "🍌 ba-na-nă",
+     "teach": "Ba, na, nă. Cuvântul banană are trei silabe.",
+     "ask": "Câte silabe are cuvântul banană?",
+     "options": [
+      "3",
+      "1",
+      "2"
+     ],
+     "askPic": "🍌"
+    },
+    {
+     "pic": "🚂 tren",
+     "teach": "Tren. Cuvântul tren are o singură silabă.",
+     "ask": "Câte silabe are cuvântul tren?",
+     "options": [
+      "1",
+      "3",
+      "2"
+     ],
+     "askPic": "🚂"
+    }
+   ],
+   "sort": {
+    "ask": "Bate din palme! Care cuvinte au o silabă și care au două?",
+    "groups": [
+     {
+      "name": "👏 O silabă",
+      "items": [
+       "🌳 pom",
+       "🐷 porc",
+       "🐻 urs"
+      ]
+     },
+     {
+      "name": "👏👏 Două silabe",
+      "items": [
+       "🐟 pește",
+       "🏠 casă",
+       "🐸 broască"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "parti",
+   "age": "7-8",
+   "subject": "romana",
+   "title": "Substantiv, verb, adjectiv",
+   "icon": "🔎",
+   "facts": [
+    {
+     "pic": "📖 🧒 🏔️",
+     "teach": "Substantivul numește ființe, lucruri sau locuri: copil, carte, munte.",
+     "ask": "Care cuvânt este substantiv?",
+     "options": [
+      "carte",
+      "aleargă",
+      "frumos"
+     ]
+    },
+    {
+     "pic": "🏃 ✏️ 🎤",
+     "teach": "Verbul arată ce face cineva: aleargă, scrie, cântă.",
+     "ask": "Care cuvânt este verb?",
+     "options": [
+      "scrie",
+      "creion",
+      "verde"
+     ]
+    },
+    {
+     "pic": "🍎 😀",
+     "teach": "Adjectivul arată cum este ceva: mare, roșu, vesel.",
+     "ask": "Care cuvânt este adjectiv?",
+     "options": [
+      "vesel",
+      "cântă",
+      "floare"
+     ]
+    },
+    {
+     "pic": "🐶 latră",
+     "teach": "În propoziția „Câinele latră”, verbul este latră.",
+     "ask": "Care este verbul din propoziția „Pisica doarme liniștită”?",
+     "options": [
+      "doarme",
+      "Pisica",
+      "liniștită"
+     ]
+    },
+    {
+     "pic": "🍎 măr roșu",
+     "teach": "În expresia „măr roșu”, adjectivul este roșu.",
+     "ask": "Care este adjectivul din expresia „floare parfumată”?",
+     "options": [
+      "parfumată",
+      "floare"
+     ]
+    },
+    {
+     "pic": "🏙️ București",
+     "teach": "Numele de oameni și de locuri se scriu cu literă mare: Maria, București, Dunărea.",
+     "ask": "Care cuvânt se scrie mereu cu literă mare?",
+     "options": [
+      "Dunărea",
+      "râul",
+      "orașul"
+     ]
+    }
+   ],
+   "sort": {
+    "ask": "Care sunt substantive și care sunt verbe?",
+    "groups": [
+     {
+      "name": "📦 Substantive",
+      "items": [
+       "școală",
+       "câine",
+       "minge"
+      ]
+     },
+     {
+      "name": "🏃 Verbe",
+      "items": [
+       "citește",
+       "sare",
+       "mănâncă"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "corect",
+   "age": "7-8",
+   "subject": "romana",
+   "title": "Scriem corect",
+   "icon": "✍️",
+   "facts": [
+    {
+     "pic": "s-a / sa",
+     "teach": "Scriem s-a, cu cratimă, când s-a întâmplat ceva: s-a jucat. Scriem sa, fără cratimă, când este a cuiva: mama sa.",
+     "ask": "Ce punem în propoziția: Ana … jucat în parc?",
+     "options": [
+      "s-a",
+      "sa"
+     ]
+    },
+    {
+     "pic": "ia / i-a",
+     "teach": "Scriem ia când cineva apucă ceva: Dan ia mingea. Scriem i-a în: i-a dat o carte.",
+     "ask": "Ce punem în propoziția: Lio … umbrela din cui?",
+     "options": [
+      "ia",
+      "i-a"
+     ]
+    },
+    {
+     "pic": "îmbrac, împart",
+     "teach": "Înainte de B și de P scriem M, nu N: îmbrac, împart.",
+     "ask": "Care cuvânt este scris corect?",
+     "options": [
+      "împreună",
+      "înpreună"
+     ]
+    },
+    {
+     "pic": "?",
+     "teach": "La sfârșitul unei întrebări punem semnul întrebării.",
+     "ask": "Ce semn punem la sfârșit: Unde mergi…",
+     "options": [
+      "?",
+      ".",
+      ","
+     ]
+    },
+    {
+     "pic": "Azi plouă.",
+     "teach": "Prima literă a unei propoziții este mare.",
+     "ask": "Care propoziție este scrisă corect?",
+     "options": [
+      "Pisica toarce.",
+      "pisica toarce."
+     ]
+    },
+    {
+     "pic": "copii, copiii",
+     "teach": "Scriem „doi copii”, cu doi de i, și „toți copiii”, cu trei de i.",
+     "ask": "Ce punem în propoziția: Toți … se joacă?",
+     "options": [
+      "copiii",
+      "copii"
+     ]
+    }
+   ],
+   "order": {
+    "ask": "Pune cuvintele în ordine, ca să faci o propoziție.",
+    "items": [
+     "Lio",
+     "citește",
+     "o poveste",
+     "copiilor."
+    ]
+   }
+  },
+  {
+   "id": "pana5",
+   "age": "3-4",
+   "subject": "matematica",
+   "title": "Numărăm până la 5",
+   "icon": "🖐️",
+   "facts": [
+    {
+     "pic": "🍎",
+     "teach": "Un măr. Este unul singur!",
+     "ask": "Unde este un singur măr?",
+     "options": [
+      "🍎 unu",
+      "🍎🍎 două",
+      "🍎🍎🍎 trei"
+     ]
+    },
+    {
+     "pic": "🍎🍎",
+     "teach": "Unu, doi. Sunt două mere!",
+     "ask": "Unde sunt două mere?",
+     "options": [
+      "🍎🍎 două",
+      "🍎 unu",
+      "🍎🍎🍎 trei"
+     ]
+    },
+    {
+     "pic": "🐟🐟🐟",
+     "teach": "Unu, doi, trei. Sunt trei pești!",
+     "ask": "Unde sunt trei pești?",
+     "options": [
+      "🐟🐟🐟 trei",
+      "🐟 unu",
+      "🐟🐟 doi"
+     ]
+    },
+    {
+     "pic": "🎈🎈🎈🎈",
+     "teach": "Unu, doi, trei, patru. Sunt patru baloane!",
+     "ask": "Unde sunt patru baloane?",
+     "options": [
+      "🎈🎈🎈🎈 patru",
+      "🎈🎈 două",
+      "🎈 unu"
+     ]
+    },
+    {
+     "pic": "⭐⭐⭐⭐⭐",
+     "teach": "Unu, doi, trei, patru, cinci. Sunt cinci stele!",
+     "ask": "Unde sunt cinci stele?",
+     "options": [
+      "⭐⭐⭐⭐⭐ cinci",
+      "⭐⭐ două",
+      "⭐⭐⭐ trei"
+     ]
+    },
+    {
+     "pic": "🐥🐥🐥🐥 🐥",
+     "teach": "Patru pui sunt mai mulți decât un pui.",
+     "ask": "Unde sunt mai mulți pui?",
+     "options": [
+      "🐥🐥🐥🐥 patru",
+      "🐥 unu"
+     ]
+    }
+   ],
+   "order": {
+    "ask": "Pune-le în ordine, de la cele mai puține la cele mai multe.",
+    "items": [
+     "🍓",
+     "🍓🍓",
+     "🍓🍓🍓",
+     "🍓🍓🍓🍓"
+    ]
+   }
+  },
+  {
+   "id": "forme-obiecte",
+   "age": "3-4",
+   "subject": "matematica",
+   "title": "Forme din jur",
+   "icon": "🔺",
+   "facts": [
+    {
+     "pic": "⚽",
+     "teach": "Mingea este rotundă.",
+     "ask": "Ce este rotund?",
+     "options": [
+      "⚽ minge",
+      "🎁 cadou",
+      "📖 carte"
+     ]
+    },
+    {
+     "pic": "🎁",
+     "teach": "Cadoul seamănă cu un pătrat. Are colțuri.",
+     "ask": "Ce are colțuri?",
+     "options": [
+      "🎁 cadou",
+      "⚽ minge",
+      "🍪 biscuite"
+     ]
+    },
+    {
+     "pic": "🍕",
+     "teach": "Felia de pizza seamănă cu un triunghi.",
+     "ask": "Ce seamănă cu un triunghi?",
+     "options": [
+      "🍕 pizza",
+      "⚽ minge",
+      "🎁 cadou"
+     ]
+    },
+    {
+     "pic": "⭐",
+     "teach": "Steaua are cinci colțuri.",
+     "ask": "Unde este steaua?",
+     "options": [
+      "⭐ stea",
+      "🌙 lună",
+      "☀️ soare"
+     ]
+    },
+    {
+     "pic": "🌙",
+     "teach": "Luna poate semăna cu o corniță.",
+     "ask": "Ce seamănă cu o corniță?",
+     "options": [
+      "🌙 lună",
+      "⭐ stea",
+      "🍕 pizza"
+     ]
+    },
+    {
+     "pic": "🍩",
+     "teach": "Gogoașa este rotundă și are o gaură la mijloc.",
+     "ask": "Ce are o gaură la mijloc?",
+     "options": [
+      "🍩 gogoașă",
+      "🍕 pizza",
+      "🍪 biscuite"
+     ]
+    }
+   ],
+   "sort": {
+    "ask": "Ce este rotund și ce are colțuri?",
+    "groups": [
+     {
+      "name": "⚽ Rotund",
+      "items": [
+       "🍪 biscuite",
+       "🍊 portocală",
+       "🍩 gogoașă"
+      ]
+     },
+     {
+      "name": "🎁 Cu colțuri",
+      "items": [
+       "📖 carte",
+       "📦 cutie",
+       "🍕 pizza"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "adunare",
+   "age": "5-6",
+   "subject": "matematica",
+   "title": "Adunăm și scădem",
+   "icon": "➕",
+   "facts": [
+    {
+     "pic": "🍎🍎 + 🍎",
+     "teach": "Adunăm: punem la un loc. Două mere și încă un măr fac trei mere.",
+     "ask": "Cât fac trei plus unu?",
+     "options": [
+      "4",
+      "3",
+      "5"
+     ],
+     "askPic": "🍎🍎🍎 + 🍎"
+    },
+    {
+     "pic": "🍓🍓 + 🍓🍓",
+     "teach": "Doi și cu doi fac patru.",
+     "ask": "Cât fac trei plus trei?",
+     "options": [
+      "6",
+      "5",
+      "7"
+     ],
+     "askPic": "🍓🍓🍓 + 🍓🍓🍓"
+    },
+    {
+     "pic": "🖐️ + 🖐️",
+     "teach": "Cinci degete și încă cinci degete fac zece degete.",
+     "ask": "Cât fac cinci plus cinci?",
+     "options": [
+      "10",
+      "9",
+      "8"
+     ],
+     "askPic": "5 + 5"
+    },
+    {
+     "pic": "5 + 0 = 5",
+     "teach": "Dacă adunăm zero, numărul rămâne la fel. Cinci plus zero fac cinci.",
+     "ask": "Cât fac șapte plus zero?",
+     "options": [
+      "7",
+      "0",
+      "8"
+     ],
+     "askPic": "7 + 0"
+    },
+    {
+     "pic": "2 + 3 = 3 + 2",
+     "teach": "Ordinea nu contează. Doi plus trei fac cinci, iar trei plus doi fac tot cinci.",
+     "ask": "Dacă patru plus doi fac șase, cât fac doi plus patru?",
+     "options": [
+      "6",
+      "5",
+      "8"
+     ],
+     "askPic": "2 + 4"
+    },
+    {
+     "pic": "🎈🎈 🎈",
+     "teach": "Scădem: luăm din grămadă. Aveam trei baloane, unul a zburat și au rămas două.",
+     "ask": "Ai cinci mere și mănânci unul. Câte rămân?",
+     "options": [
+      "4",
+      "5",
+      "6"
+     ],
+     "askPic": "5 − 1"
+    }
+   ],
+   "order": {
+    "ask": "Pune numerele în ordine, de la cel mai mic la cel mai mare.",
+    "items": [
+     "2",
+     "4",
+     "7",
+     "9"
+    ]
+   }
+  },
+  {
+   "id": "comparam",
+   "age": "5-6",
+   "subject": "matematica",
+   "title": "Mai mare, mai mic",
+   "icon": "⚖️",
+   "facts": [
+    {
+     "pic": "5 și 3",
+     "teach": "Cinci este mai mare decât trei.",
+     "ask": "Care număr este cel mai mare?",
+     "options": [
+      "8",
+      "6",
+      "3"
+     ]
+    },
+    {
+     "pic": "1, 2, 3",
+     "teach": "Când numărăm, numărul spus primul este mai mic. Unu este mai mic decât doi.",
+     "ask": "Care număr este cel mai mic?",
+     "options": [
+      "2",
+      "5",
+      "9"
+     ]
+    },
+    {
+     "pic": "3, 4, 5",
+     "teach": "După patru vine cinci.",
+     "ask": "Ce număr vine după șase?",
+     "options": [
+      "7",
+      "5",
+      "8"
+     ],
+     "askPic": "6, …"
+    },
+    {
+     "pic": "8, 9, 10",
+     "teach": "Înainte de nouă stă opt.",
+     "ask": "Ce număr stă înainte de opt?",
+     "options": [
+      "7",
+      "9",
+      "6"
+     ],
+     "askPic": "…, 8"
+    },
+    {
+     "pic": "6 + 4 = 10",
+     "teach": "Șase și patru sunt prieteni: împreună fac zece.",
+     "ask": "Cât mai pui lângă șapte, ca să faci zece?",
+     "options": [
+      "3",
+      "2",
+      "4"
+     ],
+     "askPic": "7 + … = 10"
+    },
+    {
+     "pic": "2, 4, 6, 8",
+     "teach": "Putem sări din doi în doi: doi, patru, șase, opt.",
+     "ask": "Sărim din doi în doi. Ce urmează după opt?",
+     "options": [
+      "10",
+      "9",
+      "12"
+     ],
+     "askPic": "4, 6, 8, …"
+    }
+   ],
+   "sort": {
+    "ask": "Ce numere sunt mai mici decât cinci și ce numere sunt mai mari?",
+    "groups": [
+     {
+      "name": "🐜 Mai mici decât 5",
+      "items": [
+       "1",
+       "3",
+       "4"
+      ]
+     },
+     {
+      "name": "🐘 Mai mari decât 5",
+      "items": [
+       "6",
+       "8",
+       "9"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "inmultire",
+   "age": "7-8",
+   "subject": "matematica",
+   "title": "Înmulțirea",
+   "icon": "✖️",
+   "facts": [
+    {
+     "pic": "🍎🍎 🍎🍎 🍎🍎",
+     "teach": "Înmulțirea este o adunare care se repetă. Trei grupe a câte două mere înseamnă doi plus doi plus doi: trei ori doi fac șase.",
+     "ask": "Cât fac patru ori doi?",
+     "options": [
+      "8",
+      "6",
+      "10"
+     ],
+     "askPic": "4 × 2"
+    },
+    {
+     "pic": "5 × 1 = 5",
+     "teach": "Orice număr înmulțit cu unu rămâne la fel.",
+     "ask": "Cât fac nouă ori unu?",
+     "options": [
+      "9",
+      "1",
+      "10"
+     ],
+     "askPic": "9 × 1"
+    },
+    {
+     "pic": "3 × 0 = 0",
+     "teach": "Orice număr înmulțit cu zero face zero. Trei farfurii goale nu au niciun măr!",
+     "ask": "Cât fac șase ori zero?",
+     "options": [
+      "0",
+      "6",
+      "1"
+     ],
+     "askPic": "6 × 0"
+    },
+    {
+     "pic": "4 × 10 = 40",
+     "teach": "Patru ori zece înseamnă patru zeci, adică patruzeci.",
+     "ask": "Cât fac șapte ori zece?",
+     "options": [
+      "70",
+      "17",
+      "10"
+     ],
+     "askPic": "7 × 10"
+    },
+    {
+     "pic": "5, 10, 15, 20",
+     "teach": "Tabla lui cinci merge din cinci în cinci: cinci, zece, cincisprezece, douăzeci.",
+     "ask": "Cât fac trei ori cinci?",
+     "options": [
+      "15",
+      "12",
+      "18"
+     ],
+     "askPic": "3 × 5"
+    },
+    {
+     "pic": "3 × 4 = 4 × 3",
+     "teach": "Ordinea nu contează. Trei ori patru fac doisprezece, iar patru ori trei fac tot doisprezece.",
+     "ask": "Dacă trei ori șase fac optsprezece, cât fac șase ori trei?",
+     "options": [
+      "18",
+      "9",
+      "24"
+     ],
+     "askPic": "6 × 3"
+    }
+   ],
+   "order": {
+    "ask": "Socotește și pune-le în ordine, de la rezultatul cel mai mic la cel mai mare.",
+    "items": [
+     "2 × 2",
+     "3 × 2",
+     "3 × 4",
+     "4 × 5"
+    ]
+   }
+  },
+  {
+   "id": "timp",
+   "age": "7-8",
+   "subject": "matematica",
+   "title": "Ceasul și timpul",
+   "icon": "🕒",
+   "facts": [
+    {
+     "pic": "🕒",
+     "teach": "Acul mic arată ora, iar acul mare arată minutele. Aici este ora trei fix.",
+     "ask": "Cât arată ceasul?",
+     "options": [
+      "8:00",
+      "12:40",
+      "6:00"
+     ],
+     "askPic": "🕗"
+    },
+    {
+     "pic": "60 min = 1 h",
+     "teach": "O oră are șaizeci de minute.",
+     "ask": "Câte minute are o oră?",
+     "options": [
+      "60",
+      "100",
+      "24"
+     ]
+    },
+    {
+     "pic": "30 min",
+     "teach": "O jumătate de oră are treizeci de minute.",
+     "ask": "Desenele încep la ora 5 și țin o jumătate de oră. Când se termină?",
+     "options": [
+      "5:30",
+      "6:00",
+      "5:15"
+     ]
+    },
+    {
+     "pic": "☀️ 🌙 24 h",
+     "teach": "O zi și o noapte au împreună douăzeci și patru de ore.",
+     "ask": "Câte ore au o zi și o noapte împreună?",
+     "options": [
+      "24",
+      "12",
+      "60"
+     ]
+    },
+    {
+     "pic": "📅 7",
+     "teach": "O săptămână are șapte zile.",
+     "ask": "Câte zile sunt în două săptămâni?",
+     "options": [
+      "14",
+      "7",
+      "10"
+     ]
+    },
+    {
+     "pic": "📅 12",
+     "teach": "Un an are douăsprezece luni. Prima este ianuarie, ultima este decembrie.",
+     "ask": "Câte luni are un an?",
+     "options": [
+      "12",
+      "10",
+      "7"
+     ]
+    }
+   ],
+   "order": {
+    "ask": "Pune zilele în ordine, începând cu luni.",
+    "items": [
+     "luni",
+     "marți",
+     "miercuri",
+     "joi",
+     "vineri"
+    ]
+   }
+  },
+  {
+   "id": "en-animale",
+   "age": "3-4",
+   "subject": "engleza",
+   "title": "Animale în engleză",
+   "icon": "🐱",
+   "words": [
+    {
+     "pic": "🐱",
+     "en": "cat",
+     "ro": "pisică"
+    },
+    {
+     "pic": "🐶",
+     "en": "dog",
+     "ro": "câine"
+    },
+    {
+     "pic": "🐮",
+     "en": "cow",
+     "ro": "vacă"
+    },
+    {
+     "pic": "🐟",
+     "en": "fish",
+     "ro": "pește"
+    },
+    {
+     "pic": "🐦",
+     "en": "bird",
+     "ro": "pasăre"
+    },
+    {
+     "pic": "🐸",
+     "en": "frog",
+     "ro": "broască"
+    }
+   ]
+  },
+  {
+   "id": "en-culori",
+   "age": "3-4",
+   "subject": "engleza",
+   "title": "Culori în engleză",
+   "icon": "💙",
+   "words": [
+    {
+     "pic": "❤️",
+     "en": "red",
+     "ro": "roșu"
+    },
+    {
+     "pic": "💙",
+     "en": "blue",
+     "ro": "albastru"
+    },
+    {
+     "pic": "💛",
+     "en": "yellow",
+     "ro": "galben"
+    },
+    {
+     "pic": "💚",
+     "en": "green",
+     "ro": "verde"
+    },
+    {
+     "pic": "💜",
+     "en": "purple",
+     "ro": "mov"
+    },
+    {
+     "pic": "🖤",
+     "en": "black",
+     "ro": "negru"
+    }
+   ]
+  },
+  {
+   "id": "en-mancare",
+   "age": "5-6",
+   "subject": "engleza",
+   "title": "Mâncarea în engleză",
+   "icon": "🍎",
+   "words": [
+    {
+     "pic": "🍎",
+     "en": "apple",
+     "ro": "măr"
+    },
+    {
+     "pic": "🍞",
+     "en": "bread",
+     "ro": "pâine"
+    },
+    {
+     "pic": "🥛",
+     "en": "milk",
+     "ro": "lapte"
+    },
+    {
+     "pic": "🥚",
+     "en": "egg",
+     "ro": "ou"
+    },
+    {
+     "pic": "🧀",
+     "en": "cheese",
+     "ro": "brânză"
+    },
+    {
+     "pic": "🍌",
+     "en": "banana",
+     "ro": "banană"
+    }
+   ]
+  },
+  {
+   "id": "en-familie",
+   "age": "5-6",
+   "subject": "engleza",
+   "title": "Familia în engleză",
+   "icon": "👪",
+   "words": [
+    {
+     "pic": "👩",
+     "en": "mother",
+     "ro": "mamă"
+    },
+    {
+     "pic": "👨",
+     "en": "father",
+     "ro": "tată"
+    },
+    {
+     "pic": "👶",
+     "en": "baby",
+     "ro": "bebeluș"
+    },
+    {
+     "pic": "👵",
+     "en": "grandmother",
+     "ro": "bunică"
+    },
+    {
+     "pic": "👴",
+     "en": "grandfather",
+     "ro": "bunic"
+    },
+    {
+     "pic": "👧",
+     "en": "girl",
+     "ro": "fată"
+    }
+   ]
+  },
+  {
+   "id": "en-salut",
+   "age": "7-8",
+   "subject": "engleza",
+   "title": "Vorbim politicos",
+   "icon": "👋",
+   "words": [
+    {
+     "pic": "👋",
+     "en": "hello",
+     "ro": "bună"
+    },
+    {
+     "pic": "🌅",
+     "en": "good morning",
+     "ro": "bună dimineața"
+    },
+    {
+     "pic": "🌙",
+     "en": "good night",
+     "ro": "noapte bună"
+    },
+    {
+     "pic": "🙏",
+     "en": "thank you",
+     "ro": "mulțumesc"
+    },
+    {
+     "pic": "🍪",
+     "en": "please",
+     "ro": "te rog"
+    },
+    {
+     "pic": "🚌",
+     "en": "goodbye",
+     "ro": "la revedere"
+    }
+   ],
+   "order": {
+    "ask": "Pune cuvintele în ordine, ca să spui: Numele meu este Lio.",
+    "items": [
+     "My",
+     "name",
+     "is",
+     "Lio."
+    ]
+   }
+  },
+  {
+   "id": "en-scoala",
+   "age": "7-8",
+   "subject": "engleza",
+   "title": "La școală, în engleză",
+   "icon": "🏫",
+   "words": [
+    {
+     "pic": "📖",
+     "en": "book",
+     "ro": "carte"
+    },
+    {
+     "pic": "✏️",
+     "en": "pencil",
+     "ro": "creion"
+    },
+    {
+     "pic": "🏫",
+     "en": "school",
+     "ro": "școală"
+    },
+    {
+     "pic": "🎒",
+     "en": "bag",
+     "ro": "ghiozdan"
+    },
+    {
+     "pic": "⏰",
+     "en": "clock",
+     "ro": "ceas"
+    },
+    {
+     "pic": "🚪",
+     "en": "door",
+     "ro": "ușă"
+    }
+   ],
+   "order": {
+    "ask": "Pune cuvintele în ordine, ca să spui: Am o carte roșie.",
+    "items": [
+     "I",
+     "have",
+     "a",
+     "red",
+     "book."
+    ]
+   }
+  },
+  {
+   "id": "anotimpuri",
+   "age": "3-4",
+   "subject": "geografie",
+   "title": "Anotimpurile",
+   "icon": "🍂",
+   "facts": [
+    {
+     "pic": "⛄",
+     "teach": "Iarna este frig și ninge.",
+     "ask": "Când ninge?",
+     "options": [
+      "⛄ iarna",
+      "🏖️ vara",
+      "🌸 primăvara"
+     ]
+    },
+    {
+     "pic": "🌸",
+     "teach": "Primăvara înfloresc florile.",
+     "ask": "Când înfloresc florile?",
+     "options": [
+      "🌸 primăvara",
+      "⛄ iarna",
+      "🍂 toamna"
+     ]
+    },
+    {
+     "pic": "🏖️",
+     "teach": "Vara este cald și mergem la mare.",
+     "ask": "Când este cel mai cald?",
+     "options": [
+      "🏖️ vara",
+      "⛄ iarna",
+      "🍂 toamna"
+     ]
+    },
+    {
+     "pic": "🍂",
+     "teach": "Toamna cad frunzele din copaci.",
+     "ask": "Când cad frunzele?",
+     "options": [
+      "🍂 toamna",
+      "🌸 primăvara",
+      "🏖️ vara"
+     ]
+    },
+    {
+     "pic": "🌧️",
+     "teach": "Ploaia cade din nori.",
+     "ask": "De unde cade ploaia?",
+     "options": [
+      "☁️ din nori",
+      "🌳 din copac",
+      "🏠 din casă"
+     ]
+    },
+    {
+     "pic": "🌈",
+     "teach": "Curcubeul apare când plouă și strălucește și soarele.",
+     "ask": "Ce apare pe cer după ploaie, când iese soarele?",
+     "options": [
+      "🌈 curcubeu",
+      "⛄ om de zăpadă",
+      "🍂 frunze"
+     ]
+    }
+   ],
+   "sort": {
+    "ask": "Ce purtăm vara și ce purtăm iarna?",
+    "groups": [
+     {
+      "name": "☀️ Vara",
+      "items": [
+       "👕 tricou",
+       "👒 pălărie",
+       "👙 costum de baie"
+      ]
+     },
+     {
+      "name": "❄️ Iarna",
+      "items": [
+       "🧣 fular",
+       "🧤 mănuși",
+       "🧥 palton"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "locuri",
+   "age": "3-4",
+   "subject": "geografie",
+   "title": "Locuri din lume",
+   "icon": "🏔️",
+   "facts": [
+    {
+     "pic": "🏔️",
+     "teach": "Muntele este foarte înalt. Sus, pe vârf, poate fi zăpadă.",
+     "ask": "Ce este foarte înalt?",
+     "options": [
+      "🏔️ munte",
+      "🏖️ plajă",
+      "🌻 floare"
+     ]
+    },
+    {
+     "pic": "🌊",
+     "teach": "Marea este mare și albastră, iar apa ei este sărată.",
+     "ask": "Unde sunt valuri?",
+     "options": [
+      "🌊 la mare",
+      "🌳 în pădure",
+      "🏔️ pe munte"
+     ]
+    },
+    {
+     "pic": "🌳🌳🌳",
+     "teach": "În pădure cresc mulți copaci.",
+     "ask": "Unde cresc mulți copaci?",
+     "options": [
+      "🌳 în pădure",
+      "🌊 la mare",
+      "🏜️ în deșert"
+     ]
+    },
+    {
+     "pic": "🏙️",
+     "teach": "În oraș sunt multe clădiri și mașini.",
+     "ask": "Unde sunt multe clădiri?",
+     "options": [
+      "🏙️ în oraș",
+      "🌳 în pădure",
+      "🌊 la mare"
+     ]
+    },
+    {
+     "pic": "🏜️",
+     "teach": "În deșert este mult nisip și plouă foarte rar.",
+     "ask": "Unde plouă foarte rar?",
+     "options": [
+      "🏜️ în deșert",
+      "🌳 în pădure",
+      "🌊 la mare"
+     ]
+    },
+    {
+     "pic": "🚜",
+     "teach": "La țară, tractorul lucrează pe câmp.",
+     "ask": "Cine lucrează pe câmp?",
+     "options": [
+      "🚜 tractor",
+      "🚢 vapor",
+      "🚀 rachetă"
+     ]
+    }
+   ],
+   "sort": {
+    "ask": "Ce găsim la mare și ce găsim la munte?",
+    "groups": [
+     {
+      "name": "🌊 La mare",
+      "items": [
+       "🐚 scoică",
+       "🐬 delfin",
+       "🚢 vapor"
+      ]
+     },
+     {
+      "name": "🏔️ La munte",
+      "items": [
+       "🐻 urs",
+       "🌲 brad",
+       "🎿 schiuri"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "romania",
+   "age": "5-6",
+   "subject": "geografie",
+   "title": "România",
+   "icon": "🏞️",
+   "facts": [
+    {
+     "pic": "@ro",
+     "teach": "Steagul României are trei culori: albastru, galben și roșu.",
+     "ask": "Care este steagul României?",
+     "options": [
+      "@ro România",
+      "@fr Franța",
+      "@it Italia"
+     ]
+    },
+    {
+     "pic": "🗺️",
+     "teach": "România este o țară din Europa.",
+     "ask": "Pe ce continent se află România?",
+     "options": [
+      "Europa",
+      "Africa",
+      "Asia"
+     ]
+    },
+    {
+     "pic": "🏙️",
+     "teach": "Capitala României este București.",
+     "ask": "Care este capitala României?",
+     "options": [
+      "București",
+      "Brașov",
+      "Constanța"
+     ]
+    },
+    {
+     "pic": "🏔️",
+     "teach": "Munții din România se numesc Munții Carpați. Acolo trăiesc urși.",
+     "ask": "Cum se numesc munții din România?",
+     "options": [
+      "Carpați",
+      "Alpi",
+      "Himalaya"
+     ]
+    },
+    {
+     "pic": "🌊",
+     "teach": "România are ieșire la Marea Neagră.",
+     "ask": "La ce mare mergem în România?",
+     "options": [
+      "Marea Neagră",
+      "Marea Roșie",
+      "Marea Nordului"
+     ]
+    },
+    {
+     "pic": "🏞️",
+     "teach": "Dunărea este un fluviu, adică o apă curgătoare foarte mare. Ea se varsă în Marea Neagră.",
+     "ask": "Cum se numește fluviul care se varsă în Marea Neagră?",
+     "options": [
+      "Dunărea",
+      "Nilul",
+      "Amazonul"
+     ]
+    }
+   ],
+   "order": {
+    "ask": "Pune culorile steagului României în ordine, de la stânga la dreapta.",
+    "items": [
+     "💙 albastru",
+     "💛 galben",
+     "❤️ roșu"
+    ]
+   }
+  },
+  {
+   "id": "pamant",
+   "age": "5-6",
+   "subject": "geografie",
+   "title": "Planeta Pământ",
+   "icon": "🌍",
+   "facts": [
+    {
+     "pic": "🌍",
+     "teach": "Noi trăim pe planeta Pământ. Pământul este rotund, ca o minge.",
+     "ask": "Cu ce seamănă Pământul?",
+     "options": [
+      "⚽ minge",
+      "📦 cutie",
+      "🍕 pizza"
+     ]
+    },
+    {
+     "pic": "🌍 ☀️",
+     "teach": "Pământul se rotește în jurul Soarelui.",
+     "ask": "În jurul cui se rotește Pământul?",
+     "options": [
+      "☀️ Soare",
+      "🌙 Lună",
+      "✈️ avion"
+     ]
+    },
+    {
+     "pic": "🌙 🌍",
+     "teach": "Luna se rotește în jurul Pământului.",
+     "ask": "Cine se rotește în jurul Pământului?",
+     "options": [
+      "🌙 Luna",
+      "☀️ Soarele"
+     ]
+    },
+    {
+     "pic": "🌊",
+     "teach": "Pe Pământ este mai multă apă decât uscat.",
+     "ask": "Ce este mai mult pe Pământ?",
+     "options": [
+      "🌊 apă",
+      "🏜️ uscat"
+     ]
+    },
+    {
+     "pic": "🐧 ❄️",
+     "teach": "La Polul Sud este foarte frig. Acolo, pe gheață, trăiesc pinguini.",
+     "ask": "Cine trăiește pe gheață, la Polul Sud?",
+     "options": [
+      "🐧 pinguin",
+      "🐪 cămilă",
+      "🐘 elefant"
+     ]
+    },
+    {
+     "pic": "🗺️",
+     "teach": "Harta ne arată unde sunt locurile și cum ajungem la ele.",
+     "ask": "Ce ne ajută să găsim drumul?",
+     "options": [
+      "🗺️ hartă",
+      "🍎 măr",
+      "🎈 balon"
+     ]
+    }
+   ],
+   "sort": {
+    "ask": "Ce găsim unde este frig și ce găsim unde este cald?",
+    "groups": [
+     {
+      "name": "❄️ Frig",
+      "items": [
+       "🐧 pinguin",
+       "⛄ om de zăpadă",
+       "⛸️ patine"
+      ]
+     },
+     {
+      "name": "☀️ Cald",
+      "items": [
+       "🐪 cămilă",
+       "🌵 cactus",
+       "🌴 palmier"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "continente",
+   "age": "7-8",
+   "subject": "geografie",
+   "title": "Continente și oceane",
+   "icon": "🌏",
+   "facts": [
+    {
+     "pic": "🌍 🌎 🌏",
+     "teach": "La școală învățăm că Pământul are șapte continente: Europa, Asia, Africa, America de Nord, America de Sud, Oceania și Antarctica.",
+     "ask": "Care dintre acestea este un continent?",
+     "options": [
+      "Africa",
+      "Atlantic",
+      "București"
+     ]
+    },
+    {
+     "pic": "🌏 Asia",
+     "teach": "Asia este cel mai mare continent.",
+     "ask": "Care este cel mai mare continent?",
+     "options": [
+      "Asia",
+      "Europa",
+      "Antarctica"
+     ]
+    },
+    {
+     "pic": "🌊 Pacific",
+     "teach": "Oceanul Pacific este cel mai mare ocean.",
+     "ask": "Care este cel mai mare ocean?",
+     "options": [
+      "Pacific",
+      "Atlantic",
+      "Arctic"
+     ]
+    },
+    {
+     "pic": "❄️ Antarctica",
+     "teach": "Antarctica este acoperită aproape toată de gheață. Este cel mai rece continent.",
+     "ask": "Care este cel mai rece continent?",
+     "options": [
+      "Antarctica",
+      "Africa",
+      "Europa"
+     ]
+    },
+    {
+     "pic": "🏜️ Sahara",
+     "teach": "Sahara, din Africa, este cel mai mare deșert fierbinte din lume.",
+     "ask": "Pe ce continent este deșertul Sahara?",
+     "options": [
+      "Africa",
+      "Asia",
+      "Europa"
+     ]
+    },
+    {
+     "pic": "🧭 N",
+     "teach": "Busola are un ac care arată mereu spre nord.",
+     "ask": "Spre ce punct cardinal arată acul busolei?",
+     "options": [
+      "nord",
+      "est",
+      "vest"
+     ]
+    }
+   ],
+   "sort": {
+    "ask": "Care sunt continente și care sunt oceane?",
+    "groups": [
+     {
+      "name": "🏞️ Continente",
+      "items": [
+       "Europa",
+       "Asia",
+       "Africa"
+      ]
+     },
+     {
+      "name": "🌊 Oceane",
+      "items": [
+       "Pacific",
+       "Atlantic",
+       "Indian"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "capitale",
+   "age": "7-8",
+   "subject": "geografie",
+   "title": "Țări și capitale",
+   "icon": "🗼",
+   "facts": [
+    {
+     "pic": "@fr",
+     "teach": "Capitala Franței este Paris. Acolo este Turnul Eiffel.",
+     "ask": "Care este capitala Franței?",
+     "options": [
+      "Paris",
+      "Roma",
+      "Berlin"
+     ],
+     "askPic": "@fr"
+    },
+    {
+     "pic": "@it",
+     "teach": "Capitala Italiei este Roma. Italia are formă de cizmă.",
+     "ask": "Care este capitala Italiei?",
+     "options": [
+      "Roma",
+      "Madrid",
+      "Paris"
+     ],
+     "askPic": "@it"
+    },
+    {
+     "pic": "@de",
+     "teach": "Capitala Germaniei este Berlin.",
+     "ask": "Care este capitala Germaniei?",
+     "options": [
+      "Berlin",
+      "Londra",
+      "Roma"
+     ],
+     "askPic": "@de"
+    },
+    {
+     "pic": "@hu",
+     "teach": "Capitala Ungariei este Budapesta. Orașul este așezat pe Dunăre.",
+     "ask": "Care este capitala Ungariei?",
+     "options": [
+      "Budapesta",
+      "București",
+      "Berlin"
+     ],
+     "askPic": "@hu"
+    },
+    {
+     "pic": "@bg",
+     "teach": "Capitala Bulgariei este Sofia. Bulgaria este vecina de la sud a României.",
+     "ask": "Ce țară este la sud de România?",
+     "options": [
+      "Bulgaria",
+      "Franța",
+      "Italia"
+     ]
+    },
+    {
+     "pic": "@ua",
+     "teach": "Capitala Ucrainei este Kiev. Ucraina este vecina României.",
+     "ask": "Ce țară este vecină cu România?",
+     "options": [
+      "Ucraina",
+      "Germania",
+      "Franța"
+     ]
+    }
+   ],
+   "sort": {
+    "ask": "Care sunt țări și care sunt capitale?",
+    "groups": [
+     {
+      "name": "🗺️ Țări",
+      "items": [
+       "Franța",
+       "Italia",
+       "Ungaria"
+      ]
+     },
+     {
+      "name": "🏙️ Capitale",
+      "items": [
+       "Paris",
+       "Roma",
+       "Budapesta"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "simturi",
+   "age": "3-4",
+   "subject": "biologie",
+   "title": "Corpul meu",
+   "icon": "👀",
+   "facts": [
+    {
+     "pic": "👀",
+     "teach": "Cu ochii vedem.",
+     "ask": "Cu ce vedem?",
+     "options": [
+      "👀 ochi",
+      "👂 ureche",
+      "👃 nas"
+     ]
+    },
+    {
+     "pic": "👂",
+     "teach": "Cu urechile auzim.",
+     "ask": "Cu ce auzim?",
+     "options": [
+      "👂 ureche",
+      "👅 limbă",
+      "👀 ochi"
+     ]
+    },
+    {
+     "pic": "👃",
+     "teach": "Cu nasul mirosim florile.",
+     "ask": "Cu ce mirosim?",
+     "options": [
+      "👃 nas",
+      "👂 ureche",
+      "✋ mână"
+     ]
+    },
+    {
+     "pic": "👅",
+     "teach": "Cu limba simțim gustul mâncării.",
+     "ask": "Cu ce simțim gustul?",
+     "options": [
+      "👅 limbă",
+      "👀 ochi",
+      "👂 ureche"
+     ]
+    },
+    {
+     "pic": "✋",
+     "teach": "Cu mâinile pipăim și ținem lucrurile.",
+     "ask": "Cu ce ținem mingea?",
+     "options": [
+      "✋ mână",
+      "👃 nas",
+      "👂 ureche"
+     ]
+    },
+    {
+     "pic": "💧",
+     "teach": "Ne spălăm pe mâini cu apă și săpun înainte de masă.",
+     "ask": "Când ne spălăm pe mâini?",
+     "options": [
+      "🍴 înainte de masă",
+      "🌙 când dormim"
+     ]
+    }
+   ],
+   "sort": {
+    "ask": "Ce mâncăm des, ca să creștem mari, și ce mâncăm doar uneori?",
+    "groups": [
+     {
+      "name": "💪 Des",
+      "items": [
+       "🍎 măr",
+       "🥕 morcov",
+       "🍅 roșie"
+      ]
+     },
+     {
+      "name": "🎂 Uneori",
+      "items": [
+       "🍭 acadea",
+       "🍫 ciocolată",
+       "🍩 gogoașă"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ferma",
+   "age": "3-4",
+   "subject": "biologie",
+   "title": "Prietenii animale",
+   "icon": "🐮",
+   "facts": [
+    {
+     "pic": "🐮 🥛",
+     "teach": "Vaca ne dă lapte.",
+     "ask": "Cine ne dă lapte?",
+     "options": [
+      "🐮 vaca",
+      "🐔 găina",
+      "🐝 albina"
+     ]
+    },
+    {
+     "pic": "🐔 🥚",
+     "teach": "Găina face ouă.",
+     "ask": "Cine face ouă?",
+     "options": [
+      "🐔 găina",
+      "🐮 vaca",
+      "🐑 oaia"
+     ]
+    },
+    {
+     "pic": "🐝 🍯",
+     "teach": "Albina face miere.",
+     "ask": "Cine face miere?",
+     "options": [
+      "🐝 albina",
+      "🐔 găina",
+      "🐸 broasca"
+     ]
+    },
+    {
+     "pic": "🐑 🧶",
+     "teach": "Oaia ne dă lână, iar din lână facem căciuli.",
+     "ask": "Cine ne dă lână?",
+     "options": [
+      "🐑 oaia",
+      "🐟 peștele",
+      "🐝 albina"
+     ]
+    },
+    {
+     "pic": "🐟",
+     "teach": "Peștele trăiește în apă și înoată.",
+     "ask": "Cine trăiește în apă?",
+     "options": [
+      "🐟 peștele",
+      "🐱 pisica",
+      "🐔 găina"
+     ]
+    },
+    {
+     "pic": "🐦",
+     "teach": "Pasărea are aripi și zboară.",
+     "ask": "Cine zboară pe cer?",
+     "options": [
+      "🐦 pasărea",
+      "🐮 vaca",
+      "🐟 peștele"
+     ]
+    }
+   ],
+   "sort": {
+    "ask": "Cine trăiește în apă și cine trăiește pe uscat?",
+    "groups": [
+     {
+      "name": "🌊 În apă",
+      "items": [
+       "🐟 pește",
+       "🐳 balenă",
+       "🐙 caracatiță"
+      ]
+     },
+     {
+      "name": "🌳 Pe uscat",
+      "items": [
+       "🐴 cal",
+       "🐘 elefant",
+       "🐰 iepure"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "plante",
+   "age": "5-6",
+   "subject": "biologie",
+   "title": "Cum cresc plantele",
+   "icon": "🌱",
+   "facts": [
+    {
+     "pic": "🌱",
+     "teach": "Dintr-o sămânță mică iese o plantă mică. Apoi planta crește.",
+     "ask": "Din ce crește o plantă?",
+     "options": [
+      "🌰 sămânță",
+      "🔑 cheie",
+      "⚽ minge"
+     ]
+    },
+    {
+     "pic": "💧 ☀️",
+     "teach": "Plantele au nevoie de apă și de lumină ca să crească.",
+     "ask": "De ce are nevoie planta ca să crească?",
+     "options": [
+      "💧 apă",
+      "🍫 ciocolată",
+      "🎈 balon"
+     ]
+    },
+    {
+     "pic": "🌳",
+     "teach": "Rădăcina stă în pământ și bea apă pentru plantă.",
+     "ask": "Cine bea apa din pământ?",
+     "options": [
+      "rădăcina",
+      "floarea",
+      "frunza"
+     ]
+    },
+    {
+     "pic": "🌸 🍎",
+     "teach": "Din floarea mărului se face un măr.",
+     "ask": "Din ce se face mărul?",
+     "options": [
+      "🌸 floare",
+      "🍂 frunză uscată",
+      "🌧️ nor"
+     ]
+    },
+    {
+     "pic": "🐝 🌻",
+     "teach": "Albina duce polen de la o floare la alta și ajută florile să facă fructe.",
+     "ask": "Cine ajută florile să facă fructe?",
+     "options": [
+      "🐝 albina",
+      "🐟 peștele",
+      "🐱 pisica"
+     ]
+    },
+    {
+     "pic": "🌳 🌬️",
+     "teach": "Frunzele copacilor fac oxigen. Noi avem nevoie de el ca să respirăm.",
+     "ask": "Cine face oxigen pentru noi?",
+     "options": [
+      "🌳 copacii",
+      "🚗 mașinile",
+      "🏠 casele"
+     ]
+    }
+   ],
+   "sort": {
+    "ask": "Ce este plantă și ce este animal?",
+    "groups": [
+     {
+      "name": "🌱 Plantă",
+      "items": [
+       "🌳 copac",
+       "🌻 floarea-soarelui",
+       "🌵 cactus"
+      ]
+     },
+     {
+      "name": "🐾 Animal",
+      "items": [
+       "🐸 broască",
+       "🦋 fluture",
+       "🐢 țestoasă"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "hrana",
+   "age": "5-6",
+   "subject": "biologie",
+   "title": "Ce mănâncă animalele?",
+   "icon": "🥕",
+   "facts": [
+    {
+     "pic": "🐰 🌿",
+     "teach": "Iepurele mănâncă plante. Este ierbivor.",
+     "ask": "Ce mănâncă iepurele?",
+     "options": [
+      "🌿 iarbă",
+      "🍖 carne",
+      "🐟 pește"
+     ]
+    },
+    {
+     "pic": "🦁 🍖",
+     "teach": "Leul mănâncă carne. Este carnivor.",
+     "ask": "Cine mănâncă doar carne?",
+     "options": [
+      "🦁 leul",
+      "🐰 iepurele",
+      "🐮 vaca"
+     ]
+    },
+    {
+     "pic": "🐻",
+     "teach": "Ursul mănâncă și fructe, și pește, și miere. Este omnivor.",
+     "ask": "Cine mănâncă și plante, și carne?",
+     "options": [
+      "🐻 ursul",
+      "🐰 iepurele",
+      "🐮 vaca"
+     ]
+    },
+    {
+     "pic": "🐿️ 🌰",
+     "teach": "Veverița strânge ghinde și nuci pentru iarnă.",
+     "ask": "Ce strânge veverița pentru iarnă?",
+     "options": [
+      "🌰 ghinde",
+      "🍕 pizza",
+      "🐟 pești"
+     ]
+    },
+    {
+     "pic": "🦉 🌙",
+     "teach": "Bufnița doarme ziua și vânează noaptea.",
+     "ask": "Când vânează bufnița?",
+     "options": [
+      "🌙 noaptea",
+      "☀️ ziua"
+     ]
+    },
+    {
+     "pic": "🐛 🦋",
+     "teach": "Omida mănâncă multe frunze, apoi se transformă în fluture.",
+     "ask": "În ce se transformă omida?",
+     "options": [
+      "🦋 fluture",
+      "🐸 broască",
+      "🐦 pasăre"
+     ]
+    }
+   ],
+   "order": {
+    "ask": "Cum apare un fluture? Pune totul în ordine, începând cu oul.",
+    "items": [
+     "🥚 ou",
+     "🐛 omidă",
+     "🍂 cocon",
+     "🦋 fluture"
+    ]
+   }
+  },
+  {
+   "id": "corp",
+   "age": "7-8",
+   "subject": "biologie",
+   "title": "Corpul uman",
+   "icon": "💪",
+   "facts": [
+    {
+     "pic": "❤️",
+     "teach": "Inima este un mușchi. Ea pompează sângele prin tot corpul.",
+     "ask": "Ce face inima?",
+     "options": [
+      "pompează sângele",
+      "digeră mâncarea",
+      "aude sunetele"
+     ]
+    },
+    {
+     "pic": "💨",
+     "teach": "Cu plămânii respirăm. Ei iau oxigen din aer.",
+     "ask": "Cu ce respirăm?",
+     "options": [
+      "cu plămânii",
+      "cu stomacul",
+      "cu oasele"
+     ]
+    },
+    {
+     "pic": "💭",
+     "teach": "Creierul conduce corpul: gândește, simte și ține minte.",
+     "ask": "Ce organ ne ajută să ținem minte?",
+     "options": [
+      "creierul",
+      "inima",
+      "stomacul"
+     ]
+    },
+    {
+     "pic": "💀",
+     "teach": "Scheletul ne susține corpul. Un adult are cam două sute șase oase.",
+     "ask": "Ce ne susține corpul?",
+     "options": [
+      "scheletul",
+      "părul",
+      "unghiile"
+     ]
+    },
+    {
+     "pic": "🍎 ➡️",
+     "teach": "Mâncarea ajunge în stomac, unde începe să fie transformată în bucățele tot mai mici.",
+     "ask": "Unde ajunge mâncarea după ce o înghițim?",
+     "options": [
+      "în stomac",
+      "în plămâni",
+      "în creier"
+     ]
+    },
+    {
+     "pic": "✋",
+     "teach": "Pielea ne acoperă și ne apără. Este cel mai mare organ al corpului.",
+     "ask": "Care este cel mai mare organ al corpului?",
+     "options": [
+      "pielea",
+      "nasul",
+      "inima"
+     ]
+    }
+   ],
+   "sort": {
+    "ask": "Care sunt în interiorul corpului și care se văd din afară?",
+    "groups": [
+     {
+      "name": "🔍 În interior",
+      "items": [
+       "inimă",
+       "plămâni",
+       "stomac"
+      ]
+     },
+     {
+      "name": "👀 Se văd",
+      "items": [
+       "ochi",
+       "urechi",
+       "nas"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "grupe",
+   "age": "7-8",
+   "subject": "biologie",
+   "title": "Lumea animalelor",
+   "icon": "🐾",
+   "facts": [
+    {
+     "pic": "🐶 🥛",
+     "teach": "Mamiferele își hrănesc puii cu lapte. Câinele, vaca și omul sunt mamifere.",
+     "ask": "Care animal este mamifer?",
+     "options": [
+      "🐶 câine",
+      "🐔 găină",
+      "🐟 pește"
+     ]
+    },
+    {
+     "pic": "🐳",
+     "teach": "Balena trăiește în apă, dar nu este pește. Este mamifer și iese la suprafață să respire.",
+     "ask": "Ce este balena?",
+     "options": [
+      "mamifer",
+      "pește",
+      "insectă"
+     ]
+    },
+    {
+     "pic": "🐦",
+     "teach": "Păsările au pene și fac ouă. Unele, ca pinguinul, nu pot zbura.",
+     "ask": "Ce au toate păsările?",
+     "options": [
+      "pene",
+      "blană",
+      "solzi"
+     ]
+    },
+    {
+     "pic": "🐟",
+     "teach": "Peștii respiră sub apă cu ajutorul branhiilor.",
+     "ask": "Cu ce respiră peștii?",
+     "options": [
+      "cu branhii",
+      "cu pene",
+      "cu aripi"
+     ]
+    },
+    {
+     "pic": "🐜",
+     "teach": "Insectele au șase picioare. Furnica și albina sunt insecte.",
+     "ask": "Câte picioare are o insectă?",
+     "options": [
+      "6",
+      "8",
+      "4"
+     ]
+    },
+    {
+     "pic": "🕷️",
+     "teach": "Păianjenul are opt picioare, așa că nu este insectă.",
+     "ask": "De ce nu este păianjenul o insectă?",
+     "options": [
+      "are 8 picioare",
+      "este mic",
+      "este negru"
+     ]
+    }
+   ],
+   "sort": {
+    "ask": "Care sunt mamifere și care sunt păsări?",
+    "groups": [
+     {
+      "name": "🥛 Mamifere",
+      "items": [
+       "🐬 delfin",
+       "🐶 câine",
+       "🐴 cal"
+      ]
+     },
+     {
+      "name": "🐦 Păsări",
+      "items": [
+       "🐧 pinguin",
+       "🦉 bufniță",
+       "🐔 găină"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "replici": {
+  "vesel": {
+   "meniu-invata": "Ce învățăm astăzi? Alege o lecție și hai să descoperim ceva nou!",
+   "en-asculta": "Ascultă și alege imaginea.",
+   "en-alege": "Cum se spune în engleză?",
+   "en-spune": "În engleză se spune așa."
+  }
+ }
+}

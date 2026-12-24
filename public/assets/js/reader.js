@@ -154,7 +154,7 @@
     var box = el("div", "reader-error");
     box.appendChild(el("p", null, message));
     var back = el("a", "pill", "Înapoi la povești");
-    back.href = "./";
+    back.href = "povesti/";
     box.appendChild(back);
     book.appendChild(box);
     document.querySelector(".reader-controls").hidden = true;
@@ -252,7 +252,7 @@
         render();
       });
       var more = el("a", "pill pill-alt", "Alte povești");
-      more.href = "./";
+      more.href = "povesti/";
       // în modul de culcare: încă o poveste de seară, pornită direct (legătura apare doar dacă există una)
       var night = el("a", "pill pill-night", "🌙 Încă o poveste de seară");
       night.hidden = true;
@@ -406,6 +406,7 @@
     prevBtn.disabled = index === 0;
     nextBtn.disabled = index === sheets.length - 1;
     if (index > 0) Iamlio.writeSetting(RESUME_KEY, index < sheets.length - 1 ? String(index) : "0");
+    if (index === sheets.length - 1) Iamlio.saveStars("poveste-" + storyId, 1); // o poveste ascultată = o stea
     clearSpoken();
     preloadNext();
   }

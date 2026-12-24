@@ -183,6 +183,37 @@ window.Iamlio = (function () {
     return value > 0 ? value : 0;
   }
 
+  // ---------- stelele și abțibildurile (povești, jocuri, lecții; doar pe dispozitiv) ----------
+
+  var STARS_KEY = "iamlio-stele";
+  var STICKERS = [[3, "🎈", "balon"], [6, "🐞", "buburuză"], [10, "🌈", "curcubeu"], [15, "🐬", "delfin"], [20, "🚂", "trenuleț"],
+    [26, "🦋", "fluture"], [32, "🎨", "paletă de pictor"], [39, "🐼", "panda"], [46, "🎸", "chitară"], [54, "🐙", "caracatiță"],
+    [62, "🏰", "castel"], [71, "🦄", "unicorn"], [80, "🚀", "rachetă"], [90, "🌍", "Pământul"], [100, "👑", "coroană"], [112, "🏆", "cupă"]]
+    .map(function (s) { return { stars: s[0], emoji: s[1], name: s[2] }; });
+
+  function readStars() {
+    try {
+      var all = JSON.parse(readSetting(STARS_KEY, "{}"));
+      return all && typeof all === "object" && !Array.isArray(all) ? all : {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function starsFor(id) { return Math.max(0, Math.min(3, Number(readStars()[id]) || 0)); }
+
+  // Se păstrează cel mai bun rezultat: repetarea nu poate decât să ajute.
+  function saveStars(id, count) {
+    var all = readStars();
+    if (count <= starsFor(id)) return;
+    all[id] = count;
+    writeSetting(STARS_KEY, JSON.stringify(all));
+  }
+
+  function totalStars() {
+    return Object.keys(readStars()).reduce(function (sum, id) { return sum + starsFor(id); }, 0);
+  }
+
   // Buton de favorit (inimioară) care rămâne sincronizat cu lista salvată.
   function favoriteButton(id, title, onChange) {
     var button = document.createElement("button");
@@ -213,7 +244,8 @@ window.Iamlio = (function () {
   function reportVisit() {
     var body = document.body;
     if (!body || body.classList.contains("admin") || !window.fetch) return;
-    var page = body.classList.contains("home") ? "acasa" : body.classList.contains("reader") ? "poveste" : "altele";
+    var page = body.classList.contains("home") ? "acasa" : body.classList.contains("reader") ? "poveste" :
+      body.dataset.pagina || "altele";
     // răspunsul se citește până la capăt, ca cererea să se încheie (altfel browserul o poate ține deschisă)
     fetch("api/vizita.php?pagina=" + page, { method: "POST" }).then(function (r) { return r.text(); }).catch(function () {});
   }
@@ -269,6 +301,10 @@ window.Iamlio = (function () {
     isFavorite: isFavorite,
     toggleFavorite: toggleFavorite,
     favoriteButton: favoriteButton,
-    savedPage: savedPage
+    savedPage: savedPage,
+    STICKERS: STICKERS,
+    starsFor: starsFor,
+    saveStars: saveStars,
+    totalStars: totalStars
   };
 })();

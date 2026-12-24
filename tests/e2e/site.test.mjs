@@ -132,7 +132,7 @@ const settle = (p, label) => p.waitForFunction((l) => document.querySelector(".s
 
 test("biblioteca afișează poveștile cu titlu și contor", async () => {
   const p = await page();
-  await p.goto(`${BASE}/`);
+  await p.goto(`${BASE}/povesti/`);
   await p.waitForSelector(".story-card");
   const card = p.locator(".story-card", { has: p.locator("h3", { hasText: STORY.title }) });
   assert.equal(await card.count(), 1);
@@ -218,7 +218,7 @@ test("contorul: o citire pe vizitator, apoi afișat în bibliotecă și în pove
   assert.equal(await status(`${BASE}/api/citiri.php?id=nu-exista`, "POST"), 404);
   assert.equal(await status(`${BASE}/api/citiri.php?id=../etc`, "POST"), 404);
   assert.equal(await status(`${BASE}/api/citiri.php`, "DELETE"), 405);
-  await p.goto(`${BASE}/`);
+  await p.goto(`${BASE}/povesti/`);
   await p.waitForSelector(".story-reads");
   const card = p.locator(".story-card", { has: p.locator("h3", { hasText: STORY.title }) });
   assert.equal(await card.locator(".story-reads").textContent(), "Citită o dată");
@@ -230,7 +230,7 @@ test("biblioteca apare chiar dacă contorul de citiri nu răspunde, iar contorul
   const held = new Promise((resolve) => { release = resolve; });
   await p.route("**/api/citiri.php*", async (route) => { await held; await route.continue().catch(() => {}); });
   try {
-    await p.goto(`${BASE}/`);
+    await p.goto(`${BASE}/povesti/`);
     await p.waitForSelector(".story-card", { timeout: 5000 });
     assert.equal(await p.locator(".story-reads").count(), 0, "fără contor cât timp nu a răspuns");
   } finally {
@@ -247,14 +247,14 @@ test("biblioteca: dacă lista poveștilor nu vine, o cere din nou o dată", asyn
     attempts += 1;
     return attempts === 1 ? route.abort() : route.continue();
   });
-  await p.goto(`${BASE}/`);
+  await p.goto(`${BASE}/povesti/`);
   await p.waitForSelector(".story-card");
   assert.equal(attempts, 2);
 });
 
 test("fără zoom la dublă atingere (mărirea cu două degete rămâne)", async () => {
   const p = await page();
-  for (const url of [`${BASE}/`, STORY_URL]) {
+  for (const url of [`${BASE}/`, `${BASE}/povesti/`, STORY_URL]) {
     await p.goto(url);
     const values = await p.evaluate(() => [document.documentElement, document.body, document.querySelector("button")]
       .map((node) => getComputedStyle(node).touchAction));
@@ -290,7 +290,7 @@ for (const [name, viewport] of [["telefon", [375, 667]], ["telefon culcat", [844
   test(`ecran ${name}: fără derulare laterală, textul încape pe fiecare pagină a fiecărei povești`, async () => {
     // mișcare redusă doar ca testul să fie rapid; așezarea paginii e aceeași
     const p = await page({ viewport: { width: viewport[0], height: viewport[1] }, reducedMotion: "reduce" });
-    for (const url of [`${BASE}/`, STORY_URL, `${BASE}/confidentialitate.html`]) {
+    for (const url of [`${BASE}/`, `${BASE}/povesti/`, STORY_URL, `${BASE}/confidentialitate.html`]) {
       await p.goto(url);
       await p.waitForTimeout(300);
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, url);
@@ -337,7 +337,7 @@ for (const [name, viewport] of [["telefon", [390, 844]], ["telefon mic", [360, 6
 }
 
 test("securitate: fiecare pagină are politica de conținut (doar fișiere proprii, fără scripturi din pagină)", async () => {
-  for (const url of ["", "poveste.html", "confidentialitate.html", "despre.html", "admin.html", `p/${STORY.id}.html`]) {
+  for (const url of ["", "povesti/", "jocuri/", "invata/", "poveste.html", "confidentialitate.html", "despre.html", "admin.html", `p/${STORY.id}.html`]) {
     const html = await (await fetch(`${BASE}/${url}`)).text();
     const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/);
     assert.ok(csp, `${url || "/"}: lipsește politica`);
@@ -434,7 +434,7 @@ test("nicio pagină nu încarcă nimic de la alte site-uri (fonturi, reclame, ur
   const p = await page();
   const external = [];
   p.on("request", (r) => { if (!r.url().startsWith(BASE) && !r.url().startsWith("data:")) external.push(r.url()); });
-  for (const url of [`${BASE}/`, STORY_URL, `${BASE}/confidentialitate.html`]) {
+  for (const url of [`${BASE}/`, `${BASE}/povesti/`, STORY_URL, `${BASE}/confidentialitate.html`]) {
     await p.goto(url);
     await p.waitForLoadState("networkidle");
   }
@@ -459,7 +459,7 @@ test("pagini pe categorii: statice, cu poveștile categoriei, legate din pagina 
   const sitemap = await (await fetch(`${BASE}/sitemap.xml`)).text();
   assert.ok(sitemap.includes(`<loc>https://iamlio.ro/${slug}.html</loc>`));
   const p = await page({ javaScriptEnabled: false });
-  await p.goto(`${BASE}/`);
+  await p.goto(`${BASE}/povesti/`);
   assert.ok(await p.isVisible(`.story-index a[href="${slug}.html"]`), "legată din pagina principală");
   await p.goto(`${BASE}/p/${STORY.id}.html`);
   assert.ok(await p.isVisible(`.facts a[href="../${slug}.html"]`), "legată din pagina poveștii");
@@ -478,7 +478,7 @@ test("pagina principală nu sare la încărcare (fonturi, listă și contor care
   for (const [pattern, ms] of [["**/*.woff2", 1500], ["**/stories/index.json", 800], ["**/api/citiri.php*", 1200]]) {
     await p.route(pattern, async (route) => { await new Promise((r) => setTimeout(r, ms)); await route.continue(); });
   }
-  await p.goto(`${BASE}/`);
+  await p.goto(`${BASE}/povesti/`);
   await p.waitForSelector(".story-reads");
   await p.waitForTimeout(800);
   const cls = await p.evaluate(() => window.__cls);
@@ -534,14 +534,18 @@ test("Google și AI: sitemap cu paginile poveștilor și copertele lor, robots.t
   assert.ok(full.includes(`## ${STORY.title}`));
 
   const p = await page({ javaScriptEnabled: false });
-  await p.goto(`${BASE}/`);
+  await p.goto(`${BASE}/povesti/`);
   assert.ok(await p.isVisible(`.story-index a[href="p/${STORY.id}.html"]`), "legăturile se văd și fără JavaScript");
   // cardurile sunt deja în pagină (nu sar când pornește JavaScript-ul), cu prima copertă descărcată imediat
   assert.ok(await p.locator(".story-card").count() >= 1, "cardurile sunt scrise direct în pagină");
   assert.equal(await p.getAttribute(".story-card img >> nth=0", "fetchpriority"), "high");
   assert.match(await p.getAttribute(".story-card img >> nth=0", "srcset"), /-mic\.webp\?v=\w+ 768w/);
   const data = JSON.parse(await p.textContent('script[type="application/ld+json"]'));
-  assert.ok(data["@graph"].some((x) => x["@type"] === "WebSite"));
+  assert.ok(data["@graph"].some((x) => x["@type"] === "ItemList"));
+  await p.goto(`${BASE}/`);
+  const home = JSON.parse(await p.textContent('script[type="application/ld+json"]'));
+  assert.ok(home["@graph"].some((x) => x["@type"] === "WebSite"));
+  for (const section of ["povesti", "jocuri", "invata"]) assert.ok(sitemap.includes(`<loc>https://iamlio.ro/${section}/</loc>`), section);
   assert.deepEqual(p.errors, []);
 });
 
@@ -655,7 +659,7 @@ const cardTitles = (p) => p.$$eval(".story-card h3", (nodes) => nodes.map((n) =>
 for (const [name, viewport] of [["telefon", [390, 844]], ["telefon mic", [360, 640]], ["tabletă", [1024, 768]]]) {
   test(`pagina principală, ${name}: prima copertă se vede întreagă fără derulare`, async () => {
     const p = await page({ viewport: { width: viewport[0], height: viewport[1] } });
-    await p.goto(`${BASE}/`);
+    await p.goto(`${BASE}/povesti/`);
     await p.waitForSelector(".story-card");
     const cover = await p.evaluate(() => document.querySelector(".story-cover").getBoundingClientRect().toJSON());
     assert.ok(cover.top >= 0 && cover.bottom <= viewport[1], `coperta e între ${cover.top} și ${cover.bottom} px`);
@@ -666,7 +670,7 @@ test("„Lio, alege tu!”: deschide altă poveste decât data trecută, gata de
   const p = await page();
   let previous = "";
   for (let i = 0; i < 6; i++) {
-    await p.goto(`${BASE}/`);
+    await p.goto(`${BASE}/povesti/`);
     await p.waitForSelector("#lio-picks:not([hidden])");
     await p.click("#lio-picks");
     await p.waitForURL(/poveste\.html\?id=/);
@@ -708,7 +712,7 @@ test("„Lio, alege tu!”: dacă browserul blochează sunetul, Lio așteaptă o
 
 test("„Nou” și „Povestea săptămânii”: după data publicării, povestea săptămânii prima", async () => {
   const p = await page({ viewport: { width: 1280, height: 900 } });
-  await p.goto(`${BASE}/`);
+  await p.goto(`${BASE}/povesti/`);
   await p.waitForSelector(".story-card");
   assert.equal((await cardTitles(p))[0], "Ursulețul somnoros", "povestea publicată săptămâna aceasta e prima");
   const first = p.locator(".story-card").first();
@@ -726,7 +730,7 @@ test("„Povestea săptămânii” fără povești noi: una din bibliotecă, ace
     body.stories = body.stories.slice(0, keep).map((s) => ({ ...s, published: "2020-01-01" }));
     await route.fulfill({ json: body });
   });
-  await p.goto(`${BASE}/`);
+  await p.goto(`${BASE}/povesti/`);
   await p.waitForSelector(".story-card");
   assert.equal(await p.locator(".story-new").count(), 0);
   assert.equal(await p.locator(".story-featured").count(), 1);
@@ -747,7 +751,7 @@ test("„Lio, alege tu!” apare doar de la trei povești", async () => {
     body.stories = body.stories.slice(0, 2);
     await route.fulfill({ json: body });
   });
-  await p.goto(`${BASE}/`);
+  await p.goto(`${BASE}/povesti/`);
   await p.waitForSelector(".story-card .fav-btn"); // cardurile refăcute de JavaScript din lista reală
   assert.ok(await p.isHidden("#lio-picks"));
 });
@@ -759,7 +763,7 @@ test("cu o singură poveste nu apare butonul „Filtre”", async () => {
     body.stories = body.stories.slice(0, 1);
     await route.fulfill({ json: body });
   });
-  await p.goto(`${BASE}/`);
+  await p.goto(`${BASE}/povesti/`);
   await p.waitForSelector(".story-card .fav-btn"); // cardurile refăcute de JavaScript din lista reală
   assert.ok(await p.isHidden("#filters-toggle"));
   assert.ok(await p.isHidden("#filters"));
@@ -767,7 +771,7 @@ test("cu o singură poveste nu apare butonul „Filtre”", async () => {
 
 test("filtre: categorie, durată, favorite, păstrate în adresă, cu mesaj când nu se potrivește nimic", async () => {
   const p = await page({ viewport: { width: 1280, height: 900 } });
-  await p.goto(`${BASE}/`);
+  await p.goto(`${BASE}/povesti/`);
   await p.waitForSelector(".story-card");
   assert.equal((await cardTitles(p)).length, 1 + EXTRA.length);
   assert.ok(await p.isHidden("#filters"), "filtrele stau strânse sub butonul „Filtre”");
@@ -798,7 +802,7 @@ test("filtre: categorie, durată, favorite, păstrate în adresă, cu mesaj cân
 
 test("favorite: inimioara de pe card și din poveste, filtrul „Favorite”", async () => {
   const p = await page({ viewport: { width: 1280, height: 900 } });
-  await p.goto(`${BASE}/`);
+  await p.goto(`${BASE}/povesti/`);
   await p.waitForSelector(".story-card");
   await p.click("#filters-toggle");
   await p.click("#favorites-filter");
@@ -813,7 +817,7 @@ test("favorite: inimioara de pe card și din poveste, filtrul „Favorite”", a
   await p.waitForSelector(".reader-bar .fav-btn");
   assert.equal(await p.getAttribute(".reader-bar .fav-btn", "aria-pressed"), "true");
   await p.click(".reader-bar .fav-btn");
-  await p.goto(`${BASE}/?favorite=1`);
+  await p.goto(`${BASE}/povesti/?favorite=1`);
   await p.waitForSelector(".empty-state");
   assert.deepEqual(p.errors, []);
 });
@@ -830,7 +834,7 @@ test("final: fără listă de recomandări, iar „Alte povești” duce în bib
   assert.equal(await p.locator(".is-current a[href*='poveste.html']").count(), 0, "nicio legătură spre alte povești");
   await p.click(".is-current .pill-alt");
   await p.waitForSelector(".story-card");
-  assert.equal(new URL(p.url()).pathname, "/");
+  assert.equal(new URL(p.url()).pathname, "/povesti/");
   assert.deepEqual(p.errors, []);
 });
 
@@ -842,7 +846,7 @@ test("biblioteca arată „Continuă · pagina N” pentru povestea începută",
   await settle(p, "Pagina 1");
   await p.click("#next-btn");
   await settle(p, "Pagina 2");
-  await p.goto(`${BASE}/`);
+  await p.goto(`${BASE}/povesti/`);
   const card = p.locator(".story-card", { hasText: "Ursulețul somnoros" });
   await card.locator(".story-resume").waitFor();
   assert.equal(await card.locator(".story-resume").textContent(), "Continuă · pagina 2");
@@ -942,7 +946,7 @@ test("căutare: apare de la 12 povești, fără diacritice, păstrată în adres
     }
     await route.fulfill({ json: body });
   });
-  await p.goto(`${BASE}/`);
+  await p.goto(`${BASE}/povesti/`);
   await p.waitForSelector(".story-card .fav-btn");
   assert.ok(await p.isVisible("#search"));
   await p.fill("#search", "ursuletul");
@@ -957,14 +961,14 @@ test("căutare: apare de la 12 povești, fără diacritice, păstrată în adres
   assert.equal(await p.inputValue("#search"), "");
 
   const few = await page(); // sub 12 povești căutarea nu apare
-  await few.goto(`${BASE}/`);
+  await few.goto(`${BASE}/povesti/`);
   await few.waitForSelector(".story-card .fav-btn");
   assert.ok(await few.isHidden("#search-box"));
 });
 
 test("povești personalizate: link secret, în afara bibliotecii, previzualizare până la aprobare", async () => {
   const p = await page({ viewport: { width: 1280, height: 900 } });
-  await p.goto(`${BASE}/`);
+  await p.goto(`${BASE}/povesti/`);
   await p.waitForSelector(".story-card");
   assert.ok(!(await cardTitles(p)).includes("Ana și steluța"), "nu apare în bibliotecă");
   // neaprobată: nu există în partea publică, iar serverul nu dă fișierele fără parolă

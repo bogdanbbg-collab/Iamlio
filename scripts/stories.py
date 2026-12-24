@@ -40,6 +40,10 @@ LIO_LINES_FILE = ROOT / "public" / "assets" / "lio-replici.json"
 LIO_AUDIO_DIR = ROOT / "public" / "assets" / "audio"
 GAMES_LINES_FILE = ROOT / "public" / "assets" / "jocuri-replici.json"
 GAMES_AUDIO_DIR = LIO_AUDIO_DIR / "jocuri"
+LESSONS_FILE = ROOT / "public" / "assets" / "invata.json"
+LESSONS_AUDIO_DIR = LIO_AUDIO_DIR / "invata"
+ENGLISH_AUDIO_DIR = LIO_AUDIO_DIR / "engleza"
+ENGLISH_VOICES = {"feminin": "en-GB-SoniaNeural", "masculin": "en-GB-RyanNeural"}  # cuvintele englezești, cu accent corect
 
 # Fiecare poveste primește ambele voci; cititorul alege una.
 VOICES = voce.VOICES
@@ -987,7 +991,7 @@ def write_admin_info(entries, personal, invalid, waiting=()):
 
 def add_asset_versions(site):
     """style.css → style.css?v=<amprentă>: după o actualizare, browserele iau sigur fișierele noi, toate odată."""
-    for page in [*site.glob("*.html"), *site.glob("games/*.html")]:  # games/ are <base href="../">
+    for page in [*site.glob("*.html"), *site.glob("*/index.html")]:  # subpaginile au <base href="../">
         html = page.read_text(encoding="utf-8")
         for asset in sorted((site / "assets").rglob("*")):
             if asset.suffix in (".css", ".js"):
@@ -1211,7 +1215,7 @@ def lio_items():
 
 
 def games_items():
-    """Ce spune Lio în jocuri (/games/): assets/jocuri-replici.json, grupat după ton → {id: text}."""
+    """Ce spune Lio pe prima pagină și în jocuri: assets/jocuri-replici.json, grupat după ton → {id: text}."""
     if not GAMES_LINES_FILE.exists():
         return []
     moods = json.loads(GAMES_LINES_FILE.read_text(encoding="utf-8"))
@@ -1219,10 +1223,75 @@ def games_items():
             for name, text in lines.items()]
 
 
+def read_lessons():
+    if not LESSONS_FILE.exists():
+        return {"lectii": [], "replici": {}}
+    return json.loads(LESSONS_FILE.read_text(encoding="utf-8"))
+
+
+def lesson_items():
+    """Ce spune Lio în lecții (/invata/), cu aceleași nume ca în assets/js/invata.js: <lecție>-<n> (explicația),
+    <lecție>-<n>-q (întrebarea) și <lecție>-final (provocarea)."""
+    data = read_lessons()
+    items = []
+
+    def add(name, mood, *texts):
+        items.append((f"{name}.mp3", [voce.Segment(text, mood, "Lio") for text in texts]))
+
+    for lesson in data["lectii"]:
+        for n, fact in enumerate(lesson.get("facts") or [], start=1):
+            add(f"{lesson['id']}-{n}", "vesel", fact["teach"])
+            # la 5–6 ani, variantele scrise (fără imagine) se și citesc, în ordine alfabetică, ca să nu dea răspunsul
+            options = sorted(fact["options"])
+            words = lesson["age"] == "5-6" and all(len(o) > 1 and o[0].isalpha() for o in options)
+            add(f"{lesson['id']}-{n}-q", "mirat", fact["ask"], *([options_sentence([{"text": o} for o in options])] if words else []))
+        final = lesson.get("sort") or lesson.get("order")
+        if final:
+            add(f"{lesson['id']}-final", "vesel", final["ask"])
+    for mood, lines in data["replici"].items():
+        for name, text in lines.items():
+            add(name, mood, text)
+    return items
+
+
+def english_items():
+    """Cuvintele englezești din lecții: (nume fișier, cuvânt)."""
+    return [(f"en-{word['en'].replace(' ', '-')}.mp3", word["en"])
+            for lesson in read_lessons()["lectii"] for word in lesson.get("words") or []]
+
+
+async def generate_english():
+    """Cuvintele englezești, cu voci englezești (edge-tts); doar cele noi sau schimbate."""
+    import edge_tts
+
+    old = read_manifest(ENGLISH_AUDIO_DIR / "manifest.json")
+    limit = asyncio.Semaphore(AUDIO_CONCURRENCY)
+
+    async def synth(text, params, target):
+        await edge_tts.Communicate(text, params, rate="-15%").save(str(target))
+
+    async def make(key, name, text):
+        digest = hashlib.sha1(f"{ENGLISH_VOICES[key]}|-15%|{text}".encode()).hexdigest()
+        target = ENGLISH_AUDIO_DIR / key / name
+        if (old.get(key) or {}).get(name) != digest or not target.exists():
+            async with limit:
+                print(f"    🔊 {target.relative_to(ROOT)}")
+                await voce.render([voce.Segment(text)], key, [], target,
+                                  synth=lambda words, _params, part: synth(words, ENGLISH_VOICES[key], part))
+        return key, name, digest
+
+    for key in VOICES:
+        (ENGLISH_AUDIO_DIR / key).mkdir(parents=True, exist_ok=True)
+    made = await asyncio.gather(*[make(key, name, text) for key in VOICES for name, text in english_items()])
+    write_json_atomic(ENGLISH_AUDIO_DIR / "manifest.json",
+                      {key: {name: digest for k, name, digest in made if k == key} for key in VOICES})
+
+
 def shared_audio():
     """Vocile care nu țin de o poveste: (nume, folder, fișiere)."""
     return [group for group in (("replicile lui Lio", LIO_AUDIO_DIR, lio_items()),
-                                ("jocurile lui Lio", GAMES_AUDIO_DIR, games_items())) if group[2]]
+                                ("jocurile lui Lio", GAMES_AUDIO_DIR, games_items()),
+                                ("lecțiile lui Lio", LESSONS_AUDIO_DIR, lesson_items())) if group[2]]
 
 
 def story_characters(data):
@@ -1288,6 +1357,12 @@ def cmd_audio():
         except Exception as exc:  # noqa: BLE001
             failed.append(label)
             print(f"::warning::vocea pentru {label} nu s-a putut genera complet: {exc}")
+    print("[audio] cuvintele englezești")
+    try:
+        asyncio.run(generate_english())
+    except Exception as exc:  # noqa: BLE001
+        failed.append("cuvintele englezești")
+        print(f"::warning::cuvintele englezești nu s-au putut genera complet: {exc}")
     if chirp:
         chirp.budget.save()
         write_voice_report(chirp)
@@ -1415,6 +1490,7 @@ def cmd_verify_audio():
     failed = False
     groups = [(folder.name, folder / "audio", [n for n, _ in narration_items(data)]) for folder, data in valid_stories()]
     groups += [(label, audio_dir, [n for n, _ in items]) for label, audio_dir, items in shared_audio()]
+    groups.append(("cuvintele englezești", ENGLISH_AUDIO_DIR, [n for n, _ in english_items()]))
     for label, audio_dir, names in groups:
         missing = missing_audio(audio_dir, names)
         print(f"[{'LIPSĂ' if missing else 'OK'}] audio {label}")

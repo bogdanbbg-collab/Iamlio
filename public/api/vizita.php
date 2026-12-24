@@ -1,13 +1,13 @@
 <?php
 // Vizitele site-ului, pentru panoul de administrare: doar totaluri pe zi.
-// POST ?pagina=acasa|poveste|altele → numără o afișare; un vizitator e numărat o singură dată pe zi.
+// POST ?pagina=acasa|povesti|poveste|jocuri|invata|altele → numără o afișare; un vizitator e numărat o singură dată pe zi.
 //
 // Confidențialitate: fără cookie-uri pentru vizitatori și fără adrese IP salvate. Ca un vizitator să fie numărat
 // o dată pe zi, se păstrează până la sfârșitul zilei doar amprente HMAC (vezi comun.php), apoi se șterg.
 // Vizitele administratorului (autentificat) nu se numără.
 require __DIR__ . '/comun.php';
 
-const PAGES = ['acasa', 'poveste', 'altele'];
+const PAGES = ['acasa', 'povesti', 'poveste', 'jocuri', 'invata', 'altele'];
 const MAX_PER_VISITOR_DAY = 300;
 const KEEP_DAYS = 400;
 

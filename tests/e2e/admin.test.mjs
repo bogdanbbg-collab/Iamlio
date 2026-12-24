@@ -101,7 +101,7 @@ test("admin: vizitele și poveștile deschise apar pe zile; vizitele administrat
 
   const visitor = await page();
   await visitor.goto(`${BASE}/`);
-  await visitor.waitForSelector(".story-card");
+  await visitor.waitForSelector(".door");
   await visitor.goto(`${BASE}/poveste.html?id=${STORY.id}`);
   await visitor.waitForSelector(".sheet.is-current");
   await visitor.waitForTimeout(500);
@@ -129,7 +129,7 @@ test("admin: vizitele și poveștile deschise apar pe zile; vizitele administrat
 test("admin: erorile din browser apar grupate, fără date personale, și se pot șterge", async () => {
   const visitor = await page();
   await visitor.goto(`${BASE}/`);
-  await visitor.waitForSelector(".story-card");
+  await visitor.waitForSelector(".door");
   await visitor.evaluate(() => { setTimeout(() => { throw new Error("eroare de test"); }, 0); });
   await visitor.evaluate(() => { setTimeout(() => { throw new Error("eroare de test"); }, 0); });
   await visitor.waitForTimeout(800);

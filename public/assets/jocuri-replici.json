@@ -82,7 +82,8 @@
   "galben": "Galben!",
   "albastru": "Albastru!",
   "verde": "Verde!",
-  "mov": "Mov!"
+  "mov": "Mov!",
+  "lumea": "Bine ai venit în lumea mea! Ce facem astăzi? Citim, ne jucăm sau învățăm?"
  },
  "entuziasmat": {
   "bravo-1": "Bravo!",
@@ -116,7 +117,8 @@
   "incepe-tren": "Da! Tren începe cu T!",
   "incepe-urs": "Da! Urs începe cu U!",
   "final-1": "Ura! Ai terminat jocul! Sunt mândru de tine!",
-  "final-2": "Bate palma! Te-ai descurcat minunat!"
+  "final-2": "Bate palma! Te-ai descurcat minunat!",
+  "abtibild": "Uau! Ai primit un abțibild nou pentru album!"
  },
  "calm": {
   "incearca-1": "Mai încearcă!",

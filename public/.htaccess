@@ -19,6 +19,8 @@ AddDefaultCharset UTF-8
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+  # jocurile au avut la început adresa /games/
+  RewriteRule ^games(/.*)?$ /jocuri/ [R=301,L]
 </IfModule>
 
 # Fișierele ascunse (.htaccess, starea publicării FTP etc.) nu se servesc niciodată.

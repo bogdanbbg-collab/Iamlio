@@ -39,7 +39,7 @@ jobs:
             case "$type" in "$3"*) ;; *) problems="$problems\n- $2 are tipul „$type”, nu „$3”"; rm -f "$dir/$1"; return 1 ;; esac
           }
           if fetch home "" "text/html"; then
-            grep -q "Lio îți citește o poveste" "$dir/home" || problems="$problems\n- pagina principală nu are conținutul așteptat"
+            grep -Eq "Lumea lui Lio|Lio îți citește o poveste" "$dir/home" || problems="$problems\n- pagina principală nu are conținutul așteptat"
           fi
           story=""
           if fetch index "stories/index.json" "application/json"; then

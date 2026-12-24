@@ -65,7 +65,7 @@ async function shot(name, [width, height], url, prepare) {
 
 test("capturi: pagina principală pe fiecare ecran", async () => {
   for (const [screen, size] of Object.entries(SCREENS)) {
-    await shot(`biblioteca-${screen}`, size, `${BASE}/`, (p) => p.waitForSelector(".story-card"));
+    await shot(`biblioteca-${screen}`, size, `${BASE}/povesti/`, (p) => p.waitForSelector(".story-card"));
   }
 });
 
