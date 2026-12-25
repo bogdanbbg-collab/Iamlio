@@ -1016,7 +1016,7 @@ test("cititor: telefonul descarcă imaginile mici și doar paginile apropiate", 
   await p.waitForSelector(".sheet.is-current");
   await p.waitForTimeout(800);
   assert.deepEqual([...images].sort(), ["coperta-mic.webp", "pagina-01-mic.webp", "pagina-02-mic.webp"]);
-  await p.click("#next");
+  await p.click("#next-btn");
   await p.waitForFunction(() => document.querySelectorAll(".sheet")[1].classList.contains("is-current"));
   await p.waitForTimeout(400);
   assert.ok(images.has("pagina-03-mic.webp") && !images.has("pagina-05-mic.webp"), [...images].join(", "));
