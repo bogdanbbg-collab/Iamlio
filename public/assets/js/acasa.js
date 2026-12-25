@@ -43,7 +43,8 @@
   // ---------- Lio ----------
 
   var lio = $("menu-lio");
-  var face = lio.querySelector("img");
+  var face = lio.querySelector(".lio-poza");
+  var finger = $("deget"); // mâna care arată unde se atinge, până la prima atingere
   var says = $("lio-spune");
   var poses = ["lio-rade", "lio-arata", "lio"];
   var pose = 0;
@@ -51,6 +52,7 @@
 
   J.greet("lumea");
   lio.addEventListener("click", function () {
+    if (finger.parentNode) finger.remove();
     face.src = "assets/img/lume/" + poses[pose++ % poses.length] + ".webp";
     says.textContent = "Ce facem azi?";
     replay(says, "pop");
@@ -71,17 +73,25 @@
   friend("mia", function (node) { E.sound("magic"); E.burstAt(node, 18); });
   friend("hopi", function () { E.sound("boing"); });
   friend("tren", function (node) { E.sound("train"); E.burstAt(node, 14); });
+  // Curcubeul stă puțin și pleacă; noaptea nu apare.
+  var rainbowTimer = 0;
+  function hideRainbow() { clearTimeout(rainbowTimer); scene.classList.remove("cu-curcubeu"); }
+  function rainbow() {
+    clearTimeout(rainbowTimer);
+    replay(scene, "cu-curcubeu");
+    rainbowTimer = setTimeout(hideRainbow, 7300);
+  }
   // Pufi plouă puțin, iar după ploaie apare curcubeul
   friend("pufi", function (node) {
     E.sound("rain");
     E.rain(node);
-    replay(scene, "cu-curcubeu");
+    if (!world.classList.contains("noapte")) rainbow();
   });
 
   // ---------- baloanele se sparg la atingere ----------
 
   var balloons = $("baloane");
-  [[8, 0, 0], [84, 5, 120], [66, 10, 250], [24, 14, 200]].forEach(function (b) {
+  [[0, 0, 0], [89, 5, 120], [79, 11, 250], [10, 14, 200]].forEach(function (b) {
     var node = J.button("balon", undefined, "Balon");
     var picture = document.createElement("img");
     picture.src = Iconite.url("🎈");
@@ -114,6 +124,7 @@
 
   function setNight(night) {
     world.classList.toggle("noapte", night);
+    if (night) hideRainbow();
     sky.setAttribute("aria-label", night ? "Fă zi" : "Fă noapte");
   }
 
@@ -161,9 +172,11 @@
   var next = Iamlio.STICKERS.filter(function (s) { return s.stars > total; })[0];
 
   $("total").textContent = total;
-  $("next").textContent = !next ? "Ai strâns toate abțibildurile!"
+  var goal = !next ? "Ai strâns toate abțibildurile!"
     : next.stars - total === 1 ? "Încă o stea până la următorul abțibild!"
-      : "Încă " + (next.stars - total) + " stele până la următorul abțibild!";
+      : "Încă " + (next.stars - total) + (next.stars - total >= 20 ? " de" : "") + " stele până la următorul abțibild!";
+  $("next").textContent = goal;
+  var goalTimer = 0;
 
   Iamlio.STICKERS.forEach(function (s) {
     var mine = s.stars <= total;
@@ -178,10 +191,25 @@
       });
       item.appendChild(button);
     } else {
-      var hidden = J.el("span", "umbra", s.emoji); // doar silueta: ce o fi?
-      hidden.setAttribute("aria-hidden", "true");
-      item.appendChild(hidden);
-      item.appendChild(J.el("span", "doar-citit", "abțibild ascuns, la " + s.stars + " stele"));
+      // umbra abțibildului: la atingere tremură și spune câte stele mai trebuie
+      var left = s.stars - total;
+      var need = left === 1 ? "Mai ai nevoie de o stea!" : "Mai ai nevoie de " + left + (left % 100 > 0 && left % 100 < 20 ? "" : " de") + " stele!";
+      var locked = J.button("sticker-ascuns", undefined, "Abțibild ascuns. " + need);
+      locked.dataset.sunet = "";
+      locked.appendChild(J.el("span", "umbra", s.emoji));
+      locked.addEventListener("click", function () {
+        replay(locked, "is-wrong");
+        E.sound("bad");
+        var old = album.querySelector(".cat-mai");
+        if (old) old.remove();
+        var label = J.el("span", "cat-mai", "★ încă " + left);
+        label.setAttribute("aria-hidden", "true");
+        item.appendChild(label);
+        $("next").textContent = need;
+        clearTimeout(goalTimer);
+        goalTimer = setTimeout(function () { label.remove(); $("next").textContent = goal; }, 3200);
+      });
+      item.appendChild(locked);
     }
     album.appendChild(item);
   });

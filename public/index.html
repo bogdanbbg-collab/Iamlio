@@ -16,31 +16,30 @@
   <meta property="og:title" content="Lumea lui Lio">
   <meta property="og:description" content="Lumea lui Lio, puiul de leu: povești citite cu voce, jocuri și lecții interactive pentru copii de 3–8 ani, în română. Gratuit, fără reclame și fără cont.">
   <meta property="og:url" content="https://iamlio.ro/">
-  <meta property="og:image" content="https://iamlio.ro/assets/img/og-image.png?v=2">
+  <meta property="og:image" content="https://iamlio.ro/assets/img/og-image.jpg?v=3">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Lio, puiul de leu cu eșarfă turcoaz, îți face cu mâna">
+  <meta property="og:image:alt" content="Lumea lui Lio: Lio, puiul de leu, îți face cu mâna de pe pajiște, lângă Mia și Hopi">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png?v=3" type="image/png" sizes="96x96">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png?v=3">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Iamlio">
   <link rel="preload" href="assets/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="preload" href="assets/img/lume/pajiste.webp" as="image">
+  <link rel="preload" href="assets/img/lume/pajiste-scena.webp" as="image">
   <link rel="stylesheet" href="assets/css/joaca.css">
   <link rel="stylesheet" href="assets/css/lume.css">
 </head>
 <body class="home joaca acasa">
   <main class="lume" id="lume">
     <div class="scena" id="scena">
-      <div class="peisaj" data-adanc="6" aria-hidden="true"></div>
+      <div class="peisaj" aria-hidden="true"></div>
       <div class="stelute" id="stelute" aria-hidden="true"></div>
-      <div class="curcubeu" aria-hidden="true"></div>
-      <img class="pasare pasare-1" src="assets/img/iconite/1f426.webp" alt="" width="256" height="256">
-      <img class="pasare pasare-2" src="assets/img/iconite/1f98b.webp" alt="" width="256" height="256">
+      <div class="curcubeu" id="curcubeu" aria-hidden="true"></div>
+      <img class="pasare" src="assets/img/iconite/1f54a.webp" alt="" width="256" height="256">
       <div class="scena-sus">
         <button class="astru" id="astru" type="button" data-sunet aria-label="Fă noapte">
           <img class="soare" src="assets/img/iconite/1f31e.webp" alt="" width="256" height="256">
@@ -49,16 +48,18 @@
         <h1 class="titlu" aria-label="Lumea lui Lio">Lumea lui Lio</h1>
         <div id="sunete"></div>
       </div>
+      <button class="prieten pufi" type="button" data-sunet aria-label="Pufi, norul"><img src="assets/img/lume/pufi.webp" alt="" width="393" height="300"></button>
       <div class="scena-mijloc">
-        <button class="prieten pufi" type="button" data-sunet aria-label="Pufi, norul"><img src="assets/img/lume/pufi.webp" alt="" width="393" height="300"></button>
+        <div class="iarba" aria-hidden="true"></div>
         <div class="baloane" id="baloane"></div>
-        <button class="prieten tren" type="button" data-sunet aria-label="Trenulețul"><img src="assets/img/lume/tren.webp" alt="" width="560" height="420"></button>
+        <img class="fluture" src="assets/img/iconite/1f98b.webp" alt="" width="256" height="256">
         <button class="prieten mia" type="button" data-sunet aria-label="Mia, oița"><img src="assets/img/lume/mia.webp" alt="" width="273" height="380"></button>
         <button class="prieten hopi" type="button" data-sunet aria-label="Hopi, broscuța"><img src="assets/img/lume/hopi.webp" alt="" width="560" height="378"></button>
         <div class="lio-loc">
           <p class="lio-spune" id="lio-spune">Bună! Atinge-mă!</p>
           <button class="menu-lio" id="menu-lio" type="button" data-sunet aria-label="Atinge-l pe Lio ca să-ți vorbească">
-            <img src="assets/img/lume/lio.webp" alt="" width="435" height="640" fetchpriority="high">
+            <img class="lio-poza" src="assets/img/lume/lio.webp" alt="" width="475" height="633" fetchpriority="high">
+            <span class="deget" id="deget" aria-hidden="true"><img src="assets/img/lume/deget.webp" alt="" width="128" height="128"></span>
           </button>
         </div>
       </div>
@@ -76,6 +77,9 @@
           <span class="door-text"><strong>Învață cu Lio</strong><span>Descoperă ceva nou</span></span>
         </a>
       </nav>
+      <div class="sine">
+        <button class="prieten tren" type="button" data-sunet aria-label="Trenulețul"><img src="assets/img/lume/tren.webp" alt="" width="560" height="420"></button>
+      </div>
     </div>
 
     <div class="menu-main">
@@ -84,7 +88,7 @@
         <h2 id="album-title">Albumul meu</h2>
         <p class="album-total"><span class="album-star" aria-hidden="true">★</span> <strong id="total">0</strong> stele</p>
       </div>
-      <p id="next" class="album-next"></p>
+      <p id="next" class="album-next" aria-live="polite"></p>
       <ul id="album" class="stickers"></ul>
     </section>
 

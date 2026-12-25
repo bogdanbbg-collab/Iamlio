@@ -460,6 +460,7 @@ test("pagini pe categorii: statice, cu poveștile categoriei, legate din pagina 
   assert.ok(sitemap.includes(`<loc>https://iamlio.ro/${slug}.html</loc>`));
   const p = await page({ javaScriptEnabled: false });
   await p.goto(`${BASE}/povesti/`);
+  await p.click(".story-index summary"); // lista e strânsă, dar se deschide și fără JavaScript
   assert.ok(await p.isVisible(`.story-index a[href="${slug}.html"]`), "legată din pagina principală");
   await p.goto(`${BASE}/p/${STORY.id}.html`);
   assert.ok(await p.isVisible(`.facts a[href="../${slug}.html"]`), "legată din pagina poveștii");
@@ -535,6 +536,9 @@ test("Google și AI: sitemap cu paginile poveștilor și copertele lor, robots.t
 
   const p = await page({ javaScriptEnabled: false });
   await p.goto(`${BASE}/povesti/`);
+  assert.ok((await (await fetch(`${BASE}/povesti/`)).text()).includes(`<a href="p/${STORY.id}.html">`), "legăturile sunt în HTML");
+  await p.click(".story-index summary");
+  assert.ok((await p.locator(`.story-index a[href="p/${STORY.id}.html"]`).boundingBox()).height >= 44, "rânduri bune pentru degete");
   assert.ok(await p.isVisible(`.story-index a[href="p/${STORY.id}.html"]`), "legăturile se văd și fără JavaScript");
   // cardurile sunt deja în pagină (nu sar când pornește JavaScript-ul), cu prima copertă descărcată imediat
   assert.ok(await p.locator(".story-card").count() >= 1, "cardurile sunt scrise direct în pagină");
@@ -1021,4 +1025,45 @@ test("cititor: telefonul descarcă imaginile mici și doar paginile apropiate", 
   await p.waitForTimeout(400);
   assert.ok(images.has("pagina-03-mic.webp") && !images.has("pagina-05-mic.webp"), [...images].join(", "));
   assert.ok(await p.$eval(".sheet.is-current .sheet-art img", (img) => img.complete && img.naturalWidth === 768));
+});
+
+test("toate paginile au același meniu (acasă, povești, jocuri, învață), cu Lio 3D, și nu se mișcă lateral", async () => {
+  const p = await page({ viewport: { width: 320, height: 568 } });
+  const missing = [];
+  p.on("response", (r) => { if (r.status() >= 400 && !r.url().includes("/api/")) missing.push(r.url()); });
+  for (const path of ["povesti/", "jocuri/", "invata/", "despre.html", "confidentialitate.html", `p/${STORY.id}.html`, "povesti-de-culcare.html"]) {
+    await p.goto(`${BASE}/${path}`);
+    const links = await p.$$eval("header nav a", (list) => list.map((a) => new URL(a.href).pathname));
+    assert.deepEqual(links, ["/", "/povesti/", "/jocuri/", "/invata/"], path);
+    for (const link of await p.locator("header nav a").all()) assert.ok(await link.isVisible(), path);
+    assert.match(await p.getAttribute("header .brand img", "src"), /lume\/lio-cap\.webp/, path);
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path}: derulare laterală`);
+  }
+  assert.deepEqual(missing, []);
+  assert.deepEqual(p.errors, []);
+});
+
+test("pagina „Ne-am rătăcit!”: trei uși și adrese care merg din orice folder, neindexată", async () => {
+  const html = await (await fetch(`${BASE}/404.html`)).text();
+  assert.match(html, /<base href="\/">/);
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.ok(!(await (await fetch(`${BASE}/sitemap.xml`)).text()).includes("404"));
+  for (const size of [[390, 664], [320, 568], [844, 390]]) {
+    const p = await page({ viewport: { width: size[0], height: size[1] } });
+    // serverul de probă nu citește .htaccess: aceeași pagină se servește la o adresă adâncă
+    await p.route("**/a/b/c", (route) => route.fulfill({ status: 404, contentType: "text/html; charset=utf-8", body: html }));
+    await p.goto(`${BASE}/a/b/c`);
+    assert.equal(await p.textContent("h1"), "Ne-am rătăcit!");
+    assert.deepEqual(await p.$$eval(".door", (d) => d.map((x) => new URL(x.href).pathname)), ["/povesti/", "/jocuri/", "/invata/"]);
+    assert.ok(await p.evaluate(() => [...document.images].every((i) => i.complete && i.naturalWidth) && [...document.querySelectorAll(".door")]
+      .every((d) => d.getBoundingClientRect().bottom <= innerHeight)), "Lio și ușile se văd fără derulare");
+    assert.deepEqual(p.errors, []);
+  }
+});
+
+test("pagina poveștii: fiecare replică începe pe rândul ei", async () => {
+  const html = await (await fetch(`${BASE}/p/${STORY.id}.html`)).text();
+  const text = html.match(/<section class="text">([\s\S]*?)<\/section>/)[1];
+  assert.ok(/<br>\s*— /.test(text));
+  assert.ok(!/[.!?…] — /.test(text), "nicio replică în mijlocul rândului");
 });

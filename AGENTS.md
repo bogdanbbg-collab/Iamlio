@@ -80,12 +80,15 @@ confirmă; cercul se repetă până nu mai rămâne nimic grav. Agenții sunt î
   - vocile lor sunt în `assets/audio/jocuri|invata|engleza/` (generate automat); subpaginile au `<base href="../">`
   - `assets/css/lume.css` — aspectul „Lumii lui Lio”: scena de pe prima pagină, decorurile, butoanele, animațiile;
     imaginile sunt în `assets/img/lume/` (Lio, prietenii și fundalurile, decupate din ilustrațiile poveștilor)
-  - `assets/js/efecte.js` — sunetele butoanelor (făcute pe loc, din note; se opresc din butonul cu difuzor), scântei, confetti
+  - `assets/js/efecte.js` — sunetele butoanelor (făcute pe loc, din note), scântei, confetti;
+    butonul cu difuzor oprește tot, și vocea lui Lio din meniuri și jocuri (cititorul are butonul lui)
   - `assets/js/iconite.js` + `assets/img/iconite/` — iconițele 3D care înlocuiesc automat emoji-urile din pagini
     (scrii în continuare emoji obișnuit; unul fără imagine rămâne emoji)
   - `assets/js/iamlio.js` — funcții comune (vocea aleasă, contorul de citiri, Lio animat)
   - `assets/css/style.css` — stilurile (responsive: telefon, tabletă, calculator)
-  - `assets/img/lio*.svg`, `favicon.svg` — Lio, generat din `scripts/lio_svg.py` (nu edita SVG-urile de mână)
+  - `assets/img/og-image.jpg`, `assets/img/icon-*.png`, `favicon.png`, `favicon.ico` — făcute din Lio 3D (`assets/img/lume/lio.webp`) cu
+    `node scripts/og_image.mjs`; după regenerare crește `?v=` din pagini și din `scripts/seo.py`
+  - `404.html` — „Ne-am rătăcit!”, arătată de server la adrese greșite (`ErrorDocument` în `.htaccess`)
   - `assets/lio-replici.json` — ce spune Lio când e atins pe pagina principală
   - `api/citiri.php` — contorul „citită de X ori” (PHP; datele stau în `api/data/citiri.json` pe server)
   - `admin.html` + `assets/js/admin.js` + `api/admin.php` — panoul de administrare (vizite, citiri, erori, consum și cote; parola
