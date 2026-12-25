@@ -83,7 +83,7 @@
 
   // Telefonul ia mereu imaginea mică (768 px): pe un ecran de telefon nu se vede diferența, dar e de 2–3 ori mai
   // ușoară. Tabletele și calculatoarele aleg după mărimea și densitatea ecranului.
-  var PHONE = Math.min(screen.width, screen.height) <= 600;
+  var PHONE = Math.min(window.innerWidth, window.innerHeight) <= 500;
   function setSource(img, src, small) {
     if (small && !PHONE) {
       img.sizes = "(orientation: portrait) 92vw, 55vw";
