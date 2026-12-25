@@ -179,11 +179,12 @@ jobs:
             echo "::error::Lipsesc secretele:$missing (Settings → Secrets and variables → Actions)."
             exit 1
           fi
-          # serverul se contactează pe numele pentru care are certificat valabil: cel din FTP_SERVER sau al site-ului;
+          # serverul se contactează pe numele pentru care are certificat valabil: cel din FTP_SERVER sau
+          # numele propriu al serverului de la cyber_Folks (de schimbat aici dacă site-ul se mută pe alt server);
           # aici nu se trimite nicio parolă, iar la încărcare se verifică din nou (security: strict)
           python3 - <<'PY'
           import ftplib, os, ssl, sys
-          port, site = int(os.environ["FTP_PORT"]), os.environ["SITE_URL"].split("//")[1]
+          port = int(os.environ["FTP_PORT"])
           def certificate(name, check):
               context = ssl.create_default_context()
               context.check_hostname = check
@@ -191,7 +192,7 @@ jobs:
                   ftp.connect(name, port)
                   ftp.auth()
                   return ftp.sock.getpeercert()
-          for name in (os.environ["FTP_SERVER"], "ftp." + site, site):
+          for name in (os.environ["FTP_SERVER"], "cloud348.c-f.ro"):
               try:
                   certificate(name, True)
               except (OSError, EOFError, ftplib.Error) as error:
@@ -203,7 +204,7 @@ jobs:
               break
           else:
               names = [value for _, value in certificate(os.environ["FTP_SERVER"], False).get("subjectAltName", ())]
-              sys.exit(f"::error::Certificatul serverului FTPS nu e pentru FTP_SERVER sau {site}, ci pentru: {names}")
+              sys.exit(f"::error::Certificatul serverului FTPS nu e pentru numele știute, ci pentru: {names}")
           PY
 
       - name: Revenire — verifică versiunea cerută și trece pe ea
