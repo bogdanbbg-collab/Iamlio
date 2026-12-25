@@ -32,20 +32,22 @@
 </head>
 <body class="reader">
   <header class="reader-bar">
-    <a class="icon-btn" href="povesti/" aria-label="Înapoi la povești">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    <a class="exit-btn" href="povesti/" aria-label="Ieși, înapoi la povești">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg>Ieși
     </a>
     <div class="reader-heading">
       <h1 id="story-title" class="reader-title">Poveste</h1>
       <p id="story-reads" class="reader-reads" hidden></p>
     </div>
     <button id="settings-btn" class="icon-btn" type="button" aria-haspopup="dialog" aria-controls="settings" aria-label="Setări de citire">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+      <svg class="gear" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.2 2h3.6l.5 2.7a7.6 7.6 0 0 1 1.9 1.1l2.6-.9 1.8 3.1-2.1 1.8a7.7 7.7 0 0 1 0 2.4l2.1 1.8-1.8 3.1-2.6-.9a7.6 7.6 0 0 1-1.9 1.1l-.5 2.7h-3.6l-.5-2.7a7.6 7.6 0 0 1-1.9-1.1l-2.6.9L3.4 14l2.1-1.8a7.7 7.7 0 0 1 0-2.4L3.4 8l1.8-3.1 2.6.9a7.6 7.6 0 0 1 1.9-1.1zM12 7.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z" transform="translate(0 1)"/></svg>
     </button>
   </header>
 
   <main class="stage">
-    <div id="book" class="book" tabindex="0" aria-roledescription="carte" aria-live="polite"></div>
+    <div class="stage-size">
+      <div id="book" class="book" tabindex="0" aria-roledescription="carte" aria-live="polite"></div>
+    </div>
   </main>
 
   <nav class="reader-controls" aria-label="Controale poveste">
@@ -99,13 +101,10 @@
         <input id="bedtime" type="checkbox" role="switch">
       </label>
 
-      <div class="setting">
+      <div class="setting setting-actions">
         <button id="fullscreen-btn" class="pill" type="button" hidden>Ecran complet</button>
         <p id="fullscreen-hint" class="setting-hint" hidden>Pe iPhone și iPad: apasă <strong>Partajează</strong>, apoi
           <strong>„Adaugă pe ecranul principal”</strong>. Poveștile se vor deschide pe tot ecranul, ca o aplicație.</p>
-      </div>
-
-      <div class="setting">
         <button id="share-btn" class="pill pill-alt" type="button" hidden>Trimite povestea</button>
         <p id="share-status" class="setting-hint" role="status" hidden></p>
       </div>
