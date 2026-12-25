@@ -33,6 +33,29 @@
   ],
   "stories": [
     {
+      "id": "bip-robotul-care-nu-stia-sa-zambeasca",
+      "title": "Bip, robotul care nu știa să zâmbească",
+      "summary": "Lio construiește un robot care vorbește, dar nu știe să zâmbească; împreună descoperă bucuria, tristețea, frica și furia, iar antena lui Bip se colorează cu fiecare, până când zâmbetul apare singur, când nimeni nu se aștepta.",
+      "age": "3-7",
+      "tags": [
+        "robot",
+        "emoții",
+        "zâmbet",
+        "prietenie",
+        "grădină"
+      ],
+      "categories": [
+        "prietenie",
+        "invatam",
+        "amuzante"
+      ],
+      "created": "2026-12-06",
+      "cover": "stories/bip-robotul-care-nu-stia-sa-zambeasca/images/coperta.webp",
+      "pages": 9,
+      "minutes": 7,
+      "published": "2026-12-25"
+    },
+    {
       "id": "fulguta-puiul-de-pinguin-care-se-temea-de-apa",
       "title": "Fulguța și primul înot",
       "summary": "Fulguța, un pui de pinguin cu pene noi, se teme de apă. Cu mama ei mereu aproape și cu Lio pe mal, învață să înoate pas cu pas, până când descoperă că pinguinii „zboară” sub apă.",
