@@ -14,8 +14,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     header('Allow: POST');
     send_json(405, ['error' => 'metodă nepermisă']);
 }
-$id = isset($_GET['id']) ? (string) $_GET['id'] : '';
-$vote = isset($_GET['nota']) ? (string) $_GET['nota'] : '';
+$id = text_param($_GET, 'id');
+$vote = text_param($_GET, 'nota');
 if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $id) || !isset(public_story_ids()[$id])) {
     send_json(404, ['error' => 'poveste necunoscută']);
 }
@@ -25,7 +25,7 @@ if (!in_array($vote, ['1', '2', '3'], true)) {
 
 $lock = lock_resource('pareri');
 $file = data_path('pareri.json');
-$stored = read_json_file($file);
+$stored = load_data('pareri');
 $totals = isset($stored['totaluri']) && is_array($stored['totaluri']) ? $stored['totaluri'] : [];
 $recent = isset($stored['recente']) && is_array($stored['recente']) ? $stored['recente'] : [];
 $now = time();
@@ -44,4 +44,5 @@ if ($counted) {
 if (!write_json_atomic($file, ['totaluri' => (object) $totals, 'recente' => (object) $recent])) {
     send_json(500, ['error' => 'părerea nu a putut fi salvată']);
 }
+backup_data('pareri', ['totaluri' => (object) $totals]);
 send_json(200, ['multumim' => true, 'numarat' => $counted]);

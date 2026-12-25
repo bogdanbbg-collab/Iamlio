@@ -68,17 +68,28 @@
 
   function image(src, eager, small) {
     var img = el("img");
-    img.src = base + src;
-    if (small) {
-      // telefonul ia imaginea mică (768 px), ecranele mari pe cea întreagă (1536 px)
-      img.srcset = base + small + " 768w, " + base + src + " 1536w";
-      img.sizes = "(orientation: portrait) 92vw, 55vw"; // cartea are margini: pe telefon ajunge imaginea mică
-    }
     img.alt = "";
     img.decoding = "async";
-    img.loading = eager ? "eager" : "lazy";
     img.draggable = false;
+    img.fetchImage = function () {
+      img.fetchImage = null;
+      setSource(img, src, small);
+    };
+    // paginile stau una peste alta, deci pentru browser toate sunt „pe ecran” și loading="lazy" nu ajută:
+    // imaginea se cere abia când pagina e aproape (vezi preloadNext)
+    if (eager) img.fetchImage();
     return img;
+  }
+
+  // Telefonul ia mereu imaginea mică (768 px): pe un ecran de telefon nu se vede diferența, dar e de 2–3 ori mai
+  // ușoară. Tabletele și calculatoarele aleg după mărimea și densitatea ecranului.
+  var PHONE = Math.min(screen.width, screen.height) <= 600;
+  function setSource(img, src, small) {
+    if (small && !PHONE) {
+      img.sizes = "(orientation: portrait) 92vw, 55vw";
+      img.srcset = base + small + " 768w, " + base + src + " 1536w";
+    }
+    img.src = base + (small && PHONE ? small : src);
   }
 
   // ---------- „Ți-a plăcut povestea?” ----------
@@ -227,7 +238,7 @@
       coverText.appendChild(resumeBox());
       front.appendChild(coverText);
     } else if (item.kind === "page") {
-      front.appendChild(animatedArt(item.image, i < 3, item.animation, item.imageSmall));
+      front.appendChild(animatedArt(item.image, false, item.animation, item.imageSmall));
       var text = el("div", "sheet-text");
       text.appendChild(pageText(item));
       text.appendChild(el("span", "page-num", String(item.number)));
@@ -412,13 +423,15 @@
     preloadNext();
   }
 
-  // Pagina următoare e pregătită dinainte: imaginea se încarcă, iar vocea se descarcă dacă Lio citește.
+  // Paginile vecine sunt pregătite dinainte: imaginile (cea de acum, cea dinainte, următoarele două) se încarcă, iar
+  // vocea paginii următoare se descarcă dacă Lio citește.
   var preloaded = {};
   function preloadNext() {
-    var next = sheets[index + 1];
-    if (!next) return;
-    var img = next.querySelector("img");
-    if (img && img.loading === "lazy") img.loading = "eager";
+    [index, index + 1, index - 1, index + 2].forEach(function (i) {
+      var img = sheets[i] && sheets[i].querySelector(".sheet-art img");
+      if (img && img.fetchImage) img.fetchImage();
+    });
+    if (!sheets[index + 1]) return;
     var url = reading && audioUrl(items[index + 1]);
     if (url && !preloaded[url]) {
       preloaded[url] = true;
@@ -1160,12 +1173,7 @@
         // coperta începe să se descarce imediat, fără să aștepte lista fișierelor audio
         var cover = data && data.cover;
         if (cover && cover.image) {
-          var early = new Image();
-          if (cover.imageSmall) {
-            early.sizes = "(orientation: portrait) 92vw, 55vw";
-            early.srcset = base + cover.imageSmall + " 768w, " + base + cover.image + " 1536w";
-          }
-          early.src = base + cover.image;
+          setSource(new Image(), cover.image, cover.imageSmall);
         }
         return data;
       });

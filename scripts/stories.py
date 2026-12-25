@@ -941,8 +941,12 @@ def stage_previews(folders):
         salt = secrets.token_hex(16)
         # PBKDF2 cu multe repetări: chiar dacă fișierul ar ajunge la cineva, parola nu se poate ghici ușor
         iterations = 200_000
-        config = {"alg": "pbkdf2-sha256", "iter": iterations, "salt": salt,
-                  "hash": hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt.encode("utf-8"), iterations).hex()}
+        def digest(with_salt):
+            return hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), with_salt.encode("utf-8"), iterations).hex()
+
+        # „id” rămâne același cât timp parola e aceeași: o publicare nu închide sesiunile, o parolă nouă da
+        config = {"alg": "pbkdf2-sha256", "iter": iterations, "salt": salt, "hash": digest(salt),
+                  "id": digest("iamlio-sesiuni")[:16]}
         (BUILD_DIR / "api" / "data").mkdir(parents=True, exist_ok=True)
         (BUILD_DIR / "api" / "data" / "parola.json").write_text(json.dumps(config) + "\n", encoding="utf-8")
 

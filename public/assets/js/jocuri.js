@@ -24,7 +24,7 @@
   var later = J.later;
   var choices = J.choices;
   var draggable = J.draggable;
-  var flyTo = J.flyTo;
+  var lift = J.lift;
   var starRow = J.starRow;
 
   // ---------- conținutul ----------
@@ -73,6 +73,18 @@
     area.appendChild(node);
   }
 
+  // Răspunsul bun zboară de pe butonul lui în locul liber din socoteală sau din șir.
+  function fillGap(gap, node, value, line) {
+    var ghost = lift(node, true);
+    gap.textContent = value;
+    won(line, function (done) {
+      ghost.into(gap, function () {
+        gap.classList.add("is-full");
+        done();
+      });
+    });
+  }
+
   // Joc de pus la loc: fiecare piesă are o singură casă. Merge și tras, și atins piesa, apoi casa.
   function placing(items, makePiece, makeHome) {
     var homes = el("div", "homes");
@@ -87,9 +99,10 @@
       if (entry) entry.node.classList.add("is-selected");
     }
 
-    function place(entry, home) {
-      if (home.disabled) return;
-      if (home.dataset.key !== entry.item[0]) {
+    function place(entry, home, ghost) {
+      if (home.disabled || home.dataset.key !== entry.item[0]) {
+        if (ghost) ghost.back();
+        if (home.disabled) return;
         wrong(entry.node);
         entry.mistakes++;
         if (entry.mistakes >= HINT_AFTER) {
@@ -100,16 +113,25 @@
       select(null);
       home.disabled = true;
       home.classList.remove("is-hint");
-      home.classList.add("is-full");
-      home.appendChild(makePiece(entry.item));
+      ghost = ghost || lift(entry.node);
+      var piece = makePiece(entry.item);
+      home.appendChild(piece);
       entry.node.disabled = true;
       entry.node.classList.add("is-gone");
       left--;
       if (left) {
-        Efecte.burstAt(home, 14, 200);
-        notes(SOUND.good);
-        say(entry.item[0]);
-      } else won(praise());
+        ghost.into(piece, function () {
+          home.classList.add("is-full");
+          Efecte.burstAt(home, 14, 200);
+          notes(SOUND.good);
+          say(entry.item[0]);
+        });
+      } else won(praise(), function (done) {
+        ghost.into(piece, function () {
+          home.classList.add("is-full");
+          done();
+        });
+      });
     }
 
     shuffle(items).forEach(function (item) {
@@ -124,7 +146,7 @@
       var node = button("piece", undefined, item[2]);
       var entry = { item: item, node: node, mistakes: 0 };
       node.appendChild(makePiece(item));
-      draggable(node, function () { return homeNodes; }, function (home) { place(entry, home); }, function () {
+      draggable(node, function () { return homeNodes; }, function (home, ghost) { place(entry, home, ghost); }, function () {
         select(entry);
         say(item[0]);
       });
@@ -146,17 +168,19 @@
       ask("vreau-" + wanted[0]);
       options.forEach(function (food) {
         var node = nodes[food[0]] = button("choice food", food[1], food[2]);
-        function give() {
+        function give(target, ghost) {
           if (food === wanted) {
-            flyTo(node, lio);
-            won("bun-" + random(1, 3));
+            node.classList.add("is-eaten");
+            ghost = ghost || lift(node);
+            won("bun-" + random(1, 3), function (done) { ghost.eat(lio, done); });
             return;
           }
+          if (ghost) ghost.back();
           wrong(node);
           mistakes++;
           if (mistakes >= HINT_AFTER) nodes[wanted[0]].classList.add("is-hint");
         }
-        draggable(node, function () { return [lio]; }, give, give);
+        draggable(node, function () { return [lio]; }, give, function () { give(lio); });
         box.appendChild(node);
       });
       area.appendChild(box);
@@ -238,6 +262,7 @@
         card.addEventListener("click", function () {
           if (busy || J.isLocked() || card.classList.contains("is-open")) return;
           notes(SOUND.flip);
+          card.classList.remove("is-closing");
           card.classList.add("is-open");
           card.setAttribute("aria-label", PAIR_NAMES[picture]);
           if (!openCard) {
@@ -259,7 +284,11 @@
           busy = true;
           later(1000, function () {
             busy = false;
-            [first.card, card].forEach(function (c) { c.classList.remove("is-open"); });
+            [first.card, card].forEach(function (c) {
+              c.classList.remove("is-open");
+              c.classList.add("is-closing"); // se întoarce la loc, nu dispare dintr-odată
+              c.addEventListener("animationend", function () { c.classList.remove("is-closing"); }, { once: true });
+            });
             first.card.setAttribute("aria-label", first.label);
             card.setAttribute("aria-label", "Cartonașul " + (i + 1));
           });
@@ -296,13 +325,20 @@
           }
           mistakes = 0;
           nodes.forEach(function (x) { x.classList.remove("is-hint"); });
+          var ghost = lift(node);
+          var slot = slots.children[at];
           node.disabled = true;
           node.classList.add("is-gone");
-          slots.children[at].textContent = letter;
-          slots.children[at].classList.add("is-full");
+          slot.textContent = letter;
           at++;
-          if (at === letters.length) won(praise());
-          else notes(SOUND.tap);
+          if (at === letters.length) {
+            won(praise(), function (done) {
+              ghost.into(slot, function () { slot.classList.add("is-full"); done(); });
+            });
+          } else {
+            notes(SOUND.tap);
+            ghost.into(slot, function () { slot.classList.add("is-full"); });
+          }
         });
         nodes.push(node);
         tiles.appendChild(node);
@@ -331,11 +367,7 @@
       sum.appendChild(gap);
       area.appendChild(sum);
       choices(numbersNear(result, 0, 20).map(function (x) { return { text: String(x), right: x === result }; }),
-        "choices-text", function () {
-          gap.textContent = result;
-          gap.classList.add("is-full");
-          won("numar-" + result);
-        });
+        "choices-text", function (missed, node) { fillGap(gap, node, result, "numar-" + result); });
     } },
 
     { id: "urmeaza", age: "7-8", scene: "lac", title: "Ce urmează?", icon: "🧩", color: "#CFEAF7", play: function (n) {
@@ -369,11 +401,7 @@
       row.appendChild(gap);
       area.appendChild(row);
       choices(options.map(function (x) { return { text: x, label: names[x], right: x === right }; }), "choices-text",
-        function () {
-          gap.textContent = right;
-          gap.classList.add("is-full");
-          won(praise());
-        });
+        function (missed, node) { fillGap(gap, node, right, praise()); });
     } }
   ];
 

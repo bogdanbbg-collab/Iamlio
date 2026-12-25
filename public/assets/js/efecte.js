@@ -235,6 +235,15 @@ window.Efecte = (function () {
     burst(r.left + r.width / 2, r.top + r.height / 2, count || 22, power);
   }
 
+  function crumbs(x, y) {
+    var list = [];
+    for (var i = 0; i < 9; i++) {
+      list.push({ kind: "dot", x: x, y: y, vx: between(-150, 150), vy: -between(40, 190), gravity: 760, drag: 0.6, r: between(2, 4.5),
+        color: "#E0A45C", turn: 0, spin: 0, age: 0, life: between(0.4, 0.75) });
+    }
+    add(list);
+  }
+
   function confetti() {
     var list = [];
     for (var i = 0; i < 170; i++) {
@@ -267,6 +276,6 @@ window.Efecte = (function () {
     if (node && !node.closest("#area, [data-sunet], .sound-btn")) sound("tap");
   });
 
-  return { sound: sound, soundButton: soundButton, burst: burst, burstAt: burstAt, confetti: confetti, rain: rain, calm: calm,
+  return { sound: sound, soundButton: soundButton, burst: burst, burstAt: burstAt, crumbs: crumbs, confetti: confetti, rain: rain, calm: calm,
     celebrate: function () { if (touched) burst(touched.x, touched.y, 26, 380); } };
 })();

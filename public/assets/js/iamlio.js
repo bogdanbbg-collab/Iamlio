@@ -260,8 +260,9 @@ window.Iamlio = (function () {
     if (reported[key] || reportsLeft <= 0 || !window.fetch) return;
     reported[key] = true;
     reportsLeft--;
+    var story = /[?&](id=[a-z0-9-]+)/.exec(location.search); // din adresă pleacă doar povestea
     var report = { tip: type, mesaj: String(message).slice(0, 300), sursa: String(source || "").slice(0, 200),
-      linie: line || 0, pagina: location.pathname + location.search };
+      linie: line || 0, pagina: location.pathname + (story ? "?" + story[1] : "") };
     fetch("api/erori.php", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(report) }).then(function (r) { return r.text(); }).catch(function () {});
   }

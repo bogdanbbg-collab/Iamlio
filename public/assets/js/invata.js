@@ -177,11 +177,15 @@
       var current = null;
       var tries = 0;
 
-      function drop(bin) {
-        if (J.isLocked() || !current) return;
+      function drop(bin, ghost) {
+        if (J.isLocked() || !current) {
+          if (ghost) ghost.back();
+          return;
+        }
         var item = queue[at];
         var right = nodes[groups[0].items.indexOf(item) !== -1 ? 0 : 1];
         if (bin !== right) {
+          if (ghost) ghost.back();
           J.wrong(current);
           tries++;
           right.classList.add("is-hint"); // cu două coșuri, a doua încercare e deja răspunsul
@@ -189,15 +193,20 @@
         }
         nodes.forEach(function (b) { b.classList.remove("is-hint"); });
         var parts = parse(item);
-        Efecte.burstAt(bin, 14, 200);
-        bin.lastChild.appendChild(el("span", "", parts.icon || parts.text));
+        var place = el("span", "", parts.icon || parts.text);
+        ghost = ghost || J.lift(current);
+        current.classList.add("is-gone");
+        current = null; // până ajunge în coș
+        bin.lastChild.appendChild(place);
         at++;
         if (at === queue.length) {
-          holder.textContent = "";
-          J.won(J.praise());
+          J.won(J.praise(), function (done) { ghost.into(place, done); });
         } else {
-          J.notes(J.SOUND.good);
-          show();
+          ghost.into(place, function () {
+            Efecte.burstAt(bin, 14, 200);
+            J.notes(J.SOUND.good);
+            show();
+          });
         }
       }
 
@@ -241,15 +250,22 @@
           }
           tries = 0;
           nodes.forEach(function (x) { x.classList.remove("is-hint"); });
+          var ghost = J.lift(node);
           node.disabled = true;
           node.classList.add("is-gone");
           var slot = done.children[at];
+          var put = face(item);
           slot.textContent = "";
-          slot.appendChild(face(item));
-          slot.classList.add("is-full");
+          slot.appendChild(put);
           at++;
-          if (at === items.length) J.won(J.praise());
-          else J.notes(J.SOUND.tap);
+          if (at === items.length) {
+            J.won(J.praise(), function (ready) {
+              ghost.into(put, function () { slot.classList.add("is-full"); ready(); });
+            });
+          } else {
+            J.notes(J.SOUND.tap);
+            ghost.into(put, function () { slot.classList.add("is-full"); });
+          }
         });
         box.appendChild(node);
         return node;

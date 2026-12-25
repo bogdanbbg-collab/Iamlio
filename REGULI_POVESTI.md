@@ -396,6 +396,9 @@ punctaj: la un răspuns greșit Lio spune blând „Mai încearcă!”, la cel c
 
 ### Povești personalizate: câmpurile `personalized` și `approved`
 
+**Atenție:** cât timp repository-ul de pe GitHub e public, nu face commit cu o poveste personalizată: tot ce e în
+repository se poate citi de oricine, chiar dacă pe site povestea e protejată. Spune-i utilizatorului asta înainte.
+
 Un părinte poate cere o poveste **cu prenumele copilului** („fă o poveste pentru Ana, despre dinozauri”).
 
 - Se creează cu `python3 scripts/stories.py new "Ana și dragonul" --pentru Ana`: id-ul primește un **cod aleator**

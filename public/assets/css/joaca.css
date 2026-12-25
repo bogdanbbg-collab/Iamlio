@@ -146,8 +146,27 @@ body.is-playing { overflow: hidden; }
 .choice.is-right { background: #CFF0C9; transform: scale(1.1); }
 
 .drag { touch-action: none; cursor: grab; }
-.is-dragging { position: relative; z-index: 5; cursor: grabbing; transition: none; }
-.is-eaten { position: relative; z-index: 5; opacity: 0; background: none; box-shadow: none; transition: transform .55s ease-in, opacity .2s .4s; }
+/* obiectul luat în mână (fără cartonașul lui) și cartonașul rămas gol; vezi lift() în joaca.js */
+.luat {
+  position: fixed;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(0 14px 10px rgba(50, 30, 0, .3));
+  text-shadow: 0 0 5px #fff, 0 0 5px #fff, 0 0 9px #fff;
+}
+.luat .shape { width: 84%; height: 84%; }
+.joaca .is-lifted, .joaca .is-eaten { background: rgba(255, 255, 255, .3); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .55); color: transparent; cursor: grabbing; }
+.joaca .is-lifted > *, .joaca .is-eaten > * { visibility: hidden; }
+.joaca .piece.is-lifted { background: none; box-shadow: none; }
+.joaca .is-eaten { opacity: 0; transition: opacity .3s; }
+.joaca .is-arriving { visibility: hidden; }
+.joaca .slot.is-arriving, .joaca .gap.is-arriving { visibility: visible; color: transparent; }
+.joaca .slot.is-arriving > *, .joaca .gap.is-arriving > * { visibility: hidden; }
+.nest, .bin { transition: transform .2s ease; }
+.nest.is-near, .bin.is-near { transform: scale(1.07); }
 .is-gone { visibility: hidden; }
 
 .picture { font-size: clamp(5rem, 18vh, 10rem); line-height: 1.1; }

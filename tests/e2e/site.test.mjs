@@ -1007,3 +1007,18 @@ test("povești personalizate: link secret, în afara bibliotecii, previzualizare
   assert.equal(await p.locator(".preview-banner").count(), 0, "după aprobare nu mai e previzualizare");
   assert.equal(await p.getAttribute('meta[name="robots"]', "content"), "noindex, nofollow");
 });
+
+test("cititor: telefonul descarcă imaginile mici și doar paginile apropiate", async () => {
+  const p = await page({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
+  const images = new Set();
+  p.on("request", (r) => { const m = /\/images\/([\w-]+\.webp)/.exec(r.url()); if (m) images.add(m[1]); });
+  await p.goto(`${BASE}/poveste.html?id=${STORY.id}`);
+  await p.waitForSelector(".sheet.is-current");
+  await p.waitForTimeout(800);
+  assert.deepEqual([...images].sort(), ["coperta-mic.webp", "pagina-01-mic.webp", "pagina-02-mic.webp"]);
+  await p.click("#next");
+  await p.waitForFunction(() => document.querySelectorAll(".sheet")[1].classList.contains("is-current"));
+  await p.waitForTimeout(400);
+  assert.ok(images.has("pagina-03-mic.webp") && !images.has("pagina-05-mic.webp"), [...images].join(", "));
+  assert.ok(await p.$eval(".sheet.is-current .sheet-art img", (img) => img.complete && img.naturalWidth === 768));
+});

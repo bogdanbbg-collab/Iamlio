@@ -31,8 +31,8 @@ if (!admin_session_valid()) {
     send_json(401, ['error' => 'previzualizarea cere parola']);
 }
 
-$id = isset($_GET['id']) ? (string) $_GET['id'] : '';
-$name = isset($_GET['f']) ? strtok((string) $_GET['f'], '?') : '';  // „images/x.webp?v=…” → „images/x.webp”
+$id = text_param($_GET, 'id');
+$name = (string) strtok(text_param($_GET, 'f'), '?');  // „images/x.webp?v=…” → „images/x.webp”
 $allowed = '#^(story\.json|images/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g)|audio/manifest\.json|audio/(feminin|masculin)/[a-z0-9-]+\.mp3)$#';
 if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $id) || !preg_match($allowed, $name)) {
     send_json(404, ['error' => 'fișier necunoscut']);

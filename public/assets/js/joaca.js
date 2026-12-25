@@ -204,15 +204,22 @@ window.Joaca = (function () {
     (round < game.rounds ? startRound : finish)();
   }
 
-  // Runda e câștigată: Lio spune replica (sau replicile), apoi vine următoarea.
-  function won(line) {
+  // Runda e câștigată: Lio spune replica (sau replicile), apoi vine următoarea. Dacă obiectul mai are de zburat,
+  // animate(gata) îl duce la loc, iar bucuria vine când a ajuns.
+  function won(line, animate) {
     if (locked) return;
     locked = true;
     var mine = run;
+    if (animate) animate(function () { if (mine === run) cheer(line, mine, true); });
+    else cheer(line, mine);
+  }
+
+  function cheer(line, mine, atLio) {
     round++;
     showProgress();
     notes(SOUND.good);
-    Efecte.celebrate();
+    if (atLio) Efecte.burstAt($("game-lio"), 24, 340);
+    else Efecte.celebrate();
     replay($("game-lio"), "is-happy");
     write([].concat(line).map(function (id) { return lines[id] || ""; }).join(" "));
     say(line, function () { if (mine === run) next(); });
@@ -227,6 +234,7 @@ window.Joaca = (function () {
 
   function startRound() {
     run++;
+    dropAll();
     locked = false;
     area.textContent = "";
     area.className = "area area-" + game.id;
@@ -236,6 +244,7 @@ window.Joaca = (function () {
 
   function finish() {
     run++;
+    dropAll();
     area.textContent = "";
     area.className = "area area-final";
     var stars = mistakes <= 1 ? 3 : mistakes <= 4 ? 2 : 1;
@@ -294,7 +303,7 @@ window.Joaca = (function () {
         if (locked || node.disabled) return;
         if (option.right) {
           node.classList.add("is-right");
-          onRight(missed);
+          onRight(missed, node);
           return;
         }
         node.disabled = true;
@@ -309,14 +318,171 @@ window.Joaca = (function () {
     return box;
   }
 
-  // Obiect care se trage cu degetul spre una dintre ținte; o simplă atingere cheamă onTap.
+  // ---------- obiecte luate în mână ----------
+  // Ce se mișcă pe ecran e mereu doar obiectul (biscuitele, litera, forma), niciodată cartonașul lui: cartonașul
+  // rămâne pe loc, gol, iar obiectul urmează degetul și zboară lin până unde trebuie sau înapoi acasă.
+
+  var held = []; // obiectele aflate în aer; dispar la schimbarea ecranului
+
+  // Dreptunghiul ocupat chiar de desen sau de text, nu de cutia din jurul lui.
+  function bounds(node) {
+    var picture = node.querySelector && node.querySelector("img, svg");
+    if (picture && !node.textContent.trim()) return picture.getBoundingClientRect();
+    var range = document.createRange();
+    range.selectNodeContents(node);
+    var r = range.getBoundingClientRect();
+    return r.width ? r : node.getBoundingClientRect();
+  }
+
+  // Ia obiectul de pe cartonaș. stay = cartonașul rămâne cum e (obiectul e o copie).
+  function lift(node, stay) {
+    var r = node.getBoundingClientRect();
+    var b = bounds(node);
+    var style = getComputedStyle(node);
+    var copy = el("div", "luat");
+    Array.prototype.forEach.call(node.childNodes, function (child) { copy.appendChild(child.cloneNode(true)); });
+    copy.setAttribute("aria-hidden", "true");
+    ["fontFamily", "fontSize", "fontWeight", "lineHeight", "color"].forEach(function (name) { copy.style[name] = style[name]; });
+    copy.style.width = r.width + "px";
+    copy.style.height = r.height + "px";
+    copy.style.left = r.left + "px";
+    copy.style.top = r.top + "px";
+    var cx = b.left + b.width / 2, cy = b.top + b.height / 2; // mijlocul desenului, când stă acasă
+    copy.style.transformOrigin = (cx - r.left) + "px " + (cy - r.top) + "px";
+    document.body.appendChild(copy);
+    if (!stay) node.classList.add("is-lifted");
+
+    var at = { x: 0, y: 0, s: 1, a: 0 }, goal = { x: 0, y: 0 };
+    var frame = 0, last = 0, size = 1.18;
+
+    function draw() {
+      copy.style.transform = "translate3d(" + at.x + "px," + at.y + "px,0) rotate(" + at.a + "deg) scale(" + at.s + ")";
+    }
+
+    // urmează degetul cu o mică întârziere și se înclină în direcția mișcării, ca un obiect adevărat
+    function follow(now) {
+      var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+      var ease = 1 - Math.exp(-dt * 26);
+      last = now;
+      var dx = (goal.x - at.x) * ease;
+      at.x += dx;
+      at.y += (goal.y - at.y) * ease;
+      at.s += (size - at.s) * (1 - Math.exp(-dt * 14));
+      at.a += (Math.max(-14, Math.min(14, dx * 1.6)) - at.a) * (1 - Math.exp(-dt * 12));
+      draw();
+      frame = requestAnimationFrame(follow);
+    }
+
+    function remove() {
+      cancelAnimationFrame(frame);
+      copy.remove();
+      held = held.filter(function (h) { return h !== ghost; });
+    }
+
+    // Zbor lin, pe o curbă ușoară, până la x, y (mutarea față de acasă) și mărimea s.
+    function fly(x, y, s, ms, bend, done) {
+      cancelAnimationFrame(frame);
+      var finished = false;
+      function end() {
+        if (finished) return;
+        finished = true;
+        if (held.indexOf(ghost) !== -1) done();
+      }
+      if (Efecte.calm || !copy.animate) {
+        end();
+        return;
+      }
+      var from = { x: at.x, y: at.y, s: at.s, a: at.a };
+      var steps = [];
+      for (var i = 0; i <= 12; i++) {
+        var t = i / 12, k = t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t);
+        steps.push({ transform: "translate3d(" + (from.x + (x - from.x) * k) + "px," +
+          (from.y + (y - from.y) * k - Math.sin(Math.PI * t) * bend) + "px,0) rotate(" + from.a * (1 - k) + "deg) scale(" +
+          (from.s + (s - from.s) * k) + ")" });
+      }
+      at = { x: x, y: y, s: s, a: 0 };
+      draw();
+      copy.animate(steps, { duration: ms, easing: "linear" }).onfinish = end;
+      setTimeout(end, ms + 200); // dacă pagina a stat ascunsă
+    }
+
+    var ghost = {
+      node: node,
+      grab: function () { last = performance.now(); frame = requestAnimationFrame(follow); },
+      moveTo: function (x, y) { goal = { x: x, y: y }; },
+      near: function (on) { size = on ? 0.62 : 1.18; }, // lângă țintă se micșorează, ca să se vadă ce e dedesubt
+      remove: remove,
+      // înapoi pe cartonașul lui
+      back: function () {
+        fly(0, 0, 1, 340, 0, function () { remove(); node.classList.remove("is-lifted"); });
+      },
+      // exact peste locul lui nou: dest e deja pus în pagină și apare când ajunge obiectul
+      into: function (dest, done) {
+        dest.classList.add("is-arriving");
+        var d = bounds(dest);
+        fly(d.left + d.width / 2 - cx, d.top + d.height / 2 - cy, Math.min(d.height / b.height, d.width / b.width) || 1, 420,
+          Math.abs(at.x) + Math.abs(at.y) > 20 ? 0 : 36, function () {
+            dest.classList.remove("is-arriving");
+            remove();
+            if (done) done();
+          });
+      },
+      // în gura lui Lio, din trei înghițituri
+      eat: function (lio, done) {
+        var l = lio.getBoundingClientRect();
+        var x = l.left + l.width * 0.5 - cx, y = l.top + l.height * 0.47 - cy;
+        var size = Math.min(1, l.width * 0.42 / b.width);
+        lio.classList.add("is-near");
+        fly(x, y, size, Math.abs(at.x) + Math.abs(at.y) > 20 ? 220 : 480, Math.abs(at.y) > 20 ? 0 : 40, function () {
+          if (!Efecte.calm) replay(lio, "is-eating");
+          Efecte.crumbs(l.left + l.width * 0.5, l.top + l.height * 0.5);
+          fly(x, y + 4, size * 0.62, 170, 0, function () {
+            Efecte.crumbs(l.left + l.width * 0.5, l.top + l.height * 0.5);
+            fly(x, y + 8, 0.02, 210, 0, function () {
+              remove();
+              lio.classList.remove("is-near");
+              done();
+            });
+          });
+        });
+      }
+    };
+    held.push(ghost);
+    return ghost;
+  }
+
+  function dropAll() {
+    held.slice().forEach(function (ghost) { ghost.remove(); });
+    $("game-lio").classList.remove("is-near", "is-eating");
+  }
+
+  // Obiect care se trage cu degetul spre una dintre ținte: onDrop(ținta, obiectul din aer) hotărăște ce se întâmplă cu el
+  // (.into, .eat sau .back); o simplă atingere cheamă onTap.
   function draggable(node, targets, onDrop, onTap) {
     var start = null;
     var moved = false;
+    var ghost = null;
+    var near = null;
     node.classList.add("drag");
+
+    function targetAt(x, y) {
+      return targets().filter(function (target) {
+        var t = target.getBoundingClientRect();
+        return x > t.left - 24 && x < t.right + 24 && y > t.top - 24 && y < t.bottom + 24;
+      })[0] || null;
+    }
+
+    function mark(target) {
+      if (near === target) return;
+      if (near) near.classList.remove("is-near");
+      near = target;
+      if (near) near.classList.add("is-near");
+    }
+
     node.addEventListener("pointerdown", function (event) {
-      if (locked || node.disabled || start) return;
-      start = { x: event.clientX, y: event.clientY, id: event.pointerId };
+      if (locked || node.disabled || start || node.classList.contains("is-lifted")) return;
+      var r = node.getBoundingClientRect();
+      start = { x: event.clientX, y: event.clientY, id: event.pointerId, cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
       moved = false;
       try { node.setPointerCapture(event.pointerId); } catch (e) { /* degetul s-a ridicat deja */ }
     });
@@ -325,40 +491,32 @@ window.Joaca = (function () {
       var x = event.clientX - start.x;
       var y = event.clientY - start.y;
       if (!moved && Math.abs(x) + Math.abs(y) < 10) return;
-      moved = true;
-      node.classList.add("is-dragging");
-      node.style.transform = "translate(" + x + "px," + y + "px) scale(1.12)";
+      if (!moved) {
+        moved = true;
+        ghost = lift(node);
+        ghost.grab();
+      }
+      ghost.moveTo(x, y);
+      mark(targetAt(start.cx + x, start.cy + y));
+      if (ghost) ghost.near(near && near.id === "game-lio");
     });
     function release(event) {
       if (!start || event.pointerId !== start.id) return;
+      var hit = moved && targetAt(start.cx + event.clientX - start.x, start.cy + event.clientY - start.y);
       start = null;
-      node.classList.remove("is-dragging");
+      mark(null);
       if (!moved) return;
-      var r = node.getBoundingClientRect();
-      node.style.transform = "";
-      if (event.type === "pointercancel" || locked) return;
-      var hit = targets().filter(function (target) {
-        var t = target.getBoundingClientRect();
-        var x = r.left + r.width / 2;
-        var y = r.top + r.height / 2;
-        return x > t.left - 24 && x < t.right + 24 && y > t.top - 24 && y < t.bottom + 24;
-      })[0];
-      if (hit) onDrop(hit);
+      var mine = ghost;
+      ghost = null;
+      if (event.type === "pointercancel" || locked || !hit) mine.back();
+      else onDrop(hit, mine);
     }
     node.addEventListener("pointerup", release);
     node.addEventListener("pointercancel", release);
     node.addEventListener("click", function () {
       if (moved) { moved = false; return; } // click-ul de la sfârșitul tragerii
-      if (!locked && !node.disabled) onTap();
+      if (!locked && !node.disabled && !node.classList.contains("is-lifted")) onTap();
     });
-  }
-
-  function flyTo(node, target) {
-    var a = node.getBoundingClientRect();
-    var b = target.getBoundingClientRect();
-    node.classList.add("is-eaten");
-    node.style.transform = "translate(" + (b.left + b.width / 2 - a.left - a.width / 2) + "px," +
-      (b.top + b.height * 0.45 - a.top - a.height / 2) + "px) scale(.15)";
   }
 
   // ---------- vârsta, deschiderea unei activități și pornirea paginii ----------
@@ -384,6 +542,7 @@ window.Joaca = (function () {
   function open(id) {
     game = id ? config.find(id) : null;
     run++;
+    dropAll();
     stopVoice();
     $("menu").hidden = !!game;
     screen.hidden = !game;
@@ -471,6 +630,6 @@ window.Joaca = (function () {
     addLines: addLines, json: json, say: say, notes: notes, greet: greet,
     ask: ask, show: show, praise: praise, won: won, wrong: wrong, advance: advance, later: later,
     isLocked: function () { return locked; },
-    choices: choices, draggable: draggable, flyTo: flyTo, starRow: starRow, start: start
+    choices: choices, draggable: draggable, lift: lift, starRow: starRow, start: start
   };
 })();

@@ -16,6 +16,7 @@ Pe scurt, o poveste Iamlio:
 - are, ideal, **1–2 întrebări ale lui Lio** după poveste (`questions`, cu variante ilustrate — secțiunea 8);
 - dacă e **personalizată** (cu prenumele unui copil): `stories.py new "Titlu" --pentru Prenume`, **doar prenumele**,
   `"approved": false` — o aprobă doar proprietarul site-ului (secțiunea 8, „Povești personalizate”);
+  **cât timp repository-ul de pe GitHub e public, nu se face commit cu povești personalizate** (oricine le-ar putea citi);
 - are **imagini în stil de film de animație 3D pentru copii**, câte una pe pagină, care arată **exact** ce
   se întâmplă pe pagină, cu personaje identice de la o pagină la alta și fără text în imagine;
 - poate folosi **personaje cunoscute** doar dacă utilizatorul le cere, desenate fidel (secțiunea 5);

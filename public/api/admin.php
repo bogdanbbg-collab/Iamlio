@@ -10,7 +10,7 @@ require __DIR__ . '/comun.php';
 header('X-Robots-Tag: noindex, nofollow');
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
-$action = isset($_POST['actiune']) ? (string) $_POST['actiune'] : '';
+$action = text_param($_POST, 'actiune');
 
 if ($method === 'POST' && $action === 'intrare') {
     admin_login();

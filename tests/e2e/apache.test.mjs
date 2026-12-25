@@ -117,6 +117,7 @@ test("Apache: PHP funcționează (contor, panou fără parolă refuzat)", { skip
   const reads = await get("api/citiri.php");
   assert.equal(reads.status, 200, reads.body);
   assert.ok(JSON.parse(reads.body).citiri);
+  assert.equal(reads.headers.get("x-powered-by"), null, "versiunea PHP nu se vede");
   assert.equal((await get("api/admin.php")).status, 401);
 });
 

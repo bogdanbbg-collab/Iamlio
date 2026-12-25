@@ -37,6 +37,7 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 0
+          persist-credentials: false # dreptul de scriere îl primesc doar pașii care salvează
 
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
@@ -98,6 +99,8 @@ jobs:
         browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
@@ -119,7 +122,7 @@ jobs:
         timeout-minutes: 15
         run: |
           pip install -r requirements.lock
-          npm ci --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund
           scripts/instaleaza_browser.sh ${{ matrix.browser }}
 
       - name: Teste în browser — ${{ matrix.browser }}
@@ -158,6 +161,36 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 0
+          persist-credentials: false # dreptul de scriere îl primesc doar pașii care salvează
+
+      # la început: fără o conexiune sigură la host, restul nu mai are rost
+      - name: Verifică datele și certificatul FTPS
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_PORT: ${{ secrets.FTP_PORT || 21 }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          missing=""
+          [ -n "$FTP_SERVER" ] || missing="$missing FTP_SERVER"
+          [ -n "$FTP_USERNAME" ] || missing="$missing FTP_USERNAME"
+          [ -n "$FTP_PASSWORD" ] || missing="$missing FTP_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::Lipsesc secretele:$missing (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          # certificatul trebuie să fie valabil chiar pentru numele din FTP_SERVER; nu se trimite nicio parolă aici
+          python3 - <<'PY'
+          import ftplib, os, ssl, sys
+          ftp = ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=30)
+          try:
+              ftp.connect(os.environ["FTP_SERVER"], int(os.environ["FTP_PORT"]))
+              ftp.auth()
+          except ssl.SSLCertVerificationError as error:
+              sys.exit(f"::error::Certificatul serverului FTPS nu e valabil pentru FTP_SERVER: {error.verify_message}")
+          print("Certificatul serverului FTPS e valabil.")
+          ftp.close()
+          PY
 
       - name: Revenire — verifică versiunea cerută și trece pe ea
         if: env.NORMAL != 'true'
@@ -280,7 +313,7 @@ jobs:
         if: env.NORMAL == 'true'
         timeout-minutes: 15
         run: |
-          npm ci --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund
           scripts/instaleaza_browser.sh chromium
           BROWSER=chromium node --test $(ls tests/e2e/*.test.mjs | grep -v capturi)
 
@@ -311,7 +344,10 @@ jobs:
 
       - name: Salvează reparațiile, imaginile, vocea, biblioteca și rapoartele în repository
         if: env.NORMAL == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          gh auth setup-git # git cere tokenul de la gh, doar în acest pas
           git config user.name "iamlio-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A public/stories public/assets/audio rapoarte
@@ -332,21 +368,6 @@ jobs:
             fi
           fi
 
-      - name: Verifică datele FTPS
-        env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-        run: |
-          missing=""
-          [ -n "$FTP_SERVER" ] || missing="$missing FTP_SERVER"
-          [ -n "$FTP_USERNAME" ] || missing="$missing FTP_USERNAME"
-          [ -n "$FTP_PASSWORD" ] || missing="$missing FTP_PASSWORD"
-          if [ -n "$missing" ]; then
-            echo "::error::Lipsesc secretele:$missing (Settings → Secrets and variables → Actions)."
-            exit 1
-          fi
-
       - name: Urcă site-ul pe host (FTPS)
         uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
         with:
@@ -355,6 +376,7 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           port: ${{ secrets.FTP_PORT || 21 }}
           protocol: ftps
+          security: strict # certificatul serverului e verificat, ca parola să nu ajungă la altcineva
           local-dir: ./build/site/
           server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
           exclude: |
@@ -369,6 +391,8 @@ jobs:
             api/data/erori.json
             api/data/erori-vizitatori.json
             api/data/pareri.json
+            api/data/sesiuni.json
+            api/data/*-stricat-*.json
             api/data/*.tmp
             api/data/copii/**
 
@@ -397,7 +421,7 @@ jobs:
             fetch "p/$first.html" | diff -q - "build/site/p/$first.html"
             fetch "stories/$first/audio/manifest.json" | diff -q - "build/site/stories/$first/audio/manifest.json"
           fi
-          for private in citiri.json cheie.txt parola.json admin-info.json vizite.json erori.json pareri.json; do
+          for private in citiri.json cheie.txt parola.json admin-info.json vizite.json erori.json pareri.json sesiuni.json; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "$SITE_URL/api/data/$private")
             [ "$code" = "403" ] || [ "$code" = "404" ] || { echo "::error::api/data/$private este accesibil public (HTTP $code)"; exit 1; }
           done
@@ -430,7 +454,10 @@ jobs:
       # Fiecare publicare reușită primește un tag, ca să se poată reveni oricând la ea.
       - name: Marchează versiunea publicată
         if: env.NORMAL == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          gh auth setup-git
           tag="publicat-$(date -u +%Y%m%d-%H%M%S)"
           git tag "$tag" "${PUBLICAT_SHA:-HEAD}"
           # GitHub refuză tag-ul robotului dacă în versiunea publicată s-a schimbat chiar un workflow (rar): site-ul

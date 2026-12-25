@@ -64,13 +64,14 @@ jobs:
           fi
           if fetch counter "api/citiri.php" "application/json"; then
             python3 -c "import json,sys; assert isinstance(json.load(open(sys.argv[1]))['citiri'], dict)" "$dir/counter" 2>/dev/null \
+              && cp "$dir/counter" /tmp/citiri.json \
               || problems="$problems\n- contorul de citiri nu răspunde corect"
           fi
           code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "$SITE_URL/api/previzualizare.php?id=x&f=story.json")
           [ "$code" = "401" ] || problems="$problems\n- previzualizarea fără parolă răspunde cu HTTP $code (trebuia 401)"
           code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "$SITE_URL/api/admin.php")
           [ "$code" = "401" ] || problems="$problems\n- panoul de administrare răspunde fără parolă (HTTP $code; trebuia 401)"
-          for private in citiri.json cheie.txt parola.json admin-info.json vizite.json erori.json; do
+          for private in citiri.json cheie.txt parola.json admin-info.json vizite.json erori.json pareri.json sesiuni.json; do
             code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "$SITE_URL/api/data/$private")
             [ "$code" = "403" ] || [ "$code" = "404" ] || problems="$problems\n- api/data/$private e accesibil public (HTTP $code)"
           done
@@ -82,13 +83,23 @@ jobs:
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
 
+      # O copie a contorului în afara hostului (datele sunt oricum publice pe site), păstrată 30 de zile.
+      - name: Păstrează o copie a citirilor
+        if: steps.check.outputs.ok == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: copie-citiri
+          path: /tmp/citiri.json
+          retention-days: 30
+          if-no-files-found: warn
+
       - name: Deschide sau actualizează issue-ul de monitorizare
         if: steps.check.outputs.ok == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          printf "\n\nVerificarea rulează automat în fiecare oră (workflow-ul „Monitorizare site”). Issue-ul se închide singur când site-ul își revine.\n" >> /tmp/probleme.md
+          printf "\n\nVerificarea rulează automat o dată la 3 ore (workflow-ul „Monitorizare site”). Issue-ul se închide singur când site-ul își revine.\n" >> /tmp/probleme.md
           existing=$(gh issue list --state open --search "\"$TITLU\" in:title" --json number --jq '.[0].number')
           if [ -n "$existing" ]; then
             gh issue comment "$existing" --body-file /tmp/probleme.md

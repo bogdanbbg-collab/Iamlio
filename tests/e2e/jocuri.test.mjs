@@ -186,6 +186,40 @@ test("jocuri: mâncarea se poate trage cu degetul până la Lio, iar vocea se au
   await p.waitForSelector("#menu:not([hidden])");
 });
 
+test("jocuri: în mână se ia doar obiectul, fără cartonaș; lăsat în altă parte, se întoarce lin acasă", async () => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } }); // cu animațiile pornite
+  const p = await context.newPage();
+  const problems = [];
+  p.on("pageerror", (e) => problems.push(e.message));
+  await p.goto(`${BASE}/jocuri/#hraneste`);
+  await p.waitForSelector(".food .ico");
+  await p.waitForTimeout(700);
+  const lioX = (await p.locator("#game-lio").boundingBox()).x;
+  const food = await p.locator(".food").first().boundingBox();
+  await p.mouse.move(food.x + food.width / 2, food.y + food.height / 2);
+  await p.mouse.down();
+  await p.mouse.move(195, 330, { steps: 8 });
+  await p.waitForTimeout(400);
+  const held = await p.$eval(".luat", (n) => { const s = getComputedStyle(n), r = n.querySelector(".ico").getBoundingClientRect();
+    return { background: s.backgroundColor + s.backgroundImage, shadow: s.boxShadow, x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+  assert.equal(held.background, "rgba(0, 0, 0, 0)none", "fără cartonaș");
+  assert.equal(held.shadow, "none");
+  assert.ok(Math.abs(held.x - 195) < 12 && Math.abs(held.y - 330) < 12, "obiectul e sub deget");
+  assert.equal(await p.$eval(".food.is-lifted > *", (n) => getComputedStyle(n).visibility), "hidden", "nu se vede de două ori");
+  await p.mouse.up();
+  await p.waitForFunction(() => !document.querySelector(".luat, .is-lifted"));
+  // răspunsul bun: Lio mănâncă, iar locul lui pe ecran nu se schimbă
+  for (let i = 0; i < 2 && !(await starsOf(p)); i++) {
+    await p.locator(".food").nth(i).click();
+    await p.waitForTimeout(1300);
+  }
+  assert.equal(await starsOf(p), 1);
+  assert.equal(await p.locator(".luat").count(), 0);
+  assert.ok(Math.abs((await p.$eval("#game-lio", (n) => n.offsetLeft)) - lioX) < 2, "Lio stă pe loc");
+  assert.deepEqual(problems, []);
+  await context.close();
+});
+
 test("jocuri: vârsta aleasă se ține minte, iar de pe prima pagină se ajunge la jocuri", async () => {
   const p = await page(SCREENS.telefon);
   await p.goto(`${BASE}/`);

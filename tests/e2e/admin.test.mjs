@@ -4,7 +4,7 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
@@ -30,7 +30,7 @@ let server, browser, site;
 before(async () => {
   site = mkdtempSync(join(tmpdir(), "iamlio-admin-"));
   cpSync(join(ROOT, "build/site"), site, { recursive: true });
-  for (const name of ["citiri.json", "vizite.json", "erori.json", "pareri.json"]) rmSync(join(site, "api/data", name), { force: true });
+  for (const name of ["citiri.json", "vizite.json", "erori.json", "pareri.json", "sesiuni.json"]) rmSync(join(site, "api/data", name), { force: true });
   const salt = "sare";
   writeFileSync(join(site, "api/data/parola.json"),
     JSON.stringify({ salt, hash: createHash("sha256").update(salt + PASSWORD).digest("hex") }));
@@ -199,6 +199,63 @@ test("admin: previzualizarea poveștilor personalizate se deschide cu aceeași p
   const admin = await loggedIn();
   const state = await (await admin.context().request.get(`${BASE}/api/previzualizare.php?stare=1`)).json();
   assert.equal(state.autentificat, true);
+});
+
+test("admin: „Ieșire” și schimbarea parolei închid sesiunea pe server, nu doar în browser", async () => {
+  const admin = await loggedIn();
+  const [cookie] = (await admin.context().cookies()).filter((c) => c.name === "iamlio_admin");
+  const status = async (value) => {
+    const r = await fetch(`${BASE}/api/admin.php`, { headers: { Cookie: `iamlio_admin=${value}` } });
+    await r.arrayBuffer();
+    return r.status;
+  };
+  assert.equal(await status(cookie.value), 200);
+  assert.ok(!readFileSync(join(site, "api/data/sesiuni.json"), "utf-8").includes(cookie.value), "pe server stă doar amprenta");
+  const file = join(site, "api/data/parola.json");
+  const config = readFileSync(file, "utf-8");
+  writeFileSync(file, JSON.stringify({ ...JSON.parse(config), id: "alta-parola" }));
+  assert.equal(await status(cookie.value), 401, "parola schimbată închide sesiunile vechi");
+  writeFileSync(file, config);
+  assert.equal(await status(cookie.value), 200);
+  await admin.click("#logout");
+  await admin.waitForSelector("#login:not([hidden])");
+  assert.equal(await status(cookie.value), 401, "un cookie copiat nu mai merge după ieșire");
+});
+
+test("admin: un fișier de date stricat se reface din copie, nu pornește de la zero", async () => {
+  const data = join(site, "api/data");
+  mkdirSync(join(data, "copii"), { recursive: true });
+  writeFileSync(join(data, "copii/citiri-2099-01-01.json"), JSON.stringify({ citiri: { [STORY.id]: 4321 }, zile: {} }));
+  writeFileSync(join(data, "citiri.json"), '{"citiri": {"x": 1');
+  const reads = await (await fetch(`${BASE}/api/citiri.php`)).json();
+  assert.equal(reads.citiri[STORY.id], 4321);
+  assert.equal(JSON.parse(readFileSync(join(data, "citiri.json"), "utf-8")).citiri[STORY.id], 4321);
+  assert.ok(readdirSync(data).some((name) => name.startsWith("citiri-stricat-")), "fișierul stricat se păstrează");
+  for (const name of ["vizite", "pareri"]) {
+    assert.ok(readdirSync(join(data, "copii")).some((f) => f.startsWith(`${name}-`)), `copie zilnică pentru ${name}`);
+  }
+});
+
+test("admin: parametri de alt tip și povești cu link secret în rapoartele de erori", async () => {
+  rmSync(join(site, "api/data/erori-vizitatori.json"), { force: true });
+  const send = async (body) => {
+    const r = await fetch(`${BASE}/api/erori.php`, { method: "POST", body: JSON.stringify(body) });
+    await r.arrayBuffer();
+    return r.status;
+  };
+  assert.equal(await send({ tip: "js", mesaj: ["listă"] }), 400);
+  assert.equal(await send({ tip: "imagine", mesaj: "nu s-a încărcat stories/ana-k7p2qx/x.webp",
+    sursa: `${BASE}/api/previzualizare.php?id=ana-k7p2qx&f=x.webp`, pagina: "/poveste.html?x=1&id=ana-k7p2qx&y=2" }), 200);
+  assert.equal(await send({ tip: "audio", mesaj: "voce", sursa: "", pagina: `/poveste.html?x=1&id=${STORY.id}&secret=2` }), 200);
+  for (const url of ["api/citiri.php?id[]=x", "api/parere.php?id[]=x&nota[]=3"]) {
+    const r = await fetch(`${BASE}/${url}`, { method: "POST" });
+    await r.arrayBuffer();
+    assert.equal(r.status, 404, url);
+  }
+  const text = readFileSync(join(site, "api/data/erori.json"), "utf-8");
+  assert.ok(!text.includes("k7p2qx") && !text.includes("secret="), text);
+  assert.ok(JSON.parse(text).grupuri && text.includes(STORY.id));
+  assert.ok(!text.includes("Array"), "fără avertismente PHP");
 });
 
 test("admin: „Consum și cote” arată o bară pe resursă; o cotă resetată între timp apare ca 0", async () => {

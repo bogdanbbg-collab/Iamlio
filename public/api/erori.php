@@ -13,7 +13,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
 }
 $raw = (string) file_get_contents('php://input', false, null, 0, 4096);
 $report = json_decode($raw, true);
-if (!is_array($report) || empty($report['mesaj'])) {
+if (!is_array($report) || text_param($report, 'mesaj') === '') {
     send_json(400, ['error' => 'raport invalid']);
 }
 
@@ -33,6 +33,9 @@ $marks[$who] = $sent + 1;
 write_json_atomic($file, ['azi' => $today, 'amprente' => (object) $marks]);
 flock($lock, LOCK_UN);
 
-$type = isset($report['tip']) && in_array($report['tip'], TYPES, true) ? $report['tip'] : 'alta';
-record_error($type, $report['mesaj'], $report['sursa'] ?? '', (int) ($report['linie'] ?? 0), $report['pagina'] ?? '');
+$type = in_array(text_param($report, 'tip'), TYPES, true) ? $report['tip'] : 'alta';
+$line = isset($report['linie']) && is_int($report['linie']) ? $report['linie'] : 0;
+$page = preg_replace('#\?(?:.*&)?(id=[^&]*).*$|\?.*$#', '?$1', text_param($report, 'pagina')); // doar povestea, fără restul adresei
+record_error($type, without_private_stories($report['mesaj']), without_private_stories(text_param($report, 'sursa')), $line,
+    rtrim(without_private_stories($page), '?'));
 send_json(200, ['primit' => true]);

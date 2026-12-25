@@ -17,8 +17,6 @@ const WINDOW_SECONDS = 1800;
 const HOUR = 3600;
 const MAX_PER_HOUR = 120;
 const MAX_RECENT = 20000;
-const BACKUP_DAYS = 14;
-const BACKUP_EVERY = 3600;
 const KEEP_DAYS = 400;
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
@@ -30,7 +28,7 @@ if ($method !== 'GET' && $method !== 'POST') {
 // o simplă citire (GET) nu stă la coadă după o numărare: răspunde cu ce e salvat acum
 $lock = lock_resource('citiri', $method === 'POST');
 $file = data_path('citiri.json');
-$stored = read_json_file($file);
+$stored = load_data('citiri');
 // Formatul vechi era doar {"<id>": număr}.
 $counts = isset($stored['citiri']) && is_array($stored['citiri']) ? $stored['citiri'] : array_filter($stored, 'is_int');
 $recent = isset($stored['recente']) && is_array($stored['recente']) ? $stored['recente'] : [];
@@ -51,7 +49,7 @@ $counted = false;
 $public = public_story_ids();
 
 if ($method === 'POST') {
-    $id = isset($_GET['id']) ? (string) $_GET['id'] : '';
+    $id = text_param($_GET, 'id');
     $storyExists = preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $id) && isset($public[$id]);
     if (!$storyExists) {
         send_json(404, ['error' => 'poveste necunoscută']);
@@ -85,20 +83,7 @@ if ($dirty && $lock !== null) {
     if (!$saved) {
         send_json(500, ['error' => 'contorul nu a putut fi salvat']);
     }
-    // copie zilnică (doar numerele, fără amprente), reîmprospătată cel mult o dată pe oră, păstrată BACKUP_DAYS zile
-    $backups = data_path('copii');
-    if (!is_dir($backups)) {
-        mkdir($backups, 0750, true);
-    }
-    $backupFile = $backups . '/citiri-' . gmdate('Y-m-d') . '.json';
-    if (!is_file($backupFile) || filemtime($backupFile) < $now - BACKUP_EVERY) {
-        write_json_atomic($backupFile, ['citiri' => (object) $counts, 'zile' => (object) $daily]);
-        foreach (glob($backups . '/citiri-*.json') ?: [] as $old) {
-            if (filemtime($old) < $now - BACKUP_DAYS * 86400) {
-                @unlink($old);
-            }
-        }
-    }
+    backup_data('citiri', ['citiri' => (object) $counts, 'zile' => (object) $daily]);
 }
 
 $response = ['citiri' => (object) array_intersect_key($counts, $public)];

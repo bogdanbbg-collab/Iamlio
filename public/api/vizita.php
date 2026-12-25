@@ -22,7 +22,7 @@ if (admin_session_valid()) {
 $page = isset($_GET['pagina']) && in_array($_GET['pagina'], PAGES, true) ? $_GET['pagina'] : 'altele';
 $lock = lock_resource('vizite');
 $file = data_path('vizite.json');
-$stored = read_json_file($file);
+$stored = load_data('vizite');
 $today = date('Y-m-d');
 $days = isset($stored['zile']) && is_array($stored['zile']) ? $stored['zile'] : [];
 $marks = isset($stored['azi'], $stored['amprente']) && $stored['azi'] === $today && is_array($stored['amprente'])
@@ -45,5 +45,10 @@ $days = array_slice($days, -KEEP_DAYS, null, true);
 
 if (!write_json_atomic($file, ['zile' => (object) $days, 'azi' => $today, 'amprente' => (object) $marks])) {
     send_json(500, ['error' => 'vizita nu a putut fi salvată']);
+}
+backup_data('vizite', ['zile' => (object) $days]);
+fclose($lock);
+if (($stored['azi'] ?? '') !== $today) {
+    clean_old_data();
 }
 send_json(200, ['numarat' => true]);
