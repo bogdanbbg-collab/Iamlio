@@ -5,3 +5,4 @@ public/api/data/*
 !public/api/data/.htaccess
 build/
 node_modules/
+.claude/worktrees/
