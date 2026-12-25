@@ -31,11 +31,12 @@
   <meta name="apple-mobile-web-app-title" content="Iamlio">
   <link rel="preload" href="assets/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/lume.css">
 </head>
-<body class="home" data-pagina="povesti">
+<body class="home biblioteca" data-pagina="povesti">
   <header class="site-header">
     <a class="brand" href="./">
-      <img src="favicon.svg" alt="" width="44" height="44">
+      <img src="assets/img/lume/lio-cap.webp" alt="" width="52" height="52">
       <span>I am <strong>Lio</strong></span>
     </a>
     <nav class="site-nav" aria-label="Lumea lui Lio">
@@ -43,18 +44,19 @@
       <a href="jocuri/"><span aria-hidden="true">🎲</span> Jocuri</a>
       <a href="invata/"><span aria-hidden="true">🎓</span> Învață</a>
     </nav>
+    <div id="sunete"></div>
   </header>
 
   <main>
     <section class="hero">
       <button id="hero-lio" class="hero-lio" type="button" aria-label="Atinge-l pe Lio ca să-ți vorbească">
-        <img src="assets/img/lio.svg" alt="" width="270" height="300">
+        <img src="assets/img/lume/lio-arata.webp" alt="" width="425" height="560">
       </button>
       <div class="bubble">
         <h1>Bună! Eu sunt Lio.</h1>
         <p id="lio-says">Alege o poveste și ți-o citesc eu.</p>
         <button id="lio-picks" class="lio-picks" type="button" hidden>
-          <img src="assets/img/lio-cap.svg" alt="" width="36" height="36">
+          <img src="assets/img/lume/lio-cap.webp" alt="" width="36" height="36">
           <span>Lio, alege tu!</span>
         </button>
       </div>
@@ -97,6 +99,8 @@
   </footer>
 
   <script src="assets/js/iamlio.js" defer></script>
+  <script src="assets/js/iconite.js" defer></script>
+  <script src="assets/js/efecte.js" defer></script>
   <script src="assets/js/library.js" defer></script>
 </body>
 </html>

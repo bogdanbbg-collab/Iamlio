@@ -23,12 +23,13 @@
   <link rel="preload" href="assets/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/joaca.css">
+  <link rel="stylesheet" href="assets/css/lume.css">
 </head>
 <body class="joaca" data-pagina="jocuri">
   <div id="menu">
     <header class="site-header">
       <a class="brand" href="./">
-        <img src="favicon.svg" alt="" width="44" height="44">
+        <img src="assets/img/lume/lio-cap.webp" alt="" width="52" height="52">
         <span>I am <strong>Lio</strong></span>
       </a>
       <nav class="site-nav" aria-label="Lumea lui Lio">
@@ -36,13 +37,14 @@
         <a href="jocuri/" aria-current="page"><span aria-hidden="true">🎲</span> Jocuri</a>
         <a href="invata/"><span aria-hidden="true">🎓</span> Învață</a>
       </nav>
+      <div id="sunete"></div>
     </header>
     <main class="menu-main">
       <div class="menu-hello">
         <button class="menu-lio" id="menu-lio" type="button" aria-label="Lio îți spune ce să faci">
-          <img src="assets/img/lio.svg" alt="" width="270" height="300">
+          <img src="assets/img/lume/lio-arata.webp" alt="" width="425" height="560">
         </button>
-        <h1>Jocurile lui Lio</h1>
+        <h1 class="titlu">Jocurile lui Lio</h1>
       </div>
       <div class="ages" id="ages" role="group" aria-label="Câți ani ai?"></div>
       <div class="tiles" id="tiles"></div>
@@ -61,6 +63,8 @@
   </div>
 
   <script src="assets/js/iamlio.js" defer></script>
+  <script src="assets/js/iconite.js" defer></script>
+  <script src="assets/js/efecte.js" defer></script>
   <script src="assets/js/joaca.js" defer></script>
   <script src="assets/js/jocuri.js" defer></script>
 </body>

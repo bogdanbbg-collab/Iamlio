@@ -71,6 +71,11 @@ codul site-ului (`public/*.html`, `public/assets/`, `scripts/`, `.github/`) — 
     (o noțiune: `teach` = explicația, `ask` = întrebarea, `options` = variantele, **prima e cea corectă**)
   - `assets/js/joaca.js` + `assets/css/joaca.css` — motorul comun al jocurilor și lecțiilor (voce, runde, stele)
   - vocile lor sunt în `assets/audio/jocuri|invata|engleza/` (generate automat); subpaginile au `<base href="../">`
+  - `assets/css/lume.css` — aspectul „Lumii lui Lio”: scena de pe prima pagină, decorurile, butoanele, animațiile;
+    imaginile sunt în `assets/img/lume/` (Lio, prietenii și fundalurile, decupate din ilustrațiile poveștilor)
+  - `assets/js/efecte.js` — sunetele butoanelor (făcute pe loc, din note; se opresc din butonul cu difuzor), scântei, confetti
+  - `assets/js/iconite.js` + `assets/img/iconite/` — iconițele 3D care înlocuiesc automat emoji-urile din pagini
+    (scrii în continuare emoji obișnuit; unul fără imagine rămâne emoji)
   - `assets/js/iamlio.js` — funcții comune (vocea aleasă, contorul de citiri, Lio animat)
   - `assets/css/style.css` — stilurile (responsive: telefon, tabletă, calculator)
   - `assets/img/lio*.svg`, `favicon.svg` — Lio, generat din `scripts/lio_svg.py` (nu edita SVG-urile de mână)

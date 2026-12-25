@@ -3,7 +3,7 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -319,4 +319,81 @@ test("acasă: trei uși, stelele strânse dau abțibilduri, iar legăturile vech
   await p.waitForURL(/\/povesti\/\?categorie=de-culcare/);
   await p.waitForSelector('.chip[data-value="de-culcare"][aria-pressed="true"]');
   assert.match(p.url(), /\/povesti\/\?categorie=de-culcare/, "filtrele rămân pe adresa bibliotecii");
+});
+
+// ---------- aspectul: scena, iconițele 3D, sunetele ----------
+
+test("iconițe: fiecare emoji din jocuri și lecții are imaginea lui 3D, iar lista se potrivește cu fișierele", () => {
+  const code = readFileSync(join(BUILT, "assets/js/iconite.js"), "utf-8");
+  const list = [...code.match(/var CODES = \(([\s\S]*?)\)\.split/)[1].matchAll(/"([^"]*)"/g)].map((m) => m[1]).join("").split(" ");
+  const files = readdirSync(join(BUILT, "assets/img/iconite")).filter((f) => f.endsWith(".webp")).map((f) => f.slice(0, -5));
+  assert.deepEqual([...list].sort(), files.sort());
+  const used = ["assets/invata.json", "assets/js/jocuri.js", "assets/js/iamlio.js"].flatMap((f) =>
+    readFileSync(join(BUILT, f), "utf-8").match(/[\u{1F000}-\u{1FAFF}\u2600-\u26FF\u2702-\u27BF\u2B50](?:\uFE0F|\u200D\p{Extended_Pictographic}\uFE0F?)*/gu));
+  const code3d = (e) => [...e.replace(/\uFE0F/g, "")].map((c) => c.codePointAt(0).toString(16)).join("-");
+  assert.deepEqual([...new Set(used)].filter((e) => !/[★☆♥♡✕]/.test(e) && !list.includes(code3d(e))), []);
+});
+
+for (const [name, size] of Object.entries(SCREENS)) {
+  test(`acasă, ${name}: scena încape, tot ce se atinge răspunde, ziua și noaptea sunt accesibile`, async () => {
+    const p = await page(size);
+    const missing = [];
+    p.on("response", (r) => { if (r.status() >= 400 && !r.url().includes("/api/")) missing.push(r.url()); });
+    await p.goto(`${BASE}/`);
+    await p.waitForSelector(".sticker");
+    const outside = await p.evaluate(() => [...document.querySelectorAll(".door, .astru, .sound-btn, .menu-lio, .titlu, .lio-spune, .door-text")]
+      .filter((e) => { const r = e.getBoundingClientRect(); return r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || !r.width || e.scrollWidth > e.clientWidth + 2; })
+      .map((e) => e.className));
+    assert.deepEqual(outside, []);
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "pagina nu se mișcă lateral");
+    const covered = await p.evaluate(() => [...document.querySelectorAll(".door, .astru, .sound-btn, .menu-lio, .prieten:not(.tren)")].filter((e) => {
+      e.scrollIntoView({ block: "center" });
+      const r = e.getBoundingClientRect();
+      return !e.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+    }).map((e) => e.className));
+    assert.deepEqual(covered, [], "se poate atinge fiecare personaj");
+    for (const friend of ["pufi", "mia", "hopi"]) await p.click(`.${friend}`);
+    await p.click("#menu-lio");
+    assert.match((await p.evaluate(() => window.spoken)).pop(), /lumea/);
+    await p.addScriptTag({ path: AXE });
+    for (let i = 0; i < 2; i++) {
+      const bad = await p.evaluate(async () => (await window.axe.run(document, {
+        runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] } })).violations.map((v) => `${v.id}: ${v.nodes[0].target}`));
+      assert.deepEqual(bad, []);
+      const label = await p.getAttribute("#astru", "aria-label");
+      await p.click("#astru");
+      assert.notEqual(await p.getAttribute("#astru", "aria-label"), label);
+    }
+    assert.deepEqual(missing, []);
+    assert.deepEqual(p.problems, []);
+  });
+}
+
+test("acasă, cu animații: baloanele se sparg, scânteile dispar singure, iar ușa deschide pagina", async () => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const p = await context.newPage();
+  const problems = [];
+  p.on("pageerror", (e) => problems.push(e.message));
+  await p.goto(`${BASE}/`);
+  await p.locator(".balon").first().dispatchEvent("click");
+  assert.equal(await p.locator(".balon.spart").count(), 1);
+  assert.equal(await p.locator("canvas.fx").count(), 1);
+  await p.waitForSelector("canvas.fx", { state: "detached" });
+  await p.click(".door-invata");
+  await p.waitForURL(/\/invata\/$/);
+  await p.goBack();
+  await p.waitForSelector(".door-invata:not(.se-deschide)");
+  assert.deepEqual(problems, []);
+  await context.close();
+});
+
+test("sunetele butoanelor se pot opri și rămân oprite", async () => {
+  const p = await page(SCREENS.telefon);
+  await p.goto(`${BASE}/`);
+  assert.equal(await p.getAttribute(".sound-btn", "aria-pressed"), "true");
+  await p.click(".sound-btn");
+  for (const path of ["", "povesti/", "jocuri/", "invata/"]) {
+    await p.goto(`${BASE}/${path}`);
+    await p.waitForSelector('.sound-btn[aria-pressed="false"]');
+  }
 });

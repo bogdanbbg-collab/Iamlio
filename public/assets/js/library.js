@@ -355,7 +355,7 @@
   var lastLine = -1;
   var audio = new Audio();
 
-  Iamlio.inlineSvg(heroLio, "assets/img/lio.svg");
+  Efecte.soundButton(document.getElementById("sunete"));
   fetch("assets/lio-replici.json").then(function (r) { return r.json(); }).then(function (d) { lines = d.replici; }).catch(function () {});
   fetch("assets/audio/manifest.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) { manifest = d; }).catch(function () {});

@@ -106,6 +106,7 @@
       entry.node.classList.add("is-gone");
       left--;
       if (left) {
+        Efecte.burstAt(home, 14, 200);
         notes(SOUND.good);
         say(entry.item[0]);
       } else won(praise());
@@ -134,7 +135,7 @@
   }
 
   var GAMES = [
-    { id: "hraneste", age: "3-4", title: "Hrănește-l pe Lio", icon: "🍎", color: "#FFD9CF", deck: FOODS, play: function (n) {
+    { id: "hraneste", age: "3-4", scene: "gradina", title: "Hrănește-l pe Lio", icon: "🍎", color: "#FFD9CF", deck: FOODS, play: function (n) {
       var wanted = deck[n];
       var clash = LOOKALIKES[wanted[0]] || [];
       var options = withOthers(wanted, FOODS.filter(function (f) { return clash.indexOf(f[0]) === -1; }), n < 2 ? 2 : 3);
@@ -161,7 +162,7 @@
       area.appendChild(box);
     } },
 
-    { id: "animale", age: "3-4", title: "Cine face așa?", icon: "🐮", color: "#D8F0D2", deck: ANIMALS, play: function (n) {
+    { id: "animale", age: "3-4", scene: "pajiste", title: "Cine face așa?", icon: "🐮", color: "#D8F0D2", deck: ANIMALS, play: function (n) {
       var wanted = deck[n];
       ask("cine-" + wanted[0]);
       choices(withOthers(wanted, ANIMALS, n < 2 ? 2 : 3).map(function (a) {
@@ -169,7 +170,7 @@
       }), "", function () { won("face-" + wanted[0]); });
     } },
 
-    { id: "forme", age: "3-4", title: "Culori și forme", icon: "🔷", color: "#DCE6FF", play: function (n) {
+    { id: "forme", age: "3-4", scene: "iarna", title: "Culori și forme", icon: "🔷", color: "#DCE6FF", play: function (n) {
       var count = n < 2 ? 2 : 3;
       if (n % 2 === 0) {
         ask("forme");
@@ -186,7 +187,7 @@
       }
     } },
 
-    { id: "litere", age: "5-6", title: "Prima literă", icon: "🔤", color: "#FFE7A8", deck: LETTERS, play: function (n) {
+    { id: "litere", age: "5-6", scene: "padure", title: "Prima literă", icon: "🔤", color: "#FFE7A8", deck: LETTERS, play: function (n) {
       var wanted = deck[n];
       ask("litera-" + wanted[0]);
       bigPicture(wanted[1], wanted[0]);
@@ -195,7 +196,7 @@
       }), "choices-text", function () { won("incepe-" + wanted[0]); });
     } },
 
-    { id: "numara", age: "5-6", title: "Numără cu Lio", icon: "🐞", color: "#FFD6DE", play: function (n) {
+    { id: "numara", age: "5-6", scene: "toamna", title: "Numără cu Lio", icon: "🐞", color: "#FFD6DE", play: function (n) {
       var total = random([2, 3, 5, 6, 7][n], [4, 6, 8, 10, 10][n]);
       var thing = pick(COUNTED);
       var counted = 0;
@@ -221,7 +222,7 @@
         "choices-text", function () { won(praise()); });
     } },
 
-    { id: "perechi", age: "5-6", title: "Găsește perechile", icon: "🦋", color: "#D3F1EC", play: function (n) {
+    { id: "perechi", age: "5-6", scene: "lac", title: "Găsește perechile", icon: "🦋", color: "#D3F1EC", play: function (n) {
       var pairs = [2, 3, 3, 4, 6][n];
       var cards = shuffle(PAIRS).slice(0, pairs);
       var openCard = null;
@@ -236,7 +237,7 @@
         card.appendChild(face);
         card.addEventListener("click", function () {
           if (busy || J.isLocked() || card.classList.contains("is-open")) return;
-          notes(SOUND.tap);
+          notes(SOUND.flip);
           card.classList.add("is-open");
           card.setAttribute("aria-label", PAIR_NAMES[picture]);
           if (!openCard) {
@@ -249,6 +250,8 @@
             first.card.classList.add("is-pair");
             card.classList.add("is-pair");
             left--;
+            Efecte.burstAt(card, 16, 220);
+            Efecte.burstAt(first.card, 16, 220);
             if (left) notes(SOUND.good);
             else won(praise());
             return;
@@ -266,7 +269,7 @@
       area.appendChild(box);
     } },
 
-    { id: "cuvinte", age: "7-8", title: "Scrie cuvântul", icon: "✏️", color: "#E6DAFA", play: function (n) {
+    { id: "cuvinte", age: "7-8", scene: "iarna", title: "Scrie cuvântul", icon: "✏️", color: "#E6DAFA", play: function (n) {
       var word = pick(WORDS[n]);
       var letters = word[1].split("");
       var at = 0;
@@ -308,7 +311,7 @@
       area.appendChild(tiles);
     } },
 
-    { id: "socoteste", age: "7-8", title: "Socotește", icon: "➕", color: "#FFDDB8", play: function (n) {
+    { id: "socoteste", age: "7-8", scene: "apus", title: "Socotește", icon: "➕", color: "#FFDDB8", play: function (n) {
       var minus = n === 1 || n === 3;
       var top = n < 2 ? 10 : 20;
       var a, b, result;
@@ -335,7 +338,7 @@
         });
     } },
 
-    { id: "urmeaza", age: "7-8", title: "Ce urmează?", icon: "🧩", color: "#CFEAF7", play: function (n) {
+    { id: "urmeaza", age: "7-8", scene: "lac", title: "Ce urmează?", icon: "🧩", color: "#CFEAF7", play: function (n) {
       var shown, right, options, names = {};
       ask("urmeaza");
       if (n === 2 || n === 4) {
@@ -378,7 +381,10 @@
 
   GAMES.forEach(function (g) {
     g.rounds = 5;
-    g.prepare = function () { deck = shuffle(g.deck || []); };
+    g.prepare = function () {
+      deck = shuffle(g.deck || []);
+      deck.forEach(function (x) { Iconite.preload(x[1]); }); // imaginile sunt gata înainte de runda lor
+    };
   });
 
   J.start({
@@ -389,6 +395,7 @@
       tiles.textContent = "";
       GAMES.filter(function (g) { return g.age === age; }).forEach(function (g) {
         var tile = button("tile");
+        tile.dataset.sunet = "";
         tile.dataset.game = g.id;
         tile.style.setProperty("--tint", g.color);
         var icon = el("span", "tile-icon", g.icon);
@@ -396,7 +403,9 @@
         var text = el("span", "tile-text");
         text.appendChild(el("span", "tile-title", g.title));
         text.appendChild(starRow(Iamlio.starsFor(g.id)));
-        tile.appendChild(icon);
+        var scene = el("span", "tile-scene fundal-" + g.scene);
+        scene.appendChild(icon);
+        tile.appendChild(scene);
         tile.appendChild(text);
         tile.addEventListener("click", function () { location.hash = g.id; });
         tiles.appendChild(tile);

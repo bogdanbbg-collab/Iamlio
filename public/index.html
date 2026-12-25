@@ -29,32 +29,56 @@
   <meta name="apple-mobile-web-app-title" content="Iamlio">
   <link rel="preload" href="assets/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preload" href="assets/img/lume/pajiste.webp" as="image">
   <link rel="stylesheet" href="assets/css/joaca.css">
+  <link rel="stylesheet" href="assets/css/lume.css">
 </head>
 <body class="home joaca acasa">
-  <main class="menu-main">
-    <div class="menu-hello">
-      <button class="menu-lio" id="menu-lio" type="button" aria-label="Atinge-l pe Lio ca să-ți vorbească">
-        <img src="assets/img/lio.svg" alt="" width="270" height="300">
-      </button>
-      <h1>Lumea lui Lio</h1>
+  <main class="lume" id="lume">
+    <div class="scena" id="scena">
+      <div class="peisaj" data-adanc="6" aria-hidden="true"></div>
+      <div class="stelute" id="stelute" aria-hidden="true"></div>
+      <div class="curcubeu" aria-hidden="true"></div>
+      <img class="pasare pasare-1" src="assets/img/iconite/1f426.webp" alt="" width="256" height="256">
+      <img class="pasare pasare-2" src="assets/img/iconite/1f98b.webp" alt="" width="256" height="256">
+      <div class="scena-sus">
+        <button class="astru" id="astru" type="button" data-sunet aria-label="Fă noapte">
+          <img class="soare" src="assets/img/iconite/1f31e.webp" alt="" width="256" height="256">
+          <img class="luna" src="assets/img/iconite/1f31d.webp" alt="" width="256" height="256">
+        </button>
+        <h1 class="titlu" aria-label="Lumea lui Lio">Lumea lui Lio</h1>
+        <div id="sunete"></div>
+      </div>
+      <div class="scena-mijloc">
+        <button class="prieten pufi" type="button" data-sunet aria-label="Pufi, norul"><img src="assets/img/lume/pufi.webp" alt="" width="393" height="300"></button>
+        <div class="baloane" id="baloane"></div>
+        <button class="prieten tren" type="button" data-sunet aria-label="Trenulețul"><img src="assets/img/lume/tren.webp" alt="" width="560" height="420"></button>
+        <button class="prieten mia" type="button" data-sunet aria-label="Mia, oița"><img src="assets/img/lume/mia.webp" alt="" width="273" height="380"></button>
+        <button class="prieten hopi" type="button" data-sunet aria-label="Hopi, broscuța"><img src="assets/img/lume/hopi.webp" alt="" width="251" height="300"></button>
+        <div class="lio-loc">
+          <p class="lio-spune" id="lio-spune">Bună! Atinge-mă!</p>
+          <button class="menu-lio" id="menu-lio" type="button" data-sunet aria-label="Atinge-l pe Lio ca să-ți vorbească">
+            <img src="assets/img/lume/lio.webp" alt="" width="435" height="640" fetchpriority="high">
+          </button>
+        </div>
+      </div>
+      <nav class="doors" aria-label="Ce facem azi?">
+        <a class="door door-povesti" href="povesti/" data-sunet>
+          <img class="door-icon" src="assets/img/iconite/1f4d6.webp" alt="" width="256" height="256">
+          <span class="door-text"><strong>Poveștile lui Lio</strong><span>Ascultă o poveste</span></span>
+        </a>
+        <a class="door door-jocuri" href="jocuri/" data-sunet>
+          <img class="door-icon" src="assets/img/iconite/1f3b2.webp" alt="" width="256" height="256">
+          <span class="door-text"><strong>Jocurile lui Lio</strong><span>Hai să ne jucăm</span></span>
+        </a>
+        <a class="door door-invata" href="invata/" data-sunet>
+          <img class="door-icon" src="assets/img/iconite/1f393.webp" alt="" width="256" height="256">
+          <span class="door-text"><strong>Învață cu Lio</strong><span>Descoperă ceva nou</span></span>
+        </a>
+      </nav>
     </div>
 
-    <nav class="doors" aria-label="Ce facem azi?">
-      <a class="door door-povesti" href="povesti/">
-        <span class="door-icon" aria-hidden="true">📖</span>
-        <span class="door-text"><strong>Poveștile lui Lio</strong><span>Ascultă o poveste</span></span>
-      </a>
-      <a class="door door-jocuri" href="jocuri/">
-        <span class="door-icon" aria-hidden="true">🎲</span>
-        <span class="door-text"><strong>Jocurile lui Lio</strong><span>Hai să ne jucăm</span></span>
-      </a>
-      <a class="door door-invata" href="invata/">
-        <span class="door-icon" aria-hidden="true">🎓</span>
-        <span class="door-text"><strong>Învață cu Lio</strong><span>Descoperă ceva nou</span></span>
-      </a>
-    </nav>
-
+    <div class="menu-main">
     <section class="album" aria-labelledby="album-title">
       <div class="album-head">
         <h2 id="album-title">Albumul meu</h2>
@@ -68,6 +92,7 @@
       <h2>Pentru părinți</h2>
       <p>Povești ilustrate citite cu voce, jocuri și lecții scurte de română, matematică, engleză, geografie și biologie, pentru copii de 3–8 ani. Totul e gratuit, fără reclame și fără cont. Stelele se păstrează doar pe acest dispozitiv.</p>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -75,6 +100,8 @@
   </footer>
 
   <script src="assets/js/iamlio.js" defer></script>
+  <script src="assets/js/iconite.js" defer></script>
+  <script src="assets/js/efecte.js" defer></script>
   <script src="assets/js/joaca.js" defer></script>
   <script src="assets/js/acasa.js" defer></script>
 </body>

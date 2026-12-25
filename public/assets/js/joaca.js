@@ -4,7 +4,6 @@ window.Joaca = (function () {
   "use strict";
 
   var HINT_AFTER = 2; // după atâtea greșeli, răspunsul bun începe să strălucească
-  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (id) { return document.getElementById(id); };
 
   // ---------- ajutoare ----------
@@ -20,6 +19,14 @@ window.Joaca = (function () {
     var node = el("button", className, text);
     node.type = "button";
     if (label) node.setAttribute("aria-label", label);
+    return node;
+  }
+
+  // Personaj sau obiect decupat din ilustrațiile poveștilor (assets/img/lume/).
+  function image(name) {
+    var node = el("img");
+    node.src = "assets/img/lume/" + name + ".webp";
+    node.alt = "";
     return node;
   }
 
@@ -124,32 +131,9 @@ window.Joaca = (function () {
     if (started && started.catch) started.catch(function () { setTimeout(finish, 900); });
   }
 
-  var context = null;
-
-  function notes(list) {
-    var Context = window.AudioContext || window.webkitAudioContext;
-    if (!Context) return;
-    try {
-      context = context || new Context();
-      if (context.state === "suspended") context.resume();
-      list.forEach(function (note, i) {
-        var start = context.currentTime + i * 0.09;
-        var tone = context.createOscillator();
-        var volume = context.createGain();
-        tone.type = "triangle";
-        tone.frequency.value = note;
-        volume.gain.setValueAtTime(0.0001, start);
-        volume.gain.exponentialRampToValueAtTime(0.14, start + 0.015);
-        volume.gain.exponentialRampToValueAtTime(0.0001, start + 0.22);
-        tone.connect(volume);
-        volume.connect(context.destination);
-        tone.start(start);
-        tone.stop(start + 0.25);
-      });
-    } catch (e) { /* fără efecte sonore */ }
-  }
-
-  var SOUND = { tap: [520], good: [523, 659, 784], bad: [262, 233], win: [523, 659, 784, 1047, 784, 1047] };
+  // sunetele sunt în efecte.js
+  var SOUND = { tap: "tap", good: "good", bad: "bad", win: "win", flip: "flip" };
+  var notes = Efecte.sound;
 
   // ---------- desfășurarea unui joc ----------
 
@@ -228,6 +212,7 @@ window.Joaca = (function () {
     round++;
     showProgress();
     notes(SOUND.good);
+    Efecte.celebrate();
     replay($("game-lio"), "is-happy");
     write([].concat(line).map(function (id) { return lines[id] || ""; }).join(" "));
     say(line, function () { if (mine === run) next(); });
@@ -273,7 +258,7 @@ window.Joaca = (function () {
       area.appendChild(gift);
     } else {
       var lio = el("div", "final-lio");
-      Iamlio.inlineSvg(lio, "assets/img/lio-bravo.svg");
+      lio.appendChild(image("lio-rade"));
       area.appendChild(lio);
     }
     var again = button("pill final-btn", "Încă o dată");
@@ -284,7 +269,7 @@ window.Joaca = (function () {
     actions.appendChild(again);
     actions.appendChild(other);
     area.appendChild(actions);
-    if (!calm) confetti();
+    Efecte.confetti();
   }
 
   // ★★☆, pentru final și pentru meniuri
@@ -294,21 +279,6 @@ window.Joaca = (function () {
     row.setAttribute("role", "img");
     row.setAttribute("aria-label", count + " din 3 stele");
     return row;
-  }
-
-  function confetti() {
-    var colors = ["#F8C95A", "#EC8A35", "#2BA99D", "#E2557A", "#5B7BE0"];
-    var box = el("div", "confetti");
-    box.setAttribute("aria-hidden", "true");
-    for (var i = 0; i < 36; i++) {
-      var piece = el("i");
-      piece.style.left = random(0, 100) + "%";
-      piece.style.background = colors[i % colors.length];
-      piece.style.animationDelay = random(0, 900) + "ms";
-      piece.style.animationDuration = random(1800, 3200) + "ms";
-      box.appendChild(piece);
-    }
-    area.appendChild(box);
   }
 
   // Variante din care una e bună. options: { label, text sau node, right }; onRight primește câte greșeli au fost.
@@ -425,7 +395,9 @@ window.Joaca = (function () {
     }
     $("game-title").textContent = game.title;
     screen.style.setProperty("--tint", game.color);
+    screen.className = "game fundal-" + game.scene;
     if (game.prepare) game.prepare();
+    notes("open");
     round = 0;
     mistakes = 0;
     showProgress();
@@ -451,7 +423,6 @@ window.Joaca = (function () {
   // Lio din meniu: își spune replica la atingere.
   function greet(id) {
     var lio = $("menu-lio");
-    Iamlio.inlineSvg(lio, "assets/img/lio.svg");
     lio.addEventListener("click", function () {
       replay(lio, "is-happy");
       say(id);
@@ -484,7 +455,8 @@ window.Joaca = (function () {
     });
     $("back").addEventListener("click", goToMenu);
     $("game-lio").addEventListener("click", function () { if (!locked) say(question); });
-    Iamlio.inlineSvg($("game-lio"), "assets/img/lio.svg");
+    $("game-lio").appendChild(image("lio-arata"));
+    if ($("sunete")) Efecte.soundButton($("sunete"));
     greet(options.greeting);
     Iamlio.bindVoiceSwitch($("voice-switch"), function () { say(options.greeting); });
     window.addEventListener("hashchange", route);

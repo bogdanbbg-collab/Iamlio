@@ -10,6 +10,8 @@
   var subjects = [];
   var lessons = [];
 
+  var SCENES = { romana: "toamna", matematica: "apus", engleza: "lac", geografie: "iarna", biologie: "padure" };
+
   // „🐱 pisică” → { icon, text }; „@ro România” → steag; „carte” → doar text.
   var FLAGS = { ro: ["v", "#002B7F", "#FCD116", "#CE1126"], fr: ["v", "#0055A4", "#FFFFFF", "#EF4135"],
     it: ["v", "#009246", "#FFFFFF", "#CE2B37"], de: ["h", "#000000", "#DD0000", "#FFCE00"],
@@ -141,6 +143,8 @@
       };
     }
 
+    Iconite.preload(JSON.stringify(lesson));
+
     var challenge = lesson.sort ? sorting(lesson) : lesson.order ? ordering(lesson) : null;
     [[0, 1, 2], [3, 4, 5]].forEach(function (group) {
       group.forEach(function (n) { steps.push(teach(n)); });
@@ -148,7 +152,7 @@
     });
     if (challenge) steps.push(challenge);
 
-    var activity = { id: lesson.id, title: lesson.title, color: subjectOf(lesson).color, rounds: steps.length,
+    var activity = { id: lesson.id, title: lesson.title, color: subjectOf(lesson).color, scene: SCENES[lesson.subject], rounds: steps.length,
       play: function (n) { steps[n](); } };
     return activity;
   }
@@ -185,6 +189,7 @@
         }
         nodes.forEach(function (b) { b.classList.remove("is-hint"); });
         var parts = parse(item);
+        Efecte.burstAt(bin, 14, 200);
         bin.lastChild.appendChild(el("span", "", parts.icon || parts.text));
         at++;
         if (at === queue.length) {
@@ -269,12 +274,14 @@
       section.style.setProperty("--tint", subject.color);
       var heading = el("h2", "", subject.name);
       var icon = el("span", "", subject.icon + " ");
+      icon.className = "subject-icon";
       icon.setAttribute("aria-hidden", "true");
       heading.insertBefore(icon, heading.firstChild);
       section.appendChild(heading);
       var list = el("div", "lessons");
       lessons.filter(function (l) { return l.age === age && l.subject === subject.id; }).forEach(function (l) {
         var node = button("lesson");
+        node.dataset.sunet = "";
         node.dataset.lesson = l.id;
         var picture = el("span", "lesson-icon", l.icon);
         picture.setAttribute("aria-hidden", "true");
