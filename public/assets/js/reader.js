@@ -3,8 +3,11 @@
 
   // Cine a cerut „mișcare redusă” în sistem vede paginile schimbându-se fără animație.
   var REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var TURN_MS = REDUCED_MOTION ? 1 : 1300;    // o întoarcere completă de pagină, ca într-o carte adevărată
-  var MIN_TURN_MS = REDUCED_MOTION ? 1 : 450; // după un swipe, restul întoarcerii nu e mai scurt de atât
+  var TURN_MS = REDUCED_MOTION ? 1 : 1000;    // o întoarcere completă de pagină, ca într-o carte adevărată
+  var MIN_TURN_MS = REDUCED_MOTION ? 1 : 350; // după un swipe, restul întoarcerii nu e mai scurt de atât
+  var FAST_TURN_MS = REDUCED_MOTION ? 1 : 240; // când cel mic apasă repede de mai multe ori, foile se dau repede
+  var BACK_EDGE = 0.2;     // atingerea în marginea din stânga a cărții = pagina dinainte
+  var FORWARD_EDGE = 0.75; // de aici spre dreapta = pagina următoare; la mijloc, atingerea nu dă pagina
   var TAP_MAX_MOVE = 10;
   var TAP_MAX_MS = 600;
   var PAUSE_BEFORE_TURN_MS = 1200;
@@ -41,6 +44,7 @@
   var quizEl = null; // dialogul cu întrebările lui Lio, creat la prima deschidere
   var sheets = [];
   var index = 0;
+  var goal = 0;      // pagina la care vrea să ajungă cel mic: apăsările rapide se adună, nu se pierd
   var busy = false;
 
   var reading = false;
@@ -86,7 +90,7 @@
   var PHONE = Math.min(window.innerWidth, window.innerHeight) <= 500;
   function setSource(img, src, small) {
     if (small && !PHONE) {
-      img.sizes = "(orientation: portrait) 92vw, 55vw";
+      img.sizes = "(orientation: portrait) 92vw, 62vw";
       img.srcset = base + small + " 768w, " + base + src + " 1536w";
     }
     img.src = base + (small && PHONE ? small : src);
@@ -229,7 +233,7 @@
         coverText.appendChild(says);
       }
       coverText.appendChild(el("h2", null, item.title));
-      coverText.appendChild(el("p", "cover-reads"));
+      coverText.appendChild(el("p", "cover-reads")); // doar pe telefoane; pe ecrane mari contorul e în bara de sus
       // indicații cu semne, pe înțelesul celor care încă nu citesc
       var hint = el("p", "cover-hint");
       hint.appendChild(el("span", "hint", "▶ Apasă pe Lio"));
@@ -241,8 +245,8 @@
       front.appendChild(animatedArt(item.image, false, item.animation, item.imageSmall));
       var text = el("div", "sheet-text");
       text.appendChild(pageText(item));
-      text.appendChild(el("span", "page-num", String(item.number)));
       front.appendChild(text);
+      front.appendChild(el("span", "page-num", String(item.number)));
     } else {
       var end = el("div", "sheet-end");
       var lio = el("img", "end-lio");
@@ -258,10 +262,8 @@
       var again = el("button", "pill", "Citește din nou");
       again.type = "button";
       again.addEventListener("click", function () {
-        stopAudio();
         setReading(false);
-        index = 0;
-        render();
+        jumpTo(0);
       });
       var more = el("a", "pill pill-alt", "Alte povești");
       more.href = "povesti/";
@@ -288,34 +290,40 @@
   }
 
   // Textul paginii, cu fiecare replică din regia de voce într-un <span>, ca să poată fi evidențiată când e citită.
+  // Fiecare replică de dialog („— …”) începe pe rândul ei, ca în cărțile tipărite: spațiul dinaintea liniuței devine
+  // rând nou (tot un singur caracter, deci pozițiile replicilor nu se schimbă).
+  function dialogueLines(text) {
+    return text.replace(/([.!?…:”"»)]) (?=[—–] [^a-zăâîșț])/g, "$1\n");
+  }
+
   function pageText(item) {
-    var p = el("p");
-    var cursor = 0;
+    var p = el("p", "page-text");
+    var full = item.text;
     var ranges = [];
+    var cursor = 0;
     for (var i = 0; i < item.narration.length; i++) {
-      var at = item.text.indexOf(item.narration[i], cursor);
+      var at = full.indexOf(item.narration[i], cursor);
       if (at === -1) { ranges = null; break; }
-      ranges.push([at, at + item.narration[i].length]);
       cursor = at + item.narration[i].length;
-    }
-    if (!item.narration.length) {
-      p.textContent = item.text;
-      return p;
+      ranges.push([at, cursor]);
     }
     if (!ranges) { // textul și regia diferă doar prin punctuație: afișăm replicile, una după alta
-      item.narration.forEach(function (part, n) {
-        if (n) p.appendChild(document.createTextNode(" "));
-        p.appendChild(el("span", "seg", part));
+      full = item.narration.join(" ");
+      cursor = 0;
+      ranges = item.narration.map(function (part) {
+        var range = [cursor, cursor + part.length];
+        cursor = range[1] + 1;
+        return range;
       });
-      return p;
     }
+    full = dialogueLines(full);
     var last = 0;
     ranges.forEach(function (range) {
-      if (range[0] > last) p.appendChild(document.createTextNode(item.text.slice(last, range[0])));
-      p.appendChild(el("span", "seg", item.text.slice(range[0], range[1])));
+      if (range[0] > last) p.appendChild(document.createTextNode(full.slice(last, range[0])));
+      p.appendChild(el("span", "seg", full.slice(range[0], range[1])));
       last = range[1];
     });
-    if (last < item.text.length) p.appendChild(document.createTextNode(item.text.slice(last)));
+    if (last < full.length) p.appendChild(document.createTextNode(full.slice(last)));
     return p;
   }
 
@@ -328,7 +336,13 @@
   function resumeBox() {
     var box = el("div", "resume");
     box.hidden = true;
-    box.appendChild(el("p", "resume-text"));
+    var says = el("p", "resume-says");
+    var face = el("img", "lio-bubble-face");
+    face.src = "assets/img/lume/lio-cap.webp";
+    face.alt = "";
+    says.appendChild(face);
+    says.appendChild(el("span", "resume-text"));
+    box.appendChild(says);
     var go = el("button", "pill resume-continue", "▶ Continuă");
     go.type = "button";
     go.addEventListener("click", function () {
@@ -339,7 +353,7 @@
     restart.type = "button";
     restart.addEventListener("click", function () {
       Iamlio.writeSetting(RESUME_KEY, "0");
-      box.hidden = true;
+      updateResume();
     });
     var actions = el("div", "resume-actions");
     actions.appendChild(go);
@@ -353,35 +367,56 @@
     var page = savedPage();
     if (!box) return;
     box.hidden = !page;
-    if (page) box.querySelector(".resume-text").textContent = "Ai rămas la pagina " + page + ".";
+    // cât timp Lio întreabă de unde continuăm, întrebarea ține locul salutului și al indicațiilor (încape pe orice ecran)
+    box.closest(".cover-text").classList.toggle("has-resume", !!page);
+    if (page) box.querySelector(".resume-text").textContent = "Ai rămas la pagina " + page + ". Continuăm de acolo?";
+    fitSheet(box.closest(".sheet"));
   }
 
   function jumpTo(target) {
     stopAudio();
-    index = target;
+    cancelFlight();
+    busy = false;
+    index = goal = target;
+    if (!target) updateResume();
     render();
     if (reading) playCurrent();
   }
 
-  // Textele lungi (până la 70 de cuvinte pe pagină, cât permit regulile) trebuie să încapă fără derulare:
-  // dacă textul unei pagini nu încape, litera se micșorează puțin, doar pentru pagina aceea.
+  // Totul trebuie să încapă fără derulare, pe orice ecran: textul paginii (până la 70 de cuvinte), coperta (cu întrebarea
+  // „Continuăm?”) și finalul (cu toate butoanele). Pe rând: litera se micșorează până la 15 px, apoi imaginea lasă
+  // puțin loc (se micșorează întreagă, nu se taie), și abia la urmă litera coboară la 13 px. Dacă tot nu încape
+  // (ecran neobișnuit de mic), pagina se derulează.
   // Se refac: la pornire, după încărcarea fontului, când pagina devine vizibilă și ori de câte ori cartea își
   // schimbă mărimea (ecran rotit, bara de sus care crește când apare „Citită de X ori”, imagini încărcate).
+  var GOOD_TEXT_PX = 15;
   var MIN_TEXT_PX = 13;
+  var MIN_ART = 0.7;
   function fitSheet(sheet) {
-    var text = sheet && sheet.querySelector(".sheet-text:not(.cover-text)");
+    var text = sheet && sheet.querySelector(".sheet-text, .sheet-end");
     if (!text) return;
     text.style.fontSize = "";
+    sheet.style.removeProperty("--art");
     var overflows = function () { return text.scrollHeight > text.clientHeight + 1; };
     if (!overflows()) return;
-    // căutare înjumătățită între mărimea minimă și cea normală: câteva măsurători, nu zeci
-    var lo = MIN_TEXT_PX, hi = parseFloat(getComputedStyle(text).fontSize);
-    while (hi - lo > 0.5) {
-      var mid = (lo + hi) / 2;
-      text.style.fontSize = mid + "px";
-      if (overflows()) hi = mid; else lo = mid;
+    // căutare înjumătățită între ce încape sigur (lo) și ce nu încape (hi): câteva măsurători, nu zeci
+    function search(lo, hi, step, apply) {
+      apply(lo);
+      if (overflows()) return false;
+      while (hi - lo > step) {
+        var mid = (lo + hi) / 2;
+        apply(mid);
+        if (overflows()) hi = mid; else lo = mid;
+      }
+      apply(lo);
+      return true;
     }
-    text.style.fontSize = lo + "px";
+    var fontSize = function (px) { text.style.fontSize = px + "px"; };
+    var artSize = function (share) { sheet.style.setProperty("--art", share); };
+    var normal = parseFloat(getComputedStyle(text).fontSize);
+    if (search(Math.min(GOOD_TEXT_PX, normal), normal, 0.5, fontSize)) return;
+    if (sheet.querySelector(".sheet-art") && search(MIN_ART, 1, 0.02, artSize)) return;
+    search(MIN_TEXT_PX, GOOD_TEXT_PX, 0.25, fontSize);
   }
   function fitText() {
     sheets.forEach(fitSheet);
@@ -403,6 +438,11 @@
   // fontul pentru diacritice se poate încărca mai târziu și schimbă lățimea rândurilor
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", fitSoon);
 
+  function syncArrows() {
+    prevBtn.disabled = goal === 0;
+    nextBtn.disabled = goal === sheets.length - 1;
+  }
+
   function render() {
     sheets.forEach(function (sheet, i) {
       sheet.className = "sheet" + (i === index ? " is-current" : i === index + 1 ? " is-next" : "");
@@ -415,8 +455,7 @@
     });
     fitSheet(sheets[index]);
     fitSheet(sheets[index + 1]);
-    prevBtn.disabled = index === 0;
-    nextBtn.disabled = index === sheets.length - 1;
+    syncArrows();
     if (index > 0) Iamlio.writeSetting(RESUME_KEY, index < sheets.length - 1 ? String(index) : "0");
     if (index === sheets.length - 1) Iamlio.saveStars("poveste-" + storyId, 1); // o poveste ascultată = o stea
     clearSpoken();
@@ -441,30 +480,60 @@
 
   // ---------- întoarcerea paginilor ----------
 
+  // Foaia aflată în mișcare. Una singură la un moment dat; dacă cel mic se grăbește, mișcarea ei se scurtează (hurry).
+  var flight = null;
+
   function animateTo(sheet, angle, done, duration) {
     var ms = duration || TURN_MS;
-    var finished = false;
-    function finish() {
-      if (finished) return;
-      finished = true;
-      sheet.removeEventListener("transitionend", onEnd);
-      done();
-    }
-    function onEnd(event) {
-      if (event.target === sheet && event.propertyName === "transform") finish();
-    }
-    sheet.addEventListener("transitionend", onEnd);
-    sheet.style.transition = "transform " + ms + "ms cubic-bezier(.3, .1, .2, 1)";
+    cancelFlight();
+    flight = { sheet: sheet, angle: angle, done: done, timer: setTimeout(land, REDUCED_MOTION ? ms : ms + 150) };
+    sheet.style.transition = "transform " + ms + "ms cubic-bezier(.45, .1, .3, 1)";
     sheet.style.transform = "rotateY(" + angle + "deg)";
-    setTimeout(finish, ms + 150);
+    // dosul foii se topește după ce foaia a trecut de cotor, ca să nu rămână o pagină goală peste restul ecranului
+    var back = sheet.querySelector(".face-back");
+    back.style.transition = "opacity " + ms * 0.4 + "ms ease " + (angle ? ms * 0.35 : ms * 0.05) + "ms";
+    back.style.opacity = angle ? 0 : 1;
+  }
+
+  function cancelFlight() {
+    if (flight) clearTimeout(flight.timer);
+    flight = null;
+  }
+
+  function land() {
+    var landed = flight;
+    cancelFlight();
+    if (landed) landed.done();
+  }
+
+  book.addEventListener("transitionend", function (event) {
+    if (flight && event.target === flight.sheet && event.propertyName === "transform") land();
+  });
+
+  function hurry() {
+    if (!flight || flight.hurried || REDUCED_MOTION) return;
+    var sheet = flight.sheet;
+    // unghiul de acum, citit din matricea rotației: foaia continuă de unde este, doar mai repede
+    var now = -Math.acos(Math.max(-1, Math.min(1, new DOMMatrix(getComputedStyle(sheet).transform).m11))) * 180 / Math.PI;
+    var left = Math.abs(flight.angle - now) / 180;
+    pose(sheet, now);
+    animateTo(sheet, flight.angle, flight.done, Math.max(60, FAST_TURN_MS * left));
+    flight.hurried = true;
+  }
+
+  // Așază foaia la un unghi, fără animație (începutul întoarcerii sau foaia trasă cu degetul).
+  function pose(sheet, angle) {
+    var back = sheet.querySelector(".face-back");
+    sheet.style.transition = back.style.transition = "none";
+    sheet.style.transform = "rotateY(" + angle + "deg)";
+    back.style.opacity = Math.min(1, (180 + angle) / 60);
+    void sheet.offsetWidth; // aplică poziția înainte de animația care urmează
   }
 
   function prepareTurn(direction) {
     var sheet = direction > 0 ? sheets[index] : sheets[index - 1];
-    sheet.style.transition = "none";
     sheet.className = "sheet is-turning";
-    sheet.style.transform = "rotateY(" + (direction > 0 ? 0 : -180) + "deg)";
-    void sheet.offsetWidth; // aplică poziția de start înainte de animație
+    pose(sheet, direction > 0 ? 0 : -180);
     return sheet;
   }
 
@@ -472,26 +541,32 @@
     return direction > 0 ? index < sheets.length - 1 : index > 0;
   }
 
-  // remaining = cât mai are pagina de parcurs (1 = toată întoarcerea), ca după swipe să nu „sară”.
-  function completeTurn(direction, sheet, remaining) {
-    var share = remaining === undefined ? 1 : remaining;
+  function completeTurn(direction, sheet, duration) {
     animateTo(sheet, direction > 0 ? -180 : 0, function () {
       index += direction;
+      held = null; // locul oprit era pe pagina dinainte
       render();
       busy = false;
-      afterTurn();
-    }, Math.max(MIN_TURN_MS, TURN_MS * share));
+      // au rămas apăsări de făcut: următoarea foaie pornește imediat
+      if (goal !== index) startTurn(goal > index ? 1 : -1);
+      else if (reading) playCurrent();
+    }, duration);
   }
 
-  function turn(direction) {
-    if (busy || !canTurn(direction)) return;
+  function startTurn(direction) {
     busy = true;
     stopAudio();
-    completeTurn(direction, prepareTurn(direction));
+    completeTurn(direction, prepareTurn(direction), goal === index + direction ? TURN_MS : FAST_TURN_MS);
   }
 
-  function afterTurn() {
-    if (reading) playCurrent();
+  // Fiecare apăsare contează, oricât de repede vine: mută ținta, iar foile ajung din urmă.
+  function turn(direction) {
+    var target = goal + direction;
+    if (!sheets.length || target < 0 || target > sheets.length - 1 || (drag && drag.active)) return;
+    goal = target;
+    syncArrows();
+    if (busy) hurry();
+    else startTurn(direction);
   }
 
   // Swipe: pagina urmează degetul, apoi se întoarce sau revine.
@@ -499,7 +574,7 @@
 
   // Un singur deget contează: al doilea deget pus pe ecran în timpul unui gest e ignorat.
   book.addEventListener("pointerdown", function (event) {
-    if (drag || busy || event.button > 0 || event.target.closest("a, button")) return;
+    if (drag || busy && !flight || event.button > 0 || event.target.closest("a, button")) return;
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY, t: Date.now(), moved: 0,
              active: false, direction: 0, sheet: null, progress: 0 };
   });
@@ -510,6 +585,11 @@
     var dy = event.clientY - drag.y;
     drag.moved = Math.max(drag.moved, Math.abs(dx), Math.abs(dy));
     if (!drag.active) {
+      if (busy) { // foaia dinainte încă se întoarce; o atingere scurtă tot se numără (vezi endDrag)
+        drag.x = event.clientX;
+        drag.y = event.clientY;
+        return;
+      }
       if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy)) return;
       var direction = dx < 0 ? 1 : -1;
       if (!canTurn(direction)) {
@@ -519,14 +599,14 @@
       drag.active = true;
       drag.direction = direction;
       busy = true;
-      stopAudio();
+      holdAudio(); // dacă pagina revine, Lio continuă de unde a rămas
       drag.sheet = prepareTurn(direction);
       book.setPointerCapture(event.pointerId);
     }
     var progress = Math.min(1, Math.max(0, (dx * -drag.direction) / (book.clientWidth * 0.85)));
     drag.progress = progress;
     var angle = drag.direction > 0 ? -180 * progress : -180 * (1 - progress);
-    drag.sheet.style.transform = "rotateY(" + angle + "deg)";
+    pose(drag.sheet, angle);
   });
 
   function endDrag(event) {
@@ -534,29 +614,43 @@
     var current = drag;
     drag = null;
     if (!current.active) {
-      // Atingere scurtă, fără mișcare (nu derularea textului): dreapta = înainte, stânga = înapoi.
+      // Atingere scurtă, fără mișcare (nu derularea textului): marginea din dreapta = înainte, cea din stânga = înapoi.
+      // Copiii ating des personajele din imagine: acolo pagina nu se dă, doar săgeata arată cum se merge mai departe.
       var isTap = event.type === "pointerup" && current.moved < TAP_MAX_MOVE && Date.now() - current.t < TAP_MAX_MS;
       if (isTap) {
         var rect = book.getBoundingClientRect();
-        turn(event.clientX > rect.left + rect.width / 2 ? 1 : -1);
+        var place = (event.clientX - rect.left) / rect.width;
+        if (place < BACK_EDGE) turn(-1);
+        else if (place > FORWARD_EDGE) turn(1);
+        else nudgeArrow();
       }
       return;
     }
     var cancelled = event.type === "pointercancel"; // gest întrerupt de browser: pagina revine
     var fast = Date.now() - current.t < 300 && current.progress > 0.08;
     if (!cancelled && (current.progress > 0.3 || fast)) {
-      completeTurn(current.direction, current.sheet, 1 - current.progress);
+      goal = index + current.direction;
+      syncArrows();
+      completeTurn(current.direction, current.sheet, Math.max(MIN_TURN_MS, TURN_MS * (1 - current.progress)));
     } else {
       animateTo(current.sheet, current.direction > 0 ? 0 : -180, function () {
         render();
         busy = false;
-        afterTurn();
+        if (goal !== index) startTurn(goal > index ? 1 : -1);
+        else if (reading) playCurrent();
       }, Math.max(MIN_TURN_MS, TURN_MS * current.progress));
     }
   }
 
   book.addEventListener("pointerup", endDrag);
   book.addEventListener("pointercancel", endDrag);
+
+  function nudgeArrow() {
+    if (nextBtn.disabled) return;
+    nextBtn.classList.remove("is-nudged");
+    void nextBtn.offsetWidth;
+    nextBtn.classList.add("is-nudged");
+  }
 
   prevBtn.addEventListener("click", function () { turn(-1); });
   nextBtn.addEventListener("click", function () { turn(1); });
@@ -626,8 +720,21 @@
   audio.addEventListener("pause", function () { talking(false); });
   audio.addEventListener("ended", function () { talking(false); clearSpoken(); });
 
+  // Locul în care a fost oprită vocea (pagina, fișierul, secunda): la „continuă”, Lio nu o ia de la capăt.
+  // Se uită când se schimbă pagina sau vocea.
+  var held = null;
+  function holdAudio() {
+    var place = reading && timedUrl && !audio.error
+      ? { index: index, url: timedUrl, time: audio.currentTime, ended: audio.ended } : held;
+    stopAudio();
+    held = place;
+  }
+  var timedUrl = ""; // fișierul paginii care se aude acum (gol: vocea browserului sau nimic)
+
   function stopAudio() {
     playToken++;
+    held = null;
+    timedUrl = "";
     audio.onended = null;
     audio.onerror = null;
     audio.pause();
@@ -658,6 +765,7 @@
   }
 
   function playCurrent() {
+    var place = held;
     stopAudio();
     var token = playToken;
     var item = items[index];
@@ -665,13 +773,25 @@
     var voiceTiming = manifest && manifest.timing && manifest.timing[Iamlio.getVoice()];
     timing = voiceTiming && voiceTiming[item.audio] || null;
     if (url) {
-      audio.src = url;
+      timedUrl = url;
+      if (place && place.index === index && place.url === url) {
+        if (place.ended && autoTurn && index < sheets.length - 1) { // pagina fusese citită până la capăt
+          held = place;
+          onReadEnd(token);
+          return;
+        }
+        // fișierul e deja încărcat și stă la secunda la care a fost oprit
+        if (Math.abs(audio.currentTime - place.time) > 0.3) audio.currentTime = place.time;
+      } else {
+        audio.src = url;
+      }
       applyAudioSettings();
       // dacă fișierul lipsește sau nu se poate reda, citește vocea browserului, o singură dată
       var fellBack = false;
       var fallback = function () {
         if (fellBack || token !== playToken) return;
         fellBack = true;
+        timedUrl = "";
         speak(item.speech, token);
       };
       audio.onended = function () { onReadEnd(token); };
@@ -708,16 +828,15 @@
     }, PAUSE_BEFORE_TURN_MS);
   }
 
+  // on = false: Lio se oprește și ține minte locul; on = true: continuă de acolo (sau începe pagina).
   function setReading(on) {
+    if (!on) holdAudio();
     reading = on;
     playBtn.classList.toggle("is-playing", on);
     playBtn.setAttribute("aria-label", on ? "Oprește citirea" : "Lio citește povestea");
-    if (!on) {
-      stopAudio();
-      return;
-    }
-    if (index === sheets.length - 1) {
-      index = 0;
+    if (!on) return;
+    if (index === sheets.length - 1 && !held && !busy) {
+      index = goal = 0;
       render();
     }
     if (!busy) playCurrent();
@@ -750,7 +869,11 @@
     audio.volume = bedtime ? BEDTIME_VOLUME : 1;
   }
 
+  // Cât timp setările sunt deschise, Lio tace; la închidere continuă de unde a rămas.
+  var resumeAfterSettings = false;
   function openSettings() {
+    resumeAfterSettings = reading;
+    if (reading) setReading(false);
     settingsEl.hidden = false;
     settingsBtn.setAttribute("aria-expanded", "true");
     document.getElementById("settings-close").focus();
@@ -760,6 +883,10 @@
     settingsEl.hidden = true;
     settingsBtn.setAttribute("aria-expanded", "false");
     settingsBtn.focus();
+    if (resumeAfterSettings) {
+      resumeAfterSettings = false;
+      setReading(true);
+    }
   }
 
   // Cât timp un dialog e deschis, Tab și Shift+Tab rămân în el (nu ajung la cartea din spate).
@@ -846,6 +973,7 @@
     document.body.classList.toggle("bedtime", bedtime);
     var endLio = book.querySelector(".end-lio");
     if (endLio) endLio.src = bedtime ? "assets/img/lume/lio-somnoros.webp" : endLio.getAttribute("data-awake");
+    if (sheets.length) fitSheet(sheets[sheets.length - 1]); // finalul are un buton în plus seara
     bedtimeInput.checked = bedtime;
     applyAudioSettings();
   }
@@ -906,8 +1034,8 @@
     render();
     fitText();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitText);
-    updateResume();
     applyBedtime();
+    updateResume();
     if (story.personalized) markPersonal(story);
     else if (preview) markChecking();
     if (autoStart) startByItself();
@@ -1064,13 +1192,16 @@
     close.addEventListener("click", closeQuiz);
     head.appendChild(close);
     panel.appendChild(head);
+    // antetul (cu ✕) și butoanele stau mereu pe ecran; doar mijlocul se derulează, dacă nu încape
+    var body = el("div", "quiz-body");
+    var ask = el("div", "quiz-ask");
+    var reply = el("div", "quiz-reply");
 
     var face = el("img", "quiz-lio");
     face.src = "assets/img/lume/lio-arata.webp";
     face.alt = "";
-    panel.appendChild(face);
-    var text = el("p", "quiz-question", question.text);
-    panel.appendChild(text);
+    ask.appendChild(face);
+    ask.appendChild(el("p", "quiz-question", question.text));
     var feedback = el("p", "quiz-feedback");
     feedback.setAttribute("aria-live", "polite");
 
@@ -1104,7 +1235,8 @@
             }
           });
           next.hidden = false;
-          next.focus();
+          next.focus({ preventScroll: true });
+          feedback.scrollIntoView({ block: "nearest" });
         } else {
           card.classList.remove("is-wrong");
           void card.offsetWidth;
@@ -1112,16 +1244,22 @@
           var retry = lioLine("incearca", ["Hmm, aproape! Mai încearcă o dată."]);
           feedback.textContent = retry.text;
           sayQuiz(retry.url, retry.text);
+          feedback.scrollIntoView({ block: "nearest" });
         }
       });
       grid.appendChild(card);
     });
-    panel.appendChild(grid);
-    panel.appendChild(feedback);
+    reply.appendChild(grid);
+    reply.appendChild(feedback);
+    body.appendChild(ask);
+    body.appendChild(reply);
+    panel.appendChild(body);
 
     var actions = el("div", "quiz-actions");
-    var again = el("button", "pill pill-alt", "🔊 Ascultă din nou");
+    var again = el("button", "pill pill-alt quiz-again", "🔊");
     again.type = "button";
+    again.setAttribute("aria-label", "Ascultă din nou");
+    again.appendChild(el("span", "quiz-again-text", "Ascultă din nou"));
     again.addEventListener("click", askAloud);
     var last = number === questions.length - 1;
     var next = el("button", "pill", last ? "Gata!" : "Următoarea întrebare");
@@ -1148,7 +1286,8 @@
   }
 
   Iamlio.bindVoiceSwitch(document.querySelector("#settings .voice-switch"), function () {
-    if (reading && !busy) playCurrent();
+    // alt glas: pagina se citește de la început, la închiderea setărilor
+    if (held) { held.url = ""; held.time = 0; }
   });
 
   if (!/^[a-z0-9-]+$/.test(storyId)) {
