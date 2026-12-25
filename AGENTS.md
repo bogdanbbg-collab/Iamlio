@@ -109,7 +109,10 @@ confirmă; cercul se repetă până nu mai rămâne nimic grav. Agenții sunt î
   `python3 scripts/imagini.py test` (sau workflow-ul „Test generare imagini”) arată care merge
 - `rapoarte/` — raportul fiecărei povești după publicare (PUBLICATĂ / NEPUBLICATĂ și ce e de corectat)
 - `scripts/consum.py` — consumul serviciilor (voci, imagini, GitHub Actions, spațiu) pentru panoul de administrare
-- `scripts/voce.py` — regia de voce (Google Chirp 3 HD, rezervă edge-tts; tonuri, profiluri de personaj, pauze, lipirea cu ffmpeg)
+- `scripts/voce.py` — regia de voce (Gemini TTS „povestitorul”, Google Chirp 3 HD, rezervă edge-tts; tonuri, profiluri de personaj,
+  pauze, lipirea cu ffmpeg)
+- `scripts/loturi.py` — vocea Gemini pentru jocuri, lecții și prima pagină: ~20 de replici într-o cerere, tăiate la pauze și
+  publicate doar dacă Gemini Transcribe aude exact textul lor; ce e respins rămâne pe Chirp (motivele: `rapoarte/voce-loturi.json`)
 - `tests/` — teste automate (`python3 -m unittest discover -s tests`) și teste în browser
   (`python3 scripts/stories.py stage && node --test tests/e2e/*.test.mjs`, inclusiv accesibilitatea cu axe-core),
   rulate la fiecare publicare

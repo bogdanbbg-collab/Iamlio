@@ -72,7 +72,9 @@ def gemini_voice(reports, stories_dir, now):
     used = int(_read(Path(reports) / "buget-gemini-voce.json").get(voce.gemini_day(now), 0))
     limit = int(_number("GEMINI_TTS_DAILY", voce.DEFAULT_GEMINI_DAILY))
     done = total = 0
-    for manifest_file in Path(stories_dir).glob("*/audio/manifest.json"):
+    shared = Path(stories_dir).parent / "assets" / "audio"  # prima pagină, jocurile și lecțiile
+    for manifest_file in (*Path(stories_dir).glob("*/audio/manifest.json"), shared / "manifest.json",
+                          *(shared / name / "manifest.json" for name in ("jocuri", "invata"))):
         manifest = _read(manifest_file)
         motor = manifest.get("motor") if isinstance(manifest.get("motor"), dict) else {}
         for key in voce.VOICES:
@@ -83,7 +85,8 @@ def gemini_voice(reports, stories_dir, now):
     reset = (now - timedelta(hours=8)).replace(hour=8, minute=0, second=0, microsecond=0) + timedelta(days=1)
     return resource("gemini-voce", "Voci Gemini, povestitorul (azi)", used, limit, "cereri", reset,
                     f"{done} din {total} fișiere audio au deja vocea Gemini (cu emoție); celelalte au vocea Chirp și "
-                    f"se refac câte {limit} pe zi, întâi poveștile noi și vocea feminină.")
+                    f"se refac treptat, câte {limit} cereri pe zi: întâi jocurile și lecțiile (~20 de replici pe cerere), "
+                    "apoi poveștile noi și vocea feminină.")
 
 
 def images(reports, now):
