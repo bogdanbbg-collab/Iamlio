@@ -1,296 +1,296 @@
 {
   "feminin": {
-    "meniu.mp3": "72b61510777659d013be5b1a6ffead3e75ad92f5",
-    "vreau-mar.mp3": "3ceeed7e34fe8e0b8adffb28af750e224becf186",
-    "vreau-banana.mp3": "aab214491d9571730262f524024c4efbe68150c7",
-    "vreau-morcov.mp3": "9276cbbdd3a3d3a0e1fb797931a2cf7d0b1b5ba7",
-    "vreau-capsuna.mp3": "bd314af70203481b0bd8501ebcfec83dd29031f0",
-    "vreau-struguri.mp3": "231ce9852947700a1e73f3cf3c47356abfca75ed",
-    "vreau-pepene.mp3": "08eadf4af9c246c6d1a764e05ee3047407bfbb37",
-    "vreau-paine.mp3": "404fc336af240e006148c827917473c65ab8a16e",
-    "vreau-branza.mp3": "d7398184e8c73a8d851fb0674455e3c4aaec92af",
-    "vreau-para.mp3": "43e019c209c7b2515d999805a52002cd2fe1ba7f",
-    "vreau-rosie.mp3": "9e508319d16dd25132fbe3a4f14d476ab6563dd1",
-    "vreau-inghetata.mp3": "3fa80be1a287b5f8325c275b774ad70248aeb3a8",
-    "vreau-biscuite.mp3": "d97bfeef68e2ab25e820034ac8626f5da6a2c3f0",
-    "cine-vaca.mp3": "7b87e0029820d6be6e9eae6e1ea78cb6a96a0cc7",
-    "cine-caine.mp3": "6e0572303aea04436ddc745d57e1b302116a8780",
-    "cine-pisica.mp3": "0b48214a641a9ed83bfb6059d21c7a4e030c0874",
-    "cine-oaie.mp3": "21a476b226adf4841a1550e36f8457f54c9a1fad",
-    "cine-rata.mp3": "66dad98ae2267a24206176c52e932a16e4302cb4",
-    "cine-cocos.mp3": "0578818b7b34fd5727395a6730529c54b884dae5",
-    "cine-porc.mp3": "54897ea0173e7683bedd2f2498379648a397e62e",
-    "cine-broasca.mp3": "e604ef8e05d13a3d0148389c234ed70ac6f256c2",
-    "cine-albina.mp3": "c22093edcca69b9cf9dddcb6a48d204a1ed63ba7",
-    "cine-bufnita.mp3": "a802af204c6fcf6c698c967072812f65dba02133",
-    "litera-avion.mp3": "def06c907a9403bf971c15d40dbcf402f28f9f86",
-    "litera-balon.mp3": "d34c49ea173fba6ae9ecfbe0a4fe4e276fc9e052",
-    "litera-casa.mp3": "c77aa27a17f1450b5b3516fd1f2e0889bf390cc2",
-    "litera-dovleac.mp3": "c01342b642c18357ecf9626896d37de4f99eacb7",
-    "litera-elefant.mp3": "afd5cc0fd5e197552425dfe4d32abf8573cb00ab",
-    "litera-floare.mp3": "0f57439de318d564ff0eb8553d832189f0bac2c0",
-    "litera-luna.mp3": "be704ea0d7312c94bf414c402d9630bd59b83d5f",
-    "litera-mar.mp3": "4b1f935f698130dab8321fa0f192be875ba4f492",
-    "litera-pisica.mp3": "83b99662428ba79a7baf1bbf1c304b5dbcc9285e",
-    "litera-soare.mp3": "b2e5e43e1d2efd8883c59aef5fb8bad0d64fc299",
-    "litera-tren.mp3": "c28a75a1419b13e41a9032071b2c16b1eab3dd6e",
-    "litera-urs.mp3": "1271646370e2e3e9f29f27ad19943a3b2a8c7bad",
-    "scrie-urs.mp3": "9e8cf0329f072424306684cb4d544ea9d9636fba",
-    "scrie-mar.mp3": "6cc8ba5787837a197499d5096db8f71ac712b1ee",
-    "scrie-tren.mp3": "fe10a19610b1877e3f70997325553574a44bf7fd",
-    "scrie-casa.mp3": "d4194929bd8917972266cc47c87302c2bc9d3d78",
-    "scrie-luna.mp3": "0fff057bbe0c4510cd0bf2d910b47a5eea19093c",
-    "scrie-soare.mp3": "5a1ef0c0fcc02de556c191ebc06f01e79cb975b6",
-    "scrie-peste.mp3": "9854a55fbf09fe540854bc834b8866c6e6e5c061",
-    "scrie-sarpe.mp3": "343192357e7082288c3c0b31927a3211f28ab4ec",
-    "scrie-floare.mp3": "8114494f027e0d81dc5260440811cebae2c2ca05",
-    "scrie-pisica.mp3": "142160684c26f95473f8efaf3acea71edcce5c58",
-    "scrie-iepure.mp3": "e743e75d612c6c8d906bf23fb36583a28db36623",
-    "scrie-broasca.mp3": "135efac7dd5f9ee553122e9362dcdbc38aaf8d09",
-    "numar-1.mp3": "244265de826613482f1adb7fb1bb5a0a892c31b9",
-    "numar-2.mp3": "795190653c078df90becf65059370c243f489df2",
-    "numar-3.mp3": "9daa0b8c6e71e5a2bcabf0b658352c0dc441d3cc",
-    "numar-4.mp3": "b90586a1751c52b73c80c4f4aef820941a2e10b1",
-    "numar-5.mp3": "c02d37c16711a7bcecb85bb9bb97a5e8d12b1312",
-    "numar-6.mp3": "0967ac347e461f4953bc0ed03eb4d5942a195a1b",
-    "numar-7.mp3": "908a625103887a2d44541695619d393470592986",
-    "numar-8.mp3": "872f963f2b6efd9094a1c7029e1784649101dd23",
-    "numar-9.mp3": "1a9aaa6f0f16e17b2d1aeed15729640c15477b1d",
-    "numar-10.mp3": "23f2176c90e486e244b589d860627b3b92b023b0",
-    "numar-11.mp3": "4d2ed8da63e4a577fdddf40d059bce5e5a898184",
-    "numar-12.mp3": "d0b096ed7393755d06372c683c271082cf486c33",
-    "numar-13.mp3": "c2d09b96b37d3d68c90a3123b2220a87dbeec640",
-    "numar-14.mp3": "94ab6f525f7224f5375a91f69fc6fe9a13bed980",
-    "numar-15.mp3": "e4426d2ed951beb4d7f1ffb3662595ce2cd9e646",
-    "numar-16.mp3": "7bac54688e594f5157928181a421c096bfb27384",
-    "numar-17.mp3": "376a881d6cc4f676bddfeae994fa189076f1488e",
-    "numar-18.mp3": "d9b326913e98173e9a402fca30f4eafdc04e50a3",
-    "numar-19.mp3": "94762fe6c110478424709e6e30699b5e7cb58f37",
-    "numar-20.mp3": "59a1613a2faed3f0026e4d8b894f79442c329030",
-    "numara.mp3": "4339a62bf567bf46df1497c5e6f4df41500d947a",
-    "forme.mp3": "4a2c5fc9cf8106379867c768a7d498129af19cd4",
-    "culori.mp3": "2d5887bc006940746f52e4a5e5866a773d7d16c5",
-    "perechi.mp3": "49154c154c27b441907e1c81b15726bdbf4e30c7",
-    "socoteste.mp3": "d2a970c2c0cd57152feb2d53751c0d28d1e078f2",
-    "urmeaza.mp3": "be89efd1551dfc5c76a0572840e5670b0a0febf9",
-    "cerc.mp3": "4fc617d25b6f437cf027e6a60a87010b608d86af",
-    "patrat.mp3": "3b1854ff4644f59792615f42e7169b8b9a007ebf",
-    "triunghi.mp3": "2795e3a6d8f820c2e40b2fbe621c82abf568bc08",
-    "stea.mp3": "9b909585c7bc1a9b81b27b75f1dfcb22a049dafc",
-    "inima.mp3": "f78a4d8c78a617faa272dfd58671867ec63de7fc",
-    "rosu.mp3": "ad495ce5460dc70f613eb88ee7634c61af849c0e",
-    "galben.mp3": "de5adaca334b98adbafe075f8c89c4f5eb0dd292",
-    "albastru.mp3": "84297be05f7b423e89490eb4980d7e92edc38226",
-    "verde.mp3": "0a1896321cbccfe9401a9083586d539f05f380f2",
-    "mov.mp3": "3131e9708655929bed1f90ca3b297ef93036c669",
-    "lumea.mp3": "0efc99b15df647a7e708774ed52dd730723643a9",
-    "bravo-1.mp3": "1d62203e44830aa6e6d8f01c7c0057644a053296",
-    "bravo-2.mp3": "9f3ca47335fd9be214cf30097503bc4a11021071",
-    "bravo-3.mp3": "5eec3da4dc04cff6fe34a4269bfc276d050e5996",
-    "bravo-4.mp3": "fe7cb44809ed021ab1a5e92a7289dd74e655c2ec",
-    "bravo-5.mp3": "ccc2dc8949fc057b63f170bc1161c58981769901",
-    "bun-1.mp3": "0209a1ac5eb31808fa96f0094455507838f42cd0",
-    "bun-2.mp3": "1d008b3ca36885f98976c4862641a17eb1eceff8",
-    "bun-3.mp3": "d0ade1bb9965f06fdd91e046e1da299c2f445686",
-    "face-vaca.mp3": "d77e9c594df16de77e6ae66adf58aeb60fb011a7",
-    "face-caine.mp3": "4211138935579cad97775fe64c1a1bfc2ce72f72",
-    "face-pisica.mp3": "6f1cbb7b3f8f047b25c0e9a5f59e5b9a088745bf",
-    "face-oaie.mp3": "249df68effebef638139b608b7bb7c56762fa13e",
-    "face-rata.mp3": "a180f3ed9899e1cca352c85e870b75b4f28cac42",
-    "face-cocos.mp3": "044fad29449ce89fd3e0afc5ca0c98dd331ea4e4",
-    "face-porc.mp3": "63c5adcdda8e6ae0f3b17bba90af9ad7eb40b4ca",
-    "face-broasca.mp3": "509dc9717bde3b7f41b5d5395e906385a2b0257d",
-    "face-albina.mp3": "4119b1bef46f719e996b2543bc79c158904ab2e8",
-    "face-bufnita.mp3": "ef2dc3bd56250f16e579a13847397db33ba59e4b",
-    "incepe-avion.mp3": "906f19602eeae4b37809a410ba5da3793e1177f9",
-    "incepe-balon.mp3": "a08f7760a35b9f9e753f2b8a6ac657476a94b91d",
-    "incepe-casa.mp3": "d8ce84b5ffa20db9f3ae7e5283244066076b7eee",
-    "incepe-dovleac.mp3": "5b168092bbb3b3a3915e57a214817e2873ce1d7a",
-    "incepe-elefant.mp3": "e151ecf124cf5c7858c79472325b411c91c5b1ea",
-    "incepe-floare.mp3": "5930571bdf57300a56cbf661fd2237f4c3ba3579",
-    "incepe-luna.mp3": "2ebac25e7020c866a4a45801541bf2ab5b163994",
-    "incepe-mar.mp3": "4e2326a0949083bf56ff2d6168b9f0aaa56ffb62",
-    "incepe-pisica.mp3": "6ba4e36951d6124f2fba6768fe93b8c46102dd8f",
-    "incepe-soare.mp3": "082bde45966d671b8fe5658f60d2a056de625534",
-    "incepe-tren.mp3": "4b0f4b02c9b48ca2dbdadd0a27d53505ff5de781",
-    "incepe-urs.mp3": "6917bc2a092992c90e98b21ed83ed0fddbe82aec",
-    "final-1.mp3": "774084c79ad5bb62416f06a6f0e40a9bd540d665",
-    "final-2.mp3": "ee372b04b4122a21bb9a8b298fee4313a4bc933f",
-    "abtibild.mp3": "05c4c78ab0bfc35c8c4d4ac111ac15170b4931af",
-    "incearca-1.mp3": "4b63420727ec8137bfa56bcbca6355747e73854f",
-    "incearca-2.mp3": "1aed8347786f6978bb6042037f3f2f581551daf2",
-    "incearca-3.mp3": "e0957fa977d8a4a694aee9d20bab9990e4260aaa"
+    "meniu.mp3": "261983aeab540717b322e3c687ee4775da0e0326",
+    "vreau-mar.mp3": "c347107ffb58e1fad76c33089c0eab777be70358",
+    "vreau-banana.mp3": "8480a0bf86fead210df4cc844c8e179786e011e5",
+    "vreau-morcov.mp3": "d0e5d5cd07bbe053527e2eca5de5dee6e1a909f2",
+    "vreau-capsuna.mp3": "f8c9a52d6ba89b6835b0c5ef8778e0a2c95398fd",
+    "vreau-struguri.mp3": "a4006e7e6b6dba2d749fa2955ae973f5434cdda5",
+    "vreau-pepene.mp3": "3ee651579c62694155c17234dba87bae5101773c",
+    "vreau-paine.mp3": "c7216b7691bef218ff1abce31f0ccdb410cf1669",
+    "vreau-branza.mp3": "4cc145e4a776cd4a3474520f86e7085f546a15a2",
+    "vreau-para.mp3": "8a58d223b2fe0f70e5d06bbd2eefdace96dc5047",
+    "vreau-rosie.mp3": "4e3af0c528c694d60d900ec68992d632a3ef16b8",
+    "vreau-inghetata.mp3": "659b788eeb3381baa18891316d873b9a5fe40a6c",
+    "vreau-biscuite.mp3": "babd7538a0b208d28a009d39cca913158e065f5f",
+    "cine-vaca.mp3": "b385b88168cd6e58a918dfa6567087958386f644",
+    "cine-caine.mp3": "56b3a5a8dca0ef5554f422f73d26e92ffda899d2",
+    "cine-pisica.mp3": "aa225c48b953a964a01a2946e7706501e1eed47b",
+    "cine-oaie.mp3": "1156fed8c10edbb9bf2d072ee4a297030fe3c65e",
+    "cine-rata.mp3": "23099c9ae2d58e31dbf71d42c4ed0e42a619979a",
+    "cine-cocos.mp3": "24a7d449d58b2cd1415eb0556cada1b35fa1f354",
+    "cine-porc.mp3": "ad447c5d4caf7d7a124f60bc2b957cb2b91f38dd",
+    "cine-broasca.mp3": "a6e9c329ca3b2557302705785a59523a68653df3",
+    "cine-albina.mp3": "6b537f2bd3f08681297af3d7606adc487a6a84cd",
+    "cine-bufnita.mp3": "f0495393fba5effc1fbc271a8ca72d5ec44a90c4",
+    "litera-avion.mp3": "8201da0d9784ad6eb8ff36dda872a934280be130",
+    "litera-balon.mp3": "7a087354eb57636072da7c44af35cc38ef34570d",
+    "litera-casa.mp3": "4ee539d28a1d75e419f5bcd89f7be1304543ce32",
+    "litera-dovleac.mp3": "c4ca80c9f6e0c6914d10b979c2ad44ea044d7548",
+    "litera-elefant.mp3": "05a708a254f50d05622cd8264ccb6d7f7352f704",
+    "litera-floare.mp3": "56ac0cf73151da88a8db45006eac53f383a93b9d",
+    "litera-luna.mp3": "7cde30d056141dca4ec86a7378ec727eed4ea482",
+    "litera-mar.mp3": "3f9222967818e813004c48482d29a7a4db32de02",
+    "litera-pisica.mp3": "3b933c7234ac405bc4cd4044e08db93d79001311",
+    "litera-soare.mp3": "df518a96b119c9af125b16199a362adf24597083",
+    "litera-tren.mp3": "679cb9595973bd3ad51588c0fb8a7c836c6698a9",
+    "litera-urs.mp3": "5695fd1aac6da0341bc58ce6ca7a7091df7dcbf9",
+    "scrie-urs.mp3": "53eaf06a0d57c144b323b84976f454fe945f55d4",
+    "scrie-mar.mp3": "e6db66540b28765394002a50a61fbe489010ec75",
+    "scrie-tren.mp3": "e6e79daa0e5129b833687a44b789cbd518b7cf3c",
+    "scrie-casa.mp3": "783d5d94fa46b5d6607b742aab014dce9f3c034d",
+    "scrie-luna.mp3": "fbfccdd764551134b87f62ababadc0ab16810376",
+    "scrie-soare.mp3": "a4be65eb7cb5eb7a19d6bce4c491c904434f3197",
+    "scrie-peste.mp3": "98a39efecf93e38f4bb60460695c624f1f986a78",
+    "scrie-sarpe.mp3": "4adf1d6cf422f66ca6fdbd12ce5a122a289d542c",
+    "scrie-floare.mp3": "af3ebcebf22c3f6d3c12eceb1eafc7332ab9326c",
+    "scrie-pisica.mp3": "0cd56cf848faf1f58ae26a26b970c57289964c4d",
+    "scrie-iepure.mp3": "ffc56ac4eb0f32b71f866e32ac19bf713eb320af",
+    "scrie-broasca.mp3": "deac95c63cc1c779014263ece9148a170c97b8b0",
+    "numar-1.mp3": "1f3b58421bfc3b83be3f771816a0699ec398242c",
+    "numar-2.mp3": "e3d3c2002123c4aec7ebe1e0fe50d75ac39ec4a0",
+    "numar-3.mp3": "91978b537c1f85b89f1698b45d44e2c6ade0f860",
+    "numar-4.mp3": "2a13f13354950f70d8ec5bbd6d7aa449d1dfffa7",
+    "numar-5.mp3": "c4b87a0a7a9811673e4f1d196b5aaedcfb829a0c",
+    "numar-6.mp3": "f005f8fd737d1b13c5cedba2c3735a61887f20cf",
+    "numar-7.mp3": "6e5f0ff1997af0549f95f30cb7f70c9eaf774d5b",
+    "numar-8.mp3": "6b15f19c08084a3af60dc02b81772d98d1e4bc48",
+    "numar-9.mp3": "b7382ef01b97b1b5e5525e3e63ece637c4445ed4",
+    "numar-10.mp3": "d08364eddfa328dc45df55d23d128bfa7295075a",
+    "numar-11.mp3": "8407551623a2253a3bdfce674081f882c3b8f0f1",
+    "numar-12.mp3": "b7ed2bde04e2c2024f1e886bcae54fa0db995254",
+    "numar-13.mp3": "3242d832ce5bf350dd0db926d7c78843e229cf32",
+    "numar-14.mp3": "2d8a3e04913ee7d7e28db0bf50f0c99f0541f8d4",
+    "numar-15.mp3": "977ad3c96b90e3bd15a488766f451e1ccd0679e3",
+    "numar-16.mp3": "b9a542aa5900e2885de85aa00c243529ad1c363e",
+    "numar-17.mp3": "56dd79b60387918df022629a883cbcb1818c6d48",
+    "numar-18.mp3": "21808725b5e80d5355474ff6870a11a442da0099",
+    "numar-19.mp3": "51882eb820410afc1a32ba08b18db5489d9e02be",
+    "numar-20.mp3": "3d4d56605ee98bd7db1390034affe12817585cd8",
+    "numara.mp3": "471d0ba5776211e615ad92506dcb2685b91dc383",
+    "forme.mp3": "3eee6831ca636ce9e9f2640e92964f1ebedc23c1",
+    "culori.mp3": "6b8d7269bdd1539586beb2d07d0fa74cb883dd0a",
+    "perechi.mp3": "e35826a187a081a4567960d7fa4ab574471f95d9",
+    "socoteste.mp3": "f171154c3bf4650c63f28572bc6c927c4a0d0c4b",
+    "urmeaza.mp3": "231e9126ffba442a0de7f984c108fd718d376008",
+    "cerc.mp3": "ef0d2b4baafec207f9946a949f726b80c5751738",
+    "patrat.mp3": "92d502d4c2d0533b625a277076382aa85a1d32d5",
+    "triunghi.mp3": "dfe8349f8135aa03937e44884f4de78728955af9",
+    "stea.mp3": "f5f61da624b7a1867cbfd98f5881205330557a14",
+    "inima.mp3": "3fb967f9c6392728e70195d985fbf618f18a893f",
+    "rosu.mp3": "94666407526a7efdc8b1f1aca28103eb883f3e58",
+    "galben.mp3": "b164a7e481cba423b27b049caff3966690bd88a1",
+    "albastru.mp3": "d52a4e41e76f5b0201d020e4ca15aa6f80c732e0",
+    "verde.mp3": "9a835d7f6a074b9f4543544a0ce215b5964236b1",
+    "mov.mp3": "2d32be526d68a35bd03ed23ae58d2d3f25820df4",
+    "lumea.mp3": "962b07c9f54d46912ccc9b38ad4f096d2d7fe9ad",
+    "bravo-1.mp3": "5b659cc62af28462a724354d1e6da06863d8621a",
+    "bravo-2.mp3": "4f93a28950848d30bd379d42bad50c3fdca8e223",
+    "bravo-3.mp3": "93682081dcc27f018bb2d9f626b81babf28dcc9b",
+    "bravo-4.mp3": "96e52cf3d4c2f2496857745e65a06ae58864dadf",
+    "bravo-5.mp3": "03996f29353579fdd96f642ad2d20dcb72c17edc",
+    "bun-1.mp3": "48144bb60bc53310de80a848369b39209f432991",
+    "bun-2.mp3": "6d0680e4578ddccab9ebdcfe12962016f1770d5c",
+    "bun-3.mp3": "0999aea816a2da57689d2404bbd61211e10a0f3c",
+    "face-vaca.mp3": "666423cc36eef2e7a79d6d9ed1f8acf21f7e9d88",
+    "face-caine.mp3": "c1e9b71701d7b6d91b888ef6da9c8e403986d714",
+    "face-pisica.mp3": "248ab9f87a1fccf669c7e086421fa72d7e3d28bc",
+    "face-oaie.mp3": "c53098a4125f1ae199a7c32d59936a78a544a30f",
+    "face-rata.mp3": "4313038b25a4542988c45f1d6cc5a8fca2a02cad",
+    "face-cocos.mp3": "a87d2db9ce9b937a607928cf3fb2af72d557df87",
+    "face-porc.mp3": "d358cfc7be251c84b75f6115e62bcf76d57a447d",
+    "face-broasca.mp3": "2682204e3e88060d2f9e3a3e149beb7519f6c2b5",
+    "face-albina.mp3": "e2c7b9b7cba373d526035ad5df932b15c18c55f2",
+    "face-bufnita.mp3": "0780bd6db6fd2ead63aea930f7c425592869968c",
+    "incepe-avion.mp3": "d322f27734a50c91de57b62f4557b4d01a235021",
+    "incepe-balon.mp3": "637f82c932f6118c27b50027b5975c069370c979",
+    "incepe-casa.mp3": "2c92cd61bd611b3502aaa172b162ed4adef6facf",
+    "incepe-dovleac.mp3": "dcb7daa8b0130d5e5bcfb8dfbb6f657801f6b56a",
+    "incepe-elefant.mp3": "7d656d443b6fed2f4b98b637da403dcb13745ce0",
+    "incepe-floare.mp3": "6c135c8dea9f58cf5ef29fdaafd4e9dc27df097e",
+    "incepe-luna.mp3": "c9a45799c8fb1f59661e2f57840fa9f8a48987a6",
+    "incepe-mar.mp3": "208d0de096d5e960c19f7e1ad38da328e3df41df",
+    "incepe-pisica.mp3": "cbc3e1e9acee570807902cc9e61f0c1720986868",
+    "incepe-soare.mp3": "fdd44eee6b4318a89413fb5572a485d06d82fbf0",
+    "incepe-tren.mp3": "5bfd30aee8346dd26696005dca0157949bf1ffc2",
+    "incepe-urs.mp3": "f9878736868dcc140696308dd1f675644e746924",
+    "final-1.mp3": "418c86fc9f3a633fc3a83bfa1d677e0a26120668",
+    "final-2.mp3": "1797fdb3b5f92f639f0bf0faf9f2587846f8ebd3",
+    "abtibild.mp3": "7233289160133ba415eaf6a5fdab598f554b5564",
+    "incearca-1.mp3": "bcbc77dafea41e33a3f2db4016cc9eab667abb03",
+    "incearca-2.mp3": "4f7193fbf33be902fe1a2d5572f6a4614611fec2",
+    "incearca-3.mp3": "99efe7318e15850236481af04b8ce4e2cf18089b"
   },
   "masculin": {
-    "meniu.mp3": "5ed7ed0dd0ec1cef213c0760ff50744ff15aecb3",
-    "vreau-mar.mp3": "02c5cd0f612bef1990c79f8462391bb8a26002d0",
-    "vreau-banana.mp3": "f212b93a718bc7b42506a8cd72f8876fe8f59afa",
-    "vreau-morcov.mp3": "12269df636f6be267de1896b2f14135381dbae38",
-    "vreau-capsuna.mp3": "933bffe4e53c3ea1d2fc3bc453cd51a97c59abdb",
-    "vreau-struguri.mp3": "eb3509036c1f66cf07032d6f9b2cb95fee6cc757",
-    "vreau-pepene.mp3": "6236a689b98758c55211a4a9bcc79deab7dfbe52",
-    "vreau-paine.mp3": "19039a5efb377738efc4e7698a1d17f99c29d162",
-    "vreau-branza.mp3": "ad21d423c8dc60456669a66f6c3c783399505b2a",
-    "vreau-para.mp3": "89b5db7c073dc53ff4772aafb520557807830ff9",
-    "vreau-rosie.mp3": "08141d137e1a3607f53830c902337fe4c7520980",
-    "vreau-inghetata.mp3": "b01f84ffeaa0591045ae2d9826ec75467c604c1d",
-    "vreau-biscuite.mp3": "e5e5c7def9da7d58dde8da1ba7bb8c3b795cc154",
-    "cine-vaca.mp3": "a278df2d2bbe4c8fab2159e37e5167d0fe018e0f",
-    "cine-caine.mp3": "74c908204a42e6dadddc5118ede0c9592bfb81ca",
-    "cine-pisica.mp3": "5fb28410a2bcd096a250d4a53c71e3c2b1dd923f",
-    "cine-oaie.mp3": "2f93d8d5d0813a95b746d3f4980cf90a8be86512",
-    "cine-rata.mp3": "d2558f4a1264451e7244d14b745b662230a279a1",
-    "cine-cocos.mp3": "133125a341e39dbeff0de1adac0e475aa05b77a4",
-    "cine-porc.mp3": "8603854291adfa80d7606449fe42df58042dbc47",
-    "cine-broasca.mp3": "be2ae06bbf6c99403d52f5c708878e766c257051",
-    "cine-albina.mp3": "3f8c9f8133fe01c11959f7affbe7b872fae2163d",
-    "cine-bufnita.mp3": "903b4853171e3fba2235fcefc1fd02c07fac0e39",
-    "litera-avion.mp3": "6737348b59e72a7b9a0daddc25e24dd813453fc4",
-    "litera-balon.mp3": "2f3afbd0be7f2c2842048005567438321d17f5d0",
-    "litera-casa.mp3": "c5a05d74a208457adb2d6d24c7c6cce2e7410241",
-    "litera-dovleac.mp3": "5a715c4014b2e4cf5e21dc7859a6b0fc44d3be02",
-    "litera-elefant.mp3": "78d086570d5096a87fe95cb132343ef1fb052117",
-    "litera-floare.mp3": "2dd6a5bb2dce422d9e512f8b97c5c4049e5fd7fa",
-    "litera-luna.mp3": "18ba86473b13fbf86faab58a0ea0103bc0673640",
-    "litera-mar.mp3": "83829c584d7984375d17c7ed7740fe065cc0a5ac",
-    "litera-pisica.mp3": "b32b678e5206d25b8a2aa0799e45f6b71128cda1",
-    "litera-soare.mp3": "b8cc9f41091724b58853ee770d29715249f51dcf",
-    "litera-tren.mp3": "10c7e28735b509d92a49ab85a63e7623d773c48a",
-    "litera-urs.mp3": "f45a737f345412e89a86d6959544af4b2afe9637",
-    "scrie-urs.mp3": "1b3726c8cb5bbcfcfcc2e1cb576644a21c963afd",
-    "scrie-mar.mp3": "73fade5745e0e73ffacd027522b13989b7f4a955",
-    "scrie-tren.mp3": "4a6f1d5f71c6555d44fde8538d79fec0bcfc420a",
-    "scrie-casa.mp3": "671f9a5366e67286a4a33620ddbe3922e9976d8c",
-    "scrie-luna.mp3": "456a5138a21d4d6abb490d2bbea28281c2c712f8",
-    "scrie-soare.mp3": "82cfb6a69572faa57156fedff31f8f378e258966",
-    "scrie-peste.mp3": "01bf51fae5dd59a8b032df0405f3e805b72bb38e",
-    "scrie-sarpe.mp3": "7cf36f5c2bc3518d291837944fd7269767542e2e",
-    "scrie-floare.mp3": "838fd9ba1d3255fba294ee9bfafd98c1190fe67a",
-    "scrie-pisica.mp3": "7b475ef969690d7941412e5900fdfa56041c0083",
-    "scrie-iepure.mp3": "dfadb159e978e81e41c2bd511201ebbfb1cfd387",
-    "scrie-broasca.mp3": "9d481f3c22500ac7e44c0a5592ffce39f8f398f7",
-    "numar-1.mp3": "00dacb3a8ac8ebb3a36bce3de6dea5ef6f868695",
-    "numar-2.mp3": "f4cd9c3f2eb2d56390afbf2857d7282d8e9ac851",
-    "numar-3.mp3": "440a13616d012bd2be6648316f0ae7c41db959ff",
-    "numar-4.mp3": "19afeca7b409239c18a78cf1ab9314c88a66092a",
-    "numar-5.mp3": "f071ae7af60ecf56ac80af5e010e752954dbeb8f",
-    "numar-6.mp3": "91cc69e93f8dceb95ffc7a7f66238fdf5ddf4cbd",
-    "numar-7.mp3": "339415321082c5c9d49af41307347f7dd8e57119",
-    "numar-8.mp3": "47d134410a01342ec7aec8a54bde24313e8db010",
-    "numar-9.mp3": "ee64e40dbb470f4ecd9cb0a78e304111fc409603",
-    "numar-10.mp3": "1d18b16d9cf1c74ecdb71acb4925cb6d150d1856",
-    "numar-11.mp3": "9dac8a0459b7b3896609481a32673e62345157dd",
-    "numar-12.mp3": "bd3742c201c544406b6e61d4741c25be2618bc91",
-    "numar-13.mp3": "4239cdfca4773fe4c582a17e85ab89b699e0f56a",
-    "numar-14.mp3": "4d5293071b6a9824daa9dd6d01087cee1cc02f69",
-    "numar-15.mp3": "734c5d6a0f3f0e66b7bb33724e052d5959e75ab4",
-    "numar-16.mp3": "b61f4a93024155c81d773365b1483cc93784c538",
-    "numar-17.mp3": "67523bcfa132463e51b487ada0374d3ae6066a81",
-    "numar-18.mp3": "343b7c59c27ac849a025b1a9bedde35eb0453a5d",
-    "numar-19.mp3": "3b16a8739d0020dd0c211077e5982ae003cb9793",
-    "numar-20.mp3": "f5401b136a42f7719f17570bc1043f17ce51055b",
-    "numara.mp3": "c627535174861cc0694b79075562fe58b18fb432",
-    "forme.mp3": "f4a1162862d25c5bb9d09dc1730bc7f2cdbcac13",
-    "culori.mp3": "f6cf50cb3a479cccd5b23e2de91c6964ebf4db71",
-    "perechi.mp3": "87bb1cbb8f0c525532b6bba79f4ffd274ad01f56",
-    "socoteste.mp3": "7b8a5151ec11159affdee7d74cea5818b4175376",
-    "urmeaza.mp3": "2fdc5fd004cec6a5a4e350a66e8c398adaa9d5c2",
-    "cerc.mp3": "cd3ab5239e794882ff87d7841dd6fee74cd6f86e",
-    "patrat.mp3": "cae63bbb226c834572abe88ae745d33c1ecc0b1d",
-    "triunghi.mp3": "7b508975faea1e7351b4aba4c30ccbd4e4b18529",
-    "stea.mp3": "594a7fa36e907e4a8b3a54a9135cadcb1ae8b61a",
-    "inima.mp3": "357cd068c5afcba34935b15fe3122a4d9f28361d",
-    "rosu.mp3": "5949b849d225c3347ca1f0dfc34572c0d63881a1",
-    "galben.mp3": "59f61f67a51d0ca6e0cb0a044db8e2ae7c1b704f",
-    "albastru.mp3": "ae9e362ca676cb529232e0be4ba97bff619d9784",
-    "verde.mp3": "88a1f7c7b51871e8ffd7f9aba7d073243990ba3e",
-    "mov.mp3": "b12e81abc0037363a2a539c273c759ac066dafec",
-    "lumea.mp3": "1cdd9fa4f041a0053cfb103f194e2a2f596a6deb",
-    "bravo-1.mp3": "3e9d9acc57d63c6ec9b8feb6ccc6e916970a52fe",
-    "bravo-2.mp3": "31af62a991811679146bf8043dcbf51ae1ac4652",
-    "bravo-3.mp3": "4052214ca989f307f41a514a361099cf1f1e5368",
-    "bravo-4.mp3": "3e7bda878a2256e07bafc21271302e18a1825493",
-    "bravo-5.mp3": "457f1519fe99a6953cd62522f5fd051308a462a0",
-    "bun-1.mp3": "eae7f26ea6aac80feee7f272f06a574c539fc15d",
-    "bun-2.mp3": "a67364d0cc5f5244d1ddd723253d6d75f25ad66d",
-    "bun-3.mp3": "a6065a93729f72f4c5c7d85ff76a067ebc8a3f26",
-    "face-vaca.mp3": "770b1b9f7775eebb13d2252c47f18637716f403c",
-    "face-caine.mp3": "6d3edf888343f0814c70a370a965479a77a21d87",
-    "face-pisica.mp3": "fbe337528b36e053eace037e495dde3c870ffa77",
-    "face-oaie.mp3": "697651274bbd967cf62ae6e25b60c49fd2b48152",
-    "face-rata.mp3": "c73eb3fcbb2e46b480dec3a836fa502fbc6aad85",
-    "face-cocos.mp3": "fb25af74d43f46d1aea401f0ec3710eec4d72012",
-    "face-porc.mp3": "b38b998955ab0539cd712cd649353ce7eda88451",
-    "face-broasca.mp3": "e29a08ecc978f05859ab47d84ba1ebf190f1ed7a",
-    "face-albina.mp3": "38ac4a456f75da7e9fbd3ff0174f7246965faddd",
-    "face-bufnita.mp3": "8e77db6224194b597d0783a38e3d7f6d8e215222",
-    "incepe-avion.mp3": "1200069597e505c448e5aad5e7fc3e5d76347584",
-    "incepe-balon.mp3": "a5c9733958a3cb90a6ea57558cf4c13c301e7ce0",
-    "incepe-casa.mp3": "191abb26637bd96cf5451313a3f98451711e1553",
-    "incepe-dovleac.mp3": "54f115efefca4595c4f941900d8910f37311a781",
-    "incepe-elefant.mp3": "7da06ae3d46cf61c640c272aea6ceafb1e4825c0",
-    "incepe-floare.mp3": "68c94e990aaf9579f33533c14e54c173f76d60ac",
-    "incepe-luna.mp3": "e0cb9baeef63a8e75b689a2719a49717dae3bf17",
-    "incepe-mar.mp3": "934f00fcde4bbd93983e75f8d3906d14ab18ddeb",
-    "incepe-pisica.mp3": "eb4a3e9e4d69fd861069a991f7a1f8889f42a590",
-    "incepe-soare.mp3": "c87182e1d4757150ffdf094a9b48a4ffbace870a",
-    "incepe-tren.mp3": "d7ac602d898c6f58f762cacd81da4046df157360",
-    "incepe-urs.mp3": "d0e8602f6f499386fc79dac71cedcdf62824fda7",
-    "final-1.mp3": "624dc8c75bbe6f931ba8817e58d995aa682bb1ca",
-    "final-2.mp3": "fa33191bf4ada5110161089aba53544060418f3b",
-    "abtibild.mp3": "63cae7e3bd88536bcb6c3d827fd0c8349253d28b",
-    "incearca-1.mp3": "c581a2bb631e721b4beec7db1c3c850276c9965c",
-    "incearca-2.mp3": "d663fa8434c46926fb8ed078bc941ff1324ade27",
-    "incearca-3.mp3": "d7f03124d646274fcac5080d4c339018c83149b3"
+    "meniu.mp3": "da33195f2d9ae83fef84bc3629c2e900a2ddb753",
+    "vreau-mar.mp3": "692b6eefd9924e49fde1154bff915c98c9bbd32a",
+    "vreau-banana.mp3": "a69ced0d31f90b79e74195941f0a14840dd77e04",
+    "vreau-morcov.mp3": "e53fb4b38d83c675ee765ee40d89362ddb52b1a7",
+    "vreau-capsuna.mp3": "80ecb813938fab806d4ef184a798e07855c35da3",
+    "vreau-struguri.mp3": "3c90c7d517777a0edfa959d19f89822c9bbb4aeb",
+    "vreau-pepene.mp3": "c56a62798055bb71e71ccab1b3acae4a0654991f",
+    "vreau-paine.mp3": "89ce6f356716ed49ed4bd2207f4f28be32d70f33",
+    "vreau-branza.mp3": "32aae9e2ae281e90e9bd60d32684114cd7911cbd",
+    "vreau-para.mp3": "368006ea6bab77a3cc6ded98d1219c7e02b3cd37",
+    "vreau-rosie.mp3": "5a4a7de425479a703a94e98c94d5596e7264bde4",
+    "vreau-inghetata.mp3": "8972069ddced0c223ddfbd1d93bcd9deaa794ab2",
+    "vreau-biscuite.mp3": "84193291f2435f5c3e0a628485f2138b8ab0d2da",
+    "cine-vaca.mp3": "ff710499ee2a2ba610f748a4a1f69ad08232c82f",
+    "cine-caine.mp3": "b25c113ce6d830fbb8a4598dc29b23b30a6c448b",
+    "cine-pisica.mp3": "e607761a0486a9d12a283d6adae3a7b7772e4bd9",
+    "cine-oaie.mp3": "e74c9c19d0c34db04aa3a4008f3b36c759cb644a",
+    "cine-rata.mp3": "ff82b97eb9e10475da457db57cbd07a965b9d172",
+    "cine-cocos.mp3": "f5f67a73c233cecb935f82a835e1352de562df43",
+    "cine-porc.mp3": "e8911f6347e1035dd834ece42e94abc299515aac",
+    "cine-broasca.mp3": "66882f178f33e175b1eb786ae03ab336be80c1a4",
+    "cine-albina.mp3": "2246857168a9b7266250b14548ad99d11b8b8628",
+    "cine-bufnita.mp3": "d75ce3e019459be73b65dad9d15360ef9e04fa8e",
+    "litera-avion.mp3": "e370a3a3a40a51cd8c256c484112d305ffde20cc",
+    "litera-balon.mp3": "aab44348b7f1c4c6144500f89ea57c8d8f01d151",
+    "litera-casa.mp3": "eeadfecc145dbc810e3f6cbb2ba5d28af05bc64d",
+    "litera-dovleac.mp3": "5bb09117f69077f5c101c3b5ba3b5af5559fbe28",
+    "litera-elefant.mp3": "ae416d7b7db79fda8255a938fef6f688fc7a410b",
+    "litera-floare.mp3": "933a7c656bd8d916b567b160495ab78f8f5c588a",
+    "litera-luna.mp3": "8dbda3b31455d0ed0ca75bbdb652c857513ebe85",
+    "litera-mar.mp3": "97589256525dc095ca0df6a2e6408893f6dceb1a",
+    "litera-pisica.mp3": "c112344a8e6cc3854d2d871c536df237a3836ca7",
+    "litera-soare.mp3": "08758680900b299745f93a35ff64526fe10ff702",
+    "litera-tren.mp3": "6a01e3c4b894de2320c7321ec9db933da44fd897",
+    "litera-urs.mp3": "d5ffd5f4d19e8400fadaca83f5066fe57c10dd75",
+    "scrie-urs.mp3": "0933e5707336bb9b08df69a58ad8fb0c674f2a7c",
+    "scrie-mar.mp3": "cbc4bb8799aa00cc43280e609942bf38ad67a6a5",
+    "scrie-tren.mp3": "70688593b28307bdeb59684cc884fa8c7d31344e",
+    "scrie-casa.mp3": "d6decef3624ef6c36d2d1507862a94a8133986b5",
+    "scrie-luna.mp3": "5d8fd819e5cd7952c64a19443dc045a080516596",
+    "scrie-soare.mp3": "e363d0916853a97432a5a8fe68767b7e14d9f597",
+    "scrie-peste.mp3": "4a6567f9dc69d4ca7e42cb3eb9677394ea4b23a4",
+    "scrie-sarpe.mp3": "2af1e47c6c207dd14133b52e82801fbe308e325e",
+    "scrie-floare.mp3": "e5864e3bc9f149df9ed4ffd494693f410843ef7a",
+    "scrie-pisica.mp3": "90680f59fc4d1170f9549cf2e208ddafa33c8124",
+    "scrie-iepure.mp3": "65c041345f8850cb431dc5a01d42114c372a36c4",
+    "scrie-broasca.mp3": "ef6e42c35cfee3536922998e98df306f4d4719e8",
+    "numar-1.mp3": "cf6133ba30b6625e0289e2915a9f1964590f007d",
+    "numar-2.mp3": "630dd4ff0b4892f535caf2a093b28a9f822c4764",
+    "numar-3.mp3": "a7ee0edc01cc9a55594826749f3663fd410464f9",
+    "numar-4.mp3": "e617d848400bace4a380f49e3cb2d57e9c25af95",
+    "numar-5.mp3": "ab93c5e361fa785a1de4210831b70783569d3580",
+    "numar-6.mp3": "4c5d1384e00816f09e2777c3cfa2384de41779ee",
+    "numar-7.mp3": "62694bccc88593001c5bceef900b77259789a6ec",
+    "numar-8.mp3": "7a42664b25b17c2e3d03f611a40225efa4c9ea6d",
+    "numar-9.mp3": "d830eb6166f42a3521b23d96159afef92ea27db3",
+    "numar-10.mp3": "1d63e49cd65ea5b6bbcd4e103d7c41a2b915578b",
+    "numar-11.mp3": "511e49ba180aea45ea7da51aaa8775af34a4a21e",
+    "numar-12.mp3": "47ce074fbb98612d501f9c51119b181ecfb422bd",
+    "numar-13.mp3": "a9c7e50ddb0384de07b5e22dc199d4fe0d394f99",
+    "numar-14.mp3": "b0e4adc95191fabff199427b4aaab4df7374eb9b",
+    "numar-15.mp3": "a44b886091fbff38276749df1be37c36eb3f342f",
+    "numar-16.mp3": "dfa99505bc00b2f47d510be4cd7b22a57292d10e",
+    "numar-17.mp3": "8f2c4ae3d5d39e53f90a70a360016524fe1b8ff5",
+    "numar-18.mp3": "88f4eaea0f2f5a3f4a13dd02ed287a773c385f86",
+    "numar-19.mp3": "d200801e75ae0268e34cde9c91ca95a250668f16",
+    "numar-20.mp3": "320ee6b0ec96da034d715571a0b2ee3b9d4f00db",
+    "numara.mp3": "3cf35f95a8644f5b111b637a6398f44abe7b6302",
+    "forme.mp3": "60a5eb2c1fefdb58e26012635065fa119a4e78e1",
+    "culori.mp3": "87ab6b8d8ce5129860aaafba7cd4096ab01a7414",
+    "perechi.mp3": "2dc77dff5d5a06734d904978ebe9b64b412a9496",
+    "socoteste.mp3": "a40eac5e4df4570c5dc2b268a6625bad9fff49e9",
+    "urmeaza.mp3": "6c329920dcef6b7bd6b23bb45aa5044868c182af",
+    "cerc.mp3": "2de35867d4521f1b292f4a987a7eaa9923a7b553",
+    "patrat.mp3": "a7b2ca9478364162dfacff1586f323e3dac2a433",
+    "triunghi.mp3": "48206d675b65d9ddb40f1c769f5414cb08a1404c",
+    "stea.mp3": "9df3c7c0e58a9e8cf4a48a4b3351d76587700836",
+    "inima.mp3": "a810287b9ed1573f4e74ceeb3175e0af92d208ae",
+    "rosu.mp3": "257a7b14af2844535ed28e237999086b8ccaab5e",
+    "galben.mp3": "bb3f71db24a81c47dd77f109137e08c3add3f6b2",
+    "albastru.mp3": "e1375e65200802256be6125654dfc008c4acde21",
+    "verde.mp3": "9e1b93d9a233d1ae88e24f41bc5b4e90af405635",
+    "mov.mp3": "a326fd17f4189f8af5407b80fe0e8a89975749a5",
+    "lumea.mp3": "842f3ce974c3b696ec5304bd605156df1d9cfb60",
+    "bravo-1.mp3": "0fd9b044ec3f386c1b2b1278c0cdf5807a9ae647",
+    "bravo-2.mp3": "adf92f343cba08a1382c29b144f07a3eb6912032",
+    "bravo-3.mp3": "d05cb69e30615fe9f173dfb97136331cedd5acb5",
+    "bravo-4.mp3": "1fd310ebdc626737433edfc5c04d100219b58dd0",
+    "bravo-5.mp3": "4bf304eb4169b2a14c1a3f08a8b62756315f18ef",
+    "bun-1.mp3": "1dfbe8c7ab5b85c6611ed7e77cbc8e4868ea36da",
+    "bun-2.mp3": "3394b5d0440859cc98e65f22402ae97c5468bb8d",
+    "bun-3.mp3": "9296eabcbc578fbdf837e421b1369e3291adb14f",
+    "face-vaca.mp3": "8357e101ae77b0e6d02d862e83f2f75ac2cf5ee5",
+    "face-caine.mp3": "7b4e9537b42c33554dde007810894b2f74a68adc",
+    "face-pisica.mp3": "f8f667aa8c34c9dda5a5c5e832d6ba21efe2194a",
+    "face-oaie.mp3": "74b8bbd05d9717cf3fb09a623b3497ad72b1c2b2",
+    "face-rata.mp3": "bee55cb42cb4bacf576d5c3c9f6af4b818d4aaf5",
+    "face-cocos.mp3": "b1001877a0cf66240c48176bad94d5c11e9c09fe",
+    "face-porc.mp3": "400862bcaaafe04ce70f0601d7402d75ad8f52ce",
+    "face-broasca.mp3": "f2426c599efc449e2aae62165c5d6a08331476c7",
+    "face-albina.mp3": "e9298d2656ee109f9ebbb015f444f92b6a73b10f",
+    "face-bufnita.mp3": "b19059c9279b033e1c4055eff9c4811bb0bd3eaf",
+    "incepe-avion.mp3": "6dd1d96f03ce68bb2431b6cafc36a85eca76bfcd",
+    "incepe-balon.mp3": "d053e89d3a1ddb426a5176920e6ad1c4d3a8d62b",
+    "incepe-casa.mp3": "39261ddc564e4a25b33bb36c431b4b5e2e1d5c70",
+    "incepe-dovleac.mp3": "c13d0506533c5f7c39a6586a885d4bc49e6d1cc5",
+    "incepe-elefant.mp3": "aecaa7130211aac441daaaaeb2e13cd3108d82e7",
+    "incepe-floare.mp3": "f4c1348255239ffb0ae9707a8705e0caeb82899c",
+    "incepe-luna.mp3": "0ffa8fa8925e05f4f3a7f5fa3d638f4c2a38ccc9",
+    "incepe-mar.mp3": "25ab28add13073341c7eff9bde71bcb6281a9de9",
+    "incepe-pisica.mp3": "7df365745ab1921bb28ab607b039c3faeeb227d6",
+    "incepe-soare.mp3": "8ad22018e89d89275566b0a5e61819ccbbfd805a",
+    "incepe-tren.mp3": "3f8fc526fc8b2b755331d3f3cb1ff5b8625a4f7f",
+    "incepe-urs.mp3": "a254fbed7da51530ec5849712e0fe0c437e33c3a",
+    "final-1.mp3": "5a4eb50b8a7ee2eb205414f6bf715367eabb60b5",
+    "final-2.mp3": "24e1a81485305daf0473d45bda272bc27cddda90",
+    "abtibild.mp3": "8b195878aa540b0781e30a289ad6c07806dd0906",
+    "incearca-1.mp3": "662f0888770c1d04ae214681a6baecf1f0c524da",
+    "incearca-2.mp3": "7d870424f76d16d674d70270d294d0c47f7070bf",
+    "incearca-3.mp3": "5bafe385ff497f3ad263bbe3bd5304558e626481"
   },
   "timing": {
     "feminin": {
       "meniu.mp3": [
         [
           0.6,
-          2.57
+          3.26
         ]
       ],
       "vreau-mar.mp3": [
         [
           0.6,
-          2.94
+          3.87
         ]
       ],
       "vreau-banana.mp3": [
         [
           0.6,
-          3.04
+          3.56
         ]
       ],
       "vreau-morcov.mp3": [
         [
           0.6,
-          3.2
+          3.08
         ]
       ],
       "vreau-capsuna.mp3": [
         [
           0.6,
-          3.13
+          3.37
         ]
       ],
       "vreau-struguri.mp3": [
         [
           0.6,
-          3.41
+          3.64
         ]
       ],
       "vreau-pepene.mp3": [
         [
           0.6,
-          3.55
+          4.56
         ]
       ],
       "vreau-paine.mp3": [
         [
           0.6,
-          2.98
+          2.87
         ]
       ],
       "vreau-branza.mp3": [
@@ -302,271 +302,271 @@
       "vreau-para.mp3": [
         [
           0.6,
-          2.96
+          2.91
         ]
       ],
       "vreau-rosie.mp3": [
         [
           0.6,
-          3.05
+          3.58
         ]
       ],
       "vreau-inghetata.mp3": [
         [
           0.6,
-          3.24
+          3.61
         ]
       ],
       "vreau-biscuite.mp3": [
         [
           0.6,
-          3.24
+          3.26
         ]
       ],
       "cine-vaca.mp3": [
         [
           0.6,
-          1.65
+          1.88
         ]
       ],
       "cine-caine.mp3": [
         [
           0.6,
-          2.27
+          2.28
         ]
       ],
       "cine-pisica.mp3": [
         [
           0.6,
-          1.71
+          1.87
         ]
       ],
       "cine-oaie.mp3": [
         [
           0.6,
-          1.54
+          1.86
         ]
       ],
       "cine-rata.mp3": [
         [
           0.6,
-          2.4
+          2.53
         ]
       ],
       "cine-cocos.mp3": [
         [
           0.6,
-          1.9
+          2.02
         ]
       ],
       "cine-porc.mp3": [
         [
           0.6,
-          2.47
+          2.74
         ]
       ],
       "cine-broasca.mp3": [
         [
           0.6,
-          2.19
+          2.2
         ]
       ],
       "cine-albina.mp3": [
         [
           0.6,
-          1.69
+          1.84
         ]
       ],
       "cine-bufnita.mp3": [
         [
           0.6,
-          2.23
+          2.49
         ]
       ],
       "litera-avion.mp3": [
         [
           0.6,
-          2.7
+          3.04
         ]
       ],
       "litera-balon.mp3": [
         [
           0.6,
-          2.67
+          3.03
         ]
       ],
       "litera-casa.mp3": [
         [
           0.6,
-          2.66
+          3.1
         ]
       ],
       "litera-dovleac.mp3": [
         [
           0.6,
-          2.82
+          2.86
         ]
       ],
       "litera-elefant.mp3": [
         [
           0.6,
-          2.82
+          3.43
         ]
       ],
       "litera-floare.mp3": [
         [
           0.6,
-          2.67
+          2.98
         ]
       ],
       "litera-luna.mp3": [
         [
           0.6,
-          2.52
+          3.18
         ]
       ],
       "litera-mar.mp3": [
         [
           0.6,
-          2.58
+          2.98
         ]
       ],
       "litera-pisica.mp3": [
         [
           0.6,
-          2.75
+          3.36
         ]
       ],
       "litera-soare.mp3": [
         [
           0.6,
-          2.64
+          3.22
         ]
       ],
       "litera-tren.mp3": [
         [
           0.6,
-          2.55
+          3.07
         ]
       ],
       "litera-urs.mp3": [
         [
           0.6,
-          2.6
+          2.99
         ]
       ],
       "scrie-urs.mp3": [
         [
           0.6,
-          2.31
+          2.53
         ]
       ],
       "scrie-mar.mp3": [
         [
           0.6,
-          2.27
+          2.57
         ]
       ],
       "scrie-tren.mp3": [
         [
           0.6,
-          2.32
+          2.79
         ]
       ],
       "scrie-casa.mp3": [
         [
           0.6,
-          2.36
+          2.57
         ]
       ],
       "scrie-luna.mp3": [
         [
           0.6,
-          2.24
+          2.85
         ]
       ],
       "scrie-soare.mp3": [
         [
           0.6,
-          2.34
+          2.74
         ]
       ],
       "scrie-peste.mp3": [
         [
           0.6,
-          2.37
+          2.68
         ]
       ],
       "scrie-sarpe.mp3": [
         [
           0.6,
-          2.39
+          2.85
         ]
       ],
       "scrie-floare.mp3": [
         [
           0.6,
-          2.4
+          2.85
         ]
       ],
       "scrie-pisica.mp3": [
         [
           0.6,
-          2.42
+          2.85
         ]
       ],
       "scrie-iepure.mp3": [
         [
           0.6,
-          2.4
+          2.76
         ]
       ],
       "scrie-broasca.mp3": [
         [
           0.6,
-          2.48
+          3.03
         ]
       ],
       "numar-1.mp3": [
         [
           0.6,
-          1.04
+          1.24
         ]
       ],
       "numar-2.mp3": [
         [
           0.6,
-          1.05
+          1.31
         ]
       ],
       "numar-3.mp3": [
         [
           0.6,
-          1.04
+          1.09
         ]
       ],
       "numar-4.mp3": [
         [
           0.6,
-          1.2
+          1.44
         ]
       ],
       "numar-5.mp3": [
         [
           0.6,
-          1.19
+          1.22
         ]
       ],
       "numar-6.mp3": [
         [
           0.6,
-          1.2
+          1.33
         ]
       ],
       "numar-7.mp3": [
         [
           0.6,
-          1.25
+          1.55
         ]
       ],
       "numar-8.mp3": [
@@ -578,169 +578,169 @@
       "numar-9.mp3": [
         [
           0.6,
-          1.14
+          1.36
         ]
       ],
       "numar-10.mp3": [
         [
           0.6,
-          1.22
+          1.33
         ]
       ],
       "numar-11.mp3": [
         [
           0.6,
-          1.61
+          1.73
         ]
       ],
       "numar-12.mp3": [
         [
           0.6,
-          1.7
+          1.85
         ]
       ],
       "numar-13.mp3": [
         [
           0.6,
-          1.66
+          1.91
         ]
       ],
       "numar-14.mp3": [
         [
           0.6,
-          1.62
+          1.76
         ]
       ],
       "numar-15.mp3": [
         [
           0.6,
-          1.66
+          2.11
         ]
       ],
       "numar-16.mp3": [
         [
           0.6,
-          1.7
+          1.85
         ]
       ],
       "numar-17.mp3": [
         [
           0.6,
-          1.81
+          2.12
         ]
       ],
       "numar-18.mp3": [
         [
           0.6,
-          1.65
+          1.81
         ]
       ],
       "numar-19.mp3": [
         [
           0.6,
-          1.7
+          1.83
         ]
       ],
       "numar-20.mp3": [
         [
           0.6,
-          1.45
+          1.67
         ]
       ],
       "numara.mp3": [
         [
           0.6,
-          4.74
+          4.57
         ]
       ],
       "forme.mp3": [
         [
           0.6,
-          2.49
+          3.38
         ]
       ],
       "culori.mp3": [
         [
           0.6,
-          3.18
+          4.05
         ]
       ],
       "perechi.mp3": [
         [
           0.6,
-          3.23
+          3.72
         ]
       ],
       "socoteste.mp3": [
         [
           0.6,
-          4.11
+          4.99
         ]
       ],
       "urmeaza.mp3": [
         [
           0.6,
-          3.07
+          3.29
         ]
       ],
       "cerc.mp3": [
         [
           0.6,
-          1.22
+          1.25
         ]
       ],
       "patrat.mp3": [
         [
           0.6,
-          1.29
+          1.3
         ]
       ],
       "triunghi.mp3": [
         [
           0.6,
-          1.18
+          1.69
         ]
       ],
       "stea.mp3": [
         [
           0.6,
-          1.09
+          1.33
         ]
       ],
       "inima.mp3": [
         [
           0.6,
-          1.14
+          1.39
         ]
       ],
       "rosu.mp3": [
         [
           0.6,
-          1.22
+          1.5
         ]
       ],
       "galben.mp3": [
         [
           0.6,
-          1.27
+          1.42
         ]
       ],
       "albastru.mp3": [
         [
           0.6,
-          1.4
+          1.62
         ]
       ],
       "verde.mp3": [
         [
           0.6,
-          1.23
+          1.41
         ]
       ],
       "mov.mp3": [
         [
           0.6,
-          1.11
+          1.18
         ]
       ],
       "lumea.mp3": [
@@ -752,13 +752,13 @@
       "bravo-1.mp3": [
         [
           0.6,
-          1.18
+          1.25
         ]
       ],
       "bravo-2.mp3": [
         [
           0.6,
-          1.75
+          1.73
         ]
       ],
       "bravo-3.mp3": [
@@ -770,199 +770,199 @@
       "bravo-4.mp3": [
         [
           0.6,
-          1.47
+          1.69
         ]
       ],
       "bravo-5.mp3": [
         [
           0.6,
-          1.4
+          1.76
         ]
       ],
       "bun-1.mp3": [
         [
           0.6,
-          1.94
+          1.97
         ]
       ],
       "bun-2.mp3": [
         [
           0.6,
-          3.23
+          2.9
         ]
       ],
       "bun-3.mp3": [
         [
           0.6,
-          1.4
+          1.54
         ]
       ],
       "face-vaca.mp3": [
         [
           0.6,
-          2.86
+          3.54
         ]
       ],
       "face-caine.mp3": [
         [
           0.6,
-          3.42
+          3.91
         ]
       ],
       "face-pisica.mp3": [
         [
           0.6,
-          2.81
+          3.43
         ]
       ],
       "face-oaie.mp3": [
         [
           0.6,
-          2.67
+          2.72
         ]
       ],
       "face-rata.mp3": [
         [
           0.6,
-          3.45
+          3.99
         ]
       ],
       "face-cocos.mp3": [
         [
           0.6,
-          3.11
+          3.41
         ]
       ],
       "face-porc.mp3": [
         [
           0.6,
-          3.54
+          3.49
         ]
       ],
       "face-broasca.mp3": [
         [
           0.6,
-          3.39
+          3.89
         ]
       ],
       "face-albina.mp3": [
         [
           0.6,
-          2.87
+          2.61
         ]
       ],
       "face-bufnita.mp3": [
         [
           0.6,
-          3.43
+          4.55
         ]
       ],
       "incepe-avion.mp3": [
         [
           0.6,
-          2.78
+          4.37
         ]
       ],
       "incepe-balon.mp3": [
         [
           0.6,
-          2.78
+          3.55
         ]
       ],
       "incepe-casa.mp3": [
         [
           0.6,
-          2.75
+          3.4
         ]
       ],
       "incepe-dovleac.mp3": [
         [
           0.6,
-          2.89
+          3.61
         ]
       ],
       "incepe-elefant.mp3": [
         [
           0.6,
-          2.96
+          4.81
         ]
       ],
       "incepe-floare.mp3": [
         [
           0.6,
-          2.91
+          2.61
         ]
       ],
       "incepe-luna.mp3": [
         [
           0.6,
-          2.71
+          3.68
         ]
       ],
       "incepe-mar.mp3": [
         [
           0.6,
-          2.63
+          3.11
         ]
       ],
       "incepe-pisica.mp3": [
         [
           0.6,
-          2.78
+          2.65
         ]
       ],
       "incepe-soare.mp3": [
         [
           0.6,
-          2.85
+          3.54
         ]
       ],
       "incepe-tren.mp3": [
         [
           0.6,
-          2.64
+          2.97
         ]
       ],
       "incepe-urs.mp3": [
         [
           0.6,
-          2.64
+          3.53
         ]
       ],
       "final-1.mp3": [
         [
           0.6,
-          4.66
+          5.79
         ]
       ],
       "final-2.mp3": [
         [
           0.6,
-          3.51
+          3.72
         ]
       ],
       "abtibild.mp3": [
         [
           0.6,
-          3.75
+          3.73
         ]
       ],
       "incearca-1.mp3": [
         [
           0.6,
-          1.54
+          1.81
         ]
       ],
       "incearca-2.mp3": [
         [
           0.6,
-          3.47
+          3.45
         ]
       ],
       "incearca-3.mp3": [
         [
           0.6,
-          2.47
+          2.24
         ]
       ]
     },
@@ -970,127 +970,127 @@
       "meniu.mp3": [
         [
           0.6,
-          2.52
+          2.61
         ]
       ],
       "vreau-mar.mp3": [
         [
           0.6,
-          3.15
+          3.27
         ]
       ],
       "vreau-banana.mp3": [
         [
           0.6,
-          3.32
+          3.59
         ]
       ],
       "vreau-morcov.mp3": [
         [
           0.6,
-          3.33
+          3.42
         ]
       ],
       "vreau-capsuna.mp3": [
         [
           0.6,
-          3.35
+          3.27
         ]
       ],
       "vreau-struguri.mp3": [
         [
           0.6,
-          3.43
+          4.27
         ]
       ],
       "vreau-pepene.mp3": [
         [
           0.6,
-          3.78
+          3.97
         ]
       ],
       "vreau-paine.mp3": [
         [
           0.6,
-          3.25
+          3.5
         ]
       ],
       "vreau-branza.mp3": [
         [
           0.6,
-          3.72
+          4.24
         ]
       ],
       "vreau-para.mp3": [
         [
           0.6,
-          3.22
+          2.99
         ]
       ],
       "vreau-rosie.mp3": [
         [
           0.6,
-          3.35
+          3.24
         ]
       ],
       "vreau-inghetata.mp3": [
         [
           0.6,
-          3.49
+          3.28
         ]
       ],
       "vreau-biscuite.mp3": [
         [
           0.6,
-          3.39
+          3.48
         ]
       ],
       "cine-vaca.mp3": [
         [
           0.6,
-          1.74
+          1.79
         ]
       ],
       "cine-caine.mp3": [
         [
           0.6,
-          2.39
+          2.36
         ]
       ],
       "cine-pisica.mp3": [
         [
           0.6,
-          1.77
+          2.04
         ]
       ],
       "cine-oaie.mp3": [
         [
           0.6,
-          1.67
+          2.0
         ]
       ],
       "cine-rata.mp3": [
         [
           0.6,
-          2.49
+          2.81
         ]
       ],
       "cine-cocos.mp3": [
         [
           0.6,
-          1.96
+          1.98
         ]
       ],
       "cine-porc.mp3": [
         [
           0.6,
-          2.41
+          2.62
         ]
       ],
       "cine-broasca.mp3": [
         [
           0.6,
-          2.31
+          3.02
         ]
       ],
       "cine-albina.mp3": [
@@ -1102,837 +1102,837 @@
       "cine-bufnita.mp3": [
         [
           0.6,
-          2.46
+          2.68
         ]
       ],
       "litera-avion.mp3": [
         [
           0.6,
-          2.6
+          2.91
         ]
       ],
       "litera-balon.mp3": [
         [
           0.6,
-          2.58
+          2.91
         ]
       ],
       "litera-casa.mp3": [
         [
           0.6,
-          2.55
+          2.97
         ]
       ],
       "litera-dovleac.mp3": [
         [
           0.6,
-          2.67
+          3.0
         ]
       ],
       "litera-elefant.mp3": [
         [
           0.6,
-          2.69
+          3.09
         ]
       ],
       "litera-floare.mp3": [
         [
           0.6,
-          2.61
+          3.51
         ]
       ],
       "litera-luna.mp3": [
         [
           0.6,
-          2.49
+          2.69
         ]
       ],
       "litera-mar.mp3": [
         [
           0.6,
-          2.44
+          3.1
         ]
       ],
       "litera-pisica.mp3": [
         [
           0.6,
-          2.62
+          3.09
         ]
       ],
       "litera-soare.mp3": [
         [
           0.6,
-          2.55
+          3.41
         ]
       ],
       "litera-tren.mp3": [
         [
           0.6,
-          2.46
+          2.74
         ]
       ],
       "litera-urs.mp3": [
         [
           0.6,
-          2.46
+          3.22
         ]
       ],
       "scrie-urs.mp3": [
         [
           0.6,
-          2.21
+          2.79
         ]
       ],
       "scrie-mar.mp3": [
         [
           0.6,
-          2.19
+          2.3
         ]
       ],
       "scrie-tren.mp3": [
         [
           0.6,
-          2.26
+          2.42
         ]
       ],
       "scrie-casa.mp3": [
         [
           0.6,
-          2.31
+          2.49
         ]
       ],
       "scrie-luna.mp3": [
         [
           0.6,
-          2.26
+          2.58
         ]
       ],
       "scrie-soare.mp3": [
         [
           0.6,
-          2.34
+          2.48
         ]
       ],
       "scrie-peste.mp3": [
         [
           0.6,
-          2.33
+          2.66
         ]
       ],
       "scrie-sarpe.mp3": [
         [
           0.6,
-          2.38
+          2.66
         ]
       ],
       "scrie-floare.mp3": [
         [
           0.6,
-          2.35
+          2.7
         ]
       ],
       "scrie-pisica.mp3": [
         [
           0.6,
-          2.37
+          2.67
         ]
       ],
       "scrie-iepure.mp3": [
         [
           0.6,
-          2.35
+          2.64
         ]
       ],
       "scrie-broasca.mp3": [
         [
           0.6,
-          2.38
+          2.83
         ]
       ],
       "numar-1.mp3": [
         [
           0.6,
-          1.14
+          1.2
         ]
       ],
       "numar-2.mp3": [
         [
           0.6,
-          1.15
+          1.29
         ]
       ],
       "numar-3.mp3": [
         [
           0.6,
-          1.08
+          1.16
         ]
       ],
       "numar-4.mp3": [
         [
           0.6,
-          1.19
+          0.61
         ]
       ],
       "numar-5.mp3": [
         [
           0.6,
-          1.26
+          1.31
         ]
       ],
       "numar-6.mp3": [
         [
           0.6,
-          1.31
+          1.42
         ]
       ],
       "numar-7.mp3": [
         [
           0.6,
-          1.3
+          1.33
         ]
       ],
       "numar-8.mp3": [
         [
           0.6,
-          1.11
+          0.61
         ]
       ],
       "numar-9.mp3": [
         [
           0.6,
-          1.25
+          1.29
         ]
       ],
       "numar-10.mp3": [
         [
           0.6,
-          1.32
+          1.21
         ]
       ],
       "numar-11.mp3": [
         [
           0.6,
-          1.52
+          1.64
         ]
       ],
       "numar-12.mp3": [
         [
           0.6,
-          1.6
+          1.86
         ]
       ],
       "numar-13.mp3": [
         [
           0.6,
-          1.54
+          1.76
         ]
       ],
       "numar-14.mp3": [
         [
           0.6,
-          1.53
+          1.61
         ]
       ],
       "numar-15.mp3": [
         [
           0.6,
-          1.57
+          1.9
         ]
       ],
       "numar-16.mp3": [
         [
           0.6,
-          1.6
+          1.75
         ]
       ],
       "numar-17.mp3": [
         [
           0.6,
-          1.73
+          2.12
         ]
       ],
       "numar-18.mp3": [
         [
           0.6,
-          1.6
+          1.76
         ]
       ],
       "numar-19.mp3": [
         [
           0.6,
-          1.67
+          1.83
         ]
       ],
       "numar-20.mp3": [
         [
           0.6,
-          1.53
+          1.7
         ]
       ],
       "numara.mp3": [
         [
           0.6,
-          5.04
+          4.82
         ]
       ],
       "forme.mp3": [
         [
           0.6,
-          2.49
+          2.59
         ]
       ],
       "culori.mp3": [
         [
           0.6,
-          3.21
+          3.86
         ]
       ],
       "perechi.mp3": [
         [
           0.6,
-          3.02
+          3.52
         ]
       ],
       "socoteste.mp3": [
         [
           0.6,
-          4.08
+          4.49
         ]
       ],
       "urmeaza.mp3": [
         [
           0.6,
-          3.17
+          3.36
         ]
       ],
       "cerc.mp3": [
         [
           0.6,
-          1.21
+          1.17
         ]
       ],
       "patrat.mp3": [
         [
           0.6,
-          1.27
+          1.24
         ]
       ],
       "triunghi.mp3": [
         [
           0.6,
-          1.22
+          1.35
         ]
       ],
       "stea.mp3": [
         [
           0.6,
-          1.17
+          1.48
         ]
       ],
       "inima.mp3": [
         [
           0.6,
-          1.25
+          1.36
         ]
       ],
       "rosu.mp3": [
         [
           0.6,
-          1.29
+          1.25
         ]
       ],
       "galben.mp3": [
         [
           0.6,
-          1.35
+          1.59
         ]
       ],
       "albastru.mp3": [
         [
           0.6,
-          1.43
+          1.58
         ]
       ],
       "verde.mp3": [
         [
           0.6,
-          1.31
+          1.51
         ]
       ],
       "mov.mp3": [
         [
           0.6,
-          1.17
+          1.24
         ]
       ],
       "lumea.mp3": [
         [
           0.6,
-          6.71
+          6.72
         ]
       ],
       "bravo-1.mp3": [
         [
           0.6,
-          1.25
+          1.54
         ]
       ],
       "bravo-2.mp3": [
         [
           0.6,
-          1.8
+          1.48
         ]
       ],
       "bravo-3.mp3": [
         [
           0.6,
-          1.25
+          1.28
         ]
       ],
       "bravo-4.mp3": [
         [
           0.6,
-          1.52
+          2.35
         ]
       ],
       "bravo-5.mp3": [
         [
           0.6,
-          1.49
+          1.72
         ]
       ],
       "bun-1.mp3": [
         [
           0.6,
-          2.05
+          2.81
         ]
       ],
       "bun-2.mp3": [
         [
           0.6,
-          3.33
+          2.74
         ]
       ],
       "bun-3.mp3": [
         [
           0.6,
-          1.48
+          1.7
         ]
       ],
       "face-vaca.mp3": [
         [
           0.6,
-          2.92
+          3.41
         ]
       ],
       "face-caine.mp3": [
         [
           0.6,
-          3.59
+          3.85
         ]
       ],
       "face-pisica.mp3": [
         [
           0.6,
-          2.98
+          2.85
         ]
       ],
       "face-oaie.mp3": [
         [
           0.6,
-          2.81
+          3.61
         ]
       ],
       "face-rata.mp3": [
         [
           0.6,
-          3.59
+          3.57
         ]
       ],
       "face-cocos.mp3": [
         [
           0.6,
-          3.26
+          3.46
         ]
       ],
       "face-porc.mp3": [
         [
           0.6,
-          3.49
+          3.85
         ]
       ],
       "face-broasca.mp3": [
         [
           0.6,
-          3.6
+          4.28
         ]
       ],
       "face-albina.mp3": [
         [
           0.6,
-          3.04
+          3.95
         ]
       ],
       "face-bufnita.mp3": [
         [
           0.6,
-          3.79
+          4.12
         ]
       ],
       "incepe-avion.mp3": [
         [
           0.6,
-          3.03
+          5.12
         ]
       ],
       "incepe-balon.mp3": [
         [
           0.6,
-          3.03
+          3.33
         ]
       ],
       "incepe-casa.mp3": [
         [
           0.6,
-          2.9
+          2.74
         ]
       ],
       "incepe-dovleac.mp3": [
         [
           0.6,
-          3.06
+          3.4
         ]
       ],
       "incepe-elefant.mp3": [
         [
           0.6,
-          3.09
+          3.78
         ]
       ],
       "incepe-floare.mp3": [
         [
           0.6,
-          3.08
+          3.79
         ]
       ],
       "incepe-luna.mp3": [
         [
           0.6,
-          2.96
+          3.2
         ]
       ],
       "incepe-mar.mp3": [
         [
           0.6,
-          2.85
+          3.11
         ]
       ],
       "incepe-pisica.mp3": [
         [
           0.6,
-          3.01
+          3.11
         ]
       ],
       "incepe-soare.mp3": [
         [
           0.6,
-          3.01
+          3.3
         ]
       ],
       "incepe-tren.mp3": [
         [
           0.6,
-          2.77
+          3.19
         ]
       ],
       "incepe-urs.mp3": [
         [
           0.6,
-          2.89
+          3.81
         ]
       ],
       "final-1.mp3": [
         [
           0.6,
-          4.83
+          5.13
         ]
       ],
       "final-2.mp3": [
         [
           0.6,
-          3.52
+          3.43
         ]
       ],
       "abtibild.mp3": [
         [
           0.6,
-          3.8
+          3.77
         ]
       ],
       "incearca-1.mp3": [
         [
           0.6,
-          1.67
+          1.71
         ]
       ],
       "incearca-2.mp3": [
         [
           0.6,
-          3.73
+          3.75
         ]
       ],
       "incearca-3.mp3": [
         [
           0.6,
-          2.56
+          2.14
         ]
       ]
     }
   },
   "motor": {
     "feminin": {
-      "meniu.mp3": "edge",
-      "vreau-mar.mp3": "edge",
-      "vreau-banana.mp3": "edge",
-      "vreau-morcov.mp3": "edge",
-      "vreau-capsuna.mp3": "edge",
-      "vreau-struguri.mp3": "edge",
-      "vreau-pepene.mp3": "edge",
-      "vreau-paine.mp3": "edge",
-      "vreau-branza.mp3": "edge",
-      "vreau-para.mp3": "edge",
-      "vreau-rosie.mp3": "edge",
-      "vreau-inghetata.mp3": "edge",
-      "vreau-biscuite.mp3": "edge",
-      "cine-vaca.mp3": "edge",
-      "cine-caine.mp3": "edge",
-      "cine-pisica.mp3": "edge",
-      "cine-oaie.mp3": "edge",
-      "cine-rata.mp3": "edge",
-      "cine-cocos.mp3": "edge",
-      "cine-porc.mp3": "edge",
-      "cine-broasca.mp3": "edge",
-      "cine-albina.mp3": "edge",
-      "cine-bufnita.mp3": "edge",
-      "litera-avion.mp3": "edge",
-      "litera-balon.mp3": "edge",
-      "litera-casa.mp3": "edge",
-      "litera-dovleac.mp3": "edge",
-      "litera-elefant.mp3": "edge",
-      "litera-floare.mp3": "edge",
-      "litera-luna.mp3": "edge",
-      "litera-mar.mp3": "edge",
-      "litera-pisica.mp3": "edge",
-      "litera-soare.mp3": "edge",
-      "litera-tren.mp3": "edge",
-      "litera-urs.mp3": "edge",
-      "scrie-urs.mp3": "edge",
-      "scrie-mar.mp3": "edge",
-      "scrie-tren.mp3": "edge",
-      "scrie-casa.mp3": "edge",
-      "scrie-luna.mp3": "edge",
-      "scrie-soare.mp3": "edge",
-      "scrie-peste.mp3": "edge",
-      "scrie-sarpe.mp3": "edge",
-      "scrie-floare.mp3": "edge",
-      "scrie-pisica.mp3": "edge",
-      "scrie-iepure.mp3": "edge",
-      "scrie-broasca.mp3": "edge",
-      "numar-1.mp3": "edge",
-      "numar-2.mp3": "edge",
-      "numar-3.mp3": "edge",
-      "numar-4.mp3": "edge",
-      "numar-5.mp3": "edge",
-      "numar-6.mp3": "edge",
-      "numar-7.mp3": "edge",
-      "numar-8.mp3": "edge",
-      "numar-9.mp3": "edge",
-      "numar-10.mp3": "edge",
-      "numar-11.mp3": "edge",
-      "numar-12.mp3": "edge",
-      "numar-13.mp3": "edge",
-      "numar-14.mp3": "edge",
-      "numar-15.mp3": "edge",
-      "numar-16.mp3": "edge",
-      "numar-17.mp3": "edge",
-      "numar-18.mp3": "edge",
-      "numar-19.mp3": "edge",
-      "numar-20.mp3": "edge",
-      "numara.mp3": "edge",
-      "forme.mp3": "edge",
-      "culori.mp3": "edge",
-      "perechi.mp3": "edge",
-      "socoteste.mp3": "edge",
-      "urmeaza.mp3": "edge",
-      "cerc.mp3": "edge",
-      "patrat.mp3": "edge",
-      "triunghi.mp3": "edge",
-      "stea.mp3": "edge",
-      "inima.mp3": "edge",
-      "rosu.mp3": "edge",
-      "galben.mp3": "edge",
-      "albastru.mp3": "edge",
-      "verde.mp3": "edge",
-      "mov.mp3": "edge",
-      "lumea.mp3": "edge",
-      "bravo-1.mp3": "edge",
-      "bravo-2.mp3": "edge",
-      "bravo-3.mp3": "edge",
-      "bravo-4.mp3": "edge",
-      "bravo-5.mp3": "edge",
-      "bun-1.mp3": "edge",
-      "bun-2.mp3": "edge",
-      "bun-3.mp3": "edge",
-      "face-vaca.mp3": "edge",
-      "face-caine.mp3": "edge",
-      "face-pisica.mp3": "edge",
-      "face-oaie.mp3": "edge",
-      "face-rata.mp3": "edge",
-      "face-cocos.mp3": "edge",
-      "face-porc.mp3": "edge",
-      "face-broasca.mp3": "edge",
-      "face-albina.mp3": "edge",
-      "face-bufnita.mp3": "edge",
-      "incepe-avion.mp3": "edge",
-      "incepe-balon.mp3": "edge",
-      "incepe-casa.mp3": "edge",
-      "incepe-dovleac.mp3": "edge",
-      "incepe-elefant.mp3": "edge",
-      "incepe-floare.mp3": "edge",
-      "incepe-luna.mp3": "edge",
-      "incepe-mar.mp3": "edge",
-      "incepe-pisica.mp3": "edge",
-      "incepe-soare.mp3": "edge",
-      "incepe-tren.mp3": "edge",
-      "incepe-urs.mp3": "edge",
-      "final-1.mp3": "edge",
-      "final-2.mp3": "edge",
-      "abtibild.mp3": "edge",
-      "incearca-1.mp3": "edge",
-      "incearca-2.mp3": "edge",
-      "incearca-3.mp3": "edge"
+      "meniu.mp3": "chirp",
+      "vreau-mar.mp3": "chirp",
+      "vreau-banana.mp3": "chirp",
+      "vreau-morcov.mp3": "chirp",
+      "vreau-capsuna.mp3": "chirp",
+      "vreau-struguri.mp3": "chirp",
+      "vreau-pepene.mp3": "chirp",
+      "vreau-paine.mp3": "chirp",
+      "vreau-branza.mp3": "chirp",
+      "vreau-para.mp3": "chirp",
+      "vreau-rosie.mp3": "chirp",
+      "vreau-inghetata.mp3": "chirp",
+      "vreau-biscuite.mp3": "chirp",
+      "cine-vaca.mp3": "chirp",
+      "cine-caine.mp3": "chirp",
+      "cine-pisica.mp3": "chirp",
+      "cine-oaie.mp3": "chirp",
+      "cine-rata.mp3": "chirp",
+      "cine-cocos.mp3": "chirp",
+      "cine-porc.mp3": "chirp",
+      "cine-broasca.mp3": "chirp",
+      "cine-albina.mp3": "chirp",
+      "cine-bufnita.mp3": "chirp",
+      "litera-avion.mp3": "chirp",
+      "litera-balon.mp3": "chirp",
+      "litera-casa.mp3": "chirp",
+      "litera-dovleac.mp3": "chirp",
+      "litera-elefant.mp3": "chirp",
+      "litera-floare.mp3": "chirp",
+      "litera-luna.mp3": "chirp",
+      "litera-mar.mp3": "chirp",
+      "litera-pisica.mp3": "chirp",
+      "litera-soare.mp3": "chirp",
+      "litera-tren.mp3": "chirp",
+      "litera-urs.mp3": "chirp",
+      "scrie-urs.mp3": "chirp",
+      "scrie-mar.mp3": "chirp",
+      "scrie-tren.mp3": "chirp",
+      "scrie-casa.mp3": "chirp",
+      "scrie-luna.mp3": "chirp",
+      "scrie-soare.mp3": "chirp",
+      "scrie-peste.mp3": "chirp",
+      "scrie-sarpe.mp3": "chirp",
+      "scrie-floare.mp3": "chirp",
+      "scrie-pisica.mp3": "chirp",
+      "scrie-iepure.mp3": "chirp",
+      "scrie-broasca.mp3": "chirp",
+      "numar-1.mp3": "chirp",
+      "numar-2.mp3": "chirp",
+      "numar-3.mp3": "chirp",
+      "numar-4.mp3": "chirp",
+      "numar-5.mp3": "chirp",
+      "numar-6.mp3": "chirp",
+      "numar-7.mp3": "chirp",
+      "numar-8.mp3": "chirp",
+      "numar-9.mp3": "chirp",
+      "numar-10.mp3": "chirp",
+      "numar-11.mp3": "chirp",
+      "numar-12.mp3": "chirp",
+      "numar-13.mp3": "chirp",
+      "numar-14.mp3": "chirp",
+      "numar-15.mp3": "chirp",
+      "numar-16.mp3": "chirp",
+      "numar-17.mp3": "chirp",
+      "numar-18.mp3": "chirp",
+      "numar-19.mp3": "chirp",
+      "numar-20.mp3": "chirp",
+      "numara.mp3": "chirp",
+      "forme.mp3": "chirp",
+      "culori.mp3": "chirp",
+      "perechi.mp3": "chirp",
+      "socoteste.mp3": "chirp",
+      "urmeaza.mp3": "chirp",
+      "cerc.mp3": "chirp",
+      "patrat.mp3": "chirp",
+      "triunghi.mp3": "chirp",
+      "stea.mp3": "chirp",
+      "inima.mp3": "chirp",
+      "rosu.mp3": "chirp",
+      "galben.mp3": "chirp",
+      "albastru.mp3": "chirp",
+      "verde.mp3": "chirp",
+      "mov.mp3": "chirp",
+      "lumea.mp3": "chirp",
+      "bravo-1.mp3": "chirp",
+      "bravo-2.mp3": "chirp",
+      "bravo-3.mp3": "chirp",
+      "bravo-4.mp3": "chirp",
+      "bravo-5.mp3": "chirp",
+      "bun-1.mp3": "chirp",
+      "bun-2.mp3": "chirp",
+      "bun-3.mp3": "chirp",
+      "face-vaca.mp3": "chirp",
+      "face-caine.mp3": "chirp",
+      "face-pisica.mp3": "chirp",
+      "face-oaie.mp3": "chirp",
+      "face-rata.mp3": "chirp",
+      "face-cocos.mp3": "chirp",
+      "face-porc.mp3": "chirp",
+      "face-broasca.mp3": "chirp",
+      "face-albina.mp3": "chirp",
+      "face-bufnita.mp3": "chirp",
+      "incepe-avion.mp3": "chirp",
+      "incepe-balon.mp3": "chirp",
+      "incepe-casa.mp3": "chirp",
+      "incepe-dovleac.mp3": "chirp",
+      "incepe-elefant.mp3": "chirp",
+      "incepe-floare.mp3": "chirp",
+      "incepe-luna.mp3": "chirp",
+      "incepe-mar.mp3": "chirp",
+      "incepe-pisica.mp3": "chirp",
+      "incepe-soare.mp3": "chirp",
+      "incepe-tren.mp3": "chirp",
+      "incepe-urs.mp3": "chirp",
+      "final-1.mp3": "chirp",
+      "final-2.mp3": "chirp",
+      "abtibild.mp3": "chirp",
+      "incearca-1.mp3": "chirp",
+      "incearca-2.mp3": "chirp",
+      "incearca-3.mp3": "chirp"
     },
     "masculin": {
-      "meniu.mp3": "edge",
-      "vreau-mar.mp3": "edge",
-      "vreau-banana.mp3": "edge",
-      "vreau-morcov.mp3": "edge",
-      "vreau-capsuna.mp3": "edge",
-      "vreau-struguri.mp3": "edge",
-      "vreau-pepene.mp3": "edge",
-      "vreau-paine.mp3": "edge",
-      "vreau-branza.mp3": "edge",
-      "vreau-para.mp3": "edge",
-      "vreau-rosie.mp3": "edge",
-      "vreau-inghetata.mp3": "edge",
-      "vreau-biscuite.mp3": "edge",
-      "cine-vaca.mp3": "edge",
-      "cine-caine.mp3": "edge",
-      "cine-pisica.mp3": "edge",
-      "cine-oaie.mp3": "edge",
-      "cine-rata.mp3": "edge",
-      "cine-cocos.mp3": "edge",
-      "cine-porc.mp3": "edge",
-      "cine-broasca.mp3": "edge",
-      "cine-albina.mp3": "edge",
-      "cine-bufnita.mp3": "edge",
-      "litera-avion.mp3": "edge",
-      "litera-balon.mp3": "edge",
-      "litera-casa.mp3": "edge",
-      "litera-dovleac.mp3": "edge",
-      "litera-elefant.mp3": "edge",
-      "litera-floare.mp3": "edge",
-      "litera-luna.mp3": "edge",
-      "litera-mar.mp3": "edge",
-      "litera-pisica.mp3": "edge",
-      "litera-soare.mp3": "edge",
-      "litera-tren.mp3": "edge",
-      "litera-urs.mp3": "edge",
-      "scrie-urs.mp3": "edge",
-      "scrie-mar.mp3": "edge",
-      "scrie-tren.mp3": "edge",
-      "scrie-casa.mp3": "edge",
-      "scrie-luna.mp3": "edge",
-      "scrie-soare.mp3": "edge",
-      "scrie-peste.mp3": "edge",
-      "scrie-sarpe.mp3": "edge",
-      "scrie-floare.mp3": "edge",
-      "scrie-pisica.mp3": "edge",
-      "scrie-iepure.mp3": "edge",
-      "scrie-broasca.mp3": "edge",
-      "numar-1.mp3": "edge",
-      "numar-2.mp3": "edge",
-      "numar-3.mp3": "edge",
-      "numar-4.mp3": "edge",
-      "numar-5.mp3": "edge",
-      "numar-6.mp3": "edge",
-      "numar-7.mp3": "edge",
-      "numar-8.mp3": "edge",
-      "numar-9.mp3": "edge",
-      "numar-10.mp3": "edge",
-      "numar-11.mp3": "edge",
-      "numar-12.mp3": "edge",
-      "numar-13.mp3": "edge",
-      "numar-14.mp3": "edge",
-      "numar-15.mp3": "edge",
-      "numar-16.mp3": "edge",
-      "numar-17.mp3": "edge",
-      "numar-18.mp3": "edge",
-      "numar-19.mp3": "edge",
-      "numar-20.mp3": "edge",
-      "numara.mp3": "edge",
-      "forme.mp3": "edge",
-      "culori.mp3": "edge",
-      "perechi.mp3": "edge",
-      "socoteste.mp3": "edge",
-      "urmeaza.mp3": "edge",
-      "cerc.mp3": "edge",
-      "patrat.mp3": "edge",
-      "triunghi.mp3": "edge",
-      "stea.mp3": "edge",
-      "inima.mp3": "edge",
-      "rosu.mp3": "edge",
-      "galben.mp3": "edge",
-      "albastru.mp3": "edge",
-      "verde.mp3": "edge",
-      "mov.mp3": "edge",
-      "lumea.mp3": "edge",
-      "bravo-1.mp3": "edge",
-      "bravo-2.mp3": "edge",
-      "bravo-3.mp3": "edge",
-      "bravo-4.mp3": "edge",
-      "bravo-5.mp3": "edge",
-      "bun-1.mp3": "edge",
-      "bun-2.mp3": "edge",
-      "bun-3.mp3": "edge",
-      "face-vaca.mp3": "edge",
-      "face-caine.mp3": "edge",
-      "face-pisica.mp3": "edge",
-      "face-oaie.mp3": "edge",
-      "face-rata.mp3": "edge",
-      "face-cocos.mp3": "edge",
-      "face-porc.mp3": "edge",
-      "face-broasca.mp3": "edge",
-      "face-albina.mp3": "edge",
-      "face-bufnita.mp3": "edge",
-      "incepe-avion.mp3": "edge",
-      "incepe-balon.mp3": "edge",
-      "incepe-casa.mp3": "edge",
-      "incepe-dovleac.mp3": "edge",
-      "incepe-elefant.mp3": "edge",
-      "incepe-floare.mp3": "edge",
-      "incepe-luna.mp3": "edge",
-      "incepe-mar.mp3": "edge",
-      "incepe-pisica.mp3": "edge",
-      "incepe-soare.mp3": "edge",
-      "incepe-tren.mp3": "edge",
-      "incepe-urs.mp3": "edge",
-      "final-1.mp3": "edge",
-      "final-2.mp3": "edge",
-      "abtibild.mp3": "edge",
-      "incearca-1.mp3": "edge",
-      "incearca-2.mp3": "edge",
-      "incearca-3.mp3": "edge"
+      "meniu.mp3": "chirp",
+      "vreau-mar.mp3": "chirp",
+      "vreau-banana.mp3": "chirp",
+      "vreau-morcov.mp3": "chirp",
+      "vreau-capsuna.mp3": "chirp",
+      "vreau-struguri.mp3": "chirp",
+      "vreau-pepene.mp3": "chirp",
+      "vreau-paine.mp3": "chirp",
+      "vreau-branza.mp3": "chirp",
+      "vreau-para.mp3": "chirp",
+      "vreau-rosie.mp3": "chirp",
+      "vreau-inghetata.mp3": "chirp",
+      "vreau-biscuite.mp3": "chirp",
+      "cine-vaca.mp3": "chirp",
+      "cine-caine.mp3": "chirp",
+      "cine-pisica.mp3": "chirp",
+      "cine-oaie.mp3": "chirp",
+      "cine-rata.mp3": "chirp",
+      "cine-cocos.mp3": "chirp",
+      "cine-porc.mp3": "chirp",
+      "cine-broasca.mp3": "chirp",
+      "cine-albina.mp3": "chirp",
+      "cine-bufnita.mp3": "chirp",
+      "litera-avion.mp3": "chirp",
+      "litera-balon.mp3": "chirp",
+      "litera-casa.mp3": "chirp",
+      "litera-dovleac.mp3": "chirp",
+      "litera-elefant.mp3": "chirp",
+      "litera-floare.mp3": "chirp",
+      "litera-luna.mp3": "chirp",
+      "litera-mar.mp3": "chirp",
+      "litera-pisica.mp3": "chirp",
+      "litera-soare.mp3": "chirp",
+      "litera-tren.mp3": "chirp",
+      "litera-urs.mp3": "chirp",
+      "scrie-urs.mp3": "chirp",
+      "scrie-mar.mp3": "chirp",
+      "scrie-tren.mp3": "chirp",
+      "scrie-casa.mp3": "chirp",
+      "scrie-luna.mp3": "chirp",
+      "scrie-soare.mp3": "chirp",
+      "scrie-peste.mp3": "chirp",
+      "scrie-sarpe.mp3": "chirp",
+      "scrie-floare.mp3": "chirp",
+      "scrie-pisica.mp3": "chirp",
+      "scrie-iepure.mp3": "chirp",
+      "scrie-broasca.mp3": "chirp",
+      "numar-1.mp3": "chirp",
+      "numar-2.mp3": "chirp",
+      "numar-3.mp3": "chirp",
+      "numar-4.mp3": "chirp",
+      "numar-5.mp3": "chirp",
+      "numar-6.mp3": "chirp",
+      "numar-7.mp3": "chirp",
+      "numar-8.mp3": "chirp",
+      "numar-9.mp3": "chirp",
+      "numar-10.mp3": "chirp",
+      "numar-11.mp3": "chirp",
+      "numar-12.mp3": "chirp",
+      "numar-13.mp3": "chirp",
+      "numar-14.mp3": "chirp",
+      "numar-15.mp3": "chirp",
+      "numar-16.mp3": "chirp",
+      "numar-17.mp3": "chirp",
+      "numar-18.mp3": "chirp",
+      "numar-19.mp3": "chirp",
+      "numar-20.mp3": "chirp",
+      "numara.mp3": "chirp",
+      "forme.mp3": "chirp",
+      "culori.mp3": "chirp",
+      "perechi.mp3": "chirp",
+      "socoteste.mp3": "chirp",
+      "urmeaza.mp3": "chirp",
+      "cerc.mp3": "chirp",
+      "patrat.mp3": "chirp",
+      "triunghi.mp3": "chirp",
+      "stea.mp3": "chirp",
+      "inima.mp3": "chirp",
+      "rosu.mp3": "chirp",
+      "galben.mp3": "chirp",
+      "albastru.mp3": "chirp",
+      "verde.mp3": "chirp",
+      "mov.mp3": "chirp",
+      "lumea.mp3": "chirp",
+      "bravo-1.mp3": "chirp",
+      "bravo-2.mp3": "chirp",
+      "bravo-3.mp3": "chirp",
+      "bravo-4.mp3": "chirp",
+      "bravo-5.mp3": "chirp",
+      "bun-1.mp3": "chirp",
+      "bun-2.mp3": "chirp",
+      "bun-3.mp3": "chirp",
+      "face-vaca.mp3": "chirp",
+      "face-caine.mp3": "chirp",
+      "face-pisica.mp3": "chirp",
+      "face-oaie.mp3": "chirp",
+      "face-rata.mp3": "chirp",
+      "face-cocos.mp3": "chirp",
+      "face-porc.mp3": "chirp",
+      "face-broasca.mp3": "chirp",
+      "face-albina.mp3": "chirp",
+      "face-bufnita.mp3": "chirp",
+      "incepe-avion.mp3": "chirp",
+      "incepe-balon.mp3": "chirp",
+      "incepe-casa.mp3": "chirp",
+      "incepe-dovleac.mp3": "chirp",
+      "incepe-elefant.mp3": "chirp",
+      "incepe-floare.mp3": "chirp",
+      "incepe-luna.mp3": "chirp",
+      "incepe-mar.mp3": "chirp",
+      "incepe-pisica.mp3": "chirp",
+      "incepe-soare.mp3": "chirp",
+      "incepe-tren.mp3": "chirp",
+      "incepe-urs.mp3": "chirp",
+      "final-1.mp3": "chirp",
+      "final-2.mp3": "chirp",
+      "abtibild.mp3": "chirp",
+      "incearca-1.mp3": "chirp",
+      "incearca-2.mp3": "chirp",
+      "incearca-3.mp3": "chirp"
     }
   }
 }
