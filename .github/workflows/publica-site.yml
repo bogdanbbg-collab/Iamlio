@@ -376,8 +376,17 @@ jobs:
         run: |
           set -e
           fetch() { curl -fsS --retry 4 --retry-delay 5 --retry-all-errors -H "Cache-Control: no-cache" "$SITE_URL/$1"; }
-          fetch "" | grep -Eq "Lumea lui Lio|Lio îți citește o poveste"
-          fetch "confidentialitate.html" | grep -q "Confidențialitate"
+          # imediat după încărcare, serverul poate servi câteva secunde o pagină intermediară: se încearcă până la un minut
+          has() {  # has <cale> <text așteptat>
+            for _ in 1 2 3 4 5 6; do
+              if fetch "$1" > pagina-live.txt && grep -Eq "$2" pagina-live.txt; then return 0; fi
+              sleep 10
+            done
+            echo "::error::pagina „/$1” nu conține textul așteptat ($(wc -c < pagina-live.txt) octeți primiți)"
+            return 1
+          }
+          has "" "Lumea lui Lio|Lio îți citește o poveste"
+          has "confidentialitate.html" "Confidențialitate"
           fetch "stories/index.json" | diff -q - build/site/stories/index.json
           fetch "sitemap.xml" | diff -q - build/site/sitemap.xml
           fetch "llms.txt" | diff -q - build/site/llms.txt
