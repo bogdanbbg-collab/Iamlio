@@ -880,6 +880,12 @@ test("întrebările lui Lio: greșit → mai încearcă, corect → bravo, apoi 
   for (let n = 0; n < story.questions.length; n++) {
     const question = story.questions[n];
     assert.equal(await p.textContent(".quiz-question"), question.text);
+    // iconițele 3D au loc: nu acoperă textul variantei
+    assert.deepEqual(await p.$$eval(".quiz-emoji .ico", (icons) => icons.filter((i) => {
+      const r = i.getBoundingClientRect();
+      const text = i.closest(".quiz-option").querySelector(".quiz-option-text").getBoundingClientRect();
+      return r.width < 30 || r.bottom > text.top + 6;
+    }).length), 0);
     assert.match(await p.textContent(".quiz-progress"), new RegExp(`${n + 1} din ${story.questions.length}`));
     const wrong = question.answer === 0 ? 1 : 0;
     await p.click(`.quiz-option >> nth=${wrong}`);
@@ -887,7 +893,7 @@ test("întrebările lui Lio: greșit → mai încearcă, corect → bravo, apoi 
     assert.ok(await p.isHidden(".quiz-actions .pill:not(.pill-alt)"), "nu trece mai departe la un răspuns greșit");
     await p.click(`.quiz-option >> nth=${question.answer}`);
     assert.match(await p.getAttribute(`.quiz-option >> nth=${question.answer}`, "class"), /is-right/);
-    assert.match(await p.getAttribute(".quiz-lio", "src"), /lio-bravo/);
+    assert.match(await p.getAttribute(".quiz-lio", "src"), /lio-rade/);
     await p.click(".quiz-actions .pill:not(.pill-alt)");
   }
   assert.ok(await p.isHidden(".quiz"), "„Gata!” închide întrebările");

@@ -210,7 +210,7 @@
       if (item.intro) {
         var says = el("p", "lio-bubble");
         var face = el("img", "lio-bubble-face");
-        face.src = "assets/img/lio-cap.svg";
+        face.src = "assets/img/lume/lio-cap.webp";
         face.alt = "";
         says.appendChild(face);
         says.appendChild(el("span", null, item.intro));
@@ -234,7 +234,7 @@
     } else {
       var end = el("div", "sheet-end");
       var lio = el("img", "end-lio");
-      lio.src = REDUCED_MOTION ? "assets/img/lio-static.svg" : "assets/img/lio.svg";
+      lio.src = "assets/img/lume/lio.webp";
       lio.alt = "";
       lio.setAttribute("data-awake", lio.src);
       end.appendChild(lio);
@@ -831,7 +831,7 @@
     }
     document.body.classList.toggle("bedtime", bedtime);
     var endLio = book.querySelector(".end-lio");
-    if (endLio) endLio.src = bedtime ? "assets/img/lio-somnoros.svg" : endLio.getAttribute("data-awake");
+    if (endLio) endLio.src = bedtime ? "assets/img/lume/lio-somnoros.webp" : endLio.getAttribute("data-awake");
     bedtimeInput.checked = bedtime;
     applyAudioSettings();
   }
@@ -1052,7 +1052,7 @@
     panel.appendChild(head);
 
     var face = el("img", "quiz-lio");
-    face.src = "assets/img/lio-cap.svg";
+    face.src = "assets/img/lume/lio-arata.webp";
     face.alt = "";
     panel.appendChild(face);
     var text = el("p", "quiz-question", question.text);
@@ -1081,7 +1081,7 @@
         if (n === question.answer) {
           panel.classList.add("is-solved");
           card.classList.add("is-right");
-          face.src = REDUCED_MOTION ? "assets/img/lio-bravo-static.svg" : "assets/img/lio-bravo.svg";
+          face.src = "assets/img/lume/lio-rade.webp";
           var praise = lioLine("bravo", ["Bravo! Ai ascultat cu mare atenție!"]);
           feedback.textContent = praise.text + (question.explanation ? " " + question.explanation : "");
           sayQuiz(praise.url, praise.text, function () {
@@ -1136,7 +1136,6 @@
   Iamlio.bindVoiceSwitch(document.querySelector("#settings .voice-switch"), function () {
     if (reading && !busy) playCurrent();
   });
-  Iamlio.inlineSvg(document.getElementById("play-lio"), "assets/img/lio-cap.svg");
 
   if (!/^[a-z0-9-]+$/.test(storyId)) {
     showError("Nu am găsit povestea aceasta.");
