@@ -1114,8 +1114,11 @@ async def generate_audio_set(audio_dir, items, characters, chirp=None, gemini=No
             text = voce.fingerprint(segments, key, characters, engine)
         return hashlib.sha1(text.encode()).hexdigest()
 
+    texts = dict(items)
+
     def current(previous, previous_timing, name, target, digest):
-        return previous.get(name) == digest and target.exists() and name in previous_timing
+        return previous.get(name) == digest and target.exists() and name in previous_timing and \
+            not voce.empty_lines(texts[name], previous_timing[name])  # cu o replică lipsă, fișierul se reface
 
     def fallback():
         return "chirp" if chirp and not chirp.broken else "edge"
@@ -1462,9 +1465,12 @@ def audio_problem(path):
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
         return ""  # fără ffmpeg (ex. pe calculatorul cuiva) rămâne doar verificarea de mai sus
-    decoded = subprocess.run([ffmpeg, "-v", "error", "-i", str(path), "-f", "null", "-"], capture_output=True, text=True)
+    decoded = subprocess.run([ffmpeg, "-v", "error", "-i", str(path), "-f", "s16le", "-ac", "1",
+                              "-ar", str(voce.SAMPLE_RATE), "-"], capture_output=True)
     if decoded.returncode != 0 or decoded.stderr.strip():
         return "fișier audio corupt"
+    if voce.tail_noise(decoded.stdout):
+        return "zgomot la finalul fișierului"
     probe = subprocess.run([shutil.which("ffprobe") or "ffprobe", "-v", "error", "-show_entries", "format=duration",
                             "-of", "csv=p=0", str(path)], capture_output=True, text=True)
     try:
@@ -1476,14 +1482,17 @@ def audio_problem(path):
 
 def missing_audio(audio_dir, names):
     manifest = read_manifest(audio_dir / "manifest.json")
-    missing = []
-    for key in VOICES:
-        for name in names:
-            path = audio_dir / key / name
-            problem = "nu e în manifest" if name not in manifest.get(key, {}) else audio_problem(path)
-            if problem:
-                missing.append(f"{key}/{name}: {problem}")
-    return missing
+    from concurrent.futures import ThreadPoolExecutor
+
+    files = [(key, name) for key in VOICES for name in names]
+
+    def check(file):
+        key, name = file
+        return "nu e în manifest" if name not in manifest.get(key, {}) else audio_problem(audio_dir / key / name)
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        problems = list(pool.map(check, files))
+    return [f"{key}/{name}: {problem}" for (key, name), problem in zip(files, problems) if problem]
 
 
 def cmd_verify_audio():

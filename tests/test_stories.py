@@ -1483,6 +1483,57 @@ class VoiceTests(unittest.TestCase):
             self.assertTrue(stories.audio_problem(short))
 
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "ffmpeg lipsește")
+    def test_gemini_wav_metadata_is_not_played_as_noise(self):
+        import math
+        import random
+        import struct
+
+        speech = b"".join(struct.pack("<h", int(6000 * math.sin(i * .05) * (i < 36000))) for i in range(48000))
+        extra = bytes(random.Random(1).choices(range(32, 122), k=6200))  # metadate text
+
+        def chunk(name, data):
+            return name + struct.pack("<I", len(data)) + data
+
+        body = b"WAVE" + chunk(b"fmt ", struct.pack("<HHIIHH", 1, 1, 24000, 48000, 2, 16)) + chunk(b"data", speech) + \
+            chunk(b"XMPL", extra)
+        wav = chunk(b"RIFF", body)
+        self.assertEqual(voce.pcm_from(wav), (speech, 24000))
+        self.assertEqual(voce.pcm_from(speech), (speech, None))  # modelele vechi: PCM brut
+        segments = [voce.Segment("unu doi trei patru")]
+        gemini = voce.Gemini("cheie", voce.GeminiBudget())
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "pagina.mp3"
+            asyncio.run(gemini._finish(wav, "audio/wav", segments, target))
+            self.assertEqual(stories.audio_problem(target), "")
+            # zgomotul de dinainte e recunoscut, iar rezultatul e respins
+            with mock.patch.object(voce, "pcm_from", lambda data: (data, None)), \
+                    self.assertRaisesRegex(voce.GeminiUnavailable, "zgomot"):
+                asyncio.run(gemini._finish(wav, "audio/wav", segments, Path(tmp) / "alta.mp3"))
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "ffmpeg lipsește")
+    def test_empty_line_is_asked_again(self):
+        def sound(source, target):
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", source, "-t", "0.5", "-ac", "1",
+                            str(target)], check=True)
+
+        asked = []
+
+        async def silent_chirp(text, params, target):
+            asked.append(text)
+            sound("anullsrc=r=24000:cl=mono", target)
+
+        async def edge(text, params, target):
+            asked.append("edge")
+            sound("sine=frequency=440:sample_rate=24000", target)
+
+        segments = [voce.Segment("Patru!")]
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(voce, "synthesize", edge):
+            timings = asyncio.run(voce.render(segments, "masculin", [], Path(tmp) / "a.mp3", synth=silent_chirp, engine="chirp"))
+        self.assertEqual(asked, ["Patru!", "Patru.", "edge"])
+        self.assertEqual(voce.empty_lines(segments, timings), [])
+        self.assertEqual(voce.empty_lines(segments, [[0.6, 0.62]]), ["Patru!"])
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "ffmpeg lipsește")
     def test_render_joins_segments_with_pauses(self):
         async def fake_synth(text, params, target):
             # în loc de edge-tts: un ton de 0,5 secunde

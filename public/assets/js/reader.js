@@ -34,6 +34,7 @@
 
   var SPEEDS = [0.8, 0.9, 1, 1.1];
   var BEDTIME_VOLUME = 0.7;
+  var AUDIO_FIX = "-r2"; // vocile reparate fără regenerare: browserul nu mai folosește copiile vechi
   var RESUME_KEY = "iamlio-pagina-" + storyId;
 
   var items = [];
@@ -640,7 +641,7 @@
   function audioUrl(item) {
     var voice = Iamlio.getVoice();
     var digest = manifest && manifest[voice] && manifest[voice][item.audio];
-    return digest ? base + "audio/" + voice + "/" + item.audio + "?v=" + String(digest).slice(0, 10) : "";
+    return digest ? base + "audio/" + voice + "/" + item.audio + "?v=" + String(digest).slice(0, 10) + AUDIO_FIX : "";
   }
 
   function playCurrent() {
@@ -971,7 +972,7 @@
   function voiceUrl(folder, list, file) {
     var voice = Iamlio.getVoice();
     var digest = list && list[voice] && list[voice][file];
-    return digest ? folder + voice + "/" + file + "?v=" + String(digest).slice(0, 10) : "";
+    return digest ? folder + voice + "/" + file + "?v=" + String(digest).slice(0, 10) + AUDIO_FIX : "";
   }
 
   // Redă un fișier al poveștii sau al lui Lio; dacă lipsește, citește textul cu vocea browserului.

@@ -10,6 +10,7 @@ Trei motoare, de la cel mai expresiv:
 Formatul explicit (câmpul `narration` al unei pagini) e descris în REGULI_POVESTI.md, secțiunea 7.
 """
 
+import array
 import asyncio
 import base64
 import json
@@ -438,6 +439,12 @@ def assemble(parts, pauses, target, lead_in=None):
     )
 
 
+def decode(path):
+    """Mostrele fișierului audio (s16le, mono, SAMPLE_RATE); CalledProcessError dacă fișierul e stricat."""
+    return subprocess.run([ffmpeg_binary(), "-v", "error", "-xerror", "-i", str(path), "-f", "s16le", "-ac", "1",
+                           "-ar", str(SAMPLE_RATE), "-"], capture_output=True, check=True).stdout
+
+
 def duration(path):
     """Durata unui mp3 în secunde (ffprobe; dacă lipsește, din mărime: mono 48 kbit/s)."""
     probe = shutil.which("ffprobe")
@@ -451,6 +458,48 @@ def duration(path):
     return Path(path).stat().st_size / 6000
 
 
+EMPTY_PART = 0.1  # sub atâtea secunde, o replică a ieșit goală (se întâmplă la cele de un cuvânt: „Patru!”)
+
+
+def empty_lines(segments, timings):
+    """Replicile care nu se aud deloc: au text, dar în fișier nu ocupă nici o zecime de secundă."""
+    return [s.text for s, (start, end) in zip(segments, timings or [])
+            if word_count(s.text) and end - start < EMPTY_PART]
+
+
+def tail_noise(pcm, rate=SAMPLE_RATE):
+    """True dacă ultimele 0,6 s au o rafală de zgomot (mostre s16le, mono): două blocuri de 20 ms foarte tari, cu
+    spectru de zgomot alb și componentă continuă. Pragurile sunt măsurate pe toate vocile site-ului: la zgomot,
+    componenta continuă era peste 0,21; la voce, lângă 0."""
+    samples = array.array("h", pcm[:len(pcm) // 2 * 2])
+    block, hits = rate // 50, 0
+    for start in range(max(0, len(samples) - int(0.6 * rate)), len(samples) - block + 1, block // 4):
+        part = samples[start:start + block]
+        loud = math.sqrt(sum(v * v for v in part) / block) / 32768 > 0.178
+        if loud and abs(sum(part)) / block / 32768 > 0.03 and \
+                sum((a < 0) != (b < 0) for a, b in zip(part, part[1:])) / block > 0.2:
+            hits += 1
+    return hits >= 2
+
+
+async def speak(segment, voice_key, characters, engine, synth, part, trim):
+    """O replică: fișierul ei, fără liniștea de la capete. Dacă iese goală, se cere din nou cu punct în loc de semnul
+    exclamării, apoi cu edge-tts: mai bine altă voce pentru un cuvânt decât un cuvânt lipsă."""
+    calm = segment.text.replace("!", ".").replace("…", ".")
+    attempts = [(synth, segment.text, engine), (synth, calm, engine)] + ([(synthesize, segment.text, "edge")] if engine != "edge" else [])
+    for number, (method, text, name) in enumerate(attempts):
+        source = part.with_name(f"{part.stem}-{number}.mp3")
+        await method(text, segment_params(segment, voice_key, characters, name), source)
+        if not trim:
+            return source
+        trimmed = source.with_suffix(".wav")
+        await asyncio.to_thread(trim_silence, source, trimmed)
+        if not word_count(segment.text) or await asyncio.to_thread(duration, trimmed) >= EMPTY_PART:
+            return trimmed
+        print(f"    replica „{segment.text}” a ieșit goală ({name})")
+    return trimmed
+
+
 async def render(segments, voice_key, characters, target, synth=synthesize, engine="edge", trim=True, lead_in=None):
     """Generează un fișier audio complet din bucăți (synth poate fi înlocuit în teste).
     Întoarce momentele [început, sfârșit] (secunde) ale fiecărei replici, pentru evidențierea textului."""
@@ -459,12 +508,7 @@ async def render(segments, voice_key, characters, target, synth=synthesize, engi
         parts = []
         for number, segment in enumerate(segments):
             part = Path(tmp) / f"bucata-{number:03d}.mp3"
-            await synth(segment.text, segment_params(segment, voice_key, characters, engine), part)
-            if trim:
-                trimmed = part.with_suffix(".wav")
-                await asyncio.to_thread(trim_silence, part, trimmed)
-                part = trimmed
-            parts.append(part)
+            parts.append(await speak(segment, voice_key, characters, engine, synth, part, trim))
         # ffmpeg și ffprobe rulează în alt fir, ca celelalte fișiere să se genereze între timp
         await asyncio.to_thread(assemble, parts, [s.pause for s in segments], target, lead_in)
         lengths = await asyncio.to_thread(lambda: [duration(part) for part in parts])
@@ -568,6 +612,22 @@ def proportional_timings(segments, start, length):
     return timings
 
 
+def pcm_from(data):
+    """Doar mostrele de sunet și frecvența lor: Gemini 3.8 trimite un fișier WAV întreg (antet și metadate la coadă),
+    modelele mai vechi PCM brut. Citite ca sunet, metadatele se auzeau ca un zgomot puternic la finalul fișierului."""
+    if data[:4] != b"RIFF" or data[8:12] != b"WAVE":
+        return data, None
+    position, rate = 12, None
+    while position + 8 <= len(data):
+        name, size = data[position:position + 4], int.from_bytes(data[position + 4:position + 8], "little")
+        if name == b"fmt ":
+            rate = int.from_bytes(data[position + 12:position + 16], "little")
+        if name == b"data":
+            return data[position + 8:position + 8 + size], rate
+        position += 8 + size + size % 2
+    raise GeminiUnavailable("fișier WAV fără sunet")
+
+
 class Gemini:
     """Clientul Gemini TTS (Google AI Studio), câte o cerere pe fișier, una după alta (cota pe minut)."""
 
@@ -638,7 +698,8 @@ class Gemini:
             raise GeminiUnavailable(f"sunetul primit nu a putut fi prelucrat: {exc}") from None
 
     async def _finish(self, pcm, mime, segments, target):
-        rate = mime.split("rate=")[1].split(";")[0] if "rate=" in mime else "24000"
+        pcm, wav_rate = pcm_from(pcm)
+        rate = str(wav_rate) if wav_rate else mime.split("rate=")[1].split(";")[0] if "rate=" in mime else "24000"
         with tempfile.TemporaryDirectory() as tmp:
             raw, trimmed, out = Path(tmp) / "brut.wav", Path(tmp) / "taiat.wav", Path(tmp) / "gata.mp3"
             await asyncio.to_thread(subprocess.run, [ffmpeg_binary(), "-y", "-loglevel", "error", "-f", "s16le",
@@ -653,6 +714,8 @@ class Gemini:
                 raise GeminiUnavailable(f"rezultat respins ({speech:.0f} s față de ~{reference:.0f} s: a citit probabil "
                                         "și indicațiile)")
             await asyncio.to_thread(assemble, [trimmed], [TAIL], out, LEAD_IN)
+            if tail_noise(await asyncio.to_thread(decode, out)):
+                raise GeminiUnavailable("rezultat respins: zgomot la final")
             shutil.move(str(out), str(target))  # dosarul temporar poate fi pe alt disc
         self.made += 1
         return proportional_timings(segments, LEAD_IN, speech)
