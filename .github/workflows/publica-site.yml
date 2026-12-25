@@ -179,17 +179,31 @@ jobs:
             echo "::error::Lipsesc secretele:$missing (Settings → Secrets and variables → Actions)."
             exit 1
           fi
-          # certificatul trebuie să fie valabil chiar pentru numele din FTP_SERVER; nu se trimite nicio parolă aici
+          # serverul se contactează pe numele pentru care are certificat valabil: cel din FTP_SERVER sau al site-ului;
+          # aici nu se trimite nicio parolă, iar la încărcare se verifică din nou (security: strict)
           python3 - <<'PY'
           import ftplib, os, ssl, sys
-          ftp = ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=30)
-          try:
-              ftp.connect(os.environ["FTP_SERVER"], int(os.environ["FTP_PORT"]))
-              ftp.auth()
-          except ssl.SSLCertVerificationError as error:
-              sys.exit(f"::error::Certificatul serverului FTPS nu e valabil pentru FTP_SERVER: {error.verify_message}")
-          print("Certificatul serverului FTPS e valabil.")
-          ftp.close()
+          port, site = int(os.environ["FTP_PORT"]), os.environ["SITE_URL"].split("//")[1]
+          def certificate(name, check):
+              context = ssl.create_default_context()
+              context.check_hostname = check
+              with ftplib.FTP_TLS(context=context, timeout=30) as ftp:
+                  ftp.connect(name, port)
+                  ftp.auth()
+                  return ftp.sock.getpeercert()
+          for name in (os.environ["FTP_SERVER"], "ftp." + site, site):
+              try:
+                  certificate(name, True)
+              except (OSError, EOFError, ftplib.Error) as error:
+                  print(f"{name}: {getattr(error, 'verify_message', None) or error}")
+                  continue
+              with open(os.environ["GITHUB_ENV"], "a") as env:
+                  env.write(f"FTP_HOST={name}\n")
+              print(f"Certificatul serverului FTPS e valabil pentru {name}.")
+              break
+          else:
+              names = [value for _, value in certificate(os.environ["FTP_SERVER"], False).get("subjectAltName", ())]
+              sys.exit(f"::error::Certificatul serverului FTPS nu e pentru FTP_SERVER sau {site}, ci pentru: {names}")
           PY
 
       - name: Revenire — verifică versiunea cerută și trece pe ea
@@ -371,7 +385,7 @@ jobs:
       - name: Urcă site-ul pe host (FTPS)
         uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
         with:
-          server: ${{ secrets.FTP_SERVER }}
+          server: ${{ env.FTP_HOST }} # ales la pasul „Verifică datele și certificatul FTPS”
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           port: ${{ secrets.FTP_PORT || 21 }}
