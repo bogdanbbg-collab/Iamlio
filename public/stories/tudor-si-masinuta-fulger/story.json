@@ -1,12 +1,12 @@
 {
   "id": "tudor-si-masinuta-fulger",
-  "title": "Tudor și mașinuța Fulger",
-  "summary": "Fulger, mașinuța roșie a lui Tudor, nu reușește să treacă prin bucla pistei. Cu Lio, cu multe încercări caraghioase și cu Ana, sora lui mai mică, Tudor descoperă secretul vitezei.",
+  "title": "Tudor și mașinuța Scânteie",
+  "summary": "Scânteie, mașinuța verde și rotunjoară a ursulețului panda Tudor, nu reușește să treacă prin bucla pistei. Cu Lio, cu multe încercări caraghioase și cu Ana, sora lui mai mică, Tudor descoperă secretul vitezei.",
   "age": "3-7",
   "moral": "Cu răbdare, idei bune și prieteni cu care împarți joaca, reușești orice cursă.",
   "learning": [
     "cu cât o mașinuță pornește mai de sus, cu atât prinde mai multă viteză (ca pe tobogan)",
-    "rândul la joacă: e mai frumos când împarți jucăriile cu ceilalți",
+    "ne jucăm pe rând: e mai frumos când împarți jucăriile cu ceilalți",
     "numărăm și sortăm după culori; strângem jucăriile după joacă"
   ],
   "created": "2026-10-27",
@@ -15,8 +15,9 @@
     "curse",
     "pistă",
     "viteză",
-    "rândul la joacă",
-    "frați"
+    "joaca pe rând",
+    "frați",
+    "urs panda"
   ],
   "illustrationStyle": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered.",
   "characters": [
@@ -30,7 +31,7 @@
     },
     {
       "name": "Tudor",
-      "description": "a lively five-year-old human boy with short spiky dark-brown hair, big round brown eyes and a wide gap-toothed smile, wearing a bright red t-shirt, blue shorts and white sneakers with red laces",
+      "description": "a cheerful little panda cub with soft black-and-white fur, round black ears, black patches around big shiny brown eyes, a small black nose and bright red dungarees with two white buttons, walking upright",
       "voice": {
         "type": "masculin",
         "pitch": 20,
@@ -38,17 +39,17 @@
       }
     },
     {
-      "name": "Fulger",
-      "description": "a small shiny red die-cast toy sports car the size of a child's hand, realistic toy design with clear glass windows, one thin yellow lightning stripe along each side, black wheels with silver rims and two round headlights",
+      "name": "Scânteie",
+      "description": "a small round chubby toy car with a smooth bright apple-green wooden body shaped like a little tub, an open top with one cozy red bench seat, two big round friendly headlight eyes at the front, a small smiling mouth on the front bumper and four round red wooden wheels",
       "voice": {
-        "type": "masculin",
-        "pitch": 14,
+        "type": "feminin",
+        "pitch": 16,
         "rate": 10
       }
     },
     {
       "name": "Ana",
-      "description": "a sweet three-year-old girl with two short light-brown pigtails tied with pink bows, big hazel eyes and rosy cheeks, wearing a pink dress with white polka dots and pink slippers",
+      "description": "a tiny baby panda cub with fluffy black-and-white fur, round black ears, black patches around big shiny brown eyes, rosy cheeks, a big pink bow on top of her head and a pink dress with white polka dots",
       "voice": {
         "type": "feminin",
         "pitch": 30,
@@ -57,24 +58,23 @@
     },
     {
       "name": "Bulină",
-      "description": "a small shiny pink die-cast toy car the size of a child's hand, realistic toy design with clear glass windows, white polka dots and silver wheels, a plain realistic toy car with no face and no eyes"
+      "description": "a small round pink wooden toy car with white polka dots all over, an open top, a plain smooth front and four round white wheels"
     }
   ],
   "cover": {
-    "image": "images/coperta.webp",
-    "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tudor: a lively five-year-old human boy with short spiky dark-brown hair, big round brown eyes and a wide gap-toothed smile, wearing a bright red t-shirt, blue shorts and white sneakers with red laces; Fulger: a small shiny red die-cast toy sports car the size of a child's hand, realistic toy design with clear glass windows, one thin yellow lightning stripe along each side, black wheels with silver rims and two round headlights. Setting: Tudor's bright, cozy playroom with a soft blue rug, a bed with a striped blanket, a big green armchair, a shelf with small toy cars lined up by color, plain walls, afternoon sunlight from the window. Action: Tudor, the boy in a bright red t-shirt and blue shorts, and exactly one lion cub, Lio, with a turquoise scarf with little yellow stars, lie on the rug, chins on hands, smiling at Fulger, the tiny red toy car with one thin yellow lightning stripe on its side and a plain smooth hood, standing at the start of a bright orange plastic toy track that rises into one big round vertical loop standing upright on the rug behind them. Emotions: joyful, adventurous, a little magical. Important details: the orange track with the big loop, soft sparkles around the red car. Camera: wide cinematic cover shot from low on the floor.",
+    "image": "images/coperta.png",
+    "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tudor: a cheerful little panda cub with soft black-and-white fur, round black ears, black patches around big shiny brown eyes, a small black nose and bright red dungarees with two white buttons, walking upright; Scânteie: a small round chubby toy car with a smooth bright apple-green wooden body shaped like a little tub, an open top with one cozy red bench seat, two big round friendly headlight eyes at the front, a small smiling mouth on the front bumper and four round red wooden wheels. Setting: a bright cozy playroom with cream walls, a soft cream rug and sunlight from the window. Action: In the middle of the rug stands Scânteie, the round apple-green toy car, smiling with bright headlight eyes, on a bright orange toy track. Behind the car the orange track rises into one big round upright loop. On the left kneels Tudor, the panda cub in red dungarees; on the right kneels exactly one lion cub, Lio, with a turquoise scarf; both smile at the car. Emotions: joyful, adventurous. Important details: the green car in front, one big orange loop behind it, a few golden sparkles. Camera: wide cover shot from low on the floor.",
     "animation": {
       "camera": "zoom-in",
       "effect": "sparkles"
-    },
-    "imageVariant": 4
+    }
   },
   "pages": [
     {
-      "text": "Tudor avea cinci ani și o mare pasiune: mașinuțele de curse. Avea douăzeci, așezate pe raft după culori: roșii, albastre, verzi și galbene. Cea mai dragă era Fulger, o mașinuță roșie cu o dungă galbenă, ca un fulger. — Vrum-vrum! Azi construim cea mai lungă pistă!",
+      "text": "Tudor, un ursuleț panda de cinci ani, avea o mare pasiune: mașinuțele de curse. Avea douăzeci, așezate pe raft după culori: roșii, albastre, verzi și galbene. Cea mai dragă îi era Scânteie, o mașinuță de lemn, verde și rotundă ca o broscuță. — Vrum-vrum! Azi construim cea mai lungă pistă!",
       "narration": [
         {
-          "text": "Tudor avea cinci ani și o mare pasiune: mașinuțele de curse.",
+          "text": "Tudor, un ursuleț panda de cinci ani, avea o mare pasiune: mașinuțele de curse.",
           "mood": "vesel"
         },
         {
@@ -82,8 +82,8 @@
           "mood": "calm"
         },
         {
-          "text": "Cea mai dragă era Fulger, o mașinuță roșie cu o dungă galbenă, ca un fulger.",
-          "mood": "calm"
+          "text": "Cea mai dragă îi era Scânteie, o mașinuță de lemn, verde și rotundă ca o broscuță.",
+          "mood": "vesel"
         },
         {
           "text": "— Vrum-vrum! Azi construim cea mai lungă pistă!",
@@ -91,27 +91,26 @@
           "speaker": "Tudor"
         }
       ],
-      "image": "images/pagina-01.webp",
-      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Tudor: a lively five-year-old human boy with short spiky dark-brown hair, big round brown eyes and a wide gap-toothed smile, wearing a bright red t-shirt, blue shorts and white sneakers with red laces; Fulger: a small shiny red die-cast toy sports car the size of a child's hand, realistic toy design with clear glass windows, one thin yellow lightning stripe along each side, black wheels with silver rims and two round headlights. Setting: Tudor's bright, cozy playroom with a soft blue rug, a bed with a striped blanket, a big green armchair, a shelf with small toy cars lined up by color, plain walls, afternoon sunlight from the window. Action: Tudor, the boy in a bright red t-shirt and blue shorts, kneels on the rug in front of a long wall shelf crowded with many tiny toy cars in rows of red, blue, green and yellow; he holds up Fulger, the tiny red toy car with one thin yellow lightning stripe on its side and a plain smooth hood, Emotions: Tudor excited and proud. Important details: the rows of colorful toy cars on the shelf, Fulger in Tudor's hand. Camera: medium shot.",
-      "imageVariant": 4,
+      "image": "images/pagina-01.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Tudor: a cheerful little panda cub with soft black-and-white fur, round black ears, black patches around big shiny brown eyes, a small black nose and bright red dungarees with two white buttons, walking upright; Scânteie: a small round chubby toy car with a smooth bright apple-green wooden body shaped like a little tub, an open top with one cozy red bench seat, two big round friendly headlight eyes at the front, a small smiling mouth on the front bumper and four round red wooden wheels. Setting: a bright cozy playroom with cream walls, a soft cream rug and sunlight from the window, a low wooden shelf along the wall. Action: Tudor, the panda cub in red dungarees, stands in front of the shelf and proudly holds up Scânteie, the round apple-green toy car, in both paws. On the shelf behind him many tiny plain toy cars stand in neat rows by color: a red row, a blue row, a green row and a yellow row. Emotions: excited and proud. Important details: the colorful rows of toy cars, the green car in his paws. Camera: medium shot.",
       "animation": {
         "camera": "pan-right",
         "effect": "sparkles"
       }
     },
     {
-      "text": "Lio a venit la joacă și au întins pe covor o pistă portocalie, lungă, lungă. La mijloc aveau o buclă, adică un cerc în care mașinuța merge cu roțile în sus. Tudor a dat drumul lui Fulger. Mașinuța a urcat în buclă, a ezitat… și poc! A căzut.",
+      "text": "Lio a venit la joacă și, împreună, au întins pe covor o pistă portocalie, lungă, lungă. La mijloc avea o buclă, adică un cerc în care mașinuța merge cu roțile în sus. Tudor i-a dat drumul Scânteii. Mașinuța a urcat în buclă, a ezitat… și poc! A căzut.",
       "narration": [
         {
-          "text": "Lio a venit la joacă și au întins pe covor o pistă portocalie, lungă, lungă.",
+          "text": "Lio a venit la joacă și, împreună, au întins pe covor o pistă portocalie, lungă, lungă.",
           "mood": "vesel"
         },
         {
-          "text": "La mijloc aveau o buclă, adică un cerc în care mașinuța merge cu roțile în sus.",
+          "text": "La mijloc avea o buclă, adică un cerc în care mașinuța merge cu roțile în sus.",
           "mood": "calm"
         },
         {
-          "text": "Tudor a dat drumul lui Fulger.",
+          "text": "Tudor i-a dat drumul Scânteii.",
           "mood": "calm"
         },
         {
@@ -121,24 +120,23 @@
         }
       ],
       "image": "images/pagina-02.png",
-      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tudor: a lively five-year-old human boy with short spiky dark-brown hair, big round brown eyes and a wide gap-toothed smile, wearing a bright red t-shirt, blue shorts and white sneakers with red laces; Fulger: a small shiny red die-cast toy sports car the size of a child's hand, realistic toy design with clear glass windows, one thin yellow lightning stripe along each side, black wheels with silver rims and two round headlights. Setting: Tudor's bright, cozy playroom with a soft blue rug, a bed with a striped blanket, a big green armchair, a shelf with small toy cars lined up by color, plain walls, afternoon sunlight from the window. Action: A big orange plastic toy track loop stands upright on a blue rug. Fulger, the tiny red toy sports car with one thin yellow lightning stripe along its side, tumbles sideways through the air just below the top of the loop. Behind the loop, Tudor, a five-year-old boy with spiky dark-brown hair, a red t-shirt and blue shorts, and Lio, the one chubby golden lion cub with a caramel mane and a turquoise star scarf, stand side by side with wide-open mouths. Emotions: surprised, a little disappointed. Important details: the orange track with the big loop, the red car falling from the top of the loop. Camera: wide shot from low on the floor.",
-      "imageVariant": 5,
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tudor: a cheerful little panda cub with soft black-and-white fur, round black ears, black patches around big shiny brown eyes, a small black nose and bright red dungarees with two white buttons, walking upright; Scânteie: a small round chubby toy car with a smooth bright apple-green wooden body shaped like a little tub, an open top with one cozy red bench seat, two big round friendly headlight eyes at the front, a small smiling mouth on the front bumper and four round red wooden wheels. Setting: a bright cozy playroom with cream walls, a soft cream rug and sunlight from the window. Action: One big round upright loop of bright orange toy track stands on the rug. In front of the loop, Scânteie, the round apple-green toy car, lies tipped over on its side on the rug with a tiny puff of dust. Behind it stand Tudor, the panda cub in red dungarees, and exactly one lion cub, Lio, with a turquoise scarf, both with round open mouths. Emotions: surprised, a little disappointed. Important details: the tipped-over green car, one big orange loop. Camera: wide shot from low on the floor.",
       "animation": {
         "camera": "zoom-in",
         "effect": "none"
       }
     },
     {
-      "text": "Când au rămas singuri, farurile lui Fulger au clipit de două ori. — Vrum… Sunt prea mic ca să trec prin buclă? Lio a făcut ochii mari. — Mașinuța ta vorbește! — Fulger, nu ești prea mic, a spus Tudor. — Găsim noi o cale!",
+      "text": "Deodată, farurile Scânteii au clipit de două ori. — Vrum… Sunt prea mică să trec prin buclă? Lio a făcut ochii mari. — Mașinuța ta vorbește! — Scânteie, nu ești prea mică, a spus Tudor. — Găsim noi o cale!",
       "narration": [
         {
-          "text": "Când au rămas singuri, farurile lui Fulger au clipit de două ori.",
+          "text": "Deodată, farurile Scânteii au clipit de două ori.",
           "mood": "misterios"
         },
         {
-          "text": "— Vrum… Sunt prea mic ca să trec prin buclă?",
+          "text": "— Vrum… Sunt prea mică să trec prin buclă?",
           "mood": "trist",
-          "speaker": "Fulger"
+          "speaker": "Scânteie"
         },
         {
           "text": "Lio a făcut ochii mari.",
@@ -150,7 +148,7 @@
           "speaker": "Lio"
         },
         {
-          "text": "— Fulger, nu ești prea mic,",
+          "text": "— Scânteie, nu ești prea mică,",
           "mood": "hotărât",
           "speaker": "Tudor"
         },
@@ -165,29 +163,28 @@
         }
       ],
       "image": "images/pagina-03.png",
-      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tudor: a lively five-year-old human boy with short spiky dark-brown hair, big round brown eyes and a wide gap-toothed smile, wearing a bright red t-shirt, blue shorts and white sneakers with red laces; Fulger: a small shiny red die-cast toy sports car the size of a child's hand, realistic toy design with clear glass windows, one thin yellow lightning stripe along each side, black wheels with silver rims and two round headlights. Setting: Tudor's bright, cozy playroom with a soft blue rug, a bed with a striped blanket, a big green armchair, a shelf with small toy cars lined up by color, plain walls, afternoon sunlight from the window. Action: Close-up of Fulger, the tiny red toy sports car with one thin yellow lightning stripe along its side, resting on an orange toy track on a blue rug, its two round headlights glowing bright yellow. Behind it, Tudor, a five-year-old boy with spiky dark-brown hair, a red t-shirt and blue shorts, kneels and smiles kindly; Lio, the one chubby golden lion cub with a caramel mane and a turquoise star scarf, leans in with huge surprised eyes. Emotions: magical surprise, Fulger sad, Tudor kind. Important details: the glowing headlights, a little magic sparkle. Camera: close-up.",
-      "imageVariant": 4,
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Scânteie: a small round chubby toy car with a smooth bright apple-green wooden body shaped like a little tub, an open top with one cozy red bench seat, two big round friendly headlight eyes at the front, a small smiling mouth on the front bumper and four round red wooden wheels; Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tudor: a cheerful little panda cub with soft black-and-white fur, round black ears, black patches around big shiny brown eyes, a small black nose and bright red dungarees with two white buttons, walking upright. Setting: a bright cozy playroom with cream walls, a soft cream rug and sunlight from the window. Action: In front, big in the picture, Scânteie, the round apple-green toy car, sits on the rug and looks up with sad eyes, both headlights glowing warm yellow. Behind the car, exactly one lion cub, Lio, with a turquoise scarf, leans in with huge amazed eyes and a paw on his cheek, and Tudor, the panda cub in red dungarees, kneels and smiles kindly at the car. Emotions: magical surprise; the car a little sad, the panda kind. Important details: the two glowing headlights. Camera: medium shot at floor level.",
       "animation": {
         "camera": "zoom-in",
         "effect": "glow"
       }
     },
     {
-      "text": "Prima încercare: Tudor l-a împins pe Fulger tare, tare, cu toată puterea. Fulger a zburat peste buclă, peste pernă, și a aterizat drept în coșul cu șosete. — Pfui! Miroase a șosetă! Lio s-a tăvălit de râs pe covor.",
+      "text": "Prima încercare: Tudor a împins-o pe Scânteie tare, tare, cu toată puterea. Mașinuța a zburat peste buclă, peste pernă, și a aterizat drept în coșul cu șosete. — Pfui! Miroase a șosetă! Lio s-a tăvălit de râs pe covor.",
       "narration": [
         {
-          "text": "Prima încercare: Tudor l-a împins pe Fulger tare, tare, cu toată puterea.",
+          "text": "Prima încercare: Tudor a împins-o pe Scânteie tare, tare, cu toată puterea.",
           "mood": "entuziasmat"
         },
         {
-          "text": "Fulger a zburat peste buclă, peste pernă, și a aterizat drept în coșul cu șosete.",
+          "text": "Mașinuța a zburat peste buclă, peste pernă, și a aterizat drept în coșul cu șosete.",
           "mood": "vesel",
           "pause": 0.5
         },
         {
           "text": "— Pfui! Miroase a șosetă!",
           "mood": "vesel",
-          "speaker": "Fulger"
+          "speaker": "Scânteie"
         },
         {
           "text": "Lio s-a tăvălit de râs pe covor.",
@@ -195,43 +192,41 @@
         }
       ],
       "image": "images/pagina-04.png",
-      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tudor: a lively five-year-old human boy with short spiky dark-brown hair, big round brown eyes and a wide gap-toothed smile, wearing a bright red t-shirt, blue shorts and white sneakers with red laces; Fulger: a small shiny red die-cast toy sports car the size of a child's hand, realistic toy design with clear glass windows, one thin yellow lightning stripe along each side, black wheels with silver rims and two round headlights. Setting: Tudor's bright, cozy playroom with a soft blue rug, a bed with a striped blanket, a big green armchair, a shelf with small toy cars lined up by color, plain walls, afternoon sunlight from the window. Action: Round wicker laundry basket overflowing with colorful socks; Fulger, the tiny red toy sports car with one thin yellow lightning stripe along its side, is stuck upside down deep among the socks, only its four black wheels sticking up. Tudor, a five-year-old boy with spiky dark-brown hair, a red t-shirt and blue shorts, leans over the basket with a surprised face. Beside the basket on the blue rug, Lio, the one chubby golden lion cub with a caramel mane and a turquoise star scarf, lies on his back, paws in the air, laughing. Emotions: hilarious. Important details: the laundry basket full of socks, the car wheels sticking out. Camera: medium shot.",
-      "imageVariant": 5,
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Scânteie: a small round chubby toy car with a smooth bright apple-green wooden body shaped like a little tub, an open top with one cozy red bench seat, two big round friendly headlight eyes at the front, a small smiling mouth on the front bumper and four round red wooden wheels; Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tudor: a cheerful little panda cub with soft black-and-white fur, round black ears, black patches around big shiny brown eyes, a small black nose and bright red dungarees with two white buttons, walking upright. Setting: a bright cozy playroom with cream walls, a soft cream rug and sunlight from the window. Action: In the middle stands a round wicker basket full of colorful striped socks. On top of the socks sits Scânteie, the round apple-green toy car, with one long striped sock hanging over its front like a funny hat, making a yuck face. On the right, exactly one lion cub, Lio, with a turquoise scarf, rolls on the rug laughing, paws in the air. On the left, Tudor, the panda cub in red dungarees, looks into the basket, surprised. Emotions: hilarious, playful. Important details: the green car among the socks, the sock on the car. Camera: medium shot.",
       "animation": {
         "camera": "pan-left",
         "effect": "none"
       }
     },
     {
-      "text": "A doua încercare: au pus încă o buclă, ca să fie mai frumos. Fulger a pornit, a urcat… și a rămas agățat cu roțile în sus, chiar în mijlocul buclei. — Atârn ca un liliac! a strigat el. Tudor l-a dat jos ușurel.",
+      "text": "A doua încercare: au mai pus o buclă, ca să fie și mai frumos. Scânteie a pornit, a urcat… și a rămas agățată cu roțile în sus, chiar în vârful buclei. — Atârn ca un liliac! a strigat ea. Tudor a dat-o jos ușurel. O buclă era de ajuns!",
       "narration": [
         {
-          "text": "A doua încercare: au pus încă o buclă, ca să fie mai frumos.",
+          "text": "A doua încercare: au mai pus o buclă, ca să fie și mai frumos.",
           "mood": "calm"
         },
         {
-          "text": "Fulger a pornit, a urcat… și a rămas agățat cu roțile în sus, chiar în mijlocul buclei.",
+          "text": "Scânteie a pornit, a urcat… și a rămas agățată cu roțile în sus, chiar în vârful buclei.",
           "mood": "mirat"
         },
         {
           "text": "— Atârn ca un liliac!",
           "mood": "vesel",
-          "speaker": "Fulger"
+          "speaker": "Scânteie"
         },
         {
-          "text": "a strigat el.",
+          "text": "a strigat ea.",
           "mood": "vesel"
         },
         {
-          "text": "Tudor l-a dat jos ușurel.",
+          "text": "Tudor a dat-o jos ușurel. O buclă era de ajuns!",
           "mood": "calm"
         }
       ],
       "image": "images/pagina-05.png",
-      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tudor: a lively five-year-old human boy with short spiky dark-brown hair, big round brown eyes and a wide gap-toothed smile, wearing a bright red t-shirt, blue shorts and white sneakers with red laces; Fulger: a small shiny red die-cast toy sports car the size of a child's hand, realistic toy design with clear glass windows, one thin yellow lightning stripe along each side, black wheels with silver rims and two round headlights. Setting: Tudor's bright, cozy playroom with a soft blue rug, a bed with a striped blanket, a big green armchair, a shelf with small toy cars lined up by color, plain walls, afternoon sunlight from the window. Action: Two upright round loops of orange toy track stand one after the other on a blue rug. Inside the top of the second loop hangs Fulger, the tiny red toy sports car with one thin yellow lightning stripe along its side, upside down, wheels pointing at the ceiling. Tudor, a five-year-old boy with spiky dark-brown hair, a red t-shirt and blue shorts, stretches one hand up toward it; Lio, the one chubby golden lion cub with a caramel mane and a turquoise star scarf, giggles with a paw over his mouth. Emotions: funny and gentle. Important details: two orange loops on the track, the red car upside down at the top of a loop. Camera: close-up.",
-      "imageVariant": 5,
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Scânteie: a small round chubby toy car with a smooth bright apple-green wooden body shaped like a little tub, an open top with one cozy red bench seat, two big round friendly headlight eyes at the front, a small smiling mouth on the front bumper and four round red wooden wheels; Tudor: a cheerful little panda cub with soft black-and-white fur, round black ears, black patches around big shiny brown eyes, a small black nose and bright red dungarees with two white buttons, walking upright. Setting: a bright cozy playroom with cream walls, a soft cream rug and sunlight from the window. Action: A big round upright loop of bright orange toy track, with a second orange loop standing behind it. Inside the top of the front loop, Scânteie, the round apple-green toy car, hangs upside down like a bat: its four red wheels touch the track above, its open seat and its funny face point down to the floor. Below, Tudor, the panda cub in red dungarees, stretches both paws up to catch the car. Emotions: funny and gentle. Important details: the upside-down green car, two orange loops. Camera: medium shot.",
       "animation": {
-        "camera": "zoom-in",
+        "camera": "pan-up",
         "effect": "none"
       }
     },
@@ -257,23 +252,22 @@
           "mood": "vesel"
         }
       ],
-      "image": "images/pagina-06.webp",
-      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tudor: a lively five-year-old human boy with short spiky dark-brown hair, big round brown eyes and a wide gap-toothed smile, wearing a bright red t-shirt, blue shorts and white sneakers with red laces. Setting: Tudor's bright, cozy playroom with a soft blue rug, a bed with a striped blanket, a big green armchair, a shelf with small toy cars lined up by color, plain walls, afternoon sunlight from the window. Action: Tudor, a five-year-old boy with spiky dark-brown hair, a red t-shirt and blue shorts, smiles excitedly at Lio, the one chubby golden lion cub with a caramel mane and a turquoise star scarf, who jumps up and points one paw upward; a small thought bubble with a playground slide floats above the cub. Emotions: aha moment, excited. Important details: a thought bubble with a playground slide. Camera: medium shot.",
-      "imageVariant": 4,
+      "image": "images/pagina-06.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tudor: a cheerful little panda cub with soft black-and-white fur, round black ears, black patches around big shiny brown eyes, a small black nose and bright red dungarees with two white buttons, walking upright. Setting: a bright cozy playroom with cream walls, a soft cream rug and sunlight from the window. Action: On the right, exactly one lion cub, Lio, with a turquoise scarf, jumps up high with joy, one paw pointing up. Above his head floats one round white thought cloud with a small red playground slide inside. On the left, Tudor, the panda cub in red dungarees, looks at him and claps, delighted by the idea. Emotions: a happy aha moment. Important details: the thought cloud with the red slide. Camera: medium shot, both fully visible.",
       "animation": {
         "camera": "zoom-in",
         "effect": "sparkles"
       }
     },
     {
-      "text": "Au sprijinit începutul pistei pe trei cărți. Fulger a mers mai repede, dar tot n-a trecut. Apoi pe fotoliu: și mai repede! Apoi pe pat, cel mai sus din cameră. — Cu cât e mai sus, cu atât prind mai multă viteză, a zis Fulger, încântat.",
+      "text": "Au sprijinit începutul pistei pe trei cărți. Scânteie a mers mai repede, dar tot n-a trecut. Apoi pe fotoliu: și mai repede! La urmă, au ridicat pista pe patul cel înalt. — Cu cât pornesc mai de sus, cu atât prind mai multă viteză! a zis Scânteie, încântată.",
       "narration": [
         {
           "text": "Au sprijinit începutul pistei pe trei cărți.",
           "mood": "calm"
         },
         {
-          "text": "Fulger a mers mai repede, dar tot n-a trecut.",
+          "text": "Scânteie a mers mai repede, dar tot n-a trecut.",
           "mood": "calm"
         },
         {
@@ -281,32 +275,31 @@
           "mood": "entuziasmat"
         },
         {
-          "text": "Apoi pe pat, cel mai sus din cameră.",
-          "mood": "calm"
+          "text": "La urmă, au ridicat pista pe patul cel înalt.",
+          "mood": "misterios"
         },
         {
-          "text": "— Cu cât e mai sus, cu atât prind mai multă viteză,",
+          "text": "— Cu cât pornesc mai de sus, cu atât prind mai multă viteză!",
           "mood": "mirat",
-          "speaker": "Fulger"
+          "speaker": "Scânteie"
         },
         {
-          "text": "a zis Fulger, încântat.",
+          "text": "a zis Scânteie, încântată.",
           "mood": "vesel"
         }
       ],
-      "image": "images/pagina-07.webp",
-      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tudor: a lively five-year-old human boy with short spiky dark-brown hair, big round brown eyes and a wide gap-toothed smile, wearing a bright red t-shirt, blue shorts and white sneakers with red laces; Fulger: a small shiny red die-cast toy sports car the size of a child's hand, realistic toy design with clear glass windows, one thin yellow lightning stripe along each side, black wheels with silver rims and two round headlights. Setting: Tudor's bright, cozy playroom with a soft blue rug, a bed with a striped blanket, a big green armchair, a shelf with small toy cars lined up by color, plain walls, afternoon sunlight from the window. Action: Bedroom: a long straight orange toy track slopes steeply from the top of the bed down to the floor and into one big upright round loop on the rug. Tudor, a five-year-old boy with spiky dark-brown hair, a red t-shirt and blue shorts, kneels on the bed holding Fulger, the tiny red toy sports car with one thin yellow lightning stripe along its side, at the high end of the track. Lio, the one chubby golden lion cub with a caramel mane and a turquoise star scarf, holds the middle of the track with both paws. Three plain colored books are stacked on the floor. Emotions: concentrated and hopeful. Important details: the steep slope from the bed down to the loop, the stack of three books, the green armchair. Camera: wide shot.",
-      "imageVariant": 5,
+      "image": "images/pagina-07.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Scânteie: a small round chubby toy car with a smooth bright apple-green wooden body shaped like a little tub, an open top with one cozy red bench seat, two big round friendly headlight eyes at the front, a small smiling mouth on the front bumper and four round red wooden wheels; Tudor: a cheerful little panda cub with soft black-and-white fur, round black ears, black patches around big shiny brown eyes, a small black nose and bright red dungarees with two white buttons, walking upright; Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression. Setting: a bright cozy playroom with cream walls, a soft cream rug and sunlight from the window, a tall wooden bed with a striped blanket. Action: A long straight bright orange toy track slopes down like a slide from the top of the tall bed to the rug. At the high end of the track, on the bed, Scânteie, the round apple-green toy car, stands ready to roll, and Tudor, the panda cub in red dungarees, sits beside it with one paw on the car. Down on the rug, exactly one lion cub, Lio, with a turquoise scarf, holds the low end of the track and looks up. Emotions: hopeful, excited. Important details: the steep orange slope from the bed to the rug, the green car at the top. Camera: wide shot from the side.",
       "animation": {
         "camera": "pan-down",
         "effect": "none"
       }
     },
     {
-      "text": "Atunci a intrat Ana, sora lui de trei ani, cu mașinuța ei roz, Bulină. — Vreau și eu! — Nu! Sunt mașinuțele mele! a spus Tudor repede. Ana a strâns-o pe Bulină la piept, cu buza tremurând.",
+      "text": "Tocmai atunci a intrat Ana, sora lui de trei ani, cu mașinuța ei roz, Bulină. — Vreau și eu! — Nu! Sunt mașinuțele mele! a spus Tudor repede. Ana a strâns-o pe Bulină la piept, cu buza tremurând.",
       "narration": [
         {
-          "text": "Atunci a intrat Ana, sora lui de trei ani, cu mașinuța ei roz, Bulină.",
+          "text": "Tocmai atunci a intrat Ana, sora lui de trei ani, cu mașinuța ei roz, Bulină.",
           "mood": "calm"
         },
         {
@@ -329,22 +322,21 @@
         }
       ],
       "image": "images/pagina-08.png",
-      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Tudor: a lively five-year-old human boy with short spiky dark-brown hair, big round brown eyes and a wide gap-toothed smile, wearing a bright red t-shirt, blue shorts and white sneakers with red laces; Ana: a sweet three-year-old girl with two short light-brown pigtails tied with pink bows, big hazel eyes and rosy cheeks, wearing a pink dress with white polka dots and pink slippers; Bulină: a small shiny pink die-cast toy car the size of a child's hand, realistic toy design with clear glass windows, white polka dots and silver wheels, a plain realistic toy car with no face and no eyes. Setting: Tudor's bright, cozy playroom with a soft blue rug, a bed with a striped blanket, a big green armchair, a shelf with small toy cars lined up by color, plain walls, afternoon sunlight from the window. Action: Ana, a three-year-old girl with two short light-brown pigtails tied with pink bows, a pink dress with white polka dots and pink slippers, stands in the open bedroom doorway, hugging Bulină, the tiny pink toy car with white polka dots and clear glass windows, to her chest, lower lip trembling. Across the room, Tudor, a five-year-old boy with spiky dark-brown hair, a red t-shirt and blue shorts, sits on the bed, both arms spread wide over an empty orange toy track, frowning. Emotions: Ana sad, Tudor possessive. Important details: the pink polka-dot car in Ana's arms, the orange track. Camera: medium shot.",
-      "imageVariant": 5,
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Ana: a tiny baby panda cub with fluffy black-and-white fur, round black ears, black patches around big shiny brown eyes, rosy cheeks, a big pink bow on top of her head and a pink dress with white polka dots; Bulină: a small round pink wooden toy car with white polka dots all over, an open top, a plain smooth front and four round white wheels; Tudor: a cheerful little panda cub with soft black-and-white fur, round black ears, black patches around big shiny brown eyes, a small black nose and bright red dungarees with two white buttons, walking upright. Setting: a bright cozy playroom with cream walls, a soft cream rug and sunlight from the window, a bright orange toy track on the rug. Action: On the right, in front, stands Ana, the tiny baby panda cub with a pink bow and a pink polka-dot dress, very sad, hugging Bulină, the pink toy car with white polka dots, tightly in both arms. On the left, Tudor, the bigger panda cub in red dungarees, sits on the rug and frowns, both arms spread wide over a small pile of plain toy cars to keep them for himself. Emotions: the little one sad, the bigger one grumpy. Important details: the pink polka-dot car in her arms, the pile of toy cars. Camera: medium shot, both faces visible.",
       "animation": {
         "camera": "zoom-in",
         "effect": "none"
       }
     },
     {
-      "text": "Lio i-a șoptit lui Tudor la ureche: — Joaca e mai frumoasă când vă luați rândul. Tudor s-a gândit puțin. — Bine, Ana. Tu ești prima! Bulină a pornit de pe pat, a zburat prin buclă și a ieșit cu bine. — Tit-tit! Am reușit!",
+      "text": "Lio i-a șoptit lui Tudor la ureche: — E mai frumos când vă jucați pe rând. Tudor s-a gândit puțin. — Bine, Ana. Tu ești prima! Bulină a pornit de pe pat, a zburat prin buclă și a ieșit cu bine. — Tit-tit! Am reușit!",
       "narration": [
         {
           "text": "Lio i-a șoptit lui Tudor la ureche:",
           "mood": "șoptit"
         },
         {
-          "text": "— Joaca e mai frumoasă când vă luați rândul.",
+          "text": "— E mai frumos când vă jucați pe rând.",
           "mood": "șoptit",
           "speaker": "Lio"
         },
@@ -368,57 +360,55 @@
           "speaker": "Ana"
         }
       ],
-      "image": "images/pagina-09.webp",
-      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tudor: a lively five-year-old human boy with short spiky dark-brown hair, big round brown eyes and a wide gap-toothed smile, wearing a bright red t-shirt, blue shorts and white sneakers with red laces; Ana: a sweet three-year-old girl with two short light-brown pigtails tied with pink bows, big hazel eyes and rosy cheeks, wearing a pink dress with white polka dots and pink slippers; Bulină: a small shiny pink die-cast toy car the size of a child's hand, realistic toy design with clear glass windows, white polka dots and silver wheels, a plain realistic toy car with no face and no eyes. Setting: Tudor's bright, cozy playroom with a soft blue rug, a bed with a striped blanket, a big green armchair, a shelf with small toy cars lined up by color, plain walls, afternoon sunlight from the window. Action: Bulină, the tiny pink toy car with white polka dots and clear glass windows, races upside down along the top of a big upright orange toy track loop. On the rug below, Ana, a three-year-old girl with two short light-brown pigtails tied with pink bows, a pink dress with white polka dots and pink slippers, jumps and claps; Tudor, a five-year-old boy with spiky dark-brown hair, a red t-shirt and blue shorts, smiles at her; Lio, the one chubby golden lion cub with a caramel mane and a turquoise star scarf, cheers with both paws raised. Emotions: joyful, proud of each other. Important details: the pink car upside down in the loop, motion lines. Camera: wide shot.",
-      "imageVariant": 5,
+      "image": "images/pagina-09.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Bulină: a small round pink wooden toy car with white polka dots all over, an open top, a plain smooth front and four round white wheels; Ana: a tiny baby panda cub with fluffy black-and-white fur, round black ears, black patches around big shiny brown eyes, rosy cheeks, a big pink bow on top of her head and a pink dress with white polka dots; Tudor: a cheerful little panda cub with soft black-and-white fur, round black ears, black patches around big shiny brown eyes, a small black nose and bright red dungarees with two white buttons, walking upright. Setting: a bright cozy playroom with cream walls, a soft cream rug and sunlight from the window. Action: In front, Bulină, the pink toy car with white polka dots, races toward the viewer along a flat bright orange toy track, with motion lines; behind the car the track makes one big round upright loop. Next to the track, Ana, the tiny baby panda cub with a pink bow and a pink polka-dot dress, jumps with both paws in the air. Beside her, Tudor, the bigger panda cub in red dungarees, claps and smiles warmly at her. Emotions: joyful, proud of each other. Important details: the pink car on the track, one big orange loop behind it. Camera: wide shot from low on the floor.",
       "animation": {
-        "camera": "pan-up",
+        "camera": "pan-left",
         "effect": "sparkles"
       }
     },
     {
-      "text": "Acum era rândul lui Fulger. Tudor l-a pus sus de tot, pe pat. Unu, doi, trei… start! Fulger a coborât ca o săgeată, a urcat în buclă cu roțile în sus și a ieșit pe partea cealaltă. — Vruuuum! Am trecut! Toți au strigat de bucurie.",
+      "text": "Acum era rândul Scânteii. Tudor a pus-o sus de tot, pe pat. Unu, doi, trei… start! Scânteie a coborât ca o săgeată, a urcat în buclă cu roțile în sus și a ieșit pe partea cealaltă. — Vruuuum! Am trecut! Toți au strigat de bucurie.",
       "narration": [
         {
-          "text": "Acum era rândul lui Fulger.",
+          "text": "Acum era rândul Scânteii.",
           "mood": "calm"
         },
         {
-          "text": "Tudor l-a pus sus de tot, pe pat. Unu, doi, trei… start!",
+          "text": "Tudor a pus-o sus de tot, pe pat. Unu, doi, trei… start!",
           "mood": "misterios",
           "pause": 0.5
         },
         {
-          "text": "Fulger a coborât ca o săgeată, a urcat în buclă cu roțile în sus și a ieșit pe partea cealaltă.",
+          "text": "Scânteie a coborât ca o săgeată, a urcat în buclă cu roțile în sus și a ieșit pe partea cealaltă.",
           "mood": "entuziasmat"
         },
         {
           "text": "— Vruuuum! Am trecut!",
           "mood": "entuziasmat",
-          "speaker": "Fulger"
+          "speaker": "Scânteie"
         },
         {
           "text": "Toți au strigat de bucurie.",
           "mood": "vesel"
         }
       ],
-      "image": "images/pagina-10.webp",
-      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tudor: a lively five-year-old human boy with short spiky dark-brown hair, big round brown eyes and a wide gap-toothed smile, wearing a bright red t-shirt, blue shorts and white sneakers with red laces; Fulger: a small shiny red die-cast toy sports car the size of a child's hand, realistic toy design with clear glass windows, one thin yellow lightning stripe along each side, black wheels with silver rims and two round headlights; Ana: a sweet three-year-old girl with two short light-brown pigtails tied with pink bows, big hazel eyes and rosy cheeks, wearing a pink dress with white polka dots and pink slippers. Setting: Tudor's bright, cozy playroom with a soft blue rug, a bed with a striped blanket, a big green armchair, a shelf with small toy cars lined up by color, plain walls, afternoon sunlight from the window. Action: Fulger, the tiny red toy sports car with one thin yellow lightning stripe along its side, the size of a child's hand, rides upside down along the top of a big upright orange toy track loop, with motion lines behind it. In front of the loop three friends jump with raised arms: Tudor, a five-year-old boy with spiky dark-brown hair, a red t-shirt and blue shorts, Ana, a three-year-old girl with two short light-brown pigtails tied with pink bows, a pink dress with white polka dots and pink slippers, and Lio, the one chubby golden lion cub with a caramel mane and a turquoise star scarf, Emotions: triumph, pure joy. Important details: the red car upside down at the top of the loop, motion lines. Camera: wide shot from low on the floor.",
-      "imageVariant": 5,
+      "image": "images/pagina-10.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Scânteie: a small round chubby toy car with a smooth bright apple-green wooden body shaped like a little tub, an open top with one cozy red bench seat, two big round friendly headlight eyes at the front, a small smiling mouth on the front bumper and four round red wooden wheels; Tudor: a cheerful little panda cub with soft black-and-white fur, round black ears, black patches around big shiny brown eyes, a small black nose and bright red dungarees with two white buttons, walking upright; Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression. Setting: a bright cozy playroom with cream walls, a soft cream rug and sunlight from the window. Action: In front, big in the picture, Scânteie, the round apple-green toy car, zooms toward the viewer on a flat bright orange toy track with a huge happy smile, motion lines and golden sparkles behind it. Right behind the car the track makes one big round upright loop. On the left, Tudor, the panda cub in red dungarees, jumps with both arms up; on the right, exactly one lion cub, Lio, with a turquoise scarf, cheers with both paws up. Emotions: triumph, pure joy. Important details: the smiling green car coming out of one big orange loop. Camera: wide shot from low on the floor.",
       "animation": {
         "camera": "zoom-in",
         "effect": "sparkles"
       }
     },
     {
-      "text": "Fulger a clipit din faruri și, hop!, Tudor, Ana și Lio s-au făcut mici, mici, cât o mașinuță. S-au urcat în Fulger și au coborât pe pistă, prin buclă, cu capul în jos! — Lumea e cu susul în jos! a râs Ana.",
+      "text": "Scânteie a clipit din faruri și, hop!, Tudor, Ana și Lio s-au făcut mici, mici, cât niște nasturi. S-au urcat în mașinuță și au coborât pe pistă, prin buclă, cu capul în jos! — Lumea e cu susul în jos! a râs Ana.",
       "narration": [
         {
-          "text": "Fulger a clipit din faruri și, hop!, Tudor, Ana și Lio s-au făcut mici, mici, cât o mașinuță.",
+          "text": "Scânteie a clipit din faruri și, hop!, Tudor, Ana și Lio s-au făcut mici, mici, cât niște nasturi.",
           "mood": "misterios"
         },
         {
-          "text": "S-au urcat în Fulger și au coborât pe pistă, prin buclă, cu capul în jos!",
+          "text": "S-au urcat în mașinuță și au coborât pe pistă, prin buclă, cu capul în jos!",
           "mood": "entuziasmat"
         },
         {
@@ -431,27 +421,26 @@
           "mood": "vesel"
         }
       ],
-      "image": "images/pagina-11.webp",
-      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tudor: a lively five-year-old human boy with short spiky dark-brown hair, big round brown eyes and a wide gap-toothed smile, wearing a bright red t-shirt, blue shorts and white sneakers with red laces; Fulger: a small shiny red die-cast toy sports car the size of a child's hand, realistic toy design with clear glass windows, one thin yellow lightning stripe along each side, black wheels with silver rims and two round headlights; Ana: a sweet three-year-old girl with two short light-brown pigtails tied with pink bows, big hazel eyes and rosy cheeks, wearing a pink dress with white polka dots and pink slippers. Setting: a magical view of the orange toy track from very close, the giant soft-focus playroom furniture around it, plain walls. Action: Side view inside a giant orange toy track loop: Fulger, the tiny red toy sports car with one thin yellow lightning stripe along its side, with an open roof drives upside down at the top of the loop. Inside sit three tiny passengers hanging upside down and laughing: a boy with spiky dark-brown hair in a red t-shirt (Tudor), a little girl with light-brown pigtails with pink bows dangling down and a pink polka-dot dress (Ana), and a chubby golden lion cub with a fluttering caramel mane and a turquoise star scarf (Lio). Emotions: magical, thrilling but safe, joyful. Important details: the giant playroom furniture in the background, the loop seen from inside. Camera: dynamic close-up.",
-      "imageVariant": 5,
+      "image": "images/pagina-11.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Scânteie: a small round chubby toy car with a smooth bright apple-green wooden body shaped like a little tub, an open top with one cozy red bench seat, two big round friendly headlight eyes at the front, a small smiling mouth on the front bumper and four round red wooden wheels; Tudor: a cheerful little panda cub with soft black-and-white fur, round black ears, black patches around big shiny brown eyes, a small black nose and bright red dungarees with two white buttons, walking upright; Ana: a tiny baby panda cub with fluffy black-and-white fur, round black ears, black patches around big shiny brown eyes, rosy cheeks, a big pink bow on top of her head and a pink dress with white polka dots; Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression. Setting: on a giant bright orange toy track, a huge blurry playroom far behind. Action: Scânteie, the round apple-green toy car with an open top, races up the steep curved wall of a giant orange track loop, tilted far back. Three tiny friends sit side by side on its red seat, laughing, paws in the air: Tudor, the panda cub in red dungarees, Ana, the baby panda cub with a pink bow, and exactly one lion cub, Lio, with a turquoise scarf blowing in the wind. Emotions: thrilling, magical, very happy. Important details: three passengers in the green car, the curved orange loop. Camera: medium shot from the side.",
       "animation": {
         "camera": "pan-up",
         "effect": "sparkles"
       }
     },
     {
-      "text": "Când au crescut la loc, era deja seară. Au strâns împreună toate mașinuțele în cutie, numărând: una, două, trei… douăzeci. Bulină și Fulger au stat una lângă alta. — Cea mai frumoasă cursă e cea cu prieteni, a zis Tudor. Fulger i-a făcut cu farul.",
+      "text": "Când au crescut la loc, era deja seară. Au strâns împreună toate mașinuțele în cutie, numărând: una, două, trei… douăzeci și una, cu tot cu Bulină! Scânteie stătea chiar lângă ea. — Cea mai frumoasă cursă e cea cu prieteni, a zis Tudor. Scânteie i-a făcut cu farul.",
       "narration": [
         {
           "text": "Când au crescut la loc, era deja seară.",
           "mood": "calm"
         },
         {
-          "text": "Au strâns împreună toate mașinuțele în cutie, numărând: una, două, trei… douăzeci.",
+          "text": "Au strâns împreună toate mașinuțele în cutie, numărând: una, două, trei… douăzeci și una, cu tot cu Bulină!",
           "mood": "calm"
         },
         {
-          "text": "Bulină și Fulger au stat una lângă alta.",
+          "text": "Scânteie stătea chiar lângă ea.",
           "mood": "calm"
         },
         {
@@ -464,13 +453,12 @@
           "mood": "calm"
         },
         {
-          "text": "Fulger i-a făcut cu farul.",
+          "text": "Scânteie i-a făcut cu farul.",
           "mood": "somnoros"
         }
       ],
-      "image": "images/pagina-12.webp",
-      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tudor: a lively five-year-old human boy with short spiky dark-brown hair, big round brown eyes and a wide gap-toothed smile, wearing a bright red t-shirt, blue shorts and white sneakers with red laces; Fulger: a small shiny red die-cast toy sports car the size of a child's hand, realistic toy design with clear glass windows, one thin yellow lightning stripe along each side, black wheels with silver rims and two round headlights; Ana: a sweet three-year-old girl with two short light-brown pigtails tied with pink bows, big hazel eyes and rosy cheeks, wearing a pink dress with white polka dots and pink slippers. Setting: Tudor's cozy playroom in the evening, warm lamp light, dark blue sky through the window. Action: Evening bedroom in warm lamplight. On one side of a big plain wooden toy box, Tudor, a five-year-old boy with spiky dark-brown hair, a red t-shirt and blue shorts, and Ana, a three-year-old girl with two short light-brown pigtails tied with pink bows, a pink dress with white polka dots and pink slippers, kneel side by side, putting tiny toy cars in and counting on their fingers. On the box edge sits Fulger, the tiny red toy sports car with one thin yellow lightning stripe along its side, On the opposite side of the box sits Lio, the one chubby golden lion cub with a caramel mane and a turquoise star scarf, smiling. Emotions: calm, warm, content. Important details: the toy box full of colorful cars, warm lamp light. Camera: medium shot.",
-      "imageVariant": 5,
+      "image": "images/pagina-12.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Scânteie: a small round chubby toy car with a smooth bright apple-green wooden body shaped like a little tub, an open top with one cozy red bench seat, two big round friendly headlight eyes at the front, a small smiling mouth on the front bumper and four round red wooden wheels; Bulină: a small round pink wooden toy car with white polka dots all over, an open top, a plain smooth front and four round white wheels; Tudor: a cheerful little panda cub with soft black-and-white fur, round black ears, black patches around big shiny brown eyes, a small black nose and bright red dungarees with two white buttons, walking upright. Setting: a cozy playroom in the evening, warm lamp light, dark blue sky in the window. Action: In the middle, a big open plain wooden toy box full of small colorful toy cars. On top of them sit side by side Scânteie, the round apple-green toy car, winking with one headlight glowing softly, and Bulină, the pink toy car with white polka dots. Behind the box, Tudor, the panda cub in red dungarees, rests his chin on his paws on the edge of the box and smiles sleepily at them. Emotions: calm, warm, content. Important details: the green car and the pink car next to each other, warm lamp light. Camera: medium shot.",
       "animation": {
         "camera": "zoom-out",
         "effect": "fireflies"
@@ -483,21 +471,22 @@
     "invatam"
   ],
   "review": {
-    "imaginatie": "Fulger, mașinuța roșie, clipește din faruri și vorbește (pagina 3), iar la final îi face pe Tudor, Ana și Lio mici cât o mașinuță, ca să treacă împreună prin buclă cu capul în jos (pagina 11).",
-    "invatare": "Viteza și panta: pagina 6 (toboganul din parc), pagina 7 (pista pornește de pe cărți, de pe fotoliu, de pe pat — cu cât mai sus, cu atât mai repede) și pagina 10 (reușita). Rândul la joacă: paginile 8–9 (Tudor o lasă pe Ana prima). Numărat și culori: pagina 1 (mașinuțele sortate după culori) și pagina 12 (strâng și numără până la douăzeci).",
+    "imaginatie": "Scânteie, mașinuța verde de lemn, clipește din faruri și vorbește (pagina 3), iar la final îi face pe Tudor, Ana și Lio mici cât niște nasturi, ca să treacă împreună prin buclă cu capul în jos (pagina 11).",
+    "invatare": "Viteza și panta: pagina 6 (toboganul din parc), pagina 7 (pista pornește de pe cărți, de pe fotoliu, apoi de pe pat: cu cât mai sus, cu atât mai repede) și pagina 10 (reușita). Joaca pe rând: paginile 8–9 (Tudor o lasă pe Ana prima). Numărat și culori: pagina 1 (mașinuțele sortate după culori) și pagina 12 (le strâng și le numără: douăzeci și una, cu Bulină).",
     "umor": [
-      "pagina 4: Fulger aterizează în coșul cu șosete — „Pfui! Miroase a șosetă!”",
-      "pagina 5: Fulger rămâne agățat în buclă — „Atârn ca un liliac!”",
+      "pagina 1: Scânteie e verde și rotundă ca o broscuță",
+      "pagina 4: Scânteie aterizează în coșul cu șosete — „Pfui! Miroase a șosetă!”",
+      "pagina 5: Scânteie rămâne agățată în buclă — „Atârn ca un liliac!”",
       "pagina 11: lumea e cu susul în jos, iar Ana râde"
     ],
-    "emotie": "Problema e pe înțelesul copiilor: mașinuța preferată nu trece prin buclă și se crede prea mică (pagina 3). Trei încercări: împinsă tare (pagina 4), încă o buclă (pagina 5), pista pornită de mai sus (pagina 7). Un moment de egoism blând (pagina 8) se rezolvă cu rândul la joacă (pagina 9). Finalul e cald și liniștit: jucăriile strânse împreună, seara (pagina 12).",
-    "siguranta": "Nimeni nu se lovește; căderile mașinuței sunt comice, iar micșorarea e magică și veselă. Tudor stă pe pat doar ca să țină pista, iar jocul rămâne în cameră, cu jucării. Fără mărci comerciale: mașinuțele și pista sunt descrise generic.",
-    "imagini": "Prima variantă de imagini a fost greșită: Lio lipsea, Tudor arăta altfel pe fiecare pagină, iar Fulger semăna cu o mașină dintr-un desen animat cunoscut. Am rescris prompturile (mașinuțe de jucărie realiste, fără față; fiecare personaj numit cu descrierea lui) și am cerut desene noi; povestea rămâne ascunsă până verific fiecare imagine. Fiecare prompt arată momentul paginii: raftul cu mașinuțe pe culori (1), căderea din buclă (2), farurile care clipesc (3), coșul cu șosete (4), mașinuța agățată în buclă (5), ideea cu toboganul (6), pista pornită de pe pat (7), Ana cu Bulină (8), Bulină prin buclă (9), Fulger prin buclă (10), copiii micșorați în Fulger (11), cutia cu jucării seara (12). Fără logouri și fără text. Voi privi imaginile după publicare și le refac pe cele care nu se potrivesc. Generatorul s-a schimbat (FLUX.2 klein, care primește coperta și imaginea lui Lio ca referință), așa că am cerut din nou toate imaginile, începând cu coperta, unde Lio nu arăta ca Lio (fără coamă și fără eșarfă). Am trecut la fișe de personaj: fiecare personaj e desenat o dată singur, iar fiecare pagină primește doar fișele personajelor din scena ei (cu coperta ca referință, generatorul redesena coperta și dubla personajele). Fiind alt mod de generare, numărătoarea încercărilor a pornit din nou pentru imaginile refăcute: coperta, pagina 1, pagina 2, pagina 4, pagina 5, pagina 7, pagina 8, pagina 9, pagina 10, pagina 11, pagina 12. A treia verificare a respins: pagina 2, pagina 3, pagina 4, pagina 5, pagina 6, pagina 7, pagina 8, pagina 9, pagina 10, pagina 11, pagina 12; le-am cerut din nou, cu scene și mai concrete. Fișa Bulinei (cu ochi de desen animat) a fost refăcută ca o mașinuță de jucărie simplă. Pusă în așteptare: filtrul de siguranță al generatorului gratuit refuză paginile cu copii (Tudor, Ana), deci povestea rămâne ascunsă până la un generator mai bun.",
-    "voce": "Narațiunea e veselă și calmă, cu suspans înaintea fiecărei încercări („poc!”, „unu, doi, trei… start!”), entuziasm la reușite, tristețe scurtă la Fulger și la Ana, șoaptă când Lio dă sfatul și liniște la final. Fulger are o voce vioaie și grăbită, Tudor una de băiețel, Ana una subțire, de fetiță mică."
+    "emotie": "Problema e pe înțelesul copiilor: mașinuța preferată nu trece prin buclă și se crede prea mică (pagina 3). Trei încercări: împinsă tare (pagina 4), încă o buclă (pagina 5), pista pornită de mai sus (pagina 7). Un moment de egoism blând (pagina 8) se rezolvă cu joaca pe rând (pagina 9). Finalul e cald și liniștit: jucăriile strânse împreună, seara (pagina 12).",
+    "siguranta": "Nimeni nu se lovește; căderile mașinuței sunt comice, iar micșorarea e magică și veselă. Tudor stă pe pat doar ca să țină pista, iar jocul rămâne în cameră, cu jucării. Fără mărci comerciale: mașinuța nu mai poartă un nume și un aspect apropiate de ale unui personaj cunoscut (era roșie, cu un fulger; acum e verde, rotundă, din lemn, cu ochii în faruri).",
+    "imagini": "Imaginile nu sunt încă făcute și nu au fost văzute de nimeni; povestea rămâne ascunsă (verified: false) până la verificarea fiecărei imagini. Variantele vechi au fost șterse: generatorul gratuit refuza paginile cu copii, iar mașinuța roșie semăna cu un personaj cunoscut. Tudor și Ana sunt acum pui de panda, ca personajele-animale din celelalte povești, iar Scânteie e o mașinuță verde de lemn. Fiecare prompt arată un singur moment: raftul pe culori (1), mașinuța răsturnată lângă buclă (2), farurile aprinse (3), coșul cu șosete (4), mașinuța agățată în buclă (5), norișorul cu toboganul (6), pista care coboară de pe pat (7), Ana cu Bulină la piept (8), Bulină ieșind din buclă (9), Scânteie ieșind din buclă (10), cei trei în mașinuță, urcând în buclă (11), cutia cu mașinuțe seara (12). Simplificări voite: la pagina 7 se vede doar pornirea de pe pat, fără cărți și fotoliu; la pagina 9 Lio nu apare; la pagina 10 lipsește Ana; la pagina 11 mașinuța urcă în buclă, nu e cu totul răsturnată; la pagina 12 se văd doar Tudor și cele două mașinuțe. De urmărit la verificare: Ana mai mică decât Tudor, numărul de bucle, mașinuța cu roțile în sus (5).",
+    "voce": "Narațiunea e veselă și calmă, cu suspans înaintea fiecărei încercări („poc!”, „unu, doi, trei… start!”), entuziasm la reușite, tristețe scurtă la Scânteie și la Ana, șoaptă când Lio dă sfatul și liniște la final. Scânteie are o voce feminină vioaie și grăbită, Tudor una de băiețel, Ana una subțire, de pui mic."
   },
   "questions": [
     {
-      "text": "De unde a pornit Fulger ca să treacă prin buclă?",
+      "text": "De unde a pornit Scânteie ca să treacă prin buclă?",
       "options": [
         {
           "text": "De sus, de pe pat",
@@ -515,7 +504,7 @@
       "text": "Ce a făcut Tudor când Ana a vrut să se joace?",
       "options": [
         {
-          "text": "I-a dat rândul la joacă",
+          "text": "A lăsat-o pe ea prima",
           "emoji": "🤝"
         },
         {
@@ -527,6 +516,5 @@
       "explanation": "Bravo! Tudor a împărțit joaca, iar Ana a fost chiar prima."
     }
   ],
-  "verified": false,
-  "imaginiInPauza": true
+  "verified": false
 }
