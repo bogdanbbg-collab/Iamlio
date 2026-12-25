@@ -1,6 +1,6 @@
 # Tudor și mașinuța Scânteie
 
-**Stare: ⏳ ÎN VERIFICARE (gata tehnic, încă nu e în bibliotecă)** · verificată la 2026-12-25 20:57 UTC
+**Stare: ⏳ ÎN VERIFICARE (gata tehnic, încă nu e în bibliotecă)** · verificată la 2026-12-25 21:11 UTC
 
 Poveste: `public/stories/tudor-si-masinuta-fulger/story.json`
 
