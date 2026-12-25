@@ -1,24 +1,4 @@
 {
-  "tudor-si-masinuta-fulger": {
-    "11": {
-      "imagePrompt": "A giant bright orange toy track in a sunny cozy playroom, blurred far behind. Scânteie, the round apple-green toy car with an open top and red wheels, rolls down the big orange track toward the viewer, seen from the front. Exactly three tiny friends sit in it in a row, their heads well apart: on the left Tudor, the panda cub in red dungarees; in the middle, smaller, Ana, the baby panda cub with a pink bow and a pink polka-dot dress; on the right exactly one lion cub, Lio, with a big caramel mane and a turquoise scarf. All three laugh with their paws in the air. Camera: medium shot.",
-      "variante": 3
-    },
-    "personaje": {
-      "Tudor": {
-        "descriere": "a chubby panda cub in red dungarees"
-      },
-      "Ana": {
-        "descriere": "a tiny baby panda cub with a big pink bow and a pink polka-dot dress"
-      },
-      "Lio": {
-        "descriere": "a small golden-yellow lion cub with a fluffy caramel mane and a short turquoise neckerchief with yellow stars"
-      },
-      "Scânteie": {
-        "descriere": "a round apple-green wooden toy car with an open top, headlight eyes, a smiling bumper and red wheels"
-      }
-    }
-  },
   "aricel-si-visul-de-a-zbura": {
     "personaje": {
       "Aricel": {
