@@ -1,0 +1,59 @@
+{
+  "aricel-si-visul-de-a-zbura": {
+    "personaje": {
+      "Aricel": {"descriere": "a tiny round hedgehog with brown spines on his head and back, a cream face and belly, a small black nose and a teal knitted scarf"},
+      "Piu": {"descriere": "a small round sky-blue songbird with blue feathers, a short orange beak, two feathered wings and two thin bird legs"},
+      "Cipi": {"descriere": "a small round bright yellow canary bird with yellow feathers, a short orange beak, two feathered wings and two thin bird legs"},
+      "Riri": {"descriere": "a small round robin bird with a red-orange breast, brown feathers, a short dark beak, two feathered wings and two thin bird legs"}
+    },
+    "coperta": {"imagePrompt": "A sunny meadow full of white daisies, a big leafy tree at the side. Aricel stands in the center and looks up, smiling with wonder, at three small birds flying in the blue sky just above him with their wings spread: Piu on the left, Cipi in the middle, Riri on the right. Joyful wide shot.", "variante": 2},
+    "01": {"imagePrompt": "Morning, a green clover meadow, fluffy clouds. Aricel stands on a low grassy mound with both arms stretched out sideways like wings, laughing. Three small birds fly around him with wings spread: Piu circles above his head, Cipi flies on the left, Riri flies low over the grass on the right. Wide shot.", "variante": 2},
+    "02": {"imagePrompt": "Sunny meadow with white daisies. Aricel jumps off a low tree stump, arms wide, laughing, with one big green leaf tied to each front paw like a wing. The left leaf has come loose and flutters away in the air. A soft heap of daisies waits just below him. Funny playful action, medium wide shot.", "variante": 2},
+    "03": {"imagePrompt": "Sunny meadow. Aricel floats a little above the grass, holding with both front paws the long green stem of one giant fluffy white dandelion that carries him like a parachute above his head. He sneezes with his eyes shut, and many white dandelion seeds fly away in all directions. A soft golden haystack is just below him. Funny magical wide shot.", "variante": 2},
+    "04": {"imagePrompt": "Shade under a big old tree, warm sunlight through the leaves. Aricel sits on the grass by the thick tree roots, sad, holding the ends of his scarf in his paws and looking down. Piu stands on a tree root right next to him, looks at him kindly and rests one wing on his shoulder. Quiet comforting medium shot.", "variante": 2},
+    "05": {"imagePrompt": "A windy moment beside a thick blackberry bush growing over tangled tree roots. A long red ribbon is caught in the bush, with small twigs and white feathers scattered in the branches. Piu and Cipi flutter in the air next to the bush, looking worried at the ribbon. Aricel stands on the grass in front of the bush, looking at his own small paws with a bright happy idea. Wide shot.", "variante": 2},
+    "06": {"imagePrompt": "Aricel crawls out from a low gap under a big mossy tree root, smiling proudly. Small twigs and two white feathers are stuck on the spines of his back, and a long red ribbon trails behind him. Cipi and Riri stand side by side on top of the mossy root, beaks open, singing happily. Warm light, medium shot at ground level.", "variante": 2},
+    "07": {"imagePrompt": "Aricel walks proudly on the grass under a tree, with twigs, green leaves and white feathers stuck on the spines of his back. On a low branch just above him is a round twig nest. Piu puts a red ribbon on the edge of the nest with his beak, Cipi flies with a twig in her beak, Riri flies with a white feather in his beak. Medium wide shot.", "variante": 2},
+    "08": {"imagePrompt": "Late afternoon sun. A round finished nest of twigs, with a red ribbon woven around it, sits firmly on a low tree branch. Piu, Cipi and Riri stand in a row on the branch beside the nest, looking down with happy faces. Below them Aricel stands on the grass, looking up at the nest, proud and smiling, one paw touching his own spines. Medium wide shot.", "variante": 2},
+    "09": {"imagePrompt": "Golden sunset over a calm meadow. Aricel sleeps curled up on the soft grass among white daisies under a big tree, eyes closed, a peaceful smile. On a low branch above him is a round nest with a red ribbon, and Piu, Cipi and Riri sit close together in a row beside it, watching over him. Soft pink and gold sky, cozy quiet wide shot.", "variante": 2}
+  },
+  "lio-si-omul-de-zapada": {
+    "personaje": {
+      "Lio": {"descriere": "a small chubby lion cub with golden-yellow fur, a big fluffy caramel mane, a turquoise knitted scarf with yellow stars, and one tail with a dark caramel tuft", "din": "pagina-11.webp", "decupaj": [0.2, 0.26, 0.5, 0.94]},
+      "Bulgărel": {"descriere": "a round snowman of three stacked snowballs with black pebble eyes, a pebble smile, a carrot nose, two twig arms and a red-and-white striped scarf", "din": "pagina-10.webp", "decupaj": [0.255, 0.32, 0.52, 0.92]},
+      "Țupi": {"descriere": "a small fluffy snow-white hare with long upright ears with pink inside", "din": "pagina-06.webp", "decupaj": [0.11, 0.45, 0.3, 0.93]}
+    },
+    "03": {"imagePrompt": "Snowy garden slope in bright daylight, snow-covered fir trees. At the bottom of the slope is one big soft heap of snow. Lio has dived into it head first: his head, mane and body are buried deep inside the heap, and the only parts of him in view are his two short golden legs kicking in the air and his tail with its tuft between them. One huge plain snowball has stopped right beside the heap; two smaller plain snowballs wait up on the slope. Snow powder flies. Very funny, wide shot.", "variante": 2},
+    "11": {"imagePrompt": "Quiet winter night in a snowy garden, full moon, gentle snowfall, sparkling blue snow. On the right is a wooden cottage with one large glowing warm window: Lio is indoors behind the window sill, seen from the chest up, holding a mug of milk in one paw and waving with the other. Outside in the snow on the left, Bulgărel stands beside a small wooden bird feeder on a post, and Țupi sleeps curled up at his feet, eyes closed. Calm wide shot.", "variante": 2}
+  },
+  "fulguta-puiul-de-pinguin-care-se-temea-de-apa": {
+    "personaje": {
+      "Fulguța": {"descriere": "a small young penguin with black-and-white feathers, a white belly, a small orange beak, orange feet and a tiny tuft of grey down on her head"},
+      "Mama Pinguin": {"descriere": "a tall grown-up penguin, twice as tall as her chick, with black-and-white feathers and a yellow patch on her neck"}
+    },
+    "02": {"imagePrompt": "Snowy shore with rounded rocks, calm blue sea far behind, pale blue sky. Three friends on dry snow: in the middle stands Fulguța, a little shy, looking up; right beside her on the right stands Mama Pinguin, tall, bending her head toward the chick with a loving smile, one flipper around her; on the left Lio sits on the snow and talks to them kindly, one paw on his chest. Gentle, safe, medium shot.", "variante": 2},
+    "09": {"imagePrompt": "Evening on a snowy shore, soft pink and golden sky, calm sea. On the right, Mama Pinguin stands tall with one flipper wrapped around Fulguța, who snuggles tightly against her white belly, sleepy and smiling. On the left, a few steps away, Lio waves goodbye to them with one raised paw, smiling. Peaceful, warm, wide shot.", "variante": 2}
+  },
+  "lio-si-periuta-curajoasa": {
+    "personaje": {
+      "Peri": {"descriere": "a thin light-blue toothbrush with white bristles on top and a tiny smiling face on the handle"},
+      "Zahărașii": {"descriere": "a group of five tiny round pink and white sugar crumbs, each the size of a pea, with giggly faces and tiny arms"}
+    },
+    "03": {"imagePrompt": "Cozy small bathroom in the evening, warm soft light, pastel tiles, a white sink. Lio stands behind the sink, seen from the waist up, eyes wide with surprise, one paw touching his cheek. In front of him, along the front edge of the sink, the tiny Zahărașii dance and giggle in a row like at a party, with small sparkles. Peri stands upright beside them on the sink with a brave, determined little face. Medium shot.", "variante": 2}
+  },
+  "lio-si-pensula-toamnei": {
+    "personaje": {
+      "Lio": {"descriere": "a small chubby lion cub with golden-yellow fur, a big fluffy caramel mane with one curl on top, a short turquoise neckerchief with yellow stars, and one tail with a tuft", "din": "pagina-10.webp", "decupaj": [0.32, 0.37, 0.62, 0.92]},
+      "Ronțăilă": {"descriere": "a small red squirrel with a big bushy red tail, a cream belly and a brown acorn-cap hat", "din": "pagina-10.webp", "decupaj": [0.62, 0.56, 0.88, 0.94]},
+      "Zâna Toamnei": {"descriere": "a tiny fairy girl with long red hair, a crown of autumn leaves, a dress of yellow and orange leaves and two large transparent golden wings on her back", "din": "pagina-12.webp", "decupaj": [0.635, 0.44, 0.87, 0.89]}
+    },
+    "coperta": {"imagePrompt": "Magical forest, still green on the left, glowing yellow, orange and red on the right, golden light. Lio stands in the center and holds up a wooden paintbrush with rainbow bristles that leaves a rainbow trail. Zâna Toamnei hovers in the air on the left, both golden wings spread wide open, seen clearly from the side. Ronțăilă sits on the ground on the right, looking up. Colorful leaves swirl around. Joyful wide shot.", "variante": 2},
+    "06": {"imagePrompt": "Shore of a calm forest lake, green trees, reeds, blue sky, a distant hill. High in the sky many wild geese fly in one big V shape, like an arrow pointing to the hill. On the shore Lio stands on the left looking up amazed, Ronțăilă stands in the middle pointing at the sky, and Zâna Toamnei hovers in the air on the right with both golden wings spread wide open, smiling. Wide shot with a lot of sky.", "variante": 2}
+  },
+  "stela-si-planeta-pierduta": {
+    "06": {"imagePrompt": "Deep blue starry space. On the right, one big golden planet with wide shining rings of ice and rock. On the left, one open brown cardboard box with a pointed cardboard nose floats, tilted, inside one large transparent soap bubble. Lio and Stela sit side by side inside the box, so only their heads, shoulders and front paws show above its edge; both laugh, dizzy and happy, holding on to the edge. A few soft curved white lines around the box show that it spins like a top. Funny, joyful medium shot.", "variante": 2}
+  },
+  "lio-si-luna-care-se-facea-tot-mai-mica": {
+    "04": {"imagePrompt": "Grassy hill before sunrise, pale blue and pink sky with a few stars, a cozy cottage far away. On the left, a small flashlight lies on a tree stump and shines a clear beam to the right. In the center, Lio holds up one round white ball in his paw, in the beam: the half of the ball facing the flashlight is bright white and the other half is in dark grey shadow. Lio points at the ball with his other paw, explaining happily. High in the sky, one slim pale-yellow crescent moon with a small gentle smiling face looks down at the ball. Medium shot.", "variante": 2}
+  }
+}
