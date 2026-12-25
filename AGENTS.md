@@ -61,6 +61,12 @@ ce era greșit), pui `"verified": true` și faci commit. Nu pui `true` fără s�
 `public/stories/index.json`, folderele `audio/`, `public/assets/audio/`, `rapoarte/` (generate automat) și
 codul site-ului (`public/*.html`, `public/assets/`, `scripts/`, `.github/`) — decât dacă ți se cere explicit.
 
+## Controlul calității (obligatoriu la orice modificare a site-ului)
+
+Testele automate nu văd o broască fără picior. Înainte de publicare, urmează `planificare/CONTROLUL-CALITATII.md`:
+**testeri** separați pe zone caută greșeli, un **reparator** le corectează, un **verificator** care nu a lucrat la ele le
+confirmă; cercul se repetă până nu mai rămâne nimic grav. Agenții sunt în `.claude/agents/`.
+
 ## Structura proiectului
 
 - `public/` — tot ce se urcă pe host (site-ul propriu-zis)
