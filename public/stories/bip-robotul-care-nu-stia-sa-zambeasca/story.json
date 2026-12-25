@@ -481,10 +481,10 @@
     ],
     "emotie": "Problema: Bip nu știe ce simte și nu poate zâmbi. Încercări: zâmbetul strâmb (pagina 3), învățarea emoțiilor una câte una (paginile 4–6), strâmbătura din toate puterile (pagina 7). Rezolvarea vine din prietenie: văzându-l pe Lio râzând, Bip zâmbește singur (pagina 8). Finalul e o seară liniștită pe bancă, la apus.",
     "siguranta": "Fără pericole reale: frica vine de la o nucă ce cade, iar momentul se încheie cu râs; tristețea pentru balon e alinată imediat cu o îmbrățișare; furia lui Bip e comică (aburi „fsss!”) și se liniștește prin respirație și iertare. Nimeni nu e certat sau rușinat.",
-    "imagini": "Doar Lio și robotul Bip, cel mult două personaje pe imagine, fără text sau numere. Emoția lui Bip se vede prin culoarea bilei din antenă. După prima generare am refăcut coperta și paginile 1, 5, 6, 7, 8 și 9 (ghivece în plus, nuca în locul antenei, zâmbet când trebuia furie, picioare sau cozi în plus); pe copertă am șters prin retuș o codiță rămasă în spatele robotului. Mici diferențe rămase: la pagina 1, văzut din profil, Bip are un năsuc, iar la pagina 5 se vede sus încă o nucă, mai mare.",
+    "imagini": "Doar Lio și robotul Bip, cel mult două personaje pe imagine, fără text sau numere. Emoția lui Bip se vede prin culoarea bilei din antenă. După prima generare am refăcut coperta și paginile 1, 5, 6, 7, 8 și 9 (ghivece în plus, nuca în locul antenei, zâmbet când trebuia furie, picioare sau cozi în plus); pe copertă am șters prin retuș o codiță rămasă în spatele robotului. La pagina 6 am corectat prin retuș gura (o linie simplă, fără dinți), bila antenei (roșie) și aburii. Mici diferențe rămase: la pagina 1, văzut din profil, Bip are un năsuc, iar la pagina 5 se vede sus încă o nucă, mai mare.",
     "voce": "Narațiunea e calmă, cu tonuri vesele și entuziasmate pe leagăn și la râsul de pe pagina 8, ton mirat și speriat la nucă, trist la balon și la „Iartă-mă”, hotărât la furia lui Bip. Pauze înainte de trezirea robotului, după „bong!” și înainte de primul zâmbet. Bip are o voce masculină subțire și mai rară, de robot (pitch 18, rate −6), diferită de a lui Lio."
   },
-  "verified": false,
+  "verified": true,
   "questions": [
     {
       "text": "Ce l-a ajutat pe Lio când era trist?",
