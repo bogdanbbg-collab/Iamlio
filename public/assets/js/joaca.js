@@ -149,8 +149,8 @@ window.Joaca = (function () {
   screen.id = "game";
   screen.hidden = true;
   screen.innerHTML = '<div class="game-bar">' +
-    '<button id="back" class="round-btn" type="button" aria-label="Înapoi la meniu">' +
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9"/></svg></button>' +
+    '<button id="back" class="exit-btn" type="button" data-sunet>' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg>Ieși</button>' +
     '<h1 id="game-title"></h1><div id="progress" class="progress" role="img" aria-label=""></div></div>' +
     '<div class="game-ask"><button id="game-lio" class="game-lio" type="button" aria-label="Lio spune din nou"></button>' +
     '<p id="ask" class="ask" aria-live="polite"></p></div><div id="area" class="area" tabindex="-1"></div>';
