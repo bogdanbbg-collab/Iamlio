@@ -315,6 +315,9 @@ CLOUDFLARE_MODEL = "@cf/black-forest-labs/flux-2-klein-4b"  # primește imagini 
 CLOUDFLARE_FALLBACK_MODEL = "@cf/black-forest-labs/flux-1-schnell"  # dacă modelul nou nu răspunde (nu la cotă)
 REFERENCE_MAX = 500  # Workers AI cere imagini de referință mai mici de 512×512
 LIO_REFERENCE = Path(__file__).resolve().parent / "referinte" / "lio.png"  # Lio cum arată pe site
+# Fișa lui Lio, aceeași în toate poveștile noi. Înainte se desena din nou la fiecare poveste și ieșea altfel (în
+# unele cu bucla din vârful coamei, în altele fără). O poveste care are deja fișa ei o păstrează.
+LIO_SHEET = Path(__file__).resolve().parent / "referinte" / "lio-fisa.png"
 KLEIN_INTRO = ("Keep every character exactly as in the reference images (same face, fur, colors, clothes, proportions) "
                "and the same 3D animated film style, but draw a completely new scene: ")
 # Cu coperta ca referință, modelul tinde să redeseneze coperta (aceeași compoziție, personaje în plus). De aceea
@@ -339,10 +342,18 @@ SHORT_STYLE = ("3D animated feature film still for young children, cute expressi
                "soft warm cinematic lighting, rich gentle colors, nothing scary, no text, no letters. Show the whole "
                "scene and the setting, characters with their full bodies, not a close-up portrait. Only the characters "
                "named here, no other animals or people.")
+
+
+def cast_intro(cast):
+    """Începutul promptului când se trimit fișele: care imagine e care personaj."""
+    names = ", ".join(f"image {n} is {c['name']}" for n, c in enumerate(cast, 1))
+    return CAST_INTRO.format(cast=names) if cast else ""
+
+
 _LABEL = re.compile(r"Characters in this scene[^:]*:", re.I)
 
 
-def scene_first(prompt, characters=()):
+def scene_first(prompt, characters=(), limit=CLOUDFLARE_MAX_PROMPT):
     """Promptul rearanjat pentru FLUX: scena (ce se întâmplă), stilul scurt, apoi descrierile personajelor."""
     body = prompt.replace(canon.STYLE, " ")
     people, present = [], []
@@ -366,7 +377,7 @@ def scene_first(prompt, characters=()):
     parts = [scene, SHORT_STYLE, WIDE]
     if people:
         parts.append("Characters: " + "; ".join(people) + ".")
-    return " ".join(p for p in parts if p)[:CLOUDFLARE_MAX_PROMPT]
+    return " ".join(p for p in parts if p)[:limit]
 
 
 class CloudflareImages:
@@ -488,6 +499,10 @@ class CloudflareClient:
         path = Path(self.reference_dir) / f"{character_slug(character['name'])}.png"
         if path.is_file():
             return path.read_bytes()
+        if character["name"] == "Lio" and character["description"] == canon.LIO_DESCRIPTION and LIO_SHEET.is_file():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(LIO_SHEET.read_bytes())
+            return path.read_bytes()
         prompt = SHEET_PROMPT.format(style=SHORT_STYLE, name=character["name"], description=character["description"])
         # Lio pornește de la imaginea lui oficială, ca să arate ca pe site
         images = [LIO_REFERENCE.read_bytes()] if character["name"] == "Lio" and LIO_REFERENCE.exists() else []
@@ -505,9 +520,7 @@ class CloudflareClient:
         if self.reference_dir is not None:
             cast = self.scene_cast(original)[:max_cast]
             images = [reference_png(self.character_sheet(c)) for c in cast]
-            names = ", ".join(f"image {n} is {c['name']}" for n, c in enumerate(cast, 1))
-            intro = CAST_INTRO.format(cast=names) if cast else ""
-            return self._klein(intro + scene, images, seed)
+            return self._klein(cast_intro(cast) + scene, images, seed)
         images = [reference_png(raw) for raw in references][:3]
         if re.search(r"\bLio\b", original) and LIO_REFERENCE.exists():
             images.append(LIO_REFERENCE.read_bytes())

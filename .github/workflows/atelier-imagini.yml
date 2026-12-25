@@ -1,0 +1,60 @@
+name: Atelier de imagini
+
+# Pornit doar de mână: desenează variante de probă pentru imaginile din planificare/atelier.json și le pune la
+# Artifacts. Nu modifică poveștile, nu face commit și nu publică nimic (vezi scripts/atelier.py).
+# Doar Cloudflare, gratuit; din aceeași cotă pe zi (~50 de imagini) se fac și imaginile poveștilor noi.
+on:
+  workflow_dispatch:
+    inputs:
+      max_imagini:
+        description: "Cel mult câte cereri (imagini + fișe de personaj), 1–40"
+        required: false
+        default: "24"
+      povesti:
+        description: "Doar acestea, separate prin spațiu: id sau id/03 sau id/coperta. Gol = tot fișierul, în ordine."
+        required: false
+        default: ""
+      decalaj:
+        description: "Sare peste primele N variante (0 = primele). Aceeași cerere cu același decalaj dă același desen."
+        required: false
+        default: "0"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atelier-imagini
+  cancel-in-progress: false
+
+env:
+  ATELIER_MAX: ${{ inputs.max_imagini }}
+  ATELIER_POVESTI: ${{ inputs.povesti }}
+  ATELIER_DECALAJ: ${{ inputs.decalaj }}
+
+jobs:
+  atelier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.lock
+      - name: Verifică fișierul și parametrii (fără secrete, fără consum)
+        run: python scripts/atelier.py verifica
+      - name: Desenează variantele
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_IMAGES_DAY: ${{ vars.CLOUDFLARE_IMAGES_DAY }}
+        run: python scripts/atelier.py genereaza
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: atelier-imagini
+          path: build/atelier/
+          retention-days: 14
+          if-no-files-found: ignore
