@@ -210,7 +210,7 @@ Câmpul `illustrationStyle` din `story.json` conține primele 4 rânduri (stilul
 Vocea se generează **automat** de GitHub Actions, după push, în **două variante**: **feminină** (naratoarea
 Sulafat) și **masculină** (naratorul Algieba). Cel care citește alege din site.
 - Imediat: vocile naturale Google **Chirp 3 HD**, unde Lio și fiecare personaj primesc automat o **voce proprie**;
-- apoi, treptat (câteva pagini pe zi, cât permite cota gratuită): **Gemini TTS, „povestitorul”**, care citește
+- apoi, treptat (câteva pagini pe zi, cât permite cota gratuită, după replicile din jocuri și lecții): **Gemini TTS, „povestitorul”**, care citește
   toată pagina dintr-o dată, cu emoție, râs, suspans și voci pentru personaje. Pentru el contează mult ca
   `description` din `characters` să spună cine e personajul (prima parte, până la virgulă: „a cheerful
   five-year-old boy”), iar textul să aibă punctuație expresivă;
