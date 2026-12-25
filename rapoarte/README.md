@@ -2,12 +2,12 @@
 
 Generate automat la fiecare publicare. Un AI care a adăugat sau a modificat o poveste citește raportul ei și corectează tot ce scrie la „De corectat”, până când raportul spune „publicată”.
 
-Ultima verificare: 2026-12-25 14:39 UTC
+Ultima verificare: 2026-12-25 14:53 UTC
 
 | Poveste | Stare | De corectat | Reparate automat |
 | --- | --- | --- | --- |
 | [Aricel și visul de a zbura](aricel-si-visul-de-a-zbura.md) | ✅ publicată | 0 | 0 |
-| [Bip, robotul care nu știa să zâmbească](bip-robotul-care-nu-stia-sa-zambeasca.md) | ⏳ în verificare | 0 | 7 |
+| [Bip, robotul care nu știa să zâmbească](bip-robotul-care-nu-stia-sa-zambeasca.md) | ⏳ în verificare | 0 | 2 |
 | [Bubu, dragonul care strănuta bule](bubu-dragonul-care-stranuta-bule.md) | ✅ publicată | 0 | 0 |
 | [Fifi, fantomița care se temea de întuneric](fifi-fantomita-care-se-temea-de-intuneric.md) | ✅ publicată | 0 | 0 |
 | [Fulguța și primul înot](fulguta-puiul-de-pinguin-care-se-temea-de-apa.md) | ✅ publicată | 0 | 0 |
@@ -21,7 +21,7 @@ Ultima verificare: 2026-12-25 14:39 UTC
 | [Lio și pensula toamnei](lio-si-pensula-toamnei.md) | ✅ publicată | 0 | 0 |
 | [Lio și periuța curajoasă](lio-si-periuta-curajoasa.md) | ✅ publicată | 0 | 0 |
 | [Lio și steluța căzătoare](lio-si-steluta-cazatoare.md) | ✅ publicată | 0 | 0 |
-| [Lio și Tobi la semafor](lio-si-tobi-la-semafor.md) | ⏳ în verificare | 0 | 3 |
+| [Lio și Tobi la semafor](lio-si-tobi-la-semafor.md) | ⏳ în verificare | 0 | 0 |
 | [Lio și trenulețul cuvintelor](lio-si-trenuletul-cuvintelor.md) | ✅ publicată | 0 | 0 |
 | [Lio, Zuzu și ploaia de nasturi](lio-zuzu-si-ploaia-de-nasturi.md) | ✅ publicată | 0 | 0 |
 | [Matei și limonada fermecată](matei-si-limonada-fermecata.md) | ✅ publicată | 0 | 0 |

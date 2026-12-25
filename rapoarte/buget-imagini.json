@@ -52,16 +52,16 @@
   },
   "2026-12": {
     "furnizori": {
-      "cloudflare": 20
+      "cloudflare": 22
     },
-    "imagini": 20,
+    "imagini": 22,
     "lei": 0.0,
     "zile": {
       "2026-12-06": {
         "cloudflare": 10
       },
       "2026-12-25": {
-        "cloudflare": 10
+        "cloudflare": 12
       }
     }
   }
