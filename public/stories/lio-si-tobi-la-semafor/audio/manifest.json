@@ -24,7 +24,7 @@
     "pagina-04.mp3": "9ab0c5c7d105a8a04630f50ad30e540cd1e56282",
     "pagina-05.mp3": "3e09badb5b548b45abf461d861f5fde921b9a974",
     "pagina-06.mp3": "befa7026469906b182ec2adae33d38d2f503d99d",
-    "pagina-07.mp3": "325989e196b649fe63977ef10e15d152af59a6e1",
+    "pagina-07.mp3": "11ed008f282830816de7c60630a4c6a777eaed4e",
     "pagina-08.mp3": "b890cc1ca37064067475d159cfa8a36ea92c6118",
     "pagina-09.mp3": "edfc1ae978bc66ece02804f49f5890a1eb6c56fc",
     "final.mp3": "05e98c80a01277f76dd13382fbf378b4542812a2",
@@ -536,35 +536,35 @@
       "pagina-07.mp3": [
         [
           0.6,
-          6.89
+          6.54
         ],
         [
-          6.89,
-          9.21
+          6.54,
+          8.72
         ],
         [
-          9.21,
-          9.79
+          8.72,
+          9.27
         ],
         [
-          9.79,
-          12.85
+          9.27,
+          12.16
         ],
         [
-          12.85,
-          15.99
+          12.16,
+          15.13
         ],
         [
-          15.99,
-          20.63
+          15.13,
+          19.5
         ],
         [
-          20.63,
-          21.7
+          19.5,
+          20.52
         ],
         [
-          21.7,
-          22.86
+          20.52,
+          21.61
         ]
       ],
       "pagina-08.mp3": [
@@ -685,7 +685,7 @@
       "pagina-04.mp3": "gemini",
       "pagina-05.mp3": "gemini",
       "pagina-06.mp3": "gemini",
-      "pagina-07.mp3": "chirp",
+      "pagina-07.mp3": "gemini",
       "pagina-08.mp3": "chirp",
       "pagina-09.mp3": "chirp",
       "final.mp3": "chirp",

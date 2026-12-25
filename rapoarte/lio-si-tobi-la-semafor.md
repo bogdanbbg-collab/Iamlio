@@ -1,8 +1,16 @@
 # Lio și Tobi la semafor
 
-**Stare: ⏳ ÎN VERIFICARE (gata tehnic, încă nu e în bibliotecă)** · verificată la 2026-11-16 04:45 UTC
+**Stare: ⏳ ÎN VERIFICARE (gata tehnic, încă nu e în bibliotecă)** · verificată la 2026-12-25 14:39 UTC
 
 Poveste: `public/stories/lio-si-tobi-la-semafor/story.json`
+
+## Reparat automat
+
+Aceste lucruri au fost corectate automat în `story.json` (preia versiunea din repository înainte de a modifica din nou povestea):
+
+- coperta: imaginea a fost generată automat (@cf/black-forest-labs/flux-2-klein-4b)
+- pagina 6: imaginea a fost generată automat (@cf/black-forest-labs/flux-2-klein-4b)
+- pagina 8: imaginea a fost generată automat (@cf/black-forest-labs/flux-2-klein-4b)
 
 ## Avertismente (merită verificate, dar nu blochează publicarea)
 
