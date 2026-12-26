@@ -389,7 +389,7 @@
         var items = shuffle(PATTERN_ITEMS).slice(0, 3);
         items.forEach(function (x) { names[x[0]] = x[1]; });
         var pattern = n === 0 ? [0, 1, 0, 1, 0, 1] : n === 1 ? [0, 0, 1, 0, 0, 1] : [0, 1, 2, 0, 1, 2];
-        var cut = n === 0 ? 5 : random(4, 5);
+        var cut = 5; // cu mai puține, șirul s-ar putea continua în două feluri (A A B A ?)
         shown = pattern.slice(0, cut).map(function (i) { return items[i][0]; });
         right = items[pattern[cut]][0];
         options = shuffle(items.map(function (x) { return x[0]; }));

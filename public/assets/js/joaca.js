@@ -255,8 +255,12 @@ window.Joaca = (function () {
   }
 
   function write(text) {
-    $("ask").textContent = text;
-    $("ask").classList.toggle("ask-long", text.length > 95); // pe telefonul culcat, balonul e îngust
+    var node = $("ask");
+    node.textContent = "";
+    text.split(/(\S*[^\s-]-[^\s-]\S*)/).forEach(function (part, i) { // „s-a” nu se rupe la capăt de rând
+      node.appendChild(i % 2 ? el("span", "legat", part) : document.createTextNode(part));
+    });
+    node.classList.toggle("ask-long", text.length > 95); // pe telefonul culcat, balonul e îngust
   }
 
   // Arată întrebarea (textul ei sau altul) și o ține minte, ca Lio să o poată repeta.

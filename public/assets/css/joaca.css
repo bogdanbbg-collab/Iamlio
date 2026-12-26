@@ -119,6 +119,7 @@ body.is-playing { overflow: hidden; }
   line-height: 1.2;
   cursor: pointer;
 }
+.legat { white-space: nowrap; }
 /* difuzorul din colț: și balonul se poate atinge, ca Lio să spună din nou */
 .ask::after {
   content: "";

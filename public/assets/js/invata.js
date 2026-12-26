@@ -275,7 +275,16 @@
       var at = 0;
       var tries = 0;
       var done = el("div", "order-done");
-      items.forEach(function (x, i) { done.appendChild(el("span", "order-slot", String(i + 1))); });
+      // când se așază numere, un „1” scris în locul gol ar părea un răspuns: locul rămâne gol și doar se citește
+      var numbers = items.some(function (x) { return /\d/.test(x); });
+      items.forEach(function (x, i) {
+        var slot = el("span", "order-slot", numbers ? "" : String(i + 1));
+        if (numbers) {
+          slot.setAttribute("role", "img");
+          slot.setAttribute("aria-label", "Locul " + (i + 1));
+        }
+        done.appendChild(slot);
+      });
       var box = el("div", "order-items");
       var mixed = J.shuffle(items);
       while (mixed.join() === items.join()) mixed = J.shuffle(items);
@@ -299,6 +308,8 @@
           var slot = done.children[at];
           var put = face(item);
           slot.textContent = "";
+          slot.removeAttribute("role");
+          slot.removeAttribute("aria-label");
           slot.appendChild(put);
           at++;
           if (at === items.length) {
