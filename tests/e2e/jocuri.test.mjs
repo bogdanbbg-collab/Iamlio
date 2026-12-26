@@ -706,6 +706,9 @@ for (const [name, [width, height]] of Object.entries(PHONES)) {
             if (over(mover.r, still.r) && (mover.q !== ".balon" || fade)) found.push(`${mover.q} peste ${still.q}`);
           }
         for (const train of box(".tren")) for (const other of box(".menu-lio, .mia, .hopi, .door")) if (over(train.r, other.r, -4)) found.push(`.tren peste ${other.q}`);
+        // porumbelul și baloanele nu trec prin spatele lui Pufi, iar un balon nu stă ca o căciulă pe capul cuiva
+        for (const mover of [...box(".pasare"), ...box(".balon")]) for (const cloud of box(".pufi")) if (over(mover.r, cloud.r, -6)) found.push(`${mover.q} în spatele lui Pufi`);
+        for (const balloon of box(".balon")) for (const head of box(".mia, .hopi")) if (over(balloon.r, head.r, -6)) found.push(`.balon pe ${head.q}`);
         const gap = document.querySelector(".lio-spune").getBoundingClientRect().top - document.querySelector(".titlu").getBoundingClientRect().bottom;
         if (innerWidth < 700 || innerHeight > 520) if (gap < 8) found.push(`balonul e la ${gap} px de titlu`);
         return found;
@@ -715,6 +718,29 @@ for (const [name, [width, height]] of Object.entries(PHONES)) {
     await context.close();
   });
 }
+
+test("acasă, noaptea: conturul butonului ales din tastatură se vede", async () => {
+  const p = await page(SCREENS.calculator);
+  await p.goto(`${BASE}/`);
+  if (!(await p.locator(".noapte").count())) await p.click("#astru");
+  await p.keyboard.press("Tab");
+  for (let i = 0; i < 11; i++) {
+    const color = await p.evaluate(() => { const e = document.activeElement; return e.closest(".scena") && e.matches(":focus-visible") ? getComputedStyle(e).outlineColor : null; });
+    if (color) assert.equal(color, "rgb(255, 221, 87)");
+    else if (i < 5) await p.focus(".pufi");
+    await p.keyboard.press("Tab");
+  }
+});
+
+test("meniuri: butoanele vocii au cel puțin 44 px, iar subsolul nu e lipit de ele", async () => {
+  const p = await page(SCREENS.telefon);
+  for (const path of ["jocuri/", "invata/"]) {
+    await p.goto(`${BASE}/${path}`);
+    for (const b of await p.locator(".menu-voice [data-voice]").all()) assert.ok((await b.boundingBox()).height >= 44, path);
+    const [voice, foot] = [await p.locator(".menu-voice").boundingBox(), await p.locator(".site-footer").boundingBox()];
+    assert.ok(foot.y - voice.y - voice.height >= 12, path);
+  }
+});
 
 test("acasă: personajele stau pe iarbă, curcubeul pleacă, iar noaptea nu apare", async () => {
   const p = await page(SCREENS.telefon); // cu mișcare redusă

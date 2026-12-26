@@ -48,12 +48,12 @@
   var says = $("lio-spune");
   var poses = ["lio-rade", "lio-arata", "lio"];
   var pose = 0;
-  poses.forEach(function (name) { new Image().src = "assets/img/lume/" + name + ".webp"; });
+  poses.forEach(function (name) { new Image().src = Iamlio.versioned("assets/img/lume/" + name + ".webp"); });
 
   J.greet("lumea");
   lio.addEventListener("click", function () {
     if (finger.parentNode) finger.remove();
-    face.src = "assets/img/lume/" + poses[pose++ % poses.length] + ".webp";
+    face.src = Iamlio.versioned("assets/img/lume/" + poses[pose++ % poses.length] + ".webp");
     says.textContent = "Ce facem azi?";
     replay(says, "pop");
     E.sound("boing");

@@ -40,7 +40,7 @@
   // Desen de-al nostru, pentru ce nu are emoji („@crisalida”): se poartă ca o iconiță.
   function drawing(name) {
     var node = el("span", "ico");
-    node.style.backgroundImage = 'url("assets/img/lume/' + name + '.webp")';
+    node.style.backgroundImage = 'url("' + Iamlio.versioned("assets/img/lume/" + name + ".webp") + '")';
     return node;
   }
 

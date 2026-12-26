@@ -5,6 +5,14 @@ window.Iamlio = (function () {
   var VOICE_KEY = "iamlio-voce";
   var VOICES = ["feminin", "masculin"];
 
+  // Amprentele imaginilor, completate la publicare (scripts/stories.py): o imagine înlocuită se descarcă din nou.
+  var IMAGE_VERSIONS = {};
+
+  function versioned(path) {
+    var version = IMAGE_VERSIONS[path] || IMAGE_VERSIONS[path.replace(/[^/]*$/, "")];
+    return version ? path + "?v=" + version : path;
+  }
+
   function readSetting(key, fallback) {
     try {
       var value = localStorage.getItem(key);
@@ -289,6 +297,7 @@ window.Iamlio = (function () {
 
   return {
     reportError: reportError,
+    versioned: versioned,
     readSetting: readSetting,
     writeSetting: writeSetting,
     getVoice: getVoice,

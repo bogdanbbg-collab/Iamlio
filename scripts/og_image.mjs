@@ -1,7 +1,7 @@
 // Imaginile „oficiale” ale site-ului, făcute din Lio 3D (public/assets/img/lume/lio.webp):
 // - public/assets/img/og-image.jpg (1200×630): apare când cineva trimite un link spre iamlio.ro;
 // - iconițele aplicației: public/assets/img/icon-180/192/512.png, icon-maskable-512.png, public/favicon.png și favicon.ico.
-// Rulare, după ce se schimbă lio.webp: node scripts/og_image.mjs (apoi crește ?v= la og-image, icon-* și favicon din pagini și din seo.py)
+// Rulare, după ce se schimbă lio.webp: node scripts/og_image.mjs (?v= din pagini se pune singur la publicare)
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,10 +32,10 @@ p { display: inline-block; margin: 26px 0 0; padding: 8px 30px; border-radius: 9
 
 // capul lui Lio pe un fundal cald, plin; k = cât din lățimea iconiței ocupă coama
 const icon = (size, k, round) => {
-  const scale = size * k / 352; // în lio.webp (475×633), coama are 352 px lățime, cu centrul la (228, 176)
+  const scale = size * k / 418; // în lio.webp (426×633), coama are 418 px lățime, cu centrul la (212, 180)
   return `<!doctype html><style>body { margin: 0; } div { position: relative; overflow: hidden; width: ${size}px; height: ${size}px; ${round ? "border-radius: 50%;" : ""}
   background: radial-gradient(circle at 50% 38%, #FFF0C2, #FFC65A 72%, #F5A63A); }
-  img { position: absolute; width: ${475 * scale}px; left: ${size / 2 - 228 * scale}px; top: ${size * .52 - 176 * scale}px; }</style><div><img src="${webp("lio")}"></div>`;
+  img { position: absolute; width: ${426 * scale}px; left: ${size / 2 - 212 * scale}px; top: ${size * .52 - 180 * scale}px; }</style><div><img src="${webp("lio")}"></div>`;
 };
 
 const browser = await chromium.launch();
