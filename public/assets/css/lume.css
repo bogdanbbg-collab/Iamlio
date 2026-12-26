@@ -85,7 +85,7 @@ body.acasa { background: #FFF4DF; overflow-x: hidden; }
 .peisaj {
   position: absolute;
   z-index: -3;
-  inset: -3%;
+  inset: -3% min(-3%, -20px); /* loc pentru mișcarea după deget (±13 px), altfel se vede marginea */
   background: url("../img/lume/pajiste-scena.webp") 50% 100% / cover;
   transform: translate(calc(var(--px, 0) * -26px), calc(var(--py, 0) * -14px));
   transition: transform .5s ease-out, filter 1.4s;
@@ -231,6 +231,7 @@ body.acasa { background: #FFF4DF; overflow-x: hidden; }
 
 /* noaptea */
 .noapte .scena :is(a, button):focus-visible { outline-color: #FFDD57; }
+.scena .tren:focus-visible { outline-offset: -6px; z-index: 6; }
 .peisaj::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#1B2C86, #24357E 55%, #16406A); mix-blend-mode: multiply; opacity: 0; transition: opacity 1.4s; }
 .noapte .peisaj::before { opacity: 1; }
 .noapte .peisaj { filter: brightness(1.15); }

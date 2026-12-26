@@ -1555,3 +1555,25 @@ test("404: Lio stă pe iarbă, iar butoanele nu se suprapun și încap pe ecran"
     });
   }
 });
+
+test("prima pagină: peisajul acoperă toată scena oricum s-ar mișca după deget", async () => {
+  const context = await browser.newContext({ viewport: { width: 320, height: 568 } });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/`);
+  for (const width of [320, 390, 844, 1440]) {
+    await page.setViewportSize({ width, height: 664 });
+    for (const side of [-0.5, 0.5]) {
+      const gaps = await page.evaluate((side) => {
+        const scene = document.querySelector(".scena");
+        const land = scene.querySelector(".peisaj");
+        land.style.transition = "none";
+        scene.style.setProperty("--px", side);
+        scene.style.setProperty("--py", side);
+        const a = scene.getBoundingClientRect(), b = land.getBoundingClientRect();
+        return [b.left - a.left, a.right - b.right, b.top - a.top, a.bottom - b.bottom];
+      }, side);
+      assert.ok(gaps.every((gap) => gap <= 0), `${width} px, ${side}: se vede marginea (${gaps})`);
+    }
+  }
+  await context.close();
+});
