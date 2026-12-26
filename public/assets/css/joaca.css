@@ -228,7 +228,7 @@ body.is-playing { overflow: hidden; }
   padding: 0;
   border: 0;
   border-radius: 22%;
-  background: var(--teal) url("../img/lio-cap.svg") center / 62% no-repeat;
+  background: var(--teal) url("../img/lume/lio-cap.webp") center / 62% no-repeat;
   font-size: clamp(2.6rem, min(12vw, 10vh), 5.4rem);
   line-height: 1;
   cursor: pointer;

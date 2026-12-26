@@ -115,6 +115,11 @@ window.Joaca = (function () {
       if (done) done();
     }
 
+    // cu sunetul oprit, Lio tace; textul rămâne pe ecran cât să fie citit
+    if (Efecte.isMuted()) {
+      setTimeout(finish, Math.min(3500, 900 + 35 * (lines[id] || "").length));
+      return;
+    }
     if (!version) {
       var spoken = lines[id] && "speechSynthesis" in window &&
         speechSynthesis.getVoices().some(function (v) { return /^ro/i.test(v.lang); }) &&
@@ -588,6 +593,11 @@ window.Joaca = (function () {
     });
   }
 
+  Efecte.onMute(function (muted) {
+    if (muted) stopVoice();
+    else if (game && !locked) say(question);
+  });
+
   // Replicile comune (laude, încurajări, jocuri).
   var ready = Promise.all([json("assets/jocuri-replici.json"), json("assets/audio/jocuri/manifest.json")])
     .then(function (data) {
@@ -616,6 +626,10 @@ window.Joaca = (function () {
     $("game-lio").addEventListener("click", function () { if (!locked) say(question); });
     $("game-lio").appendChild(image("lio-arata"));
     if ($("sunete")) Efecte.soundButton($("sunete"));
+    // în joc, difuzorul apare doar cât sunetul e oprit, ca să se vadă de ce tace Lio
+    var mute = el("div", "sunet-joc");
+    screen.querySelector(".game-ask").appendChild(mute);
+    Efecte.soundButton(mute);
     greet(options.greeting);
     Iamlio.bindVoiceSwitch($("voice-switch"), function () { say(options.greeting); });
     window.addEventListener("hashchange", route);

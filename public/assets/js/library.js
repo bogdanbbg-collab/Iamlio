@@ -356,6 +356,12 @@
   var audio = new Audio();
 
   Efecte.soundButton(document.getElementById("sunete"));
+  Efecte.onMute(function (muted) {
+    if (!muted) return;
+    audio.pause();
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    talking(false);
+  });
   fetch("assets/lio-replici.json").then(function (r) { return r.json(); }).then(function (d) { lines = d.replici; }).catch(function () {});
   fetch("assets/audio/manifest.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) { manifest = d; }).catch(function () {});
@@ -382,6 +388,7 @@
 
     audio.pause();
     if ("speechSynthesis" in window) speechSynthesis.cancel();
+    if (Efecte.isMuted()) return; // textul din balon ajunge
     var voice = Iamlio.getVoice();
     var file = "replica-" + String(n + 1).padStart(2, "0") + ".mp3";
     if (manifest && manifest[voice] && manifest[voice][file]) {

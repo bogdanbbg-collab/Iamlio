@@ -130,12 +130,15 @@ body.home {
   text-decoration: none;
   box-shadow: 0 3px 0 var(--paper-edge);
 }
+.site-nav .nav-acasa { flex: 0 0 48px; justify-content: center; padding: 0; font-size: 1.35rem; }
 .site-nav a[aria-current] { background: var(--teal); color: #fff; box-shadow: 0 3px 0 var(--teal-dark); }
 @media (max-width: 600px) {
   .site-header { flex-wrap: wrap; justify-content: center; gap: 8px; padding: 10px 12px; }
   .site-nav { width: 100%; margin: 0; }
-  .site-nav a { flex: 1; justify-content: center; padding: 0 4px; font-size: 1rem; }
+  .site-nav a { flex: 1 1 auto; justify-content: center; padding: 0 6px; font-size: 1rem; }
+  .site-nav .nav-acasa { font-size: 1.2rem; }
 }
+@media (max-width: 369px) { .site-nav a:not(.nav-acasa) > :is(img, span) { display: none; } } /* pe ecranele înguste rămân cuvintele */
 
 /* Prezentarea e scurtă, ca poveștile să se vadă din primul ecran, și pe telefon. */
 .hero {
@@ -291,7 +294,7 @@ body.home {
   border: 0;
   border-radius: 50%;
   background: rgba(255, 255, 255, .92);
-  color: #E0485F;
+  color: #C92A45;
   font: 700 1.6rem/1 var(--font);
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
@@ -354,8 +357,9 @@ body.home {
   border-color: var(--orange);
   color: #fff;
 }
-.chip-fav { color: #D63B55; }
-.chip-fav[aria-pressed="true"] { background: #E0485F; border-color: #E0485F; }
+.chip-fav { color: #B3203B; }
+.chip-fav[aria-pressed="true"] { background: #B3203B; border-color: #B3203B; color: #fff; }
+@media (max-width: 360px) { .segmented button { padding: 0 8px !important; font-size: .95rem !important; } }
 .segmented { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: #FFF1DD; }
 .segmented button { min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--orange-dark); }
 .results-count { margin: -6px 0 14px; color: var(--ink-soft); font-weight: 600; }
@@ -385,6 +389,8 @@ body.home {
   /* pe telefon, categoriile se derulează pe orizontală, ca să nu ocupe jumătate de ecran */
   .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
+  /* marginea din dreapta se stinge: se vede că mai sunt categorii */
+  .chips { padding-right: 52px; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 56px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
   .chip { flex: 0 0 auto; }
 }
 
@@ -434,8 +440,16 @@ body.home {
 }
 
 /* Lista simplă a tuturor poveștilor (legături spre paginile lor), utilă și fără JavaScript. */
-.story-index { max-width: 1100px; margin: 0 auto; padding: 0 16px; text-align: center; font-size: .95rem; color: var(--ink-soft); }
-.story-index a { color: var(--teal-dark); }
+.story-index { max-width: 1100px; margin: 0 auto; padding: 0 16px 20px; background: #FFFAF0; }
+.story-index summary { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: 26px; background: #FFF1DD; color: var(--orange-dark); font-size: 1.1rem; font-weight: 700; cursor: pointer; list-style: none; }
+.story-index summary::-webkit-details-marker { display: none; }
+.story-index summary::after { content: ""; width: 10px; height: 10px; margin-top: -5px; border: solid currentColor; border-width: 0 3px 3px 0; transform: rotate(45deg); transition: transform .2s; }
+.story-index[open] summary::after { margin-top: 6px; transform: rotate(225deg); }
+.story-index summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.story-index h3 { margin: 16px 0 0; font-size: 1.1rem; }
+.story-index ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0 20px; margin: 8px 0 0; padding: 0; list-style: none; }
+.story-index a { display: flex; align-items: center; min-height: 44px; border-bottom: 1px solid #F0E2C8; color: var(--teal-dark); font-weight: 600; text-decoration: none; }
+.story-index a:hover { text-decoration: underline; }
 
 .site-footer { text-align: center; color: var(--ink-soft); padding: 16px 16px 32px; }
 .site-footer a { color: inherit; }
@@ -443,6 +457,7 @@ body.home {
 .legal { max-width: 720px; margin: 0 auto; padding: 8px 16px 32px; font-size: 1.1rem; line-height: 1.55; }
 .legal h1 { font-size: clamp(2rem, 5vw, 2.6rem); color: var(--orange); margin: 0 0 8px; }
 .legal h2 { font-size: 1.35rem; margin: 28px 0 6px; }
+.legal a:not(.pill) { color: var(--teal-dark); }
 .legal .lead { font-size: 1.2rem; }
 .legal ul { padding-left: 1.2em; }
 .legal li { margin: 4px 0; }
@@ -450,7 +465,9 @@ body.home {
 @media (max-width: 600px) {
   .hero { gap: 14px; }
   .bubble { padding: 12px 16px; }
-  .library h2 { font-size: 1.5rem; }
+  .library h2 { font-size: clamp(1.2rem, 6vw, 1.5rem); white-space: nowrap; }
+  .library-head { gap: 8px; }
+  .filters-toggle { padding: 0 clamp(12px, 4.4vw, 18px); }
   .library-head { margin-bottom: 12px; }
 }
 

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <!-- Pagina arătată de server pentru orice adresă greșită (ErrorDocument în .htaccess). Adresele pornesc mereu de la
+       rădăcina site-ului, oricât de adânc e adresa greșită. -->
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Ne-am rătăcit! | Iamlio</title>
+  <meta name="theme-color" content="#FFF4E0">
+  <link rel="icon" href="favicon.png?v=3" type="image/png" sizes="96x96">
+  <link rel="preload" href="assets/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/joaca.css">
+  <link rel="stylesheet" href="assets/css/lume.css">
+</head>
+<body class="joaca acasa ratacit">
+  <main>
+    <img class="ratacit-lio" src="assets/img/lume/lio-arata.webp" alt="" width="395" height="556">
+    <div class="ratacit-text">
+      <h1 class="titlu">Ne-am rătăcit!</h1>
+      <p>Pagina asta nu există, dar Lio știe drumul. Unde mergem?</p>
+    </div>
+  <nav class="doors" aria-label="Ce facem azi?">
+    <a class="door door-povesti" href="povesti/" data-sunet>
+      <img class="door-icon" src="assets/img/iconite/1f4d6.webp" alt="" width="256" height="256">
+      <span class="door-text"><strong>Poveștile lui Lio</strong><span>Ascultă o poveste</span></span>
+    </a>
+    <a class="door door-jocuri" href="jocuri/" data-sunet>
+      <img class="door-icon" src="assets/img/iconite/1f3b2.webp" alt="" width="256" height="256">
+      <span class="door-text"><strong>Jocurile lui Lio</strong><span>Hai să ne jucăm</span></span>
+    </a>
+    <a class="door door-invata" href="invata/" data-sunet>
+      <img class="door-icon" src="assets/img/iconite/1f393.webp" alt="" width="256" height="256">
+      <span class="door-text"><strong>Învață cu Lio</strong><span>Descoperă ceva nou</span></span>
+    </a>
+  </nav>
+    <p><a class="pill pill-alt" href="./">Acasă la Lio</a></p>
+  </main>
+</body>
+</html>
