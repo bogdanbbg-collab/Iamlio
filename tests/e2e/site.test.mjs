@@ -1167,6 +1167,220 @@ test("cititor: foaia care se întoarce nu acoperă butoanele", async () => {
   }
 });
 
+// ---------- Foaia moale: se îndoaie, ajunge sub deget, nu lasă urme și nu sare la așezare ----------
+
+// Deschide povestea cu ceasul oprit: fiecare cadru al întoarcerii se poate privi pe îndelete.
+async function stillBook(options = {}, pages = 0) {
+  const p = await page({ viewport: { width: 390, height: 664 }, reducedMotion: "no-preference", ...options });
+  await p.clock.install();
+  await p.goto(STORY_URL);
+  await p.waitForSelector(".sheet.is-current");
+  await p.evaluate(() => document.fonts.ready);
+  await p.clock.pauseAt(Date.now() + 3600e3);
+  for (let i = 0; i < pages; i++) {
+    await p.evaluate(() => document.getElementById("next-btn").click());
+    await p.clock.runFor(2000);
+  }
+  await p.waitForFunction(() => [...document.querySelectorAll(".is-current img, .is-next img")].every((img) => img.complete));
+  return p;
+}
+
+// Conturul de acum al foii: unde e muchia îndoiturii sus și jos, cât din dos se vede, câte puncte are marginea curbată.
+const sheetShape = (p) => p.evaluate(() => {
+  const points = (node) => [...getComputedStyle(node).clipPath.matchAll(/(-?[\d.]+)px (-?[\d.]+)px/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  const sheet = document.querySelector(".sheet.is-turning");
+  const book = document.getElementById("book").getBoundingClientRect();
+  const front = points(sheet), back = points(document.querySelector(".curl-back"));
+  const edge = (from, to) => Math.max(-1, ...front.filter(([, y]) => y >= from * book.height && y <= to * book.height).map(([x]) => x));
+  const area = (poly) => Math.abs(poly.reduce((sum, [x, y], i) => { const [a, b] = poly[(i + 1) % poly.length]; return sum + x * b - a * y; }, 0) / 2);
+  return { top: edge(-0.1, 0.12), bottom: edge(0.88, 1.1), points: front.length, width: sheet.getBoundingClientRect().width / book.width,
+    back: area(back) / (book.width * book.height), scaled: getComputedStyle(sheet.querySelector(".face")).transform };
+});
+const leftovers = (p) => p.evaluate(() => ({
+  pieces: document.querySelectorAll("[class^=curl]").length,
+  moving: document.querySelectorAll(".is-turning, .is-frozen").length,
+  styles: [...document.querySelectorAll(".sheet")].filter((s) => s.style.clipPath || s.style.opacity || s.style.transform).length,
+}));
+const NOTHING = { pieces: 0, moving: 0, styles: 0 };
+
+for (const [name, width, height] of [["telefon", 390, 664], ["tabletă culcată", 1180, 820]]) {
+  test(`foaia, ${name}: se îndoaie (nu se turtește), își arată dosul și merge în ambele sensuri, fără urme`, async () => {
+    const p = await stillBook({ viewport: { width, height } }, 1);
+    for (const [button, label] of [["next-btn", "Pagina 2"], ["prev-btn", "Pagina 1"]]) {
+      await p.evaluate((id) => document.getElementById(id).click(), button);
+      const shapes = [];
+      for (let t = 0; t < 900; t += 60) {
+        await p.clock.runFor(60);
+        shapes.push(await sheetShape(p));
+      }
+      for (const s of shapes) {
+        assert.equal(s.scaled, "none", "imaginea și textul nu se turtesc");
+        assert.ok(Math.abs(s.width - 1) < 0.01, `lățimea foii: ${s.width}`);
+      }
+      if (button === "prev-btn") shapes.reverse(); // înapoi = același drum, invers
+      const folded = shapes.filter((s) => s.back > 0.1);
+      assert.ok(folded.length >= 4, "dosul foii se vede câteva cadre");
+      assert.ok(shapes.some((s) => s.bottom < s.top - 15), "colțul de jos se ridică primul (îndoitura e înclinată)");
+      assert.ok(shapes.some((s) => s.points > 40), "marginea e curbată, nu dreaptă");
+      for (let i = 1; i < shapes.length; i++) assert.ok(shapes[i].top <= shapes[i - 1].top + 1, "îndoitura merge într-un singur sens");
+      assert.ok(shapes[0].top > shapes.at(-1).top + width * 0.4, "îndoitura traversează pagina");
+      await p.clock.runFor(1000);
+      assert.equal(await current(p), label);
+      assert.deepEqual(await leftovers(p), NOTHING);
+    }
+    assert.deepEqual(p.errors, []);
+  });
+}
+
+test("foaia: nimic nu sare când pagina s-a așezat, iar pagina care pleacă rămâne cum era", async () => {
+  const p = await stillBook();
+  const blank = await p.context().newPage();
+  const different = (a, b) => blank.evaluate(async (shots) => { // partea de pixeli vizibil diferiți
+    const [x, y] = await Promise.all(shots.map(async (data) => {
+      const img = new Image();
+      img.src = `data:image/png;base64,${data}`;
+      await img.decode();
+      const canvas = Object.assign(document.createElement("canvas"), { width: img.width, height: img.height });
+      const context = canvas.getContext("2d");
+      context.drawImage(img, 0, 0);
+      return context.getImageData(0, 0, img.width, img.height).data;
+    }));
+    let count = 0;
+    for (let i = 0; i < x.length; i += 4) if (Math.max(...[0, 1, 2].map((c) => Math.abs(x[i + c] - y[i + c]))) > 24) count++;
+    return count / (x.length / 4);
+  }, [a, b].map((shot) => shot.toString("base64")));
+  const clip = await p.evaluate(() => { const r = document.getElementById("book").getBoundingClientRect(); return { x: 0, y: r.top - 14, width: innerWidth, height: r.height + 20 }; });
+  const camera = (selector) => p.$eval(`${selector} .sheet-art img`, (img) => {
+    const { m11, m41, m42 } = new DOMMatrix(getComputedStyle(img).transform);
+    return { state: getComputedStyle(img).animationPlayState, place: [m11 * 1000, m41, m42] };
+  });
+
+  for (const button of [...Array(5).fill("next-btn"), "prev-btn", "prev-btn"]) {
+    await p.waitForTimeout(300); // camera se mișcă puțin
+    await p.evaluate((id) => document.getElementById(id).click(), button);
+    const leaving = button === "next-btn" ? ".is-turning" : ".is-current";
+    const before = await camera(leaving);
+    // până la ultimul cadru dinaintea așezării
+    for (let t = 0; t < 960; t += 80) await p.clock.runFor(80);
+    const after = await camera(leaving);
+    assert.equal(after.state, "paused", "camera paginii care pleacă se oprește");
+    after.place.forEach((v, i) => assert.ok(Math.abs(v - before.place[i]) < 0.2, "camera paginii care pleacă stă unde a ajuns"));
+    for (let t = 0; t < 160; t += 8) {
+      if (!await p.evaluate(() => document.querySelector(".is-turning"))) break;
+      const last = await p.screenshot({ clip });
+      await p.clock.runFor(8);
+      if (await p.evaluate(() => document.querySelector(".is-turning"))) continue;
+      await p.evaluate(() => document.getElementById("book").getAnimations({ subtree: true }).forEach((a) => { a.pause(); a.currentTime = 0; }));
+      const settled = await p.screenshot({ clip });
+      const share = await different(last, settled);
+      assert.ok(share < 0.002, `${button}, ${await current(p)}: ${(share * 100).toFixed(2)}% din pagină a sărit`);
+      await p.evaluate(() => document.getElementById("book").getAnimations({ subtree: true }).forEach((a) => a.play()));
+      p.compared = (p.compared || 0) + 1;
+    }
+    await p.clock.runFor(300);
+    assert.deepEqual(await leftovers(p), NOTHING);
+  }
+  assert.equal(p.compared, 7, "fiecare așezare a fost comparată");
+});
+
+test("foaia trasă cu degetul: îndoitura stă sub deget; lăsată devreme revine, lăsată târziu se întoarce", async () => {
+  const p = await stillBook({}, 1);
+  const box = await p.locator("#book").boundingBox();
+  const y = box.y + box.height * 0.6;
+  const at = (x) => box.x + box.width * x;
+  const crest = () => p.evaluate((row) => { // muchia din dreapta a dosului, la înălțimea degetului
+    const back = document.querySelector(".curl-back");
+    const frame = back.getBoundingClientRect();
+    const poly = [...getComputedStyle(back).clipPath.matchAll(/(-?[\d.]+)px (-?[\d.]+)px/g)].map((m) => [frame.left + Number(m[1]), frame.top + Number(m[2])]);
+    return Math.max(...poly.flatMap(([x, v], i) => { const [a, b] = poly[(i + 1) % poly.length]; return (v - row) * (b - row) <= 0 && v !== b ? [x + (a - x) * (row - v) / (b - v)] : []; }));
+  }, y);
+  const drag = async (...stops) => {
+    await p.mouse.move(at(stops[0]), y);
+    await p.mouse.down();
+    for (const x of stops.slice(1)) await p.mouse.move(at(x), y, { steps: 5 });
+  };
+  for (const [stops, before] of [[[0.9, 0.5, 0.3], "Pagina 1"], [[0.3, 0.6, 0.75], "Pagina 2"]]) { // înainte, apoi înapoi
+    await drag(...stops);
+    assert.ok(Math.abs(await crest() - at(stops.at(-1))) < 12, `îndoitura la ${await crest()}, degetul la ${at(stops.at(-1))}`);
+    await p.clock.runFor(500); // cât ține degetul, foaia așteaptă
+    assert.equal(await p.locator(".is-turning").count(), 1);
+    await p.mouse.up();
+    await p.clock.runFor(1200);
+    assert.notEqual(await current(p), before);
+    assert.deepEqual(await leftovers(p), NOTHING);
+  }
+  await drag(0.9, 0.6, 0.85); // s-a răzgândit
+  await p.clock.runFor(500);
+  await p.mouse.up();
+  await p.clock.runFor(1200);
+  assert.equal(await current(p), "Pagina 1");
+  assert.deepEqual(await leftovers(p), NOTHING);
+  assert.deepEqual(p.errors, []);
+});
+
+test("foaia: cu „Reducere mișcare” paginile doar se topesc una în alta", async () => {
+  const p = await stillBook({ reducedMotion: "reduce" });
+  await p.evaluate(() => document.getElementById("next-btn").click());
+  await p.clock.runFor(80);
+  const mid = await p.evaluate(() => ({ pieces: document.querySelectorAll("[class^=curl]").length,
+    clip: getComputedStyle(document.querySelector(".is-turning")).clipPath, opacity: Number(getComputedStyle(document.querySelector(".is-turning")).opacity) }));
+  assert.equal(mid.pieces, 0);
+  assert.equal(mid.clip, "none");
+  assert.ok(mid.opacity > 0 && mid.opacity < 1, String(mid.opacity));
+  await p.clock.runFor(200);
+  assert.equal(await current(p), "Pagina 1");
+  assert.deepEqual(await leftovers(p), NOTHING);
+});
+
+test("cititor, telefon culcat: paginile cu text lung micșorează imaginea întreagă, nu o taie", async () => {
+  const p = await page({ viewport: { width: 844, height: 390 } });
+  let shrunk = 0;
+  for (const id of ["test-lunga", ...index.stories.map((s) => s.id)]) {
+    await p.goto(`${BASE}/poveste.html?id=${id}`);
+    await p.waitForSelector(".sheet.is-current");
+    await p.evaluate(() => document.fonts.ready);
+    await p.waitForTimeout(200);
+    const arts = await p.$$eval(".sheet", (sheets) => sheets.filter((s) => s.querySelector(".sheet-art")).map((s) => {
+      const art = s.querySelector(".sheet-art");
+      return { shrunk: !!s.style.getPropertyValue("--art"), ratio: art.clientWidth / art.clientHeight };
+    }));
+    for (const art of arts) assert.ok(Math.abs(art.ratio - 1.5) < 0.02, `${id}: ${art.ratio}`);
+    shrunk += arts.filter((art) => art.shrunk).length;
+  }
+  assert.ok(shrunk > 0, "există pagini cu text lung");
+});
+
+test("setările cu indicația de pe iPhone încap fără derulare", async () => {
+  for (const [width, height] of [[320, 568], [390, 664], [844, 390], [820, 1180]]) {
+    const p = await page({ viewport: { width, height } });
+    await p.addInitScript(() => {
+      for (const key of ["fullscreenEnabled", "webkitFullscreenEnabled"]) Object.defineProperty(Document.prototype, key, { get: () => false, configurable: true });
+    });
+    await p.goto(STORY_URL);
+    await p.waitForSelector(".sheet.is-current");
+    await p.evaluate(() => document.fonts.ready);
+    await p.click("#settings-btn");
+    assert.ok(await p.isVisible("#fullscreen-hint"));
+    assert.ok(await p.$eval(".settings-panel", (e) => e.scrollHeight - e.clientHeight) <= 0, `${width}×${height}`);
+  }
+});
+
+test("cartea focalizată din tastatură are un contur vizibil, dar nu și când e atinsă", async () => {
+  const p = await page();
+  await p.goto(STORY_URL);
+  await p.waitForSelector(".reader-bar .fav-btn");
+  const outline = () => p.$eval("#book", (e) => ({ focused: document.activeElement === e, style: getComputedStyle(e).outlineStyle, width: parseFloat(getComputedStyle(e).outlineWidth) }));
+  await p.click("#book", { position: { x: 150, y: 100 } });
+  assert.equal((await outline()).style, "none");
+  await p.evaluate(() => document.activeElement.blur());
+  await p.focus("#settings-btn");
+  await p.keyboard.press("Tab");
+  const seen = await outline();
+  assert.ok(seen.focused);
+  assert.equal(seen.style, "solid");
+  assert.ok(seen.width >= 3);
+});
+
 test("cititor: mișcarea camerei mărește imaginea cu cel mult 5%", async () => {
   const css = readFileSync(join(site, "assets/css/style.css"), "utf-8");
   const scales = [...css.matchAll(/@keyframes cam-[^\n]+/g)].flatMap((m) => [...m[0].matchAll(/scale\(([\d.]+)\)/g)].map((x) => Number(x[1])));
