@@ -1536,9 +1536,9 @@ test("cititor: pauza ține minte locul; setările opresc vocea și apoi continu�
     await ready();
     await p.evaluate(() => { // istoricul sunetului, pentru mesajul de eroare
       const a = document.querySelector("audio");
-      window.sound = [];
+      window.sound = [`eroare înainte: ${a.error && a.error.message}`];
       for (const type of ["loadstart", "emptied", "seeking", "seeked", "play", "playing", "pause", "waiting", "stalled", "suspend", "ended", "error"]) {
-        a.addEventListener(type, () => window.sound.push(`${type} ${a.currentTime.toFixed(2)}`));
+        a.addEventListener(type, () => window.sound.push(`${type} ${a.currentTime.toFixed(2)} ${a.error ? a.error.message : ""}`));
       }
     });
     await p.evaluate(() => { document.querySelector("audio").currentTime = 4; });
@@ -1552,7 +1552,7 @@ test("cititor: pauza ține minte locul; setările opresc vocea și apoi continu�
     const resumed = await time();
     assert.ok(resumed >= stopped - 0.05 && resumed < stopped + 2, `${resumed} față de ${stopped}: ${await p.evaluate(() => {
       const a = document.querySelector("audio");
-      return JSON.stringify([window.sound, a.currentSrc, a.seekable.length && a.seekable.end(0), a.duration]);
+      return JSON.stringify([window.sound, a.error && a.error.message, a.currentSrc, a.seekable.length && a.seekable.end(0), a.duration]);
     })}`);
 
     await p.click("#settings-btn");

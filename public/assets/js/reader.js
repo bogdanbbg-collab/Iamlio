@@ -993,7 +993,6 @@
       applyAudioSettings();
       // dacă fișierul lipsește sau nu se poate reda, citește vocea browserului, o singură dată
       var fellBack = false;
-      var from = place && place.index === index && place.url === url ? place.time : 0;
       var fallback = function () {
         if (fellBack || token !== playToken) return;
         fellBack = true;
@@ -1005,11 +1004,7 @@
         Iamlio.reportError("audio", "fișierul audio nu s-a putut reda", url.split("?")[0], 0);
         fallback();
       };
-      audio.play().then(function () {
-        autoStarting = false;
-        // plasă de siguranță: dacă browserul a reluat totuși fișierul de la capăt, îl ducem la locul lui
-        if (token === playToken && audio.currentTime < from - 0.5) audio.currentTime = from;
-      }, function (err) {
+      audio.play().then(function () { autoStarting = false; }, function (err) {
         if (token !== playToken) return;
         if (autoStarting && err && err.name === "NotAllowedError") {
           // browserul cere o atingere înainte de sunet: Lio rămâne pe copertă, iar un semn static arată unde să apeși

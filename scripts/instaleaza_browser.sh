@@ -14,6 +14,11 @@ sudo sed -i 's#mirror+file:/etc/apt/apt-mirrors.txt#http://archive.ubuntu.com/ub
 printf 'Dir::Cache::archives "%s";\nAcquire::Retries "3";\nAcquire::http::Timeout "30";\n' "$CACHE" \
   | sudo tee /etc/apt/apt.conf.d/99-iamlio >/dev/null
 npx playwright install-deps "$browser"
+# mașinile GitHub nu au placă de sunet, iar Firefox oprește atunci orice sunet cu eroare: îi dăm una virtuală
+if [ "$browser" = firefox ]; then
+  sudo apt-get install -y --no-install-recommends pulseaudio
+  pulseaudio --start --exit-idle-time=-1 || true
+fi
 sudo rm -rf "$CACHE/partial" "$CACHE/lock"
 sudo chown -R "$(id -u):$(id -g)" "$CACHE"
 npx playwright install "$browser"
