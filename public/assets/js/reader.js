@@ -497,24 +497,18 @@
     return x * x * (3 - 2 * x);
   }
 
-  // Conturul foii, cu puncte dese, ca marginile să se poată curba. Colțurile rotunjite sunt cele din style.css (.face).
+  // Conturul foii întinse; bentPart pune puncte în plus doar unde marginile se curbează. Colțurile rotunjite sunt cele din style.css (.face).
   function outline(w, h) {
     var points = [];
-    function line(x1, y1, x2, y2, steps) {
-      for (var i = 0; i < steps; i++) points.push([x1 + (x2 - x1) * i / steps, y1 + (y2 - y1) * i / steps]);
-    }
     function corner(cx, cy, r, from) {
-      for (var i = 0; i < 6; i++) {
+      for (var i = 0; i <= 6; i++) {
         var a = (from + i * 15) * Math.PI / 180;
         points.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
       }
     }
     corner(8, 8, 8, 180);
-    line(8, 0, w - 20, 0, 24);
     corner(w - 20, 20, 20, 270);
-    line(w, 20, w, h - 20, 24);
     corner(w - 20, h - 20, 20, 0);
-    line(w - 20, h, 8, h, 24);
     corner(8, h - 8, 8, 90);
     return points;
   }
@@ -540,30 +534,38 @@
   }
 
   // Partea foii de dinainte (sign = 1) sau de după (sign = -1) muchia cilindrului, îndoită, ca poligon pentru clip-path.
+  var STEPS = 32; // în câte trepte se curbează o margine care urcă pe cilindru
   function bentPart(fold, sign, dx, dy) {
     // fața se oprește cu un fir înaintea muchiei, altfel ar luci o linie albă pe lângă dos
     var limit = (sign > 0 ? 0.42 : 0.5) * Math.PI * curl.r;
+    var step = Math.PI * curl.r / STEPS;
     var out = [];
     var points = curl.outline;
-    function side(q) { return sign * (limit - (q[0] - fold.x) * fold.cos - (q[1] - curl.h / 2) * fold.sin); }
+    function past(q) { return (q[0] - fold.x) * fold.cos + (q[1] - curl.h / 2) * fold.sin; } // cât a trecut de îndoitură
+    function inside(s) { return sign * (limit - s) >= -0.001; }
     function add(x, y) {
       var q = bend(fold, x, y);
       out.push((q[0] + dx).toFixed(1) + "px " + (q[1] + dy).toFixed(1) + "px");
     }
-    for (var i = 0; i < points.length; i++) {
-      var a = points[i], b = points[(i + 1) % points.length];
-      var sa = side(a), sb = side(b);
-      if (sa >= 0) add(a[0], a[1]);
-      if (sa >= 0 !== sb >= 0) {
-        var t = sa / (sa - sb);
-        add(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t);
-      }
-    }
+    points.forEach(function (a, i) {
+      var b = points[(i + 1) % points.length];
+      var from = past(a), to = past(b);
+      if (inside(from)) add(a[0], a[1]);
+      if (from === to) return;
+      // în ordinea mersului: unde marginea trece peste capătul părții și peste treptele cilindrului
+      var stops = [limit];
+      for (var k = 0; k <= STEPS && Math.abs(to - from) > step; k++) stops.push(step * k);
+      stops.sort(function (p, q) { return to > from ? p - q : q - p; }).forEach(function (s) {
+        var t = (s - from) / (to - from);
+        if (t > 0 && t < 1 && inside(s)) add(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t);
+      });
+    });
     return out.length > 2 ? "polygon(" + out.join(",") + ")" : "polygon(0 0,0 0,0 0)";
   }
 
   function openCurl(sheet, side) {
     curl = { sheet: sheet, p: 0 };
+    document.body.classList.add("page-turning");
     if (REDUCED_MOTION) return;
     curl.w = book.clientWidth;
     curl.h = book.clientHeight;
@@ -605,6 +607,7 @@
   }
 
   function closeCurl() {
+    document.body.classList.remove("page-turning");
     if (curl && curl.pieces) curl.pieces.forEach(function (node) { node.remove(); });
     curl = null;
   }
@@ -658,7 +661,7 @@
   }
 
   // Desprindere lentă, zbor, așezare lină.
-  function wholeTurn(t) { return 1 - Math.pow(1 - Math.pow(t, 1.4), 1.9); }
+  function wholeTurn(t) { return 1 - Math.pow(1 - Math.pow(t, 1.15), 1.9); }
   // Foaia deja pornită (lăsată din deget, grăbită) nu mai ia avânt, doar se așază.
   function restOfTurn(t) { return 1 - Math.pow(1 - t, 2.2); }
 
@@ -705,8 +708,23 @@
     flight.hurried = true;
   }
 
-  // ecranul rotit în timpul întoarcerii: măsurile foii nu mai sunt bune, deci pagina se așază imediat
-  window.addEventListener("resize", land);
+  // Ecranul rotit în timpul întoarcerii: măsurile foii nu mai sunt bune. O foaie care zboară se așază imediat, iar una
+  // ținută cu degetul revine la pagina ei. Barele Safari care apar sau dispar (doar puțină înălțime) nu contează.
+  var screenWidth = window.innerWidth;
+  var screenHeight = window.innerHeight;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === screenWidth && Math.abs(window.innerHeight - screenHeight) < 150) return;
+    screenWidth = window.innerWidth;
+    screenHeight = window.innerHeight;
+    if (flight) land();
+    else if (drag && drag.active) {
+      drag = null;
+      closeCurl();
+      render();
+      busy = false;
+      if (reading) playCurrent(); // continuă de unde a rămas (vezi held)
+    }
+  });
 
   function prepareTurn(direction, side) {
     var sheet = direction > 0 ? sheets[index] : sheets[index - 1];
