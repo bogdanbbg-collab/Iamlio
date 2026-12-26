@@ -422,6 +422,64 @@ test("sunetul se poate opri și din joc: același buton, mutat în bară", async
   await p.waitForSelector('#menu .sound-btn[aria-pressed="false"]');
 });
 
+test("ordinea numerelor: locurile goale nu arată cifre, dar se pot citi", async () => {
+  const p = await page(SCREENS.telefon);
+  await openAt(p, "adunare", 12, "invata"); // ultimul pas al lecției
+  const slots = () => p.$$eval(".order-slot", (s) => s.map((x) => [x.textContent, x.getAttribute("aria-label")]));
+  assert.deepEqual(await slots(), [["", "Locul 1"], ["", "Locul 2"], ["", "Locul 3"], ["", "Locul 4"]]);
+  await p.click('.order-item[data-item="2"]');
+  await p.waitForSelector(".order-slot.is-full");
+  assert.deepEqual((await slots()).slice(0, 2), [["2", null], ["", "Locul 2"]], "locul umplut se citește după număr");
+});
+
+test("ce urmează: se văd destule piese ca șirul să aibă un singur răspuns", async () => {
+  const p = await page(SCREENS.telefon);
+  for (const round of [0, 1, 3]) for (let i = 0; i < 6; i++) {
+    await openAt(p, "urmeaza", round);
+    assert.equal(await p.locator(".sequence .cell:not(.gap)").count(), 5, `runda ${round + 1}`);
+  }
+});
+
+test("cuvintele legate cu cratimă rămân pe același rând, iar textul nu se schimbă", async () => {
+  const p = await page(SCREENS["telefon mic"]);
+  await openAt(p, "adunare", 0, "invata");
+  const lines = JSON.parse(await (await p.request.get(`${BASE}/assets/invata.json`)).text());
+  const texts = JSON.stringify(lines).match(/"(teach|ask)":"[^"]*[a-zăâîșț]-[a-zăâîșț][^"]*"/gi).map((x) => JSON.parse(`{${x}}`)).map((x) => x.teach || x.ask);
+  assert.ok(texts.length > 5);
+  for (const text of texts) {
+    const seen = await p.evaluate((t) => {
+      const ask = document.querySelector("#ask");
+      Joaca.show("", t);
+      return { text: ask.textContent, rows: [...ask.querySelectorAll(".legat")].map((x) => x.getClientRects().length), 
+        wide: Math.max(...[...ask.querySelectorAll(".legat")].map((x) => x.getBoundingClientRect().right)) - ask.getBoundingClientRect().right + parseFloat(getComputedStyle(ask).paddingRight) };
+    }, text);
+    assert.equal(seen.text, text);
+    assert.ok(seen.rows.length && seen.rows.every((n) => n === 1), text);
+    assert.ok(seen.wide < 1, `textul iese din balon: ${text}`);
+  }
+});
+
+for (const width of [320, 390, 601, 640, 667, 740, 844]) {
+  test(`meniul la ${width} px: „I am Lio” pe un singur rând, nimic suprapus sau tăiat`, async () => {
+    const p = await page([width, width < 500 ? 664 : 375]);
+    for (const path of ["jocuri/", "invata/", "povesti/"]) {
+      await p.goto(`${BASE}/${path}`);
+      await p.waitForSelector("#sunete .sound-btn");
+      assert.deepEqual(await p.evaluate(() => {
+        const found = [];
+        const name = document.querySelector(".brand span");
+        if (name.offsetHeight > 1.8 * parseFloat(getComputedStyle(name).fontSize)) found.push("numele e pe două rânduri");
+        const boxes = [...document.querySelectorAll(".brand, .site-nav a, #sunete .sound-btn")].map((e) => [e.textContent.trim() || e.className, e.getBoundingClientRect()]);
+        boxes.forEach(([a, r], i) => {
+          if (r.left < 0 || r.right > innerWidth) found.push(`iese: ${a}`);
+          for (const [b, q] of boxes.slice(i + 1)) if (r.left < q.right - 1 && q.left < r.right - 1 && r.top < q.bottom - 1 && q.top < r.bottom - 1) found.push(`${a} peste ${b}`);
+        });
+        return found;
+      }), [], path);
+    }
+  });
+}
+
 test("culori și forme: nicio piesă nu stă chiar sub locul ei", async () => {
   const p = await page(SCREENS.telefon);
   for (let i = 0; i < 12; i++) {
