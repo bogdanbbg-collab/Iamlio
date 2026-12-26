@@ -1534,6 +1534,13 @@ test("cititor: pauza ține minte locul; setările opresc vocea și apoi continu�
     const time = () => p.evaluate(() => document.querySelector("audio").currentTime);
     const paused = () => p.evaluate(() => document.querySelector("audio").paused);
     await ready();
+    await p.evaluate(() => { // istoricul sunetului, pentru mesajul de eroare
+      const a = document.querySelector("audio");
+      window.sound = [];
+      for (const type of ["loadstart", "emptied", "seeking", "seeked", "play", "playing", "pause", "waiting", "stalled", "suspend", "ended", "error"]) {
+        a.addEventListener(type, () => window.sound.push(`${type} ${a.currentTime.toFixed(2)}`));
+      }
+    });
     await p.evaluate(() => { document.querySelector("audio").currentTime = 4; });
     await p.waitForFunction(() => document.querySelector("audio").currentTime > 4.1);
     await p.click("#play-btn");
@@ -1542,7 +1549,11 @@ test("cititor: pauza ține minte locul; setările opresc vocea și apoi continu�
     await p.waitForTimeout(300);
     await p.click("#play-btn");
     await ready();
-    assert.ok(await time() >= stopped - 0.05 && await time() < stopped + 2, `${await time()} față de ${stopped}`);
+    const resumed = await time();
+    assert.ok(resumed >= stopped - 0.05 && resumed < stopped + 2, `${resumed} față de ${stopped}: ${await p.evaluate(() => {
+      const a = document.querySelector("audio");
+      return JSON.stringify([window.sound, a.currentSrc, a.seekable.length && a.seekable.end(0), a.duration]);
+    })}`);
 
     await p.click("#settings-btn");
     assert.equal(await paused(), true, "Lio tace cât timp setările sunt deschise");

@@ -131,7 +131,7 @@ body.home {
   text-decoration: none;
   box-shadow: 0 3px 0 var(--paper-edge);
 }
-.site-nav .nav-acasa { flex: 0 0 48px; justify-content: center; padding: 0; font-size: 1.35rem; }
+.site-nav .nav-acasa { flex: none; width: 48px; justify-content: center; padding: 0; font-size: 1.35rem; } /* width, nu flex-basis: Safari și Firefox nu o pun la socoteală în lățimea meniului */
 .site-nav a[aria-current] { background: var(--teal); color: #fff; box-shadow: 0 3px 0 var(--teal-dark); }
 @media (max-width: 600px) {
   .site-header { flex-wrap: wrap; justify-content: center; gap: 8px; padding: 10px 12px; }
@@ -454,7 +454,7 @@ body.home {
 .story-index summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 .story-index h3 { margin: 16px 0 0; font-size: 1.1rem; }
 .story-index ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0 20px; margin: 8px 0 0; padding: 0; list-style: none; }
-.story-index a { display: flex; align-items: center; min-height: 44px; border-bottom: 1px solid #F0E2C8; color: var(--teal-dark); font-weight: 600; text-decoration: none; }
+.story-index a { display: flex; align-items: center; min-height: 46px; border-bottom: 1px solid #F0E2C8; color: var(--teal-dark); font-weight: 600; text-decoration: none; }
 .story-index a:hover { text-decoration: underline; }
 
 .site-footer { text-align: center; color: var(--ink-soft); padding: 16px 16px 32px; }
