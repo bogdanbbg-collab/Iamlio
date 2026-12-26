@@ -10,16 +10,24 @@
   <meta name="description" content="Ce date folosește Iamlio: fără conturi, fără reclame, fără cookie-uri și fără urmărire.">
   <meta name="theme-color" content="#FFF4E0">
   <link rel="canonical" href="https://iamlio.ro/confidentialitate.html">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png?v=3" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png?v=3">
   <link rel="preload" href="assets/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/lume.css">
 </head>
-<body class="home">
+<body class="home biblioteca">
   <header class="site-header">
     <a class="brand" href="./">
-      <img src="favicon.svg" alt="" width="44" height="44">
+      <img src="assets/img/lume/lio-cap.webp" alt="" width="52" height="52">
       <span>I am <strong>Lio</strong></span>
     </a>
+    <nav class="site-nav" aria-label="Lumea lui Lio">
+      <a class="nav-acasa" href="./" aria-label="Acasă"><img src="assets/img/iconite/1f3e0.webp" alt="" width="30" height="30"></a>
+      <a href="povesti/"><img src="assets/img/iconite/1f4d6.webp" alt="" width="26" height="26"> Povești</a>
+      <a href="jocuri/"><img src="assets/img/iconite/1f3b2.webp" alt="" width="26" height="26"> Jocuri</a>
+      <a href="invata/"><img src="assets/img/iconite/1f393.webp" alt="" width="26" height="26"> Învață</a>
+    </nav>
   </header>
 
   <main class="legal">
@@ -35,7 +43,7 @@
     </ul>
 
     <h2>Ce rămâne pe dispozitivul tău</h2>
-    <p>Browserul ține minte, doar pe dispozitivul tău, câteva preferințe: vocea aleasă (feminină sau masculină), viteza vocii, dacă Lio întoarce singur paginile, dacă sunetele butoanelor sunt pornite, modul de culcare, pagina la care ai rămas în fiecare poveste, poveștile favorite, vârsta aleasă, stelele strânse la povești, jocuri și lecții și, până închizi browserul, ce povești au fost deja numărate. Le poți șterge oricând din setările browserului.</p>
+    <p>Browserul ține minte, doar pe dispozitivul tău, câteva preferințe: vocea aleasă (feminină sau masculină), viteza vocii, dacă Lio întoarce singur paginile, dacă sunetul e pornit, modul de culcare, pagina la care ai rămas în fiecare poveste, poveștile favorite, vârsta aleasă, stelele strânse la povești, jocuri și lecții și, până închizi browserul, ce povești au fost deja numărate. Le poți șterge oricând din setările browserului.</p>
 
     <h2>Contorul „citită de X ori”</h2>
     <p>Când deschizi o poveste, site-ul adaugă o citire la contorul ei. Ca o citire să nu fie numărată de mai multe ori, serverul păstrează, în mod obișnuit, pentru <strong>cel mult o oră</strong> o amprentă criptografică (HMAC) calculată din adresa de internet, data zilei și o cheie secretă a serverului. Adresa în sine <strong>nu este salvată</strong> de site, amprenta nu o folosim ca să aflăm cine ești, iar a doua zi este alta. Amprentele expirate se șterg la următoarea folosire a site-ului. Numărul afișat este doar un total pe poveste.</p>

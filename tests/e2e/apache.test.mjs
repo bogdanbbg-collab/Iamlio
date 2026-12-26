@@ -97,6 +97,14 @@ test("Apache: fișierele ascunse și datele private nu se servesc", { skip: SKIP
   }
 });
 
+test("Apache: o adresă greșită arată „Ne-am rătăcit!”, tot cu codul 404", { skip: SKIP }, async () => {
+  for (const path of ["nu-exista", "p/nu-exista.html", "a/b/c/"]) {
+    const response = await get(path);
+    assert.equal(response.status, 404, path);
+    assert.match(response.body, /Ne-am rătăcit!/, path);
+  }
+});
+
 test("Apache: vizitele pe http:// sunt trimise pe https://", { skip: SKIP }, async () => {
   const response = await getWithHost("poveste.html?id=x", { Host: "iamlio.ro" });
   assert.equal(response.status, 301);

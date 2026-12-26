@@ -12,6 +12,9 @@ AddDefaultCharset UTF-8
   AddType image/svg+xml .svg
 </IfModule>
 
+# O adresă greșită arată pagina „Ne-am rătăcit!” (codul rămâne 404). Răspunsurile 401/403 din api/ nu se schimbă.
+ErrorDocument 404 /404.html
+
 # Doar HTTPS (și în spatele unui proxy care spune singur dacă vizita e pe HTTPS).
 <IfModule mod_rewrite.c>
   RewriteEngine On

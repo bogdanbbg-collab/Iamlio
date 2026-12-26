@@ -1,5 +1,5 @@
 /* Sunetele și efectele vizuale (scântei, stele, confetti) din Lumea lui Lio. Sunetele sunt făcute pe loc, din note;
-   se pot opri din butonul cu difuzor (vocea lui Lio nu se oprește). Cu „mișcare redusă” nu apar efecte vizuale. */
+   butonul cu difuzor oprește tot: sunetele și vocea lui Lio din meniuri și din jocuri (cititorul are butonul lui). Cu „mișcare redusă” nu apar efecte vizuale. */
 window.Efecte = (function () {
   "use strict";
 
@@ -116,6 +116,10 @@ window.Efecte = (function () {
     try { if (prepare()) SOUNDS[name](); } catch (e) { /* fără efecte sonore */ }
   }
 
+  // Cine vorbește (Joaca, biblioteca) află de aici când se oprește sau pornește sunetul.
+  var listeners = [];
+  function onMute(listener) { listeners.push(listener); }
+
   // Butonul cu difuzor, pus în colțul paginii.
   function soundButton(holder) {
     var button = document.createElement("button");
@@ -125,14 +129,16 @@ window.Efecte = (function () {
       '<path class="waves" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="cross" d="m16 9.5 5 5m0-5-5 5"/></svg>';
     function sync() {
       button.setAttribute("aria-pressed", muted ? "false" : "true");
-      button.setAttribute("aria-label", "Sunetele butoanelor");
+      button.setAttribute("aria-label", "Sunetul și vocea lui Lio");
+      button.title = muted ? "Sunetul e oprit" : "Sunetul e pornit";
     }
     button.addEventListener("click", function () {
       muted = !muted;
       Iamlio.writeSetting(MUTE_KEY, muted ? "0" : "1");
-      sync();
+      listeners.forEach(function (listener) { listener(muted); });
       sound("tap");
     });
+    onMute(sync); // pe pagină pot fi două butoane (în meniu și în joc)
     sync();
     holder.appendChild(button);
   }
@@ -276,6 +282,6 @@ window.Efecte = (function () {
     if (node && !node.closest("#area, [data-sunet], .sound-btn")) sound("tap");
   });
 
-  return { sound: sound, soundButton: soundButton, burst: burst, burstAt: burstAt, crumbs: crumbs, confetti: confetti, rain: rain, calm: calm,
+  return { sound: sound, isMuted: function () { return muted; }, onMute: onMute, soundButton: soundButton, burst: burst, burstAt: burstAt, crumbs: crumbs, confetti: confetti, rain: rain, calm: calm,
     celebrate: function () { if (touched) burst(touched.x, touched.y, 26, 380); } };
 })();

@@ -115,6 +115,11 @@ window.Joaca = (function () {
       if (done) done();
     }
 
+    // cu sunetul oprit, Lio tace; textul rămâne pe ecran cât să fie citit
+    if (Efecte.isMuted()) {
+      setTimeout(finish, Math.min(3500, 900 + 35 * (lines[id] || "").length));
+      return;
+    }
     if (!version) {
       var spoken = lines[id] && "speechSynthesis" in window &&
         speechSynthesis.getVoices().some(function (v) { return /^ro/i.test(v.lang); }) &&
@@ -149,8 +154,8 @@ window.Joaca = (function () {
   screen.id = "game";
   screen.hidden = true;
   screen.innerHTML = '<div class="game-bar">' +
-    '<button id="back" class="round-btn" type="button" aria-label="Înapoi la meniu">' +
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9"/></svg></button>' +
+    '<button id="back" class="exit-btn" type="button" data-sunet>' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg>Ieși</button>' +
     '<h1 id="game-title"></h1><div id="progress" class="progress" role="img" aria-label=""></div></div>' +
     '<div class="game-ask"><button id="game-lio" class="game-lio" type="button" aria-label="Lio spune din nou"></button>' +
     '<p id="ask" class="ask" aria-live="polite"></p></div><div id="area" class="area" tabindex="-1"></div>';
@@ -588,6 +593,11 @@ window.Joaca = (function () {
     });
   }
 
+  Efecte.onMute(function (muted) {
+    if (muted) stopVoice();
+    else if (game && !locked) say(question);
+  });
+
   // Replicile comune (laude, încurajări, jocuri).
   var ready = Promise.all([json("assets/jocuri-replici.json"), json("assets/audio/jocuri/manifest.json")])
     .then(function (data) {
@@ -616,6 +626,10 @@ window.Joaca = (function () {
     $("game-lio").addEventListener("click", function () { if (!locked) say(question); });
     $("game-lio").appendChild(image("lio-arata"));
     if ($("sunete")) Efecte.soundButton($("sunete"));
+    // în joc, difuzorul apare doar cât sunetul e oprit, ca să se vadă de ce tace Lio
+    var mute = el("div", "sunet-joc");
+    screen.querySelector(".game-ask").appendChild(mute);
+    Efecte.soundButton(mute);
     greet(options.greeting);
     Iamlio.bindVoiceSwitch($("voice-switch"), function () { say(options.greeting); });
     window.addEventListener("hashchange", route);

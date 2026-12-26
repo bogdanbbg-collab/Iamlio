@@ -130,12 +130,15 @@ body.home {
   text-decoration: none;
   box-shadow: 0 3px 0 var(--paper-edge);
 }
+.site-nav .nav-acasa { flex: 0 0 48px; justify-content: center; padding: 0; font-size: 1.35rem; }
 .site-nav a[aria-current] { background: var(--teal); color: #fff; box-shadow: 0 3px 0 var(--teal-dark); }
 @media (max-width: 600px) {
   .site-header { flex-wrap: wrap; justify-content: center; gap: 8px; padding: 10px 12px; }
   .site-nav { width: 100%; margin: 0; }
-  .site-nav a { flex: 1; justify-content: center; padding: 0 4px; font-size: 1rem; }
+  .site-nav a { flex: 1 1 auto; justify-content: center; padding: 0 6px; font-size: 1rem; }
+  .site-nav .nav-acasa { font-size: 1.2rem; }
 }
+@media (max-width: 369px) { .site-nav a:not(.nav-acasa) > :is(img, span) { display: none; } } /* pe ecranele înguste rămân cuvintele */
 
 /* Prezentarea e scurtă, ca poveștile să se vadă din primul ecran, și pe telefon. */
 .hero {
@@ -291,7 +294,7 @@ body.home {
   border: 0;
   border-radius: 50%;
   background: rgba(255, 255, 255, .92);
-  color: #E0485F;
+  color: #C92A45;
   font: 700 1.6rem/1 var(--font);
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
@@ -354,8 +357,9 @@ body.home {
   border-color: var(--orange);
   color: #fff;
 }
-.chip-fav { color: #D63B55; }
-.chip-fav[aria-pressed="true"] { background: #E0485F; border-color: #E0485F; }
+.chip-fav { color: #B3203B; }
+.chip-fav[aria-pressed="true"] { background: #B3203B; border-color: #B3203B; color: #fff; }
+@media (max-width: 360px) { .segmented button { padding: 0 8px !important; font-size: .95rem !important; } }
 .segmented { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: #FFF1DD; }
 .segmented button { min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--orange-dark); }
 .results-count { margin: -6px 0 14px; color: var(--ink-soft); font-weight: 600; }
@@ -385,6 +389,8 @@ body.home {
   /* pe telefon, categoriile se derulează pe orizontală, ca să nu ocupe jumătate de ecran */
   .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
+  /* marginea din dreapta se stinge: se vede că mai sunt categorii */
+  .chips { padding-right: 52px; -webkit-mask: linear-gradient(90deg, #000 calc(100% - 56px), transparent); mask: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
   .chip { flex: 0 0 auto; }
 }
 
@@ -434,8 +440,16 @@ body.home {
 }
 
 /* Lista simplă a tuturor poveștilor (legături spre paginile lor), utilă și fără JavaScript. */
-.story-index { max-width: 1100px; margin: 0 auto; padding: 0 16px; text-align: center; font-size: .95rem; color: var(--ink-soft); }
-.story-index a { color: var(--teal-dark); }
+.story-index { max-width: 1100px; margin: 0 auto; padding: 0 16px 20px; background: #FFFAF0; }
+.story-index summary { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border-radius: 26px; background: #FFF1DD; color: var(--orange-dark); font-size: 1.1rem; font-weight: 700; cursor: pointer; list-style: none; }
+.story-index summary::-webkit-details-marker { display: none; }
+.story-index summary::after { content: ""; width: 10px; height: 10px; margin-top: -5px; border: solid currentColor; border-width: 0 3px 3px 0; transform: rotate(45deg); transition: transform .2s; }
+.story-index[open] summary::after { margin-top: 6px; transform: rotate(225deg); }
+.story-index summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.story-index h3 { margin: 16px 0 0; font-size: 1.1rem; }
+.story-index ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 0 20px; margin: 8px 0 0; padding: 0; list-style: none; }
+.story-index a { display: flex; align-items: center; min-height: 44px; border-bottom: 1px solid #F0E2C8; color: var(--teal-dark); font-weight: 600; text-decoration: none; }
+.story-index a:hover { text-decoration: underline; }
 
 .site-footer { text-align: center; color: var(--ink-soft); padding: 16px 16px 32px; }
 .site-footer a { color: inherit; }
@@ -443,6 +457,7 @@ body.home {
 .legal { max-width: 720px; margin: 0 auto; padding: 8px 16px 32px; font-size: 1.1rem; line-height: 1.55; }
 .legal h1 { font-size: clamp(2rem, 5vw, 2.6rem); color: var(--orange); margin: 0 0 8px; }
 .legal h2 { font-size: 1.35rem; margin: 28px 0 6px; }
+.legal a:not(.pill) { color: var(--teal-dark); }
 .legal .lead { font-size: 1.2rem; }
 .legal ul { padding-left: 1.2em; }
 .legal li { margin: 4px 0; }
@@ -450,7 +465,9 @@ body.home {
 @media (max-width: 600px) {
   .hero { gap: 14px; }
   .bubble { padding: 12px 16px; }
-  .library h2 { font-size: 1.5rem; }
+  .library h2 { font-size: clamp(1.2rem, 6vw, 1.5rem); white-space: nowrap; }
+  .library-head { gap: 8px; }
+  .filters-toggle { padding: 0 clamp(12px, 4.4vw, 18px); }
   .library-head { margin-bottom: 12px; }
 }
 
@@ -480,16 +497,39 @@ body.reader {
   gap: 10px;
   padding: 10px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
   padding-top: max(10px, env(safe-area-inset-top));
+  position: relative;
+  z-index: 20; /* foaia care se întoarce trece pe sub butoane, nu peste ele */
 }
+/* „← Ieși”: același buton ca în jocuri și lecții (joaca.css) */
+.reader-bar .exit-btn {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 18px 0 12px;
+  border-radius: 99px;
+  background: linear-gradient(#D9601C, #B94A0B);
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .35), 0 3px 0 #7E3005;
+}
+.reader-bar .exit-btn:active { transform: translateY(2px); }
+.reader-bar .exit-btn svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
 
 .reader-heading { flex: 1; min-width: 0; text-align: center; }
 .reader-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   margin: 0;
+  padding-bottom: 3px; /* loc pentru codițele de la „ț” și „ș” */
   font-size: clamp(1.05rem, 2.5vw + .4rem, 1.6rem);
   line-height: 1.15;
-  white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
+  text-wrap: balance;
 }
 .reader-reads { margin: 0; font-size: .9rem; color: var(--gold); font-weight: 600; line-height: 1.2; }
 .reader-reads::before { content: "★ "; }
@@ -517,6 +557,7 @@ body.reader {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.icon-btn .gear { width: 30px; height: 30px; fill: currentColor; stroke: none; }
 .icon-btn:hover, .nav-btn:hover { background: rgba(255, 255, 255, .24); }
 .icon-btn[aria-pressed="true"] { background: var(--teal); }
 .nav-btn:disabled { opacity: .3; cursor: default; }
@@ -524,7 +565,9 @@ body.reader {
 .icon-btn:active, .nav-btn:active:not(:disabled) { scale: .9; }
 .reader-controls .nav-btn { width: 64px; height: 64px; }
 .reader-controls .nav-btn svg { width: 32px; height: 32px; }
-
+/* o atingere pe imagine nu dă pagina, dar arată unde se apasă */
+.nav-btn.is-nudged { animation: nudge .7s ease; }
+@keyframes nudge { 25%, 75% { background: var(--orange); translate: 8px 0; } 50% { translate: 0 0; } }
 
 .stage {
   flex: 1;
@@ -533,28 +576,33 @@ body.reader {
   align-items: center;
   justify-content: center;
   padding: 4px max(16px, env(safe-area-inset-right)) 4px max(16px, env(safe-area-inset-left));
-  perspective: 2400px;
 }
 
+/* Imaginile poveștilor sunt 3:2 și se văd întregi pe orice ecran; restul cărții se așază în jurul lor.
+   Pe verticală, imaginea stă sus și textul ia tot ce rămâne. Pe orizontală, cartea e exact cât imaginea de înaltă. */
+.stage-size { flex: 1; align-self: stretch; min-width: 0; display: grid; place-items: center; container: stage / size; --art-row: .62; perspective: max(2600px, 300vw); }
 .book {
   position: relative;
   width: 100%;
   max-width: 1100px;
   height: 100%;
-  max-height: 1000px;
+  max-height: 1100px;
   container: book / size;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
   outline: none;
 }
+@container stage (min-aspect-ratio: 5/4) {
+  .book { width: min(100cqw, 1240px, 100cqh * 1.5 / var(--art-row)); max-width: none; height: auto; max-height: none; aspect-ratio: 1.5 / var(--art-row); }
+}
+@media (min-width: 900px) and (min-height: 521px) { .stage-size { --art-row: .66; } }
 
 .sheet {
   position: absolute;
   inset: 0;
   transform-origin: left center;
   transform-style: preserve-3d;
-  transition: transform 1.3s cubic-bezier(.3, .1, .2, 1);
   visibility: hidden;
 }
 .sheet.is-next { visibility: visible; z-index: 2; }
@@ -589,7 +637,13 @@ body.reader {
 
 .face-back {
   transform: rotateY(180deg);
-  background: linear-gradient(to left, var(--paper-edge), var(--paper) 40%);
+  /* dosul foii: hârtie cu steluțe, umbră spre cotor și Lio în mijloc */
+  background:
+    linear-gradient(to left, rgba(120, 72, 20, .3), rgba(120, 72, 20, 0) 22%),
+    url("../img/lume/lio-cap.webp") center / min(34%, 220px) auto no-repeat,
+    radial-gradient(circle at center, #FFE7A3 0, #FFE7A3 min(21%, 130px), transparent calc(min(21%, 130px) + 1px)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='%23F0C98A' fill-opacity='.55'%3E%3Cpath d='M24 12l3.5 8 8.5.8-6.4 5.7 1.9 8.5-7.5-4.5-7.5 4.5 1.9-8.5L12 20.8l8.5-.8z'/%3E%3Cpath d='M72 60l3.5 8 8.5.8-6.4 5.7 1.9 8.5-7.5-4.5-7.5 4.5 1.9-8.5L60 68.8l8.5-.8z'/%3E%3Ccircle cx='72' cy='22' r='3'/%3E%3Ccircle cx='24' cy='72' r='3'/%3E%3C/g%3E%3C/svg%3E"),
+    #FFF1DD;
 }
 
 .shade {
@@ -597,19 +651,23 @@ body.reader {
   inset: 0;
   background: linear-gradient(to left, rgba(0, 0, 0, .28), transparent 70%);
   opacity: 0;
-  transition: opacity 1.3s ease;
+  transition: opacity .5s ease;
   pointer-events: none;
 }
 .is-turning .shade { opacity: 1; }
 
-/* Pagina „pe verticală”: imagine sus, text jos. */
+/* Pagina „pe verticală”: imagine sus, text jos. --art (pus de reader.js) lasă puțin loc textelor foarte lungi. */
 .sheet-art {
-  flex: 1 1 auto;
-  min-height: 34%;
+  flex: 0 0 auto;
+  align-self: center;
+  width: calc(min(100cqw, 90cqh) * var(--art, 1));
+  aspect-ratio: 3 / 2;
   margin: 0;
   background: var(--paper-edge);
 }
-.sheet-art img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.sheet[style*="--art"] .sheet-art { margin-top: 10px; border-radius: 14px; }
+/* un pixel în plus: altfel, la mărimi cu virgulă, rămâne o dungă deschisă la margine */
+.sheet-art img { width: calc(100% + 1px); max-width: none; height: calc(100% + 1px); object-fit: cover; pointer-events: none; }
 
 /* Animația paginii: camera se mișcă încet peste imaginea paginii curente (câmpul "animation" din poveste). */
 .sheet-art { position: relative; overflow: hidden; }
@@ -620,12 +678,13 @@ body.reader {
 .is-current .cam-pan-right img { animation: cam-pan-right 20s ease-in-out infinite alternate; }
 .is-current .cam-pan-up img { animation: cam-pan-up 20s ease-in-out infinite alternate; }
 .is-current .cam-pan-down img { animation: cam-pan-down 20s ease-in-out infinite alternate; }
-@keyframes cam-zoom-in { from { transform: scale(1); } to { transform: scale(1.12); } }
-@keyframes cam-zoom-out { from { transform: scale(1.12); } to { transform: scale(1); } }
-@keyframes cam-pan-left { from { transform: scale(1.12) translateX(4%); } to { transform: scale(1.12) translateX(-4%); } }
-@keyframes cam-pan-right { from { transform: scale(1.12) translateX(-4%); } to { transform: scale(1.12) translateX(4%); } }
-@keyframes cam-pan-up { from { transform: scale(1.12) translateY(4%); } to { transform: scale(1.12) translateY(-4%); } }
-@keyframes cam-pan-down { from { transform: scale(1.12) translateY(-4%); } to { transform: scale(1.12) translateY(4%); } }
+/* mișcare mică (cel mult 5%), ca marginile imaginii, unde stau adesea personaje, să nu iasă din cadru */
+@keyframes cam-zoom-in { from { transform: scale(1); } to { transform: scale(1.05); } }
+@keyframes cam-zoom-out { from { transform: scale(1.05); } to { transform: scale(1); } }
+@keyframes cam-pan-left { from { transform: scale(1.05) translateX(2%); } to { transform: scale(1.05) translateX(-2%); } }
+@keyframes cam-pan-right { from { transform: scale(1.05) translateX(-2%); } to { transform: scale(1.05) translateX(2%); } }
+@keyframes cam-pan-up { from { transform: scale(1.05) translateY(2%); } to { transform: scale(1.05) translateY(-2%); } }
+@keyframes cam-pan-down { from { transform: scale(1.05) translateY(-2%); } to { transform: scale(1.05) translateY(2%); } }
 
 /* Efectele: bucățele mici desenate peste imagine, doar pe pagina curentă. */
 .fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
@@ -712,75 +771,116 @@ body.reader {
 @keyframes fx-flicker { 0%, 100% { opacity: .75; } 30% { opacity: 1; } 55% { opacity: .82; } 80% { opacity: .95; } }
 
 .sheet-text {
-  position: relative;
-  flex: 0 1 auto;
-  max-height: 66%;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   overflow-y: auto;
-  padding: 3cqh 5cqw 4cqh 7cqw;
-  font-size: clamp(1.2rem, min(4.6cqw, 3.4cqh), 2.3rem);
+  padding: 10px 5cqw 30px 6.5cqw;
+  font-size: clamp(1.05rem, min(6cqw, 3.6cqh), 2.2rem);
   font-weight: 500;
-  line-height: 1.45;
+  line-height: 1.4;
 }
 .sheet-text p { margin: 0; }
+.sheet-text .page-text { margin: auto 0; white-space: pre-line; } /* la mijloc când e loc; derulabil de sus când nu e */
 
 .page-num {
   position: absolute;
-  right: 14px;
-  bottom: 4px;
-  font-size: .9rem;
+  right: 0;
+  bottom: 5px;
+  left: 0;
+  font-size: .95rem;
+  line-height: 20px;
+  text-align: center;
   font-weight: 700;
   color: var(--orange);
+  pointer-events: none;
 }
 
-.cover-text { text-align: center; }
-.cover-text h2 { margin: 0; font-size: 1.6em; line-height: 1.1; color: var(--orange); }
-.cover-reads { margin: 4px 0 0 !important; font-size: .7em; font-weight: 700; color: var(--teal-dark); }
+.cover-text { padding-bottom: 12px; text-align: center; }
+.cover-text::before, .cover-text::after { content: ""; margin: auto; } /* la mijloc, dar derulabil de sus */
+.cover-text h2 { margin: 0; font-size: 1.6em; line-height: 1.1; color: var(--orange); text-wrap: balance; }
+.cover-reads { margin: 4px 0 0 !important; font-size: max(.7em, 14px); font-weight: 700; color: var(--teal-dark); }
 .cover-reads:empty { display: none; }
-.cover-hint { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; margin: 6px 0 0 !important; font-size: .7em; }
+.cover-hint { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; margin: 6px 0 0 !important; font-size: max(.7em, 14px); }
 .cover-hint .hint { padding: 2px 12px; border-radius: 999px; background: #FFF1DD; color: var(--orange-dark); font-weight: 700; }
+.has-resume .lio-bubble, .has-resume .cover-hint, .has-resume .cover-reads { display: none; }
+/* contorul apare o singură dată: pe copertă la telefoane, în bara de sus pe ecrane mari */
+@media (min-width: 700px) { .cover-reads { display: none; } }
+@media (max-width: 699px) { .reader-reads { display: none; } }
 
+/* Finalul: toate mărimile sunt în em, ca pagina să se poată micșora întreagă (fitSheet din reader.js). */
 .sheet-end {
   flex: 1;
-  min-height: 0; /* ca Lio să se poată micșora în loc să împingă butoanele afară */
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 1.5cqh;
-  padding: 4cqh 5cqw;
+  gap: .6em;
+  padding: 14px 5cqw;
+  font-size: clamp(1.05rem, min(4.5cqw, 2.7cqh), 1.7rem);
   text-align: center;
   background: radial-gradient(circle at 50% 30%, #FFF1DD, var(--paper) 70%);
 }
-/* Lio se micșorează singur când pagina de final are mai multe rânduri (păreri, încă o poveste de seară) */
-.end-lio { flex: 0 1 34cqh; width: auto; height: 34cqh; min-height: 64px; max-height: 260px; object-fit: contain; }
-.sheet-end h2 { margin: 0; font-size: clamp(1.8rem, min(8cqw, 9cqh), 3.4rem); color: var(--orange); line-height: 1; }
-.moral { margin: 0; max-width: 34em; font-size: clamp(1.05rem, min(4cqw, 4.4cqh), 1.7rem); line-height: 1.35; }
-.end-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 1cqh; }
+.sheet-end > :first-child { margin-top: auto; }
+.sheet-end > :last-child { margin-bottom: auto; }
+.end-lio { flex: 0 0 auto; width: auto; height: 24cqh; }
+.sheet-end h2 { margin: 0; font-size: 1.9em; color: var(--orange); line-height: 1; }
+.moral { margin: 0; text-wrap: pretty; max-width: 32em; line-height: 1.3; font-weight: 600; }
+.sheet-end .pill { min-height: max(2.5em, 44px); padding: 0 1.2em; font-size: 1em; }
+.end-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+/* Telefon foarte mic (320×568): marginile paginii se strâng, ca litera să rămână mare. */
+@container book (max-height: 470px) and (max-aspect-ratio: 5/4) {
+  .sheet-text { padding: 7px 4cqw 22px 5cqw; line-height: 1.32; }
+  .cover-text { padding-bottom: 7px; }
+  .page-num { bottom: 2px; font-size: .85rem; line-height: 18px; }
+}
+
+/* Final pe telefoane: Lio stă lângă „Sfârșit”, fețele lângă întrebare, ca să încapă toate butoanele. */
+@container book (max-height: 560px) {
+  .sheet-end { display: grid; grid-template-columns: auto auto; justify-content: center; align-content: safe center; gap: .5em 12px; }
+  .sheet-end > * { grid-column: 1 / -1; }
+  .sheet-end > .end-lio { grid-column: 1; height: 4.2em; margin: 0; justify-self: end; }
+  .sheet-end > h2 { grid-column: 2; align-self: center; justify-self: start; }
+  .sheet-end > :last-child { margin: 0; }
+  .sheet-end .feedback { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 4px 10px; }
+  .end-actions { gap: 8px; }
+}
+@container book (max-height: 470px) and (max-aspect-ratio: 5/4) {
+  .sheet-end { padding: 8px 4cqw; gap: .35em 10px; }
+  .sheet-end > .end-lio { height: 3.5em; }
+  .sheet-end .feedback { gap: 2px 10px; }
+  .end-actions { gap: 7px; }
+}
 
 /* Pagina „pe orizontală” (tabletă culcată, calculator, telefon culcat): imagine stânga, text dreapta. */
 @container book (min-aspect-ratio: 5/4) {
   .face-front { flex-direction: row; }
-  .sheet-art { flex: 0 0 58%; min-height: 0; }
-  .sheet-text {
-    flex: 1;
-    max-height: none;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 4cqh 3.5cqw;
-    font-size: clamp(1rem, min(2.5cqw, 4.6cqh), 2rem);
-  }
+  .sheet-art, .sheet[style*="--art"] .sheet-art { width: calc(100% * var(--art-row) - (1 - var(--art, 1)) * 20%); height: 100%; aspect-ratio: auto; margin: 0; border-radius: 0; }
+  .sheet-text { padding: 3cqh 2.5cqw 30px 2.8cqw; font-size: clamp(1.05rem, min(2.4cqw, 5.5cqh), 1.75rem); }
+  .cover-text { padding-bottom: 3cqh; }
+  .page-num { left: calc(100% * var(--art-row)); }
   .sheet-end {
     display: grid;
-    grid-template-columns: auto minmax(0, 32em);
+    grid-template-columns: 26cqw minmax(0, 32em);
+    grid-template-rows: 1fr auto auto auto auto 1fr;
     justify-content: center;
-    align-content: center;
+    align-content: stretch;
     justify-items: start;
-    gap: 2cqh 5cqw;
+    gap: .55em 4cqw;
+    padding: 12px 3cqw;
     text-align: left;
+    font-size: clamp(1.05rem, min(2.2cqw, 4.6cqh), 1.6rem);
   }
-  .end-lio { grid-row: 1 / span 6; height: 52cqh; align-self: center; }
-  .end-actions { justify-content: flex-start; }
+  .sheet-end > * { grid-column: 2; }
+  .sheet-end > .end-lio { grid-column: 1; grid-row: 1 / 5; justify-self: center; align-self: end; height: 52cqh; margin: 0; }
+  .sheet-end > .feedback { grid-column: 1; grid-row: 5; justify-self: center; align-self: start; flex-direction: column; }
+  .sheet-end > h2 { grid-row: 2; justify-self: start; }
+  .sheet-end > .moral { grid-row: 3; }
+  .sheet-end > .end-outro { grid-row: 4; }
+  .sheet-end > .end-actions { grid-row: 5; align-self: start; justify-content: flex-start; margin: 0; }
 }
 
 .reader-controls {
@@ -807,7 +907,7 @@ body.reader {
 .play-btn:active { transform: translateY(3px); }
 /* când browserul n-a lăsat vocea să pornească singură: un inel și un îndemn, fără animație */
 .play-btn.needs-tap { box-shadow: 0 6px 0 var(--orange-dark), 0 0 0 6px #FFE7A3, 0 10px 24px rgba(0, 0, 0, .3); }
-.reader-controls { position: relative; }
+.reader-controls { position: relative; z-index: 20; }
 .tap-hint {
   position: absolute;
   bottom: calc(100% + 4px);
@@ -913,17 +1013,19 @@ body.reader {
 /* ---------- Reluarea poveștii ---------- */
 
 .resume {
-  margin: 10px auto 0;
-  padding: 10px 14px;
+  width: 100%;
   max-width: 26em;
+  margin: .5em auto 0;
+  padding: 10px 12px;
   border-radius: 16px;
   background: #FFF1DD;
-  font-size: .75em;
+  font-size: max(.8em, 15px);
+  line-height: 1.25;
 }
 .resume[hidden] { display: none; }
-.resume-text { margin: 0 0 8px !important; font-weight: 700; color: var(--orange-dark); }
+.resume-says { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 8px !important; font-weight: 700; color: var(--orange-dark); text-align: left; }
 .resume-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.resume .pill { min-height: 48px; font-size: 1rem; padding: 0 18px; }
+.resume .pill { flex: 1 1 auto; min-height: 48px; font-size: 1.05rem; padding: 0 12px; white-space: nowrap; }
 
 /* ---------- Panoul de setări ---------- */
 
@@ -939,11 +1041,15 @@ body.reader {
 .settings[hidden] { display: none; }
 .settings-panel {
   width: min(100%, 520px);
-  max-height: 90dvh;
+  max-height: 94dvh;
   overflow-y: auto;
-  padding: 18px 20px max(20px, env(safe-area-inset-bottom));
+  padding: 0 20px max(12px, env(safe-area-inset-bottom));
   border-radius: 24px 24px 0 0;
-  background: var(--paper);
+  /* dacă panoul se derulează, o umbră jos arată că mai e ceva dedesubt (dispare la capăt) */
+  background:
+    linear-gradient(transparent, var(--paper) 70%) bottom / 100% 56px no-repeat local,
+    linear-gradient(transparent, rgba(120, 72, 20, .38)) bottom / 100% 26px no-repeat scroll,
+    var(--paper);
   color: var(--ink);
   box-shadow: 0 -10px 40px rgba(0, 0, 0, .3);
   animation: slide-up .25s ease;
@@ -954,21 +1060,32 @@ body.reader {
 }
 @keyframes slide-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 
-.settings-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.settings-head {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 0 -20px; padding: 10px 20px 8px; background: var(--paper);
+}
 .settings-head h2 { margin: 0; font-size: 1.4rem; color: var(--orange); }
 .settings-head .icon-btn { background: #F3E6CF; color: var(--ink); }
 
 .setting {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 14px 0;
+  gap: 6px;
+  padding: 9px 0;
   border-top: 1px solid #F0E3CC;
 }
 .setting-label { font-weight: 700; font-size: 1.05rem; }
 .setting small { display: block; color: var(--ink-soft); font-size: .9rem; }
 .setting-hint { margin: 0; color: var(--ink-soft); line-height: 1.45; }
-.setting .pill { align-self: flex-start; }
+.setting-actions { flex-flow: row wrap; gap: 10px; padding: 12px 0 6px; }
+.setting-actions .setting-hint { flex: 1 1 100%; }
+.setting-actions .pill { flex: 1 1 auto; padding: 0 16px; }
+.setting-actions .pill[hidden] { display: none; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .settings-panel { width: min(100% - 24px, 760px); display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  .settings-head, .setting-actions { grid-column: 1 / -1; }
+}
 
 .setting-toggle { flex-direction: row; align-items: center; justify-content: space-between; cursor: pointer; }
 .setting-toggle input {
@@ -1011,7 +1128,7 @@ body.reader {
 }
 .speed-switch button {
   min-width: 56px;
-  min-height: 40px;
+  min-height: 44px;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -1033,12 +1150,12 @@ body.reader {
   border-radius: 18px;
   background: #FFF1DD;
   text-align: left;
-  font-size: .72em;
-  line-height: 1.35;
+  font-size: max(.72em, 14px);
+  line-height: 1.3;
   color: var(--ink);
 }
 .lio-bubble-face { width: 48px; height: 48px; flex: 0 0 auto; border-radius: 50%; background: var(--gold); }
-.end-outro { margin: 0; max-width: 32em; color: var(--ink-soft); font-size: clamp(1rem, min(3.4cqw, 3.8cqh), 1.4rem); }
+.end-outro { margin: 0; max-width: 34em; color: var(--ink-soft); font-size: .92em; line-height: 1.3; }
 .pill-quiz { background: #8E6CD9; box-shadow: 0 4px 0 #6C4FB8; }
 .pill-night { background: #2E3A6E; box-shadow: 0 4px 0 #1C2550; }
 /* „Ți-a plăcut povestea?” de pe pagina de final */
@@ -1046,9 +1163,10 @@ body.reader {
 .feedback-question, .feedback-thanks { margin: 0; font-weight: 700; color: var(--ink-soft); }
 .feedback-row { display: flex; gap: 10px; }
 .feedback-btn {
-  width: 52px; height: 52px; border: 0; border-radius: 50%; background: #fff; font-size: 1.7rem; line-height: 1;
+  width: 2.8em; height: 2.8em; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; font: inherit; line-height: 1;
   cursor: pointer; box-shadow: 0 3px 10px rgba(43, 45, 66, .12);
 }
+.feedback-btn .ico { font-size: 1.7em; }
 .feedback-btn:hover, .feedback-btn:focus-visible { transform: scale(1.08); }
 .bedtime .feedback-btn { background: #F6ECDB; }
 .pill-night[hidden] { display: none; }
@@ -1069,8 +1187,9 @@ body.reader {
   position: relative;
   width: min(100%, 640px);
   max-height: calc(100dvh - 32px);
-  overflow-y: auto;
-  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 20px 18px;
   border-radius: 28px;
   background: var(--paper);
   color: var(--ink);
@@ -1081,8 +1200,8 @@ body.reader {
 .quiz-head { display: flex; align-items: center; justify-content: space-between; }
 .quiz-progress { font-weight: 700; color: var(--ink-soft); }
 .quiz-close { background: #F3E6CF; color: var(--ink); font-size: 1.2rem; }
-.quiz-lio { width: auto; height: 130px; margin: 0 auto; }
-.is-solved .quiz-lio { height: 140px; }
+.quiz-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; margin: 0 -8px; padding: 4px 8px; }
+.quiz-lio { display: block; width: auto; height: clamp(76px, 17dvh, 140px); margin: 0 auto; }
 .quiz-question { margin: 6px 0 14px; font-size: clamp(1.25rem, 3vw + .6rem, 1.8rem); font-weight: 700; line-height: 1.25; }
 .quiz-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 10px; }
 .quiz-option {
@@ -1108,6 +1227,26 @@ body.reader {
 .quiz-feedback { min-height: 1.4em; margin: 12px 0 0; font-weight: 700; color: var(--orange-dark); font-size: 1.1rem; }
 .quiz-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
 .quiz-actions .pill[hidden] { display: none; }
+.quiz-again .ico { margin: 0; }
+.quiz-again-text { margin-left: .4em; }
+@media (max-width: 480px), (max-height: 520px) {
+  .quiz { padding: 8px; }
+  .quiz-panel { max-height: calc(100dvh - 16px); padding: 10px 14px 14px; border-radius: 24px; }
+  .quiz-question { margin: 4px 0 10px; font-size: 1.25rem; }
+  .quiz-options { grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 8px; }
+  .quiz-option { padding: 8px 6px; border-radius: 18px; font-size: 1.05rem; }
+  .quiz-emoji { font-size: 2.7rem; }
+  .quiz-feedback { margin-top: 8px; font-size: 1.05rem; line-height: 1.3; }
+  .quiz-actions { flex-wrap: nowrap; margin-top: 8px; }
+  .quiz-actions .pill { padding: 0 18px; font-size: 1.1rem; }
+  /* după răspunsul bun contează „Următoarea”; „Ascultă din nou” rămâne ca difuzor */
+  .is-solved .quiz-again-text { display: none; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .quiz-panel { width: min(100%, 760px); }
+  .quiz-body { display: grid; grid-template-columns: 2fr 3fr; align-items: center; gap: 16px; }
+  .quiz-lio { height: 100px; }
+}
 .bedtime .quiz-panel { background: #F1E6D2; }
 
 /* ---------- Povești personalizate: previzualizare până la aprobare ---------- */
@@ -1148,14 +1287,34 @@ body.reader.bedtime {
 /* Telefoane mici */
 @media (max-width: 420px) {
   .reader-bar { gap: 6px; padding-left: 10px; padding-right: 10px; }
-  .icon-btn { width: 44px; height: 44px; }
+  .reader-bar .exit-btn { min-height: 46px; gap: 4px; padding: 0 13px 0 9px; font-size: 1.15rem; }
+  .reader-bar .exit-btn svg { width: 22px; }
+  .reader-bar .fav-btn, .icon-btn { width: 44px; height: 44px; }
   .stage { padding-left: 10px; padding-right: 10px; }
 }
+@media (max-width: 350px) {
+  .reader-title { -webkit-line-clamp: 3; font-size: .85rem; line-height: 1.1; }
+  .resume { padding: 10px 8px; }
+  .resume-actions { gap: 6px; }
+  .resume .pill { padding: 0 6px; font-size: 1rem; }
+  .setting { padding: 7px 0; }
+  .setting-actions { gap: 8px; }
+  .setting-actions .pill { padding: 0 8px; font-size: 1.02rem; }
+}
+/* Telefoane scunde (iPhone cu barele browserului): comenzile se strâng, cartea primește locul. */
+@media (orientation: portrait) and (max-height: 720px) {
+  .reader-bar { padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: 5px; }
+  .reader-controls { padding-top: 6px; }
+  .play-btn { width: 68px; height: 68px; }
+  .reader-controls .nav-btn { width: 58px; height: 58px; }
+  .dots { padding-top: 10px; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+  .dot { height: 5px; }
+}
 
-/* Ecrane late (tabletă culcată, calculator): săgețile stau lângă carte. */
-@media (min-width: 900px) and (min-height: 521px) {
-  .stage { padding-left: 96px; padding-right: 96px; }
-  .reader-controls .nav-btn { position: fixed; top: 50%; width: 64px; height: 64px; transform: translateY(-50%); }
+/* Ecrane late (calculator): săgețile stau lângă carte. Pe tablete rămân jos, lângă Lio, ca imaginea să fie mare. */
+@media (min-width: 1300px) and (min-height: 521px) {
+  .stage { padding-left: 100px; padding-right: 100px; }
+  .reader-controls .nav-btn { position: fixed; top: 50%; width: 68px; height: 68px; transform: translateY(-50%); }
   .nav-prev { left: max(20px, env(safe-area-inset-left)); }
   .nav-next { right: max(20px, env(safe-area-inset-right)); }
 }
@@ -1166,6 +1325,8 @@ body.reader.bedtime {
   .icon-btn { width: 44px; height: 44px; }
   .icon-btn svg { width: 24px; height: 24px; }
   .reader-title { font-size: 1.05rem; }
+  .reader-bar .exit-btn { min-height: 44px; }
+  .reader-bar .fav-btn { width: 44px; height: 44px; }
   .reader-heading { display: flex; justify-content: center; align-items: baseline; gap: 10px; }
   .stage { padding: 2px 76px max(8px, env(safe-area-inset-bottom)); }
   .reader-controls { display: contents; }
@@ -1182,7 +1343,8 @@ body.reader.bedtime {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sheet, .shade { transition-duration: .01s; }
+  .shade { transition-duration: .01s; }
+  .nav-btn.is-nudged { animation: none; background: var(--orange); }
   .icon-btn:active, .nav-btn:active:not(:disabled) { scale: none; }
   .hero-lio, .hero-lio.is-jumping, .play-btn.is-playing, .play-lio img, .end-lio, .is-solved .quiz-lio, .dot, .settings-panel, .seg, .quiz-panel,
   .quiz-option.is-right, .quiz-option.is-wrong, .fav-btn.pop,

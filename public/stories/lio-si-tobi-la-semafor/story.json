@@ -95,7 +95,7 @@
       }
     },
     {
-      "text": "La colțul străzii, Bunicul s-a oprit la marginea trotuarului. Lângă ei, pe un stâlp, stătea un semafor pentru mașini. — Uite, un robot cu trei ochi! a strigat Tobi. — Ăsta e semaforul, a râs Bunicul. E pentru mașini: roșu înseamnă stai, galben înseamnă atenție, iar verde înseamnă pornește.",
+      "text": "La colțul străzii, Bunicul s-a oprit la marginea trotuarului. Lângă ei, pe un stâlp, stătea un semafor pentru mașini. — Uite, un robot cu trei ochi! a strigat Tobi. — Acesta e semaforul, a râs Bunicul. E pentru mașini: roșu înseamnă stai, galben înseamnă atenție, iar verde înseamnă pornește.",
       "narration": [
         {
           "text": "La colțul străzii, Bunicul s-a oprit la marginea trotuarului.",
@@ -115,7 +115,7 @@
           "mood": "calm"
         },
         {
-          "text": "— Ăsta e semaforul,",
+          "text": "— Acesta e semaforul,",
           "mood": "vesel",
           "speaker": "Bunicul Urs"
         },
@@ -269,7 +269,7 @@
       "imageVariant": 2
     },
     {
-      "text": "Au traversat pe dungi, de mână, fără să alerge. Tobi a vrut să sară de pe o dungă albă pe alta, ca pe clapele unui pian: pa, pa, pam! — Pe trecere mergem liniștit, i-a amintit Bunicul. Joaca o facem în parc. Și au ajuns cu bine pe trotuarul de partea cealaltă.",
+      "text": "Au traversat pe dungi, de mână, fără să alerge. Tobi a vrut să sară de pe o dungă albă pe alta, ca pe clapele unui pian: pa, pa, pam! — Pe trecere mergem liniștit, i-a amintit Bunicul. Ne jucăm în parc. Și au ajuns cu bine pe trotuarul de partea cealaltă.",
       "narration": [
         {
           "text": "Au traversat pe dungi, de mână, fără să alerge.",
@@ -294,7 +294,7 @@
           "mood": "calm"
         },
         {
-          "text": "Joaca o facem în parc.",
+          "text": "Ne jucăm în parc.",
           "mood": "calm",
           "speaker": "Bunicul Urs"
         },
@@ -440,8 +440,8 @@
       "pagina 8: Tobi încremenește cu o lăbuță în aer și cu limba scoasă, iar Lio râde atât de tare, încât pierde"
     ],
     "emotie": "Nerăbdarea lui Tobi e pe înțelesul copiilor; nimeni nu-l ceartă, Bunicul îl ține blând de lăbuță. Lio crește pe parcurs: explică trecerea de pietoni (4), îl oprește pe Tobi la minge (7) și spune singur regulile (9), iar Bunicul e mândru de el. Final cald, la apus.",
-    "siguranta": "Toate regulile sunt corecte pentru copiii din România: copiii traversează doar cu un adult, de mână; pe trecerea de pietoni; la omulețul verde; după ce se uită la stânga, la dreapta și iar la stânga (în România mașinile vin întâi din stânga); fără să alerge. Lângă stradă, mingea o ia adultul (7). Jocul „Semaforul” e în mijlocul poienii, departe de stradă, iar pe verde se țopăie (8). În imagini, la marginea trotuarului, copiii îl țin pe adult de lăbuță, iar la final regulile sunt spuse pe trotuar, nu în timpul traversării (9). Nimeni nu traversează pe roșu și nimic nu e periculos sau înfricoșător.",
-    "imagini": "Lio, cățelușul Tobi și Bunicul Urs, un urs bătrân și blând (fără oameni), „exactly one lion cub, Lio”, cel mult trei personaje pe imagine. Fără mașini în imagini (ca să nu apară șoferi), fără inscripții (căsuțe „with no signs”), fără numere, fără oglinzi, fără guri de aproape. Semaforul pentru pietoni e descris doar prin culoarea luminii. Fiecare prompt arată momentul paginii, iar personajele stau pe trotuar, în spatele bordurii, cât e roșu. Voi privi fiecare imagine după publicare și o refac pe cea care nu se potrivește. Verificarea imaginilor a respins coperta, pagina 2, pagina 3, pagina 4, pagina 5, pagina 6, pagina 9 (personajele stăteau pe stradă, pe roșu, în loc de trotuar; copiii nu țineau adultul de lăbuță; Tobi lipsea pe pagina 9); le-am cerut din nou, cu trotuarul în prim-plan și strada în spate. A doua verificare a respins pagina 2, pagina 3, pagina 4, pagina 5, pagina 9 (tot pe stradă la roșu, Tobi lipsă sau contopit, două lumini aprinse); a treia și ultima încercare: personajele văzute din spate, pe trotuar, cu bordura în fața lor. După verificare, am refăcut coperta și paginile 2, 3, 4, 5, 6 și 9, de cele mai multe ori pentru că generatorul îi punea pe stradă în loc de trotuar. După trei încercări: coperta și paginile 2, 5, 6 sunt corecte; pe pagina 3 (a doua variantă) Bunicul și Lio așteaptă pe trotuar, la roșu, dar Tobi lipsește din imagine; pe pagina 9 Lio și Bunicul așteaptă pe colțul trotuarului, dar Tobi lipsește și Bunicul pare mai tânăr. Ulterior am refăcut coperta și paginile 6 și 8: Bunicul îi ține acum de lăbuță pe trecere, iar Tobi stă ca o statuie cu limba scoasă. Pagina 4 contrazice încă lecția: cei trei stau pe dungile trecerii, cu omulețul roșu aprins. De aceea povestea rămâne ascunsă (verified: false) până la o imagine corectă pentru pagina 4.",
+    "siguranta": "Toate regulile sunt corecte pentru copiii din România: copiii traversează doar cu un adult, de mână; pe trecerea de pietoni; la omulețul verde; după ce se uită la stânga, la dreapta și iar la stânga (în România mașinile vin întâi din stânga); fără să alerge. Lângă stradă, mingea o ia adultul (7). Jocul „Semaforul” e în mijlocul poienii, departe de stradă, iar pe verde se țopăie (8). În imagini, la marginea trotuarului, copiii îl țin pe adult de lăbuță; traversează la omulețul verde, pe zebră, de la un trotuar la altul (6), iar la final regulile sunt spuse pe trotuar, nu în timpul traversării (9). Nimeni nu traversează pe roșu și nimic nu e periculos sau înfricoșător.",
+    "imagini": "Lio, cățelușul Tobi și Bunicul Urs, un urs bătrân și blând (fără oameni), „exactly one lion cub, Lio”, cel mult trei personaje pe imagine. Fără mașini în imagini (ca să nu apară șoferi), fără inscripții (căsuțe „with no signs”), fără numere, fără oglinzi, fără guri de aproape. Semaforul pentru pietoni e descris doar prin culoarea luminii. Fiecare prompt arată momentul paginii, iar personajele stau pe trotuar, în spatele bordurii, cât e roșu. Voi privi fiecare imagine după publicare și o refac pe cea care nu se potrivește. Verificarea imaginilor a respins coperta, pagina 2, pagina 3, pagina 4, pagina 5, pagina 6, pagina 9 (personajele stăteau pe stradă, pe roșu, în loc de trotuar; copiii nu țineau adultul de lăbuță; Tobi lipsea pe pagina 9); le-am cerut din nou, cu trotuarul în prim-plan și strada în spate. A doua verificare a respins pagina 2, pagina 3, pagina 4, pagina 5, pagina 9 (tot pe stradă la roșu, Tobi lipsă sau contopit, două lumini aprinse); a treia și ultima încercare: personajele văzute din spate, pe trotuar, cu bordura în fața lor. După verificare, am refăcut coperta și paginile 2, 3, 4, 5, 6 și 9, de cele mai multe ori pentru că generatorul îi punea pe stradă în loc de trotuar. Coperta și paginile 6 și 8 au fost refăcute încă o dată: Bunicul îi ține de lăbuță pe trecere, iar Tobi stă ca o statuie cu limba scoasă. Un verificator independent a găsit apoi greșeli (Tobi cu cinci lăbuțe, lumini verzi care nu erau semafoare, o zebră strâmbă), pe care le-am reparat prin retuș și colaj din desenele aceleiași povești. Tobi are acum cel mult patru lăbuțe pe fiecare pagină, iar semaforul pentru pietoni e o cutie cu un omuleț: verde pe copertă și pe paginile 5 și 6, roșu pe paginile 3, 4 și 9. Pe pagina 1, cei trei merg pe un trotuar din dale, mai înalt decât strada din stânga. Pe pagina 4, Lio ține o lăbuță la Bunicul și cu cealaltă arată spre dungi. Pe pagina 6, cei trei merg pe o zebră dreaptă, de pe un trotuar pe celălalt. Pe pagina 7, Lio îl ține pe Tobi de lăbuța ridicată, iar pe pagina 9 Bunicul îi ține de lăbuță pe amândoi, pe trotuar. Ce a rămas imperfect: pe pagina 3 Tobi țopăie doar „din atitudine” (cu o lăbuță sus, tălpile pe jos); pe pagina 6 clădirile sunt mai înalte decât pe celelalte pagini; pe pagina 7 lăbuța lui Tobi se vede puțin, acoperită de a lui Lio. Așteaptă verificarea independentă.",
     "voce": "Narațiune veselă și liniștită; Bunicul Urs are o voce gravă, rară și caldă; Tobi o voce subțire și grăbită, de cățeluș; Lio vocea lui obișnuită, hotărât la „Stop!”. Pauze mai lungi după „țop, țop, țop!”, „pa, pa, pam!”, după mașina care se oprește și când încremenește Tobi. Replicile sunt separate de vorbele naratorului."
   },
   "verified": false,

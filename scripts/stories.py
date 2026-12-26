@@ -29,6 +29,7 @@ from pathlib import Path
 import canon
 import consum
 import imagini
+import loturi
 import pregatire
 import seo
 import voce
@@ -1094,11 +1095,13 @@ def narration_items(data):
 AUDIO_CONCURRENCY = 6  # câte fișiere audio se generează deodată (edge-tts + ffmpeg)
 
 
-async def generate_audio_set(audio_dir, items, characters, chirp=None, gemini=None, gemini_keys=(), style=""):
+async def generate_audio_set(audio_dir, items, characters, chirp=None, gemini=None, gemini_keys=(), style="",
+                             gemini_digest=None):
     """Generează items pentru fiecare voce, doar ce s-a schimbat (după amprenta regiei), câte mai multe deodată.
     Motorul fiecărui fișier, de la cel mai expresiv: Gemini (povestitorul, cât permite cota zilnică, doar pentru
     vocile din gemini_keys), Chirp 3 HD, edge-tts. Un fișier făcut cu un motor de rezervă se reface cu cel mai bun
-    la o publicare următoare (manifestul ține amprenta și motorul fiecărui fișier)."""
+    la o publicare următoare (manifestul ține amprenta și motorul fiecărui fișier).
+    gemini_digest: amprenta fișierelor făcute cu Gemini pe loturi (loturi.py), ca să fie recunoscute și păstrate."""
     manifest_file = audio_dir / "manifest.json"
     old = read_manifest(manifest_file)
     manifest = {}
@@ -1111,6 +1114,8 @@ async def generate_audio_set(audio_dir, items, characters, chirp=None, gemini=No
         write_json_atomic(manifest_file, data)
 
     def digest_for(segments, key, engine):
+        if engine == "gemini" and gemini_digest:
+            return gemini_digest(segments, key)
         if engine == "gemini":
             text = "\n".join([voce.ENGINE_VERSION, "gemini", voce.GEMINI_PROMPT_VERSION, voce.gemini_voice(segments, key),
                               voce.gemini_prompt(segments, characters, style)])
@@ -1268,7 +1273,8 @@ def english_items():
 
 
 async def generate_english():
-    """Cuvintele englezești, cu voci englezești (edge-tts); doar cele noi sau schimbate."""
+    """Cuvintele englezești, cu voci englezești (edge-tts); doar cele noi sau schimbate și cele care nu au deja
+    vocea lui Lio făcută cu Gemini (loturi.py)."""
     import edge_tts
 
     old = read_manifest(ENGLISH_AUDIO_DIR / "manifest.json")
@@ -1280,6 +1286,9 @@ async def generate_english():
     async def make(key, name, text):
         digest = hashlib.sha1(f"{ENGLISH_VOICES[key]}|-15%|{text}".encode()).hexdigest()
         target = ENGLISH_AUDIO_DIR / key / name
+        with_gemini = loturi.digest([voce.Segment(text)], key, "en-US")
+        if (old.get(key) or {}).get(name) == with_gemini and target.exists():
+            return key, name, with_gemini
         if (old.get(key) or {}).get(name) != digest or not target.exists():
             async with limit:
                 print(f"    🔊 {target.relative_to(ROOT)}")
@@ -1292,6 +1301,44 @@ async def generate_english():
     made = await asyncio.gather(*[make(key, name, text) for key in VOICES for name, text in english_items()])
     write_json_atomic(ENGLISH_AUDIO_DIR / "manifest.json",
                       {key: {name: digest for k, name, digest in made if k == key} for key in VOICES})
+
+
+def shared_lines():
+    """Replicile lui Lio din afara poveștilor care nu au încă vocea Gemini, pentru loturi (loturi.py): întâi laudele
+    și încurajările, apoi restul jocurilor, lecțiile și, la urmă, cuvintele englezești."""
+    lines = []
+
+    def add(folder, group, items, rank, lang="ro-RO"):
+        manifest = read_manifest(folder / "manifest.json")
+        for key in VOICES:
+            done = manifest.get(key) if isinstance(manifest.get(key), dict) else {}
+            for name, segments in items:
+                line = loturi.Line(group, folder, key, name, segments, rank(name), lang)
+                if done.get(name) != line.digest or not line.target.exists():
+                    lines.append(line)
+
+    def by_name(name):
+        return 0 if name.startswith(("bravo", "incearca", "bun-", "final-", "abtibild")) else 1
+
+    add(LIO_AUDIO_DIR, "acasa", lio_items(), by_name)
+    add(GAMES_AUDIO_DIR, "jocuri", games_items(), by_name)
+    add(LESSONS_AUDIO_DIR, "invata", lesson_items(), lambda name: 2)
+    add(ENGLISH_AUDIO_DIR, "engleza", [(name, [voce.Segment(word)]) for name, word in english_items()], lambda name: 3,
+        "en-US")
+    return lines
+
+
+def adopt_line(line, mp3, timing):
+    """Publică un fișier făcut pe loturi și verificat: întâi fișierul, apoi amprenta, motorul și momentele lui."""
+    line.target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.move(str(mp3), str(line.target))
+    manifest_file = line.folder / "manifest.json"
+    manifest = read_manifest(manifest_file)
+    manifest.setdefault(line.key, {})[line.name] = line.digest
+    if "timing" in manifest:  # cuvintele englezești au doar amprente
+        manifest["timing"].setdefault(line.key, {})[line.name] = timing
+        manifest.setdefault("motor", {}).setdefault(line.key, {})[line.name] = "gemini"
+    write_json_atomic(manifest_file, manifest)
 
 
 def shared_audio():
@@ -1338,14 +1385,33 @@ def write_json_atomic(path, data):
 def cmd_audio():
     """Vocile tuturor poveștilor; o poveste care eșuează (de ex. serviciul de voce nu răspunde) nu le oprește
     pe celelalte. La final, verify-audio spune exact ce lipsește.
-    Gemini (povestitorul) are puține cereri gratuite pe zi: le primesc întâi poveștile cele mai noi și vocea
-    feminină, apoi vocea masculină; restul fișierelor rămân cu Chirp până la zilele următoare."""
+    Gemini (povestitorul) are puține cereri gratuite pe zi: le primesc întâi replicile din jocuri și lecții (multe
+    într-o cerere, loturi.py), apoi poveștile, cele mai noi întâi: vocea feminină, apoi cea masculină; restul
+    fișierelor rămân cu Chirp până la zilele următoare."""
     failed = []
     published = read_json(REPORTS_DIR / "publicari.json")
     stories_found = sorted(valid_stories(), key=lambda item: published.get(item[0].name, "9999"), reverse=True)
     groups = [(folder.name, folder / "audio", narration_items(data), story_characters(data), bedtime_style(data))
               for folder, data in stories_found]
     chirp, gemini = make_chirp(), make_gemini()
+    for label, audio_dir, items in shared_audio():
+        print(f"[audio] {label}")
+        try:
+            asyncio.run(generate_audio_set(audio_dir, items, [LIO_PROFILE], chirp, gemini_digest=loturi.digest))
+        except Exception as exc:  # noqa: BLE001
+            failed.append(label)
+            print(f"::warning::vocea pentru {label} nu s-a putut genera complet: {exc}")
+    print("[audio] cuvintele englezești")
+    try:
+        asyncio.run(generate_english())
+    except Exception as exc:  # noqa: BLE001
+        failed.append("cuvintele englezești")
+        print(f"::warning::cuvintele englezești nu s-au putut genera complet: {exc}")
+    if gemini:  # jocurile și lecțiile primesc cota înaintea poveștilor: sunt puține cereri și se aud cel mai des
+        try:
+            asyncio.run(loturi.run(shared_lines(), gemini, loturi.Transcriber(gemini.key), LOTS_FILE, adopt_line))
+        except Exception as exc:  # noqa: BLE001 — vocile de până acum rămân bune
+            print(f"::warning::replicile nu s-au putut trece pe vocea Gemini: {exc}")
     passes = [("feminin",), ("masculin",)] if gemini else [()]
     for gemini_keys in passes:
         for label, audio_dir, group_items, characters, style in groups:
@@ -1357,19 +1423,6 @@ def cmd_audio():
             except Exception as exc:  # rețea, ffmpeg, limită de cereri
                 failed.append(label)
                 print(f"::warning::vocea pentru {label} nu s-a putut genera complet: {exc}")
-    for label, audio_dir, items in shared_audio():
-        print(f"[audio] {label}")
-        try:
-            asyncio.run(generate_audio_set(audio_dir, items, [LIO_PROFILE], chirp))
-        except Exception as exc:  # noqa: BLE001
-            failed.append(label)
-            print(f"::warning::vocea pentru {label} nu s-a putut genera complet: {exc}")
-    print("[audio] cuvintele englezești")
-    try:
-        asyncio.run(generate_english())
-    except Exception as exc:  # noqa: BLE001
-        failed.append("cuvintele englezești")
-        print(f"::warning::cuvintele englezești nu s-au putut genera complet: {exc}")
     if chirp:
         chirp.budget.save()
         write_voice_report(chirp)
@@ -1399,6 +1452,7 @@ def bedtime_style(data):
 
 
 GEMINI_BUDGET_FILE = REPORTS_DIR / "buget-gemini-voce.json"
+LOTS_FILE = REPORTS_DIR / "voce-loturi.json"
 
 
 def make_gemini():
@@ -1412,11 +1466,11 @@ def make_gemini():
 
 
 def voices_pending():
-    """Câte fișiere audio ale poveștilor nu au încă vocea Gemini (pentru reluarea zilnică)."""
+    """Câte fișiere audio (povești, jocuri, lecții) mai pot primi vocea Gemini (pentru reluarea zilnică)."""
     import contextlib
     import io
 
-    pending = 0
+    pending = len(loturi.waiting(shared_lines(), loturi.read_log(LOTS_FILE)))
     with contextlib.redirect_stdout(io.StringIO()):  # rezultatul ajunge în GITHUB_OUTPUT: fără alte mesaje
         found = list(valid_stories())
     for folder, _ in found:

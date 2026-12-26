@@ -3,7 +3,8 @@
 Trei motoare, de la cel mai expresiv:
 - Gemini TTS (GEMINI_API_KEY, cota gratuită: câteva cereri pe zi): „povestitorul” — citește toată pagina dintr-o
   dată, cu indicații de interpretare (emoții, râs, suspans, voci pentru personaje). Cota nu ajunge pentru tot
-  dintr-o dată, așa că fișierele se înlocuiesc treptat, câteva pe zi;
+  dintr-o dată, așa că fișierele se înlocuiesc treptat, câteva pe zi; replicile scurte din jocuri și lecții se cer
+  multe odată și se taie la pauze (loturi.py);
 - Google Chirp 3 HD (GOOGLE_TTS_API_KEY): voci naturale, fiecare personaj cu vocea lui; fiecare bucată se
   generează separat, cu tonul ei (`mood`), apoi bucățile se lipesc cu ffmpeg;
 - edge-tts (gratuit, fără cont): rezerva, când celelalte nu pot.
@@ -628,6 +629,11 @@ def pcm_from(data):
     raise GeminiUnavailable("fișier WAV fără sunet")
 
 
+def mime_rate(mime):
+    found = re.search(r"rate=(\d+)", mime or "")
+    return int(found.group(1)) if found else SAMPLE_RATE
+
+
 class Gemini:
     """Clientul Gemini TTS (Google AI Studio), câte o cerere pe fișier, una după alta (cota pe minut)."""
 
@@ -643,11 +649,12 @@ class Gemini:
     def available(self):
         return not self.broken and self.budget.left() > 0
 
-    def _call(self, prompt, voice):
+    def _call(self, prompt, voice, style=""):
         import urllib.error
         import urllib.request
 
-        body = {"contents": [{"parts": [{"text": prompt}]}],
+        part = {"text": prompt, **({"speech_metadata": {"style": style}} if style else {})}
+        body = {"contents": [{"parts": [part]}],
                 "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {
                     "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
         request = urllib.request.Request(f"{GEMINI_TTS_API}/models/{self.model}:generateContent",
@@ -669,9 +676,8 @@ class Gemini:
             time.sleep(wait)
         raise GeminiUnavailable("Gemini TTS nu răspunde")
 
-    async def render(self, segments, voice_key, characters, target, style=""):
-        """Generează fișierul dintr-o singură cerere; întoarce momentele (aproximative) ale replicilor.
-        Fișierul existent (Chirp) rămâne neatins dacă Gemini nu reușește sau rezultatul e respins."""
+    async def _ask(self, prompt, voice, style="", fatal=("HTTP 429", "HTTP 403", "HTTP 400")):
+        """O cerere din cota zilei, la rând după celelalte; după o eroare din `fatal`, restul rămâne pe Chirp."""
         # fiecare poveste rulează în propriul asyncio.run (altă buclă): lacătul se face din nou pentru bucla curentă
         loop = asyncio.get_running_loop()
         if self._lock is None or self._lock_loop is not loop:
@@ -684,14 +690,25 @@ class Gemini:
             if wait > 0:
                 await asyncio.sleep(wait)
             try:
-                pcm, mime = await asyncio.to_thread(
-                    self._call, gemini_prompt(segments, characters, style), gemini_voice(segments, voice_key))
+                return await asyncio.to_thread(self._call, prompt, voice, style)
             except GeminiUnavailable as exc:
-                if "HTTP 429" in str(exc) or "HTTP 403" in str(exc) or "HTTP 400" in str(exc):
-                    self.broken = str(exc)  # cota s-a terminat sau cheia nu e bună: restul rămâne pe Chirp
+                if any(code in str(exc) for code in fatal):
+                    self.broken = str(exc)  # cota s-a terminat sau cheia nu e bună
                 raise
             finally:
                 self._last = time.monotonic()
+
+    async def speak(self, text, voice, style):
+        """Textul citit cuvânt cu cuvânt, cu tonul în `style` (vezi loturi.py): (mostre s16le mono, frecvența)."""
+        # o cerere greșită (400) oprește doar loturile, nu și poveștile
+        pcm, mime = await self._ask(text, voice, style, fatal=("HTTP 429", "HTTP 403"))
+        pcm, wav_rate = pcm_from(pcm)
+        return pcm, wav_rate or mime_rate(mime)
+
+    async def render(self, segments, voice_key, characters, target, style=""):
+        """Generează fișierul dintr-o singură cerere; întoarce momentele (aproximative) ale replicilor.
+        Fișierul existent (Chirp) rămâne neatins dacă Gemini nu reușește sau rezultatul e respins."""
+        pcm, mime = await self._ask(gemini_prompt(segments, characters, style), gemini_voice(segments, voice_key))
         try:
             return await self._finish(pcm, mime, segments, target)
         except subprocess.CalledProcessError as exc:  # sunet primit stricat
@@ -699,7 +716,7 @@ class Gemini:
 
     async def _finish(self, pcm, mime, segments, target):
         pcm, wav_rate = pcm_from(pcm)
-        rate = str(wav_rate) if wav_rate else mime.split("rate=")[1].split(";")[0] if "rate=" in mime else "24000"
+        rate = str(wav_rate or mime_rate(mime))
         with tempfile.TemporaryDirectory() as tmp:
             raw, trimmed, out = Path(tmp) / "brut.wav", Path(tmp) / "taiat.wav", Path(tmp) / "gata.mp3"
             await asyncio.to_thread(subprocess.run, [ffmpeg_binary(), "-y", "-loglevel", "error", "-f", "s16le",

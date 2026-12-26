@@ -98,3 +98,9 @@ test("accesibilitate: o pagină de categorie", async () => {
   await p.goto(`${BASE}/povesti-de-culcare.html`);
   await audit(p, "categorie");
 });
+
+test("accesibilitate: pagina „Ne-am rătăcit!”", async () => {
+  const p = await page();
+  await p.goto(`${BASE}/404.html`);
+  await audit(p, "404");
+});

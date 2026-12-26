@@ -380,7 +380,7 @@ for (const [name, size] of Object.entries(SCREENS)) {
       .map((e) => e.className));
     assert.deepEqual(outside, []);
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "pagina nu se mișcă lateral");
-    const covered = await p.evaluate(() => [...document.querySelectorAll(".door, .astru, .sound-btn, .menu-lio, .prieten:not(.tren)")].filter((e) => {
+    const covered = await p.evaluate(() => [...document.querySelectorAll(".door, .astru, .sound-btn, .menu-lio, .prieten")].filter((e) => {
       e.scrollIntoView({ block: "center" });
       const r = e.getBoundingClientRect();
       return !e.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
@@ -421,13 +421,126 @@ test("acasă, cu animații: baloanele se sparg, scânteile dispar singure, iar u
   await context.close();
 });
 
-test("sunetele butoanelor se pot opri și rămân oprite", async () => {
+test("difuzorul oprește tot: sunetele și vocea lui Lio, pe toate paginile, iar în joc se vede că sunetul e oprit", async () => {
   const p = await page(SCREENS.telefon);
   await p.goto(`${BASE}/`);
   assert.equal(await p.getAttribute(".sound-btn", "aria-pressed"), "true");
+  assert.match(await p.getAttribute(".sound-btn", "aria-label"), /vocea lui Lio/);
   await p.click(".sound-btn");
+  await p.click("#menu-lio");
+  await p.waitForTimeout(300);
+  assert.deepEqual(await p.evaluate(() => window.spoken), [], "Lio tace pe prima pagină");
   for (const path of ["", "povesti/", "jocuri/", "invata/"]) {
     await p.goto(`${BASE}/${path}`);
     await p.waitForSelector('.sound-btn[aria-pressed="false"]');
   }
+  await p.goto(`${BASE}/jocuri/#animale`);
+  await p.waitForSelector(".choice");
+  assert.deepEqual(await p.evaluate(() => window.spoken), [], "Lio tace în joc");
+  assert.ok((await p.textContent("#ask")).length > 5, "întrebarea rămâne scrisă");
+  await p.click(".sunet-joc .sound-btn"); // pornit din joc: Lio spune întrebarea, iar butonul dispare
+  await p.waitForFunction(() => window.spoken.length > 0);
+  assert.equal(await p.isVisible(".sunet-joc .sound-btn"), false);
+  assert.equal(await p.getAttribute("#sunete .sound-btn", "aria-pressed"), "true", "butonul din meniu știe și el");
+  assert.deepEqual(p.problems, []);
+});
+
+test("acasă: literele titlului, cât cad, nu fură atingerea difuzorului", async () => {
+  const context = await browser.newContext({ viewport: { width: 320, height: 568 } }); // cu animații
+  const p = await context.newPage();
+  await p.goto(`${BASE}/`);
+  await p.waitForSelector(".sound-btn");
+  const r = await p.locator(".sound-btn").boundingBox();
+  await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2);
+  assert.equal(await p.getAttribute(".sound-btn", "aria-pressed"), "false");
+  await context.close();
+});
+
+test("jocul merge până la capăt și cu sunetul oprit", async () => {
+  const p = await page(SCREENS.telefon);
+  await p.goto(`${BASE}/`);
+  await p.click(".sound-btn");
+  await p.goto(`${BASE}/jocuri/#animale`);
+  for (let i = 0; i < 2; i++) {
+    await p.waitForFunction((n) => document.querySelectorAll("#progress .is-on").length === n && document.querySelector(".choice:not(:disabled)") && !document.querySelector(".is-right"), i);
+    while (await p.locator(".choice.is-right").count() === 0) await p.locator(".choice:not(:disabled)").first().click();
+  }
+  await p.waitForFunction(() => document.querySelectorAll("#progress .is-on").length === 2);
+});
+
+// ---------- așezarea scenei: ușile se văd, nimic nu acoperă nimic ----------
+
+const PHONES = { "iPhone cu barele browserului": [390, 664], iPhone: [390, 844], "telefon mic": [320, 568], "telefon mediu": [360, 640],
+  "telefon culcat": [844, 390], "tabletă": [820, 1180], calculator: [1440, 900], "laptop scund": [1280, 620] };
+
+for (const [name, [width, height]] of Object.entries(PHONES)) {
+  test(`acasă, ${name}: cele trei uși se văd fără derulare și nimic nu trece peste titlu, balon sau difuzor`, async () => {
+    const context = await browser.newContext({ viewport: { width, height } }); // cu animații
+    const p = await context.newPage();
+    await p.goto(`${BASE}/`);
+    await p.waitForTimeout(1600); // intrările s-au terminat
+    const doors = await p.$$eval(".door", (d) => d.map((x) => x.getBoundingClientRect()).map((r) => [r.top, r.bottom]));
+    assert.equal(doors.length, 3);
+    for (const [top, bottom] of doors) assert.ok(top >= 0 && bottom <= height, `ușa e între ${top} și ${bottom}`);
+    // se derulează animațiile fără sfârșit și se privește scena în mai multe momente
+    const bad = new Set();
+    for (let t = 0; t < 32000; t += 1300) {
+      for (const problem of await p.evaluate((time) => {
+        for (const a of document.getAnimations()) if (a.effect.getTiming().iterations === Infinity) { a.pause(); a.currentTime = time; }
+        const box = (q) => [...document.querySelectorAll(q)].filter((e) => getComputedStyle(e).display !== "none" && +getComputedStyle(e).opacity > 0.05)
+          .map((e) => ({ q, r: e.getBoundingClientRect() }));
+        const over = (a, b, gap = 0) => a.left < b.right - 2 + gap && b.left < a.right - 2 + gap && a.top < b.bottom - 2 + gap && b.top < a.bottom - 2 + gap;
+        const letters = [...document.querySelectorAll(".litera")].map((e) => e.getBoundingClientRect());
+        const title = { left: letters[0].left, right: letters.at(-1).right, top: letters[0].top, bottom: letters[0].bottom };
+        const found = [];
+        const calm = [{ q: "titlu", r: title }, ...box(".lio-spune, .scena-sus .sound-btn, .astru")];
+        for (const mover of [...box(".pasare"), ...box(".fluture"), ...box(".balon"), ...box(".tren"), ...box(".pufi")])
+          for (const still of calm) {
+            const fade = mover.q === ".balon" && document.elementFromPoint((still.r.left + still.r.right) / 2, (still.r.top + still.r.bottom) / 2)?.closest(".balon");
+            if (over(mover.r, still.r) && (mover.q !== ".balon" || fade)) found.push(`${mover.q} peste ${still.q}`);
+          }
+        for (const train of box(".tren")) for (const other of box(".menu-lio, .mia, .hopi, .door")) if (over(train.r, other.r, -4)) found.push(`.tren peste ${other.q}`);
+        const gap = document.querySelector(".lio-spune").getBoundingClientRect().top - document.querySelector(".titlu").getBoundingClientRect().bottom;
+        if (innerWidth < 700 || innerHeight > 520) if (gap < 8) found.push(`balonul e la ${gap} px de titlu`);
+        return found;
+      }, t)) bad.add(problem);
+    }
+    assert.deepEqual([...bad], []);
+    await context.close();
+  });
+}
+
+test("acasă: personajele stau pe iarbă, curcubeul pleacă, iar noaptea nu apare", async () => {
+  const p = await page(SCREENS.telefon); // cu mișcare redusă
+  await p.goto(`${BASE}/`);
+  assert.ok(await p.evaluate(() => {
+    const grass = document.querySelector(".iarba").getBoundingClientRect();
+    return ["#menu-lio", ".mia", ".hopi"].every((q) => { const r = document.querySelector(q).getBoundingClientRect(); return grass.top < r.bottom - 8 && grass.bottom > r.bottom; });
+  }), "iarba începe deasupra tălpilor");
+  if (await p.locator(".noapte").count()) await p.click("#astru"); // testul poate rula și seara
+  await p.click(".pufi");
+  assert.equal(await p.locator(".cu-curcubeu").count(), 1);
+  await p.click("#astru");
+  assert.equal(await p.locator(".cu-curcubeu").count(), 0, "se face noapte: curcubeul pleacă");
+  await p.click(".pufi");
+  assert.equal(await p.locator(".cu-curcubeu").count(), 0, "noaptea nu e curcubeu");
+  await p.click("#astru");
+  await p.click(".pufi");
+  await p.waitForSelector(".cu-curcubeu", { state: "detached", timeout: 9000 });
+});
+
+test("acasă: mâna care arată spre Lio dispare la prima atingere; abțibildul ascuns spune câte stele mai trebuie", async () => {
+  const p = await page(SCREENS["telefon mic"]);
+  await p.goto(`${BASE}/`);
+  assert.ok(await p.evaluate(() => { // mâna nu e pe fața lui Lio (jumătatea de sus)
+    const lio = document.querySelector("#menu-lio").getBoundingClientRect();
+    return document.querySelector("#deget").getBoundingClientRect().top > lio.top + lio.height * 0.55;
+  }));
+  await p.click("#menu-lio");
+  assert.equal(await p.locator("#deget").count(), 0);
+  await p.locator(".sticker-ascuns").first().click();
+  assert.equal(await p.textContent("#next"), "Mai ai nevoie de 3 stele!");
+  assert.equal(await p.textContent(".cat-mai"), "★ încă 3");
+  assert.equal(await p.evaluate(() => getComputedStyle(document.querySelector(".stickers")).gridTemplateColumns.split(" ").length), 4);
+  await p.waitForFunction(() => /următorul abțibild/.test(document.querySelector("#next").textContent));
 });

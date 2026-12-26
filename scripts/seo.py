@@ -14,6 +14,7 @@ Se generează la `stories.py stage`, din poveștile publicate:
 import hashlib
 import json
 import os
+import re
 import subprocess
 from html import escape
 from pathlib import Path
@@ -163,6 +164,27 @@ def write_story_pages(site, entries, by_id, base):
             story_page(story, entry, others, base, css_version, card_version), encoding="utf-8")
 
 
+def site_header(root=""):
+    """Antetul paginilor statice, același ca în restul site-ului (fără JavaScript). root: „../” pentru paginile din p/."""
+    def icon(code, size):
+        return f'<img src="{root}assets/img/iconite/{code}.webp" alt="" width="{size}" height="{size}">'
+
+    return f"""  <header class="top">
+    <a class="brand" href="{root or './'}"><img src="{root}assets/img/lume/lio-cap.webp" alt="" width="48" height="48"><span>I am <strong>Lio</strong></span></a>
+    <nav class="menu" aria-label="Lumea lui Lio">
+      <a class="nav-acasa" href="{root or './'}" aria-label="Acasă">{icon("1f3e0", 30)}</a>
+      <a href="{root}povesti/">{icon("1f4d6", 26)} Povești</a>
+      <a href="{root}jocuri/">{icon("1f3b2", 26)} Jocuri</a>
+      <a href="{root}invata/">{icon("1f393", 26)} Învață</a>
+    </nav>
+  </header>"""
+
+
+def dialogue_lines(text):
+    """Textul unei pagini, cu fiecare replică („— …”) pe rândul ei, ca într-o carte."""
+    return re.split(r"(?<=[.!?…:”\"]) +(?=— )", text.strip())
+
+
 def story_page(story, entry, others, base, css_version, card_version):
     sid = story["id"]
     url = story_url(base, sid)
@@ -190,14 +212,15 @@ def story_page(story, entry, others, base, css_version, card_version):
         "dateModified": entry.get("lastmod"),
         "author": {"@type": "Organization", "name": SITE_NAME, "url": f"{base}/"},
         "publisher": {"@type": "Organization", "name": SITE_NAME, "url": f"{base}/",
-                      "logo": {"@type": "ImageObject", "url": f"{base}/assets/img/icon-512.png"}},
+                      "logo": {"@type": "ImageObject", "url": f"{base}/assets/img/icon-512.png?v=3"}},
         "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": f"{base}/"},
     }
     if story.get("moral"):
         data["abstract"] = story["moral"]
     # „</” nu are voie să apară în <script>: o poveste nu poate închide blocul de date
     json_ld = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    pages = "\n".join(f"      <p>{escape(p.get('text') or '')}</p>" for p in story.get("pages") or [])
+    pages = "\n".join("      <p>" + "<br>\n      ".join(escape(line) for line in dialogue_lines(p.get("text") or "")) + "</p>"
+                      for p in story.get("pages") or [])
     learn = "".join(f"<li>{escape(x)}</li>" for x in learning)
     facts = " · ".join([f"~{minutes} minute"] + [
         f'<a href="../{CATEGORY_PAGES[c][0]}.html">{escape(canon.CATEGORIES[c][0])}</a>'
@@ -225,14 +248,12 @@ def story_page(story, entry, others, base, css_version, card_version):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Coperta poveștii „{title}”">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.png?v=3" type="image/png" sizes="96x96">
 <link rel="stylesheet" href="../assets/css/pagina.css?v={css_version}">
 <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="../"><img src="../favicon.svg" alt="" width="40" height="40"><span>I am <strong>Lio</strong></span></a>
-  </header>
+{site_header("../")}
   <main>
     <article>
       <img class="cover" src="../stories/{sid}/{escape(cover_rel)}" alt="Coperta poveștii „{title}”" width="1536" height="1024">
@@ -310,7 +331,7 @@ def category_page(category, members, others, base, css_version):
         <p>{escape(e.get("summary") or "")}</p>
         <p class="facts">~{e.get("minutes") or 5} minute · <a class="listen" href="poveste.html?id={escape(e["id"])}">▶ Citește cu Lio</a></p>
       </li>""")
-    more = " · ".join(f'<a href="{CATEGORY_PAGES[c][0]}.html">{escape(CATEGORY_PAGES[c][1])}</a>' for c in others)
+    more = "".join(f'<li><a href="{CATEGORY_PAGES[c][0]}.html">{escape(CATEGORY_PAGES[c][1])}</a></li>' for c in others)
     description = escape(f"{intro} {len(members)} povești gratuite, citite cu voce de Lio.")
     return f"""<!doctype html>
 <html lang="ro">
@@ -328,25 +349,25 @@ def category_page(category, members, others, base, css_version):
 <meta property="og:title" content="{escape(heading)}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{base}/assets/img/og-image.png?v=2">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="{base}/assets/img/og-image.jpg?v=3">
+<link rel="icon" href="favicon.png?v=3" type="image/png" sizes="96x96">
 <link rel="stylesheet" href="assets/css/pagina.css?v={css_version}">
 <script type="application/ld+json">{json_ld}</script>
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="./"><img src="favicon.svg" alt="" width="40" height="40"><span>I am <strong>Lio</strong></span></a>
-  </header>
+{site_header()}
   <main>
-    <nav class="crumbs" aria-label="Unde ești"><a href="povesti/">Toate poveștile</a> › {escape(heading)}</nav>
-    <h1>{emoji} {escape(heading)}</h1>
-    <p class="lead">{escape(intro)}</p>
+    <div class="intro">
+      <nav class="crumbs" aria-label="Unde ești"><a href="povesti/">Toate poveștile</a> › {escape(heading)}</nav>
+      <h1>{emoji} {escape(heading)}</h1>
+      <p class="lead">{escape(intro)}</p>
+    </div>
     <ul class="cards">
 {chr(10).join(cards)}
     </ul>
     <nav class="more" aria-label="Alte categorii">
       <h2>Alte categorii</h2>
-      <p>{more or '<a href="povesti/">Toate poveștile</a>'}</p>
+      <ul>{more or '<li><a href="povesti/">Toate poveștile</a></li>'}</ul>
     </nav>
   </main>
   <footer>{SITE_NAME} · povești pentru copii · <a href="despre.html">Despre</a> · <a href="confidentialitate.html">Confidențialitate</a> · <a href="mailto:{CONTACT}">{CONTACT}</a></footer>
@@ -532,12 +553,13 @@ def update_home(site, entries, base, categories=()):
     page = site / "povesti" / "index.html"
     html = page.read_text(encoding="utf-8")
     html = prerender_library(html, entries)
-    links = " · ".join(f'<a href="p/{escape(e["id"])}.html">{escape(e["title"])}</a>' for e in entries)
-    by_category = " · ".join(f'<a href="{CATEGORY_PAGES[c][0]}.html">{escape(CATEGORY_PAGES[c][1])}</a>'
-                             for c, _ in categories)
-    category_line = f'\n    <p><strong>Pe categorii:</strong> {by_category}</p>' if by_category else ""
-    nav = (f'  <nav class="story-index" aria-label="Toate poveștile">\n    <p><strong>Toate poveștile:</strong> {links}</p>'
-           f'{category_line}\n  </nav>\n\n  <footer class="site-footer">')
+    links = "".join(f'<li><a href="p/{escape(e["id"])}.html">{escape(e["title"])}</a></li>' for e in entries)
+    by_category = "".join(f'<li><a href="{CATEGORY_PAGES[c][0]}.html">{escape(CATEGORY_PAGES[c][1])}</a></li>'
+                          for c, _ in categories)
+    category_part = f'\n    <h3>Pe categorii</h3>\n    <ul>{by_category}</ul>' if by_category else ""
+    # strânsă, ca să nu încarce pagina; legăturile sunt în HTML și se deschid și fără JavaScript
+    nav = (f'  <details class="story-index">\n    <summary>Toate poveștile</summary>\n    <nav aria-label="Toate poveștile">\n'
+           f'    <ul>{links}</ul>{category_part}\n    </nav>\n  </details>\n\n  <footer class="site-footer">')
     html = html.replace('  <footer class="site-footer">', nav, 1)
     write_head(page, html, [
         {"@type": "CollectionPage", "name": "Poveștile lui Lio", "url": f"{base}/povesti/", "inLanguage": "ro",
@@ -555,7 +577,7 @@ def update_home(site, entries, base, categories=()):
         {"@type": "WebSite", "name": SITE_NAME, "alternateName": ["Lumea lui Lio", "I am Lio"], "url": f"{base}/",
          "inLanguage": "ro", "description": SITE_DESCRIPTION},
         {"@type": "Organization", "name": SITE_NAME, "url": f"{base}/", "email": CONTACT,
-         "logo": f"{base}/assets/img/icon-512.png"}], codes)
+         "logo": f"{base}/assets/img/icon-512.png?v=3"}], codes)
 
 
 def write_head(page, html, graph, extra=()):

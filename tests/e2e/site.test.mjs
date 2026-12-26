@@ -460,6 +460,7 @@ test("pagini pe categorii: statice, cu poveștile categoriei, legate din pagina 
   assert.ok(sitemap.includes(`<loc>https://iamlio.ro/${slug}.html</loc>`));
   const p = await page({ javaScriptEnabled: false });
   await p.goto(`${BASE}/povesti/`);
+  await p.click(".story-index summary"); // lista e strânsă, dar se deschide și fără JavaScript
   assert.ok(await p.isVisible(`.story-index a[href="${slug}.html"]`), "legată din pagina principală");
   await p.goto(`${BASE}/p/${STORY.id}.html`);
   assert.ok(await p.isVisible(`.facts a[href="../${slug}.html"]`), "legată din pagina poveștii");
@@ -535,6 +536,9 @@ test("Google și AI: sitemap cu paginile poveștilor și copertele lor, robots.t
 
   const p = await page({ javaScriptEnabled: false });
   await p.goto(`${BASE}/povesti/`);
+  assert.ok((await (await fetch(`${BASE}/povesti/`)).text()).includes(`<a href="p/${STORY.id}.html">`), "legăturile sunt în HTML");
+  await p.click(".story-index summary");
+  assert.ok((await p.locator(`.story-index a[href="p/${STORY.id}.html"]`).boundingBox()).height >= 44, "rânduri bune pentru degete");
   assert.ok(await p.isVisible(`.story-index a[href="p/${STORY.id}.html"]`), "legăturile se văd și fără JavaScript");
   // cardurile sunt deja în pagină (nu sar când pornește JavaScript-ul), cu prima copertă descărcată imediat
   assert.ok(await p.locator(".story-card").count() >= 1, "cardurile sunt scrise direct în pagină");
@@ -606,7 +610,7 @@ test("reluare: povestea continuă de la pagina la care a rămas copilul", async 
   await p.click(".resume-continue");
   await settle(p, "Pagina 3");
   for (let i = 4; i < SHEETS; i++) {
-    await p.click("#next-btn"); // un clic în timpul întoarcerii e ignorat (corect), deci așteptăm fiecare pagină
+    await p.click("#next-btn");
     await settle(p, i === SHEETS - 1 ? "Sfârșit" : `Pagina ${i}`);
   }
   await p.reload();
@@ -1021,4 +1025,259 @@ test("cititor: telefonul descarcă imaginile mici și doar paginile apropiate", 
   await p.waitForTimeout(400);
   assert.ok(images.has("pagina-03-mic.webp") && !images.has("pagina-05-mic.webp"), [...images].join(", "));
   assert.ok(await p.$eval(".sheet.is-current .sheet-art img", (img) => img.complete && img.naturalWidth === 768));
+});
+
+// ---------- Cititorul: ce a găsit controlul calității (să nu se mai întoarcă) ----------
+
+const READER_SCREENS = [["iPhone cu barele browserului", 390, 664], ["iPhone", 390, 844], ["telefon mic", 320, 568],
+  ["telefon culcat", 844, 390], ["tabletă", 820, 1180], ["tabletă culcată", 1180, 820], ["calculator", 1440, 900]];
+const LONGEST = [...index.stories].sort((a, b) => b.title.length - a.title.length)[0]; // cel mai lung titlu
+
+// Elementele (vizibile) care ies din `box` sau din ecran.
+const outside = (p, selector, box) => p.evaluate(([items, frame]) => {
+  const f = frame ? document.querySelector(frame).getBoundingClientRect() : { top: 0, left: 0, right: innerWidth, bottom: innerHeight };
+  return [...document.querySelectorAll(items)].filter((e) => e.offsetParent !== null || getComputedStyle(e).position === "fixed").filter((e) => {
+    const r = e.getBoundingClientRect();
+    return r.width && (r.top < f.top - 1 || r.bottom > f.bottom + 1 || r.left < f.left - 1 || r.right > f.right + 1);
+  }).map((e) => e.className || e.tagName);
+}, [selector, box]);
+
+for (const [name, width, height] of READER_SCREENS) {
+  test(`cititor, ${name}: imaginea întreagă (3:2), reluarea, finalul și întrebările încap fără derulare`, async () => {
+    const p = await page({ viewport: { width, height } });
+    await p.addInitScript((id) => {
+      localStorage.setItem("iamlio-culcare", "1"); // seara, finalul are un buton în plus
+      if (!sessionStorage.getItem("pus")) localStorage.setItem(`iamlio-pagina-${id}`, "2");
+      sessionStorage.setItem("pus", "1");
+    }, LONGEST.id);
+    await p.goto(`${BASE}/poveste.html?id=${LONGEST.id}`);
+    await p.waitForSelector(".resume:not([hidden])");
+    await p.evaluate(() => document.fonts.ready);
+    await p.waitForTimeout(300);
+    assert.deepEqual(await outside(p, ".is-current .cover-text *", ".is-current .cover-text"), [], "întrebarea de reluare");
+    const ratio = () => p.$eval(".is-current .sheet-art", (e) => e.clientWidth / e.clientHeight);
+    assert.ok(Math.abs(await ratio() - 1.5) < 0.17, `coperta: ${await ratio()}`);
+    await p.click(".resume-restart");
+    assert.deepEqual(await outside(p, ".is-current .cover-text *", ".is-current .cover-text"), [], "coperta");
+
+    for (let i = 1; i <= LONGEST.pages; i++) {
+      await p.keyboard.press("ArrowRight");
+      await settle(p, `Pagina ${i}`);
+      assert.ok(await ratio() >= 1.33 && await ratio() <= 1.51, `pagina ${i}: ${await ratio()}`);
+      const touching = await p.evaluate(() => {
+        const text = document.querySelector(".is-current .page-text").getBoundingClientRect();
+        return text.bottom - document.querySelector(".is-current .page-num").getBoundingClientRect().top;
+      });
+      assert.ok(touching <= 1, `pagina ${i}: textul atinge numărul paginii`);
+    }
+    await p.keyboard.press("ArrowRight");
+    await settle(p, "Sfârșit");
+    await p.locator(".is-current .pill-night").waitFor({ state: "visible" });
+    await p.waitForTimeout(200);
+    assert.deepEqual(await outside(p, ".is-current .sheet-end > *, .is-current .sheet-end button, .is-current .sheet-end a", ".is-current .sheet-end"), [], "finalul");
+    const small = await p.$$eval(".is-current .sheet-end button, .is-current .sheet-end a", (nodes) => nodes
+      .map((e) => Math.min(e.offsetWidth, e.offsetHeight)).filter((s) => s && s < 44));
+    assert.deepEqual(small, [], "butoane prea mici la final");
+
+    await p.click(".is-current .pill-quiz");
+    const story = JSON.parse(readFileSync(join(site, "stories", LONGEST.id, "story.json"), "utf-8"));
+    await p.click(`.quiz-option >> nth=${story.questions[0].answer}`);
+    await p.waitForTimeout(300);
+    assert.deepEqual(await outside(p, ".quiz-close, .quiz-progress, .quiz-actions .pill"), [], "antetul și butoanele întrebărilor");
+    assert.deepEqual(p.errors, []);
+  });
+
+  test(`cititor, ${name}: „← Ieși” se vede, titlul nu e tăiat, setările încap`, async () => {
+    const p = await page({ viewport: { width, height } });
+    // biblioteca de test nu are povestea aceasta, deci contorul ei e simulat
+    await p.route("**/api/citiri.php*", (route) => route.fulfill({ json: { citiri: { [LONGEST.id]: 1234 }, numarat: true } }));
+    await p.goto(`${BASE}/poveste.html?id=${LONGEST.id}`);
+    await p.waitForSelector(".reader-bar .fav-btn");
+    await p.waitForFunction(() => !document.getElementById("story-reads").hidden);
+    await p.evaluate(() => document.fonts.ready);
+    assert.match(await p.textContent(".reader-bar .exit-btn"), /Ieși/);
+    assert.deepEqual(await outside(p, ".reader-bar > *"), []);
+    assert.ok(await p.$eval("#story-title", (e) => e.scrollHeight - e.clientHeight < parseFloat(getComputedStyle(e).lineHeight) / 2), "titlul se vede întreg");
+    const counters = (await p.locator("#story-reads").isVisible() ? 1 : 0) + (await p.locator(".cover-reads").isVisible() ? 1 : 0);
+    assert.equal(counters, 1, "contorul apare o singură dată");
+    await p.click("#settings-btn");
+    await p.waitForTimeout(100);
+    assert.deepEqual(await outside(p, ".settings-panel button, .settings-panel input"), [], "setările");
+    await p.click("#settings-close");
+    await p.click(".reader-bar .exit-btn");
+    await p.waitForSelector(".story-card");
+    assert.equal(new URL(p.url()).pathname, "/povesti/");
+  });
+}
+
+test("cititor: apăsările rapide se adună, foile se grăbesc", async () => {
+  const p = await page({ reducedMotion: "no-preference" });
+  await p.goto(STORY_URL);
+  await p.waitForSelector(".sheet.is-current");
+  const press = (...ids) => p.evaluate((list) => list.forEach((id) => document.getElementById(id).click()), ids);
+  await press("next-btn", "next-btn", "next-btn", "next-btn");
+  await settle(p, "Pagina 4");
+  await p.waitForTimeout(400);
+  assert.equal(await current(p), "Pagina 4", "nici mai mult, nici mai puțin");
+  await press("next-btn", "prev-btn", "prev-btn"); // se răzgândește în timpul întoarcerii
+  await settle(p, "Pagina 3");
+  await press(...Array(30).fill("next-btn")); // peste capăt: se oprește la final
+  await settle(p, "Sfârșit");
+  await press("prev-btn");
+  await p.evaluate(() => [...document.querySelectorAll(".end-actions .pill")].find((b) => /Citește din nou/.test(b.textContent)).click());
+  await settle(p, "Copertă");
+  await p.waitForTimeout(1300);
+  assert.equal(await current(p), "Copertă");
+  assert.deepEqual(p.errors, []);
+});
+
+test("cititor: atingerea imaginii nu dă pagina; doar marginile (stânga înapoi, dreapta înainte)", async () => {
+  const p = await page();
+  await p.goto(STORY_URL);
+  await p.waitForSelector(".sheet.is-current");
+  await p.click("#next-btn");
+  await settle(p, "Pagina 1");
+  const box = await p.locator("#book").boundingBox();
+  const tap = (x) => p.mouse.click(box.x + box.width * x, box.y + box.height * 0.3);
+  for (const x of [0.25, 0.4, 0.5, 0.7]) {
+    await tap(x);
+    await p.waitForTimeout(150);
+    assert.equal(await current(p), "Pagina 1", `atingere la ${x * 100}%`);
+  }
+  await tap(0.95);
+  await settle(p, "Pagina 2");
+  await tap(0.05);
+  await settle(p, "Pagina 1");
+});
+
+test("cititor: foaia care se întoarce nu acoperă butoanele", async () => {
+  for (const [width, height] of [[1440, 900], [390, 664]]) {
+    const p = await page({ viewport: { width, height }, reducedMotion: "no-preference" });
+    await p.goto(STORY_URL);
+    await p.waitForSelector(".sheet.is-current");
+    await p.click("#next-btn");
+    for (let i = 0; i < 8; i++) {
+      const covered = await p.evaluate(() => ["#prev-btn", "#next-btn", "#play-btn", ".exit-btn", "#settings-btn"].filter((s) => {
+        const r = document.querySelector(s).getBoundingClientRect();
+        return !document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest(s);
+      }));
+      assert.deepEqual(covered, []);
+      await p.waitForTimeout(100);
+    }
+  }
+});
+
+test("cititor: mișcarea camerei mărește imaginea cu cel mult 5%", async () => {
+  const css = readFileSync(join(site, "assets/css/style.css"), "utf-8");
+  const scales = [...css.matchAll(/@keyframes cam-[^\n]+/g)].flatMap((m) => [...m[0].matchAll(/scale\(([\d.]+)\)/g)].map((x) => Number(x[1])));
+  assert.ok(scales.length >= 12);
+  assert.ok(Math.max(...scales) <= 1.05, String(Math.max(...scales)));
+});
+
+test("cititor: fiecare replică de dialog începe pe rândul ei, iar textul rămâne cel din poveste", async () => {
+  const id = index.stories.find((s) => /broscuta/.test(s.id))?.id || STORY.id;
+  const story = JSON.parse(readFileSync(join(site, "stories", id, "story.json"), "utf-8"));
+  const p = await page();
+  await p.goto(`${BASE}/poveste.html?id=${id}`);
+  await p.waitForSelector(".sheet.is-current");
+  const texts = await p.$$eval(".page-text", (nodes) => nodes.map((n) => n.textContent));
+  let dialogues = 0;
+  texts.forEach((text, i) => {
+    assert.equal(text.replace(/\s+/g, " "), story.pages[i].text.replace(/\s+/g, " "));
+    for (const m of text.matchAll(/— /g)) {
+      dialogues++;
+      assert.ok(m.index === 0 || text[m.index - 1] === "\n", `pagina ${i + 1}: „${text.slice(m.index, m.index + 20)}”`);
+    }
+  });
+  assert.ok(dialogues > 3);
+  assert.equal(await p.$eval(".page-text", (e) => getComputedStyle(e).whiteSpaceCollapse || getComputedStyle(e).whiteSpace), "preserve-breaks");
+});
+
+test("cititor: pauza ține minte locul; setările opresc vocea și apoi continuă; altă voce sau altă pagină începe de la capăt",
+  { skip: !VOICED && "nicio poveste nu are încă voce" }, async () => {
+    const p = await page();
+    await p.goto(`${BASE}/poveste.html?id=${VOICED.id}`);
+    await p.waitForSelector(".sheet.is-current");
+    await p.click("#next-btn");
+    await settle(p, "Pagina 1");
+    await p.click("#play-btn");
+    const ready = () => p.waitForFunction(() => { const a = document.querySelector("audio"); return a.readyState >= 2 && !a.paused && a.currentTime > 0; });
+    const time = () => p.evaluate(() => document.querySelector("audio").currentTime);
+    const paused = () => p.evaluate(() => document.querySelector("audio").paused);
+    await ready();
+    await p.evaluate(() => { document.querySelector("audio").currentTime = 4; });
+    await p.waitForFunction(() => document.querySelector("audio").currentTime > 4.1);
+    await p.click("#play-btn");
+    assert.equal(await paused(), true);
+    const stopped = await time();
+    await p.waitForTimeout(300);
+    await p.click("#play-btn");
+    await ready();
+    assert.ok(await time() >= stopped - 0.05 && await time() < stopped + 2, `${await time()} față de ${stopped}`);
+
+    await p.click("#settings-btn");
+    assert.equal(await paused(), true, "Lio tace cât timp setările sunt deschise");
+    const before = await time();
+    await p.click("#settings-close");
+    await ready();
+    assert.ok(await time() >= before - 0.05, "continuă de unde a rămas");
+
+    await p.click("#settings-btn");
+    await p.click('#settings .voice-switch [data-voice="masculin"]');
+    await p.click("#settings-close");
+    await p.waitForFunction(() => document.querySelector("audio").src.includes("/masculin/"));
+    await ready();
+    assert.ok(await time() < 3, "altă voce: pagina se ia de la început");
+
+    await p.evaluate(() => { document.querySelector("audio").currentTime = 4; });
+    await p.click("#play-btn");
+    await p.click("#next-btn");
+    await settle(p, "Pagina 2");
+    await p.click("#prev-btn");
+    await settle(p, "Pagina 1");
+    await p.click("#play-btn");
+    await ready();
+    assert.ok(await time() < 3, "după ce a dat pagina, citirea începe de la capăt");
+    assert.deepEqual(p.errors, []);
+  });
+
+test("toate paginile au același meniu (acasă, povești, jocuri, învață), cu Lio 3D, și nu se mișcă lateral", async () => {
+  const p = await page({ viewport: { width: 320, height: 568 } });
+  const missing = [];
+  p.on("response", (r) => { if (r.status() >= 400 && !r.url().includes("/api/")) missing.push(r.url()); });
+  for (const path of ["povesti/", "jocuri/", "invata/", "despre.html", "confidentialitate.html", `p/${STORY.id}.html`, "povesti-de-culcare.html"]) {
+    await p.goto(`${BASE}/${path}`);
+    const links = await p.$$eval("header nav a", (list) => list.map((a) => new URL(a.href).pathname));
+    assert.deepEqual(links, ["/", "/povesti/", "/jocuri/", "/invata/"], path);
+    for (const link of await p.locator("header nav a").all()) assert.ok(await link.isVisible(), path);
+    assert.match(await p.getAttribute("header .brand img", "src"), /lume\/lio-cap\.webp/, path);
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path}: derulare laterală`);
+  }
+  assert.deepEqual(missing, []);
+  assert.deepEqual(p.errors, []);
+});
+
+test("pagina „Ne-am rătăcit!”: trei uși și adrese care merg din orice folder, neindexată", async () => {
+  const html = await (await fetch(`${BASE}/404.html`)).text();
+  assert.match(html, /<base href="\/">/);
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.ok(!(await (await fetch(`${BASE}/sitemap.xml`)).text()).includes("404"));
+  for (const size of [[390, 664], [320, 568], [844, 390]]) {
+    const p = await page({ viewport: { width: size[0], height: size[1] } });
+    // serverul de probă nu citește .htaccess: aceeași pagină se servește la o adresă adâncă
+    await p.route("**/a/b/c", (route) => route.fulfill({ status: 404, contentType: "text/html; charset=utf-8", body: html }));
+    await p.goto(`${BASE}/a/b/c`);
+    assert.equal(await p.textContent("h1"), "Ne-am rătăcit!");
+    assert.deepEqual(await p.$$eval(".door", (d) => d.map((x) => new URL(x.href).pathname)), ["/povesti/", "/jocuri/", "/invata/"]);
+    assert.ok(await p.evaluate(() => [...document.images].every((i) => i.complete && i.naturalWidth) && [...document.querySelectorAll(".door")]
+      .every((d) => d.getBoundingClientRect().bottom <= innerHeight)), "Lio și ușile se văd fără derulare");
+    assert.deepEqual(p.errors, []);
+  }
+});
+
+test("pagina poveștii: fiecare replică începe pe rândul ei", async () => {
+  const html = await (await fetch(`${BASE}/p/${STORY.id}.html`)).text();
+  const text = html.match(/<section class="text">([\s\S]*?)<\/section>/)[1];
+  assert.ok(/<br>\s*— /.test(text));
+  assert.ok(!/[.!?…] — /.test(text), "nicio replică în mijlocul rândului");
 });
