@@ -156,7 +156,43 @@
     "timp-6.mp3": "f58221f5a6b600fb1013cae4661b5b41f948c9c6",
     "timp-6-q.mp3": "f5a5a5e45cc223d3194ac5c1cb5f49fe5b7e2fcd",
     "timp-final.mp3": "3dbd216db0c6c03a234a2165931a6aa507672e75",
+    "cum-cat.mp3": "5e444dd60b29cbd6002fe02d493cb9a5e9ba43dc",
+    "cum-dog.mp3": "c89e29d0c353990377232221aa69b8d8fa3206c3",
+    "cum-cow.mp3": "43bb4e7df6ff91b5521f7fcc7c2a9ce29a273c68",
+    "cum-fish.mp3": "2a8128804ebd1f21fb607cbf1914f03c72a10a14",
+    "cum-bird.mp3": "baeeeaf9a00e1ebc7932dfdf33d5f3203bca6474",
+    "cum-frog.mp3": "fdf0b1830a421d2491958ec0e31f421ca809a132",
+    "cum-red.mp3": "a566bf1816d46c779741331731181e2b2b6fb9b3",
+    "cum-blue.mp3": "c6af67cff50a9e06d3f42a2adadfda3bf64b11a9",
+    "cum-yellow.mp3": "25c480fc55c752b50e90de226e67cdb7aff61a25",
+    "cum-green.mp3": "eeb06f3a3e25058020a0f79fee83139c2ec4684c",
+    "cum-purple.mp3": "46bec278c0c2dfbb6b6d242bb32d60a5af3aa08e",
+    "cum-black.mp3": "28db217bc02e931c40442acb5fcec6b29d5e628a",
+    "cum-apple.mp3": "0829a9c97ea56671025e6c9bad79e4e469349e60",
+    "cum-bread.mp3": "17b3ae175f2246d0ac32d852e140b86a93d5c8ca",
+    "cum-milk.mp3": "9ae79307261f11ce9a6be30be273f864981bb0ba",
+    "cum-egg.mp3": "02631ddaf157f0ffb0b684b46937bd916342317e",
+    "cum-cheese.mp3": "97b818255c740567ece638f0fd6ac438d75bedaa",
+    "cum-banana.mp3": "52a94bec0c7a9f46345091aa89dfe8bc25204fca",
+    "cum-mother.mp3": "6ae9b416f7eca67a995e7d2a480c4990ea1a06cd",
+    "cum-father.mp3": "2501261a6cc28ec5211b1b0c52f54efa273b998a",
+    "cum-baby.mp3": "a2fbf0af8c644b14627bf90442de2f097ddd7c95",
+    "cum-grandmother.mp3": "76faa0588707849a88ae8f7accf13a8ead05f5c7",
+    "cum-grandfather.mp3": "4b30d7ca1c18ea79a3a5a1e0eff1fdb6ff746954",
+    "cum-girl.mp3": "6ed0037e76856ecc5fdaec591e5c8f155472d788",
+    "cum-hello.mp3": "b7fad1f42637f3ed108fe460cdb91da8bbd0d5c8",
+    "cum-good-morning.mp3": "58fe68da5c09ec80e1f4e75ea5edcd9742bb7914",
+    "cum-good-night.mp3": "ab92eac92150a01a2497f2edcc681f785f3f1e5d",
+    "cum-thank-you.mp3": "7c932ea3af0a8f72a26a8e938351f52ab80a3122",
+    "cum-please.mp3": "37bcd4034757ba04bc40b43171d568fade597130",
+    "cum-goodbye.mp3": "998ac86840b034fe21bd7cbf6e06bb296f003c4e",
     "en-salut-final.mp3": "b1b897645792074ff3967613dd46add938c7e49d",
+    "cum-book.mp3": "9a102fa48d08c41ba12e1a710959ca0af730cd68",
+    "cum-pencil.mp3": "fda6d607873c97ec6560193f50585d762cffb344",
+    "cum-school.mp3": "d2a7a1506a684db062a799d6c86f48c6d926d382",
+    "cum-school-bag.mp3": "2b5169a05b1048f6f95f7561fe96127ec476b14a",
+    "cum-clock.mp3": "46c8e73371c545a499d1485b9b13bc97e19848e3",
+    "cum-door.mp3": "379ec3a6dc99d425b971b0c9df6914f37f42ee77",
     "en-scoala-final.mp3": "347c19ff39230f54f9ef73b2e4944a33d4439528",
     "anotimpuri-1.mp3": "08cfa5e3e83d80adc2acef3ec2ee0cbcee5f2ac3",
     "anotimpuri-1-q.mp3": "a6c4ab597fceaa46a496e3f4912aa8ee3f4e866b",
@@ -173,7 +209,7 @@
     "anotimpuri-final.mp3": "46c9ecfeff02aa20b4963704cebf0801db5c428e",
     "locuri-1.mp3": "d4d0b6639ccc71afb9898516934c93d0cde253d0",
     "locuri-1-q.mp3": "0f0a403ef9bdd0dfc62ea61ae430f191061fbc78",
-    "locuri-2.mp3": "d6fd7940d9fee606fdf30a33db8663fa2c998673",
+    "locuri-2.mp3": "c7f36f1fb95bb59b371443fef03adb1c3c83b8e2",
     "locuri-2-q.mp3": "349f93b8fe38345060f43071c0c6ec471acc7a3f",
     "locuri-3.mp3": "8d9e46c6a9e62cd4bbbd57338caf2799cdc36aed",
     "locuri-3-q.mp3": "546ccbf297453d494c487b91f344e162994f05b1",
@@ -205,8 +241,8 @@
     "pamant-3-q.mp3": "015a91eda3225be9324b7bc40298d88e2d7f38a6",
     "pamant-4.mp3": "2da2269e6f04630b79cc5d4761d06d8b1df739c7",
     "pamant-4-q.mp3": "ba519686a490303224394f1f353879bf4941b1e4",
-    "pamant-5.mp3": "0021f1cedf60c02efbdd81cad50dd54dd40cf542",
-    "pamant-5-q.mp3": "6ac5562245308add8aef9e866e8094319b570a27",
+    "pamant-5.mp3": "2742abb89c17281572dc7b617fd7f50e797c4691",
+    "pamant-5-q.mp3": "ea8658e10533ad51673c5ac2f96989d23ac89931",
     "pamant-6.mp3": "2aa22e4b26e5166f4bb99b50cac6c569d893edb4",
     "pamant-6-q.mp3": "49802b44a5dc1347fd62fb341a6b6e21e3cf2eee",
     "pamant-final.mp3": "da160dfd01ab44d283a48aeb640ed5390a5d481b",
@@ -248,7 +284,7 @@
     "simturi-5-q.mp3": "aabcabc38009477dedf8348bf08add3e14198540",
     "simturi-6.mp3": "0f2f9cd6b1f313e7a1821716760176f1be5b6fbe",
     "simturi-6-q.mp3": "addbdba72ecb4c57b5a55da64a641cdca65c4ca2",
-    "simturi-final.mp3": "d964618a989ccf5948dd392fbe8ba62be0de1243",
+    "simturi-final.mp3": "1a795fa091e2b644b551f09705e01920e56bb843",
     "ferma-1.mp3": "1839d85a1b07927a8cee154418e32bb40b74c044",
     "ferma-1-q.mp3": "1589a866ca91ca3ce21ccaa3abcc741585c52b69",
     "ferma-2.mp3": "2b7546fab3a408477b73c75dddb158d38cdb206c",
@@ -281,11 +317,11 @@
     "hrana-2-q.mp3": "bba14e19bfe06d92624c6f8ac0007a326cf70237",
     "hrana-3.mp3": "34ef7ff752e9de673ef876a8c4fc5b68c9b9f9c9",
     "hrana-3-q.mp3": "38c49dfde37984814c2bc960c600dfa76d5711b1",
-    "hrana-4.mp3": "5059d861f2f20b9f6a670efae05418344bce84c3",
+    "hrana-4.mp3": "61ffe2db965161ed7f4a05bde4a59db519b53977",
     "hrana-4-q.mp3": "fb681626e794a32e5561aca2234773647bb3de86",
     "hrana-5.mp3": "fd44a065cde8c6df93705aa9c48c38d33b06d59f",
     "hrana-5-q.mp3": "776768f163a256cf0c3dc8bdcbf00a6cd3f55c9f",
-    "hrana-6.mp3": "946bae88f49aa8ac06933797918b53faf004db36",
+    "hrana-6.mp3": "dae76df251f39b7cd204d7f0bf27be94559c8f1e",
     "hrana-6-q.mp3": "b6b87fc4c95bfe1038a11afe3506a952125b2087",
     "hrana-final.mp3": "e543264e189071e5a0f42389f1a38056907924a7",
     "corp-1.mp3": "265d92484eac5950e374d14ba437cc4a5ef02eb8",
@@ -315,9 +351,7 @@
     "grupe-6-q.mp3": "41f2d436bb2afe5c640506654b38e72c5333b712",
     "grupe-final.mp3": "297022cf20b2fb980b4944ab10c0808725b503cf",
     "meniu-invata.mp3": "7aca19722142c4e09a97e4e02fbb049841e39b30",
-    "en-asculta.mp3": "46cb90981fadcbe0e8d840201dd34222e1f75968",
-    "en-alege.mp3": "e5bdb2694eee5ef3a4d888fa003de1292b6c2e0b",
-    "en-spune.mp3": "9447eae9f77b125ebf07dfce6d6d3bcaf652d718"
+    "en-asculta.mp3": "46cb90981fadcbe0e8d840201dd34222e1f75968"
   },
   "masculin": {
     "opuse-1.mp3": "f43c95f97e681ccad46f74473460164c9d4ab294",
@@ -476,7 +510,43 @@
     "timp-6.mp3": "80675ab0c97abe0505e14f13ac61f15b393a3dc0",
     "timp-6-q.mp3": "8a3aad4ee2d770626df524864f57750dda6bb020",
     "timp-final.mp3": "072872dedcf80c2c1a557e67123496df00df3c15",
+    "cum-cat.mp3": "a96caf92ec6bdcc9dd771851d46982d263fc1ee9",
+    "cum-dog.mp3": "09980387a71ade74b3dc2be5d2e54e75afdcd390",
+    "cum-cow.mp3": "c1349b481392be7417e3cfb4803ffdf40088ce29",
+    "cum-fish.mp3": "9d17e22b039248a00f3992697332924d470dc847",
+    "cum-bird.mp3": "e27bb7099809249a3d84a3ddd96ef752b55efd5c",
+    "cum-frog.mp3": "7c6d5ea8c5eed39bf7f25d80d6b9b53928ebebfd",
+    "cum-red.mp3": "4b4a4a98c975e3e2c73a2da708a606c936f13e87",
+    "cum-blue.mp3": "1dd53f84c29bc51273b9802272a81847b4f44f03",
+    "cum-yellow.mp3": "8235debeeddbe58bc60748896228484a8c31f0da",
+    "cum-green.mp3": "a5b9f9dab47276bb4050d4258bc31fb3fb562adc",
+    "cum-purple.mp3": "7376c30ae7174bb823a0bb69b5c46d0e378a60a1",
+    "cum-black.mp3": "ad108e94fb6ba0396c56158c5784b136686d288e",
+    "cum-apple.mp3": "60a5e59b8af17f3aa89de990137ff40eea3c1932",
+    "cum-bread.mp3": "11270496f54927d307c08365b072cd493be5fefa",
+    "cum-milk.mp3": "a4630f893a107bffbdc05c135f2f1a2690c5a560",
+    "cum-egg.mp3": "9d2d01b81c7274f7f4ec723708a8c9d90d9efa6d",
+    "cum-cheese.mp3": "4d63ed36daf4bb95210eba98af29dd9401b7d75b",
+    "cum-banana.mp3": "86b9d9fceb05039f6c19f013f72ef6c2933a6a59",
+    "cum-mother.mp3": "f0c2f494a2796630ddafd3f4b70e8df44f7bbf7e",
+    "cum-father.mp3": "96e4d32742c98c0c9883aefc3e4374eb7ba95b3b",
+    "cum-baby.mp3": "2bb69dd8ffb72084237cd15ac1404cd76d9a6623",
+    "cum-grandmother.mp3": "19a8c079ea1155c43e8582f610c915b410cae66a",
+    "cum-grandfather.mp3": "3cbcdfa58a3900b7a970cebfcd7fa96755e723fe",
+    "cum-girl.mp3": "12af5483333fb2addb66f053df15895ce8d926ca",
+    "cum-hello.mp3": "52a66d18a1632e93e17381c938846aa55268a47e",
+    "cum-good-morning.mp3": "6539be916f4df5dd86e6fe75a0ee66dae226f4e2",
+    "cum-good-night.mp3": "f508cbe5c81dd00351b18c07b2a0aab8934822cd",
+    "cum-thank-you.mp3": "8dcedf8c3a8871f80d6bc0d9a027db6db73e11e4",
+    "cum-please.mp3": "6cea75d6161c4a57d52b6e145f3396944252056f",
+    "cum-goodbye.mp3": "a45e6aa4728f85f229ceb0db0b0f3892e937efe8",
     "en-salut-final.mp3": "6ff958ed312d37ea7eafdc93a18d1f86d0a1fcb5",
+    "cum-book.mp3": "c23c1d196960ed6c2033323d8c8950bdefad96e3",
+    "cum-pencil.mp3": "c7a95f4f47cde369e0f5607fcb0e673753b2ffc1",
+    "cum-school.mp3": "8080c576dad086b46d158b7dca266377d74186b5",
+    "cum-school-bag.mp3": "b46ab947761ade2bd6f9a777103a7e1c7faf093d",
+    "cum-clock.mp3": "b943cd044e935438e075c1e00449559f2c433dd5",
+    "cum-door.mp3": "5abcd94c58c70045a64ce089617c1c20cbf4c2e7",
     "en-scoala-final.mp3": "b2f31f83c6667e6c9db18265042b045d73fe5203",
     "anotimpuri-1.mp3": "7858b47883eff188201fa7c5644642752dce4992",
     "anotimpuri-1-q.mp3": "6d8c1a642fe30009438452b0332ef9436ba072e5",
@@ -493,7 +563,7 @@
     "anotimpuri-final.mp3": "ae0c49e34b86211fb5bee6acf49a0653d27b381d",
     "locuri-1.mp3": "079564d15b1c031ab0b91a5775477bfb230da6d3",
     "locuri-1-q.mp3": "17f0cf67f23d41b8d3c9c130f84d3b1285402dcb",
-    "locuri-2.mp3": "b2e0c8d37b167e79c1861bb00cd6aa9fd6951b20",
+    "locuri-2.mp3": "51d857ca56903667817b119aa8dd3dccaa22e34f",
     "locuri-2-q.mp3": "d857a9ef364577b3f2cc25a78253e3be37d96f3f",
     "locuri-3.mp3": "9efb7105e253b58ce62b219f68fb2c806b61b763",
     "locuri-3-q.mp3": "b28c15b0be58d24b8f2778704fac2ec70bfa580a",
@@ -525,8 +595,8 @@
     "pamant-3-q.mp3": "2c1711d61bc998b1a024ccd95840dff0d5978a51",
     "pamant-4.mp3": "58d237cdffb49f19dfdf68a918f69d306bf59e97",
     "pamant-4-q.mp3": "469a4096fc3795e4434c59d6575e3e1c0b852f03",
-    "pamant-5.mp3": "268440a422d957c0147354c73412d9f1d0924d84",
-    "pamant-5-q.mp3": "aa5647efd77e7e52e0329d55b9d94972c03fd5cd",
+    "pamant-5.mp3": "1973585f39d46e8d42019c5e4035571645cc3322",
+    "pamant-5-q.mp3": "400d9042997bc521e70f52e2038c4c7eab78e26b",
     "pamant-6.mp3": "11ecc9a07201cfc75902d1a5b7c5deda7aa7a248",
     "pamant-6-q.mp3": "105a3b8bb1262ad434d00883dc39a757f9482e3e",
     "pamant-final.mp3": "958066900219ede377f328067e65aada82ce30a1",
@@ -568,7 +638,7 @@
     "simturi-5-q.mp3": "b2c72ed1549e34136f9e8b3d8e6375a24cb57146",
     "simturi-6.mp3": "ec8bedc81ac01d5a24640675c5593ec3d92a1a96",
     "simturi-6-q.mp3": "6b9ac485ff6071d1d8ea95823c161ee8ffb62f37",
-    "simturi-final.mp3": "2acd25b40828411ace7a47785ba6141f6af89949",
+    "simturi-final.mp3": "62c9044a05310ae449c539bc326593cff4910c27",
     "ferma-1.mp3": "7ebc1d28b65208675afee725b6052e158a0f227f",
     "ferma-1-q.mp3": "0e76d43a6f63699479d5df90e61f0af6736fe40f",
     "ferma-2.mp3": "8690f17558d0f3150d245f8ba9645d46e02002e8",
@@ -601,11 +671,11 @@
     "hrana-2-q.mp3": "ef52793cebc8c8be0a534f0c246310820986c54a",
     "hrana-3.mp3": "a44423c6f4d8080adf2363fb460d939a5ae026a6",
     "hrana-3-q.mp3": "addace16cc4ba7d967bf35a8781b4ad9ec824806",
-    "hrana-4.mp3": "aa8f18e52bb4487e2ad26f2f500e0c258a2162df",
+    "hrana-4.mp3": "7730a819a8a0ecb2ca47256d54dc59fd48fc14bf",
     "hrana-4-q.mp3": "daffadc64256cd24c088dc1860d37dce6a9d8e27",
     "hrana-5.mp3": "eb3a461e244ed3e5a77c410344ea5701c4fcac8b",
     "hrana-5-q.mp3": "f2a423efda3fe60357cbc8f1366189bc1cef699b",
-    "hrana-6.mp3": "ef11f0d89f3b2ac17bfb583fcaa1102ee917d758",
+    "hrana-6.mp3": "63ce57df7c66215f0cc0c2323624ff8447cc57db",
     "hrana-6-q.mp3": "5e51dcf25642877c7b2d3a3c4611a16e4a19731f",
     "hrana-final.mp3": "0fa1bc068ba53832c6eecfd150a09036b73374f5",
     "corp-1.mp3": "01cf2764541f5313a5f12f0c89ed89d7f93aec89",
@@ -635,9 +705,7 @@
     "grupe-6-q.mp3": "991638dc64d910732e8b832aa4129a9748734173",
     "grupe-final.mp3": "670f93845e39fc4c2eb19f0c16a2c26917d06271",
     "meniu-invata.mp3": "ce28cad13bf4d6bd3968ec4221ac71b1289701ca",
-    "en-asculta.mp3": "a82e3d5d4991be85bb485da41a87b60a30373049",
-    "en-alege.mp3": "bb79d83ca21e110a43134613097c24fcc7db90b8",
-    "en-spune.mp3": "80672fa02cfc4f0403933c712e2955348bb7dab6"
+    "en-asculta.mp3": "a82e3d5d4991be85bb485da41a87b60a30373049"
   },
   "timing": {
     "feminin": {
@@ -1577,10 +1645,226 @@
           3.91
         ]
       ],
+      "cum-cat.mp3": [
+        [
+          0.6,
+          3.22
+        ]
+      ],
+      "cum-dog.mp3": [
+        [
+          0.6,
+          3.02
+        ]
+      ],
+      "cum-cow.mp3": [
+        [
+          0.6,
+          2.86
+        ]
+      ],
+      "cum-fish.mp3": [
+        [
+          0.6,
+          3.36
+        ]
+      ],
+      "cum-bird.mp3": [
+        [
+          0.6,
+          3.16
+        ]
+      ],
+      "cum-frog.mp3": [
+        [
+          0.6,
+          2.86
+        ]
+      ],
+      "cum-red.mp3": [
+        [
+          0.6,
+          2.86
+        ]
+      ],
+      "cum-blue.mp3": [
+        [
+          0.6,
+          2.96
+        ]
+      ],
+      "cum-yellow.mp3": [
+        [
+          0.6,
+          2.75
+        ]
+      ],
+      "cum-green.mp3": [
+        [
+          0.6,
+          3.2
+        ]
+      ],
+      "cum-purple.mp3": [
+        [
+          0.6,
+          2.91
+        ]
+      ],
+      "cum-black.mp3": [
+        [
+          0.6,
+          3.08
+        ]
+      ],
+      "cum-apple.mp3": [
+        [
+          0.6,
+          2.82
+        ]
+      ],
+      "cum-bread.mp3": [
+        [
+          0.6,
+          3.08
+        ]
+      ],
+      "cum-milk.mp3": [
+        [
+          0.6,
+          2.86
+        ]
+      ],
+      "cum-egg.mp3": [
+        [
+          0.6,
+          3.03
+        ]
+      ],
+      "cum-cheese.mp3": [
+        [
+          0.6,
+          3.02
+        ]
+      ],
+      "cum-banana.mp3": [
+        [
+          0.6,
+          2.79
+        ]
+      ],
+      "cum-mother.mp3": [
+        [
+          0.6,
+          2.72
+        ]
+      ],
+      "cum-father.mp3": [
+        [
+          0.6,
+          3.1
+        ]
+      ],
+      "cum-baby.mp3": [
+        [
+          0.6,
+          2.97
+        ]
+      ],
+      "cum-grandmother.mp3": [
+        [
+          0.6,
+          3.02
+        ]
+      ],
+      "cum-grandfather.mp3": [
+        [
+          0.6,
+          2.83
+        ]
+      ],
+      "cum-girl.mp3": [
+        [
+          0.6,
+          3.03
+        ]
+      ],
+      "cum-hello.mp3": [
+        [
+          0.6,
+          3.02
+        ]
+      ],
+      "cum-good-morning.mp3": [
+        [
+          0.6,
+          3.01
+        ]
+      ],
+      "cum-good-night.mp3": [
+        [
+          0.6,
+          3.42
+        ]
+      ],
+      "cum-thank-you.mp3": [
+        [
+          0.6,
+          3.26
+        ]
+      ],
+      "cum-please.mp3": [
+        [
+          0.6,
+          3.12
+        ]
+      ],
+      "cum-goodbye.mp3": [
+        [
+          0.6,
+          3.43
+        ]
+      ],
       "en-salut-final.mp3": [
         [
           0.6,
           5.38
+        ]
+      ],
+      "cum-book.mp3": [
+        [
+          0.6,
+          3.08
+        ]
+      ],
+      "cum-pencil.mp3": [
+        [
+          0.6,
+          3.04
+        ]
+      ],
+      "cum-school.mp3": [
+        [
+          0.6,
+          2.86
+        ]
+      ],
+      "cum-school-bag.mp3": [
+        [
+          0.6,
+          3.14
+        ]
+      ],
+      "cum-clock.mp3": [
+        [
+          0.6,
+          2.74
+        ]
+      ],
+      "cum-door.mp3": [
+        [
+          0.6,
+          2.68
         ]
       ],
       "en-scoala-final.mp3": [
@@ -1682,7 +1966,7 @@
       "locuri-2.mp3": [
         [
           0.6,
-          5.03
+          5.48
         ]
       ],
       "locuri-2-q.mp3": [
@@ -1894,13 +2178,13 @@
       "pamant-5.mp3": [
         [
           0.6,
-          7.03
+          6.18
         ]
       ],
       "pamant-5-q.mp3": [
         [
           0.6,
-          3.89
+          3.3
         ]
       ],
       "pamant-6.mp3": [
@@ -2152,7 +2436,7 @@
       "simturi-final.mp3": [
         [
           0.6,
-          4.47
+          6.22
         ]
       ],
       "ferma-1.mp3": [
@@ -2354,7 +2638,7 @@
       "hrana-4.mp3": [
         [
           0.6,
-          4.47
+          4.02
         ]
       ],
       "hrana-4-q.mp3": [
@@ -2378,7 +2662,7 @@
       "hrana-6.mp3": [
         [
           0.6,
-          5.7
+          8.46
         ]
       ],
       "hrana-6-q.mp3": [
@@ -2559,18 +2843,6 @@
         [
           0.6,
           2.8
-        ]
-      ],
-      "en-alege.mp3": [
-        [
-          0.6,
-          2.34
-        ]
-      ],
-      "en-spune.mp3": [
-        [
-          0.6,
-          2.28
         ]
       ]
     },
@@ -3511,10 +3783,226 @@
           3.65
         ]
       ],
+      "cum-cat.mp3": [
+        [
+          0.6,
+          3.22
+        ]
+      ],
+      "cum-dog.mp3": [
+        [
+          0.6,
+          2.86
+        ]
+      ],
+      "cum-cow.mp3": [
+        [
+          0.6,
+          2.94
+        ]
+      ],
+      "cum-fish.mp3": [
+        [
+          0.6,
+          2.86
+        ]
+      ],
+      "cum-bird.mp3": [
+        [
+          0.6,
+          3.19
+        ]
+      ],
+      "cum-frog.mp3": [
+        [
+          0.6,
+          3.16
+        ]
+      ],
+      "cum-red.mp3": [
+        [
+          0.6,
+          2.34
+        ]
+      ],
+      "cum-blue.mp3": [
+        [
+          0.6,
+          3.22
+        ]
+      ],
+      "cum-yellow.mp3": [
+        [
+          0.6,
+          3.22
+        ]
+      ],
+      "cum-green.mp3": [
+        [
+          0.6,
+          2.99
+        ]
+      ],
+      "cum-purple.mp3": [
+        [
+          0.6,
+          2.81
+        ]
+      ],
+      "cum-black.mp3": [
+        [
+          0.6,
+          2.6
+        ]
+      ],
+      "cum-apple.mp3": [
+        [
+          0.6,
+          3.25
+        ]
+      ],
+      "cum-bread.mp3": [
+        [
+          0.6,
+          2.63
+        ]
+      ],
+      "cum-milk.mp3": [
+        [
+          0.6,
+          2.41
+        ]
+      ],
+      "cum-egg.mp3": [
+        [
+          0.6,
+          2.86
+        ]
+      ],
+      "cum-cheese.mp3": [
+        [
+          0.6,
+          3.21
+        ]
+      ],
+      "cum-banana.mp3": [
+        [
+          0.6,
+          2.74
+        ]
+      ],
+      "cum-mother.mp3": [
+        [
+          0.6,
+          2.42
+        ]
+      ],
+      "cum-father.mp3": [
+        [
+          0.6,
+          2.93
+        ]
+      ],
+      "cum-baby.mp3": [
+        [
+          0.6,
+          3.25
+        ]
+      ],
+      "cum-grandmother.mp3": [
+        [
+          0.6,
+          2.86
+        ]
+      ],
+      "cum-grandfather.mp3": [
+        [
+          0.6,
+          3.0
+        ]
+      ],
+      "cum-girl.mp3": [
+        [
+          0.6,
+          2.68
+        ]
+      ],
+      "cum-hello.mp3": [
+        [
+          0.6,
+          3.28
+        ]
+      ],
+      "cum-good-morning.mp3": [
+        [
+          0.6,
+          3.7
+        ]
+      ],
+      "cum-good-night.mp3": [
+        [
+          0.6,
+          3.39
+        ]
+      ],
+      "cum-thank-you.mp3": [
+        [
+          0.6,
+          2.74
+        ]
+      ],
+      "cum-please.mp3": [
+        [
+          0.6,
+          3.02
+        ]
+      ],
+      "cum-goodbye.mp3": [
+        [
+          0.6,
+          3.76
+        ]
+      ],
       "en-salut-final.mp3": [
         [
           0.6,
           5.56
+        ]
+      ],
+      "cum-book.mp3": [
+        [
+          0.6,
+          3.22
+        ]
+      ],
+      "cum-pencil.mp3": [
+        [
+          0.6,
+          3.0
+        ]
+      ],
+      "cum-school.mp3": [
+        [
+          0.6,
+          2.23
+        ]
+      ],
+      "cum-school-bag.mp3": [
+        [
+          0.6,
+          3.04
+        ]
+      ],
+      "cum-clock.mp3": [
+        [
+          0.6,
+          3.13
+        ]
+      ],
+      "cum-door.mp3": [
+        [
+          0.6,
+          3.56
         ]
       ],
       "en-scoala-final.mp3": [
@@ -3616,7 +4104,7 @@
       "locuri-2.mp3": [
         [
           0.6,
-          4.69
+          6.53
         ]
       ],
       "locuri-2-q.mp3": [
@@ -3828,13 +4316,13 @@
       "pamant-5.mp3": [
         [
           0.6,
-          7.65
+          6.72
         ]
       ],
       "pamant-5-q.mp3": [
         [
           0.6,
-          3.44
+          3.35
         ]
       ],
       "pamant-6.mp3": [
@@ -4086,7 +4574,7 @@
       "simturi-final.mp3": [
         [
           0.6,
-          4.82
+          6.06
         ]
       ],
       "ferma-1.mp3": [
@@ -4288,7 +4776,7 @@
       "hrana-4.mp3": [
         [
           0.6,
-          4.9
+          4.32
         ]
       ],
       "hrana-4-q.mp3": [
@@ -4312,7 +4800,7 @@
       "hrana-6.mp3": [
         [
           0.6,
-          4.67
+          9.98
         ]
       ],
       "hrana-6-q.mp3": [
@@ -4494,18 +4982,6 @@
           0.6,
           3.03
         ]
-      ],
-      "en-alege.mp3": [
-        [
-          0.6,
-          2.29
-        ]
-      ],
-      "en-spune.mp3": [
-        [
-          0.6,
-          2.32
-        ]
       ]
     }
   },
@@ -4667,7 +5143,43 @@
       "timp-6.mp3": "chirp",
       "timp-6-q.mp3": "chirp",
       "timp-final.mp3": "chirp",
+      "cum-cat.mp3": "chirp",
+      "cum-dog.mp3": "chirp",
+      "cum-cow.mp3": "chirp",
+      "cum-fish.mp3": "chirp",
+      "cum-bird.mp3": "chirp",
+      "cum-frog.mp3": "chirp",
+      "cum-red.mp3": "chirp",
+      "cum-blue.mp3": "chirp",
+      "cum-yellow.mp3": "chirp",
+      "cum-green.mp3": "chirp",
+      "cum-purple.mp3": "chirp",
+      "cum-black.mp3": "chirp",
+      "cum-apple.mp3": "chirp",
+      "cum-bread.mp3": "chirp",
+      "cum-milk.mp3": "chirp",
+      "cum-egg.mp3": "chirp",
+      "cum-cheese.mp3": "chirp",
+      "cum-banana.mp3": "chirp",
+      "cum-mother.mp3": "chirp",
+      "cum-father.mp3": "chirp",
+      "cum-baby.mp3": "chirp",
+      "cum-grandmother.mp3": "chirp",
+      "cum-grandfather.mp3": "chirp",
+      "cum-girl.mp3": "chirp",
+      "cum-hello.mp3": "chirp",
+      "cum-good-morning.mp3": "chirp",
+      "cum-good-night.mp3": "chirp",
+      "cum-thank-you.mp3": "chirp",
+      "cum-please.mp3": "chirp",
+      "cum-goodbye.mp3": "chirp",
       "en-salut-final.mp3": "chirp",
+      "cum-book.mp3": "chirp",
+      "cum-pencil.mp3": "chirp",
+      "cum-school.mp3": "chirp",
+      "cum-school-bag.mp3": "chirp",
+      "cum-clock.mp3": "chirp",
+      "cum-door.mp3": "chirp",
       "en-scoala-final.mp3": "chirp",
       "anotimpuri-1.mp3": "chirp",
       "anotimpuri-1-q.mp3": "chirp",
@@ -4826,9 +5338,7 @@
       "grupe-6-q.mp3": "chirp",
       "grupe-final.mp3": "chirp",
       "meniu-invata.mp3": "chirp",
-      "en-asculta.mp3": "chirp",
-      "en-alege.mp3": "chirp",
-      "en-spune.mp3": "chirp"
+      "en-asculta.mp3": "chirp"
     },
     "masculin": {
       "opuse-1.mp3": "chirp",
@@ -4987,7 +5497,43 @@
       "timp-6.mp3": "chirp",
       "timp-6-q.mp3": "chirp",
       "timp-final.mp3": "chirp",
+      "cum-cat.mp3": "chirp",
+      "cum-dog.mp3": "chirp",
+      "cum-cow.mp3": "chirp",
+      "cum-fish.mp3": "chirp",
+      "cum-bird.mp3": "chirp",
+      "cum-frog.mp3": "chirp",
+      "cum-red.mp3": "chirp",
+      "cum-blue.mp3": "chirp",
+      "cum-yellow.mp3": "chirp",
+      "cum-green.mp3": "chirp",
+      "cum-purple.mp3": "chirp",
+      "cum-black.mp3": "chirp",
+      "cum-apple.mp3": "chirp",
+      "cum-bread.mp3": "chirp",
+      "cum-milk.mp3": "chirp",
+      "cum-egg.mp3": "chirp",
+      "cum-cheese.mp3": "chirp",
+      "cum-banana.mp3": "chirp",
+      "cum-mother.mp3": "chirp",
+      "cum-father.mp3": "chirp",
+      "cum-baby.mp3": "chirp",
+      "cum-grandmother.mp3": "chirp",
+      "cum-grandfather.mp3": "chirp",
+      "cum-girl.mp3": "chirp",
+      "cum-hello.mp3": "chirp",
+      "cum-good-morning.mp3": "chirp",
+      "cum-good-night.mp3": "chirp",
+      "cum-thank-you.mp3": "chirp",
+      "cum-please.mp3": "chirp",
+      "cum-goodbye.mp3": "chirp",
       "en-salut-final.mp3": "chirp",
+      "cum-book.mp3": "chirp",
+      "cum-pencil.mp3": "chirp",
+      "cum-school.mp3": "chirp",
+      "cum-school-bag.mp3": "chirp",
+      "cum-clock.mp3": "chirp",
+      "cum-door.mp3": "chirp",
       "en-scoala-final.mp3": "chirp",
       "anotimpuri-1.mp3": "chirp",
       "anotimpuri-1-q.mp3": "chirp",
@@ -5146,9 +5692,7 @@
       "grupe-6-q.mp3": "chirp",
       "grupe-final.mp3": "chirp",
       "meniu-invata.mp3": "chirp",
-      "en-asculta.mp3": "chirp",
-      "en-alege.mp3": "chirp",
-      "en-spune.mp3": "chirp"
+      "en-asculta.mp3": "chirp"
     }
   }
 }

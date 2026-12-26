@@ -2,12 +2,12 @@
   "feminin": {
     "replica-01.mp3": "147737e7d0fb7a2c44df5197e0954f33f057f7f0",
     "replica-02.mp3": "64737d876d8260a320cfa74b6d08074c94039c0f",
-    "replica-03.mp3": "79430ddd4681b95c6021737078ccc4653bb4fcac",
-    "replica-04.mp3": "986a4a24b6c28ba9d1994ccec8e234a3e5623982",
+    "replica-03.mp3": "88e59d6217c927b9798d96c8e981c365ea6671cd",
+    "replica-04.mp3": "1f524cccc8581ee12ae59bf26ecdcb8bd889ea3a",
     "replica-05.mp3": "308d20e849fb6568f763c4b3e28c2b3614559dc7",
-    "replica-06.mp3": "9a8eec2bf94c6553795753bccd86ae968d19806e",
-    "bravo-01.mp3": "fb732bf19e62c54524b3f6cbc643a3bb0bcb09ab",
-    "bravo-02.mp3": "feb488a8fc519c98df29f544eacfad1b3c34c47b",
+    "replica-06.mp3": "53d8aeb7ae4890af0791972f15e3455466bb9c42",
+    "bravo-01.mp3": "f9eb7771d2d00b83ccb02ccd4217442b8a6ae9ad",
+    "bravo-02.mp3": "22ab16b51138dbefabdba7c8b3f87a755025247e",
     "bravo-03.mp3": "67aec56b06d35c7169c193d0cbcebb18c58595ab",
     "incearca-01.mp3": "c02fcf7a65bbfbf82c5e443b1db0865705aca70d",
     "incearca-02.mp3": "93d9049b9b9e1737d96f13aa25285512bd729637",
@@ -44,13 +44,13 @@
       "replica-03.mp3": [
         [
           0.6,
-          4.41
+          4.2
         ]
       ],
       "replica-04.mp3": [
         [
           0.6,
-          4.97
+          4.31
         ]
       ],
       "replica-05.mp3": [
@@ -62,19 +62,19 @@
       "replica-06.mp3": [
         [
           0.6,
-          4.94
+          4.54
         ]
       ],
       "bravo-01.mp3": [
         [
           0.6,
-          3.37
+          3.66
         ]
       ],
       "bravo-02.mp3": [
         [
           0.6,
-          4.12
+          3.95
         ]
       ],
       "bravo-03.mp3": [
@@ -181,12 +181,12 @@
     "feminin": {
       "replica-01.mp3": "chirp",
       "replica-02.mp3": "chirp",
-      "replica-03.mp3": "chirp",
-      "replica-04.mp3": "chirp",
+      "replica-03.mp3": "gemini",
+      "replica-04.mp3": "gemini",
       "replica-05.mp3": "chirp",
-      "replica-06.mp3": "chirp",
-      "bravo-01.mp3": "chirp",
-      "bravo-02.mp3": "chirp",
+      "replica-06.mp3": "gemini",
+      "bravo-01.mp3": "gemini",
+      "bravo-02.mp3": "gemini",
       "bravo-03.mp3": "chirp",
       "incearca-01.mp3": "chirp",
       "incearca-02.mp3": "chirp",
