@@ -1,11 +1,11 @@
 (function () {
   "use strict";
 
-  // Cine a cerut „mișcare redusă” în sistem vede paginile schimbându-se fără animație.
+  // Cine a cerut „mișcare redusă” în sistem vede paginile topindu-se scurt una în alta, fără foaie care zboară.
   var REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var TURN_MS = REDUCED_MOTION ? 1 : 1000;    // o întoarcere completă de pagină, ca într-o carte adevărată
-  var MIN_TURN_MS = REDUCED_MOTION ? 1 : 350; // după un swipe, restul întoarcerii nu e mai scurt de atât
-  var FAST_TURN_MS = REDUCED_MOTION ? 1 : 240; // când cel mic apasă repede de mai multe ori, foile se dau repede
+  var TURN_MS = REDUCED_MOTION ? 160 : 1050;     // o întoarcere completă de pagină, ca într-o carte adevărată
+  var MIN_TURN_MS = REDUCED_MOTION ? 80 : 380;   // după un swipe, restul întoarcerii nu e mai scurt de atât
+  var FAST_TURN_MS = REDUCED_MOTION ? 40 : 260;  // când cel mic apasă repede de mai multe ori, foile se dau repede
   var BACK_EDGE = 0.2;     // atingerea în marginea din stânga a cărții = pagina dinainte
   var FORWARD_EDGE = 0.75; // de aici spre dreapta = pagina următoare; la mijloc, atingerea nu dă pagina
   var TAP_MAX_MOVE = 10;
@@ -283,9 +283,7 @@
       front.appendChild(end);
     }
 
-    front.appendChild(el("div", "shade"));
     sheet.appendChild(front);
-    sheet.appendChild(el("div", "face face-back"));
     return sheet;
   }
 
@@ -376,6 +374,7 @@
   function jumpTo(target) {
     stopAudio();
     cancelFlight();
+    closeCurl();
     busy = false;
     index = goal = target;
     if (!target) updateResume();
@@ -392,9 +391,15 @@
   var GOOD_TEXT_PX = 15;
   var MIN_TEXT_PX = 13;
   var MIN_ART = 0.7;
+  var fitRound = 0; // crește când se schimbă mărimea cărții sau fontul: toate paginile se potrivesc din nou
+  // O pagină deja potrivită nu se mai măsoară la fiecare întoarcere (altfel așezarea foii s-ar poticni).
+  function fitIfNeeded(sheet) {
+    if (sheet && sheet.fitRound !== fitRound) fitSheet(sheet);
+  }
   function fitSheet(sheet) {
     var text = sheet && sheet.querySelector(".sheet-text, .sheet-end");
     if (!text) return;
+    sheet.fitRound = fitRound;
     text.style.fontSize = "";
     sheet.style.removeProperty("--art");
     var overflows = function () { return text.scrollHeight > text.clientHeight + 1; };
@@ -419,6 +424,7 @@
     search(MIN_TEXT_PX, GOOD_TEXT_PX, 0.25, fontSize);
   }
   function fitText() {
+    fitRound++;
     sheets.forEach(fitSheet);
   }
   book.addEventListener("load", function (event) {
@@ -429,8 +435,9 @@
   function fitSoon() {
     clearTimeout(fitTimer);
     fitTimer = setTimeout(function () {
-      fitSheet(sheets[index]);
-      fitSheet(sheets[index + 1]);
+      fitRound++;
+      fitIfNeeded(sheets[index]);
+      fitIfNeeded(sheets[index + 1]);
     }, 100);
   }
   if (window.ResizeObserver) new ResizeObserver(fitSoon).observe(book);
@@ -446,15 +453,14 @@
   function render() {
     sheets.forEach(function (sheet, i) {
       sheet.className = "sheet" + (i === index ? " is-current" : i === index + 1 ? " is-next" : "");
-      sheet.style.transition = "";
-      sheet.style.transform = "";
+      sheet.style.clipPath = sheet.style.webkitClipPath = sheet.style.opacity = "";
       sheet.setAttribute("aria-hidden", i === index ? "false" : "true");
     });
     Array.prototype.forEach.call(dotsEl.children, function (dot, i) {
       dot.classList.toggle("active", i === index);
     });
-    fitSheet(sheets[index]);
-    fitSheet(sheets[index + 1]);
+    fitIfNeeded(sheets[index]);
+    fitIfNeeded(sheets[index + 1]);
     syncArrows();
     if (index > 0) Iamlio.writeSetting(RESUME_KEY, index < sheets.length - 1 ? String(index) : "0");
     if (index === sheets.length - 1) Iamlio.saveStars("poveste-" + storyId, 1); // o poveste ascultată = o stea
@@ -480,69 +486,247 @@
 
   // ---------- întoarcerea paginilor ----------
 
-  // Foaia aflată în mișcare. Una singură la un moment dat; dacă cel mic se grăbește, mișcarea ei se scurtează (hurry).
+  // Foaia e hârtie moale: se desprinde dintr-un colț, se rulează pe un cilindru care merge de la dreapta la stânga și
+  // își arată dosul. `p` spune cât e întoarsă: 0 = așezată, 1 = trecută de cotor. Înapoi = același drum, invers.
+  // La fiecare cadru se schimbă doar transform, opacity și clip-path, pe câteva straturi (fără așezări noi în pagină):
+  //   foaia (fața), tăiată după conturul ei îndoit · dosul (.curl-back) · umbrele de pe față și de pe pagina de dedesubt.
+  var curl = null;      // straturile și măsurile întoarcerii de acum; după ea nu rămâne nimic în pagină
+
+  function smooth(from, to, x) {
+    x = Math.max(0, Math.min(1, (x - from) / (to - from)));
+    return x * x * (3 - 2 * x);
+  }
+
+  // Conturul foii, cu puncte dese, ca marginile să se poată curba. Colțurile rotunjite sunt cele din style.css (.face).
+  function outline(w, h) {
+    var points = [];
+    function line(x1, y1, x2, y2, steps) {
+      for (var i = 0; i < steps; i++) points.push([x1 + (x2 - x1) * i / steps, y1 + (y2 - y1) * i / steps]);
+    }
+    function corner(cx, cy, r, from) {
+      for (var i = 0; i < 6; i++) {
+        var a = (from + i * 15) * Math.PI / 180;
+        points.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
+      }
+    }
+    corner(8, 8, 8, 180);
+    line(8, 0, w - 20, 0, 24);
+    corner(w - 20, 20, 20, 270);
+    line(w, 20, w, h - 20, 24);
+    corner(w - 20, h - 20, 20, 0);
+    line(w - 20, h, 8, h, 24);
+    corner(8, h - 8, 8, 90);
+    return points;
+  }
+
+  // Unde e îndoitura când foaia e întoarsă cât `p`.
+  function foldAt(p) {
+    var lean = curl.lean * (1 - smooth(0, 0.8, p));
+    var start = curl.w + curl.h / 2 * Math.tan(curl.lean); // îndoitura abia atinge colțul
+    return { x: start + (-curl.r - curl.exit - start) * p, cos: Math.cos(lean), sin: Math.sin(lean) * curl.side, tan: Math.tan(lean) * curl.side };
+  }
+
+  // Un punct al foii (s = cât a trecut de îndoitură) ajunge pe cilindru, apoi întins deasupra, puțin mai aproape de ochi.
+  function bend(fold, x, y) {
+    var s = (x - fold.x) * fold.cos + (y - curl.h / 2) * fold.sin;
+    if (s <= 0) return [x, y];
+    var turned = s / curl.r;
+    var onto = turned < Math.PI ? curl.r * Math.sin(turned) : Math.PI * curl.r - s;
+    var height = turned < Math.PI ? curl.r * (1 - Math.cos(turned)) : 2 * curl.r;
+    var near = 1 + height / (curl.w * 9);
+    x += (onto - s) * fold.cos;
+    y += (onto - s) * fold.sin;
+    return [x * near, curl.h / 2 + (y - curl.h / 2) * near];
+  }
+
+  // Partea foii de dinainte (sign = 1) sau de după (sign = -1) muchia cilindrului, îndoită, ca poligon pentru clip-path.
+  function bentPart(fold, sign, dx, dy) {
+    // fața se oprește cu un fir înaintea muchiei, altfel ar luci o linie albă pe lângă dos
+    var limit = (sign > 0 ? 0.42 : 0.5) * Math.PI * curl.r;
+    var out = [];
+    var points = curl.outline;
+    function side(q) { return sign * (limit - (q[0] - fold.x) * fold.cos - (q[1] - curl.h / 2) * fold.sin); }
+    function add(x, y) {
+      var q = bend(fold, x, y);
+      out.push((q[0] + dx).toFixed(1) + "px " + (q[1] + dy).toFixed(1) + "px");
+    }
+    for (var i = 0; i < points.length; i++) {
+      var a = points[i], b = points[(i + 1) % points.length];
+      var sa = side(a), sb = side(b);
+      if (sa >= 0) add(a[0], a[1]);
+      if (sa >= 0 !== sb >= 0) {
+        var t = sa / (sa - sb);
+        add(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t);
+      }
+    }
+    return out.length > 2 ? "polygon(" + out.join(",") + ")" : "polygon(0 0,0 0,0 0)";
+  }
+
+  function openCurl(sheet, side) {
+    curl = { sheet: sheet, p: 0 };
+    if (REDUCED_MOTION) return;
+    curl.w = book.clientWidth;
+    curl.h = book.clientHeight;
+    curl.r = Math.min(120, Math.max(30, curl.w * 0.12));
+    curl.lean = Math.min(0.32, 0.4 * curl.h / curl.w); // cât e de înclinată îndoitura la început; se îndreaptă pe drum
+    // foaia iese pe lângă marginea ecranului; pe ecrane late, unde ar fi mult de mers, se topește lângă carte
+    var margin = book.getBoundingClientRect().left;
+    curl.exit = Math.min(margin + 6, 60);
+    curl.fades = margin > 54;
+    curl.side = side || 1; // 1 = se ridică întâi colțul de jos, -1 = cel de sus (foaia trasă de sus)
+    curl.outline = outline(curl.w, curl.h);
+    function piece(className, parent) {
+      var node = el("div", className);
+      node.setAttribute("aria-hidden", "true");
+      parent.appendChild(node);
+      return node;
+    }
+    var front = sheet.querySelector(".face");
+    var art = sheet.querySelector(".sheet-art");
+    curl.pieces = [
+      curl.edge = piece("curl-edge", front),     // umbra marginii libere, pe fața foii
+      curl.bow = piece("curl-bow", front),       // rotunjirea feței, când foaia abia se ridică
+      curl.floor = piece("curl-floor", book),    // umbra foii pe pagina de dedesubt
+      curl.back = piece("curl-back", book)       // dosul foii
+    ];
+    curl.cast = piece("curl-cast", curl.floor);
+    // prin hârtie se ghicește, palid, desenul de pe față
+    if (art) {
+      var ghost = curl.ghost = piece("curl-ghost", curl.back);
+      var picture = art.querySelector("img").cloneNode(false);
+      ghost.style.width = curl.w + "px";
+      ghost.style.height = curl.h + "px";
+      picture.decoding = "sync";
+      picture.style.cssText = "left:" + art.offsetLeft + "px;top:" + art.offsetTop + "px;width:" + art.offsetWidth + "px;height:" + art.offsetHeight + "px";
+      ghost.appendChild(picture);
+    }
+    curl.sheen = piece("curl-sheen", curl.back); // lumina și umbra de pe rotunjire
+    book.style.setProperty("--curl-r", curl.r + "px");
+  }
+
+  function closeCurl() {
+    if (curl && curl.pieces) curl.pieces.forEach(function (node) { node.remove(); });
+    curl = null;
+  }
+
+  // Așază foaia: p = 0 întinsă pe carte, p = 1 trecută de cotor.
+  function pose(p) {
+    curl.p = p;
+    var style = curl.sheet.style;
+    if (REDUCED_MOTION) {
+      style.opacity = 1 - p;
+      return;
+    }
+    var fold = foldAt(p);
+    var r = curl.r;
+    var left = curl.w, top = curl.h * 0.15; // .curl-back începe cu atât mai la stânga și mai sus decât cartea
+    style.clipPath = style.webkitClipPath = bentPart(fold, 1, 0, 0);
+    curl.back.style.clipPath = curl.back.style.webkitClipPath = bentPart(fold, -1, left, top);
+    // muchia cilindrului, la jumătatea înălțimii: de ea se țin umbrele și lumina
+    var crest = bend(fold, fold.x + Math.PI / 2 * r * fold.cos, curl.h / 2 + Math.PI / 2 * r * fold.sin);
+    var turn = " matrix(" + [fold.cos, fold.sin, -fold.sin, fold.cos, 0, 0].join(",") + ")";
+    function along(x, y) { return "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0)" + turn; }
+    curl.bow.style.transform = along(crest[0], crest[1]);
+    curl.cast.style.transform = along(crest[0], crest[1]);
+    curl.sheen.style.transform = along(crest[0] + left, crest[1] + top);
+    // oglindirea foii peste îndoitură (partea întinsă a dosului)
+    var c = fold.cos, n = fold.sin;
+    var d = 2 * ((fold.x + Math.PI / 2 * r * c) * c + (curl.h / 2 + Math.PI / 2 * r * n) * n);
+    var near = 1 + 2 * r / (curl.w * 9); // ca în bend(): partea întinsă e mai aproape de ochi
+    function mirrored(x, y) {
+      return "matrix(" + [near * (1 - 2 * c * c), near * -2 * c * n, near * -2 * c * n, near * (1 - 2 * n * n),
+        near * d * c + x, near * d * n + y - (near - 1) * curl.h / 2].map(function (v) { return v.toFixed(5); }).join(",") + ")";
+    }
+    curl.edge.style.transform = mirrored(0, 0) + " translateX(" + curl.w + "px)";
+    if (curl.ghost) curl.ghost.style.transform = mirrored(left, top);
+    var lifted = curl.w - fold.x; // cât din foaie a trecut de îndoitură
+    curl.edge.style.opacity = smooth(r, Math.PI * r, lifted);
+    curl.cast.style.opacity = Math.min(smooth(0, 0.12, p), smooth(0, 0.22, 1 - p));
+    curl.back.style.opacity = curl.fades ? smooth(-curl.exit, 0, fold.x + r) : 1;
+  }
+
+  // Foaia trasă cu degetul: îndoitura ajunge repede sub deget și rămâne acolo.
+  function underFinger(x, y, share) {
+    var from = curl.direction > 0 ? 0 : 1;
+    var lo = 0, hi = 1;
+    for (var i = 0; i < 18; i++) {
+      var mid = (lo + hi) / 2;
+      var fold = foldAt(mid);
+      if (fold.x + curl.r / fold.cos - (y - curl.h / 2) * fold.tan > x) lo = mid; else hi = mid;
+    }
+    return from + (lo - from) * share;
+  }
+
+  // Desprindere lentă, zbor, așezare lină.
+  function wholeTurn(t) { return 1 - Math.pow(1 - Math.pow(t, 1.4), 1.9); }
+  // Foaia deja pornită (lăsată din deget, grăbită) nu mai ia avânt, doar se așază.
+  function restOfTurn(t) { return 1 - Math.pow(1 - t, 2.2); }
+
+  // Mișcarea de acum. Una singură la un moment dat; dacă cel mic se grăbește, restul ei se scurtează (hurry).
   var flight = null;
 
-  function animateTo(sheet, angle, done, duration) {
-    var ms = duration || TURN_MS;
+  function animateTo(target, done, duration) {
     cancelFlight();
-    flight = { sheet: sheet, angle: angle, done: done, timer: setTimeout(land, REDUCED_MOTION ? ms : ms + 150) };
-    sheet.style.transition = "transform " + ms + "ms cubic-bezier(.45, .1, .3, 1)";
-    sheet.style.transform = "rotateY(" + angle + "deg)";
-    // dosul foii se topește după ce foaia a trecut de cotor, ca să nu rămână o pagină goală peste restul ecranului
-    var back = sheet.querySelector(".face-back");
-    back.style.transition = "opacity " + ms * 0.4 + "ms ease " + (angle ? ms * 0.35 : ms * 0.05) + "ms";
-    back.style.opacity = angle ? 0 : 1;
+    var from = curl.p;
+    var ease = REDUCED_MOTION ? function (t) { return t; } : from === 0 || from === 1 ? wholeTurn : restOfTurn;
+    var began = 0;
+    // cronometrul e plasa de siguranță: într-o filă ascunsă browserul nu mai desenează cadre
+    var mine = flight = { target: target, done: done, frame: 0, timer: setTimeout(land, duration + 600) };
+    pose(from);
+    mine.frame = requestAnimationFrame(function step(now) {
+      if (flight !== mine) return;
+      if (!began) began = now;
+      var t = Math.min(1, (now - began) / duration);
+      pose(from + (target - from) * ease(t));
+      if (t < 1) mine.frame = requestAnimationFrame(step);
+      else land();
+    });
   }
 
   function cancelFlight() {
-    if (flight) clearTimeout(flight.timer);
+    if (flight) {
+      clearTimeout(flight.timer);
+      cancelAnimationFrame(flight.frame);
+    }
     flight = null;
   }
 
   function land() {
     var landed = flight;
     cancelFlight();
-    if (landed) landed.done();
+    if (!landed) return;
+    closeCurl();
+    landed.done();
   }
-
-  book.addEventListener("transitionend", function (event) {
-    if (flight && event.target === flight.sheet && event.propertyName === "transform") land();
-  });
 
   function hurry() {
     if (!flight || flight.hurried || REDUCED_MOTION) return;
-    var sheet = flight.sheet;
-    // unghiul de acum, citit din matricea rotației: foaia continuă de unde este, doar mai repede
-    var now = -Math.acos(Math.max(-1, Math.min(1, new DOMMatrix(getComputedStyle(sheet).transform).m11))) * 180 / Math.PI;
-    var left = Math.abs(flight.angle - now) / 180;
-    pose(sheet, now);
-    animateTo(sheet, flight.angle, flight.done, Math.max(60, FAST_TURN_MS * left));
+    animateTo(flight.target, flight.done, Math.max(80, FAST_TURN_MS * Math.abs(flight.target - curl.p)));
     flight.hurried = true;
   }
 
-  // Așază foaia la un unghi, fără animație (începutul întoarcerii sau foaia trasă cu degetul).
-  function pose(sheet, angle) {
-    var back = sheet.querySelector(".face-back");
-    sheet.style.transition = back.style.transition = "none";
-    sheet.style.transform = "rotateY(" + angle + "deg)";
-    back.style.opacity = Math.min(1, (180 + angle) / 60);
-    void sheet.offsetWidth; // aplică poziția înainte de animația care urmează
-  }
+  // ecranul rotit în timpul întoarcerii: măsurile foii nu mai sunt bune, deci pagina se așază imediat
+  window.addEventListener("resize", land);
 
-  function prepareTurn(direction) {
+  function prepareTurn(direction, side) {
     var sheet = direction > 0 ? sheets[index] : sheets[index - 1];
-    sheet.className = "sheet is-turning";
-    pose(sheet, direction > 0 ? 0 : -180);
-    return sheet;
+    fitIfNeeded(sheet);
+    // pagina care pleacă rămâne exact cum era (camera și efectele se opresc unde sunt)
+    sheets[index].classList.add("is-frozen");
+    if (direction > 0) sheet.classList.remove("is-current");
+    else sheet.classList.remove("is-next");
+    sheet.classList.add("is-turning");
+    openCurl(sheet, side);
+    curl.direction = direction;
+    pose(direction > 0 ? 0 : 1);
   }
 
   function canTurn(direction) {
     return direction > 0 ? index < sheets.length - 1 : index > 0;
   }
 
-  function completeTurn(direction, sheet, duration) {
-    animateTo(sheet, direction > 0 ? -180 : 0, function () {
+  function completeTurn(direction, duration) {
+    animateTo(direction > 0 ? 1 : 0, function () {
       index += direction;
       held = null; // locul oprit era pe pagina dinainte
       render();
@@ -556,7 +740,8 @@
   function startTurn(direction) {
     busy = true;
     stopAudio();
-    completeTurn(direction, prepareTurn(direction), goal === index + direction ? TURN_MS : FAST_TURN_MS);
+    prepareTurn(direction);
+    completeTurn(direction, goal === index + direction ? TURN_MS : FAST_TURN_MS);
   }
 
   // Fiecare apăsare contează, oricât de repede vine: mută ținta, iar foile ajung din urmă.
@@ -576,7 +761,7 @@
   book.addEventListener("pointerdown", function (event) {
     if (drag || busy && !flight || event.button > 0 || event.target.closest("a, button")) return;
     drag = { id: event.pointerId, x: event.clientX, y: event.clientY, t: Date.now(), moved: 0,
-             active: false, direction: 0, sheet: null, progress: 0 };
+             active: false, direction: 0, progress: 0 };
   });
 
   book.addEventListener("pointermove", function (event) {
@@ -600,13 +785,15 @@
       drag.direction = direction;
       busy = true;
       holdAudio(); // dacă pagina revine, Lio continuă de unde a rămas
-      drag.sheet = prepareTurn(direction);
+      drag.box = book.getBoundingClientRect();
+      // colțul mai apropiat de deget se ridică primul
+      prepareTurn(direction, drag.y < drag.box.top + drag.box.height * 0.35 ? -1 : 1);
       book.setPointerCapture(event.pointerId);
     }
     var progress = Math.min(1, Math.max(0, (dx * -drag.direction) / (book.clientWidth * 0.85)));
     drag.progress = progress;
-    var angle = drag.direction > 0 ? -180 * progress : -180 * (1 - progress);
-    pose(drag.sheet, angle);
+    if (REDUCED_MOTION) pose(drag.direction > 0 ? progress : 1 - progress);
+    else pose(underFinger(event.clientX - drag.box.left, event.clientY - drag.box.top, smooth(0, drag.box.width * 0.22, dx * -drag.direction)));
   });
 
   function endDrag(event) {
@@ -631,9 +818,9 @@
     if (!cancelled && (current.progress > 0.3 || fast)) {
       goal = index + current.direction;
       syncArrows();
-      completeTurn(current.direction, current.sheet, Math.max(MIN_TURN_MS, TURN_MS * (1 - current.progress)));
+      completeTurn(current.direction, Math.max(MIN_TURN_MS, TURN_MS * (1 - current.progress)));
     } else {
-      animateTo(current.sheet, current.direction > 0 ? 0 : -180, function () {
+      animateTo(current.direction > 0 ? 0 : 1, function () {
         render();
         busy = false;
         if (goal !== index) startTurn(goal > index ? 1 : -1);
@@ -1025,6 +1212,7 @@
     items = buildItems(story);
     book.textContent = "";
     dotsEl.textContent = "";
+    book.appendChild(el("div", "book-shadow")); // umbra cărții stă pe loc cât se întorc foile
     sheets = items.map(function (item, i) {
       var sheet = buildSheet(item, i);
       book.appendChild(sheet);

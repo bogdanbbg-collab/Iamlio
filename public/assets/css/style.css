@@ -580,7 +580,7 @@ body.reader {
 
 /* Imaginile poveștilor sunt 3:2 și se văd întregi pe orice ecran; restul cărții se așază în jurul lor.
    Pe verticală, imaginea stă sus și textul ia tot ce rămâne. Pe orizontală, cartea e exact cât imaginea de înaltă. */
-.stage-size { flex: 1; align-self: stretch; min-width: 0; display: grid; place-items: center; container: stage / size; --art-row: .62; perspective: max(2600px, 300vw); }
+.stage-size { flex: 1; align-self: stretch; min-width: 0; display: grid; place-items: center; container: stage / size; --art-row: .62; }
 .book {
   position: relative;
   width: 100%;
@@ -593,6 +593,7 @@ body.reader {
   -webkit-user-select: none;
   outline: none;
 }
+.book:focus-visible { outline: 4px solid var(--gold); outline-offset: 3px; border-radius: 8px 20px 20px 8px; }
 @container stage (min-aspect-ratio: 5/4) {
   .book { width: min(100cqw, 1240px, 100cqh * 1.5 / var(--art-row)); max-width: none; height: auto; max-height: none; aspect-ratio: 1.5 / var(--art-row); }
 }
@@ -601,22 +602,18 @@ body.reader {
 .sheet {
   position: absolute;
   inset: 0;
-  transform-origin: left center;
-  transform-style: preserve-3d;
   visibility: hidden;
 }
 .sheet.is-next { visibility: visible; z-index: 2; }
 .sheet.is-current { visibility: visible; z-index: 3; }
-.sheet.is-turning { visibility: visible; z-index: 5; will-change: transform; }
+.sheet.is-turning { visibility: visible; z-index: 5; will-change: clip-path; transform: translateZ(0); }
+.book-shadow { position: absolute; inset: 0; border-radius: 8px 20px 20px 8px; box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
 
 .face {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  border-radius: 8px 20px 20px 8px;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+  border-radius: 8px 20px 20px 8px; /* aceleași colțuri ca în outline() din reader.js */
 }
 
 .face-front {
@@ -635,26 +632,38 @@ body.reader {
   pointer-events: none;
 }
 
-.face-back {
-  transform: rotateY(180deg);
-  /* dosul foii: hârtie cu steluțe, umbră spre cotor și Lio în mijloc */
-  background:
-    linear-gradient(to left, rgba(120, 72, 20, .3), rgba(120, 72, 20, 0) 22%),
-    url("../img/lume/lio-cap.webp") center / min(34%, 220px) auto no-repeat,
-    radial-gradient(circle at center, #FFE7A3 0, #FFE7A3 min(21%, 130px), transparent calc(min(21%, 130px) + 1px)),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='%23F0C98A' fill-opacity='.55'%3E%3Cpath d='M24 12l3.5 8 8.5.8-6.4 5.7 1.9 8.5-7.5-4.5-7.5 4.5 1.9-8.5L12 20.8l8.5-.8z'/%3E%3Cpath d='M72 60l3.5 8 8.5.8-6.4 5.7 1.9 8.5-7.5-4.5-7.5 4.5 1.9-8.5L60 68.8l8.5-.8z'/%3E%3Ccircle cx='72' cy='22' r='3'/%3E%3Ccircle cx='24' cy='72' r='3'/%3E%3C/g%3E%3C/svg%3E"),
-    #FFF1DD;
+/* Foaia care se întoarce (straturile puse de reader.js doar cât ține întoarcerea). --curl-r = raza îndoiturii.
+   Benzile au marginea pe muchia cilindrului; reader.js doar le mută și le rotește. */
+.curl-bow, .curl-edge, .curl-cast, .curl-sheen, .curl-ghost { position: absolute; top: 0; left: 0; pointer-events: none; will-change: transform; }
+.curl-back, .curl-floor { position: absolute; overflow: hidden; pointer-events: none; }
+.curl-floor { inset: 0; z-index: 4; border-radius: 8px 20px 20px 8px; }
+.curl-back { inset: -15% 0 -15% -100%; z-index: 6; background: #FBF1DE; will-change: clip-path, opacity; transform: translateZ(0); }
+.curl-bow, .curl-cast, .curl-sheen { height: 200cqh; margin-top: -100cqh; transform-origin: 0 50%; }
+.curl-bow {
+  width: calc(var(--curl-r) * 1.6);
+  margin-left: calc(var(--curl-r) * -1.6);
+  transform-origin: 100% 50%;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, .15) 45%, rgba(255, 255, 255, 0) 65%, rgba(60, 35, 10, .38));
 }
-
-.shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to left, rgba(0, 0, 0, .28), transparent 70%);
-  opacity: 0;
-  transition: opacity .5s ease;
-  pointer-events: none;
+.curl-cast {
+  width: calc(var(--curl-r) * 2.6);
+  margin-left: -3px; /* începe sub foaie, fără fir luminos între ele */
+  background: linear-gradient(to right, rgba(20, 10, 0, .5), rgba(20, 10, 0, .24) 22%, rgba(20, 10, 0, .08) 58%, rgba(20, 10, 0, 0));
 }
-.is-turning .shade { opacity: 1; }
+.curl-sheen {
+  width: calc(var(--curl-r) * 3.2);
+  margin-left: calc(var(--curl-r) * -3.2);
+  transform-origin: 100% 50%;
+  background: linear-gradient(to left, rgba(94, 58, 20, .62), rgba(120, 78, 34, .3) 7%, rgba(150, 105, 55, .08) 15%, rgba(255, 255, 255, .85) 23%, rgba(255, 255, 255, .5) 29%, rgba(150, 105, 55, .12) 42%, rgba(150, 105, 55, .1) 60%, rgba(150, 105, 55, 0));
+}
+.curl-edge {
+  transform-origin: 0 0;
+  width: calc(var(--curl-r) * .9);
+  height: 100%;
+  background: radial-gradient(ellipse 100% 50% at 0 50%, rgba(20, 10, 0, .36), rgba(20, 10, 0, .3) 50%, rgba(20, 10, 0, 0));
+}
+.curl-ghost { transform-origin: 0 0; opacity: .07; }
+.curl-ghost img { position: absolute; max-width: none; object-fit: cover; }
 
 /* Pagina „pe verticală”: imagine sus, text jos. --art (pus de reader.js) lasă puțin loc textelor foarte lungi. */
 .sheet-art {
@@ -672,12 +681,19 @@ body.reader {
 /* Animația paginii: camera se mișcă încet peste imaginea paginii curente (câmpul "animation" din poveste). */
 .sheet-art { position: relative; overflow: hidden; }
 .sheet-art img { transform-origin: 50% 50%; will-change: transform; }
-.is-current .cam-zoom-in img { animation: cam-zoom-in 18s ease-in-out infinite alternate; }
-.is-current .cam-zoom-out img { animation: cam-zoom-out 18s ease-in-out infinite alternate; }
-.is-current .cam-pan-left img { animation: cam-pan-left 20s ease-in-out infinite alternate; }
-.is-current .cam-pan-right img { animation: cam-pan-right 20s ease-in-out infinite alternate; }
-.is-current .cam-pan-up img { animation: cam-pan-up 20s ease-in-out infinite alternate; }
-.is-current .cam-pan-down img { animation: cam-pan-down 20s ease-in-out infinite alternate; }
+/* Pagina care așteaptă arată deja primul cadru al camerei, iar cea care pleacă se oprește unde a ajuns: nimic nu sare. */
+.cam-zoom-out img { transform: scale(1.05); }
+.cam-pan-left img { transform: scale(1.05) translateX(2%); }
+.cam-pan-right img { transform: scale(1.05) translateX(-2%); }
+.cam-pan-up img { transform: scale(1.05) translateY(2%); }
+.cam-pan-down img { transform: scale(1.05) translateY(-2%); }
+:is(.is-current, .is-frozen) .cam-zoom-in img { animation: cam-zoom-in 18s ease-in-out infinite alternate; }
+:is(.is-current, .is-frozen) .cam-zoom-out img { animation: cam-zoom-out 18s ease-in-out infinite alternate; }
+:is(.is-current, .is-frozen) .cam-pan-left img { animation: cam-pan-left 20s ease-in-out infinite alternate; }
+:is(.is-current, .is-frozen) .cam-pan-right img { animation: cam-pan-right 20s ease-in-out infinite alternate; }
+:is(.is-current, .is-frozen) .cam-pan-up img { animation: cam-pan-up 20s ease-in-out infinite alternate; }
+:is(.is-current, .is-frozen) .cam-pan-down img { animation: cam-pan-down 20s ease-in-out infinite alternate; }
+.is-frozen :is(.sheet-art img, .fx, .fx span) { animation-play-state: paused !important; }
 /* mișcare mică (cel mult 5%), ca marginile imaginii, unde stau adesea personaje, să nu iasă din cadru */
 @keyframes cam-zoom-in { from { transform: scale(1); } to { transform: scale(1.05); } }
 @keyframes cam-zoom-out { from { transform: scale(1.05); } to { transform: scale(1); } }
@@ -688,7 +704,9 @@ body.reader {
 
 /* Efectele: bucățele mici desenate peste imagine, doar pe pagina curentă. */
 .fx { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.sheet:not(.is-current) .fx { display: none; }
+.sheet:not(.is-current, .is-frozen) .fx { display: none; }
+:is(.is-current, .is-frozen) .fx { animation: fx-in 1s ease both; } /* apar încet, după ce pagina s-a așezat */
+@keyframes fx-in { from { opacity: 0; } }
 .fx span {
   position: absolute;
   left: var(--x);
@@ -858,7 +876,9 @@ body.reader {
 /* Pagina „pe orizontală” (tabletă culcată, calculator, telefon culcat): imagine stânga, text dreapta. */
 @container book (min-aspect-ratio: 5/4) {
   .face-front { flex-direction: row; }
-  .sheet-art, .sheet[style*="--art"] .sheet-art { width: calc(100% * var(--art-row) - (1 - var(--art, 1)) * 20%); height: 100%; aspect-ratio: auto; margin: 0; border-radius: 0; }
+  .sheet-art { width: calc(100% * var(--art-row)); height: 100%; aspect-ratio: auto; }
+  /* textul foarte lung: imaginea se micșorează întreagă (3:2), cu o margine de hârtie egală sus, jos și la stânga */
+  .sheet[style*="--art"] .sheet-art { width: calc(100% * var(--art-row) - (1 - var(--art, 1)) * 30%); height: auto; aspect-ratio: 3 / 2; margin: 0 0 0 calc((1 - var(--art, 1)) * 10%); }
   .sheet-text { padding: 3cqh 2.5cqw 30px 2.8cqw; font-size: clamp(1.05rem, min(2.4cqw, 5.5cqh), 1.75rem); }
   .cover-text { padding-bottom: 3cqh; }
   .page-num { left: calc(100% * var(--art-row)); }
@@ -907,7 +927,7 @@ body.reader {
 .play-btn:active { transform: translateY(3px); }
 /* când browserul n-a lăsat vocea să pornească singură: un inel și un îndemn, fără animație */
 .play-btn.needs-tap { box-shadow: 0 6px 0 var(--orange-dark), 0 0 0 6px #FFE7A3, 0 10px 24px rgba(0, 0, 0, .3); }
-.reader-controls { position: relative; z-index: 20; }
+.reader-controls, .reader-bar { position: relative; z-index: 20; } /* foaia care se întoarce trece pe sub butoane */
 .tap-hint {
   position: absolute;
   bottom: calc(100% + 4px);
@@ -1085,6 +1105,14 @@ body.reader {
 @media (orientation: landscape) and (max-height: 520px) {
   .settings-panel { width: min(100% - 24px, 760px); display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
   .settings-head, .setting-actions { grid-column: 1 / -1; }
+}
+/* Pe ecrane scunde, indicația lungă de pe iPhone se strânge, ca setările să încapă fără derulare. */
+@media (max-height: 600px) {
+  .settings-head { padding: 6px 20px 4px; }
+  .setting { padding: 6px 0; gap: 4px; }
+  .setting small { line-height: 1.25; }
+  .setting-actions { gap: 8px; padding: 8px 0 4px; }
+  .setting-hint { font-size: .9rem; line-height: 1.25; }
 }
 
 .setting-toggle { flex-direction: row; align-items: center; justify-content: space-between; cursor: pointer; }
@@ -1277,6 +1305,7 @@ body.reader.bedtime {
   background: radial-gradient(ellipse at 50% 0%, #2A2F55 0, #1A1D3A 50%, #0E1024 100%);
 }
 .bedtime .face-front { background: #F1E6D2; color: #3A3550; }
+.bedtime .curl-back { background: #E6D8BE; }
 .bedtime .sheet-art img { filter: brightness(.8) saturate(.85); }
 .bedtime .seg.is-spoken { background: #F3D9A0; box-shadow: 0 0 0 3px #F3D9A0; }
 .bedtime .play-btn { background: #E8C07A; }
@@ -1343,7 +1372,6 @@ body.reader.bedtime {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shade { transition-duration: .01s; }
   .nav-btn.is-nudged { animation: none; background: var(--orange); }
   .icon-btn:active, .nav-btn:active:not(:disabled) { scale: none; }
   .hero-lio, .hero-lio.is-jumping, .play-btn.is-playing, .play-lio img, .end-lio, .is-solved .quiz-lio, .dot, .settings-panel, .seg, .quiz-panel,
