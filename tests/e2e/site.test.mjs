@@ -3,7 +3,7 @@
 import { test, before, after, afterEach } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -1275,6 +1275,11 @@ test("foaia: nimic nu sare când pagina s-a așezat, iar pagina care pleacă ră
       await p.evaluate(() => document.getElementById("book").getAnimations({ subtree: true }).forEach((a) => { a.pause(); a.currentTime = 0; }));
       const settled = await p.screenshot({ clip });
       const share = await different(last, settled);
+      if (share >= 0.002) { // în GitHub Actions se văd la „capturi-ecran”
+        mkdirSync(join(ROOT, "build/capturi"), { recursive: true });
+        writeFileSync(join(ROOT, `build/capturi/foaia-${ENGINE}-inainte.png`), last);
+        writeFileSync(join(ROOT, `build/capturi/foaia-${ENGINE}-asezata.png`), settled);
+      }
       assert.ok(share < 0.002, `${button}, ${await current(p)}: ${(share * 100).toFixed(2)}% din pagină a sărit`);
       await p.evaluate(() => document.getElementById("book").getAnimations({ subtree: true }).forEach((a) => a.play()));
       p.compared = (p.compared || 0) + 1;
