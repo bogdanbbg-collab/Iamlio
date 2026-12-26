@@ -285,7 +285,7 @@ test("poveste inexistentă: mesaj clar, fără erori", async () => {
   assert.deepEqual(p.errors, []);
 });
 
-for (const [name, viewport] of [["telefon", [375, 667]], ["telefon culcat", [844, 390]],
+for (const [name, viewport] of [["telefon", [375, 667]], ["telefon culcat", [844, 390]], ["telefon mic culcat", [667, 375]],
   ["tabletă", [820, 1180]], ["tabletă culcată", [1180, 820]], ["calculator", [1440, 900]]]) {
   test(`ecran ${name}: fără derulare laterală, textul încape pe fiecare pagină a fiecărei povești`, async () => {
     // mișcare redusă doar ca testul să fie rapid; așezarea paginii e aceeași
@@ -1030,7 +1030,7 @@ test("cititor: telefonul descarcă imaginile mici și doar paginile apropiate", 
 // ---------- Cititorul: ce a găsit controlul calității (să nu se mai întoarcă) ----------
 
 const READER_SCREENS = [["iPhone cu barele browserului", 390, 664], ["iPhone", 390, 844], ["telefon mic", 320, 568],
-  ["telefon culcat", 844, 390], ["tabletă", 820, 1180], ["tabletă culcată", 1180, 820], ["calculator", 1440, 900]];
+  ["telefon culcat", 844, 390], ["telefon mic culcat", 667, 375], ["tabletă", 820, 1180], ["tabletă culcată", 1180, 820], ["calculator", 1440, 900]];
 const LONGEST = [...index.stories].sort((a, b) => b.title.length - a.title.length)[0]; // cel mai lung titlu
 
 // Elementele (vizibile) care ies din `box` sau din ecran.
@@ -1151,10 +1151,12 @@ test("cititor: atingerea imaginii nu dă pagina; doar marginile (stânga înapoi
 });
 
 test("cititor: foaia care se întoarce nu acoperă butoanele", async () => {
-  for (const [width, height] of [[1440, 900], [390, 664]]) {
+  for (const [width, height] of [[1440, 900], [390, 664], [844, 390], [667, 375]]) {
     const p = await page({ viewport: { width, height }, reducedMotion: "no-preference" });
     await p.goto(STORY_URL);
     await p.waitForSelector(".sheet.is-current");
+    // foaia lasă atingerile să treacă; aici le prinde, ca să se vadă dacă e desenată peste butoane
+    await p.addStyleTag({ content: ".curl-back { pointer-events: auto !important; }" });
     await p.click("#next-btn");
     for (let i = 0; i < 8; i++) {
       const covered = await p.evaluate(() => ["#prev-btn", "#next-btn", "#play-btn", ".exit-btn", "#settings-btn"].filter((s) => {
@@ -1316,6 +1318,114 @@ test("foaia trasă cu degetul: îndoitura stă sub deget; lăsată devreme revin
   assert.equal(await current(p), "Pagina 1");
   assert.deepEqual(await leftovers(p), NOTHING);
   assert.deepEqual(p.errors, []);
+});
+
+test("foaia: umbra începe chiar de la marginea ei, fără linie albă", async () => {
+  for (const [width, height] of [[1180, 820], [1440, 900], [844, 390], [390, 664]]) {
+    const p = await stillBook({ viewport: { width, height } }, 1);
+    const blank = await p.context().newPage();
+    for (const button of ["next-btn", "prev-btn"]) {
+      await p.evaluate((id) => document.getElementById(id).click(), button);
+      if (button === "prev-btn") await p.clock.runFor(500); // înapoi, colțul se așază la urmă
+      let looked = 0;
+      for (let t = 0; t < (button === "next-btn" ? 320 : 480); t += 40) {
+        await p.clock.runFor(40);
+        const spots = await p.evaluate(() => { // chiar lângă marginea foii (față sau dos), pe pagina de dedesubt
+          const book = document.getElementById("book").getBoundingClientRect();
+          const parts = [document.querySelector(".is-turning"), document.querySelector(".curl-back")].map((node) => {
+            const box = node.getBoundingClientRect();
+            return [...node.style.clipPath.matchAll(/(-?[\d.]+)px (-?[\d.]+)px/g)].map((m) => [box.left + Number(m[1]), box.top + Number(m[2])]);
+          });
+          return [0.8, 0.88, 0.94].map((share) => {
+            const y = Math.round(book.top + book.height * share);
+            const edge = Math.max(...parts.flatMap((poly) => poly.flatMap(([x, v], i) => {
+              const [a, b] = poly[(i + 1) % poly.length];
+              return (v - y) * (b - y) <= 0 && v !== b ? [x + (a - x) * (y - v) / (b - v)] : [];
+            })));
+            return [Math.ceil(edge) + 2, y];
+          }).filter(([x]) => x > book.left + book.width * 0.6 && x < book.right - 12);
+        });
+        if (!spots.length) continue;
+        const shot = (await p.screenshot()).toString("base64");
+        const light = await blank.evaluate(async ([data, places]) => {
+          const img = new Image();
+          img.src = `data:image/png;base64,${data}`;
+          await img.decode();
+          const canvas = Object.assign(document.createElement("canvas"), { width: img.width, height: img.height });
+          const context = canvas.getContext("2d");
+          context.drawImage(img, 0, 0);
+          return places.map(([x, y]) => Math.max(...context.getImageData(x, y, 1, 1).data.slice(0, 3)));
+        }, [shot, spots]);
+        looked += light.length;
+        assert.ok(Math.max(...light) < 236, `${width}×${height}, ${button}, ${t + 40} ms: hârtie neumbrită lângă foaie (${light})`);
+      }
+      assert.ok(looked > 2, "s-a privit marginea foii");
+      await p.clock.runFor(1500);
+    }
+  }
+});
+
+test("foaia ținută cu degetul când se rotește ecranul: revine la pagina ei; barele browserului n-o ating", async () => {
+  const p = await stillBook({}, 1);
+  const box = await p.locator("#book").boundingBox();
+  await p.mouse.move(box.x + box.width * 0.9, box.y + box.height * 0.6);
+  await p.mouse.down();
+  await p.mouse.move(box.x + box.width * 0.4, box.y + box.height * 0.6, { steps: 5 });
+  await p.setViewportSize({ width: 390, height: 740 }); // bara Safari se strânge
+  await p.clock.runFor(200);
+  assert.equal(await p.locator(".is-turning").count(), 1, "foaia rămâne sub deget");
+  await p.setViewportSize({ width: 740, height: 390 });
+  await p.waitForFunction(() => !document.querySelector(".is-turning"));
+  await p.clock.runFor(300);
+  assert.equal(await current(p), "Pagina 1");
+  assert.deepEqual(await leftovers(p), NOTHING);
+  await p.mouse.up();
+  await p.clock.runFor(300);
+  assert.equal(await current(p), "Pagina 1");
+  await p.evaluate(() => document.getElementById("next-btn").click()); // cartea merge mai departe
+  await p.clock.runFor(1500);
+  assert.equal(await current(p), "Pagina 2");
+  assert.deepEqual(p.errors, []);
+});
+
+test("tragerea cu degetul de pe text dă pagina, iar textul lung se derulează în continuare", async () => {
+  for (const [width, height] of [[320, 568], [390, 664], [844, 390], [667, 375]]) {
+    const p = await page({ viewport: { width, height }, isMobile: ENGINE !== "firefox", reducedMotion: "no-preference" });
+    await p.goto(`${BASE}/poveste.html?id=test-lunga`);
+    await p.waitForSelector(".sheet.is-current");
+    await p.evaluate(() => document.fonts.ready);
+    await p.evaluate(() => document.getElementById("next-btn").click());
+    await settle(p, "Pagina 1");
+    const actions = await p.$$eval(".sheet-text, .sheet-end", (nodes) => nodes.map((n) => getComputedStyle(n).touchAction));
+    assert.ok(actions.every((action) => action === "pan-y"), actions.join());
+    if (ENGINE !== "chromium") continue; // atingeri adevărate se pot trimite doar prin protocolul Chromium
+    const cdp = await p.context().newCDPSession(p);
+    const touch = async (from, to) => {
+      const point = (t) => [{ x: from[0] + (to[0] - from[0]) * t, y: from[1] + (to[1] - from[1]) * t }];
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: point(0) });
+      for (let i = 1; i <= 12; i++) {
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: point(i / 12) });
+        await p.waitForTimeout(16);
+      }
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    };
+    const text = await p.locator(".is-current .sheet-text").boundingBox();
+    const row = text.y + text.height * 0.5;
+    const right = [text.x + text.width * 0.85, row], left = [text.x + text.width * 0.85 - width * 0.4, row + 6];
+    await touch(right, left);
+    await settle(p, "Pagina 2");
+    await touch([text.x + text.width * 0.2, row], [text.x + text.width * 0.2 + width * 0.35, row + 6]);
+    await settle(p, "Pagina 1");
+    // textul mai lung decât pagina se derulează, iar pagina nu se dă
+    await p.evaluate(() => { document.querySelector(".is-current .sheet-text").style.fontSize = "30px"; });
+    await touch([text.x + text.width / 2, text.y + text.height * 0.85], [text.x + text.width / 2 + 5, text.y + text.height * 0.15]);
+    await p.waitForFunction(() => document.querySelector(".is-current .sheet-text").scrollTop > 30);
+    assert.equal(await current(p), "Pagina 1");
+    const overlap = await p.evaluate(() => document.querySelector(".is-current .sheet-text").getBoundingClientRect().bottom
+      - document.querySelector(".is-current .page-num").getBoundingClientRect().top);
+    assert.ok(overlap <= 1, "numărul paginii nu stă peste textul derulat");
+    assert.deepEqual(p.errors, []);
+  }
 });
 
 test("foaia: cu „Reducere mișcare” paginile doar se topesc una în alta", async () => {

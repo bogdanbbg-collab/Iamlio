@@ -644,23 +644,26 @@ body.reader {
 .curl-back, .curl-floor { position: absolute; overflow: hidden; pointer-events: none; }
 .curl-floor { inset: 0; z-index: 4; border-radius: 8px 20px 20px 8px; }
 .curl-back { inset: -15% 0 -15% -100%; z-index: 6; background: #FBF1DE; will-change: clip-path, opacity; transform: translateZ(0); }
-.curl-bow, .curl-cast, .curl-sheen { height: 200cqh; margin-top: -100cqh; transform-origin: 0 50%; }
+.curl-bow, .curl-cast, .curl-sheen { height: 200cqh; margin-top: -100cqh; }
+.curl-cast { transform-origin: var(--curl-r) 50%; }
 .curl-bow {
   width: calc(var(--curl-r) * 1.6);
   margin-left: calc(var(--curl-r) * -1.6);
   transform-origin: 100% 50%;
   background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, .15) 45%, rgba(255, 255, 255, 0) 65%, rgba(60, 35, 10, .38));
 }
+/* umbra începe cu o rază înaintea muchiei, sub foaie: la început, marginea foii încă n-a ajuns la muchie */
 .curl-cast {
-  width: calc(var(--curl-r) * 2.6);
-  margin-left: -3px; /* începe sub foaie, fără fir luminos între ele */
-  background: linear-gradient(to right, rgba(20, 10, 0, .5), rgba(20, 10, 0, .24) 22%, rgba(20, 10, 0, .08) 58%, rgba(20, 10, 0, 0));
+  width: calc(var(--curl-r) * 3.6);
+  margin-left: calc(var(--curl-r) * -1);
+  background: linear-gradient(to right, rgba(20, 10, 0, .5) 27.8%, rgba(20, 10, 0, .24) 43.7%, rgba(20, 10, 0, .08) 69.7%, rgba(20, 10, 0, 0));
 }
+/* 4 px peste muchie, ca pe contur să nu rămână un fir de hârtie neumbrită */
 .curl-sheen {
-  width: calc(var(--curl-r) * 3.2);
+  width: calc(var(--curl-r) * 3.2 + 4px);
   margin-left: calc(var(--curl-r) * -3.2);
-  transform-origin: 100% 50%;
-  background: linear-gradient(to left, rgba(94, 58, 20, .62), rgba(120, 78, 34, .3) 7%, rgba(150, 105, 55, .08) 15%, rgba(255, 255, 255, .85) 23%, rgba(255, 255, 255, .5) 29%, rgba(150, 105, 55, .12) 42%, rgba(150, 105, 55, .1) 60%, rgba(150, 105, 55, 0));
+  transform-origin: calc(100% - 4px) 50%;
+  background: linear-gradient(to left, rgba(94, 58, 20, .62) 4px, rgba(120, 78, 34, .3) 7%, rgba(150, 105, 55, .08) 15%, rgba(255, 255, 255, .85) 23%, rgba(255, 255, 255, .5) 29%, rgba(150, 105, 55, .12) 42%, rgba(150, 105, 55, .1) 60%, rgba(150, 105, 55, 0));
 }
 .curl-edge {
   transform-origin: 0 0;
@@ -800,7 +803,9 @@ body.reader {
   display: flex;
   flex-direction: column;
   overflow-y: auto;
-  padding: 10px 5cqw 30px 6.5cqw;
+  touch-action: pan-y; /* textul se derulează în sus și în jos, dar tragerea laterală dă pagina */
+  margin-bottom: 26px; /* locul numărului de pagină, în afara zonei derulate */
+  padding: 10px 5cqw 4px 6.5cqw;
   font-size: clamp(1.05rem, min(6cqw, 3.6cqh), 2.2rem);
   font-weight: 500;
   line-height: 1.4;
@@ -821,7 +826,7 @@ body.reader {
   pointer-events: none;
 }
 
-.cover-text { padding-bottom: 12px; text-align: center; }
+.cover-text { margin-bottom: 0; padding-bottom: 12px; text-align: center; }
 .cover-text::before, .cover-text::after { content: ""; margin: auto; } /* la mijloc, dar derulabil de sus */
 .cover-text h2 { margin: 0; font-size: 1.6em; line-height: 1.1; color: var(--orange); text-wrap: balance; }
 .cover-reads { margin: 4px 0 0 !important; font-size: max(.7em, 14px); font-weight: 700; color: var(--teal-dark); }
@@ -835,6 +840,7 @@ body.reader {
 
 /* Finalul: toate mărimile sunt în em, ca pagina să se poată micșora întreagă (fitSheet din reader.js). */
 .sheet-end {
+  touch-action: pan-y;
   flex: 1;
   min-height: 0;
   overflow-y: auto;
@@ -857,8 +863,8 @@ body.reader {
 
 /* Telefon foarte mic (320×568): marginile paginii se strâng, ca litera să rămână mare. */
 @container book (max-height: 470px) and (max-aspect-ratio: 5/4) {
-  .sheet-text { padding: 7px 4cqw 22px 5cqw; line-height: 1.32; }
-  .cover-text { padding-bottom: 7px; }
+  .sheet-text { margin-bottom: 20px; padding: 7px 4cqw 2px 5cqw; line-height: 1.32; }
+  .cover-text { margin-bottom: 0; padding-bottom: 7px; }
   .page-num { bottom: 2px; font-size: .85rem; line-height: 18px; }
 }
 
@@ -885,7 +891,7 @@ body.reader {
   .sheet-art { width: calc(100% * var(--art-row)); height: 100%; aspect-ratio: auto; }
   /* textul foarte lung: imaginea se micșorează întreagă (3:2), cu o margine de hârtie egală sus, jos și la stânga */
   .sheet[style*="--art"] .sheet-art { width: calc(100% * var(--art-row) - (1 - var(--art, 1)) * 30%); height: auto; aspect-ratio: 3 / 2; margin: 0 0 0 calc((1 - var(--art, 1)) * 10%); }
-  .sheet-text { padding: 3cqh 2.5cqw 30px 2.8cqw; font-size: clamp(1.05rem, min(2.4cqw, 5.5cqh), 1.75rem); }
+  .sheet-text { padding: 3cqh 2.5cqw 4px 2.8cqw; font-size: clamp(1.05rem, min(2.4cqw, 5.5cqh), 1.75rem); }
   .cover-text { padding-bottom: 3cqh; }
   .page-num { left: calc(100% * var(--art-row)); }
   .sheet-end {
@@ -907,6 +913,11 @@ body.reader {
   .sheet-end > .moral { grid-row: 3; }
   .sheet-end > .end-outro { grid-row: 4; }
   .sheet-end > .end-actions { grid-row: 5; align-self: start; justify-content: flex-start; margin: 0; }
+}
+/* cele mai mici telefoane culcate: finalul se strânge ca să încapă butoanele */
+@container book (min-aspect-ratio: 5/4) and (max-height: 280px) {
+  .sheet-end { gap: .3em 4cqw; padding: 4px 3cqw; }
+  .sheet-end > .end-actions { gap: 6px; }
 }
 
 .reader-controls {
@@ -1351,6 +1362,7 @@ body.reader.bedtime {
   .stage { padding-left: 100px; padding-right: 100px; }
   .reader-controls .nav-btn { position: fixed; top: 50%; width: 68px; height: 68px; transform: translateY(-50%); }
   .nav-prev { left: max(20px, env(safe-area-inset-left)); }
+  .page-turning .nav-prev { background: #445080; transition: none; }
   .nav-next { right: max(20px, env(safe-area-inset-right)); }
 }
 
@@ -1375,6 +1387,21 @@ body.reader.bedtime {
   .play-btn.is-playing .play-badge::before { left: 5px; top: 4px; }
   .tap-hint { position: fixed; left: auto; right: max(8px, env(safe-area-inset-right)); bottom: 82px; transform: none; }
   .dots { display: none; }
+  .reader-controls > button { z-index: 20; } /* peste foaia care se întoarce (cu display: contents, z-index-ul părintelui nu mai contează) */
+  .page-turning .nav-prev { background: #445080; transition: none; } /* la fel la vedere, dar săgeata albă se vede și peste dosul foii */
+}
+/* Telefon culcat și îngust (iPhone SE): cartea ia toată înălțimea, iar imaginea întreagă stă în dreptul textului. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 800px) {
+  .stage-size { --art-row: .55; }
+  .stage-size .book { width: 100%; height: 100%; aspect-ratio: auto; }
+  .stage-size .sheet .sheet-art {
+    align-self: center;
+    width: calc(100% * var(--art-row) - 10px - (1 - var(--art, 1)) * 30%);
+    height: auto;
+    aspect-ratio: 3 / 2;
+    margin: 0 0 0 10px;
+    border-radius: 14px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
