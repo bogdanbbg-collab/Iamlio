@@ -1,0 +1,958 @@
+{
+  "id": "lio-si-podul-care-manca-silabe",
+  "title": "Lio și podul care mânca silabe",
+  "summary": "Podul Scârț mănâncă numai cuvinte și e lihnit de foame! Dacă îi dai un cuvânt prea mare, sughite; dacă e prea mărunțit, strănută. Reușesc Lio și Tina să-l hrănească până apune soarele?",
+  "age": "3-7",
+  "moral": "Un cuvânt bun, spus cu răbdare, poate întinde un pod până la un prieten.",
+  "learning": [
+    "despărțim cuvintele în silabe, cu o bătaie din palme pentru fiecare: ca-să, ba-na-nă, pod",
+    "când nu suntem siguri, ținem lăbuța sub bărbie și simțim de câte ori coboară",
+    "dacă nu ne iese din prima, încercăm altfel"
+  ],
+  "created": "2026-12-26",
+  "tags": [
+    "silabe",
+    "cuvinte",
+    "bătut din palme",
+    "pod",
+    "prietenie"
+  ],
+  "illustrationStyle": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered.",
+  "characters": [
+    {
+      "name": "Lio",
+      "description": "a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression",
+      "voice": {
+        "pitch": 12,
+        "rate": 3
+      }
+    },
+    {
+      "name": "Tina",
+      "description": "a small cheerful baby goat girl with fluffy snow-white fur, two tiny rounded beige horns, long floppy ears with pink inside, big round hazel eyes, a pink nose, little grey hooves and a red ribbon with a small golden bell around her neck, walks upright on two legs, the same height as a lion cub",
+      "voice": {
+        "type": "feminin",
+        "pitch": 24,
+        "rate": 6
+      }
+    },
+    {
+      "name": "Scârț",
+      "description": "a friendly living wooden footbridge shaped like a giant gentle caterpillar, with one big round honey-brown wooden head at the front end, two big sleepy green eyes, bushy green moss eyebrows, a broad smooth rounded wooden nose, rosy wooden cheeks and a wide soft toothless smile, his long flat body made of thick honey-brown planks tied together with rope",
+      "voice": {
+        "type": "masculin",
+        "pitch": -14,
+        "rate": -8
+      }
+    },
+    {
+      "name": "Mama Capră",
+      "description": "a kind grown-up mother goat with soft snow-white fur, two curved beige horns, long floppy ears, warm hazel eyes, wearing a sky-blue apron with a white hem, walks upright on two legs, twice as tall as the little goat",
+      "voice": {
+        "type": "feminin",
+        "pitch": 0,
+        "rate": -3
+      }
+    }
+  ],
+  "cover": {
+    "image": "images/coperta.png",
+    "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tina: a small cheerful baby goat girl with fluffy snow-white fur, two tiny rounded beige horns, long floppy ears with pink inside, big round hazel eyes, a pink nose, little grey hooves and a red ribbon with a small golden bell around her neck, walks upright on two legs, the same height as a lion cub; Scârț: a friendly living wooden footbridge shaped like a giant gentle caterpillar, with one big round honey-brown wooden head at the front end, two big sleepy green eyes, bushy green moss eyebrows, a broad smooth rounded wooden nose, rosy wooden cheeks and a wide soft toothless smile, his long flat body made of thick honey-brown planks tied together with rope. Setting: a green grassy bank with daisies beside a wide river made of soft fluffy white clouds flowing between two green meadows, golden late-afternoon light. Action: in the center Lio the lion cub claps his two paws together and laughs; on his left stands Tina the little white goat; right behind them the big smiling wooden head of Scârț the living bridge, his plank body rolled up into one big neat spiral behind his head, like a wooden snail shell. Emotions: joyful, magical, inviting. Important details: clapping paws, the friendly wooden face, the river of clouds. Camera: wide cinematic cover shot, full bodies visible.",
+    "animation": {
+      "camera": "zoom-in",
+      "effect": "sparkles"
+    }
+  },
+  "pages": [
+    {
+      "text": "Lio și prietena lui, ieduța Tina, miroseau margarete pe deal. Adică Lio le mirosea, iar Tina le mânca. — Mmm, asta miroase frumos, a zis Lio. — Miroase? Eu am crezut că e gustarea! a zis Tina, cu o petală pe nas. Atunci, de peste râu, s-a auzit mama ei: — Tina! Vino acasă, clătitele sunt gata!",
+      "narration": [
+        {
+          "text": "Lio și prietena lui, ieduța Tina, miroseau margarete pe deal.",
+          "mood": "calm"
+        },
+        {
+          "text": "Adică Lio le mirosea, iar Tina le mânca.",
+          "mood": "vesel",
+          "pause": 0.6
+        },
+        {
+          "text": "— Mmm, asta miroase frumos,",
+          "mood": "vesel",
+          "speaker": "Lio"
+        },
+        {
+          "text": "a zis Lio.",
+          "mood": "calm"
+        },
+        {
+          "text": "— Miroase? Eu am crezut că e gustarea!",
+          "mood": "mirat",
+          "speaker": "Tina"
+        },
+        {
+          "text": "a zis Tina, cu o petală pe nas.",
+          "mood": "vesel"
+        },
+        {
+          "text": "Atunci, de peste râu, s-a auzit mama ei:",
+          "mood": "calm"
+        },
+        {
+          "text": "— Tina! Vino acasă, clătitele sunt gata!",
+          "mood": "vesel",
+          "speaker": "Mama Capră"
+        }
+      ],
+      "image": "images/pagina-01.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tina: a small cheerful baby goat girl with fluffy snow-white fur, two tiny rounded beige horns, long floppy ears with pink inside, big round hazel eyes, a pink nose, little grey hooves and a red ribbon with a small golden bell around her neck, walks upright on two legs, the same height as a lion cub. Setting: a sunny green hill full of white daisies, late afternoon. Action: Lio the lion cub stands on the left and smells a single white daisy with his eyes closed; Tina the little white goat stands on the right with puffed cheeks, chewing a bunch of daisies, one white petal stuck on her nose. Emotions: peaceful and funny. Important details: daisies in the grass, the petal on the goat's nose. Camera: medium shot, full bodies visible.",
+      "animation": {
+        "camera": "zoom-out",
+        "effect": "none"
+      }
+    },
+    {
+      "text": "Între deal și casa Tinei curgea un râu de nori pufoși. Dacă alunecai în el, norii te gâdilau pe burtică și te puneau frumos înapoi pe mal. Peste râu se trecea pe pod. Numai că podul nu mai era întins. Stătea pe mal, făcut sul, ca o clătită uriașă de lemn. Iar burta lui chiorăia: scârț-chior, scârț-chior!",
+      "narration": [
+        {
+          "text": "Între deal și casa Tinei curgea un râu de nori pufoși.",
+          "mood": "misterios"
+        },
+        {
+          "text": "Dacă alunecai în el, norii te gâdilau pe burtică și te puneau frumos înapoi pe mal.",
+          "mood": "vesel"
+        },
+        {
+          "text": "Peste râu se trecea pe pod.",
+          "mood": "calm"
+        },
+        {
+          "text": "Numai că podul nu mai era întins.",
+          "mood": "mirat",
+          "pause": 0.5
+        },
+        {
+          "text": "Stătea pe mal, făcut sul, ca o clătită uriașă de lemn.",
+          "mood": "mirat"
+        },
+        {
+          "text": "Iar burta lui chiorăia: scârț-chior, scârț-chior!",
+          "mood": "vesel"
+        }
+      ],
+      "image": "images/pagina-02.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tina: a small cheerful baby goat girl with fluffy snow-white fur, two tiny rounded beige horns, long floppy ears with pink inside, big round hazel eyes, a pink nose, little grey hooves and a red ribbon with a small golden bell around her neck, walks upright on two legs, the same height as a lion cub; Scârț: a friendly living wooden footbridge shaped like a giant gentle caterpillar, with one big round honey-brown wooden head at the front end, two big sleepy green eyes, bushy green moss eyebrows, a broad smooth rounded wooden nose, rosy wooden cheeks and a wide soft toothless smile, his long flat body made of thick honey-brown planks tied together with rope. Setting: a green grassy bank with daisies beside a wide river made of soft fluffy white clouds flowing between two green meadows, golden late-afternoon light. Action: on the right, Scârț the living bridge rests on the grass with his plank body rolled up into one big neat spiral behind his head, like a wooden snail shell, his eyes closed; on the left, Lio the lion cub and Tina the little white goat stand side by side and look at him with open mouths. Emotions: surprised and curious. Important details: the big wooden spiral, the river of fluffy clouds behind them. Camera: wide shot, full bodies visible.",
+      "animation": {
+        "camera": "pan-right",
+        "effect": "none"
+      }
+    },
+    {
+      "text": "Podul a deschis un ochi verde. — Eu sunt Scârț și mi-e foame, a oftat el. Eu mănânc cuvinte! Dar astăzi toți au trecut în fugă și nu mi-au spus nici măcar unul. — Vai! Și un pod flămând nu se întinde? a întrebat Lio. — Cum să se întindă? a mormăit Scârț. Tu faci gimnastică pe burta goală?",
+      "narration": [
+        {
+          "text": "Podul a deschis un ochi verde.",
+          "mood": "misterios",
+          "pause": 0.6
+        },
+        {
+          "text": "— Eu sunt Scârț și mi-e foame,",
+          "mood": "trist",
+          "speaker": "Scârț"
+        },
+        {
+          "text": "a oftat el.",
+          "mood": "calm"
+        },
+        {
+          "text": "Eu mănânc cuvinte! Dar astăzi toți au trecut în fugă și nu mi-au spus nici măcar unul.",
+          "mood": "trist",
+          "speaker": "Scârț"
+        },
+        {
+          "text": "— Vai! Și un pod flămând nu se întinde?",
+          "mood": "mirat",
+          "speaker": "Lio"
+        },
+        {
+          "text": "a întrebat Lio.",
+          "mood": "calm"
+        },
+        {
+          "text": "— Cum să se întindă?",
+          "mood": "mirat",
+          "speaker": "Scârț"
+        },
+        {
+          "text": "a mormăit Scârț.",
+          "mood": "calm"
+        },
+        {
+          "text": "Tu faci gimnastică pe burta goală?",
+          "mood": "hotărât",
+          "speaker": "Scârț"
+        }
+      ],
+      "image": "images/pagina-03.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Scârț: a friendly living wooden footbridge shaped like a giant gentle caterpillar, with one big round honey-brown wooden head at the front end, two big sleepy green eyes, bushy green moss eyebrows, a broad smooth rounded wooden nose, rosy wooden cheeks and a wide soft toothless smile, his long flat body made of thick honey-brown planks tied together with rope. Setting: a green grassy bank with daisies beside a wide river made of soft fluffy white clouds flowing between two green meadows, golden late-afternoon light. Action: Scârț the living bridge, his plank body rolled up into one big neat spiral behind his head, like a wooden snail shell, looks down with sad big green eyes; Lio the lion cub stands in front of him, looks up and gently pats his wooden cheek with one paw. Emotions: the bridge is hungry and a little sad, the lion cub is caring. Important details: the big wooden face close to the small lion cub. Camera: medium shot from the side.",
+      "animation": {
+        "camera": "zoom-in",
+        "effect": "none"
+      }
+    },
+    {
+      "text": "— Am șase scânduri. Pentru fiecare bucățică bună de cuvânt, întind câte una, a spus Scârț. Dar grăbiți-vă! Când apune soarele, adorm buștean. Lio a tras aer în piept și i-a aruncat un cuvânt întreg: — Casă! Scârț l-a înghițit cu tot cu acoperiș. — Prea mare! Eu n-am dinți! Hâc! Hâââc!",
+      "narration": [
+        {
+          "text": "— Am șase scânduri. Pentru fiecare bucățică bună de cuvânt, întind câte una,",
+          "mood": "calm",
+          "speaker": "Scârț"
+        },
+        {
+          "text": "a spus Scârț.",
+          "mood": "calm"
+        },
+        {
+          "text": "Dar grăbiți-vă! Când apune soarele, adorm buștean.",
+          "mood": "hotărât",
+          "speaker": "Scârț"
+        },
+        {
+          "text": "Lio a tras aer în piept și i-a aruncat un cuvânt întreg:",
+          "mood": "entuziasmat"
+        },
+        {
+          "text": "— Casă!",
+          "mood": "entuziasmat",
+          "speaker": "Lio",
+          "pause": 0.6
+        },
+        {
+          "text": "Scârț l-a înghițit cu tot cu acoperiș.",
+          "mood": "mirat",
+          "pause": 0.6
+        },
+        {
+          "text": "— Prea mare! Eu n-am dinți! Hâc! Hâââc!",
+          "mood": "speriat",
+          "speaker": "Scârț"
+        }
+      ],
+      "image": "images/pagina-04.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Scârț: a friendly living wooden footbridge shaped like a giant gentle caterpillar, with one big round honey-brown wooden head at the front end, two big sleepy green eyes, bushy green moss eyebrows, a broad smooth rounded wooden nose, rosy wooden cheeks and a wide soft toothless smile, his long flat body made of thick honey-brown planks tied together with rope. Setting: a green grassy bank with daisies beside a wide river made of soft fluffy white clouds flowing between two green meadows, golden late-afternoon light. Action: Scârț the living bridge, his plank body rolled up into one big neat spiral behind his head, like a wooden snail shell, has round puffed-out cheeks and very wide surprised eyes, in the middle of a big hiccup; Lio the lion cub stands in front of him with both paws raised and an open mouth, just after shouting. Emotions: comic surprise. Important details: puffed wooden cheeks, a few planks of the spiral bouncing. Camera: medium shot, slightly low angle.",
+      "animation": {
+        "camera": "zoom-in",
+        "effect": "none"
+      }
+    },
+    {
+      "text": "Sughițul l-a aruncat pe Lio, hop!, într-o căpiță moale de fân. S-a auzit doar: pof! Apoi din fân au ieșit două urechi, un nas și o coamă nouă, din paie. — Îți stă bine! a râs Tina. — Mulțumesc, a zis Lio și a suflat un pai de pe nas. Cuvântul a fost prea mare. Trebuie să-l tăiem în bucățele!",
+      "narration": [
+        {
+          "text": "Sughițul l-a aruncat pe Lio, hop!, într-o căpiță moale de fân.",
+          "mood": "entuziasmat"
+        },
+        {
+          "text": "S-a auzit doar: pof!",
+          "mood": "vesel",
+          "pause": 0.6
+        },
+        {
+          "text": "Apoi din fân au ieșit două urechi, un nas și o coamă nouă, din paie.",
+          "mood": "vesel"
+        },
+        {
+          "text": "— Îți stă bine!",
+          "mood": "vesel",
+          "speaker": "Tina"
+        },
+        {
+          "text": "a râs Tina.",
+          "mood": "vesel"
+        },
+        {
+          "text": "— Mulțumesc,",
+          "mood": "vesel",
+          "speaker": "Lio"
+        },
+        {
+          "text": "a zis Lio și a suflat un pai de pe nas.",
+          "mood": "calm"
+        },
+        {
+          "text": "Cuvântul a fost prea mare. Trebuie să-l tăiem în bucățele!",
+          "mood": "hotărât",
+          "speaker": "Lio"
+        }
+      ],
+      "image": "images/pagina-05.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tina: a small cheerful baby goat girl with fluffy snow-white fur, two tiny rounded beige horns, long floppy ears with pink inside, big round hazel eyes, a pink nose, little grey hooves and a red ribbon with a small golden bell around her neck, walks upright on two legs, the same height as a lion cub. Setting: a sunny meadow with one big soft golden haystack, late afternoon. Action: Lio the lion cub sits in the middle of the soft haystack, his upper body sticking out, with a funny messy crown of golden straw on his head; Tina the little white goat stands beside the haystack and laughs with a hoof on her belly. Emotions: very funny, cheerful. Important details: straw on the lion cub's head, the golden haystack. Camera: medium shot.",
+      "animation": {
+        "camera": "pan-down",
+        "effect": "none"
+      }
+    },
+    {
+      "text": "— Îl toc eu mărunt, ca pe salată! a zis Tina. Ca-a-a-să-ă-ă! Scârț a mestecat, a clipit și a strâmbat din nas. — Astea sunt doar firimituri! Mă gâdilă! Ha… ha… hapciu! Strănutul a răsturnat-o pe Tina în iarbă, cu copitele în sus. — Lio, a zis ea, casa ta m-a strănutat!",
+      "narration": [
+        {
+          "text": "— Îl toc eu mărunt, ca pe salată!",
+          "mood": "hotărât",
+          "speaker": "Tina"
+        },
+        {
+          "text": "a zis Tina.",
+          "mood": "calm"
+        },
+        {
+          "text": "Ca-a-a-să-ă-ă!",
+          "mood": "vesel",
+          "speaker": "Tina",
+          "pause": 0.6
+        },
+        {
+          "text": "Scârț a mestecat, a clipit și a strâmbat din nas.",
+          "mood": "misterios"
+        },
+        {
+          "text": "— Astea sunt doar firimituri! Mă gâdilă! Ha… ha… hapciu!",
+          "mood": "entuziasmat",
+          "speaker": "Scârț",
+          "pause": 0.6
+        },
+        {
+          "text": "Strănutul a răsturnat-o pe Tina în iarbă, cu copitele în sus.",
+          "mood": "vesel"
+        },
+        {
+          "text": "— Lio,",
+          "mood": "mirat",
+          "speaker": "Tina"
+        },
+        {
+          "text": "a zis ea,",
+          "mood": "calm"
+        },
+        {
+          "text": "casa ta m-a strănutat!",
+          "mood": "mirat",
+          "speaker": "Tina"
+        }
+      ],
+      "image": "images/pagina-06.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Tina: a small cheerful baby goat girl with fluffy snow-white fur, two tiny rounded beige horns, long floppy ears with pink inside, big round hazel eyes, a pink nose, little grey hooves and a red ribbon with a small golden bell around her neck, walks upright on two legs, the same height as a lion cub; Scârț: a friendly living wooden footbridge shaped like a giant gentle caterpillar, with one big round honey-brown wooden head at the front end, two big sleepy green eyes, bushy green moss eyebrows, a broad smooth rounded wooden nose, rosy wooden cheeks and a wide soft toothless smile, his long flat body made of thick honey-brown planks tied together with rope. Setting: a green grassy bank with daisies beside a wide river made of soft fluffy white clouds flowing between two green meadows, golden late-afternoon light. Action: Tina the little white goat lies on her back in the soft grass on the left with her four hooves in the air, looking amazed; on the right Scârț the living bridge, his plank body rolled up into one big neat spiral behind his head, like a wooden snail shell, has just sneezed, his eyes squeezed shut and his mouth open, green leaves flying through the air. Emotions: comic and harmless. Important details: flying green leaves, hooves in the air. Camera: medium wide shot.",
+      "animation": {
+        "camera": "pan-left",
+        "effect": "leaves"
+      }
+    },
+    {
+      "text": "Nici prea mare, nici prea mic… Lio și-a sprijinit bărbia în lăbuță, ca să se gândească mai bine. — Casă, a mormăit el. Și bărbia i-a coborât o dată, apoi încă o dată. — Tina! Bărbia mea știe! Casă are două bucățele! — Două silabe, a spus Scârț și a înghițit în sec. Așa se cheamă bucățelele bune. Repede, până nu se răcesc!",
+      "narration": [
+        {
+          "text": "Nici prea mare, nici prea mic… Lio și-a sprijinit bărbia în lăbuță, ca să se gândească mai bine.",
+          "mood": "calm"
+        },
+        {
+          "text": "— Casă,",
+          "mood": "șoptit",
+          "speaker": "Lio",
+          "pause": 0.5
+        },
+        {
+          "text": "a mormăit el.",
+          "mood": "calm"
+        },
+        {
+          "text": "Și bărbia i-a coborât o dată, apoi încă o dată.",
+          "mood": "misterios",
+          "pause": 0.6
+        },
+        {
+          "text": "— Tina! Bărbia mea știe! Casă are două bucățele!",
+          "mood": "entuziasmat",
+          "speaker": "Lio"
+        },
+        {
+          "text": "— Două silabe,",
+          "mood": "calm",
+          "speaker": "Scârț"
+        },
+        {
+          "text": "a spus Scârț și a înghițit în sec.",
+          "mood": "calm"
+        },
+        {
+          "text": "Așa se cheamă bucățelele bune. Repede, până nu se răcesc!",
+          "mood": "vesel",
+          "speaker": "Scârț"
+        }
+      ],
+      "image": "images/pagina-07.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression. Setting: a green grassy meadow with daisies, soft fluffy white clouds behind, golden late-afternoon light. Action: Lio the lion cub sits on the grass alone, one paw flat under his chin, his mouth a little open, his eyes bright with a new idea. Emotions: thoughtful, then delighted. Important details: the paw touching the chin. Camera: close-up, front view.",
+      "animation": {
+        "camera": "zoom-in",
+        "effect": "sparkles"
+      }
+    },
+    {
+      "text": "Lio s-a ridicat, și-a scuturat lăbuțele și a început: — Bat din palme, bat din labe, fac din vorbe mici silabe! Ca… să… Casă! Două bătăi, două îmbucături. Trosc! Trosc! Scârț a întins două scânduri peste nori. — Mmm! Are gust de pâine caldă și puțin de ușă.",
+      "narration": [
+        {
+          "text": "Lio s-a ridicat, și-a scuturat lăbuțele și a început:",
+          "mood": "vesel"
+        },
+        {
+          "text": "— Bat din palme, bat din labe,",
+          "mood": "vesel",
+          "speaker": "Lio",
+          "pause": 0.3
+        },
+        {
+          "text": "fac din vorbe mici silabe!",
+          "mood": "vesel",
+          "speaker": "Lio",
+          "pause": 0.8
+        },
+        {
+          "text": "Ca…",
+          "mood": "hotărât",
+          "speaker": "Lio",
+          "pause": 0.8
+        },
+        {
+          "text": "să…",
+          "mood": "hotărât",
+          "speaker": "Lio",
+          "pause": 0.8
+        },
+        {
+          "text": "Casă!",
+          "mood": "entuziasmat",
+          "speaker": "Lio",
+          "pause": 0.5
+        },
+        {
+          "text": "Două bătăi, două îmbucături. Trosc! Trosc! Scârț a întins două scânduri peste nori.",
+          "mood": "entuziasmat"
+        },
+        {
+          "text": "— Mmm! Are gust de pâine caldă și puțin de ușă.",
+          "mood": "vesel",
+          "speaker": "Scârț"
+        }
+      ],
+      "image": "images/pagina-08.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Scârț: a friendly living wooden footbridge shaped like a giant gentle caterpillar, with one big round honey-brown wooden head at the front end, two big sleepy green eyes, bushy green moss eyebrows, a broad smooth rounded wooden nose, rosy wooden cheeks and a wide soft toothless smile, his long flat body made of thick honey-brown planks tied together with rope. Setting: a green grassy bank with daisies beside a wide river made of soft fluffy white clouds flowing between two green meadows, golden late-afternoon light. Action: Lio the lion cub stands in the center and claps his two front paws together in front of his chest; beside him Scârț the living bridge licks his lips happily, the first two wooden planks of his body stretched out over the white clouds. Emotions: proud and joyful. Important details: the two clapping paws, two flat planks above the clouds. Camera: medium shot, full bodies visible.",
+      "animation": {
+        "camera": "pan-right",
+        "effect": "sparkles"
+      }
+    },
+    {
+      "text": "— Acum ceva dulce! a cerut Scârț. Lio și Tina au bătut din palme împreună. Bate și tu! — Bat din palme, bat din labe, fac din vorbe mici silabe! Ba… na… nă… Banană! Trei bătăi, trei scânduri: trosc, trosc, trosc! — Delicios! a plescăit Scârț. Data viitoare, fără coajă, vă rog.",
+      "narration": [
+        {
+          "text": "— Acum ceva dulce!",
+          "mood": "vesel",
+          "speaker": "Scârț"
+        },
+        {
+          "text": "a cerut Scârț.",
+          "mood": "calm"
+        },
+        {
+          "text": "Lio și Tina au bătut din palme împreună. Bate și tu!",
+          "mood": "entuziasmat",
+          "pause": 0.6
+        },
+        {
+          "text": "— Bat din palme, bat din labe,",
+          "mood": "vesel",
+          "speaker": "Lio",
+          "pause": 0.3
+        },
+        {
+          "text": "fac din vorbe mici silabe!",
+          "mood": "vesel",
+          "speaker": "Lio",
+          "pause": 0.8
+        },
+        {
+          "text": "Ba…",
+          "mood": "hotărât",
+          "speaker": "Lio",
+          "pause": 0.8
+        },
+        {
+          "text": "na…",
+          "mood": "hotărât",
+          "speaker": "Lio",
+          "pause": 0.8
+        },
+        {
+          "text": "nă…",
+          "mood": "hotărât",
+          "speaker": "Lio",
+          "pause": 0.8
+        },
+        {
+          "text": "Banană!",
+          "mood": "entuziasmat",
+          "speaker": "Lio",
+          "pause": 0.5
+        },
+        {
+          "text": "Trei bătăi, trei scânduri: trosc, trosc, trosc!",
+          "mood": "entuziasmat"
+        },
+        {
+          "text": "— Delicios!",
+          "mood": "vesel",
+          "speaker": "Scârț"
+        },
+        {
+          "text": "a plescăit Scârț.",
+          "mood": "vesel"
+        },
+        {
+          "text": "Data viitoare, fără coajă, vă rog.",
+          "mood": "vesel",
+          "speaker": "Scârț"
+        }
+      ],
+      "image": "images/pagina-09.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tina: a small cheerful baby goat girl with fluffy snow-white fur, two tiny rounded beige horns, long floppy ears with pink inside, big round hazel eyes, a pink nose, little grey hooves and a red ribbon with a small golden bell around her neck, walks upright on two legs, the same height as a lion cub; Scârț: a friendly living wooden footbridge shaped like a giant gentle caterpillar, with one big round honey-brown wooden head at the front end, two big sleepy green eyes, bushy green moss eyebrows, a broad smooth rounded wooden nose, rosy wooden cheeks and a wide soft toothless smile, his long flat body made of thick honey-brown planks tied together with rope. Setting: a green grassy bank with daisies beside a wide river made of soft fluffy white clouds flowing between two green meadows, golden late-afternoon light. Action: Lio the lion cub and Tina the little white goat stand side by side in front and clap, he with his paws, she with her hooves; behind them Scârț the living bridge smiles with full round cheeks, his plank body stretching out over the white clouds. Emotions: playful, joyful. Important details: clapping paws and hooves, the happy full wooden cheeks. Camera: medium wide shot, front view, full bodies visible.",
+      "animation": {
+        "camera": "zoom-out",
+        "effect": "sparkles"
+      }
+    },
+    {
+      "text": "Lio și Tina au pornit peste râul de nori, pe cele cinci scânduri: țac, țac, țac! La capăt era capul lui Scârț, iar dincolo de el… doar nori. Până la mal mai lipsea o scândură! Soarele atingea dealul. Scârț a căscat cât o ușă de șură. — Mai repede… mi se închid… obloanele…",
+      "narration": [
+        {
+          "text": "Lio și Tina au pornit peste râul de nori, pe cele cinci scânduri: țac, țac, țac!",
+          "mood": "vesel"
+        },
+        {
+          "text": "La capăt era capul lui Scârț, iar dincolo de el… doar nori.",
+          "mood": "misterios",
+          "pause": 0.6
+        },
+        {
+          "text": "Până la mal mai lipsea o scândură!",
+          "mood": "speriat"
+        },
+        {
+          "text": "Soarele atingea dealul. Scârț a căscat cât o ușă de șură.",
+          "mood": "misterios"
+        },
+        {
+          "text": "— Mai repede… mi se închid… obloanele…",
+          "mood": "somnoros",
+          "speaker": "Scârț"
+        }
+      ],
+      "image": "images/pagina-10.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tina: a small cheerful baby goat girl with fluffy snow-white fur, two tiny rounded beige horns, long floppy ears with pink inside, big round hazel eyes, a pink nose, little grey hooves and a red ribbon with a small golden bell around her neck, walks upright on two legs, the same height as a lion cub; Scârț: a friendly living wooden footbridge shaped like a giant gentle caterpillar, with one big round honey-brown wooden head at the front end, two big sleepy green eyes, bushy green moss eyebrows, a broad smooth rounded wooden nose, rosy wooden cheeks and a wide soft toothless smile, his long flat body made of thick honey-brown planks tied together with rope. Setting: a wide river made of soft fluffy white clouds flowing between two green meadows, a big orange sun low above a green hill, warm sunset light. Action: Lio the lion cub and Tina the little white goat stand on the flat plank body of Scârț the living bridge, stretched out above the clouds like a wooden walkway; at the front end his big wooden head yawns with a wide open mouth and half-closed eyes; the green far bank is close in front of him, a strip of white clouds in between. Emotions: gentle suspense. Important details: the sunset, the yawning wooden head, the strip of clouds before the bank. Camera: wide side view.",
+      "animation": {
+        "camera": "pan-right",
+        "effect": "none"
+      }
+    },
+    {
+      "text": "— Lu… nă… Lună! a bătut Lio iute. Scârț a înghițit prima bucățică, dar pentru a doua n-a mai avut loc. S-a umflat, i s-au înroșit obrajii și… — Nă! a râgâit el, de s-au dat norii la o parte. Iertați-mă! Mai am o singură scândură. Îmi trebuie o singură bucățică!",
+      "narration": [
+        {
+          "text": "— Lu…",
+          "mood": "hotărât",
+          "speaker": "Lio",
+          "pause": 0.8
+        },
+        {
+          "text": "nă…",
+          "mood": "hotărât",
+          "speaker": "Lio",
+          "pause": 0.8
+        },
+        {
+          "text": "Lună!",
+          "mood": "entuziasmat",
+          "speaker": "Lio",
+          "pause": 0.5
+        },
+        {
+          "text": "a bătut Lio iute.",
+          "mood": "calm"
+        },
+        {
+          "text": "Scârț a înghițit prima bucățică, dar pentru a doua n-a mai avut loc.",
+          "mood": "calm"
+        },
+        {
+          "text": "S-a umflat, i s-au înroșit obrajii și…",
+          "mood": "misterios",
+          "pause": 0.9
+        },
+        {
+          "text": "— Nă!",
+          "mood": "entuziasmat",
+          "speaker": "Scârț",
+          "pause": 0.6
+        },
+        {
+          "text": "a râgâit el, de s-au dat norii la o parte.",
+          "mood": "vesel"
+        },
+        {
+          "text": "Iertați-mă! Mai am o singură scândură. Îmi trebuie o singură bucățică!",
+          "mood": "mirat",
+          "speaker": "Scârț"
+        }
+      ],
+      "image": "images/pagina-11.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Scârț: a friendly living wooden footbridge shaped like a giant gentle caterpillar, with one big round honey-brown wooden head at the front end, two big sleepy green eyes, bushy green moss eyebrows, a broad smooth rounded wooden nose, rosy wooden cheeks and a wide soft toothless smile, his long flat body made of thick honey-brown planks tied together with rope. Setting: a wide river made of soft fluffy white clouds flowing between two green meadows, orange sunset sky. Action: the big wooden head of Scârț the living bridge burps with a round open mouth and bright red cheeks, blowing a hole in the fluffy clouds; Lio the lion cub stands on the planks beside the head and laughs, holding his belly. Emotions: very funny, a little embarrassed. Important details: round open mouth, red wooden cheeks, clouds puffing away. Camera: medium shot from the side.",
+      "animation": {
+        "camera": "zoom-in",
+        "effect": "none"
+      }
+    },
+    {
+      "text": "— Clătită! a strigat Tina, care se gândea numai la cină. — Clătită are trei bucățele. Ne trebuie un cuvânt cu o singură silabă, a spus Lio. Știi și tu unul? Soarele era cât o felie de portocală. Ochii lui Scârț se închideau. Lio s-a uitat în sus, s-a uitat în jur, apoi s-a uitat sub lăbuțele lui… Și a zâmbit.",
+      "narration": [
+        {
+          "text": "— Clătită!",
+          "mood": "entuziasmat",
+          "speaker": "Tina"
+        },
+        {
+          "text": "a strigat Tina, care se gândea numai la cină.",
+          "mood": "vesel"
+        },
+        {
+          "text": "— Clătită are trei bucățele. Ne trebuie un cuvânt cu o singură silabă,",
+          "mood": "șoptit",
+          "speaker": "Lio"
+        },
+        {
+          "text": "a spus Lio.",
+          "mood": "calm"
+        },
+        {
+          "text": "Știi și tu unul?",
+          "mood": "misterios",
+          "pause": 2.5
+        },
+        {
+          "text": "Soarele era cât o felie de portocală. Ochii lui Scârț se închideau.",
+          "mood": "misterios"
+        },
+        {
+          "text": "Lio s-a uitat în sus, s-a uitat în jur, apoi s-a uitat sub lăbuțele lui…",
+          "mood": "misterios",
+          "pause": 0.8
+        },
+        {
+          "text": "Și a zâmbit.",
+          "mood": "vesel"
+        }
+      ],
+      "image": "images/pagina-12.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tina: a small cheerful baby goat girl with fluffy snow-white fur, two tiny rounded beige horns, long floppy ears with pink inside, big round hazel eyes, a pink nose, little grey hooves and a red ribbon with a small golden bell around her neck, walks upright on two legs, the same height as a lion cub. Setting: a flat wooden walkway of thick honey-brown planks above soft white clouds, the last orange slice of the sun behind a green hill. Action: Lio the lion cub stands on the wooden planks, bends his head and looks down at the planks under his feet with a big discovering smile; Tina the little white goat stands next to him and looks at him hopefully. Emotions: suspense turning into joy. Important details: the wooden planks under their feet, the small orange slice of sun. Camera: medium shot, slightly high angle, full bodies visible.",
+      "animation": {
+        "camera": "zoom-in",
+        "effect": "glow"
+      }
+    },
+    {
+      "text": "— Pod! a strigat Lio și a bătut o singură dată din palme. Scârț a deschis ochii mari. — Pod? Dar… acela sunt eu! Toți trec peste mine și nimeni nu mi-a dat vreodată cuvântul meu! L-a gustat încet, cu ochii umezi. — Are gust de acasă, a șoptit el. Și trosc! A șasea scândură s-a întins până la mal.",
+      "narration": [
+        {
+          "text": "— Pod!",
+          "mood": "entuziasmat",
+          "speaker": "Lio",
+          "pause": 0.6
+        },
+        {
+          "text": "a strigat Lio și a bătut o singură dată din palme.",
+          "mood": "entuziasmat"
+        },
+        {
+          "text": "Scârț a deschis ochii mari.",
+          "mood": "mirat",
+          "pause": 0.5
+        },
+        {
+          "text": "— Pod? Dar… acela sunt eu! Toți trec peste mine și nimeni nu mi-a dat vreodată cuvântul meu!",
+          "mood": "mirat",
+          "speaker": "Scârț"
+        },
+        {
+          "text": "L-a gustat încet, cu ochii umezi.",
+          "mood": "calm"
+        },
+        {
+          "text": "— Are gust de acasă,",
+          "mood": "șoptit",
+          "speaker": "Scârț",
+          "pause": 0.4
+        },
+        {
+          "text": "a șoptit el.",
+          "mood": "calm",
+          "pause": 0.6
+        },
+        {
+          "text": "Și trosc! A șasea scândură s-a întins până la mal.",
+          "mood": "entuziasmat"
+        }
+      ],
+      "image": "images/pagina-13.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Scârț: a friendly living wooden footbridge shaped like a giant gentle caterpillar, with one big round honey-brown wooden head at the front end, two big sleepy green eyes, bushy green moss eyebrows, a broad smooth rounded wooden nose, rosy wooden cheeks and a wide soft toothless smile, his long flat body made of thick honey-brown planks tied together with rope. Setting: a wide river made of soft fluffy white clouds flowing between two green meadows, glowing pink and gold sunset sky. Action: close view of the big wooden head of Scârț the living bridge with wide shining green eyes and a tender happy smile; Lio the lion cub stands on the planks right beside his cheek and holds his two paws pressed together after one clap, smiling at him. Emotions: deeply touched, warm. Important details: shining green eyes, paws pressed together. Camera: close-up of the two faces.",
+      "animation": {
+        "camera": "zoom-in",
+        "effect": "hearts"
+      }
+    },
+    {
+      "text": "Scârț și-a pus bărbia pe iarbă, iar Lio și Tina au alunecat pe nasul lui ca pe un tobogan: țuști! Mama Capră i-a strâns în brațe. — Cum ați trecut? — Am hrănit podul cu o casă și o banană! a zis Tina. Mama Capră a clipit o dată. Apoi încă o dată. — Atunci o să vrea și desert, a spus ea.",
+      "narration": [
+        {
+          "text": "Scârț și-a pus bărbia pe iarbă, iar Lio și Tina au alunecat pe nasul lui ca pe un tobogan: țuști!",
+          "mood": "entuziasmat"
+        },
+        {
+          "text": "Mama Capră i-a strâns în brațe.",
+          "mood": "calm"
+        },
+        {
+          "text": "— Cum ați trecut?",
+          "mood": "mirat",
+          "speaker": "Mama Capră"
+        },
+        {
+          "text": "— Am hrănit podul cu o casă și o banană!",
+          "mood": "entuziasmat",
+          "speaker": "Tina"
+        },
+        {
+          "text": "a zis Tina.",
+          "mood": "calm"
+        },
+        {
+          "text": "Mama Capră a clipit o dată. Apoi încă o dată.",
+          "mood": "misterios",
+          "pause": 0.7
+        },
+        {
+          "text": "— Atunci o să vrea și desert,",
+          "mood": "vesel",
+          "speaker": "Mama Capră"
+        },
+        {
+          "text": "a spus ea.",
+          "mood": "calm"
+        }
+      ],
+      "image": "images/pagina-14.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tina: a small cheerful baby goat girl with fluffy snow-white fur, two tiny rounded beige horns, long floppy ears with pink inside, big round hazel eyes, a pink nose, little grey hooves and a red ribbon with a small golden bell around her neck, walks upright on two legs, the same height as a lion cub; Mama Capră: a kind grown-up mother goat with soft snow-white fur, two curved beige horns, long floppy ears, warm hazel eyes, wearing a sky-blue apron with a white hem, walks upright on two legs, twice as tall as the little goat. Setting: a green meadow in front of a small cozy white cottage with a round door and warm lit windows, pink dusk sky. Action: Mama Capră, the tall mother goat in the blue apron, kneels in the grass in the center and hugs Lio the lion cub on her left side and Tina the little white goat on her right side. Emotions: relieved, happy, loving. Important details: the open arms, the warm lit cottage. Camera: medium shot, full bodies visible.",
+      "animation": {
+        "camera": "zoom-out",
+        "effect": "hearts"
+      }
+    },
+    {
+      "text": "Au mâncat clătite pe mal, lângă Scârț. — Sunt plin până la ultima scândură, a zis podul. Dar pentru desert mai fac loc! Au bătut cu toții din palme: — Clă… ti… tă… Clătită! De a doua zi, oricine trecea râul îi dădea lui Scârț un cuvânt bun, tăiat frumos în silabe. Și podului nu i-a mai fost foame niciodată.",
+      "narration": [
+        {
+          "text": "Au mâncat clătite pe mal, lângă Scârț.",
+          "mood": "calm"
+        },
+        {
+          "text": "— Sunt plin până la ultima scândură,",
+          "mood": "calm",
+          "speaker": "Scârț"
+        },
+        {
+          "text": "a zis podul.",
+          "mood": "calm",
+          "pause": 0.6
+        },
+        {
+          "text": "Dar pentru desert mai fac loc!",
+          "mood": "vesel",
+          "speaker": "Scârț"
+        },
+        {
+          "text": "Au bătut cu toții din palme:",
+          "mood": "vesel"
+        },
+        {
+          "text": "— Clă…",
+          "mood": "vesel",
+          "speaker": "Lio",
+          "pause": 0.8
+        },
+        {
+          "text": "ti…",
+          "mood": "vesel",
+          "speaker": "Lio",
+          "pause": 0.8
+        },
+        {
+          "text": "tă…",
+          "mood": "vesel",
+          "speaker": "Lio",
+          "pause": 0.8
+        },
+        {
+          "text": "Clătită!",
+          "mood": "entuziasmat",
+          "speaker": "Lio",
+          "pause": 0.6
+        },
+        {
+          "text": "De a doua zi, oricine trecea râul îi dădea lui Scârț un cuvânt bun, tăiat frumos în silabe. Și podului nu i-a mai fost foame niciodată.",
+          "mood": "calm"
+        }
+      ],
+      "image": "images/pagina-15.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Tina: a small cheerful baby goat girl with fluffy snow-white fur, two tiny rounded beige horns, long floppy ears with pink inside, big round hazel eyes, a pink nose, little grey hooves and a red ribbon with a small golden bell around her neck, walks upright on two legs, the same height as a lion cub; Scârț: a friendly living wooden footbridge shaped like a giant gentle caterpillar, with one big round honey-brown wooden head at the front end, two big sleepy green eyes, bushy green moss eyebrows, a broad smooth rounded wooden nose, rosy wooden cheeks and a wide soft toothless smile, his long flat body made of thick honey-brown planks tied together with rope. Setting: a green grassy bank with daisies at dusk, small warm lanterns on the grass, fluffy white clouds behind. Action: Lio the lion cub and Tina the little white goat sit on a red checkered blanket with a plate of rolled pancakes between them; behind them the big wooden head of Scârț the living bridge rests his chin on the grass and smiles with closed happy eyes. Emotions: cozy, content, cheerful. Important details: the plate of pancakes, the warm lanterns. Camera: medium wide shot, front view.",
+      "animation": {
+        "camera": "pan-left",
+        "effect": "glow"
+      }
+    },
+    {
+      "text": "Lio a rămas să doarmă la Tina. Pe fereastră se vedea Scârț, lângă norii argintii. Lio a căscat și a șoptit: — Bat din palme, bat din labe, fac din vorbe mici silabe! Li… o… Lio. — Noapte bună, Li… o… a mormăit podul prin somn. Are gust de prieten. Hâc! Și au adormit cu toții, buștean.",
+      "narration": [
+        {
+          "text": "Lio a rămas să doarmă la Tina. Pe fereastră se vedea Scârț, lângă norii argintii.",
+          "mood": "somnoros"
+        },
+        {
+          "text": "Lio a căscat și a șoptit:",
+          "mood": "somnoros"
+        },
+        {
+          "text": "— Bat din palme, bat din labe,",
+          "mood": "șoptit",
+          "speaker": "Lio",
+          "pause": 0.4
+        },
+        {
+          "text": "fac din vorbe mici silabe!",
+          "mood": "șoptit",
+          "speaker": "Lio",
+          "pause": 0.9
+        },
+        {
+          "text": "Li…",
+          "mood": "șoptit",
+          "speaker": "Lio",
+          "pause": 0.8
+        },
+        {
+          "text": "o…",
+          "mood": "șoptit",
+          "speaker": "Lio",
+          "pause": 0.8
+        },
+        {
+          "text": "Lio.",
+          "mood": "șoptit",
+          "speaker": "Lio",
+          "pause": 0.6
+        },
+        {
+          "text": "— Noapte bună, Li… o…",
+          "mood": "somnoros",
+          "speaker": "Scârț"
+        },
+        {
+          "text": "a mormăit podul prin somn.",
+          "mood": "somnoros"
+        },
+        {
+          "text": "Are gust de prieten. Hâc!",
+          "mood": "somnoros",
+          "speaker": "Scârț",
+          "pause": 0.8
+        },
+        {
+          "text": "Și au adormit cu toții, buștean.",
+          "mood": "somnoros"
+        }
+      ],
+      "image": "images/pagina-16.png",
+      "imagePrompt": "High-quality 3D animated feature film still for young children, modern family animation movie style, adorable expressive characters with big eyes and soft rounded shapes, detailed soft textures, warm cinematic lighting, rich gentle colors, magical and cozy atmosphere, shallow depth of field, nothing scary, no text, no letters, no numbers, no logos. Landscape 3:2 composition, main subject centered. Characters in this scene: Lio: a small, chubby, adorable lion cub with baby proportions (big round head about half of his height), soft golden-yellow fur, a short fluffy caramel-orange mane with one curly tuft on top, big round dark-brown sparkling eyes, rosy cheeks, a small brown heart-shaped nose, round ears with pink inside, always wearing a turquoise scarf with little yellow stars, a caramel tuft at the tip of the tail, walks upright like a 4-year-old child, friendly and curious expression; Scârț: a friendly living wooden footbridge shaped like a giant gentle caterpillar, with one big round honey-brown wooden head at the front end, two big sleepy green eyes, bushy green moss eyebrows, a broad smooth rounded wooden nose, rosy wooden cheeks and a wide soft toothless smile, his long flat body made of thick honey-brown planks tied together with rope. Setting: a cozy little bedroom at night with warm lamp light, a big round open window, outside a moonlit meadow and silvery clouds. Action: Lio the lion cub lies in a small wooden bed under a soft blue blanket, sleepy, his two paws together on the blanket; through the big round window behind the bed the big wooden head of Scârț the living bridge is seen asleep on the grass, eyes closed, smiling. Emotions: sleepy, safe, peaceful. Important details: the round window, the moonlight, the sleeping wooden face. Camera: medium wide shot.",
+      "animation": {
+        "camera": "still",
+        "effect": "stars"
+      }
+    }
+  ],
+  "categories": [
+    "amuzante",
+    "invatam",
+    "aventuri"
+  ],
+  "review": {
+    "imaginatie": "Un pod viu, făcut sul ca o clătită, care mănâncă numai cuvinte și întinde câte o scândură pentru fiecare silabă, peste un râu de nori care gâdilă (paginile 2–4). Lumea are reguli proprii, respectate până la capăt: cuvântul prea mare dă sughiț, cel prea mărunțit dă strănut, iar cele șase scânduri ies exact din casă (două), banană (trei) și pod (una).",
+    "invatare": "Silabele sunt chiar cheia aventurii: Lio greșește cu cuvântul întreg (pagina 4), Tina cu firimituri (pagina 6), apoi Lio află cu lăbuța sub bărbie că „casă” are două (pagina 7). Se bate ca-să (pagina 8), ba-na-nă împreună cu copilul (pagina 9), lu-nă (pagina 11), pod (pagina 13), clă-ti-tă (pagina 15) și Li-o (pagina 16). La pagina 12 copilul are o pauză ca să caute singur un cuvânt cu o silabă. Versurile se întorc la paginile 8, 9 și 16.",
+    "umor": [
+      "pagina 1: Tina mănâncă margareta pe care Lio o miroase și crede că e gustarea",
+      "pagina 5: Lio iese din fân cu o coamă nouă, din paie",
+      "pagina 6: strănutul podului o răstoarnă pe Tina, care se miră: „casa ta m-a strănutat!”",
+      "pagina 9: Scârț cere ca data viitoare banana să fie fără coajă",
+      "pagina 11: silaba care nu mai are loc iese ca un râgâit: „Nă!”",
+      "pagina 14: Tina îi explică mamei că au hrănit podul cu o casă și o banană"
+    ],
+    "emotie": "Problema: Tina e așteptată la cină, iar podul flămând nu se întinde și adoarme la apus. După două încercări caraghioase, Lio găsește singur ideea; tensiunea crește când lipsește o singură scândură (paginile 10–12). Rezolvarea e și emoționantă: podul primește pentru prima dată chiar cuvântul lui (pagina 13). Finalul e cald: îmbrățișare, clătite și somn liniștit (paginile 14–16).",
+    "siguranta": "Râul e din nori care te gâdilă și te pun înapoi pe mal (pagina 2), deci nu există cădere periculoasă sau apă adâncă. Lio aterizează în fân moale, Tina în iarbă, nimeni nu se lovește. Podul e blând, fără dinți și mănâncă doar cuvinte; mama Tinei e aproape și o așteaptă, iar seara toți sunt în siguranță.",
+    "imagini": "Imaginile nu sunt încă generate, deci nu au fost verificate. Prompturile descriu momentul fiecărei pagini, cu cel mult trei personaje, poziții simple și descrierea întreagă a fiecărui personaj. De urmărit: Scârț să aibă același cap de lemn pe toate paginile, sulul de scânduri de la început, două scânduri întinse la pagina 8 și fâșia de nori rămasă până la mal la pagina 10.",
+    "voce": "Fiecare silabă bătută e o replică separată, cu o pauză de 0,8 secunde după ea, apoi cuvântul se aude întreg; după întrebarea de la pagina 12 sunt 2,5 secunde de gândire. Scârț are o voce groasă și rară, de lemn bătrân, Tina una subțire și grăbită, Mama Capră una caldă. Narațiunea e veselă la încurcături, misterioasă la apus și somnoroasă la final."
+  },
+  "verified": false,
+  "questions": [
+    {
+      "text": "Ce mânca podul Scârț?",
+      "options": [
+        {
+          "text": "Pietre",
+          "emoji": "🪨"
+        },
+        {
+          "text": "Cuvinte",
+          "emoji": "💬"
+        },
+        {
+          "text": "Morcovi",
+          "emoji": "🥕"
+        }
+      ],
+      "answer": 1,
+      "explanation": "Da! Scârț mânca numai cuvinte, tăiate în silabe."
+    },
+    {
+      "text": "Care cuvânt are o singură bătaie din palme?",
+      "options": [
+        {
+          "text": "Banană",
+          "emoji": "🍌"
+        },
+        {
+          "text": "Casă",
+          "emoji": "🏠"
+        },
+        {
+          "text": "Pod",
+          "emoji": "🌉"
+        }
+      ],
+      "answer": 2,
+      "explanation": "Bravo! Pod are o singură silabă, deci o singură bătaie din palme."
+    }
+  ]
+}
