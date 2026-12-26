@@ -56,14 +56,14 @@
   },
   "pages": [
     {
-      "text": "În casa lui Lio, pe perete, stătea un ceas de lemn cu o ușiță mică. În fiecare oră, ușița se deschidea și ieșea Cucu, un cuc de lemn, adică o păsărică ce cântă „cucu”. — Cucu! Cucu! cânta el, tare mândru.",
+      "text": "În casa lui Lio, pe perete, stătea un ceas de lemn cu o ușiță mică. La fiecare oră fixă, ușița se deschidea și ieșea Cucu, un cuc de lemn, adică o păsărică ce cântă „cucu”. — Cucu! Cucu! cânta el, tare mândru.",
       "narration": [
         {
           "text": "În casa lui Lio, pe perete, stătea un ceas de lemn cu o ușiță mică.",
           "mood": "calm"
         },
         {
-          "text": "În fiecare oră, ușița se deschidea și ieșea Cucu, un cuc de lemn, adică o păsărică ce cântă „cucu”.",
+          "text": "La fiecare oră fixă, ușița se deschidea și ieșea Cucu, un cuc de lemn, adică o păsărică ce cântă „cucu”.",
           "mood": "calm"
         },
         {
@@ -85,7 +85,7 @@
       "imageVariant": 4
     },
     {
-      "text": "Într-o dimineață însă, ușița a rămas închisă. Lio a bătut încet: cioc, cioc. Cucu a scos capul, cu ochii triști. — Am uitat cum se citește ceasul! Nu mai știu când să ies, a suspinat el. — Azi-noapte am ieșit de trei ori și am trezit toată casa!",
+      "text": "Într-o dimineață însă, ușița a rămas închisă. Lio a bătut încet: cioc, cioc. Cucu a scos capul, cu ochii triști. — Am uitat cum se citește ceasul! Nu mai știu când să ies, a suspinat el. Azi-noapte am ieșit de trei ori și am trezit toată casa!",
       "narration": [
         {
           "text": "Într-o dimineață însă, ușița a rămas închisă.",
@@ -109,7 +109,7 @@
           "mood": "trist"
         },
         {
-          "text": "— Azi-noapte am ieșit de trei ori și am trezit toată casa!",
+          "text": "Azi-noapte am ieșit de trei ori și am trezit toată casa!",
           "mood": "mirat",
           "speaker": "Cucu"
         }
@@ -151,7 +151,7 @@
       "imageVariant": 3
     },
     {
-      "text": "— Uitați-vă la fața mea, a spus Bunicul Ceas. — Am două limbi. Cea mică și scurtă arată ora. Cea mare și lungă arată minutele. Cucu a scos limbuța lui de păsărică: — Și eu am o limbă! Lio a râs atât de tare, încât i-a tremurat coama.",
+      "text": "— Uitați-vă la fața mea, a spus Bunicul Ceas. Am două limbi. Cea mică și scurtă arată ora. Cea mare și lungă arată minutele. Cucu a scos limbuța lui de păsărică: — Și eu am o limbă! Lio a râs atât de tare, încât i-a tremurat coama.",
       "narration": [
         {
           "text": "— Uitați-vă la fața mea,",
@@ -163,7 +163,7 @@
           "mood": "calm"
         },
         {
-          "text": "— Am două limbi. Cea mică și scurtă arată ora. Cea mare și lungă arată minutele.",
+          "text": "Am două limbi. Cea mică și scurtă arată ora. Cea mare și lungă arată minutele.",
           "mood": "calm",
           "speaker": "Bunicul Ceas"
         },
@@ -190,7 +190,7 @@
       "imageVariant": 2
     },
     {
-      "text": "— Când limba mare stă sus de tot, e oră fixă, a continuat Bunicul Ceas. — Atunci te uiți unde arată limba mică. Limba mare era sus, iar cea mică arăta spre opt. — E ora opt! Ora de mic dejun!",
+      "text": "— Când limba mare stă sus de tot, e oră fixă, a continuat Bunicul Ceas. Atunci te uiți unde arată limba mică. Limba mare era sus, iar cea mică arăta spre opt. — E ora opt! Ora micului dejun! a strigat Lio.",
       "narration": [
         {
           "text": "— Când limba mare stă sus de tot, e oră fixă,",
@@ -202,7 +202,7 @@
           "mood": "calm"
         },
         {
-          "text": "— Atunci te uiți unde arată limba mică.",
+          "text": "Atunci te uiți unde arată limba mică.",
           "mood": "calm",
           "speaker": "Bunicul Ceas"
         },
@@ -211,9 +211,13 @@
           "mood": "calm"
         },
         {
-          "text": "— E ora opt! Ora de mic dejun!",
+          "text": "— E ora opt! Ora micului dejun!",
           "mood": "entuziasmat",
           "speaker": "Lio"
+        },
+        {
+          "text": "a strigat Lio.",
+          "mood": "vesel"
         }
       ],
       "image": "images/pagina-05.webp",
@@ -284,14 +288,14 @@
       "imageVariant": 4
     },
     {
-      "text": "La prânz, cele două limbi s-au întâlnit sus de tot, una peste alta, ca două prietene care se îmbrățișează. — E ora douăsprezece! Ora de prânz! a strigat Cucu, fără să mai întrebe pe nimeni. Bunicul Ceas a zâmbit, iar pendulul lui a bătut mai vesel: tic-tac, tic-tac.",
+      "text": "La prânz, cele două limbi s-au întâlnit sus de tot, una peste alta, ca două prietene care se îmbrățișează. — E ora douăsprezece! Ora prânzului! a strigat Cucu, fără să mai întrebe pe nimeni. Bunicul Ceas a zâmbit, iar pendulul lui a bătut mai vesel: tic-tac, tic-tac.",
       "narration": [
         {
           "text": "La prânz, cele două limbi s-au întâlnit sus de tot, una peste alta, ca două prietene care se îmbrățișează.",
           "mood": "calm"
         },
         {
-          "text": "— E ora douăsprezece! Ora de prânz!",
+          "text": "— E ora douăsprezece! Ora prânzului!",
           "mood": "entuziasmat",
           "speaker": "Cucu"
         },
@@ -313,7 +317,7 @@
       "imageVariant": 6
     },
     {
-      "text": "După-amiază, lui Cucu i s-a făcut dor de joacă. A împins cu ciocul limba cea mare, ca să vină mai repede ora de joacă. — Hopa! a chicotit Bunicul Ceas. — Timpul nu se grăbește dacă împingi limbile. Ora de joacă vine la ora ei.",
+      "text": "După-amiază, lui Cucu i s-a făcut dor de joacă. A împins cu ciocul limba cea mare, ca să vină mai repede ora de joacă. — Hopa! a chicotit Bunicul Ceas. Timpul nu se grăbește dacă împingi limbile. Ora de joacă vine la ora ei.",
       "narration": [
         {
           "text": "După-amiază, lui Cucu i s-a făcut dor de joacă.",
@@ -333,7 +337,7 @@
           "mood": "vesel"
         },
         {
-          "text": "— Timpul nu se grăbește dacă împingi limbile. Ora de joacă vine la ora ei.",
+          "text": "Timpul nu se grăbește dacă împingi limbile. Ora de joacă vine la ora ei.",
           "mood": "calm",
           "speaker": "Bunicul Ceas"
         }
@@ -347,7 +351,7 @@
       "imageVariant": 6
     },
     {
-      "text": "Seara, limba mare a ajuns iar sus, iar cea mică a arătat din nou spre opt. — Iar ora opt? Dar a fost azi-dimineață! — Limba mică face două ture pe zi, a spus Bunicul Ceas. — Ora opt vine o dată dimineața și o dată seara.",
+      "text": "Seara, limba mare a ajuns iar sus, iar cea mică a arătat din nou spre opt. — Iar ora opt? Dar a fost azi-dimineață! s-a mirat Cucu. — Limba mică face două ture pe zi, a spus Bunicul Ceas. Ora opt vine o dată dimineața și o dată seara.",
       "narration": [
         {
           "text": "Seara, limba mare a ajuns iar sus, iar cea mică a arătat din nou spre opt.",
@@ -359,6 +363,10 @@
           "speaker": "Cucu"
         },
         {
+          "text": "s-a mirat Cucu.",
+          "mood": "calm"
+        },
+        {
           "text": "— Limba mică face două ture pe zi,",
           "mood": "calm",
           "speaker": "Bunicul Ceas"
@@ -368,7 +376,7 @@
           "mood": "calm"
         },
         {
-          "text": "— Ora opt vine o dată dimineața și o dată seara.",
+          "text": "Ora opt vine o dată dimineața și o dată seara.",
           "mood": "calm",
           "speaker": "Bunicul Ceas"
         }
@@ -382,14 +390,14 @@
       "imageVariant": 6
     },
     {
-      "text": "Cucu a cântat de opt ori, încet, ca un cântec de leagăn. Lio și-a pus pijamaua și s-a cuibărit sub pătură. — Noapte bună, Cucu. Noapte bună, Bunicule Ceas, a șoptit el. Tic-tac, tic-tac… și toată casa a adormit.",
+      "text": "Cucu a cântat de opt ori, încet, ca un cântec de leagăn. Lio, în pijama, s-a cuibărit sub pătură. — Noapte bună, Cucu. Noapte bună, Bunicule Ceas, a șoptit el. Tic-tac, tic-tac… și toată casa a adormit.",
       "narration": [
         {
           "text": "Cucu a cântat de opt ori, încet, ca un cântec de leagăn.",
           "mood": "somnoros"
         },
         {
-          "text": "Lio și-a pus pijamaua și s-a cuibărit sub pătură.",
+          "text": "Lio, în pijama, s-a cuibărit sub pătură.",
           "mood": "calm"
         },
         {
@@ -430,7 +438,7 @@
     ],
     "emotie": "Problema e pe înțelesul copiilor: Cucu e trist că a uitat cum se citește ceasul și încurcă tot. Încearcă de mai multe ori: greșește numărul (pagina 6), reușește numărând pe degete (pagina 7), apoi recunoaște singur ora prânzului (pagina 8). Finalul e liniștit: seara, Cucu cântă încet de opt ori ca un cântec de leagăn și toată casa adoarme (pagina 11).",
     "siguranta": "Nimic nu sperie: ceasurile sunt prietenoase, iar greșelile sunt glume blânde. Nu există pericole, personaje rele sau certuri; Bunicul Ceas îl corectează pe Cucu cu răbdare și umor.",
-    "imagini": "Paginile 5–11 au ieșit greșit la prima generare (Lio desenat ca un băiat, un personaj în plus, cifre pe cadran); am numit fiecare personaj cu specia lui chiar în acțiune și am cerut desene noi; povestea rămâne ascunsă până verific fiecare imagine. Fiecare prompt arată momentul paginii: cucul care cântă (1), ușița închisă (2), drumul spre Bunicul Ceas (3), cele două limbi de lungimi diferite și limbuța lui Cucu (4), ora opt pe cadran (5), notele muzicale și urechile astupate (6), clătitele și numărarea pe degete (7), ora douăsprezece (8), ciocul care împinge limba (9), seara la ora opt (10), dormitorul noaptea (11). Cadranele au puncte în loc de cifre (fără cifre în imagini). Voi privi imaginile după publicare și le refac pe cele care nu se potrivesc. Generatorul s-a schimbat (FLUX.2 klein, care primește coperta și imaginea lui Lio ca referință), așa că am cerut din nou paginile 5–11; coperta și paginile 1–4 erau bune. Am trecut la fișe de personaj: fiecare personaj e desenat o dată singur, iar fiecare pagină primește doar fișele personajelor din scena ei (cu coperta ca referință, generatorul redesena coperta și dubla personajele). Fiind alt mod de generare, numărătoarea încercărilor a pornit din nou pentru imaginile refăcute: pagina 1, pagina 3, pagina 4, pagina 5, pagina 6, pagina 7, pagina 8, pagina 9, pagina 10, pagina 11. Cu fișele de personaj, paginile 1, 3, 4 și 6 au ieșit încă greșit (Lio de două ori, Cucu desenat ca un om); le-am cerut din nou, cu scena mai concretă. Verificarea imaginilor desenate cu fișele de personaj a respins: pagina 1, pagina 3, pagina 5, pagina 8, pagina 9, pagina 10, pagina 11; le-am cerut din nou, cu scene mai concrete. A treia verificare a respins: pagina 1, pagina 5, pagina 8, pagina 9, pagina 10, pagina 11; le-am cerut din nou, cu scene și mai concrete. După cinci încercări pe pagină, generatorul gratuit desena mereu ora 10:10, îl dubla pe Lio și îl scotea pe Cucu din ceas, așa că am terminat imaginile prin retuș și colaj din desenele bune ale poveștii. Pe paginile 5, 8 și 10 am corectat limbile ceasului (opt, douăsprezece, opt). Coperta: cadran curat, cu fața Bunicului Ceas, la ora opt, și Cucu redesenat în lăbuțele lui Lio. Pagina 1: Cucu iese pe ușița ceasului de perete (același ceas ca pe pagina 2), la ora trei. Pagina 3: Lio îl duce pe Cucu la Bunicul Ceas (opt fără zece). Pagina 6: Cucu cântă în ușița lui, la ora opt, iar Lio își astupă urechile. Pagina 9: un singur Lio, iar Cucu împinge cu ciocul limba cea mare. Pagina 11: un singur ceas, la ora opt, cu Cucu în ușiță. Ce a rămas imperfect: coperta și paginile 1–3 au culori ceva mai rozalii decât paginile 4–11; Cucu are nuanțe puțin diferite de la o pagină la alta; pe pagina 11 din pijama se vede doar pieptul turcoaz cu steluțe, restul e sub pătură. Așteaptă verificarea independentă.",
+    "imagini": "Paginile 5–11 au ieșit greșit la prima generare (Lio desenat ca un băiat, un personaj în plus, cifre pe cadran); am numit fiecare personaj cu specia lui chiar în acțiune și am cerut desene noi; povestea rămâne ascunsă până verific fiecare imagine. Fiecare prompt arată momentul paginii: cucul care cântă (1), ușița închisă (2), drumul spre Bunicul Ceas (3), cele două limbi de lungimi diferite și limbuța lui Cucu (4), ora opt pe cadran (5), notele muzicale și urechile astupate (6), clătitele și numărarea pe degete (7), ora douăsprezece (8), ciocul care împinge limba (9), seara la ora opt (10), dormitorul noaptea (11). Cadranele au puncte în loc de cifre (fără cifre în imagini). Voi privi imaginile după publicare și le refac pe cele care nu se potrivesc. Generatorul s-a schimbat (FLUX.2 klein, care primește coperta și imaginea lui Lio ca referință), așa că am cerut din nou paginile 5–11; coperta și paginile 1–4 erau bune. Am trecut la fișe de personaj: fiecare personaj e desenat o dată singur, iar fiecare pagină primește doar fișele personajelor din scena ei (cu coperta ca referință, generatorul redesena coperta și dubla personajele). Fiind alt mod de generare, numărătoarea încercărilor a pornit din nou pentru imaginile refăcute: pagina 1, pagina 3, pagina 4, pagina 5, pagina 6, pagina 7, pagina 8, pagina 9, pagina 10, pagina 11. Cu fișele de personaj, paginile 1, 3, 4 și 6 au ieșit încă greșit (Lio de două ori, Cucu desenat ca un om); le-am cerut din nou, cu scena mai concretă. Verificarea imaginilor desenate cu fișele de personaj a respins: pagina 1, pagina 3, pagina 5, pagina 8, pagina 9, pagina 10, pagina 11; le-am cerut din nou, cu scene mai concrete. A treia verificare a respins: pagina 1, pagina 5, pagina 8, pagina 9, pagina 10, pagina 11; le-am cerut din nou, cu scene și mai concrete. După cinci încercări pe pagină, generatorul gratuit desena mereu ora 10:10, îl dubla pe Lio și îl scotea pe Cucu din ceas, așa că am terminat imaginile prin retuș și colaj din desenele bune ale poveștii. O verificare independentă a respins și această variantă (cadran neclar pe pagina 4, limbi greșite pe pagina 2, Bunicul Ceas fără față pe unele pagini), așa că am mai făcut un rând de retuș. Acum Bunicul Ceas are aceeași față (ochi căprui, sprâncene albe, zâmbet) pe copertă și pe paginile 3, 4, 5, 8, 9 și 10, iar cadranele au 12 puncte aurii și limbile așezate după calcul: coperta opt fix, pagina 1 ora trei, pagina 2 opt fără un sfert, pagina 3 opt fără zece, pagina 4 opt fără cinci (limba mică scurtă și groasă, cea mare lungă și subțire), pagina 5 opt, pagina 6 opt, pagina 8 douăsprezece, pagina 9 trei fără zece, paginile 10 și 11 opt. Pagina 4: ceasul de pe pagina 8, clar, pus în spatele lui Lio. Pagina 5: Cucu are două aripi. Pagina 6: lăbuțele lui Lio îi acoperă urechile. Pagina 9: ciocul lui Cucu atinge vârful limbii mari. Coada lui Lio are smocul caramel peste tot unde se vede. Pagina 11: sub eșarfă se vede pijamaua gri-albăstruie de pe pagina 10. Ce a rămas imperfect: coperta și paginile 1–3 au culori ceva mai rozalii decât paginile 4–11; Bunicul Ceas are alt lemn și altă ramă pe copertă și pe pagina 3 decât pe celelalte și e mai scund pe pagina 5; Cucu are nuanțe și proporții puțin diferite de la o pagină la alta; pe pagina 4 ochii Bunicului Ceas stau puțin mai jos, ca să nu-i acopere limba mare. Așteaptă verificarea independentă.",
     "voce": "Narațiunea e calmă, cu misterios la ușița închisă, entuziasmat la orele recunoscute și la numărat, trist când Cucu își povestește necazul și somnoros la final. Cucu are o voce subțire și grăbită, de păsărică, iar Bunicul Ceas o voce groasă, rară și blândă, ca un ceas bătrân."
   },
   "questions": [
@@ -465,6 +473,5 @@
       "explanation": "Bravo! Când limba mare e sus, e oră fixă: te uiți unde arată limba mică și afli ora."
     }
   ],
-  "verified": false,
-  "imaginiInPauza": true
+  "verified": false
 }
