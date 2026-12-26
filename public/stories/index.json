@@ -33,6 +33,29 @@
   ],
   "stories": [
     {
+      "id": "lio-si-tobi-la-semafor",
+      "title": "Lio și Tobi la semafor",
+      "summary": "Lio și cățelușul Tobi merg spre parc cu Bunicul Urs și învață cum se traversează strada: semaforul, omulețul verde, trecerea de pietoni și privitul în stânga și în dreapta.",
+      "age": "3-7",
+      "tags": [
+        "semafor",
+        "trecere de pietoni",
+        "stradă",
+        "siguranță",
+        "cățeluș",
+        "bunic"
+      ],
+      "categories": [
+        "invatam",
+        "amuzante"
+      ],
+      "created": "2026-11-16",
+      "cover": "stories/lio-si-tobi-la-semafor/images/coperta.webp",
+      "pages": 9,
+      "minutes": 6,
+      "published": "2026-12-26"
+    },
+    {
       "id": "bip-robotul-care-nu-stia-sa-zambeasca",
       "title": "Bip, robotul care nu știa să zâmbească",
       "summary": "Lio construiește un robot care vorbește, dar nu știe să zâmbească; împreună descoperă bucuria, tristețea, frica și furia, iar antena lui Bip se colorează cu fiecare, până când zâmbetul apare singur, când nimeni nu se aștepta.",
