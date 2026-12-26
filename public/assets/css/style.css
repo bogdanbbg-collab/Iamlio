@@ -598,6 +598,7 @@ body.reader {
   user-select: none;
   -webkit-user-select: none;
   outline: none;
+  will-change: transform; /* literele netezite la fel și în zbor, și după așezare (pe ecrane obișnuite Chrome le schimba marginile) */
 }
 .book:focus-visible { outline: 4px solid var(--gold); outline-offset: 3px; border-radius: 8px 20px 20px 8px; }
 @container stage (min-aspect-ratio: 5/4) {
