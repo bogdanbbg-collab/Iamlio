@@ -2,7 +2,7 @@
 
 Generate automat la fiecare publicare. Un AI care a adăugat sau a modificat o poveste citește raportul ei și corectează tot ce scrie la „De corectat”, până când raportul spune „publicată”.
 
-Ultima verificare: 2026-12-25 21:11 UTC
+Ultima verificare: 2026-12-26 06:22 UTC
 
 | Poveste | Stare | De corectat | Reparate automat |
 | --- | --- | --- | --- |
@@ -14,14 +14,14 @@ Ultima verificare: 2026-12-25 21:11 UTC
 | [Hopi, broscuța care sărea prea tare](hopi-broscuta-care-sarea-prea-tare.md) | ✅ publicată | 0 | 0 |
 | [Lio și bufnița care dormea ziua](lio-si-bufnita-care-dormea-ziua.md) | ✅ publicată | 0 | 0 |
 | [Lio și cârtița din grădina bunicii](lio-si-cartita-din-gradina-bunicii.md) | ✅ publicată | 0 | 0 |
-| [Lio și ceasul care a uitat ora](lio-si-ceasul-care-a-uitat-ora.md) | ⏳ în verificare | 0 | 0 |
+| [Lio și ceasul care a uitat ora](lio-si-ceasul-care-a-uitat-ora.md) | ✅ publicată | 0 | 0 |
 | [Lio și coama încâlcită](lio-si-coama-incalcita.md) | ✅ publicată | 0 | 0 |
 | [Lio și Luna care se făcea tot mai mică](lio-si-luna-care-se-facea-tot-mai-mica.md) | ✅ publicată | 0 | 0 |
 | [Lio și omul de zăpadă](lio-si-omul-de-zapada.md) | ✅ publicată | 0 | 0 |
 | [Lio și pensula toamnei](lio-si-pensula-toamnei.md) | ✅ publicată | 0 | 0 |
 | [Lio și periuța curajoasă](lio-si-periuta-curajoasa.md) | ✅ publicată | 0 | 0 |
 | [Lio și steluța căzătoare](lio-si-steluta-cazatoare.md) | ✅ publicată | 0 | 0 |
-| [Lio și Tobi la semafor](lio-si-tobi-la-semafor.md) | ⏳ în verificare | 0 | 0 |
+| [Lio și Tobi la semafor](lio-si-tobi-la-semafor.md) | ✅ publicată | 0 | 0 |
 | [Lio și trenulețul cuvintelor](lio-si-trenuletul-cuvintelor.md) | ✅ publicată | 0 | 0 |
 | [Lio, Zuzu și ploaia de nasturi](lio-zuzu-si-ploaia-de-nasturi.md) | ✅ publicată | 0 | 0 |
 | [Matei și limonada fermecată](matei-si-limonada-fermecata.md) | ✅ publicată | 0 | 0 |
@@ -33,6 +33,6 @@ Ultima verificare: 2026-12-25 21:11 UTC
 | [Stela și planeta pierdută](stela-si-planeta-pierduta.md) | ✅ publicată | 0 | 0 |
 | [Supa de piatră a lui Lio](supa-de-piatra-a-lui-lio.md) | ✅ publicată | 0 | 0 |
 | [Țepi și frunza cea mai frumoasă](tepi-si-frunza-cea-mai-frumoasa.md) | ✅ publicată | 0 | 0 |
-| [Tudor și mașinuța Scânteie](tudor-si-masinuta-fulger.md) | ⏳ în verificare | 0 | 0 |
+| [Tudor și mașinuța Scânteie](tudor-si-masinuta-fulger.md) | ✅ publicată | 0 | 0 |
 | [Țup, iepurașul care număra morcovi](tup-iepurasul-care-numara-morcovi.md) | ✅ publicată | 0 | 0 |
 | [Victor și dovleacul luminos](victor-si-dovleacul-luminos.md) | ✅ publicată | 0 | 0 |

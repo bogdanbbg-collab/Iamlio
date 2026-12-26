@@ -1,6 +1,6 @@
 # Lio și Tobi la semafor
 
-**Stare: ⏳ ÎN VERIFICARE (gata tehnic, încă nu e în bibliotecă)** · verificată la 2026-12-25 14:53 UTC
+**Stare: ✅ PUBLICATĂ** · verificată la 2026-12-26 06:22 UTC
 
 Poveste: `public/stories/lio-si-tobi-la-semafor/story.json`
 
@@ -12,6 +12,4 @@ Poveste: `public/stories/lio-si-tobi-la-semafor/story.json`
 
 ## Ce faci mai departe
 
-1. Privește coperta și fiecare pagină din `images/` și compar-o cu textul (REGULI_POVESTI.md, secțiunea 10, „Autocorectarea imaginilor”); refă imaginile greșite.
-2. Abia când fiecare imagine arată pagina ei, pune `"verified": true` în story.json și fă commit: atunci povestea apare în bibliotecă.
-3. Până atunci se poate vedea doar cu parola de administrator: https://iamlio.ro/poveste.html?previzualizare=lio-si-tobi-la-semafor
+Nimic: povestea este pe site, cu vocea feminină și masculină generate automat.

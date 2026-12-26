@@ -1,6 +1,6 @@
 # Lio și ceasul care a uitat ora
 
-**Stare: ⏳ ÎN VERIFICARE (gata tehnic, încă nu e în bibliotecă)** · verificată la 2026-11-04 17:10 UTC
+**Stare: ✅ PUBLICATĂ** · verificată la 2026-12-26 06:07 UTC
 
 Poveste: `public/stories/lio-si-ceasul-care-a-uitat-ora/story.json`
 
@@ -12,6 +12,4 @@ Poveste: `public/stories/lio-si-ceasul-care-a-uitat-ora/story.json`
 
 ## Ce faci mai departe
 
-1. Privește coperta și fiecare pagină din `images/` și compar-o cu textul (REGULI_POVESTI.md, secțiunea 10, „Autocorectarea imaginilor”); refă imaginile greșite.
-2. Abia când fiecare imagine arată pagina ei, pune `"verified": true` în story.json și fă commit: atunci povestea apare în bibliotecă.
-3. Până atunci se poate vedea doar cu parola de administrator: https://iamlio.ro/poveste.html?previzualizare=lio-si-ceasul-care-a-uitat-ora
+Nimic: povestea este pe site, cu vocea feminină și masculină generate automat.
