@@ -45,7 +45,7 @@ window.Iconite = (function () {
 
   function url(emoji) {
     var c = code(emoji);
-    return have[c] ? "assets/img/iconite/" + c + ".webp" : null;
+    return have[c] ? Iamlio.versioned("assets/img/iconite/" + c + ".webp") : null;
   }
 
   function convert(node) {

@@ -25,7 +25,7 @@ window.Joaca = (function () {
   // Personaj sau obiect decupat din ilustrațiile poveștilor (assets/img/lume/).
   function image(name) {
     var node = el("img");
-    node.src = "assets/img/lume/" + name + ".webp";
+    node.src = Iamlio.versioned("assets/img/lume/" + name + ".webp");
     node.alt = "";
     return node;
   }

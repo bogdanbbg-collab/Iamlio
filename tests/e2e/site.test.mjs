@@ -3,7 +3,7 @@
 import { test, before, after, afterEach } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -1280,4 +1280,64 @@ test("pagina poveștii: fiecare replică începe pe rândul ei", async () => {
   const text = html.match(/<section class="text">([\s\S]*?)<\/section>/)[1];
   assert.ok(/<br>\s*— /.test(text));
   assert.ok(!/[.!?…] — /.test(text), "nicio replică în mijlocul rândului");
+});
+
+test("imaginile: fiecare are amprenta conținutului în adresă, ca o imagine înlocuită să se vadă imediat", async () => {
+  const digest = (path) => createHash("sha1").update(readFileSync(join(ROOT, "build/site", path))).digest("hex").slice(0, 10);
+  const stale = new Set();
+  const p = await page({ viewport: { width: 1000, height: 800 } });
+  p.on("request", (r) => {
+    const url = new URL(r.url());
+    if (!/\.(webp|png|jpe?g|ico|svg)$/.test(url.pathname) || url.protocol === "data:") return;
+    const path = url.pathname.slice(1);
+    const v = url.searchParams.get("v");
+    // iconițele au amprenta folderului; poveștile de probă sunt copii ale celei de referință
+    if (!v || (path.startsWith("assets/img/iconite/") ? !/^[0-9a-f]{10}$/.test(v) : v !== digest(path.replace(/stories\/test-[a-z-]+/, `stories/${STORY.id}`)))) stale.add(path);
+  });
+  for (const path of ["", "povesti/", "jocuri/", "invata/", "despre.html", "404.html", "povesti-de-culcare.html", `p/${STORY.id}.html`, "jocuri/#hraneste", "jocuri/#perechi"]) {
+    await p.goto("about:blank");
+    await p.goto(`${BASE}/${path}`);
+    await p.waitForTimeout(500);
+    if (!path) for (let i = 0; i < 3; i++) await p.click("#menu-lio");
+  }
+  await p.goto(STORY_URL); // cititorul: coperta, paginile și Lio de la final
+  await p.waitForSelector(".sheet.is-current");
+  for (let i = 0; i < SHEETS - 1; i++) { await p.keyboard.press("ArrowRight"); await p.waitForTimeout(120); }
+  await p.waitForTimeout(500);
+  assert.deepEqual([...stale], []);
+  // ce nu se cere din pagină: imaginea de distribuire, iconițele aplicației, imaginile din scripturi
+  for (const file of ["index.html", "povesti-de-culcare.html", "poveste.html"]) {
+    assert.ok(readFileSync(join(ROOT, "build/site", file), "utf-8").includes(`og-image.jpg?v=${digest("assets/img/og-image.jpg")}`), file);
+  }
+  for (const icon of JSON.parse(readFileSync(join(ROOT, "build/site/manifest.webmanifest"), "utf-8")).icons) {
+    assert.equal(icon.src, `${icon.src.split("?")[0]}?v=${digest(icon.src.split("?")[0])}`);
+  }
+  for (const s of index.stories) for (const cover of [s.cover, s.coverSmall]) assert.equal(cover.split("?v=")[1], digest(cover.split("?")[0]), s.id);
+  const card = `p/${STORY.id}.jpg`;
+  assert.ok(readFileSync(join(ROOT, "build/site/p", `${STORY.id}.html`), "utf-8").includes(`${card}?v=${digest(card)}`));
+  for (const name of readdirSync(join(ROOT, "build/site/assets/js"))) {
+    const code = readFileSync(join(ROOT, "build/site/assets/js", name), "utf-8");
+    assert.deepEqual(code.match(/"assets\/img\/[^"+]+\.(webp|png|jpg|svg)"/g)?.filter((x) => name !== "iamlio.js" && !x.includes("?v=")) || [], [], name);
+    for (const line of code.split("\n")) if (/["']assets\/img\/[a-z]+\/["'] \+/.test(line)) assert.ok(line.includes("Iamlio.versioned("), `${name}: ${line.trim()}`);
+  }
+});
+
+test("404: Lio stă pe iarbă, iar butoanele nu se suprapun și încap pe ecran", async () => {
+  for (const [width, height] of [[320, 568], [390, 664], [820, 1180], [844, 390], [1440, 900]]) {
+    const p = await page({ viewport: { width, height } });
+    await p.goto(`${BASE}/404.html`);
+    await p.waitForTimeout(1500);
+    const r = await p.evaluate(() => {
+      const box = (e) => { const b = e.getBoundingClientRect(); return { top: b.top, bottom: b.bottom, left: b.left, right: b.right }; };
+      const grass = document.querySelector(".ratacit .iarba");
+      return { lio: box(document.querySelector(".ratacit-lio")), grass: getComputedStyle(grass).display === "none" ? null : box(grass),
+        links: [...document.querySelectorAll(".ratacit main a")].map(box) };
+    });
+    if (r.grass) assert.ok(r.grass.top < r.lio.bottom - 10 && r.grass.bottom >= r.lio.bottom, `${width}x${height}: Lio nu e pe iarbă`);
+    assert.ok(r.links.length >= 4);
+    r.links.forEach((a, i) => {
+      assert.ok(a.bottom <= height && a.right <= width, `${width}x${height}: butonul ${i} iese din ecran`);
+      r.links.slice(i + 1).forEach((b) => assert.ok(Math.min(a.right, b.right) - Math.max(a.left, b.left) < 2 || Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) < 2, `${width}x${height}: butoane suprapuse`));
+    });
+  }
 });

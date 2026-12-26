@@ -87,7 +87,7 @@ confirmă; cercul se repetă până nu mai rămâne nimic grav. Agenții sunt î
   - `assets/js/iamlio.js` — funcții comune (vocea aleasă, contorul de citiri, Lio animat)
   - `assets/css/style.css` — stilurile (responsive: telefon, tabletă, calculator)
   - `assets/img/og-image.jpg`, `assets/img/icon-*.png`, `favicon.png`, `favicon.ico` — făcute din Lio 3D (`assets/img/lume/lio.webp`) cu
-    `node scripts/og_image.mjs`; după regenerare crește `?v=` din pagini și din `scripts/seo.py`
+    `node scripts/og_image.mjs`
   - `404.html` — „Ne-am rătăcit!”, arătată de server la adrese greșite (`ErrorDocument` în `.htaccess`)
   - `assets/lio-replici.json` — ce spune Lio când e atins pe pagina principală
   - `api/citiri.php` — contorul „citită de X ori” (PHP; datele stau în `api/data/citiri.json` pe server)
@@ -127,6 +127,9 @@ confirmă; cercul se repetă până nu mai rămâne nimic grav. Agenții sunt î
 - `public/confidentialitate.html` — informarea pentru părinți despre date
 - `requirements.lock`, `package-lock.json` — versiunile exacte ale tuturor dependențelor (`.github/dependabot.yml`
   propune lunar actualizări, ca pull request-uri verificate de teste)
+
+Imaginile se pot înlocui sub același nume: `stories.py stage` pune singur `?v=<amprentă>` la orice imagine din HTML, CSS, JS și
+manifest (și la imaginile poveștilor). O adresă de imagine compusă în JS se scrie prin `Iamlio.versioned("assets/img/…")`.
 
 ## Verificare și previzualizare
 

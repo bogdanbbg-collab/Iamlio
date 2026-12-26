@@ -909,6 +909,9 @@ def cmd_stage():
     add_asset_versions(BUILD_DIR)
     library = json.loads((BUILD_DIR / "stories" / "index.json").read_text(encoding="utf-8"))
     seo.write_all(BUILD_DIR, library.get("stories") or [], published)
+    # la final, ca să prindă și paginile făcute de seo.py (p/, categoriile) și manifestul aplicației
+    add_image_versions([*BUILD_DIR.glob("*.html"), *BUILD_DIR.glob("*/*.html"), BUILD_DIR / "manifest.webmanifest"],
+                       image_versions(BUILD_DIR))
     write_admin_info(entries, personal, invalid, waiting)  # la final, ca mărimea site-ului să includă tot
     print(f"Pregătit pentru publicare: {BUILD_DIR} ({len(entries)} povești pe site)")
     return 0
@@ -994,8 +997,50 @@ def write_admin_info(entries, personal, invalid, waiting=()):
     target.write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
+IMAGE_TYPES = (".webp", ".png", ".jpg", ".jpeg", ".svg", ".ico")
+# o imagine a site-ului scrisă întreagă în HTML, CSS, JS sau manifest, cu sau fără un ?v= mai vechi
+IMAGE_REF = re.compile(r"((?:assets|\.\.)/img/[\w./-]+?\.(?:webp|png|jpe?g|svg|ico)|favicon\.(?:png|ico))(\?v=\w+)?(?=[\"')\s])")
+
+
+def image_versions(site):
+    """Amprenta fiecărei imagini a site-ului (cale → ?v=). Iconițele 3D au o singură amprentă, a întregului folder:
+    sunt sute, iar iconite.js le construiește adresa din codul emoji-ului."""
+    files = [f for f in sorted((site / "assets" / "img").rglob("*")) if f.suffix in IMAGE_TYPES]
+    versions = {f.relative_to(site).as_posix(): hashlib.sha1(f.read_bytes()).hexdigest()[:10] for f in files}
+    icons = [path for path in versions if path.startswith("assets/img/iconite/")]
+    if icons:
+        folder = hashlib.sha1("".join(path + versions[path] for path in icons).encode()).hexdigest()[:10]
+        versions.update({path: folder for path in icons}, **{"assets/img/iconite/": folder})
+    for name in ("favicon.png", "favicon.ico"):
+        if (site / name).is_file():
+            versions[name] = hashlib.sha1((site / name).read_bytes()).hexdigest()[:10]
+    return versions
+
+
+def add_image_versions(files, versions):
+    """lio.webp → lio.webp?v=<amprentă>. Serverul cere browserelor să țină imaginile 30 de zile: fără amprentă, cine a
+    mai fost pe site ar vedea în continuare desenul vechi."""
+    def tag(match):
+        path = match[1].replace("../img/", "assets/img/", 1)
+        return f"{match[1]}?v={versions[path]}" if path in versions else match[0]
+
+    for file in files:
+        text = file.read_text(encoding="utf-8")
+        new = IMAGE_REF.sub(tag, text)
+        if new != text:
+            file.write_text(new, encoding="utf-8")
+
+
 def add_asset_versions(site):
     """style.css → style.css?v=<amprentă>: după o actualizare, browserele iau sigur fișierele noi, toate odată."""
+    versions = image_versions(site)
+    # întâi imaginile din CSS și JS (le schimbă conținutul, deci și amprenta), apoi CSS-ul și JS-ul din pagini
+    add_image_versions([f for f in (site / "assets").rglob("*") if f.suffix in (".css", ".js")], versions)
+    common = site / "assets" / "js" / "iamlio.js"
+    if common.is_file():  # pentru adresele compuse în JS: Iamlio.versioned("assets/img/lume/" + nume + ".webp")
+        dynamic = {path: v for path, v in versions.items() if path.startswith("assets/img/lume/") or path.endswith("/")}
+        common.write_text(common.read_text(encoding="utf-8").replace(
+            "var IMAGE_VERSIONS = {};", f"var IMAGE_VERSIONS = {json.dumps(dynamic, sort_keys=True)};", 1), encoding="utf-8")
     for page in [*site.glob("*.html"), *site.glob("*/index.html")]:  # subpaginile au <base href="../">
         html = page.read_text(encoding="utf-8")
         for asset in sorted((site / "assets").rglob("*")):
