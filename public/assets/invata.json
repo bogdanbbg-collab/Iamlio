@@ -31,6 +31,7 @@
    "color": "#D8F0D2"
   }
  ],
+ "cum": "Cum se spune „{ro}” în engleză?",
  "lectii": [
   {
    "id": "opuse",
@@ -38,6 +39,7 @@
    "subject": "romana",
    "title": "Cuvinte opuse",
    "icon": "🐘",
+   "scene": "pajiste",
    "facts": [
     {
      "pic": "🐘 🐜",
@@ -59,12 +61,12 @@
      ]
     },
     {
-     "pic": "☕ ⛄",
+     "pic": "🍵 ⛄",
      "teach": "Ceaiul este cald. Omul de zăpadă este rece.",
      "ask": "Ce este rece?",
      "options": [
       "⛄ om de zăpadă",
-      "☕ ceai"
+      "🍵 ceai"
      ]
     },
     {
@@ -82,8 +84,8 @@
      "teach": "Copilul vesel râde. Copilul trist plânge.",
      "ask": "Cine este trist?",
      "options": [
-      "😢 plânge",
-      "😀 râde"
+      "😢 copilul trist",
+      "😀 copilul vesel"
      ]
     },
     {
@@ -125,6 +127,7 @@
    "subject": "romana",
    "title": "La ce folosesc?",
    "icon": "✏️",
+   "scene": "gradina",
    "facts": [
     {
      "pic": "☂️",
@@ -215,6 +218,7 @@
    "subject": "romana",
    "title": "Vocalele",
    "icon": "🎵",
+   "scene": "padure",
    "facts": [
     {
      "pic": "✈️ A",
@@ -311,6 +315,7 @@
    "subject": "romana",
    "title": "Silabe",
    "icon": "👏",
+   "scene": "pajiste",
    "facts": [
     {
      "pic": "🐻 urs",
@@ -407,6 +412,7 @@
    "subject": "romana",
    "title": "Substantiv, verb, adjectiv",
    "icon": "🔎",
+   "scene": "toamna",
    "facts": [
     {
      "pic": "📖 🧒 🏔️",
@@ -483,7 +489,7 @@
       "name": "🏃 Verbe",
       "items": [
        "citește",
-       "sare",
+       "doarme",
        "mănâncă"
       ]
      }
@@ -496,6 +502,7 @@
    "subject": "romana",
    "title": "Scriem corect",
    "icon": "✍️",
+   "scene": "toamna",
    "facts": [
     {
      "pic": "s-a / sa",
@@ -569,6 +576,7 @@
    "subject": "matematica",
    "title": "Numărăm până la 5",
    "icon": "🖐️",
+   "scene": "pajiste",
    "facts": [
     {
      "pic": "🍎",
@@ -621,7 +629,7 @@
      ]
     },
     {
-     "pic": "🐥🐥🐥🐥 🐥",
+     "pic": "🐥🐥🐥🐥 | 🐥",
      "teach": "Patru pui sunt mai mulți decât un pui.",
      "ask": "Unde sunt mai mulți pui?",
      "options": [
@@ -646,6 +654,7 @@
    "subject": "matematica",
    "title": "Forme din jur",
    "icon": "🔺",
+   "scene": "lac",
    "facts": [
     {
      "pic": "⚽",
@@ -724,7 +733,7 @@
       "items": [
        "📖 carte",
        "📦 cutie",
-       "🍕 pizza"
+       "🚪 ușă"
       ]
      }
     ]
@@ -736,6 +745,7 @@
    "subject": "matematica",
    "title": "Adunăm și scădem",
    "icon": "➕",
+   "scene": "gradina",
    "facts": [
     {
      "pic": "🍎🍎 + 🍎",
@@ -793,7 +803,7 @@
      "askPic": "2 + 4"
     },
     {
-     "pic": "🎈🎈 🎈",
+     "pic": "🎈🎈~🎈",
      "teach": "Scădem: luăm din grămadă. Aveam trei baloane, unul a zburat și au rămas două.",
      "ask": "Ai cinci mere și mănânci unul. Câte rămân?",
      "options": [
@@ -801,7 +811,7 @@
       "5",
       "6"
      ],
-     "askPic": "5 − 1"
+     "askPic": "🍎🍎🍎🍎~🍎"
     }
    ],
    "order": {
@@ -820,6 +830,7 @@
    "subject": "matematica",
    "title": "Mai mare, mai mic",
    "icon": "⚖️",
+   "scene": "apus",
    "facts": [
     {
      "pic": "5 și 3",
@@ -914,9 +925,10 @@
    "subject": "matematica",
    "title": "Înmulțirea",
    "icon": "✖️",
+   "scene": "apus",
    "facts": [
     {
-     "pic": "🍎🍎 🍎🍎 🍎🍎",
+     "pic": "🍎🍎 | 🍎🍎 | 🍎🍎",
      "teach": "Înmulțirea este o adunare care se repetă. Trei grupe a câte două mere înseamnă doi plus doi plus doi: trei ori doi fac șase.",
      "ask": "Cât fac patru ori doi?",
      "options": [
@@ -998,6 +1010,7 @@
    "subject": "matematica",
    "title": "Ceasul și timpul",
    "icon": "🕒",
+   "scene": "apus",
    "facts": [
     {
      "pic": "🕒",
@@ -1078,6 +1091,7 @@
    "subject": "engleza",
    "title": "Animale în engleză",
    "icon": "🐱",
+   "scene": "pajiste",
    "words": [
     {
      "pic": "🐱",
@@ -1117,6 +1131,7 @@
    "subject": "engleza",
    "title": "Culori în engleză",
    "icon": "💙",
+   "scene": "lac",
    "words": [
     {
      "pic": "❤️",
@@ -1156,6 +1171,7 @@
    "subject": "engleza",
    "title": "Mâncarea în engleză",
    "icon": "🍎",
+   "scene": "gradina",
    "words": [
     {
      "pic": "🍎",
@@ -1195,6 +1211,7 @@
    "subject": "engleza",
    "title": "Familia în engleză",
    "icon": "👪",
+   "scene": "gradina",
    "words": [
     {
      "pic": "👩",
@@ -1234,34 +1251,35 @@
    "subject": "engleza",
    "title": "Vorbim politicos",
    "icon": "👋",
+   "scene": "lac",
    "words": [
     {
-     "pic": "👋",
+     "pic": "👋 😀",
      "en": "hello",
      "ro": "bună"
     },
     {
-     "pic": "🌅",
+     "pic": "🌅 😀",
      "en": "good morning",
      "ro": "bună dimineața"
     },
     {
-     "pic": "🌙",
+     "pic": "🌙 😴",
      "en": "good night",
      "ro": "noapte bună"
     },
     {
-     "pic": "🙏",
+     "pic": "🎁 🤗",
      "en": "thank you",
      "ro": "mulțumesc"
     },
     {
-     "pic": "🍪",
+     "pic": "🍪 🙏",
      "en": "please",
      "ro": "te rog"
     },
     {
-     "pic": "🚌",
+     "pic": "🚪 👋",
      "en": "goodbye",
      "ro": "la revedere"
     }
@@ -1282,6 +1300,7 @@
    "subject": "engleza",
    "title": "La școală, în engleză",
    "icon": "🏫",
+   "scene": "toamna",
    "words": [
     {
      "pic": "📖",
@@ -1300,7 +1319,7 @@
     },
     {
      "pic": "🎒",
-     "en": "bag",
+     "en": "school bag",
      "ro": "ghiozdan"
     },
     {
@@ -1331,6 +1350,7 @@
    "subject": "geografie",
    "title": "Anotimpurile",
    "icon": "🍂",
+   "scene": "lac",
    "facts": [
     {
      "pic": "⛄",
@@ -1340,7 +1360,8 @@
       "⛄ iarna",
       "🏖️ vara",
       "🌸 primăvara"
-     ]
+     ],
+     "scene": "iarna"
     },
     {
      "pic": "🌸",
@@ -1350,7 +1371,8 @@
       "🌸 primăvara",
       "⛄ iarna",
       "🍂 toamna"
-     ]
+     ],
+     "scene": "pajiste"
     },
     {
      "pic": "🏖️",
@@ -1360,7 +1382,8 @@
       "🏖️ vara",
       "⛄ iarna",
       "🍂 toamna"
-     ]
+     ],
+     "scene": "lac"
     },
     {
      "pic": "🍂",
@@ -1370,7 +1393,8 @@
       "🍂 toamna",
       "🌸 primăvara",
       "🏖️ vara"
-     ]
+     ],
+     "scene": "toamna"
     },
     {
      "pic": "🌧️",
@@ -1421,6 +1445,7 @@
    "subject": "geografie",
    "title": "Locuri din lume",
    "icon": "🏔️",
+   "scene": "lac",
    "facts": [
     {
      "pic": "🏔️",
@@ -1434,7 +1459,7 @@
     },
     {
      "pic": "🌊",
-     "teach": "Marea este mare și albastră, iar apa ei este sărată.",
+     "teach": "Marea este întinsă și albastră, iar apa ei este sărată.",
      "ask": "Unde sunt valuri?",
      "options": [
       "🌊 la mare",
@@ -1511,6 +1536,7 @@
    "subject": "geografie",
    "title": "România",
    "icon": "🏞️",
+   "scene": "pajiste",
    "facts": [
     {
      "pic": "@ro",
@@ -1588,6 +1614,7 @@
    "subject": "geografie",
    "title": "Planeta Pământ",
    "icon": "🌍",
+   "scene": "apus",
    "facts": [
     {
      "pic": "🌍",
@@ -1629,8 +1656,8 @@
     },
     {
      "pic": "🐧 ❄️",
-     "teach": "La Polul Sud este foarte frig. Acolo, pe gheață, trăiesc pinguini.",
-     "ask": "Cine trăiește pe gheață, la Polul Sud?",
+     "teach": "În Antarctica este foarte frig. Acolo, pe coastă, trăiesc pinguini.",
+     "ask": "Cine trăiește în Antarctica, pe coastă?",
      "options": [
       "🐧 pinguin",
       "🐪 cămilă",
@@ -1676,6 +1703,7 @@
    "subject": "geografie",
    "title": "Continente și oceane",
    "icon": "🌏",
+   "scene": "lac",
    "facts": [
     {
      "pic": "🌍 🌎 🌏",
@@ -1742,7 +1770,7 @@
     "ask": "Care sunt continente și care sunt oceane?",
     "groups": [
      {
-      "name": "🏞️ Continente",
+      "name": "🌍 Continente",
       "items": [
        "Europa",
        "Asia",
@@ -1766,6 +1794,7 @@
    "subject": "geografie",
    "title": "Țări și capitale",
    "icon": "🗼",
+   "scene": "gradina",
    "facts": [
     {
      "pic": "@fr",
@@ -1860,6 +1889,7 @@
    "subject": "biologie",
    "title": "Corpul meu",
    "icon": "👀",
+   "scene": "pajiste",
    "facts": [
     {
      "pic": "👀",
@@ -1912,7 +1942,7 @@
      ]
     },
     {
-     "pic": "💧",
+     "pic": "✋ 🧼 💧",
      "teach": "Ne spălăm pe mâini cu apă și săpun înainte de masă.",
      "ask": "Când ne spălăm pe mâini?",
      "options": [
@@ -1922,22 +1952,22 @@
     }
    ],
    "sort": {
-    "ask": "Ce mâncăm des, ca să creștem mari, și ce mâncăm doar uneori?",
+    "ask": "Unele părți ale corpului sunt două, altele sunt doar una. Pune-le la locul lor!",
     "groups": [
      {
-      "name": "💪 Des",
+      "name": "🟢🟢 Două",
       "items": [
-       "🍎 măr",
-       "🥕 morcov",
-       "🍅 roșie"
+       "👀 ochi",
+       "👂 urechi",
+       "✋ mâini"
       ]
      },
      {
-      "name": "🎂 Uneori",
+      "name": "🟢 Una",
       "items": [
-       "🍭 acadea",
-       "🍫 ciocolată",
-       "🍩 gogoașă"
+       "👃 nas",
+       "👅 limbă",
+       "❤️ inimă"
       ]
      }
     ]
@@ -1947,8 +1977,9 @@
    "id": "ferma",
    "age": "3-4",
    "subject": "biologie",
-   "title": "Prietenii animale",
+   "title": "Prietenii noștri, animalele",
    "icon": "🐮",
+   "scene": "gradina",
    "facts": [
     {
      "pic": "🐮 🥛",
@@ -2039,13 +2070,14 @@
    "subject": "biologie",
    "title": "Cum cresc plantele",
    "icon": "🌱",
+   "scene": "gradina",
    "facts": [
     {
-     "pic": "🌱",
+     "pic": "🫘 🌱",
      "teach": "Dintr-o sămânță mică iese o plantă mică. Apoi planta crește.",
      "ask": "Din ce crește o plantă?",
      "options": [
-      "🌰 sămânță",
+      "🫘 sămânță",
       "🔑 cheie",
       "⚽ minge"
      ]
@@ -2129,6 +2161,7 @@
    "subject": "biologie",
    "title": "Ce mănâncă animalele?",
    "icon": "🥕",
+   "scene": "padure",
    "facts": [
     {
      "pic": "🐰 🌿",
@@ -2162,10 +2195,10 @@
     },
     {
      "pic": "🐿️ 🌰",
-     "teach": "Veverița strânge ghinde și nuci pentru iarnă.",
+     "teach": "Veverița strânge castane și nuci pentru iarnă.",
      "ask": "Ce strânge veverița pentru iarnă?",
      "options": [
-      "🌰 ghinde",
+      "🌰 castane",
       "🍕 pizza",
       "🐟 pești"
      ]
@@ -2180,8 +2213,8 @@
      ]
     },
     {
-     "pic": "🐛 🦋",
-     "teach": "Omida mănâncă multe frunze, apoi se transformă în fluture.",
+     "pic": "🐛 @crisalida 🦋",
+     "teach": "Omida mănâncă multe frunze, apoi se învelește într-o crisalidă. Din crisalidă iese un fluture!",
      "ask": "În ce se transformă omida?",
      "options": [
       "🦋 fluture",
@@ -2195,7 +2228,7 @@
     "items": [
      "🥚 ou",
      "🐛 omidă",
-     "🍂 cocon",
+     "@crisalida crisalidă",
      "🦋 fluture"
     ]
    }
@@ -2206,6 +2239,7 @@
    "subject": "biologie",
    "title": "Corpul uman",
    "icon": "💪",
+   "scene": "apus",
    "facts": [
     {
      "pic": "❤️",
@@ -2218,7 +2252,7 @@
      ]
     },
     {
-     "pic": "💨",
+     "pic": "🫁",
      "teach": "Cu plămânii respirăm. Ei iau oxigen din aer.",
      "ask": "Cu ce respirăm?",
      "options": [
@@ -2228,7 +2262,7 @@
      ]
     },
     {
-     "pic": "💭",
+     "pic": "🧠",
      "teach": "Creierul conduce corpul: gândește, simte și ține minte.",
      "ask": "Ce organ ne ajută să ținem minte?",
      "options": [
@@ -2238,7 +2272,7 @@
      ]
     },
     {
-     "pic": "💀",
+     "pic": "🦴 💀",
      "teach": "Scheletul ne susține corpul. Un adult are cam două sute șase oase.",
      "ask": "Ce ne susține corpul?",
      "options": [
@@ -2296,6 +2330,7 @@
    "subject": "biologie",
    "title": "Lumea animalelor",
    "icon": "🐾",
+   "scene": "padure",
    "facts": [
     {
      "pic": "🐶 🥛",
@@ -2384,9 +2419,7 @@
  "replici": {
   "vesel": {
    "meniu-invata": "Ce învățăm astăzi? Alege o lecție și hai să descoperim ceva nou!",
-   "en-asculta": "Ascultă și alege imaginea.",
-   "en-alege": "Cum se spune în engleză?",
-   "en-spune": "În engleză se spune așa."
+   "en-asculta": "Ascultă și alege imaginea."
   }
  }
 }

@@ -70,6 +70,9 @@ window.Joaca = (function () {
   var manifests = {}; // folder → manifestul vocilor (amprenta fiecărui fișier)
   var player = new Audio(); // un singur element: pe iPhone rămâne „deblocat” după prima atingere
   var speech = 0;
+  var current = null;  // replica din fișier care se aude acum: { pause, resume }
+  var ending = null;   // încheie replica de acum și lasă jocul să meargă mai departe
+  var onReturn = null; // replica cerută cât pagina era ascunsă: se aude la întoarcere
 
   function talking(on) {
     ["game-lio", "menu-lio"].forEach(function (id) { if ($(id)) $(id).classList.toggle("is-talking", on); });
@@ -77,6 +80,9 @@ window.Joaca = (function () {
 
   function stopVoice() {
     speech++;
+    current = ending = null;
+    onReturn = null;
+    clearTimeout(idle);
     player.pause();
     if ("speechSynthesis" in window) speechSynthesis.cancel();
     talking(false);
@@ -98,29 +104,64 @@ window.Joaca = (function () {
       return;
     }
     stopVoice();
+    if (document.hidden) {
+      onReturn = function () { say(id, done); };
+      return;
+    }
     var mine = speech;
     var voice = Iamlio.getVoice();
     var file = id + ".mp3";
     var files = (manifests[folders[id]] || {})[voice];
     var version = files && files[file];
     var finished = false;
-    var timer = setTimeout(finish, 14000); // jocul merge mai departe și fără sunet
+    var timer = 0;
+
+    // jocul merge mai departe și dacă vocea se blochează
+    function giveUpAfter(ms) {
+      clearTimeout(timer);
+      timer = setTimeout(finish, ms);
+    }
 
     function finish() {
       if (finished) return;
       finished = true;
       clearTimeout(timer);
       if (mine !== speech) return;
+      current = ending = null;
       talking(false);
       if (done) done();
+      else waitForChild();
     }
 
+    function start() {
+      giveUpAfter(14000);
+      var started = player.play();
+      if (started && started.catch) started.catch(function () { if (!paused) setTimeout(finish, 900); });
+    }
+
+    var paused = false;
+    var me = {
+      pause: function () {
+        paused = true;
+        clearTimeout(timer);
+        player.pause();
+        talking(false);
+      },
+      resume: function () {
+        paused = false;
+        if (player.ended || player.error) finish();
+        else start();
+      }
+    };
+
+    ending = finish;
     // cu sunetul oprit, Lio tace; textul rămâne pe ecran cât să fie citit
     if (Efecte.isMuted()) {
       setTimeout(finish, Math.min(3500, 900 + 35 * (lines[id] || "").length));
       return;
     }
     if (!version) {
+      giveUpAfter(14000);
       var spoken = lines[id] && "speechSynthesis" in window &&
         speechSynthesis.getVoices().some(function (v) { return /^ro/i.test(v.lang); }) &&
         Iamlio.speakWithBrowser(lines[id], voice, { onstart: function () { if (mine === speech) talking(true); }, onend: finish });
@@ -129,12 +170,49 @@ window.Joaca = (function () {
     }
     // #t=0.4 sare peste liniștea de la începutul fișierului: răspunsul vine imediat după atingere
     player.src = "assets/audio/" + folders[id] + "/" + voice + "/" + file + "?v=" + version.slice(0, 10) + "#t=0.4";
-    player.onplaying = function () { if (mine === speech) talking(true); };
+    player.onplaying = function () {
+      if (mine !== speech) return;
+      talking(true);
+      if (isFinite(player.duration)) giveUpAfter((player.duration - player.currentTime) * 1000 + 2000);
+    };
     player.onended = finish;
     player.onerror = function () { setTimeout(finish, 900); };
-    var started = player.play();
-    if (started && started.catch) started.catch(function () { setTimeout(finish, 900); });
+    current = me;
+    start();
   }
+
+  // Ecranul stins sau altă aplicație: vocea se oprește pe loc și continuă la întoarcere.
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      clearTimeout(idle);
+      if (current) current.pause();
+      else if ("speechSynthesis" in window) speechSynthesis.cancel();
+      return;
+    }
+    var waiting = onReturn;
+    onReturn = null;
+    if (waiting) waiting();
+    else if (current) current.resume();
+    else waitForChild();
+  });
+
+  // Copilul nu știe ce să facă? După o pauză, Lio repetă întrebarea, de cel mult două ori la fiecare ecran.
+  var IDLE = 11000;
+  var idle = 0;
+  var reminders = 0;
+
+  function waitForChild() {
+    clearTimeout(idle);
+    if (!game || locked || current || reminders >= 2 || document.hidden) return;
+    idle = setTimeout(function () {
+      if (held.length) { waitForChild(); return; }
+      reminders++;
+      say(question);
+    }, IDLE);
+  }
+
+  document.addEventListener("pointerdown", waitForChild);
+  document.addEventListener("keydown", waitForChild);
 
   // sunetele sunt în efecte.js
   var SOUND = { tap: "tap", good: "good", bad: "bad", win: "win", flip: "flip" };
@@ -156,17 +234,30 @@ window.Joaca = (function () {
   screen.innerHTML = '<div class="game-bar">' +
     '<button id="back" class="exit-btn" type="button" data-sunet>' +
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5"/></svg>Ieși</button>' +
-    '<h1 id="game-title"></h1><div id="progress" class="progress" role="img" aria-label=""></div></div>' +
+    '<h1 id="game-title"></h1><div id="progress" class="progress" role="img" aria-label=""></div>' +
+    '<span id="game-sound" class="game-sound"></span></div>' +
     '<div class="game-ask"><button id="game-lio" class="game-lio" type="button" aria-label="Lio spune din nou"></button>' +
     '<p id="ask" class="ask" aria-live="polite"></p></div><div id="area" class="area" tabindex="-1"></div>';
   var area = screen.querySelector("#area");
+
+  // A doua atingere dintr-o atingere dublă cade pe ecranul nou: cât e „is-new”, nu se ia în seamă.
+  ["click", "pointerdown"].forEach(function (type) {
+    area.addEventListener(type, function (event) {
+      if (!area.classList.contains("is-new")) return;
+      event.stopPropagation();
+      event.preventDefault();
+    }, true);
+  });
 
   function later(ms, action) {
     var mine = run;
     setTimeout(function () { if (mine === run) action(); }, ms);
   }
 
-  function write(text) { $("ask").textContent = text; }
+  function write(text) {
+    $("ask").textContent = text;
+    $("ask").classList.toggle("ask-long", text.length > 95); // pe telefonul culcat, balonul e îngust
+  }
 
   // Arată întrebarea (textul ei sau altul) și o ține minte, ca Lio să o poată repeta.
   function show(id, text) {
@@ -181,17 +272,25 @@ window.Joaca = (function () {
 
   function praise() { return "bravo-" + random(1, 5); }
 
-  // Până la 6 runde: câte o stea; la lecții, mai lungi: o bară care se umple.
+  // Pașii făcuți (nu stele: ele se dau la final). Până la 6 runde: câte o lăbuță; la lecții, mai lungi: o bară.
+  var PAW = '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16.4" rx="6.2" ry="5.2"/><ellipse cx="4.2" cy="11.2" rx="2.4" ry="3.1"/>' +
+    '<ellipse cx="9" cy="5.8" rx="2.5" ry="3.4"/><ellipse cx="15" cy="5.8" rx="2.5" ry="3.4"/><ellipse cx="19.8" cy="11.2" rx="2.4" ry="3.1"/></svg>';
+
   function showProgress() {
     var box = $("progress");
     box.textContent = "";
+    box.hidden = false;
     box.classList.toggle("is-bar", game.rounds > 6);
     if (game.rounds > 6) {
       var fill = el("i");
       fill.style.width = (100 * round / game.rounds) + "%";
       box.appendChild(fill);
     } else {
-      for (var i = 0; i < game.rounds; i++) box.appendChild(el("span", i < round ? "is-on" : "", "★"));
+      for (var i = 0; i < game.rounds; i++) {
+        var step = el("span", i < round ? "is-on" : "");
+        step.innerHTML = PAW;
+        box.appendChild(step);
+      }
     }
     box.setAttribute("aria-label", "Pasul " + round + " din " + game.rounds);
   }
@@ -206,7 +305,8 @@ window.Joaca = (function () {
     round++;
     showProgress();
     notes(SOUND.tap);
-    (round < game.rounds ? startRound : finish)();
+    if (round < game.rounds) startRound(true);
+    else finish();
   }
 
   // Runda e câștigată: Lio spune replica (sau replicile), apoi vine următoarea. Dacă obiectul mai are de zburat,
@@ -234,22 +334,56 @@ window.Joaca = (function () {
     mistakes++;
     notes(SOUND.bad);
     replay(node, "is-wrong");
-    say("incearca-" + random(1, 3));
+    say(["incearca-" + random(1, 3)].concat(question)); // încurajarea, apoi întrebarea încă o dată
   }
 
-  function startRound() {
+  // Runda începută se ține minte cât e deschisă fila: o reîncărcare din greșeală nu o ia de la capăt.
+  var KEPT = "iamlio-in-joc";
+
+  function keep() {
+    try {
+      sessionStorage.setItem(KEPT, JSON.stringify({ id: game.id, round: round, mistakes: mistakes, more: game.keep && game.keep() }));
+    } catch (e) { /* fără memorie, jocul începe de la capăt */ }
+  }
+
+  function forget() {
+    try { sessionStorage.removeItem(KEPT); } catch (e) { /* nu era nimic */ }
+  }
+
+  function kept(id) {
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(KEPT));
+      return saved && saved.id === id && saved.round > 0 ? saved : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // fresh: ecranul a apărut chiar de la o atingere, deci poate urma a doua, dintr-o atingere dublă
+  function startRound(fresh) {
     run++;
     dropAll();
     locked = false;
+    reminders = 0;
+    keep();
     area.textContent = "";
     area.className = "area area-" + game.id;
     if (document.activeElement === document.body) area.focus({ preventScroll: true });
+    if (fresh === true) {
+      area.classList.add("is-new");
+      later(700, function () { area.classList.remove("is-new"); });
+    }
     game.play(round);
+    waitForChild();
   }
 
   function finish() {
     run++;
     dropAll();
+    forget();
+    locked = false;
+    reminders = 2; // la final nu mai e nimic de întrebat
+    $("progress").hidden = true;
     area.textContent = "";
     area.className = "area area-final";
     var stars = mistakes <= 1 ? 3 : mistakes <= 4 ? 2 : 1;
@@ -262,9 +396,7 @@ window.Joaca = (function () {
     write(lines[sticker ? "abtibild" : cheer[0]]);
     notes(SOUND.win);
     say(cheer);
-    var earned = starRow(stars);
-    earned.classList.add("final-stars");
-    area.appendChild(earned);
+    area.appendChild(finalStars(stars));
     if (sticker) {
       var gift = el("div", "final-sticker", sticker.emoji);
       gift.setAttribute("role", "img");
@@ -277,7 +409,7 @@ window.Joaca = (function () {
     }
     var again = button("pill final-btn", "Încă o dată");
     again.addEventListener("click", function () { open(game.id); });
-    var other = button("pill pill-alt final-btn", "Altceva");
+    var other = button("pill pill-alt final-btn", config.other);
     other.addEventListener("click", goToMenu);
     var actions = el("div", "final-actions");
     actions.appendChild(again);
@@ -286,7 +418,30 @@ window.Joaca = (function () {
     Efecte.confetti();
   }
 
-  // ★★☆, pentru final și pentru meniuri
+  // Rezultatul: trei stele mari; cele câștigate cad la locul lor una după alta.
+  var STAR = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 7.5 62.6 35l30 3.6-22.2 20.5 5.9 29.7L50 74.1 23.7 88.800l5.900-29.700L7.400 38.600l30-3.600z"/></svg>';
+
+  function finalStars(count) {
+    var row = el("div", "final-stars");
+    row.setAttribute("role", "img");
+    row.setAttribute("aria-label", count + " din 3 stele");
+    for (var i = 0; i < 3; i++) {
+      var place = el("span", i < count ? "is-on" : "");
+      place.innerHTML = STAR + (i < count ? STAR : "");
+      row.appendChild(place);
+      if (i < count) sparkle(place, 700 + i * 450);
+    }
+    return row;
+  }
+
+  function sparkle(place, ms) {
+    later(ms, function () {
+      Efecte.burstAt(place, 16, 230);
+      notes("pop");
+    });
+  }
+
+  // ★★☆, pentru meniuri
   function starRow(count) {
     var row = el("span", "stars");
     for (var i = 0; i < 3; i++) row.appendChild(el("span", i < count ? "is-on" : "", "★"));
@@ -539,13 +694,19 @@ window.Joaca = (function () {
     });
   }
 
+  function scene(name) { screen.className = "game fundal-" + name; }
+
   function drawMenu() {
     markAge();
     config.drawMenu(currentAge());
   }
 
+  var menuTop = 0; // cât era derulat meniul: la întoarcere, copilul găsește jocul unde l-a lăsat
+
   function open(id) {
-    game = id ? config.find(id) : null;
+    var saved = id ? kept(id) : null;
+    if (!game) menuTop = window.scrollY;
+    game = id ? config.find(id, saved && saved.more) : null;
     run++;
     dropAll();
     stopVoice();
@@ -553,29 +714,55 @@ window.Joaca = (function () {
     screen.hidden = !game;
     document.body.classList.toggle("is-playing", !!game);
     if (!game) {
+      forget();
       area.textContent = "";
+      moveSound($("sunete"));
       drawMenu();
+      window.scrollTo(0, menuTop);
       return;
     }
     $("game-title").textContent = game.title;
     screen.style.setProperty("--tint", game.color);
-    screen.className = "game fundal-" + game.scene;
+    scene(game.scene);
     if (game.prepare) game.prepare();
     notes("open");
-    round = 0;
-    mistakes = 0;
+    moveSound($("game-sound"));
+    round = saved ? Math.min(saved.round, game.rounds - 1) : 0;
+    mistakes = saved ? saved.mistakes : 0;
     showProgress();
-    startRound();
+    startRound(true);
   }
+
+  // Un singur buton de sunet, mutat între meniu și bara jocului.
+  function moveSound(holder) {
+    var sound = document.querySelector(".sound-btn");
+    if (sound && holder) holder.appendChild(sound);
+  }
+
+  // Din meniu: jocul are pasul lui în istoric, însemnat ca să știm că „Ieși” se poate întoarce pe el.
+  function enter(id) {
+    location.hash = id;
+    history.replaceState({ dinMeniu: true }, "");
+  }
+
+  // „Ieși” face același lucru ca butonul „înapoi” al telefonului: după el, „înapoi” nu mai intră din nou în joc.
+  var leaving = 0;
 
   function goToMenu() {
-    // fără „#joc” în adresă; butonul „înapoi” al telefonului merge și el
-    history.pushState(null, "", location.pathname + location.search);
+    if (Date.now() - leaving < 1000) return; // atingere dublă: un singur pas înapoi
+    if (history.state && history.state.dinMeniu) {
+      leaving = Date.now();
+      history.back();
+      return;
+    }
+    history.replaceState(null, "", location.pathname + location.search); // deschis direct din adresă
     open("");
-    window.scrollTo(0, 0);
   }
 
-  function route() { open(location.hash.slice(1)); }
+  function route() {
+    leaving = 0;
+    open(location.hash.slice(1));
+  }
 
   function json(url) {
     return fetch(url, { cache: "no-cache" }).then(function (r) {
@@ -594,7 +781,12 @@ window.Joaca = (function () {
   }
 
   Efecte.onMute(function (muted) {
-    if (muted) stopVoice();
+    if (muted) {
+      // replica se taie, dar jocul merge mai departe (runda următoare nu mai așteaptă vocea)
+      player.pause();
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      if (ending) ending();
+    }
     else if (game && !locked) say(question);
   });
 
@@ -604,9 +796,8 @@ window.Joaca = (function () {
       Object.keys(data[0]).forEach(function (mood) { addLines("jocuri", data[0][mood], data[1]); });
     });
 
-  document.addEventListener("visibilitychange", function () { if (document.hidden) player.pause(); });
-
-  // options: { find(id), drawMenu(age), greeting, load: Promise opțional cu conținutul paginii }
+  // options: { find(id, ce a ținut minte game.keep()), drawMenu(age), greeting, other: butonul de la final către meniu,
+  // load: Promise opțional cu conținutul paginii }
   function start(options) {
     config = options;
     document.body.appendChild(screen);
@@ -623,17 +814,14 @@ window.Joaca = (function () {
       $("ages").appendChild(node);
     });
     $("back").addEventListener("click", goToMenu);
-    $("game-lio").addEventListener("click", function () { if (!locked) say(question); });
+    [$("game-lio"), $("ask")].forEach(function (node) { // și balonul se poate atinge
+      node.addEventListener("click", function () { if (!locked) say(question); });
+    });
     $("game-lio").appendChild(image("lio-arata"));
     if ($("sunete")) Efecte.soundButton($("sunete"));
-    // în joc, difuzorul apare doar cât sunetul e oprit, ca să se vadă de ce tace Lio
-    var mute = el("div", "sunet-joc");
-    screen.querySelector(".game-ask").appendChild(mute);
-    Efecte.soundButton(mute);
     greet(options.greeting);
     Iamlio.bindVoiceSwitch($("voice-switch"), function () { say(options.greeting); });
     window.addEventListener("hashchange", route);
-    window.addEventListener("popstate", function () { if (!location.hash) route(); });
     markAge();
     Promise.all([ready, options.load]).then(route);
   }
@@ -644,6 +832,6 @@ window.Joaca = (function () {
     addLines: addLines, json: json, say: say, notes: notes, greet: greet,
     ask: ask, show: show, praise: praise, won: won, wrong: wrong, advance: advance, later: later,
     isLocked: function () { return locked; },
-    choices: choices, draggable: draggable, lift: lift, starRow: starRow, start: start
+    choices: choices, draggable: draggable, lift: lift, starRow: starRow, scene: scene, enter: enter, start: start
   };
 })();

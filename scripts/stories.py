@@ -1243,7 +1243,7 @@ def read_lessons():
 
 def lesson_items():
     """Ce spune Lio în lecții (/invata/), cu aceleași nume ca în assets/js/invata.js: <lecție>-<n> (explicația),
-    <lecție>-<n>-q (întrebarea) și <lecție>-final (provocarea)."""
+    <lecție>-<n>-q (întrebarea), <lecție>-final (provocarea) și cum-<cuvânt englezesc> (ce înseamnă, în română)."""
     data = read_lessons()
     items = []
 
@@ -1257,6 +1257,8 @@ def lesson_items():
             options = sorted(fact["options"])
             words = lesson["age"] == "5-6" and all(len(o) > 1 and o[0].isalpha() for o in options)
             add(f"{lesson['id']}-{n}-q", "mirat", fact["ask"], *([options_sentence([{"text": o} for o in options])] if words else []))
+        for word in lesson.get("words") or []:
+            add(f"cum-{word['en'].replace(' ', '-')}", "vesel", data["cum"].replace("{ro}", word["ro"]))
         final = lesson.get("sort") or lesson.get("order")
         if final:
             add(f"{lesson['id']}-final", "vesel", final["ask"])

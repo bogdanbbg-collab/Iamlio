@@ -134,7 +134,12 @@
       });
     }
 
-    shuffle(items).forEach(function (item) {
+    var homeOrder = shuffle(items);
+    var pieceOrder = shuffle(items);
+    // nicio piesă nu stă chiar sub locul ei: altfel nu mai e nimic de căutat
+    while (pieceOrder.some(function (item, i) { return item === homeOrder[i]; })) pieceOrder = shuffle(items);
+
+    homeOrder.forEach(function (item) {
       var home = button("nest", undefined, "Locul pentru " + item[2]);
       home.dataset.key = item[0];
       home.appendChild(makeHome(item));
@@ -142,7 +147,7 @@
       homeNodes.push(home);
       homes.appendChild(home);
     });
-    shuffle(items).forEach(function (item) {
+    pieceOrder.forEach(function (item) {
       var node = button("piece", undefined, item[2]);
       var entry = { item: item, node: node, mistakes: 0 };
       node.appendChild(makePiece(item));
@@ -306,6 +311,7 @@
       ask("scrie-" + word[0], "Ce vezi în imagine? Scrie cuvântul!"); // textul nu dă răspunsul
       bigPicture(word[2], word[1].toLowerCase());
       var slots = el("div", "slots");
+      slots.style.setProperty("--n", letters.length); // căsuțele încap mereu pe un singur rând
       letters.forEach(function () { slots.appendChild(el("span", "slot")); });
       var tiles = el("div", "letters");
       var nodes = [];
@@ -389,6 +395,7 @@
         options = shuffle(items.map(function (x) { return x[0]; }));
       }
       var row = el("div", "sequence");
+      row.style.setProperty("--n", shown.length + 1);
       shown.forEach(function (x) {
         var cell = el("span", "cell", x);
         if (names[x]) {
@@ -417,6 +424,7 @@
 
   J.start({
     greeting: "meniu",
+    other: "Alt joc",
     find: function (id) { return GAMES.filter(function (g) { return g.id === id; })[0]; },
     drawMenu: function (age) {
       var tiles = document.getElementById("tiles");
@@ -435,7 +443,7 @@
         scene.appendChild(icon);
         tile.appendChild(scene);
         tile.appendChild(text);
-        tile.addEventListener("click", function () { location.hash = g.id; });
+        tile.addEventListener("click", function () { J.enter(g.id); });
         tiles.appendChild(tile);
       });
     }

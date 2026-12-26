@@ -100,9 +100,11 @@ body.is-playing { overflow: hidden; }
 }
 .exit-btn:active { transform: translateY(2px); }
 .exit-btn svg { width: 26px; fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
-.progress { display: flex; font-size: clamp(1.3rem, 5vw, 2rem); line-height: 1; }
-.progress span { color: #DCCFB8; transition: color .3s, transform .3s; }
-.progress .is-on { color: #E58A17; transform: scale(1.12); }
+.progress { display: flex; gap: clamp(3px, 1.2vw, 8px); }
+.progress span { width: clamp(17px, 5.4vw, 30px); color: #D9CDB8; transition: color .3s; }
+.progress svg { display: block; width: 100%; fill: currentColor; }
+.progress .is-on { color: #148075; }
+.game-sound { flex: 0 0 auto; display: flex; }
 
 .game-ask { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 6px 0; }
 .game-lio { flex: 0 0 auto; width: clamp(92px, 17vh, 170px); aspect-ratio: 27 / 30; padding: 0; border: 0; background: none; cursor: pointer; }
@@ -115,7 +117,22 @@ body.is-playing { overflow: hidden; }
   font-size: clamp(1.1rem, 4.4vw, 1.5rem);
   font-weight: 600;
   line-height: 1.2;
+  cursor: pointer;
 }
+/* difuzorul din colț: și balonul se poate atinge, ca Lio să spună din nou */
+.ask::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  bottom: -20px; /* sub text: nu acoperă niciun cuvânt */
+  width: 32px;
+  height: 32px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #C9560F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23fff' d='M4 9.5v5h3.5l5 4v-13l-5 4z'/%3E%3Cpath d='M15.5 9a4 4 0 0 1 0 6M18.3 6.5a7.5 7.5 0 0 1 0 11'/%3E%3C/svg%3E") center / 19px no-repeat;
+  box-shadow: 0 3px 6px rgba(60, 40, 0, .28);
+}
+.ask:active::after { transform: scale(.88); }
 
 .area {
   flex: 1;
@@ -146,7 +163,7 @@ body.is-playing { overflow: hidden; }
 }
 .choices-text .choice { width: clamp(84px, min(25vw, 19vh), 150px); font-size: clamp(2.6rem, min(12vw, 10vh), 4.6rem); font-weight: 800; }
 /* 3–4 ani: cât mai mari */
-.area-hraneste .choice, .area-animale .choice { width: min(40vw, 25vh, 240px); font-size: min(24vw, 15vh, 9rem); }
+.area-hraneste .choice, .area-animale .choice { width: min(43vw, 26vh, 300px); font-size: min(27vw, 16.5vh, 190px); }
 .choice:disabled { opacity: .35; }
 .choice.is-right { background: #CFF0C9; transform: scale(1.1); }
 
@@ -223,7 +240,7 @@ body.is-playing { overflow: hidden; }
 .cards-2 { --cols: 2; }
 .cards-4, .cards-6 { --cols: 4; }
 .card {
-  width: clamp(74px, min(21vw, 17vh), 150px);
+  width: min((100vw - 54px) / 4, 17vh, 150px);
   aspect-ratio: 1;
   padding: 0;
   border: 0;
@@ -243,6 +260,7 @@ body.is-playing { overflow: hidden; }
 
 /* cuvinte, socoteli, șiruri */
 .slots, .letters, .sequence { display: flex; justify-content: center; flex-wrap: wrap; gap: clamp(5px, 1.5vw, 12px); }
+.slots, .sequence { flex-wrap: nowrap; }
 .slot, .letter {
   display: grid;
   place-items: center;
@@ -254,22 +272,25 @@ body.is-playing { overflow: hidden; }
   font-weight: 800;
   line-height: 1;
 }
+.slots { --slot: min(12vh, 84px, (100vw - 24px) / var(--n, 6) - 7px); gap: 6px; }
+.slot { flex: 0 0 auto; width: var(--slot); font-size: calc(var(--slot) * .64); }
 .slot { border: 3px dashed #8B86A6; background: rgba(255, 255, 255, .5); }
 .slot.is-full { border: 3px solid var(--teal); background: #fff; }
 .letters { max-width: 640px; gap: clamp(10px, 2.4vw, 16px); }
 .letter { width: clamp(56px, min(17vw, 13vh), 92px); border: 0; background: #fff; cursor: pointer; box-shadow: 0 5px 0 rgba(43, 45, 66, .14); }
+.sequence { font-size: clamp(1.2rem, min((100vw - 60px) / var(--n, 6) / 1.45, 11vh), 4.6rem); gap: .15em; }
 .sum { display: flex; align-items: center; gap: .3em; font-size: clamp(3rem, 14vw, 6rem); font-weight: 800; line-height: 1; }
-.cell { display: grid; place-items: center; min-width: 1.2em; font-size: clamp(2.2rem, min(10vw, 11vh), 4.6rem); font-weight: 800; line-height: 1.2; }
-.gap { min-width: 1.3em; border: 4px dashed #8B86A6; border-radius: .25em; background: #fff; text-align: center; line-height: 1.2; }
-.gap.is-full { border: 4px solid var(--teal); }
+.cell { display: grid; place-items: center; min-width: 1.2em; font-weight: 800; line-height: 1.2; }
+.gap { min-width: 1.3em; border: max(2px, .07em) dashed #8B86A6; border-radius: .25em; background: #fff; text-align: center; line-height: 1.2; }
+.gap.is-full { border: max(2px, .07em) solid var(--teal); }
 
 /* stele */
 .stars { display: inline-flex; font-size: 1.35rem; line-height: 1; }
 .stars span { color: rgba(43, 45, 66, .2); }
 .stars .is-on { color: #D9780B; }
 .tile-text { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-.progress.is-bar { flex: 0 1 40vw; max-width: 320px; height: 20px; border-radius: 99px; background: #E9DEC9; overflow: hidden; }
-.progress.is-bar i { display: block; height: 100%; border-radius: 99px; background: #E58A17; transition: width .4s; }
+.progress.is-bar { gap: 0; flex: 0 1 40vw; max-width: 320px; height: 20px; border-radius: 99px; background: #E9DEC9; overflow: hidden; }
+.progress.is-bar i { display: block; height: 100%; border-radius: 99px; background: #148075; transition: width .4s; }
 
 /* lecții: meniul */
 .subjects { display: grid; gap: 16px; }
@@ -295,45 +316,61 @@ body.is-playing { overflow: hidden; }
 
 /* lecții: ecranul */
 .lesson-picture { font-weight: 800; line-height: 1.15; text-align: center; }
-.lesson-picture { max-width: 100%; font-size: clamp(1.3rem, min(88vw / var(--em, 2), 13vh), 7rem); }
-.lesson-picture.is-teaching { font-size: clamp(1.3rem, min(88vw / var(--em, 2), 19vh), 9rem); }
-.flag { display: inline-block; width: 1.5em; height: 1em; border: 2px solid rgba(43, 45, 66, .3); border-radius: .08em; font-size: clamp(3.4rem, 14vh, 7rem); }
-.joaca .go { min-height: 64px; padding: 0 34px; font-size: 1.35rem; color: #fff; }
+.lesson-picture { max-width: 100%; font-size: clamp(1rem, min(90vw / var(--em, 2), 16vh), 9rem); white-space: nowrap; }
+.lesson-picture.is-teaching { font-size: clamp(1rem, min(90vw / var(--em, 2), 21vh), 12rem); }
+/* grupe despărțite (🍎🍎 | 🍎🍎), fiecare în cutia ei, pe două rânduri */
+.lesson-picture.is-groups { display: flex; justify-content: center; gap: .3em; font-size: clamp(1rem, min(90vw / var(--em, 8), 12vh), 7rem); }
+.group { display: grid; grid-template-columns: repeat(var(--columns), 1.2em); place-items: center; place-content: center; padding: .15em .2em; border: 4px solid #BFD9A0; border-radius: .35em; background: #fff; }
+/* ce s-a luat din grămadă, la scădere: șters și tăiat cu roșu */
+.is-away { position: relative; display: inline-block; }
+.is-away .ico { opacity: .6; animation: none !important; }
+.is-away::after { content: ""; position: absolute; inset: 20% 10% 14%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M7 7l26 26M33 7L7 33' stroke='%23D3372C' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.flag { display: inline-block; width: 1.5em; height: 1em; border-radius: .08em; box-shadow: 0 0 0 2px rgba(43, 45, 66, .28); font-size: clamp(3.4rem, 14vh, 7rem); }
+.joaca .go { min-height: clamp(60px, 9vh, 84px); padding: 0 1.5em; font-size: clamp(1.35rem, 2.8vh, 1.9rem); color: #fff; }
 .word { padding: 0 30px; border: 0; border-radius: 22px; background: #fff; font-size: clamp(2.2rem, min(11vw, 11vh), 4.4rem); font-weight: 800; line-height: 1.6; cursor: pointer; box-shadow: 0 5px 0 rgba(43, 45, 66, .14); }
 .word { white-space: nowrap; }
 .word::after { content: " 🔊"; font-size: .45em; line-height: 1; }
 
+/* --lat: cât de lat e cartonașul; imaginea și textul din el cresc odată cu el */
+.answers { --lat: min(29vw, 27vh, 280px); }
 .opt { display: flex; flex-direction: column; align-items: center; justify-content: center; max-width: 100%; }
 .opt-icon { font-size: clamp(2.6rem, min(13vw, 11vh), 5.6rem); line-height: 1.1; }
-.opt-icon.is-many { width: 4em; max-width: 100%; font-size: clamp(1.15rem, min(9vw, 4.2vh), 3rem); text-align: center; overflow-wrap: anywhere; }
+.answers .opt-icon { font-size: calc(var(--lat) * .54); }
+.answers .opt-icon:last-child { font-size: calc(var(--lat) * .7); }
+.opt-icon.is-many { display: flex; flex-wrap: wrap; justify-content: center; width: calc(var(--columns, 2) * 1.16em); line-height: 1.16; }
+.opt-icon.is-many .ico { margin: .02em; }
+.answers .opt-icon.is-many { font-size: calc(var(--lat) * .62 / var(--columns, 2)); }
 .opt-text { font-size: clamp(1rem, min(4.2vw, 3.6vh), 1.5rem); font-weight: 700; line-height: 1.15; text-align: center; }
 .answers { gap: clamp(8px, 2.4vw, 24px); }
-.joaca .answers .choice { width: min(29vw, 25vh, 210px); min-width: 88px; padding: 4px; border-radius: 24px; }
-.answers .flag { font-size: min(3.4rem, 11vw, 9vh); }
+.joaca .answers .choice { width: var(--lat); min-width: 88px; padding: 4px; border-radius: 24px; }
+.answers .flag { margin-bottom: 8px; font-size: calc(var(--lat) * .46); }
 .answers-short .opt-text { font-size: clamp(2rem, min(10vw, 9vh), 4rem); font-weight: 800; }
 .answers-long { flex-direction: column; align-items: center; }
 .joaca .answers-long .choice { width: min(92%, 460px); aspect-ratio: auto; min-height: clamp(48px, 10vh, 84px); padding: 6px 16px; }
 .answers-long .opt-text { font-size: clamp(1.2rem, min(5.6vw, 5vh), 1.9rem); }
 
 @media (orientation: portrait) {
-  .joaca .answers:not(.answers-long):not(.answers-short) .choice { width: min(42vw, 19vh, 240px); }
+  .answers-pictures { --lat: min(43vw, 26vh, 300px); }
+  .answers-short { --lat: min(29vw, 25vh, 220px); }
 }
 
 /* sortare și ordonare */
 .sort-item { display: grid; place-items: center; min-height: min(27vh, 190px); }
 .piece-big { min-width: min(27vh, 190px); min-height: min(25vh, 180px); padding: 8px 20px; border: 0; border-radius: 26px; background: #fff; box-shadow: 0 6px 0 rgba(43, 45, 66, .14); transition: transform .2s; }
+.piece-big .opt-icon { font-size: min(15vh, 34vw, 110px); }
 .piece-big .opt-text:only-child { font-size: clamp(1.7rem, 8vw, 2.8rem); }
+.piece-big .is-short.opt-text:only-child { font-size: min(14vh, 100px); font-weight: 800; }
 .baskets { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; max-width: 720px; }
 .bin { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: min(24vh, 190px); padding: 10px 6px; border: 4px dashed #8B86A6; border-radius: 26px; background: rgba(255, 255, 255, .75); cursor: pointer; }
 .bin-name { font-size: clamp(1.1rem, 4.6vw, 1.6rem); font-weight: 800; line-height: 1.1; }
 .bin-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; font-size: clamp(1.2rem, min(5.6vw, 4.6vh), 2.2rem); font-weight: 700; line-height: 1.2; }
 .order-done, .order-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 760px; }
-.order-slot, .order-item { display: grid; place-items: center; min-width: 58px; min-height: clamp(48px, 10vh, 92px); padding: 4px 12px; border-radius: 18px; }
+.order-slot, .order-item { display: grid; place-items: center; min-width: clamp(50px, min(15vw, 11.8vh), 110px); min-height: clamp(48px, 11.8vh, 110px); padding: 4px 12px; border-radius: 18px; }
 .order-slot { border: 3px dashed #8B86A6; background: rgba(255, 255, 255, .5); font-size: 1.3rem; font-weight: 700; }
 .order-slot.is-full { border: 3px solid var(--teal); background: #fff; }
 .order-item { border: 0; background: #fff; cursor: pointer; box-shadow: 0 5px 0 rgba(43, 45, 66, .14); }
-.order-item .opt-icon, .order-slot .opt-icon { font-size: clamp(1.4rem, min(7vw, 5.5vh), 2.8rem); }
-.order-item .is-many, .order-slot .is-many { width: auto; font-size: clamp(1.15rem, min(6vw, 4.2vh), 2.4rem); white-space: nowrap; }
+.order-item .opt-icon, .order-slot .opt-icon { font-size: clamp(1.7rem, min(10vw, 6.4vh), 4rem); }
+.order-item .is-many, .order-slot .is-many { font-size: clamp(1.15rem, min(7vw, 4.6vh), 2.6rem); }
 .order-item .opt-text:only-child, .order-slot .opt-text:only-child { font-size: clamp(1.2rem, min(5vw, 4.6vh), 1.9rem); }
 
 /* prima pagină */
@@ -378,10 +415,16 @@ body.is-playing { overflow: hidden; }
 @keyframes wiggle { 25% { transform: translateX(-10px); } 50% { transform: translateX(9px); } 75% { transform: translateX(-5px); } }
 .is-happy { animation: jump .6s ease; }
 
-.final-stars { font-size: clamp(2.6rem, 9vh, 5rem); }
-.final-sticker { font-size: min(26vh, 11rem); line-height: 1.1; animation: jump .8s ease; }
-.final-lio { flex: 0 1 36vh; min-height: 0; aspect-ratio: 27 / 30; }
-.final-lio svg, .final-lio img { display: block; width: 100%; height: 100%; }
+/* rezultatul: trei stele mari, cea din mijloc mai sus */
+.final-stars { display: flex; justify-content: center; align-items: flex-end; gap: 2vmin; width: 100%; --stea: min(24vw, 15vh, 150px); }
+.final-stars span { position: relative; width: var(--stea); height: var(--stea); }
+.final-stars span:nth-child(2) { width: calc(var(--stea) * 1.22); height: calc(var(--stea) * 1.22); }
+.final-stars svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: rgba(255, 255, 255, .72); stroke: #C9A565; stroke-width: 4; stroke-linejoin: round; }
+.final-stars .is-on svg + svg { fill: #FFC42E; stroke: #D9780B; stroke-width: 5; filter: drop-shadow(0 6px 6px rgba(110, 60, 0, .4)); }
+/* sus rămâne loc cât sare Lio (sau abțibildul): nu ajunge niciodată peste stele */
+.final-lio { flex: 0 1 38vh; min-height: 0; display: flex; align-items: flex-end; justify-content: center; }
+.final-lio img { display: block; width: auto; height: 80%; }
+.final-sticker { padding-top: .2em; font-size: min(24vh, 10rem); line-height: 1.1; }
 .final-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
 .joaca .final-btn { min-height: 72px; padding: 0 32px; font-size: 1.4rem; color: #fff; }
 .confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
@@ -389,7 +432,7 @@ body.is-playing { overflow: hidden; }
 @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
 
 @media (max-width: 480px) {
-  /* pe telefon titlul nu încape lângă „Ieși” și stele: rămâne doar pentru cititoarele de ecran */
+  /* pe telefon titlul nu încape lângă „Ieși” și pași: rămâne doar pentru cititoarele de ecran */
   .game-bar { justify-content: space-between; }
   .game-bar h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
@@ -406,15 +449,37 @@ body.is-playing { overflow: hidden; }
   .game-ask { flex-direction: column; justify-content: center; }
   .game-lio { width: 100px; }
   .ask { padding: 8px 12px; font-size: 1rem; text-align: center; }
+  .game-ask:has(.ask-long) .game-lio { width: 64px; }
+  .ask-long { font-size: .94rem; line-height: 1.3; }
   .choice, .nest, .piece { width: min(24vh, 17vw); min-width: 76px; }
   .area-hraneste .choice, .area-animale .choice { width: min(38vh, 20vw); }
   .cards-3 { --cols: 3; }
   .cards-6 { --cols: 6; }
   .cards .card { width: min(28vh, 10vw); min-width: 60px; font-size: 2.4rem; }
   .picture { font-size: 4rem; }
-  .lesson-picture, .lesson-picture.is-teaching { font-size: clamp(1.2rem, min(68vw / var(--em, 2), 20vh), 5rem); }
-  .joaca .answers-long .choice { min-height: 48px; }
+  .sequence { font-size: clamp(1.2rem, min((74vw - 80px) / var(--n, 6) / 1.45, 16vh), 4rem); }
+  .slots { --slot: min(15vh, (74vw - 60px) / var(--n, 6) - 7px); }
+  .lesson-picture { font-size: clamp(1rem, min(66vw / var(--em, 2), 20vh), 5rem); }
+  .lesson-picture.is-teaching { font-size: clamp(1rem, min(66vw / var(--em, 2), 30vh), 8rem); }
+  .lesson-picture.is-teaching:has(+ .word) { font-size: clamp(1rem, min(66vw / var(--em, 2), 21vh), 6rem); }
+  .word { font-size: min(11vh, 3rem); line-height: 1.5; }
+  .joaca .go { min-height: 54px; }
+  .order-item .opt-icon:not(.is-many), .order-slot .opt-icon:not(.is-many) { font-size: 13vh; }
+  .lesson-picture.is-groups { font-size: clamp(1rem, min(66vw / var(--em, 8), 17vh), 5rem); }
+  .answers { --lat: min((76vw - 88px) / 3, 44vh); }
+  .answers-short { --lat: min(16vw, 30vh); }
+  /* trei răspunsuri unul sub altul nu încap: stau unul lângă altul */
+  .answers-long { flex-flow: row nowrap; align-items: stretch; }
+  .joaca .answers-long .choice { flex: 1 1 0; width: auto; min-width: 0; min-height: clamp(56px, 24vh, 96px); padding: 6px 8px; }
+  .piece-big .opt-icon { font-size: 18vh; }
+  .final-stars { --stea: min(13vw, 20vh); }
+  .final-sticker { font-size: 20vh; }
   .joaca .final-btn { min-height: 52px; }
+}
+/* ecran foarte scund: se poate derula, nu se taie nimic */
+@media (max-height: 300px) {
+  body.is-playing { overflow: auto; }
+  .game { height: auto; min-height: 300px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

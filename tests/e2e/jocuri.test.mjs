@@ -16,7 +16,7 @@ const BUILT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "build/s
 const PORT = 8990 + Math.floor(Math.random() * 100);
 const BASE = `http://127.0.0.1:${PORT}`;
 const GAMES = ["hraneste", "animale", "forme", "litere", "numara", "perechi", "cuvinte", "socoteste", "urmeaza"];
-const SCREENS = { "telefon mic": [320, 568], telefon: [390, 844], "telefon culcat": [667, 375], "tabletă": [820, 1180], calculator: [1280, 800] };
+const SCREENS = { "telefon mic": [320, 568], telefon: [390, 844], "telefon culcat": [667, 375], "telefon culcat, scund": [844, 340], "tabletă": [820, 1180], calculator: [1280, 800] };
 
 let server, browser, site;
 
@@ -60,7 +60,7 @@ async function page([width, height], quick = true) {
 
 async function open(p, game, section = "jocuri") {
   await p.goto(`${BASE}/${section}/#${game}`);
-  await p.waitForSelector("#area button");
+  await p.waitForSelector("#area:not(.is-new) button"); // la început, atingerile duble nu se iau în seamă
 }
 
 // Ce nu încape: butoanele, imaginile și titlul trebuie să fie întregi pe ecran, destul de mari și nesuprapuse.
@@ -83,19 +83,25 @@ const layoutProblems = (p) => p.evaluate(() => {
     }
     boxes.push([name, r]);
   }
+  // căsuțele unui cuvânt și un șir se citesc pe un singur rând
+  for (const row of document.querySelectorAll("#area .slots, #area .sequence")) {
+    const middles = [...row.children].map((e) => { const r = e.getBoundingClientRect(); return (r.top + r.bottom) / 2; });
+    if (Math.max(...middles) - Math.min(...middles) > 8) found.push(`pe două rânduri: ${row.className}`);
+  }
   return found;
 });
 
-const starsOf = (p) => p.locator("#progress .is-on").count();
+// Pașii făcuți (lăbuțele din bară). Stelele apar doar la final.
+const stepsOf = (p) => p.locator("#progress .is-on").count();
 
 // Un „copil” care încearcă pe rând tot ce se poate atinge, până câștigă runda.
 async function playRound(p, game) {
   await p.evaluate(async (id) => {
     const all = (s) => [...document.querySelectorAll(`#area ${s}`)];
-    const stars = () => document.querySelectorAll("#progress .is-on").length;
+    const steps = () => document.querySelectorAll("#progress .is-on").length;
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-    const start = stars();
-    const done = () => stars() > start;
+    const start = steps();
+    const done = () => steps() > start;
     if (id === "forme") {
       for (const piece of all(".piece")) for (const home of all(".nest")) {
         if (piece.disabled || done()) break;
@@ -131,7 +137,7 @@ for (const [name, size] of Object.entries(SCREENS)) {
         await p.waitForFunction((n) => document.querySelectorAll("#progress .is-on").length === n && document.querySelector("#area button:not(:disabled)"), round);
         assert.deepEqual(await layoutProblems(p), [], `${game}, runda ${round + 1}`);
         await playRound(p, game);
-        assert.equal(await starsOf(p), round + 1, `${game}: runda ${round + 1} nu s-a câștigat`);
+        assert.equal(await stepsOf(p), round + 1, `${game}: runda ${round + 1} nu s-a câștigat`);
         if (round < 4) await p.waitForFunction(() => !document.querySelector("#area .is-right, #area .is-eaten, #area .gap.is-full") &&
           [...document.querySelectorAll("#area .piece, #area .letter, #area .card")].every((e) => !e.matches(".is-gone, .is-pair")));
       }
@@ -141,7 +147,8 @@ for (const [name, size] of Object.entries(SCREENS)) {
       const spoken = await p.evaluate(() => window.spoken);
       for (const src of spoken) assert.ok(existsSync(join(BUILT, decodeURIComponent(new URL(src).pathname))), src);
       assert.ok(await p.locator(".final-stars .is-on").count() >= 1);
-      await p.click("text=Altceva");
+      assert.equal(await p.locator("#progress").isVisible(), false, "la final se văd doar stelele câștigate");
+      await p.click("text=Alt joc");
       assert.equal(new URL(p.url()).hash, "");
       await p.context().close();
     }));
@@ -168,16 +175,16 @@ test("jocuri: mâncarea se poate trage cu degetul până la Lio, iar vocea se au
   p.on("response", (r) => { if (r.url().includes("/audio/jocuri/") && r.url().includes(".mp3")) audio.push(r.status()); });
   await p.goto(`${BASE}/jocuri/`);
   await p.click(".tile >> nth=0");
-  await p.waitForSelector(".food");
+  await p.waitForSelector("#area:not(.is-new) .food");
   const lio = await p.locator("#game-lio").boundingBox();
-  for (let i = 0; i < 2 && !(await starsOf(p)); i++) {
+  for (let i = 0; i < 2 && !(await stepsOf(p)); i++) {
     const food = await p.locator(".food").nth(i).boundingBox();
     await p.mouse.move(food.x + food.width / 2, food.y + food.height / 2);
     await p.mouse.down();
     await p.mouse.move(lio.x + lio.width / 2, lio.y + lio.height / 2, { steps: 8 });
     await p.mouse.up();
   }
-  assert.equal(await starsOf(p), 1);
+  assert.equal(await stepsOf(p), 1);
   await p.waitForFunction(() => document.querySelectorAll("#area .food:not(.is-eaten)").length === 2, null, { timeout: 12000 });
   // WebKit raportează și câte un răspuns intermediar cu starea 0, înaintea celui adevărat
   assert.ok(audio.some((s) => s === 200 || s === 206) && audio.every((s) => s < 400), String(audio));
@@ -209,11 +216,11 @@ test("jocuri: în mână se ia doar obiectul, fără cartonaș; lăsat în altă
   await p.mouse.up();
   await p.waitForFunction(() => !document.querySelector(".luat, .is-lifted"));
   // răspunsul bun: Lio mănâncă, iar locul lui pe ecran nu se schimbă
-  for (let i = 0; i < 2 && !(await starsOf(p)); i++) {
+  for (let i = 0; i < 2 && !(await stepsOf(p)); i++) {
     await p.locator(".food").nth(i).click();
     await p.waitForTimeout(1300);
   }
-  assert.equal(await starsOf(p), 1);
+  assert.equal(await stepsOf(p), 1);
   assert.equal(await p.locator(".luat").count(), 0);
   assert.ok(Math.abs((await p.$eval("#game-lio", (n) => n.offsetLeft)) - lioX) < 2, "Lio stă pe loc");
   assert.deepEqual(problems, []);
@@ -244,6 +251,187 @@ test("jocuri: accesibilitate (axe, WCAG 2.1 AA)", async () => {
   }));
 });
 
+// ---------- ieșirea, finalul, atingerile duble, vocea ----------
+
+// Deschide direct o anumită rundă, ca după o reîncărcare a paginii.
+async function openAt(p, id, round, section = "jocuri") {
+  await p.goto(`${BASE}/robots.txt`);
+  await p.evaluate(([game, n]) => sessionStorage.setItem("iamlio-in-joc", JSON.stringify({ id: game, round: n, mistakes: 0,
+    more: { order: [[0, 1, 2], [3, 4, 5]], again: [] } })), [id, round]);
+  await open(p, id, section);
+}
+
+const rightAnimal = (p) => p.evaluate(() => {
+  const says = { muuu: "vacă", ham: "câine", miau: "pisică", beee: "oaie", mac: "rață", cucurigu: "cocoș", groh: "porc", oac: "broască", "bâzzz": "albină", uhu: "bufniță" };
+  const sound = Object.keys(says).find((s) => document.querySelector("#ask").textContent.includes(s));
+  return `.choice[aria-label="${says[sound]}"]`;
+});
+
+const inMenu = (p) => p.waitForFunction(() => !document.querySelector("#menu").hidden && !location.hash);
+
+test("ieșirea: „Ieși” și „înapoi” duc la meniu, apoi acasă, niciodată din nou în joc", async () => {
+  const p = await page(SCREENS.telefon);
+  for (const [section, item] of [["jocuri", '.tile[data-game="animale"]'], ["invata", '.lesson[data-lesson="opuse"]']]) {
+    await p.goto(`${BASE}/`);
+    await p.click(`.door-${section}`);
+    await p.waitForURL(`**/${section}/`);
+    for (const leave of [() => p.dblclick("#back"), () => p.goBack()]) { // și o atingere dublă pe „Ieși” face un singur pas
+      await p.click(item);
+      await p.waitForSelector("#game:not([hidden]) #area button");
+      await leave();
+      await inMenu(p);
+    }
+    await p.goBack();
+    await p.waitForURL(`${BASE}/`);
+  }
+  // deschis direct din adresă: nu există un meniu în istoric, dar „Ieși” ajunge la el și „înapoi” nu reintră în joc
+  await p.goto(`${BASE}/`);
+  await open(p, "animale");
+  await p.click("#back");
+  await inMenu(p);
+  await p.goBack();
+  await p.waitForURL(`${BASE}/`);
+  // de pe ecranul final
+  await p.goto(`${BASE}/jocuri/`);
+  await p.click('.tile[data-game="animale"]');
+  for (let i = 0; i < 5; i++) {
+    await p.waitForFunction((n) => document.querySelectorAll("#progress .is-on").length === n && document.querySelector("#area:not(.is-new) .choice") && !document.querySelector(".is-right"), i);
+    await p.click(await rightAnimal(p));
+  }
+  await p.click("text=Alt joc");
+  await inMenu(p);
+  assert.deepEqual(p.problems, []);
+});
+
+test("reîncărcarea paginii nu ia jocul sau lecția de la capăt", async () => {
+  const p = await page(SCREENS.telefon);
+  await open(p, "animale");
+  await p.click(await rightAnimal(p));
+  await p.waitForFunction(() => !document.querySelector(".is-right") && document.querySelectorAll("#progress .is-on").length === 1);
+  await p.reload();
+  await p.waitForSelector("#area .choice");
+  assert.equal(await stepsOf(p), 1);
+  await p.click("#back"); // ieșit din joc: data viitoare începe din nou
+  await open(p, "animale");
+  assert.equal(await stepsOf(p), 0);
+  await open(p, "opuse", "invata");
+  await p.click(".go");
+  await p.waitForSelector("#area:not(.is-new) .go");
+  const ask = await p.textContent("#ask");
+  await p.reload();
+  await p.waitForSelector("#area .go");
+  assert.equal(await p.textContent("#ask"), ask);
+});
+
+test("o atingere dublă pe „Am înțeles” nu sare peste o explicație și nu alege un răspuns", async () => {
+  const p = await page(SCREENS.telefon, false);
+  await p.goto(`${BASE}/invata/#opuse`);
+  await p.waitForSelector("#area:not(.is-new) .go");
+  const step = () => p.getAttribute("#progress", "aria-label");
+  const go = await p.locator(".go").boundingBox();
+  const twice = async () => {
+    for (let i = 0; i < 2; i++) {
+      await p.mouse.click(go.x + go.width / 2, go.y + go.height / 2);
+      if (!i) await p.waitForTimeout(60);
+    }
+  };
+  for (const n of [1, 2, 3]) {
+    await p.waitForSelector("#area:not(.is-new) .go");
+    await twice();
+    assert.match(await step(), new RegExp(`^Pasul ${n} `));
+  }
+  await p.waitForSelector("#area:not(.is-new) .choice");
+  assert.equal(await p.locator(".choice:disabled, .choice.is-right").count(), 0, "a doua atingere nu a răspuns la întrebare");
+});
+
+for (const [name, size] of Object.entries({ telefon: [390, 664], ...SCREENS })) {
+  test(`final, ${name}: stele mari, pe mijloc, iar Lio sare de două ori fără să le acopere`, async () => {
+    const context = await browser.newContext({ viewport: { width: size[0], height: size[1] } }); // cu animații
+    const p = await context.newPage();
+    await openAt(p, "animale", 4);
+    await p.evaluate(() => localStorage.setItem("iamlio-stele", '{"animale":3}')); // fără abțibild: se vede Lio
+    await p.click(await rightAnimal(p));
+    await p.waitForSelector(".final-stars", { timeout: 20000 });
+    const seen = await p.evaluate(async () => {
+      const lio = document.querySelector(".final-lio img");
+      const stars = [...document.querySelectorAll(".final-stars > span")];
+      const result = { times: getComputedStyle(lio).animationIterationCount, over: 0 };
+      for (const end = performance.now() + 4500; performance.now() < end;) {
+        const bottom = Math.max(...stars.map((s) => s.getBoundingClientRect().bottom));
+        result.over = Math.max(result.over, bottom - lio.getBoundingClientRect().top);
+        await new Promise(requestAnimationFrame);
+      }
+      const boxes = stars.map((s) => s.getBoundingClientRect());
+      const area = document.querySelector("#area").getBoundingClientRect();
+      result.size = Math.min(...boxes.map((b) => b.width));
+      result.off = Math.abs((boxes[0].left + boxes[2].right) / 2 - (area.left + area.right) / 2);
+      result.outside = Math.max(...boxes.map((b) => b.right)) > innerWidth || Math.min(...boxes.map((b) => b.top)) < 0;
+      return result;
+    });
+    assert.equal(seen.times, "2");
+    assert.ok(seen.over <= 0, `Lio acoperă stelele cu ${seen.over}px`);
+    assert.ok(seen.size >= 56, `stelele au doar ${seen.size}px`);
+    assert.ok(seen.off < 2 && !seen.outside);
+    await context.close();
+  });
+}
+
+test("vocea: după o greșeală se repetă întrebarea; în liniște, Lio o mai spune de cel mult două ori", async () => {
+  const p = await page(SCREENS.telefon);
+  await open(p, "animale");
+  const said = () => p.evaluate(() => window.spoken.map((s) => s.match(/([^/]+)\.mp3/)[1]));
+  const [question] = await said();
+  await p.click(`.choice:not(${(await rightAnimal(p)).slice(7)})`);
+  await p.waitForFunction(() => window.spoken.length >= 3);
+  const after = await said();
+  assert.match(after[1], /^incearca-/);
+  assert.equal(after[2], question);
+  await p.waitForFunction(() => window.spoken.length >= 5); // pauzele sunt de zece ori mai scurte în teste
+  await p.waitForTimeout(3000);
+  assert.deepEqual((await said()).slice(3), [question, question]);
+  await p.click("#ask"); // și balonul se poate atinge
+  assert.equal((await said()).pop(), question);
+});
+
+test("vocea: la întoarcerea din fundal, jocul continuă imediat", async () => {
+  const p = await page(SCREENS.telefon, false);
+  await p.addInitScript(() => {
+    window.starts = 0;
+    HTMLMediaElement.prototype.play = function () { window.starts++; window.voice = this; return Promise.resolve(); }; // o replică lungă
+    window.away = (hidden) => {
+      Object.defineProperty(document, "hidden", { value: hidden, configurable: true });
+      document.dispatchEvent(new Event("visibilitychange"));
+    };
+  });
+  await open(p, "animale");
+  await p.click(await rightAnimal(p));
+  const starts = await p.evaluate(() => { window.away(true); return window.starts; });
+  await p.waitForTimeout(500);
+  assert.equal(await p.evaluate(() => window.starts), starts, "cât pagina e ascunsă nu se aude nimic");
+  assert.equal(await p.evaluate(() => { window.away(false); return window.starts; }), starts + 1, "replica întreruptă continuă");
+  await p.evaluate(() => window.voice.onended());
+  await p.waitForFunction(() => !document.querySelector(".is-right"), null, { timeout: 5000 });
+});
+
+test("sunetul se poate opri și din joc: același buton, mutat în bară", async () => {
+  const p = await page(SCREENS["telefon mic"]);
+  await open(p, "numara");
+  await p.click(".game-bar .sound-btn");
+  assert.equal(await p.locator(".sound-btn").count(), 1);
+  await p.click("#back");
+  await p.waitForSelector('#menu .sound-btn[aria-pressed="false"]');
+});
+
+test("culori și forme: nicio piesă nu stă chiar sub locul ei", async () => {
+  const p = await page(SCREENS.telefon);
+  for (let i = 0; i < 12; i++) {
+    await openAt(p, "forme", i % 5);
+    const [homes, pieces] = await p.evaluate(() => [[...document.querySelectorAll(".nest")].map((n) => n.getAttribute("aria-label").replace("Locul pentru ", "")),
+      [...document.querySelectorAll(".piece")].map((n) => n.getAttribute("aria-label"))]);
+    assert.ok(homes.every((h, n) => h !== pieces[n]), `${homes} / ${pieces}`);
+  }
+});
+
 // ---------- lecțiile ----------
 
 const CONTENT = JSON.parse(readFileSync(join(BUILT, "assets/invata.json"), "utf-8"));
@@ -253,7 +441,7 @@ async function playLesson(p, lesson, mistakes) {
   await open(p, lesson.id, "invata");
   let steps = 0;
   for (; steps < 25; steps++) {
-    await p.waitForSelector("#area .final-actions, #area:not(:has(.is-right)) button:not(:disabled):not(.is-old)");
+    await p.waitForSelector("#area .final-actions, #area:not(.is-new):not(:has(.is-right)) button:not(:disabled):not(.is-old)");
     if (await p.locator(".final-actions").count()) break;
     assert.deepEqual(await layoutProblems(p), [], `${lesson.id}, ecranul ${steps + 1}`);
     await p.evaluate(({ content, wrong }) => {
@@ -325,10 +513,13 @@ test("lecții: conținut complet pentru fiecare materie și vârstă, cu voce pe
     for (const f of l.facts || []) assert.equal(new Set(f.options).size, f.options.length, `${l.id}: ${f.ask}`);
     if (l.sort) assert.equal(new Set(l.sort.groups.flatMap((g) => g.items)).size, 6, l.id);
     (l.facts || []).forEach((_, i) => { for (const id of [`${l.id}-${i + 1}`, `${l.id}-${i + 1}-q`]) if (!audio("invata", id)) missing.push(id); });
-    (l.words || []).forEach((w) => { const id = `en-${w.en.replace(/ /g, "-")}`; if (!audio("engleza", id)) missing.push(id); });
+    (l.words || []).forEach((w) => { const id = w.en.replace(/ /g, "-"); if (!audio("engleza", `en-${id}`)) missing.push(`en-${id}`); if (!audio("invata", `cum-${id}`)) missing.push(`cum-${id}`); });
     if ((l.sort || l.order) && !audio("invata", `${l.id}-final`)) missing.push(`${l.id}-final`);
   }
-  assert.deepEqual(missing, []);
+  // Replicile noi primesc voce la publicare: acolo (NORMAL=true) nu are voie să lipsească nimic. În verificarea de dinainte
+  // pot lipsi doar cele care nu sunt încă nici în manifest; dacă manifestul le știe, fișierul s-a pierdut.
+  const known = Object.assign({}, ...["invata", "engleza"].map((f) => JSON.parse(readFileSync(join(BUILT, "assets/audio", f, "manifest.json"), "utf-8")).feminin));
+  assert.deepEqual(process.env.NORMAL === "true" ? missing : missing.filter((id) => known[`${id}.mp3`]), []);
 });
 
 test("acasă: trei uși, stelele strânse dau abțibilduri, iar legăturile vechi duc la bibliotecă", async () => {
@@ -336,8 +527,7 @@ test("acasă: trei uși, stelele strânse dau abțibilduri, iar legăturile vech
   await p.goto(`${BASE}/`);
   assert.deepEqual(await p.$$eval(".door", (d) => d.map((x) => new URL(x.href).pathname)), ["/povesti/", "/jocuri/", "/invata/"]);
   assert.equal(await p.locator(".sticker.is-mine").count(), 0);
-  await p.goto(`${BASE}/jocuri/#animale`);
-  await p.waitForSelector(".choice");
+  await open(p, "animale");
   for (let i = 0; i < 5; i++) {
     await p.waitForFunction((n) => document.querySelectorAll("#progress .is-on").length === n && document.querySelector(".choice:not(:disabled)") && !document.querySelector(".is-right"), i);
     const animal = (await p.evaluate(() => window.spoken)).filter((s) => s.includes("/cine-")).pop().match(/cine-(\w+)/)[1];
@@ -438,9 +628,11 @@ test("difuzorul oprește tot: sunetele și vocea lui Lio, pe toate paginile, iar
   await p.waitForSelector(".choice");
   assert.deepEqual(await p.evaluate(() => window.spoken), [], "Lio tace în joc");
   assert.ok((await p.textContent("#ask")).length > 5, "întrebarea rămâne scrisă");
-  await p.click(".sunet-joc .sound-btn"); // pornit din joc: Lio spune întrebarea, iar butonul dispare
+  await p.click("#game-sound .sound-btn"); // pornit din joc: Lio spune întrebarea
   await p.waitForFunction(() => window.spoken.length > 0);
-  assert.equal(await p.isVisible(".sunet-joc .sound-btn"), false);
+  assert.equal(await p.getAttribute("#game-sound .sound-btn", "aria-pressed"), "true");
+  await p.click("#back");
+  await p.waitForSelector("#sunete .sound-btn");
   assert.equal(await p.getAttribute("#sunete .sound-btn", "aria-pressed"), "true", "butonul din meniu știe și el");
   assert.deepEqual(p.problems, []);
 });
@@ -454,6 +646,20 @@ test("acasă: literele titlului, cât cad, nu fură atingerea difuzorului", asyn
   await p.mouse.click(r.x + r.width / 2, r.y + r.height / 2);
   assert.equal(await p.getAttribute(".sound-btn", "aria-pressed"), "false");
   await context.close();
+});
+
+test("sunetul oprit în mijlocul laudei: vocea tace pe loc, iar jocul trece mai departe", async () => {
+  const p = await page(SCREENS.telefon, false);
+  await p.addInitScript(() => {
+    HTMLMediaElement.prototype.play = function () { this.onplaying?.(); return Promise.resolve(); }; // o replică lungă
+  });
+  await open(p, "animale");
+  while (await p.locator(".choice.is-right").count() === 0) await p.locator(".choice:not(:disabled)").first().click();
+  assert.equal(await p.locator("#game-lio.is-talking").count(), 1);
+  await p.click("#game-sound .sound-btn");
+  assert.equal(await p.locator("#game-lio.is-talking").count(), 0, "Lio tace pe loc");
+  await p.waitForFunction(() => document.querySelectorAll("#progress .is-on").length === 1 && document.querySelector(".choice") && !document.querySelector(".is-right"), null, { timeout: 8000 });
+  assert.deepEqual(p.problems, []);
 });
 
 test("jocul merge până la capăt și cu sunetul oprit", async () => {

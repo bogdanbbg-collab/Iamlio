@@ -10,8 +10,6 @@
   var subjects = [];
   var lessons = [];
 
-  var SCENES = { romana: "toamna", matematica: "apus", engleza: "lac", geografie: "iarna", biologie: "padure" };
-
   // „🐱 pisică” → { icon, text }; „@ro România” → steag; „carte” → doar text.
   var FLAGS = { ro: ["v", "#002B7F", "#FCD116", "#CE1126"], fr: ["v", "#0055A4", "#FFFFFF", "#EF4135"],
     it: ["v", "#009246", "#FFFFFF", "#CE2B37"], de: ["h", "#000000", "#DD0000", "#FFCE00"],
@@ -20,7 +18,11 @@
   function parse(value) {
     var at = value.indexOf(" ");
     var first = at === -1 ? value : value.slice(0, at);
-    if (first[0] === "@") return { flag: first.slice(1), text: at === -1 ? "" : value.slice(at + 1) };
+    if (first[0] === "@") {
+      var rest = { text: at === -1 ? "" : value.slice(at + 1) };
+      rest[FLAGS[first.slice(1)] ? "flag" : "drawing"] = first.slice(1);
+      return rest;
+    }
     if (/[\p{L}\p{N}?.,…]/u.test(first)) return { text: value };
     return { icon: first, text: at === -1 ? "" : value.slice(at + 1) };
   }
@@ -29,40 +31,76 @@
     var colors = FLAGS[code].slice(1);
     var vertical = FLAGS[code][0] === "v";
     var node = el("span", "flag");
-    node.style.background = "linear-gradient(" + (vertical ? "to right" : "to bottom") + "," + colors.map(function (c, i) {
+    node.style.backgroundImage = "linear-gradient(" + (vertical ? "to right" : "to bottom") + "," + colors.map(function (c, i) {
       return c + " " + (100 * i / colors.length) + "% " + (100 * (i + 1) / colors.length) + "%";
     }).join(",") + ")";
     return node;
   }
 
-  // Imaginea mare (emoji, socoteală sau steag) de deasupra întrebării.
+  // Desen de-al nostru, pentru ce nu are emoji („@crisalida”): se poartă ca o iconiță.
+  function drawing(name) {
+    var node = el("span", "ico");
+    node.style.backgroundImage = 'url("assets/img/lume/' + name + '.webp")';
+    return node;
+  }
+
+  // Imaginea mare de deasupra întrebării: emoji, cuvinte, socoteli, „@ro” = steag, „@crisalida” = desen.
+  // „🍎🍎 | 🍎🍎” = grupe despărțite, fiecare în cutia ei; „🎈🎈~🎈” = ultimul a plecat (scădere).
   function picture(value) {
     var node = el("div", "lesson-picture");
-    if (value[0] === "@") node.appendChild(flag(value.slice(1)));
+    if (FLAGS[value.slice(1)]) node.appendChild(flag(value.slice(1)));
     else {
-      node.textContent = value;
-      // lățimea aproximativă, în „em”: imaginile sunt cam de două ori mai late decât literele
-      var width = Array.from(value.replace(/[\uFE0F\u200D]/g, "")).reduce(function (sum, c) {
-        return sum + (c === " " ? 0.3 : c.codePointAt(0) > 0x2000 ? 1.3 : 0.65);
-      }, 0);
-      node.style.setProperty("--em", width.toFixed(2));
+      var groups = value.split(" | ");
+      node.style.setProperty("--em", (groups.reduce(function (sum, text) {
+        if (groups.length < 2) {
+          write(node, text);
+          return sum + width(text);
+        }
+        var box = el("span", "group");
+        var columns = Math.ceil(Array.from(text).length / 2); // două rânduri: se vede dintr-o privire câte sunt
+        box.style.setProperty("--columns", columns);
+        write(box, text);
+        node.appendChild(box);
+        return sum + columns * 1.2 + 0.9;
+      }, 0) + 0.8).toFixed(2));
+      if (groups.length > 1) node.classList.add("is-groups");
     }
     node.setAttribute("aria-hidden", "true"); // ce contează se spune și se scrie în balon
     J.area.appendChild(node);
     return node;
   }
 
+  function write(node, text) {
+    text.split(/(@[a-z]+|~.\uFE0F?)/u).forEach(function (part) {
+      if (part[0] === "@") node.appendChild(drawing(part.slice(1)));
+      else if (part[0] === "~") node.appendChild(el("span", "is-away", part.slice(1)));
+      else node.appendChild(document.createTextNode(part));
+    });
+  }
+
+  // Lățimea aproximativă, în „em”: imaginile sunt cam de două ori mai late decât literele.
+  function width(text) {
+    return Array.from(text.replace(/@[a-z]+/g, "🦋").replace(/[~\uFE0F\u200D]/g, "")).reduce(function (sum, c) {
+      return sum + (c === " " ? 0.3 : c.codePointAt(0) > 0x2000 ? 1.2 : 0.62);
+    }, 0);
+  }
+
   function face(value) {
     var parts = parse(value);
     var node = el("span", "opt");
     if (parts.flag) node.appendChild(flag(parts.flag));
-    if (parts.icon) {
+    if (parts.icon || parts.drawing) {
       var icon = el("span", "opt-icon", parts.icon);
+      if (parts.drawing) icon.appendChild(drawing(parts.drawing));
       icon.setAttribute("aria-hidden", "true");
-      if (/^(.+?)\1+$/u.test(parts.icon)) icon.classList.add("is-many"); // „🍎🍎🍎”: același obiect de mai multe ori
+      var many = /^(.+?)\1+$/u.exec(parts.icon || ""); // „🍎🍎🍎”: același obiect de mai multe ori, pe două rânduri
+      if (many) {
+        icon.classList.add("is-many");
+        icon.style.setProperty("--columns", parts.icon.length / many[1].length > 4 ? 3 : 2);
+      }
       node.appendChild(icon);
     }
-    if (parts.text) node.appendChild(el("span", "opt-text", parts.text));
+    if (parts.text) node.appendChild(el("span", "opt-text" + (parts.text.length < 4 ? " is-short" : ""), parts.text));
     return node;
   }
 
@@ -71,14 +109,16 @@
     var long = texts && list.some(function (o) { return o.length > 3; });
     J.choices(J.shuffle(list).map(function (o) {
       return { node: face(o), right: o === right };
-    }), "answers" + (long ? " answers-long" : texts ? " answers-short" : ""), onRight);
+    }), "answers" + (long ? " answers-long" : texts ? " answers-short" : " answers-pictures"), onRight);
   }
 
   // ---------- pașii unei lecții ----------
 
-  function build(lesson) {
+  // saved: { order, again } ale unei lecții începute, după o reîncărcare a paginii
+  function build(lesson, saved) {
     var steps = [];
-    var again = []; // noțiunile greșite, întrebate încă o dată
+    var again = saved ? saved.again : []; // noțiunile greșite, întrebate încă o dată
+    var order = saved ? saved.order : [[0, 1, 2], [3, 4, 5]].map(J.shuffle); // în ce ordine se pun întrebările
     var items = lesson.words || lesson.facts;
 
     function teach(n) {
@@ -87,8 +127,9 @@
         var id = lesson.id + "-" + (n + 1);
         if (lesson.words) {
           id = "en-" + slug(item.en);
-          J.ask(n ? id : ["en-spune", id], "În engleză, „" + item.ro + "” se spune:");
+          J.ask(["cum-" + slug(item.en), id]); // întâi în română, ca să știe și cine nu citește ce înseamnă
         } else J.ask(id);
+        J.scene(item.scene || lesson.scene);
         var big = picture(item.pic);
         if (lesson.words) {
           var word = button("word", item.en, "Ascultă: " + item.en);
@@ -115,11 +156,12 @@
       return function () {
         var item = items[n];
         var id = lesson.id + "-" + (n + 1);
+        J.scene(lesson.scene);
         if (lesson.words) {
           var sound = "en-" + slug(item.en);
           var others = J.withOthers(item, items, 3);
           if (lesson.age === "7-8") { // citește și alege cuvântul
-            J.ask("en-alege", "Cum se spune în engleză „" + item.ro + "”?");
+            J.ask("cum-" + slug(item.en));
             picture(item.pic);
             options(others.map(function (w) { return w.en; }), item.en, function (count) {
               missed(n, count);
@@ -146,14 +188,15 @@
     Iconite.preload(JSON.stringify(lesson));
 
     var challenge = lesson.sort ? sorting(lesson) : lesson.order ? ordering(lesson) : null;
-    [[0, 1, 2], [3, 4, 5]].forEach(function (group) {
-      group.forEach(function (n) { steps.push(teach(n)); });
-      J.shuffle(group).forEach(function (n) { steps.push(quiz(n)); });
+    order.forEach(function (group) {
+      group.slice().sort().forEach(function (n) { steps.push(teach(n)); });
+      group.forEach(function (n) { steps.push(quiz(n)); });
     });
+    again.forEach(function (n) { steps.push(quiz(n)); });
     if (challenge) steps.push(challenge);
 
-    var activity = { id: lesson.id, title: lesson.title, color: subjectOf(lesson).color, scene: SCENES[lesson.subject], rounds: steps.length,
-      play: function (n) { steps[n](); } };
+    var activity = { id: lesson.id, title: lesson.title, color: subjectOf(lesson).color, scene: lesson.scene, rounds: steps.length,
+      play: function (n) { steps[n](); }, keep: function () { return { order: order, again: again }; } };
     return activity;
   }
 
@@ -193,7 +236,7 @@
         }
         nodes.forEach(function (b) { b.classList.remove("is-hint"); });
         var parts = parse(item);
-        var place = el("span", "", parts.icon || parts.text);
+        var place = el("span", "", parts.icon || parts.text); // în coș intră doar imaginea sau, fără ea, cuvântul
         ghost = ghost || J.lift(current);
         current.classList.add("is-gone");
         current = null; // până ajunge în coș
@@ -304,7 +347,7 @@
         node.appendChild(picture);
         node.appendChild(el("span", "lesson-title", l.title));
         node.appendChild(J.starRow(Iamlio.starsFor("lectie-" + l.id)));
-        node.addEventListener("click", function () { location.hash = l.id; });
+        node.addEventListener("click", function () { J.enter(l.id); });
         list.appendChild(node);
       });
       section.appendChild(list);
@@ -323,7 +366,10 @@
         lines[l.id + "-" + (i + 1)] = f.teach;
         lines[l.id + "-" + (i + 1) + "-q"] = f.ask;
       });
-      (l.words || []).forEach(function (w) { english["en-" + slug(w.en)] = w.en; });
+      (l.words || []).forEach(function (w) {
+        english["en-" + slug(w.en)] = w.en;
+        lines["cum-" + slug(w.en)] = data[0].cum.replace("{ro}", w.ro);
+      });
       if (l.sort || l.order) lines[l.id + "-final"] = (l.sort || l.order).ask;
     });
     var extra = data[0].replici || {};
@@ -334,12 +380,13 @@
 
   J.start({
     greeting: "meniu-invata",
+    other: "Altă lecție",
     load: load,
     drawMenu: drawMenu,
-    find: function (id) {
+    find: function (id, saved) {
       var lesson = lessons.filter(function (l) { return l.id === id; })[0];
       if (!lesson) return null;
-      var activity = build(lesson);
+      var activity = build(lesson, saved);
       activity.starsId = "lectie-" + id;
       return activity;
     }
