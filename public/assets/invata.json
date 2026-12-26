@@ -901,7 +901,7 @@
     "ask": "Ce numere sunt mai mici decât cinci și ce numere sunt mai mari?",
     "groups": [
      {
-      "name": "🐜 Mai mici decât 5",
+      "name": "🐜 Mai mici decât 5",
       "items": [
        "1",
        "3",
@@ -909,7 +909,7 @@
       ]
      },
      {
-      "name": "🐘 Mai mari decât 5",
+      "name": "🐘 Mai mari decât 5",
       "items": [
        "6",
        "8",
