@@ -113,7 +113,18 @@ async function answer(p, screen, how = "bine", keyboard = false) {
   await calm();
   if (screen.faza === "eu") return press("#area .go");
   if (screen.mec === "bate") {
-    const beat = async (n) => { for (let i = 0; i < n; i++) await press(".laba-mare"); };
+    // Timpul merge de `fast` ori mai repede, deci și pauza care înseamnă „am terminat”: bătăile se dau deodată, ca un calculator
+    // încărcat să nu rupă seria în două. Se verifică și că laba chiar primește atingerea, nu e acoperită de altceva.
+    const beat = async (n) => {
+      if (keyboard) { for (let i = 0; i < n; i++) await press(".laba-mare"); return; }
+      await p.waitForSelector(".laba-mare:not(:disabled)");
+      assert.ok(await p.evaluate((times) => {
+        const paw = document.querySelector(".laba-mare"), r = paw.getBoundingClientRect();
+        const free = paw.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+        for (let i = 0; i < times; i++) paw.click();
+        return free;
+      }, n), "laba e acoperită");
+    };
     return beat(how === "gresit" ? screen.corect + 1 : screen.corect);
   }
   if (screen.mec === "alege") {
@@ -183,7 +194,11 @@ async function playAll(p, address, screens, { ritual, how = () => "bine", keyboa
     const screen = screens[i];
     const at = `${id}, ecranul ${i + 1} (${screen.id || screen.mec})`;
     await p.waitForFunction((n) => (JSON.parse(sessionStorage.getItem("iamlio-in-joc") || "{}").round ?? 0) === n && window.liber() &&
-      document.querySelector("#area button:not(:disabled)"), round, { timeout: 15000 }).catch((e) => { throw new Error(`${at}: ${e.message}`); });
+      document.querySelector("#area button:not(:disabled)"), round, { timeout: 15000 }).catch(async (e) => { // starea spune dacă jocul s-a blocat sau doar a ajuns în altă parte
+      const state = await p.evaluate(() => [sessionStorage.getItem("iamlio-in-joc"), Joaca.isLocked(), Joaca.isTalking(), document.querySelector("#area").className,
+        document.querySelector("#ask").textContent, document.querySelectorAll("#area button:not(:disabled)").length]).catch((x) => x.message);
+      throw new Error(`${at}: ${e.message} ${JSON.stringify(state)} ${p.problems}`);
+    });
     if (layout) assert.deepEqual(await layoutProblems(p), [], at);
     const way = screen.faza === "eu" ? "bine" : how(i, screen);
     if (way !== "bine") {
@@ -202,7 +217,7 @@ async function playAll(p, address, screens, { ritual, how = () => "bine", keyboa
   if (ritual) {
     await p.waitForSelector(".e-palma", { timeout: 15000 });
     if (layout) assert.deepEqual(await layoutProblems(p), [], `${id}, ritualul de sfârșit`);
-    await p.click(".e-palma", { force: true });
+    await p.evaluate(() => document.querySelector(".e-palma")?.click()); // palma trece și singură, după o vreme
   }
   await p.waitForSelector(".final-actions", { timeout: 15000 });
   if (layout) assert.deepEqual(await layoutProblems(p), [], `${id}, final`);
@@ -266,7 +281,7 @@ test("silabe: totul se poate face doar de la tastatură", { timeout: 200000 }, a
 
 // Deschide direct ecranul n al unei activități (ca după reîncărcarea paginii).
 async function openAt(p, section, id, round) {
-  await p.goto(`${BASE}/${section}/`);
+  await p.goto(`${BASE}/confidentialitate.html`); // o pagină fără joc: meniul, când se încarcă, uită ecranul început
   await p.evaluate(([id, round]) => sessionStorage.setItem("iamlio-in-joc", JSON.stringify({ id, round, mistakes: 0 })), [id, round]);
   await p.goto("about:blank");
   await open(p, `${section}/#${id}`);
@@ -1085,6 +1100,7 @@ test("reparat, adresa: „Continuă”, „Ieși” dintr-o atingere, „înapoi
     const p = await page(PHONE);
     const atEnd = { id: "silabe-doua", round: CONTENT.pilot.find((l) => l.id === "silabe-doua").ecrane.length + 1, mistakes: 0 };
     await p.goto(`${BASE}/invata/`);
+    await p.waitForSelector("[data-lesson=silabe-doua]");
     await p.evaluate((x) => sessionStorage.setItem("iamlio-in-joc", JSON.stringify(x)), atEnd);
     if (direct) await p.goto(`${BASE}/invata/?lectie=silabe-doua`);
     else await p.click("[data-lesson=silabe-doua]");
@@ -1123,7 +1139,7 @@ test("ascund o silabă: după reușită, Lio o acoperă, bate restul și spune c
       const look = () => { seen.asks.push(document.querySelector("#ask").textContent); seen.prints.push(document.querySelectorAll(".urma").length + "/" + document.querySelectorAll(".maimuta").length); };
       new MutationObserver(look).observe(document.querySelector("#game"), { childList: true, subtree: true });
     });
-    for (let i = 0; i < s.corect; i++) await p.click(".laba-mare");
+    await answer(p, s);
     await p.waitForFunction((n) => JSON.parse(sessionStorage.getItem("iamlio-in-joc")).round > n, round, { timeout: 30000 });
     const seen = await p.evaluate(() => window.seen);
     assert.ok(seen.asks.includes(CONTENT.replici[s.incheiere].text), id);
