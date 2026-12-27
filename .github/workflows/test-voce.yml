@@ -54,7 +54,7 @@ jobs:
       - name: Teste în browser
         run: |
           python scripts/stories.py stage
-          BROWSER=${{ matrix.browser }} node --test --test-name-pattern="$DOAR" tests/e2e/silabe.test.mjs
+          BROWSER=${{ matrix.browser }} node tests/e2e/usi.proba.mjs
         env:
           DOAR: ${{ inputs.doar || '.' }}
 
