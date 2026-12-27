@@ -59,8 +59,12 @@ async function page([width, height], quick = true) {
   return p;
 }
 
+// Browserului de test (WebKit pe Linux) îi cade uneori procesul de rețea; doar atunci adresa se cere încă o dată, ca la silabe.
+const CRASH = /WebKit encountered an internal error/;
+const go = (p, url) => p.goto(url).catch((e) => { if (!CRASH.test(e.message)) throw e; return p.goto(url); });
+
 async function open(p, game, section = "jocuri") {
-  await p.goto(`${BASE}/${section}/#${game}`);
+  await go(p, `${BASE}/${section}/#${game}`);
   await p.waitForSelector("#area:not(.is-new) button"); // la început, atingerile duble nu se iau în seamă
 }
 

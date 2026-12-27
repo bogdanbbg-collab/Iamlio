@@ -338,7 +338,7 @@ body.is-playing { overflow: hidden; }
 .opt-icon { font-size: clamp(2.6rem, min(13vw, 11vh), 5.6rem); line-height: 1.1; }
 .answers .opt-icon { font-size: calc(var(--lat) * .54); }
 .answers .opt-icon:last-child { font-size: calc(var(--lat) * .7); }
-.opt-icon.is-many { display: flex; flex-wrap: wrap; justify-content: center; width: calc(var(--columns, 2) * 1.16em); line-height: 1.16; }
+.opt-icon.is-many { display: flex; flex-wrap: wrap; justify-content: center; width: calc(var(--columns, 2) * 1.16em + .14em); line-height: 1.16; } /* .14em în plus: Firefox rotunjește și altfel ar pune câte una pe rând */
 .opt-icon.is-many .ico { margin: .02em; }
 .answers .opt-icon.is-many { font-size: calc(var(--lat) * .62 / var(--columns, 2)); }
 .opt-text { font-size: clamp(1rem, min(4.2vw, 3.6vh), 1.5rem); font-weight: 700; line-height: 1.15; text-align: center; }
