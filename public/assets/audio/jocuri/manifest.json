@@ -34,26 +34,26 @@
     "litera-pisica.mp3": "7c1e3da5e87d9ccebc63d61a397656bb86bfbf4a",
     "litera-soare.mp3": "ef2dc168843c74e7af0bf70eb3edfdfac54538d0",
     "litera-tren.mp3": "170f654d6053e1a0b081bc4e96ae5259a7a52fa8",
-    "litera-urs.mp3": "5695fd1aac6da0341bc58ce6ca7a7091df7dcbf9",
-    "scrie-urs.mp3": "53eaf06a0d57c144b323b84976f454fe945f55d4",
-    "scrie-mar.mp3": "e6db66540b28765394002a50a61fbe489010ec75",
-    "scrie-tren.mp3": "e6e79daa0e5129b833687a44b789cbd518b7cf3c",
-    "scrie-casa.mp3": "783d5d94fa46b5d6607b742aab014dce9f3c034d",
-    "scrie-luna.mp3": "fbfccdd764551134b87f62ababadc0ab16810376",
-    "scrie-soare.mp3": "a4be65eb7cb5eb7a19d6bce4c491c904434f3197",
-    "scrie-peste.mp3": "98a39efecf93e38f4bb60460695c624f1f986a78",
-    "scrie-sarpe.mp3": "4adf1d6cf422f66ca6fdbd12ce5a122a289d542c",
-    "scrie-floare.mp3": "af3ebcebf22c3f6d3c12eceb1eafc7332ab9326c",
-    "scrie-pisica.mp3": "0cd56cf848faf1f58ae26a26b970c57289964c4d",
-    "scrie-iepure.mp3": "ffc56ac4eb0f32b71f866e32ac19bf713eb320af",
-    "scrie-broasca.mp3": "deac95c63cc1c779014263ece9148a170c97b8b0",
-    "numar-1.mp3": "1f3b58421bfc3b83be3f771816a0699ec398242c",
-    "numar-2.mp3": "e3d3c2002123c4aec7ebe1e0fe50d75ac39ec4a0",
-    "numar-3.mp3": "91978b537c1f85b89f1698b45d44e2c6ade0f860",
-    "numar-4.mp3": "2a13f13354950f70d8ec5bbd6d7aa449d1dfffa7",
-    "numar-5.mp3": "c4b87a0a7a9811673e4f1d196b5aaedcfb829a0c",
-    "numar-6.mp3": "f005f8fd737d1b13c5cedba2c3735a61887f20cf",
-    "numar-7.mp3": "6e5f0ff1997af0549f95f30cb7f70c9eaf774d5b",
+    "litera-urs.mp3": "2745fd33ac3a72e36d0d9b9d0612d6149b2c1d40",
+    "scrie-urs.mp3": "e7e28e2c16e68310f3294246a38528540fd48fd5",
+    "scrie-mar.mp3": "c25f52c411383988030835f1e41be4826ad196a3",
+    "scrie-tren.mp3": "0363af533c8db33cfdd5f5e077adb59e2575d4ef",
+    "scrie-casa.mp3": "79540656db81a360a0016904623d427427401c7e",
+    "scrie-luna.mp3": "5dc03c0b7b2ba36d6c79081ad3b4e1e8a77859e2",
+    "scrie-soare.mp3": "a6cfe26074dded3e464da638f676001610afcf12",
+    "scrie-peste.mp3": "f12edff75335eddc7a27db331d3abb1385b54c06",
+    "scrie-sarpe.mp3": "733bae41a618457dc552946b2e93693922e0e7e5",
+    "scrie-floare.mp3": "c75a66a53e6cb073dd425ebe318ccd39ded7db41",
+    "scrie-pisica.mp3": "f8cf302b88b78a72f7e9df7dd77c1b0eae689789",
+    "scrie-iepure.mp3": "69be77dc39f45231dceb591681cfabd6a97ff37c",
+    "scrie-broasca.mp3": "a3e1985aeb6ecdc20b5a124072f84149e87f2943",
+    "numar-1.mp3": "d7bf049d5df45a73045a1292e0512be03b656ca6",
+    "numar-2.mp3": "ff170828be2003ad66b047b93aa4b173e9313cd1",
+    "numar-3.mp3": "06ab0bf19f00171bd6aa013c571fc6a2b3981268",
+    "numar-4.mp3": "51b0fc2b9f993429f4a84d9d9166fc1dfbdd4975",
+    "numar-5.mp3": "16a1eb5eacccd2d7c2671ef456d422a1e4610f60",
+    "numar-6.mp3": "fee571ec0c08b1d4bf9470aec4210f1d557fc50b",
+    "numar-7.mp3": "bdd32e602422e17ba6389892cbbd800cbfb38ff8",
     "numar-8.mp3": "6b15f19c08084a3af60dc02b81772d98d1e4bc48",
     "numar-9.mp3": "b7382ef01b97b1b5e5525e3e63ece637c4445ed4",
     "numar-10.mp3": "d08364eddfa328dc45df55d23d128bfa7295075a",
@@ -330,13 +330,13 @@
       "litera-urs.mp3": [
         [
           0.6,
-          2.99
+          3.82
         ]
       ],
       "scrie-urs.mp3": [
         [
           0.6,
-          2.53
+          2.71
         ]
       ],
       "scrie-mar.mp3": [
@@ -348,103 +348,103 @@
       "scrie-tren.mp3": [
         [
           0.6,
-          2.79
+          2.61
         ]
       ],
       "scrie-casa.mp3": [
         [
           0.6,
-          2.57
+          2.7
         ]
       ],
       "scrie-luna.mp3": [
         [
           0.6,
-          2.85
+          2.52
         ]
       ],
       "scrie-soare.mp3": [
         [
           0.6,
-          2.74
+          2.6
         ]
       ],
       "scrie-peste.mp3": [
         [
           0.6,
-          2.68
+          2.57
         ]
       ],
       "scrie-sarpe.mp3": [
         [
           0.6,
-          2.85
+          2.62
         ]
       ],
       "scrie-floare.mp3": [
         [
           0.6,
-          2.85
+          2.54
         ]
       ],
       "scrie-pisica.mp3": [
         [
           0.6,
-          2.85
+          2.53
         ]
       ],
       "scrie-iepure.mp3": [
         [
           0.6,
-          2.76
+          2.58
         ]
       ],
       "scrie-broasca.mp3": [
         [
           0.6,
-          3.03
+          2.88
         ]
       ],
       "numar-1.mp3": [
         [
           0.6,
-          1.24
+          1.12
         ]
       ],
       "numar-2.mp3": [
         [
           0.6,
-          1.31
+          1.13
         ]
       ],
       "numar-3.mp3": [
         [
           0.6,
-          1.09
+          0.99
         ]
       ],
       "numar-4.mp3": [
         [
           0.6,
-          1.44
+          1.13
         ]
       ],
       "numar-5.mp3": [
         [
           0.6,
-          1.22
+          1.21
         ]
       ],
       "numar-6.mp3": [
         [
           0.6,
-          1.33
+          1.29
         ]
       ],
       "numar-7.mp3": [
         [
           0.6,
-          1.55
+          1.13
         ]
       ],
       "numar-8.mp3": [
@@ -881,26 +881,26 @@
       "litera-pisica.mp3": "gemini",
       "litera-soare.mp3": "gemini",
       "litera-tren.mp3": "gemini",
-      "litera-urs.mp3": "chirp",
-      "scrie-urs.mp3": "chirp",
-      "scrie-mar.mp3": "chirp",
-      "scrie-tren.mp3": "chirp",
-      "scrie-casa.mp3": "chirp",
-      "scrie-luna.mp3": "chirp",
-      "scrie-soare.mp3": "chirp",
-      "scrie-peste.mp3": "chirp",
-      "scrie-sarpe.mp3": "chirp",
-      "scrie-floare.mp3": "chirp",
-      "scrie-pisica.mp3": "chirp",
-      "scrie-iepure.mp3": "chirp",
-      "scrie-broasca.mp3": "chirp",
-      "numar-1.mp3": "chirp",
-      "numar-2.mp3": "chirp",
-      "numar-3.mp3": "chirp",
-      "numar-4.mp3": "chirp",
-      "numar-5.mp3": "chirp",
-      "numar-6.mp3": "chirp",
-      "numar-7.mp3": "chirp",
+      "litera-urs.mp3": "gemini",
+      "scrie-urs.mp3": "gemini",
+      "scrie-mar.mp3": "gemini",
+      "scrie-tren.mp3": "gemini",
+      "scrie-casa.mp3": "gemini",
+      "scrie-luna.mp3": "gemini",
+      "scrie-soare.mp3": "gemini",
+      "scrie-peste.mp3": "gemini",
+      "scrie-sarpe.mp3": "gemini",
+      "scrie-floare.mp3": "gemini",
+      "scrie-pisica.mp3": "gemini",
+      "scrie-iepure.mp3": "gemini",
+      "scrie-broasca.mp3": "gemini",
+      "numar-1.mp3": "gemini",
+      "numar-2.mp3": "gemini",
+      "numar-3.mp3": "gemini",
+      "numar-4.mp3": "gemini",
+      "numar-5.mp3": "gemini",
+      "numar-6.mp3": "gemini",
+      "numar-7.mp3": "gemini",
       "numar-8.mp3": "chirp",
       "numar-9.mp3": "chirp",
       "numar-10.mp3": "chirp",
