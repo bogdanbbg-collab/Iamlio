@@ -13,20 +13,6 @@
     "incearca-02.mp3": "93d9049b9b9e1737d96f13aa25285512bd729637",
     "incearca-03.mp3": "01a076cd79a9af3184655e6760f3122c6b653b46"
   },
-  "masculin": {
-    "replica-01.mp3": "cd5d367bce049918bdd234614792acfd597f370c",
-    "replica-02.mp3": "1f7214ee1594ebe484b68c04c80041ecee61ebec",
-    "replica-03.mp3": "7264c98027cc42f8f9533d41e57ab85a28dd72e0",
-    "replica-04.mp3": "28dc4e25291c8f0fd62d9f4cba7f2958b9e2de4b",
-    "replica-05.mp3": "b0db804c89fa30c7845deca09c2e5b9f7b4b80e4",
-    "replica-06.mp3": "7fe96415b57cae7721ed89c822a00f8f46a61b83",
-    "bravo-01.mp3": "95d9b8cc85ffcdb568336452812379c3e6c62c6b",
-    "bravo-02.mp3": "5a1a97b4f6fd0089bb67dec2593207638f38852c",
-    "bravo-03.mp3": "bd6788a65462eb5b19c08f97ad393deede9e7265",
-    "incearca-01.mp3": "4b566f5acd9434762ed14dc8d9c1edb7c9dc02b3",
-    "incearca-02.mp3": "ed06b5dda37c4c8dd9e15d51d2336923b28403dd",
-    "incearca-03.mp3": "0417dbb610b35cf129daac9d69f6a589c28db742"
-  },
   "timing": {
     "feminin": {
       "replica-01.mp3": [
@@ -101,80 +87,6 @@
           5.28
         ]
       ]
-    },
-    "masculin": {
-      "replica-01.mp3": [
-        [
-          0.6,
-          5.12
-        ]
-      ],
-      "replica-02.mp3": [
-        [
-          0.6,
-          4.98
-        ]
-      ],
-      "replica-03.mp3": [
-        [
-          0.6,
-          5.17
-        ]
-      ],
-      "replica-04.mp3": [
-        [
-          0.6,
-          5.6
-        ]
-      ],
-      "replica-05.mp3": [
-        [
-          0.6,
-          6.99
-        ]
-      ],
-      "replica-06.mp3": [
-        [
-          0.6,
-          5.23
-        ]
-      ],
-      "bravo-01.mp3": [
-        [
-          0.6,
-          3.21
-        ]
-      ],
-      "bravo-02.mp3": [
-        [
-          0.6,
-          3.98
-        ]
-      ],
-      "bravo-03.mp3": [
-        [
-          0.6,
-          4.17
-        ]
-      ],
-      "incearca-01.mp3": [
-        [
-          0.6,
-          4.88
-        ]
-      ],
-      "incearca-02.mp3": [
-        [
-          0.6,
-          4.72
-        ]
-      ],
-      "incearca-03.mp3": [
-        [
-          0.6,
-          5.94
-        ]
-      ]
     }
   },
   "motor": {
@@ -187,20 +99,6 @@
       "replica-06.mp3": "gemini",
       "bravo-01.mp3": "gemini",
       "bravo-02.mp3": "gemini",
-      "bravo-03.mp3": "chirp",
-      "incearca-01.mp3": "chirp",
-      "incearca-02.mp3": "chirp",
-      "incearca-03.mp3": "chirp"
-    },
-    "masculin": {
-      "replica-01.mp3": "chirp",
-      "replica-02.mp3": "chirp",
-      "replica-03.mp3": "chirp",
-      "replica-04.mp3": "chirp",
-      "replica-05.mp3": "chirp",
-      "replica-06.mp3": "chirp",
-      "bravo-01.mp3": "chirp",
-      "bravo-02.mp3": "chirp",
       "bravo-03.mp3": "chirp",
       "incearca-01.mp3": "chirp",
       "incearca-02.mp3": "chirp",

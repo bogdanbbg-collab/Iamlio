@@ -25,12 +25,16 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-VOICES = {"feminin": "ro-RO-AlinaNeural", "masculin": "ro-RO-EmilNeural"}
+# Vocile în care se face fiecare fișier (folderul din audio/ → vocea edge-tts a povestitorului): Lio are una singură.
+VOICES = {"feminin": "ro-RO-AlinaNeural"}
+RETIRED_VOICES = ("masculin",)  # folderele unei voci la care s-a renunțat: nu se mai fac și se șterg dacă reapar
+# Vocile personajelor din povești, după `voice.type` (un urs are voce groasă și când povestește o femeie).
+CHARACTER_VOICES = {"feminin": "ro-RO-AlinaNeural", "masculin": "ro-RO-EmilNeural"}
 
 # Chirp 3 HD: vocea povestitorului, a lui Lio și vocile din care primesc personajele (după tip și înălțime).
 # Între paranteze, descrierea Google a vocii.
-CHIRP_NARRATOR = {"feminin": "Sulafat", "masculin": "Algieba"}  # caldă / catifelată
-CHIRP_LIO = {"feminin": "Leda", "masculin": "Puck"}  # tinerească / veselă
+CHIRP_NARRATOR = {"feminin": "Sulafat"}  # caldă
+CHIRP_LIO = {"feminin": "Leda"}  # tinerească
 CHIRP_POOLS = {
     "feminin": {
         "inalt": ["Laomedeia", "Zephyr", "Autonoe", "Leda"],  # veselă, luminoasă, luminoasă, tinerească
@@ -44,7 +48,8 @@ CHIRP_POOLS = {
     },
 }
 CHIRP_VOICES = sorted({v for pools in CHIRP_POOLS.values() for pool in pools.values() for v in pool}
-                      | set(CHIRP_NARRATOR.values()) | set(CHIRP_LIO.values()))
+                      | set(CHIRP_NARRATOR.values()) | set(CHIRP_LIO.values())
+                      | {"Algieba"})  # catifelată: doar la cerere, prin voice.chirp
 CHIRP_HIGH, CHIRP_LOW = 10, -8  # de la ce înălțime (pitch) un personaj primește o voce „înaltă” sau „gravă”
 CHIRP_RATE = 0.92  # puțin mai rar decât normal: ascultă copii mici
 CHIRP_URL = "https://texttospeech.googleapis.com/v1/text:synthesize"
@@ -248,7 +253,7 @@ def chirp_cast(voice_key, characters):
             cast[name] = profile["chirp"]
             used.add(profile["chirp"])
             continue
-        gender = profile.get("type") if profile.get("type") in VOICES else voice_key
+        gender = profile.get("type") if profile.get("type") in CHARACTER_VOICES else voice_key
         pitch = int(profile.get("pitch", 0) or 0)
         height = "inalt" if pitch >= CHIRP_HIGH else "grav" if pitch <= CHIRP_LOW else "normal"
         pools = CHIRP_POOLS[gender]
@@ -260,7 +265,7 @@ def chirp_cast(voice_key, characters):
 
 
 def segment_params(segment, voice_key, characters, engine="edge"):
-    """Vocea finală a unei bucăți: vocea aleasă + tonul + profilul personajului care vorbește."""
+    """Vocea finală a unei bucăți: vocea povestitorului + tonul + profilul personajului care vorbește."""
     rate, pitch, volume = MOODS.get(segment.mood, MOODS[NARRATOR_MOOD])
     profile = next((c.get("voice") or {} for c in characters if c.get("name") == segment.speaker), {})
     if engine == "chirp":
@@ -271,8 +276,8 @@ def segment_params(segment, voice_key, characters, engine="edge"):
         return Params(voice or CHIRP_NARRATOR[voice_key], clamp(rate, LIMITS["rate"]), 0,
                       clamp(volume, LIMITS["volume"]), "chirp")
     voice = VOICES[voice_key]
-    if profile.get("type") in VOICES:
-        voice = VOICES[profile["type"]]
+    if profile.get("type") in CHARACTER_VOICES:
+        voice = CHARACTER_VOICES[profile["type"]]
     rate += int(profile.get("rate", 0))
     pitch += int(profile.get("pitch", 0))
     return Params(voice, clamp(rate, LIMITS["rate"]), clamp(pitch, LIMITS["pitch"]), clamp(volume, LIMITS["volume"]))

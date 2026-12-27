@@ -926,7 +926,7 @@
   audio.addEventListener("ended", function () { talking(false); clearSpoken(); });
 
   // Locul în care a fost oprită vocea (pagina, fișierul, secunda): la „continuă”, Lio nu o ia de la capăt.
-  // Se uită când se schimbă pagina sau vocea.
+  // Se uită când se schimbă pagina.
   var held = null;
   function holdAudio() {
     var place = reading && timedUrl && !audio.error
@@ -950,7 +950,7 @@
   }
 
   function speak(text, token) {
-    var started = Iamlio.speakWithBrowser(text, Iamlio.getVoice(), {
+    var started = Iamlio.speakWithBrowser(text, {
       speed: speed,
       onstart: function () { if (token === playToken) talking(true); },
       onend: function () {
@@ -1340,9 +1340,9 @@
       quizAudio.playbackRate = speed;
       quizAudio.volume = bedtime ? BEDTIME_VOLUME : 1;
       quizAudio.onended = done || null;
-      quizAudio.play().catch(function () { Iamlio.speakWithBrowser(text, Iamlio.getVoice(), { speed: speed, onend: done }); });
+      quizAudio.play().catch(function () { Iamlio.speakWithBrowser(text, { speed: speed, onend: done }); });
     } else {
-      Iamlio.speakWithBrowser(text, Iamlio.getVoice(), { speed: speed, onend: done });
+      Iamlio.speakWithBrowser(text, { speed: speed, onend: done });
     }
   }
 
@@ -1490,11 +1490,6 @@
     var cover = book.querySelector(".cover-reads");
     if (cover) cover.textContent = label;
   }
-
-  Iamlio.bindVoiceSwitch(document.querySelector("#settings .voice-switch"), function () {
-    // alt glas: pagina se citește de la început, la închiderea setărilor
-    if (held) { held.url = ""; held.time = 0; }
-  });
 
   if (!/^[a-z0-9-]+$/.test(storyId)) {
     showError("Nu am găsit povestea aceasta.");

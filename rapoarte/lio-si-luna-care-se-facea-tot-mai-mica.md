@@ -14,4 +14,4 @@ Poveste: `public/stories/lio-si-luna-care-se-facea-tot-mai-mica/story.json`
 
 ## Ce faci mai departe
 
-Nimic: povestea este pe site, cu vocea feminină și masculină generate automat.
+Nimic: povestea este pe site, cu vocea generată automat.

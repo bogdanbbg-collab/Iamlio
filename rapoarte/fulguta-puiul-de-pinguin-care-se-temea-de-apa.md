@@ -12,4 +12,4 @@ Poveste: `public/stories/fulguta-puiul-de-pinguin-care-se-temea-de-apa/story.jso
 
 ## Ce faci mai departe
 
-Nimic: povestea este pe site, cu vocea feminină și masculină generate automat.
+Nimic: povestea este pe site, cu vocea generată automat.

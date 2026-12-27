@@ -220,29 +220,6 @@ body.home {
 .bubble h1 { margin: 0 0 4px; font-size: clamp(1.35rem, 3.6vw, 2.2rem); line-height: 1.1; color: var(--orange); }
 .bubble p { margin: 0; font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.35; }
 
-.voice-switch {
-  display: inline-flex;
-  padding: 4px;
-  gap: 4px;
-  border-radius: 999px;
-  background: #FFF1DD;
-}
-.voice-switch button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 40px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--orange-dark);
-  font: 600 1rem/1 var(--font);
-  cursor: pointer;
-  transition: background .2s ease, color .2s ease;
-}
-.voice-switch button[aria-pressed="true"] { background: var(--orange); color: #fff; }
-
 .library {
   max-width: 1100px;
   margin: 0 auto;
@@ -1123,6 +1100,7 @@ body.reader {
 @media (orientation: landscape) and (max-height: 520px) {
   .settings-panel { width: min(100% - 24px, 760px); display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
   .settings-head, .setting-actions { grid-column: 1 / -1; }
+  .setting-viteza { grid-row: 2 / span 2; justify-content: center; } /* în stânga, lângă cele două comutatoare */
 }
 /* Pe ecrane scunde, indicația lungă de pe iPhone se strânge, ca setările să încapă fără derulare. */
 @media (max-height: 600px) {
@@ -1163,7 +1141,7 @@ body.reader {
 .setting-toggle input:checked::after { transform: translateX(22px); }
 .setting-toggle input:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
 
-.settings .voice-switch, .speed-switch {
+.speed-switch {
   display: inline-flex;
   flex-wrap: wrap;
   align-self: flex-start;

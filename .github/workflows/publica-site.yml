@@ -263,7 +263,7 @@ jobs:
           USD_LEI: ${{ vars.USD_LEI }}
         run: python scripts/stories.py prepare
 
-      - name: Generează vocea feminină și masculină (Gemini povestitor, Chirp 3 HD, rezervă edge-tts)
+      - name: Generează vocea lui Lio (Gemini povestitor, Chirp 3 HD, rezervă edge-tts)
         if: env.NORMAL == 'true'
         env:
           # Google Cloud Text-to-Speech (Chirp 3 HD): 1.000.000 de caractere gratuite pe lună; limita de aici e mai mică
@@ -275,7 +275,7 @@ jobs:
           GEMINI_TTS_MODEL: ${{ vars.GEMINI_TTS_MODEL }}
         run: python scripts/stories.py audio
 
-      - name: Verifică fișierele audio (decodare completă, ambele voci, toate paginile)
+      - name: Verifică fișierele audio (decodare completă, toate paginile)
         if: env.NORMAL == 'true'
         run: python scripts/stories.py verify-audio
 

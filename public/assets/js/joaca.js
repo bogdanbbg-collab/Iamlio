@@ -164,7 +164,7 @@ window.Joaca = (function () {
       giveUpAfter(14000);
       var spoken = lines[id] && "speechSynthesis" in window &&
         speechSynthesis.getVoices().some(function (v) { return /^ro/i.test(v.lang); }) &&
-        Iamlio.speakWithBrowser(lines[id], voice, { onstart: function () { if (mine === speech) talking(true); }, onend: finish });
+        Iamlio.speakWithBrowser(lines[id], { onstart: function () { if (mine === speech) talking(true); }, onend: finish });
       if (!spoken) setTimeout(finish, 900);
       return;
     }
@@ -824,7 +824,6 @@ window.Joaca = (function () {
     $("game-lio").appendChild(image("lio-arata"));
     if ($("sunete")) Efecte.soundButton($("sunete"));
     greet(options.greeting);
-    Iamlio.bindVoiceSwitch($("voice-switch"), function () { say(options.greeting); });
     window.addEventListener("hashchange", route);
     markAge();
     Promise.all([ready, options.load]).then(route);

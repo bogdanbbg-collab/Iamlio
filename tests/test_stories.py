@@ -1265,13 +1265,42 @@ class VoiceTests(unittest.TestCase):
     def test_character_profile_changes_voice(self):
         characters = [{"name": "Steluța", "voice": {"type": "feminin", "pitch": 22, "rate": 2}}]
         segment = voce.Segment("— Bună!", "trist", "Steluța")
-        params = voce.segment_params(segment, "masculin", characters)
+        params = voce.segment_params(segment, "feminin", characters)
         self.assertEqual(params.voice, "ro-RO-AlinaNeural")
         self.assertEqual((params.rate, params.pitch, params.volume), (-16, 14, -10))
 
-    def test_narrator_follows_listener_choice(self):
-        params = voce.segment_params(voce.Segment("Era odată."), "masculin", [])
-        self.assertEqual(params.voice, "ro-RO-EmilNeural")
+    def test_only_the_feminine_narrator_but_characters_keep_their_voices(self):
+        self.assertEqual([list(d) for d in (voce.VOICES, voce.CHIRP_NARRATOR, voce.CHIRP_LIO, stories.ENGLISH_VOICES)],
+                         [["feminin"]] * 4)
+        bear = [{"name": "Ursul", "voice": {"type": "masculin", "pitch": -14}}]
+        self.assertEqual(stories.validate_voice_profile("Ursul", bear[0]["voice"]), [])
+        narrator, line = voce.Segment("Era odată."), voce.Segment("— Mor!", "vesel", "Ursul")
+        self.assertEqual(voce.segment_params(narrator, "feminin", bear).voice, "ro-RO-AlinaNeural")
+        self.assertEqual(voce.segment_params(line, "feminin", bear).voice, "ro-RO-EmilNeural")
+        self.assertEqual(voce.segment_params(narrator, "feminin", bear, "chirp").voice, "Sulafat")
+        self.assertEqual(voce.segment_params(line, "feminin", bear, "chirp").voice, "Algenib")
+
+    def test_fingerprints_are_the_ones_from_before_so_nothing_is_made_again(self):
+        """Amprentele calculate când existau două voci: dacă se schimbă, s-ar regenera toate fișierele de pe site."""
+        bear = [{"name": "Ursul", "voice": {"type": "masculin", "pitch": -14}}, stories.LIO_PROFILE]
+        lines = [voce.Segment("Era odată."), voce.Segment("— Mor!", "vesel", "Ursul"), voce.Segment("— Bună!", "vesel", "Lio")]
+        sha = lambda text: hashlib.sha1(text.encode()).hexdigest()  # noqa: E731
+        self.assertEqual([sha(voce.fingerprint(lines, "feminin", bear, "edge")), sha(voce.fingerprint(lines, "feminin", bear, "chirp")),
+                          sha(voce.gemini_voice(lines, "feminin") + voce.gemini_prompt(lines, bear, "")),
+                          stories.loturi.digest(lines[2:], "feminin")], [
+                         "cf389cc93e4c8e0b9b0f193f7a3853530b3d8bb0", "fda7e681e360b7c532af40738cb47a87adb7830f",
+                         "9e9c78c649941fcd1f3d921af9291d49007440a2", "fef0dbcf2890a13bf34bc706bef8452bcd7a590f"])
+
+    def test_retired_voice_is_never_published(self):
+        """Nici dacă folderul reapare în repository (de ex. dintr-o publicare pornită înainte de renunțarea la voce)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            audio = [root / "assets/audio", root / "assets/audio/jocuri", root / "stories/x/audio"]
+            for folder in audio:
+                for key in ("feminin", "masculin"):
+                    (folder / key).mkdir(parents=True)
+            with mock.patch.multiple(stories, LIO_AUDIO_DIR=audio[0], STORIES_DIR=root / "stories"):
+                self.assertEqual([stories.staging_ignore(f, ["feminin", "masculin"]) for f in audio], [["masculin"]] * 3)
 
     def test_limits_are_applied(self):
         characters = [{"name": "X", "voice": {"pitch": 40, "rate": 30}}]
@@ -1333,10 +1362,10 @@ class VoiceTests(unittest.TestCase):
 
     def test_chirp_params_use_cast_and_narrator(self):
         characters = [{"name": "Cucu", "voice": {"type": "masculin", "pitch": 24, "rate": 8}}]
-        narrator = voce.segment_params(voce.Segment("Era odată."), "masculin", characters, "chirp")
-        self.assertEqual((narrator.voice, narrator.engine), (voce.CHIRP_NARRATOR["masculin"], "chirp"))
-        cucu = voce.segment_params(voce.Segment("— Cucu!", "vesel", "Cucu"), "masculin", characters, "chirp")
-        self.assertEqual(cucu.voice, voce.chirp_cast("masculin", characters)["Cucu"])
+        narrator = voce.segment_params(voce.Segment("Era odată."), "feminin", characters, "chirp")
+        self.assertEqual((narrator.voice, narrator.engine), (voce.CHIRP_NARRATOR["feminin"], "chirp"))
+        cucu = voce.segment_params(voce.Segment("— Cucu!", "vesel", "Cucu"), "feminin", characters, "chirp")
+        self.assertEqual(cucu.voice, voce.chirp_cast("feminin", characters)["Cucu"])
         self.assertEqual(cucu.rate, 5)  # (2 vesel + 8 personaj) / 2
         self.assertNotEqual(voce.fingerprint([voce.Segment("Bună.")], "feminin", [], "chirp"),
                             voce.fingerprint([voce.Segment("Bună.")], "feminin", []))
@@ -1378,13 +1407,19 @@ class VoiceTests(unittest.TestCase):
         items = [("pagina-01.mp3", [voce.Segment("Era odată.")])]
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(voce, "render", fake_edge):
             audio_dir = Path(tmp) / "audio"
+            (audio_dir / "masculin").mkdir(parents=True)  # rămas dintr-o publicare pornită înainte de renunțarea la voce
+            (audio_dir / "masculin" / "pagina-01.mp3").write_bytes(b"vechi")
+            (audio_dir / "manifest.json").write_text(json.dumps({"masculin": {"pagina-01.mp3": "x"}, "timing": {"masculin": {}}}))
             with mock.patch.object(stories, "ROOT", Path(tmp)):
                 asyncio.run(stories.generate_audio_set(audio_dir, items, [], BrokenChirp()))
             manifest = json.loads((audio_dir / "manifest.json").read_text())
             edge = hashlib.sha1(voce.fingerprint(items[0][1], "feminin", [], "edge").encode()).hexdigest()
             # s-a generat cu edge-tts, iar amprenta spune asta (ca la publicarea următoare să se încerce Chirp din nou)
             self.assertEqual(manifest["feminin"]["pagina-01.mp3"], edge)
-            self.assertTrue((audio_dir / "masculin" / "pagina-01.mp3").exists())
+            # o singură voce: nimic pentru cea veche, iar ce mai rămăsese din ea dispare
+            self.assertEqual(sorted(p.name for p in audio_dir.iterdir()), ["feminin", "manifest.json"])
+            self.assertEqual([list(manifest), list(manifest["timing"]), list(manifest["motor"])],
+                             [["feminin", "timing", "motor"], ["feminin"], ["feminin"]])
 
     @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "ffmpeg lipsește")
     def test_gemini_storyteller_within_daily_quota_then_previous_voice_stays(self):
@@ -1418,10 +1453,9 @@ class VoiceTests(unittest.TestCase):
             gemini = FakeGemini()
             asyncio.run(stories.generate_audio_set(audio_dir, items, [], None, gemini, ("feminin",)))
             manifest = json.loads((audio_dir / "manifest.json").read_text())
-            # o singură cerere pe zi: prima pagină a vocii feminine; restul rămân cum erau
+            # o singură cerere pe zi: prima pagină; restul rămân cum erau
             self.assertEqual(gemini.calls, [("feminin", "pagina-01.mp3")])
             self.assertEqual(manifest["motor"]["feminin"], {"pagina-01.mp3": "gemini", "pagina-02.mp3": "edge"})
-            self.assertEqual(manifest["motor"]["masculin"]["pagina-01.mp3"], "edge")
             # a doua zi: pagina deja făcută cu Gemini nu se mai cere din nou
             gemini = FakeGemini()
             asyncio.run(stories.generate_audio_set(audio_dir, items, [], None, gemini, ("feminin",)))
@@ -1456,12 +1490,12 @@ class VoiceTests(unittest.TestCase):
         self.assertTrue(prompt.endswith("#### TRANSCRIPT\nLio a râs. — Bună!"))
         self.assertIn("Cucu: a wooden cuckoo", prompt)
         self.assertEqual(voce.gemini_voice(segments, "feminin"), voce.CHIRP_NARRATOR["feminin"])
-        self.assertEqual(voce.gemini_voice(segments[1:], "masculin"), voce.CHIRP_LIO["masculin"])
+        self.assertEqual(voce.gemini_voice(segments[1:], "feminin"), voce.CHIRP_LIO["feminin"])
         timings = voce.proportional_timings(segments, 0.6, 3.0)
         self.assertEqual(timings[0][0], 0.6)
         self.assertAlmostEqual(timings[-1][1], 3.6, places=1)
 
-    def test_demo_story_has_both_voices_for_every_page(self):
+    def test_demo_story_has_a_voice_file_for_every_page(self):
         names = [name for name, _ in stories.narration_items(demo_data())]
         pages = len(demo_data()["pages"])
         self.assertEqual(names[0], "coperta.mp3")
@@ -1528,7 +1562,7 @@ class VoiceTests(unittest.TestCase):
 
         segments = [voce.Segment("Patru!")]
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(voce, "synthesize", edge):
-            timings = asyncio.run(voce.render(segments, "masculin", [], Path(tmp) / "a.mp3", synth=silent_chirp, engine="chirp"))
+            timings = asyncio.run(voce.render(segments, "feminin", [], Path(tmp) / "a.mp3", synth=silent_chirp, engine="chirp"))
         self.assertEqual(asked, ["Patru!", "Patru.", "edge"])
         self.assertEqual(voce.empty_lines(segments, timings), [])
         self.assertEqual(voce.empty_lines(segments, [[0.6, 0.62]]), ["Patru!"])

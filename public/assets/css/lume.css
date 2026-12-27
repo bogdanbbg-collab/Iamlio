@@ -410,9 +410,8 @@ body.joaca:not(.acasa), body.biblioteca {
   .tile:hover, .lesson:hover { transform: translateY(-6px) scale(1.015); }
   .tile:hover .tile-icon, .lesson:hover .lesson-icon { animation: salt .75s; }
 }
-.menu-voice, .joaca .site-footer, .biblioteca .site-footer { width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; padding: 6px 18px; border-radius: 26px; background: rgba(255, 255, 255, .85); }
+.joaca .site-footer, .biblioteca .site-footer { width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; padding: 6px 18px; border-radius: 26px; background: rgba(255, 255, 255, .85); }
 .joaca:not(.acasa) .site-footer { margin-top: 18px; }
-.menu-voice .voice-switch button { min-height: 44px; }
 .acasa .site-footer { background: none; }
 
 @media (min-width: 700px) {
@@ -543,6 +542,5 @@ body.ratacit { min-height: 100vh; background: url("../img/lume/pajiste-scena.web
   .tile-icon { font-size: 4rem; }
   .tile-title { font-size: 1.25rem; }
   .tile .stars { font-size: 1.2rem; }
-  .menu-voice { width: 100%; }
   .ask::before { left: 50%; top: -11px; margin: 0 0 0 -10px; border: 10px solid transparent; border-bottom: 12px solid #fff; border-top: 0; }
 }

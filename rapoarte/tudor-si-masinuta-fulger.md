@@ -15,4 +15,4 @@ Poveste: `public/stories/tudor-si-masinuta-fulger/story.json`
 
 ## Ce faci mai departe
 
-Nimic: povestea este pe site, cu vocea feminină și masculină generate automat.
+Nimic: povestea este pe site, cu vocea generată automat.

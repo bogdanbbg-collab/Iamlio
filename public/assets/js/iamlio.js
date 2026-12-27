@@ -2,9 +2,6 @@
 window.Iamlio = (function () {
   "use strict";
 
-  var VOICE_KEY = "iamlio-voce";
-  var VOICES = ["feminin", "masculin"];
-
   // Amprentele imaginilor, completate la publicare (scripts/stories.py): o imagine înlocuită se descarcă din nou.
   var IMAGE_VERSIONS = {};
 
@@ -28,35 +25,11 @@ window.Iamlio = (function () {
     } catch (e) { /* stocarea poate lipsi; nu e esențială */ }
   }
 
-  function getVoice() {
-    var voice = readSetting(VOICE_KEY, "feminin");
-    return VOICES.indexOf(voice) === -1 ? "feminin" : voice;
-  }
+  // Lio are o singură voce: numele ei e folderul din audio/ și cheia din manifest.json.
+  function getVoice() { return "feminin"; }
 
-  function setVoice(voice) {
-    writeSetting(VOICE_KEY, voice);
-  }
-
-  // Leagă butoanele [data-voice] dintr-un container de vocea salvată.
-  function bindVoiceSwitch(container, onChange) {
-    var buttons = container.querySelectorAll("[data-voice]");
-    function sync() {
-      var current = getVoice();
-      Array.prototype.forEach.call(buttons, function (btn) {
-        btn.setAttribute("aria-pressed", btn.getAttribute("data-voice") === current ? "true" : "false");
-      });
-    }
-    Array.prototype.forEach.call(buttons, function (btn) {
-      btn.addEventListener("click", function () {
-        var voice = btn.getAttribute("data-voice");
-        if (voice === getVoice()) return;
-        setVoice(voice);
-        sync();
-        if (onChange) onChange(voice);
-      });
-    });
-    sync();
-  }
+  // Cine alesese altă voce, când se putea alege, o aude pe aceasta; preferința veche nu mai folosește la nimic.
+  try { localStorage.removeItem("iamlio-voce"); } catch (e) { /* fără stocare nu e nimic de șters */ }
 
   // Inserează un SVG ca element (nu <img>), ca să poată fi animat din CSS.
   function inlineSvg(container, src) {
@@ -136,12 +109,11 @@ window.Iamlio = (function () {
       .catch(function () { return null; });
   }
 
-  // Alege o voce românească din browser, potrivită cu genul cerut (rezervă când lipsește mp3-ul).
-  function browserVoice(gender) {
+  // Alege o voce românească din browser, feminină dacă există (rezervă când lipsește mp3-ul).
+  function browserVoice() {
     if (!("speechSynthesis" in window)) return null;
     var voices = speechSynthesis.getVoices().filter(function (v) { return /^ro/i.test(v.lang); });
-    var pattern = gender === "masculin" ? /emil|andrei|male|bărbat/i : /alina|ioana|female|femeie/i;
-    return voices.filter(function (v) { return pattern.test(v.name); })[0] || voices[0] || null;
+    return voices.filter(function (v) { return /alina|ioana|female|femeie/i.test(v.name); })[0] || voices[0] || null;
   }
 
   if ("speechSynthesis" in window) {
@@ -149,14 +121,14 @@ window.Iamlio = (function () {
     speechSynthesis.addEventListener("voiceschanged", function () { speechSynthesis.getVoices(); });
   }
 
-  function speakWithBrowser(text, gender, handlers) {
+  function speakWithBrowser(text, handlers) {
     if (!("speechSynthesis" in window)) return false;
     var utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "ro-RO";
-    var voice = browserVoice(gender);
+    var voice = browserVoice();
     if (voice) utterance.voice = voice;
     utterance.rate = 0.9 * (handlers.speed || 1);
-    utterance.pitch = gender === "masculin" ? 0.9 : 1.1;
+    utterance.pitch = 1.1;
     utterance.onstart = handlers.onstart || null;
     utterance.onend = handlers.onend || null;
     utterance.onerror = handlers.onend || null;
@@ -301,7 +273,6 @@ window.Iamlio = (function () {
     readSetting: readSetting,
     writeSetting: writeSetting,
     getVoice: getVoice,
-    bindVoiceSwitch: bindVoiceSwitch,
     inlineSvg: inlineSvg,
     readsLabel: readsLabel,
     fetchCounts: fetchCounts,

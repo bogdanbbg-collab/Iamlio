@@ -207,8 +207,8 @@ Câmpul `illustrationStyle` din `story.json` conține primele 4 rânduri (stilul
 
 ## 7. Vocea și regia de voce
 
-Vocea se generează **automat** de GitHub Actions, după push, în **două variante**: **feminină** (naratoarea
-Sulafat) și **masculină** (naratorul Algieba). Cel care citește alege din site.
+Vocea se generează **automat** de GitHub Actions, după push. Lio are **o singură voce, feminină**
+(naratoarea Sulafat); personajele pot avea voci proprii, și masculine.
 - Imediat: vocile naturale Google **Chirp 3 HD**, unde Lio și fiecare personaj primesc automat o **voce proprie**;
 - apoi, treptat (câteva pagini pe zi, cât permite cota gratuită, după replicile din jocuri și lecții): **Gemini TTS, „povestitorul”**, care citește
   toată pagina dintr-o dată, cu emoție, râs, suspans și voci pentru personaje. Pentru el contează mult ca
@@ -257,12 +257,12 @@ Fiecare personaj care vorbește poate avea un profil de voce, ca să se deosebea
 { "name": "Steluța", "description": "...", "voice": { "type": "feminin", "pitch": 22, "rate": 2 } }
 ```
 
-- `type`: `feminin` sau `masculin` — vocea fixă a personajului; lipsă = vocea aleasă de cel care ascultă;
+- `type`: `feminin` sau `masculin` — vocea fixă a personajului; lipsă = feminin;
 - `pitch`: înălțimea, între −30 și +40 (pozitiv = mai subțire: copii, animale mici; negativ = mai gros: urși, uriași);
   cu Chirp, `pitch` alege tipul vocii: de la +10 în sus o voce tânără și vioaie, de la −8 în jos una gravă, matură;
 - `rate`: viteza, între −30 și +30 (negativ = mai rar: bunici, bufnițe înțelepte; pozitiv = mai repede: veverițe);
 - `chirp`: (opțional, rar) numele exact al unei voci Chirp 3 HD, dacă vrei una anume (de ex. `"Charon"`); lipsă =
-  aleasă automat. Vocile ocupate: Sulafat și Algieba (povestitorul), Leda și Puck (Lio).
+  aleasă automat. Vocile ocupate: Sulafat (povestitoarea) și Leda (Lio).
 
 Lio are deja profilul lui (`"pitch": 12, "rate": 3`) — folosește-l la fel când Lio vorbește.
 
@@ -284,7 +284,7 @@ public/stories/<id>/
 │   ├── pagina-01.png
 │   ├── pagina-02.png
 │   └── …
-└── audio/              ← generat AUTOMAT (feminin/ și masculin/)
+└── audio/              ← generat AUTOMAT (în feminin/)
 ```
 
 - **Titlul (`title`) e obligatoriu:** scurt (2–7 cuvinte), cald, ușor de spus, de preferat cu numele eroului
@@ -446,7 +446,7 @@ lipsă (din textul paginii); imaginile numite altfel (`1.png`, `cover.jpg` → `
 „a suspinat”, „a strigat”, „a șoptit”, din „!”, „?”, „…”); profilurile de voce pentru personajele care vorbesc;
 animația paginii lipsă (camera alternată, efectul ghicit din scenă).
 
-Ce generează singur: **vocea** (feminină și masculină) și, **dacă proprietarul a activat generatorul de imagini**
+Ce generează singur: **vocea** și, **dacă proprietarul a activat generatorul de imagini**
 (secretul `OPENAI_API_KEY`), **imaginile care lipsesc** — coperta întâi, apoi paginile pornind de la copertă,
 ca personajele să arate la fel.
 
@@ -508,7 +508,7 @@ Când primești „fă o poveste despre X”:
 10. **Verifică:** `python3 scripts/stories.py validate` (dacă poți rula comenzi) — trebuie să apară `[OK]`.
 11. **Commit și push** pe branch-ul principal (`master`) sau deschide un pull request. GitHub Actions face restul:
      teste → repară automat → generează imaginile lipsă (dacă e activat) → optimizează imaginile → verifică →
-     scrie raportul → generează vocea feminină și masculină → actualizează biblioteca → urcă site-ul prin FTPS →
+     scrie raportul → generează vocea → actualizează biblioteca → urcă site-ul prin FTPS →
      verifică site-ul live.
 12. **Citește raportul** `rapoarte/<id>.md` după 3–5 minute (preia întâi ultima versiune din repository:
      robotul poate fi reparat automat `story.json` și a mutat imaginile). Dacă scrie **NEPUBLICATĂ**, corectează

@@ -395,7 +395,7 @@
       audio.src = "assets/audio/" + voice + "/" + file + "?v=" + String(manifest[voice][file]).slice(0, 10);
       audio.play().catch(function () { talking(false); });
     } else {
-      Iamlio.speakWithBrowser(text, voice, {
+      Iamlio.speakWithBrowser(text, {
         onstart: function () { talking(true); },
         onend: function () { talking(false); }
       });

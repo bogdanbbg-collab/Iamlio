@@ -6,8 +6,8 @@ Site cu povești ilustrate pentru copii de 3–7 ani, în limba română. Pagini
 ## Ce poate face cititorul
 
 - pagini care se întorc ca într-o carte (swipe, atingere, săgeți, tastatură);
-- Lio citește cu voce feminină sau masculină, iar **replica citită se evidențiază sincron** cu vocea;
-- **Setări de citire** (butonul din dreapta sus): vocea, **viteza** (0,8×–1,1×), Lio dă singur paginile,
+- Lio citește cu voce caldă, feminină, iar **replica citită se evidențiază sincron** cu vocea;
+- **Setări de citire** (butonul din dreapta sus): **viteza** (0,8×–1,1×), Lio dă singur paginile,
   **mod de culcare** (culori calme, imagini mai puțin luminoase, voce mai încetă) și **ecran complet**
   (pe iPhone/iPad: Partajează → „Adaugă pe ecranul principal”, iar site-ul se deschide ca o aplicație);
 - **reluarea poveștii**: coperta propune „Continuă” de la pagina la care a rămas copilul;
@@ -64,10 +64,9 @@ imaginile și le salvează în `public/stories/<id>/`. După push, GitHub Action
 4. generează vocea în română: întâi **Google Chirp 3 HD**, apoi, treptat, **Gemini TTS „povestitorul”** (cu emoție;
    secretul `GEMINI_API_KEY`, cota gratuită de ~10 cereri pe zi, variabila `GEMINI_TTS_DAILY`; workflow-ul zilnic
    reia după reînnoirea cotei: întâi jocurile și lecțiile, câte ~20 de replici într-o cerere, verificate cu Gemini
-   Transcribe — `scripts/loturi.py` —, apoi poveștile noi și vocea feminină). Chirp 3 HD (secretul `GOOGLE_TTS_API_KEY`; 1.000.000 de caractere
+   Transcribe — `scripts/loturi.py` —, apoi poveștile, cele mai noi întâi). Chirp 3 HD (secretul `GOOGLE_TTS_API_KEY`; 1.000.000 de caractere
    gratuite pe lună, limită proprie de 800.000 în variabila `MAX_TTS_CHARS_MONTH`, consumul în
-   `rapoarte/buget-voce.md`), **în două variante**: naratoare Sulafat și narator Algieba; Lio și fiecare personaj
-   au voce proprie. Fără cheie, peste limită sau dacă Google nu răspunde, se folosește `edge-tts` (gratuit),
+   `rapoarte/buget-voce.md`): naratoarea e Sulafat, iar Lio și fiecare personaj au voce proprie. Fără cheie, peste limită sau dacă Google nu răspunde, se folosește `edge-tts` (gratuit),
    iar la publicarea următoare se încearcă din nou Chirp. Cu **regie de voce** (ton pe fiecare replică, pauze);
    reîncearcă automat la erori de rețea și verifică apoi că există toate fișierele (`scripts/test_voce.py` și
    workflow-ul „Test voce” fac mostre pentru alegerea vocilor);
@@ -153,8 +152,8 @@ ești autentificat, nu se numără. Sesiunea durează 12 ore; după 10 parole gr
 
 ## Monitorizare
 
-Workflow-ul **Monitorizare site** verifică site-ul live în fiecare oră (pagina, biblioteca, o poveste, ambele
-voci, contorul, previzualizarea protejată și protecția datelor; fiecare adresă cu codul HTTP, tipul și conținutul ei). Dacă ceva nu merge, deschide un issue în GitHub (primești email); când site-ul
+Workflow-ul **Monitorizare site** verifică site-ul live în fiecare oră (pagina, biblioteca, o poveste, vocea
+ei, contorul, previzualizarea protejată și protecția datelor; fiecare adresă cu codul HTTP, tipul și conținutul ei). Dacă ceva nu merge, deschide un issue în GitHub (primești email); când site-ul
 își revine, issue-ul se închide singur.
 
 ## Protecția branch-ului `master`

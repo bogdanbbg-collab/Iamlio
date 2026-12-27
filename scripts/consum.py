@@ -86,7 +86,7 @@ def gemini_voice(reports, stories_dir, now):
     return resource("gemini-voce", "Voci Gemini, povestitorul (azi)", used, limit, "cereri", reset,
                     f"{done} din {total} fișiere audio au deja vocea Gemini (cu emoție); celelalte au vocea Chirp și "
                     f"se refac treptat, câte {limit} cereri pe zi: întâi jocurile și lecțiile (~20 de replici pe cerere), "
-                    "apoi poveștile noi și vocea feminină.")
+                    "apoi poveștile, cele mai noi întâi.")
 
 
 def images(reports, now):

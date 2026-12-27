@@ -132,9 +132,11 @@ class PlanTests(unittest.TestCase):
         return loturi.Line("jocuri", Path("x"), key, f"r{n}.mp3", [voce.Segment(f"Replica numărul {n}.", mood, "Lio")], rank, lang)
 
     def test_most_heard_first_and_one_voice_style_and_language_per_lot(self):
-        lines = [self.line(1, "masculin", rank=0), self.line(2, rank=2), self.line(3, mood="calm", rank=0),
-                 self.line(4, lang="en-US", rank=3), self.line(5, rank=2)]
-        lots = loturi.plan(lines, loturi.read_log("nu-exista"), "azi")
+        # site-ul are o singură voce; dacă se adaugă alta („alta”), nu se amestecă în același lot și vine la urmă
+        with mock.patch.dict(voce.VOICES, alta="x"), mock.patch.dict(voce.CHIRP_LIO, alta="Puck"):
+            lines = [self.line(1, "alta", rank=0), self.line(2, rank=2), self.line(3, mood="calm", rank=0),
+                     self.line(4, lang="en-US", rank=3), self.line(5, rank=2)]
+            lots = loturi.plan(lines, loturi.read_log("nu-exista"), "azi")
         self.assertEqual([[x.name for x in lot] for lot in lots], [["r3.mp3"], ["r2.mp3", "r5.mp3"], ["r4.mp3"], ["r1.mp3"]])
 
     def test_sizes_shrink_after_each_failed_day_then_stop(self):
@@ -241,7 +243,6 @@ class RunTests(unittest.TestCase):
         self.assertEqual(self.go(gemini), 4)
         self.assertEqual(len(gemini.asked), 1)
         self.assertEqual(self.motors(), ["gemini"] * 4)
-        self.assertEqual(self.motors("masculin"), ["chirp"] * 4)
         for (name, _), pitch in zip(self.items, self.TEXTS.values()):
             target = self.folder / "feminin" / name
             self.assertEqual(stories.audio_problem(target), "")
@@ -253,7 +254,7 @@ class RunTests(unittest.TestCase):
         self.assertEqual(len(gemini.asked), 1)
 
     def test_accepted_files_are_not_made_again_with_chirp(self):
-        self.go(FakeGemini(self.TEXTS), keys=("feminin", "masculin"))
+        self.go(FakeGemini(self.TEXTS))
         before = self.files()
         with mock.patch.object(voce, "render", side_effect=AssertionError("nu trebuie refăcut nimic")):
             asyncio.run(stories.generate_audio_set(self.folder, self.items, [], gemini_digest=loturi.digest))
@@ -269,7 +270,7 @@ class RunTests(unittest.TestCase):
 
         with mock.patch.object(voce, "render", render), mock.patch.object(stories, "ROOT", self.tmp), mock.patch("builtins.print"):
             asyncio.run(stories.generate_audio_set(self.folder, changed, [], gemini_digest=loturi.digest))
-        self.assertEqual(sorted(made), [("feminin", "r0.mp3"), ("masculin", "r0.mp3")])
+        self.assertEqual(sorted(made), [("feminin", "r0.mp3")])
 
     def test_swapped_or_wrong_sentence_keeps_the_old_files(self):
         before = self.files()
@@ -357,7 +358,7 @@ class OrderTests(unittest.TestCase):
                                  make_gemini=lambda: gemini, generate_audio_set=audio_set, generate_english=english), \
                 mock.patch.object(loturi, "run", lots), mock.patch("builtins.print"):
             self.assertEqual(stories.cmd_audio(), 0)
-        self.assertEqual(steps, ["chirp"] * 3 + ["engleza", "loturi", "poveste feminin", "poveste masculin"])
+        self.assertEqual(steps, ["chirp"] * 3 + ["engleza", "loturi", "poveste feminin"])
 
 
 class ServiceTests(unittest.TestCase):
@@ -412,13 +413,13 @@ class ServiceTests(unittest.TestCase):
                     mock.patch.object(voce, "render", render), mock.patch("builtins.print"), \
                     mock.patch.dict(sys.modules, {"edge_tts": mock.Mock()}):
                 asyncio.run(stories.generate_english())
-                self.assertEqual(len(made), 2)
+                self.assertEqual(made, [("feminin", "en-cat.mp3")])
                 line = loturi.Line("engleza", Path(tmp), "feminin", "en-cat.mp3", [voce.Segment("cat")], 3, "en-US")
                 new = Path(tmp) / "nou.mp3"
                 new.write_bytes(b"gemini")
                 stories.adopt_line(line, new, [[0.6, 1]])
                 asyncio.run(stories.generate_english())
-                self.assertEqual(len(made), 2)
+                self.assertEqual(made, [("feminin", "en-cat.mp3")])
                 self.assertEqual(line.target.read_bytes(), b"gemini")
                 self.assertEqual(stories.read_manifest(Path(tmp) / "manifest.json")["feminin"]["en-cat.mp3"], line.digest)
 

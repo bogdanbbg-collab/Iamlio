@@ -138,8 +138,6 @@ test("biblioteca afișează poveștile cu titlu și contor", async () => {
   assert.equal(await card.count(), 1);
   assert.equal(await card.locator(".story-minutes").textContent(), `~${STORY.minutes} min`);
   assert.match(await card.locator(".story-reads").textContent(), /primul|Citită/);
-  // vocea se alege din setările cititorului, nu de pe pagina principală
-  assert.equal(await p.locator(".voice-switch").count(), 0);
   assert.deepEqual(p.errors, []);
 });
 
@@ -187,22 +185,50 @@ test("navigare: butoane, tastatură, atingere, swipe, final și reluare", async 
   assert.deepEqual(p.errors, []);
 });
 
-test("vocea aleasă se păstrează, iar Lio citește cu fișierele vocii alese", { skip: !VOICED && "nicio poveste nu are încă voce" }, async () => {
+test("o singură voce: nicio pagină nu mai are de ales, iar pe site nu e niciun fișier al vocii vechi", async () => {
   const p = await page();
-  await p.goto(`${BASE}/poveste.html?id=${VOICED.id}`);
+  for (const path of ["", "povesti/", "jocuri/", "invata/", "despre.html", "confidentialitate.html", `poveste.html?id=${STORY.id}`]) {
+    await p.goto(`${BASE}/${path}`);
+    assert.equal(await p.locator("[data-voice], .voice-switch, .menu-voice").count(), 0, path);
+    assert.doesNotMatch(await p.content(), /masculin/i, path);
+  }
   await p.waitForSelector(".sheet.is-current");
   await p.click("#settings-btn");
-  await p.click('#settings .voice-switch [data-voice="masculin"]');
-  await p.click("#settings-close");
-  await p.reload();
+  assert.deepEqual(await p.$$eval("#settings .setting-label", (l) => l.map((x) => x.textContent)),
+    ["Viteza vocii", "Lio dă singur paginile", "🌙 Mod de culcare"]);
+  // pe telefonul culcat, viteza stă în stânga și cele două comutatoare unul sub altul în dreapta, fără colț gol
+  await p.setViewportSize({ width: 844, height: 390 });
+  const [speed, turn, bed] = await p.$$eval("#settings .setting:not(.setting-actions)", (l) => l.map((x) => x.getBoundingClientRect().toJSON()));
+  assert.ok(speed.right < turn.left && turn.left === bed.left && turn.bottom <= bed.top + 1 && Math.abs(speed.bottom - bed.bottom) <= 1);
+  const files = readdirSync(join(ROOT, "build/site"), { recursive: true });
+  assert.deepEqual(files.filter((f) => /(^|\/)masculin(\/|$)/.test(f)), []);
+  assert.deepEqual(p.errors, []);
+});
+
+test("cine alesese vocea masculină o aude pe cea feminină, iar preferința veche se șterge", { skip: !VOICED && "nicio poveste nu are încă voce" }, async () => {
+  const p = await page();
+  const old = [];
+  p.on("request", (r) => { if (r.url().includes("/masculin/")) old.push(r.url()); });
+  await p.addInitScript(() => { if (!sessionStorage.getItem("pus")) { localStorage.setItem("iamlio-voce", "masculin"); sessionStorage.setItem("pus", "1"); } });
+  await p.goto(`${BASE}/poveste.html?id=${VOICED.id}`);
   await p.waitForSelector(".sheet.is-current");
-  assert.equal(await p.getAttribute('#settings .voice-switch [data-voice="masculin"]', "aria-pressed"), "true");
-  const request = p.waitForRequest((r) => r.url().includes(`/stories/${VOICED.id}/audio/masculin/coperta.mp3`));
+  assert.equal(await p.evaluate(() => localStorage.getItem("iamlio-voce")), null);
+  // rezerva: vocea browserului, cea feminină în română dacă există
+  assert.deepEqual(await p.evaluate(() => {
+    const said = [];
+    const fake = { getVoices: () => [{ name: "Emil", lang: "ro-RO" }, { name: "Alina", lang: "ro-RO" }], speak: (u) => said.push(u), addEventListener() {}, cancel() {} };
+    Object.defineProperty(window, "speechSynthesis", { value: fake, configurable: true });
+    window.SpeechSynthesisUtterance = function (text) { this.text = text; };
+    Iamlio.speakWithBrowser("Bună!", { speed: 1 });
+    return said.map((u) => [u.text, u.voice.name]);
+  }), [["Bună!", "Alina"]]);
+  const request = p.waitForRequest((r) => r.url().includes(`/stories/${VOICED.id}/audio/feminin/coperta.mp3`));
   await p.click("#play-btn");
   await request;
   assert.match(await p.getAttribute("#play-btn", "class"), /is-playing/);
   await p.click("#play-btn");
   assert.doesNotMatch(await p.getAttribute("#play-btn", "class"), /is-playing/);
+  assert.deepEqual(old, []);
   assert.deepEqual(p.errors, []);
 });
 
@@ -623,7 +649,7 @@ test("evidențiere: replica citită se colorează sincron cu vocea", { skip: !VO
   // momente cunoscute pentru pagina 1, ca testul să nu depindă de durata reală a vocii
   await p.route("**/audio/manifest.json*", async (route) => {
     const manifest = await (await route.fetch()).json();
-    manifest.timing = { feminin: { "pagina-01.mp3": [[0, 0.4], [0.5, 30]] }, masculin: { "pagina-01.mp3": [[0, 0.4], [0.5, 30]] } };
+    manifest.timing = { feminin: { "pagina-01.mp3": [[0, 0.4], [0.5, 30]] } };
     await route.fulfill({ json: manifest });
   });
   await p.goto(`${BASE}/poveste.html?id=${VOICED.id}`);
@@ -1522,7 +1548,7 @@ test("cititor: fiecare replică de dialog începe pe rândul ei, iar textul răm
   assert.equal(await p.$eval(".page-text", (e) => getComputedStyle(e).whiteSpaceCollapse || getComputedStyle(e).whiteSpace), "preserve-breaks");
 });
 
-test("cititor: pauza ține minte locul; setările opresc vocea și apoi continuă; altă voce sau altă pagină începe de la capăt",
+test("cititor: pauza ține minte locul; setările opresc vocea și apoi continuă; altă pagină începe de la capăt",
   { skip: !VOICED && "nicio poveste nu are încă voce" }, async () => {
     const p = await page();
     await p.goto(`${BASE}/poveste.html?id=${VOICED.id}`);
@@ -1561,13 +1587,6 @@ test("cititor: pauza ține minte locul; setările opresc vocea și apoi continu�
     await p.click("#settings-close");
     await ready();
     assert.ok(await time() >= before - 0.05, "continuă de unde a rămas");
-
-    await p.click("#settings-btn");
-    await p.click('#settings .voice-switch [data-voice="masculin"]');
-    await p.click("#settings-close");
-    await p.waitForFunction(() => document.querySelector("audio").src.includes("/masculin/"));
-    await ready();
-    assert.ok(await time() < 3, "altă voce: pagina se ia de la început");
 
     await p.evaluate(() => { document.querySelector("audio").currentTime = 4; });
     await p.click("#play-btn");
