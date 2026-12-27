@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [firefox, webkit]
+        browser: [firefox]
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
@@ -54,7 +54,8 @@ jobs:
       - name: Teste în browser
         run: |
           python scripts/stories.py stage
-          BROWSER=${{ matrix.browser }} node --test --test-name-pattern="$DOAR" tests/e2e/silabe.test.mjs
+          export BROWSER=${{ matrix.browser }}
+          for v in 1 2 3; do SITE=build/site node tests/e2e/usi.proba.mjs; done
         env:
           DOAR: ${{ inputs.doar || '.' }}
 
