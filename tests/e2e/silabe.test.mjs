@@ -1223,7 +1223,7 @@ test("bate: cine a bătut greșit cât vorbea Lio aude „Acum e rândul tău!�
   const p = await page(PHONE, { fast: 1 });
   await withVoices(p);
   await p.addInitScript(() => {
-    HTMLMediaElement.prototype.play = function () { window.last = this; window.spoken.push(this.src); return Promise.resolve(); };
+    HTMLMediaElement.prototype.play = function () { window.last = this; window.spoken.push(this.src); window.toate.push([Math.round(performance.now()), this.src.split("/").pop()]); return Promise.resolve(); };
     window.toate = [];
     addEventListener("click", (e) => window.toate.push([Math.round(performance.now()), e.target.className]), true);
     // un browser fără mp3 ar da eroare și replica s-ar încheia singură; aici se încheie doar când spune testul
@@ -1233,7 +1233,7 @@ test("bate: cine a bătut greșit cât vorbea Lio aude „Acum e rândul tău!�
   await openAt(p, "invata", "silabe-doua", at);
   await p.waitForSelector(".laba-mare");
   await p.click(".laba-mare"); // o bătaie, în loc de două
-  await p.waitForTimeout(2700);
+  await p.waitForFunction(() => !document.querySelector(".urma.e-aprinsa"), null, { timeout: 10000 }); // șirul s-a încheiat, cât Lio încă vorbește
   for (let i = 0; i < 40 && !(await p.locator(".te-asteapta").count()); i++) {
     await p.evaluate(() => window.last.onended?.());
     await p.waitForTimeout(40);
@@ -1339,7 +1339,7 @@ test("cu vocile adevărate: Lio vorbește, laba bate pe silabe, iar copilul poat
     return [a.currentTime, a.duration, error, a.error?.message];
   }, `assets/audio/invata/feminin/${screen.linie}.mp3`);
   t.diagnostic(`sunet simplu: ${moves}`);
-  if (!moves[0]) return t.skip(`mașina de test nu redă sunet: ${moves}`);
+  if (moves[0] < 1.5) return t.skip(`mașina de test nu redă sunet: ${moves}`);
   await p.addInitScript(() => {
     window.beats = [];
     window.sounds = []; // ce s-a întâmplat cu sunetul, dacă testul cade

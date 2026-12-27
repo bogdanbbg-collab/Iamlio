@@ -10,6 +10,11 @@ on:
         required: false
         default: ""
 
+      doar:
+        description: "la „teste”: doar testele cu acest text în nume (gol = toate)"
+        required: false
+        default: ""
+
 permissions:
   contents: write
 
@@ -49,7 +54,9 @@ jobs:
       - name: Teste în browser
         run: |
           python scripts/stories.py stage
-          BROWSER=${{ matrix.browser }} node --test tests/e2e/silabe.test.mjs
+          BROWSER=${{ matrix.browser }} node --test --test-name-pattern="$DOAR" tests/e2e/silabe.test.mjs
+        env:
+          DOAR: ${{ inputs.doar || '.' }}
 
   test:
     if: inputs.pregatire != 'teste'
