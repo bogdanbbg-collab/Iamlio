@@ -15,6 +15,7 @@ window.Tehnici = (function () {
   var FULL_ONCE = "iamlio-ritual"; // ziua în care s-au auzit versurile întregi
 
   var common = null;  // assets/lectii/comune.json
+  var commonVoices = null; // manifestul lui
   var lines = {};     // replicile: { text, tts, batai }
   var words = {};     // cuvintele: { silabe, imagine, intreg, rar }
   var wagons = {};    // silaba → fișierul vagonului
@@ -39,14 +40,22 @@ window.Tehnici = (function () {
     J.addLines("invata", texts, voices && voices.invata);
   }
 
-  // Replicile comune, descărcate la prima activitate cu tehnică. Respinge dacă nu se poate (se încearcă iar la atingere).
-  function load() {
-    if (common) return Promise.resolve();
-    return Promise.all([J.json("assets/lectii/comune.json"), J.json("assets/audio/manifeste/comune.json")]).then(function (data) {
-      if (!data[0].replici) throw new Error("replicile comune nu s-au încărcat");
-      common = data[0];
-      add(common, data[1]);
-    });
+  // Replicile comune, descărcate la prima activitate cu tehnică; null dacă sunt aici. Respinge dacă nu se poate (se
+  // încearcă iar la atingere). Fără manifestul vocilor, lecția merge, iar el se cere din nou la deschiderea următoare.
+  var load = J.once(function () {
+    if (common && commonVoices) return null;
+    return Promise.all([common || J.json("assets/lectii/comune.json"), commonVoices || J.voices("assets/audio/manifeste/comune.json")])
+      .then(function (data) {
+        if (!data[0].replici) throw new Error("replicile comune nu s-au încărcat");
+        common = data[0];
+        commonVoices = data[1];
+        add(common, commonVoices);
+      });
+  });
+
+  // Știe pagina asta să arate ecranele? O filă veche poate primi lecții cu o mecanică apărută între timp.
+  function knows(screens) {
+    return screens.length > 0 && screens.every(function (screen) { return screen && Object.prototype.hasOwnProperty.call(PLAY, screen.mec); });
   }
 
   // ---------- Lio care bate din labe ----------
@@ -118,6 +127,7 @@ window.Tehnici = (function () {
       lit = 0;
       node.classList.remove("is-bune", "is-wrong");
       for (var i = 0; i < (count || 0); i++) print();
+      fit();
       sync();
     }
 
@@ -125,6 +135,7 @@ window.Tehnici = (function () {
       var paw = el("span", "urma");
       paw.innerHTML = J.PAW;
       node.appendChild(paw);
+      fit();
       return paw;
     }
 
@@ -135,6 +146,12 @@ window.Tehnici = (function () {
         J.replay(paw, "e-aprinsa");
       }
       sync();
+    }
+
+    // Urmele se micșorează cât să încapă toate pe un rând; fără nicio urmă, cutia lor nu se vede.
+    function fit() {
+      node.style.setProperty("--cate", Math.max(1, node.children.length));
+      node.classList.toggle("e-goala", !node.children.length);
     }
 
     reset(slots);
@@ -272,6 +289,17 @@ window.Tehnici = (function () {
     run(true);
   }
 
+  // Explicația vine la o clipă după greșeală. Dacă între timp copilul a nimerit (sau a greșit din nou), cea veche nu se
+  // mai aude: ar tăia replica de reușită, iar jocul ar aștepta la nesfârșit sfârșitul ei.
+  var turn = 0;
+
+  function soon(ms, action) {
+    var mine = ++turn;
+    J.later(ms, function () { if (mine === turn && !J.isLocked()) action(); });
+  }
+
+  function answered() { turn++; }
+
   // Prima greșeală: altă explicație, apoi copilul reia. A doua: Lio face pasul împreună cu el.
   function explain(screen, after, o) {
     J.write(J.textOf(screen.greseala));
@@ -368,8 +396,8 @@ window.Tehnici = (function () {
       if (helping || J.isLocked()) return;
       if (ended) {
         ended = false;
-        taps = 0;
-        row.reset();
+        taps = last = 0;
+        blank();
       }
       taps++;
       row.light();
@@ -382,10 +410,17 @@ window.Tehnici = (function () {
     function judge() {
       if (ended || J.isLocked()) return;
       ended = true;
-      last = taps;
-      if (speaking) return;
-      verdict(taps);
+      if (!speaking) verdict(taps);
+      else if (taps === screen.corect) last = taps;
+      else blank(); // doar s-a jucat cât vorbea Lio
     }
+
+    // Urmele de pe ecran sunt ale lui Lio doar când copilul nu bate și nu are un șir bun care așteaptă să fie socotit:
+    // altfel câte urme se văd n-ar mai fi câte bătăi se socotesc.
+    function free() { return ended && !last; }
+
+    // Cât numărul e știut, locurile urmelor rămân pe ecran, șterse.
+    function blank() { row.reset(known ? screen.corect : 0); }
 
     function verdict(count) {
       last = 0;
@@ -404,9 +439,9 @@ window.Tehnici = (function () {
       J.miss(row.node);
       if (tries === 1) {
         speaking = true;
-        J.later(450, function () {
-          row.reset();
-          explain(screen, listen, { word: function (word, n) { row.reset(n); }, beat: show.beat });
+        soon(450, function () {
+          if (free()) blank();
+          explain(screen, listen, { word: function (word, n) { if (free()) row.reset(n); }, beat: function () { if (free()) show.beat(); } });
         });
         return;
       }
@@ -431,15 +466,15 @@ window.Tehnici = (function () {
       if (ended && last === screen.corect) verdict(last);
       else if (ended) {
         last = 0;
-        row.reset();
+        blank();
       }
     }
 
     paw.addEventListener("click", tap);
     asks(screen, {
-      word: function (word, count) { if (ended) show.word(word, count); },
-      beat: function () { if (ended) show.beat(); },
-      start: function (first) { speaking = true; if (!first && ended) row.reset(known ? screen.corect : 0); change(image, screen.imagine || "👂"); },
+      word: function (word, count) { if (free()) show.word(word, count); },
+      beat: function () { if (free()) show.beat(); },
+      start: function (first) { speaking = true; if (!first && free()) blank(); change(image, screen.imagine || "👂"); },
       ready: listen
     });
   }
@@ -486,11 +521,11 @@ window.Tehnici = (function () {
     }, function (node, missed) {
       J.miss(node);
       if (missed === 1) {
-        J.later(350, function () { explain(screen); });
+        soon(350, function () { explain(screen); });
         return;
       }
       J.write(J.textOf(common.aDouaGreseala[1]));
-      J.later(350, function () {
+      soon(350, function () {
         J.say(common.aDouaGreseala[1], function () { sayWord(target, null, null, function () { J.write(J.textOf(screen.linie)); J.rest(); }); });
       });
     });
@@ -530,6 +565,7 @@ window.Tehnici = (function () {
       label: function (word) { return word; },
       inside: function (word) { return words[word].imagine; },
       praise: praise,
+      onRight: answered,
       onShow: function (word) {
         if (asked) J.say(words[word].intreg[0]);
         else asked = word;
@@ -538,11 +574,11 @@ window.Tehnici = (function () {
       onWrong: function (word, tries, object, right) {
         J.miss(object);
         if (tries === 1) {
-          J.later(350, function () { sayWord(word, null, null, function () { explain(screen); }); });
+          soon(350, function () { sayWord(word, null, null, function () { explain(screen); }); });
           return;
         }
         J.write(J.textOf(common.aDouaGreseala[1]));
-        J.later(350, function () {
+        soon(350, function () {
           J.say(common.aDouaGreseala[1], function () {
             sayWord(word, null, null, function () { right.classList.add("is-hint"); J.write(J.textOf(screen.linie)); J.rest(); });
           });
@@ -606,6 +642,7 @@ window.Tehnici = (function () {
       select(first, false);
       clear();
       if (first.pair === card.pair) {
+        answered();
         left--;
         [first, card].forEach(function (c) {
           c.done = true;
@@ -631,12 +668,12 @@ window.Tehnici = (function () {
       J.miss(card.node);
       J.replay(first.node, "is-wrong");
       if (misses === 1) {
-        J.later(350, function () { explain(screen); });
+        soon(350, function () { explain(screen); });
         return;
       }
       var partner = cards.filter(function (c) { return c.pair === first.pair && c !== first; })[0];
       J.write(J.textOf(common.aDouaGreseala[1]));
-      J.later(350, function () {
+      soon(350, function () {
         J.say(common.aDouaGreseala[1], function () {
           var word = typeof first.value === "string" ? first : partner;
           sayWord(word.value, null, null, function () {
@@ -712,8 +749,8 @@ window.Tehnici = (function () {
     // Cu litere înguste, locurile stau pe rând sus și jos, ca fiecare să rămână destul de mare pentru deget.
     function fit() {
       if (!box.isConnected) { window.removeEventListener("resize", fit); return; }
-      var low = window.innerHeight <= 520; // telefon culcat: la capăt de rând cuvântul ajunge pe două rânduri
-      var step = Math.min(low && row ? 46 : row && window.innerHeight < 600 ? 50 : low ? 60 : 84, window.innerHeight * (row ? 0.1 : 0.15),
+      var low = window.innerHeight <= 520, big = window.innerWidth >= 700 && window.innerHeight >= 600; // telefon culcat: la capăt de rând cuvântul ajunge pe două rânduri
+      var step = Math.min(low && row ? 46 : row && window.innerHeight < 600 ? 50 : low ? 60 : big ? 124 : 84, window.innerHeight * (row ? 0.1 : 0.15),
         (box.parentNode.clientWidth - 28) / (letters.length + (row ? 0 : 0.4)));
       box.style.setProperty("--pas", step + "px");
       box.classList.toggle("e-des", step < 50);
@@ -751,11 +788,11 @@ window.Tehnici = (function () {
         tries++;
         J.miss(gaps[at]);
         if (tries === 1) {
-          J.later(350, function () { explain(screen); });
+          soon(350, function () { explain(screen); });
           return;
         }
         J.write(J.textOf(common.aDouaGreseala[1]));
-        J.later(350, function () {
+        soon(350, function () {
           J.say(common.aDouaGreseala[1], function () {
             sayWord(word, null, null, function () {
               if (gaps[left[0]]) gaps[left[0]].classList.add("is-hint");
@@ -766,6 +803,7 @@ window.Tehnici = (function () {
         });
         return;
       }
+      answered();
       left.splice(mine, 1);
       gaps[at].classList.remove("is-hint");
       if (left.length) {
@@ -799,7 +837,7 @@ window.Tehnici = (function () {
       });
       return;
     }
-    asks(screen, { ready: function (first) { if (first && screen.faza === "impreuna") gaps[left[0]].classList.add("is-hint"); } });
+    asks(screen, { ready: function (first) { if (first && screen.faza === "impreuna" && gaps[left[0]]) gaps[left[0]].classList.add("is-hint"); } });
   }
 
   // ---------- TREN: vagoanele, în ordinea silabelor ----------
@@ -818,8 +856,12 @@ window.Tehnici = (function () {
     });
     var at = 0;
     var tries = 0;
-    var cars = J.shuffle(order.concat(screen.inPlus || []).map(function (s, i) { return { syllable: s, color: i % 4, heard: false }; }));
-    while (cars.slice(0, order.length).map(function (c) { return c.syllable; }).join() === order.join()) cars = J.shuffle(cars);
+    var cars = J.shuffle(order.concat(screen.inPlus || []).map(function (s) { return { syllable: s, heard: false }; }));
+    // cu două vagoane, ordinea bună apare și ea uneori: altfel răspunsul ar fi mereu „invers”
+    while (cars.length > 2 && cars.slice(0, order.length).map(function (c) { return c.syllable; }).join() === order.join()) cars = J.shuffle(cars);
+
+    var colors = J.shuffle([0, 1, 2, 3]); // la întâmplare: culoarea nu spune nimic despre ordine
+    cars.forEach(function (c, i) { c.color = colors[i % 4]; });
 
     function car(c) {
       var node = el("span", "vagon culoarea-" + c.color);
@@ -864,11 +906,11 @@ window.Tehnici = (function () {
         tries++;
         J.miss(c.node);
         if (tries === 1) {
-          J.later(300, function () { speak(c, function () { explain(screen); }); });
+          soon(300, function () { speak(c, function () { explain(screen); }); });
           return;
         }
         J.write(J.textOf(common.aDouaGreseala[1]));
-        J.later(350, function () {
+        soon(350, function () {
           J.say(common.aDouaGreseala[1], function () {
             sayWord(screen.cuvant, null, null, function () {
               cars.forEach(function (x) { x.node.classList.toggle("is-hint", !x.gone && x.syllable === order[at]); });
@@ -879,6 +921,7 @@ window.Tehnici = (function () {
         });
         return;
       }
+      answered();
       c.gone = true;
       cars.forEach(function (x) { x.node.classList.remove("is-hint"); });
       ghost = ghost || J.lift(c.node);
@@ -1025,9 +1068,14 @@ window.Tehnici = (function () {
       Iamlio.writeSetting(FULL_ONCE + "-gata", Iamlio.today());
       if (!spec.laFinal) { J.later(700, leave); return; }
       J.area.querySelector(".versuri").classList.add("e-plecat");
-      J.write(J.textOf(spec.laFinal));
-      J.later(350, function () { sayClap(spec.laFinal, { done: function () { J.later(300, leave); } }); });
+      J.later(350, farewell);
       if (!lines[spec.laFinal].batai) J.later(900, lio.open);
+    }
+
+    function farewell() {
+      if (step !== 1 || !spec.laFinal) return;
+      J.write(J.textOf(spec.laFinal));
+      sayClap(spec.laFinal, { done: function () { J.later(300, leave); } });
     }
 
     function leave() {
@@ -1046,7 +1094,9 @@ window.Tehnici = (function () {
       else clap();
     }
 
+    // Atins (Lio, balonul, sunetul pornit la loc), Lio spune din nou ce spunea: după bătaia din palmă, încheierea.
     function run() {
+      if (step) { farewell(); return; }
       J.say(part[full ? "linie" : "scurt"], function () {
         var mine = J.screenNow();
         clearTimeout(timer);
@@ -1054,6 +1104,7 @@ window.Tehnici = (function () {
       });
     }
 
+    J.award(); // lecția e făcută: stelele rămân și dacă pagina se închide chiar acum
     J.area.addEventListener("click", tap);
     J.show(run, part.versuri.join(" "));
     spec.remind = function () { /* se încheie singur */ };
@@ -1092,5 +1143,5 @@ window.Tehnici = (function () {
     return o;
   }
 
-  return { load: load, add: add, activity: activity, LIO: LIO };
+  return { load: load, knows: knows, add: add, activity: activity, LIO: LIO };
 })();

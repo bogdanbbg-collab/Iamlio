@@ -298,7 +298,15 @@
    "subject": "romana",
    "unit": "cuvinte-lume"
   },
-  {"id": "silabe", "title": "Silabe", "icon": "👏", "age": "5-6", "subject": "romana", "unit": "silabe-5-6"},
+  {
+   "id": "silabe",
+   "title": "Silabe",
+   "icon": "👏",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "silabe-5-6",
+   "refacuta": true
+  },
   {
    "id": "silabe-lipesc",
    "title": "Lipesc silabele",

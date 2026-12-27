@@ -300,6 +300,7 @@
   var units = [];     // { id, subject, age, name, sticker, rec, lessons: [id] }
   var lessons = [];   // din index: { id, title, icon, age, subject, unit }
   var files = {};     // „romana-5-6” → conținutul descărcat
+  var voices = {};    // „romana-5-6” → manifestul vocilor lui
 
   function unitOf(id) {
     return units.filter(function (u) { return u.rec === id || u.lessons.indexOf(id) !== -1; })[0];
@@ -307,21 +308,41 @@
 
   function fileOf(unit) { return unit.subject + "-" + unit.age; }
 
-  // Descarcă fișierul lecției, o singură dată; dacă nu merge, se încearcă iar la următoarea atingere.
+  // Descarcă fișierul lecției, o singură dată; ce nu merge se încearcă iar la următoarea deschidere.
   function fetchFor(id) {
+    if (!subjects.length) return load().then(function () { return fetchFor(id); });
+    if (!menuVoices) load();
     var unit = unitOf(id);
     var name = unit && fileOf(unit);
-    if (!unit || files[name]) return null;
-    message("");
-    return Promise.all([J.json("assets/lectii/" + name + ".json"), J.json("assets/audio/manifeste/" + name + ".json")])
+    if (!unit || (files[name] && voices[name] && (!files[name].replici || !Tehnici.load()))) return null;
+    return Promise.all([files[name] || J.json("assets/lectii/" + name + ".json"), voices[name] || J.voices("assets/audio/manifeste/" + name + ".json")])
       .then(function (data) {
         if (!data[0].lectii) throw new Error("lecția nu s-a încărcat");
-        return (data[0].replici ? Tehnici.load() : Promise.resolve()).then(function () {
+        return Promise.resolve(data[0].replici && Tehnici.load()).then(function () {
+          if (!playable(unit, data[0], id)) { // meniul (sau codul) din fila asta e mai vechi decât lecțiile
+            if (J.refresh("lipsa-" + id)) return new Promise(function () {});
+            throw new Error("lecția nu se potrivește cu pagina");
+          }
           if (data[0].replici) Tehnici.add(data[0], data[1]);
-          addClassic(data[0].lectii, data[1]);
+          addClassic(data[0].lectii, data[1] || {});
           files[name] = data[0];
+          voices[name] = data[1];
         });
-      }).catch(function () { message("Lecția nu a putut fi deschisă. Verifică internetul și mai încearcă o dată."); });
+      });
+  }
+
+  function playable(unit, content, id) {
+    var lesson = by(content.lectii, id);
+    var review = by(content.recapitulari || [], id);
+    if (lesson) return lesson.ecrane ? Tehnici.knows(lesson.ecrane) : !!(lesson.facts || lesson.words);
+    if (review) return Tehnici.knows(screensOf(content, review));
+    return id === unit.rec && content.lectii.some(function (l) { return l.unit === unit.id && (l.facts || l.words); });
+  }
+
+  function screensOf(content, review) {
+    return review.ecrane.map(function (screen) {
+      return content.lectii.reduce(function (found, l) { return found || by(l.ecrane || [], screen); }, null);
+    });
   }
 
   function addClassic(list, voices) {
@@ -346,6 +367,13 @@
 
   var REVIEW_LENGTH = 5;
 
+  // „silabe” a fost refăcută ca lecție nouă, cu același id: stelele de la cea veche rămân, dar „Continuă” o propune. Cine
+  // a terminat-o pe cea nouă are și data la care a făcut-o (progresul cu date a apărut odată cu ea).
+  function finished(id) {
+    var lesson = by(lessons, id);
+    return Iamlio.starsFor("lectie-" + id) > 0 && !(lesson && lesson.refacuta && !Iamlio.firstDay("lectie-" + id));
+  }
+
   function stops(unit) { return unit.lessons.concat(unit.rec); }
 
   // Oprirea de după: întâi ce nu e terminat din aceeași materie, altfel nimic (meniul le arată pe toate).
@@ -355,7 +383,7 @@
     units.forEach(function (u) { if (fileOf(u) === fileOf(unit)) path = path.concat(stops(u)); });
     var at = path.indexOf(id);
     var rest = path.slice(at + 1).concat(path.slice(0, at));
-    return rest.filter(function (x) { return !Iamlio.starsFor("lectie-" + x); })[0] || null;
+    return rest.filter(function (x) { return !finished(x); })[0] || null;
   }
 
   function classicReview(unit, content, saved) {
@@ -379,9 +407,7 @@
   function technique(unit, content, id) {
     var lesson = by(content.lectii, id);
     var review = lesson ? null : by(content.recapitulari, id);
-    var screens = lesson ? lesson.ecrane : review.ecrane.map(function (screen) {
-      return content.lectii.reduce(function (found, l) { return found || by(l.ecrane || [], screen); }, null);
-    });
+    var screens = lesson ? lesson.ecrane : screensOf(content, review);
     var first = lesson || by(content.lectii, unit.lessons[0]);
     return Tehnici.activity({ id: id, title: lesson ? lesson.title : "Recapitulare", age: unit.age, scene: first.scene,
       color: subjectOf(unit).color, ecrane: screens, numeLinie: lesson ? "nume-" + id : "nume-recapitulare",
@@ -407,8 +433,6 @@
   }
 
   // ---------- meniul ----------
-
-  function message(text) { document.getElementById("mesaj").textContent = text; }
 
   function chosenSubject() {
     var id = Iamlio.readSetting("iamlio-materie", "");
@@ -461,7 +485,7 @@
 
     var mine = units.filter(function (u) { return u.age === age && u.subject === subject.id; });
     var path = mine.reduce(function (all, u) { return all.concat(stops(u)); }, []);
-    var fresh = path.filter(function (id) { return !Iamlio.starsFor("lectie-" + id); })[0];
+    var fresh = path.filter(function (id) { return !finished(id); })[0];
     // totul e terminat: Lio propune ce are cele mai puține stele
     var current = fresh || path.slice().sort(function (a, b) { return Iamlio.starsFor("lectie-" + a) - Iamlio.starsFor("lectie-" + b); })[0];
     var way = document.getElementById("traseu");
@@ -507,8 +531,18 @@
     });
   }
 
-  var load = Promise.all([J.json("assets/lectii/index.json"), J.json("assets/audio/manifeste/meniu.json")]).then(function (data) {
+  var menuVoices = null;
+
+  var load = J.once(function () {
+    if (subjects.length && menuVoices) return null;
+    return Promise.all([subjects.length ? index : J.json("assets/lectii/index.json"), menuVoices || J.voices("assets/audio/manifeste/meniu.json")]).then(useIndex);
+  });
+
+  function useIndex(data) {
+    if (!(data[0].materii && data[0].lectii)) throw new Error("meniul nu s-a încărcat");
     index = data[0];
+    menuVoices = data[1];
+    J.versioned(index.versiuni);
     subjects = index.materii || [];
     lessons = index.lectii || [];
     units = (index.unitati || []).map(function (u) {
@@ -519,13 +553,15 @@
     lessons.forEach(function (l) { lines["nume-" + l.id] = l.tts ? { text: l.title, tts: l.tts } : l.title; });
     var extra = index.replici || {};
     Object.keys(extra).forEach(function (mood) { Object.assign(lines, extra[mood]); });
-    J.addLines("invata", lines, data[1].invata);
-  });
+    J.addLines("invata", lines, menuVoices && menuVoices.invata);
+  }
 
   J.start({
     greeting: "meniu-invata",
     other: "Altă lecție",
     load: load,
+    trouble: "Lecția nu a ajuns până la Lio. Verifică internetul și mai încearcă o dată.",
+    menuTrouble: "Lecțiile nu au ajuns până la Lio. Verifică internetul și mai încearcă o dată.",
     fetch: fetchFor,
     arrive: function (id) { // legătura directă: și meniul se deschide la materia și vârsta lecției
       var unit = unitOf(id);

@@ -29,7 +29,7 @@
    "id": "liniuta",
    "age": "7-8",
    "title": "Liniuța la locul ei",
-   "icon": "✏️",
+   "icon": "🌉",
    "scene": "lac",
    "niveluri": [
     {"titlu": "Două silabe", "intro": "liniuta-n1-intro", "runde": [{"id": "liniuta-n1-1", "mec": "punte", "cuvant": "lună", "imagine": "🌙", "mod": "silabe", "corect": [2], "gresite": [1, 3], "faza": "singur", "linie": "liniuta-n1-1", "greseala": "liniuta-n1-1-g"}, {"id": "liniuta-n1-2", "mec": "punte", "cuvant": "cocoș", "imagine": "🐓", "mod": "silabe", "corect": [2], "gresite": [1, 3, 4], "faza": "singur", "linie": "liniuta-n1-2", "greseala": "liniuta-n1-2-g"}, {"id": "liniuta-n1-3", "mec": "punte", "cuvant": "pană", "imagine": "🪶", "mod": "silabe", "corect": [2], "gresite": [1, 3], "faza": "singur", "linie": "liniuta-n1-3", "greseala": "liniuta-n1-3-g"}, {"id": "liniuta-n1-4", "mec": "punte", "cuvant": "balon", "imagine": "🎈", "mod": "silabe", "corect": [2], "gresite": [1, 3, 4], "faza": "singur", "linie": "liniuta-n1-4", "greseala": "liniuta-n1-4-g"}, {"id": "liniuta-n1-5", "mec": "punte", "cuvant": "burete", "imagine": "🧽", "mod": "silabe", "corect": [2, 4], "gresite": [1, 3, 5], "faza": "singur", "linie": "liniuta-n1-5", "greseala": "liniuta-n1-5-g"}]},

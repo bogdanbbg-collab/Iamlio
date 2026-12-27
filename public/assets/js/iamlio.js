@@ -175,11 +175,13 @@ window.Iamlio = (function () {
 
   function readStars() {
     try {
-      var all = JSON.parse(readSetting(STARS_KEY, "{}"));
-      return all && typeof all === "object" && !Array.isArray(all) ? all : {};
-    } catch (e) {
-      return {};
-    }
+      var all = JSON.parse(readSetting(STARS_KEY, "null"));
+      if (all && typeof all === "object" && !Array.isArray(all)) return all;
+    } catch (e) { /* stricat: stelele se iau din progres, unde sunt scrise încă o dată */ }
+    var kept = storedProgress().a;
+    var out = {};
+    Object.keys(kept).forEach(function (id) { if (cleanEntry(kept[id]).s) out[id] = cleanEntry(kept[id]).s; });
+    return out;
   }
 
   // ---------- progresul (doar pe dispozitiv; nimic nu se trimite nicăieri) ----------
@@ -244,6 +246,9 @@ window.Iamlio = (function () {
     writeSetting(PROGRESS_KEY, JSON.stringify(mergeProgress(progress(), one)));
   }
 
+  // Ziua în care a fost terminată prima dată; "" dacă a fost înainte să se țină datele.
+  function firstDay(id) { return cleanEntry(storedProgress().a[id]).p || ""; }
+
   // O unitate e terminată când fiecare lecție a ei și recapitularea au cel puțin o stea. unit: { lessons: [id], rec }
   function unitDone(unit) {
     return unit.lessons.length > 0 && unit.lessons.concat(unit.rec).every(function (id) { return starsFor("lectie-" + id) > 0; });
@@ -253,11 +258,12 @@ window.Iamlio = (function () {
 
   // Se păstrează cel mai bun rezultat: repetarea nu poate decât să ajute.
   function saveStars(id, count, level) {
-    noteProgress(id, count, level);
     var all = readStars();
-    if (count <= starsFor(id)) return;
-    all[id] = count;
-    writeSetting(STARS_KEY, JSON.stringify(all));
+    if (count > starsFor(id)) {
+      all[id] = count;
+      writeSetting(STARS_KEY, JSON.stringify(all)); // întâi stelele: dacă spațiul e pe terminate, ele contează
+    }
+    noteProgress(id, count, level);
   }
 
   function totalStars() {
@@ -360,6 +366,7 @@ window.Iamlio = (function () {
     progress: progress,
     mergeProgress: mergeProgress,
     today: today,
+    firstDay: firstDay,
     unitDone: unitDone
   };
 })();

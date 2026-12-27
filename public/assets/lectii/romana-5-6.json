@@ -9,6 +9,7 @@
    "icon": "👏",
    "scene": "pajiste",
    "sursa": "pilot-silabe",
+   "refacuta": true,
    "ecrane": [
     {"id": "silabe-01", "mec": "bate", "faza": "eu", "cuvant": "munte", "imagine": "🏔️", "corect": 2, "linie": "silabe-01"},
     {"id": "silabe-02", "mec": "bate", "faza": "eu", "cuvant": "bec", "imagine": "💡", "corect": 1, "linie": "silabe-02"},

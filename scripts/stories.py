@@ -910,6 +910,7 @@ def cmd_stage():
     write_index(BUILD_DIR / "stories" / "index.json", entries)
     stage_previews(previews)
     lectii.write_views(BUILD_DIR / "assets")
+    lectii.write_versions(BUILD_DIR / "assets")
     add_asset_versions(BUILD_DIR)
     library = json.loads((BUILD_DIR / "stories" / "index.json").read_text(encoding="utf-8"))
     seo.write_all(BUILD_DIR, library.get("stories") or [], published)

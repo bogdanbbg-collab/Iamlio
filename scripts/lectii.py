@@ -15,6 +15,7 @@ planificare/pilot-silabe/continut.json (singura lor sursă) și au „sursa”: 
     python3 scripts/lectii.py --verifica spune (cod de ieșire 1) dacă fișierele generate nu sunt la zi
 """
 
+import hashlib
 import json
 import re
 import sys
@@ -201,6 +202,8 @@ def convert_pilot(pilot):
         out["lectii"].append({"id": lesson["id"], "age": lesson["varsta"], "subject": lesson["materie"],
                               "unit": lesson["unitate"], "title": lesson["titlu"], "icon": lesson["iconita"],
                               "scene": lesson["scena"], "sursa": SOURCE,
+                              # avea deja stele de la o lecție mai veche cu același id: „Continuă” o propune din nou
+                              **({"refacuta": True} if lesson.get("idExistent") else {}),
                               "ecrane": [convert_screen(s, lines, used, bank) for s in lesson["ecrane"]],
                               "laFinal": lines.add(lesson["id"] + "-gata", lesson["laFinal"], "entuziasmat")})
     for review in pilot["recapitulari"]:
@@ -287,7 +290,7 @@ def build():
                 if units[lesson["unit"]]["age"] != age or units[lesson["unit"]]["subject"] != subject["id"]:
                     raise ValueError(f"{lesson['id']}: unitatea „{lesson['unit']}” e la altă materie sau vârstă")
                 lessons.append({**title_line(lesson), "icon": lesson["icon"], "age": age, "subject": subject["id"],
-                                "unit": lesson["unit"]})
+                                "unit": lesson["unit"], **({"refacuta": True} if lesson.get("refacuta") else {})})
     index["unitati"] = [{**u, "rec": reviews.get(u["id"], "rec-" + u["id"])} for u in index["unitati"]]
     index["lectii"] = lessons
     out[LESSONS_DIR / "index.json"] = index
@@ -402,6 +405,22 @@ def write_views(assets=ASSETS):
     for name, (mine, words) in made.items():
         data = {"invata": view(mine, lessons), **({"engleza": view(words, english)} if words else {})}
         (folder / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+
+def write_versions(assets):
+    """La publicare: fiecare fișier de conținut își spune versiunea, iar index.json le știe pe toate. O filă rămasă
+    deschisă peste o publicare vede așa că meniul ei nu se mai potrivește cu lecțiile (joaca.js, json)."""
+    versions = {}
+    for path in [*sorted((assets / "lectii").glob("*.json")), *sorted((assets / "jocuri").glob("*.json"))]:
+        if path.name != "index.json":
+            text = path.read_text(encoding="utf-8")
+            version = hashlib.sha1(text.encode()).hexdigest()[:10]
+            path.write_text(dump({"versiune": version, **json.loads(text)}), encoding="utf-8")
+            versions[path.relative_to(assets.parent).as_posix()] = version
+    for view_file in sorted((assets / "audio" / "manifeste").glob("*.json")):
+        versions[view_file.relative_to(assets.parent).as_posix()] = hashlib.sha1(view_file.read_bytes()).hexdigest()[:10]
+    for index in (assets / "lectii" / "index.json", assets / "jocuri" / "index.json"):
+        index.write_text(dump({**read(index), "versiuni": versions}), encoding="utf-8")
 
 
 def main():

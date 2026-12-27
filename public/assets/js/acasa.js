@@ -231,5 +231,5 @@
         "Termină „" + u.name + "” la Învață!", u.name);
     });
     $("titlu-unitati").hidden = box.hidden = false;
-  });
+  }).catch(function () { /* fără internet, albumul rămâne cu abțibildurile de pe dispozitiv */ });
 })();

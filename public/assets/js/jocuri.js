@@ -425,29 +425,54 @@
   // Jocurile pe niveluri: în meniu ajung din assets/jocuri/index.json, iar rundele se descarcă abia când se deschide unul.
   var TINTS = { bate: "#FFE0B0", "silabe-tren": "#FFD3C4", liniuta: "#CDE4FF" };
   var LEVELS = [];    // { id, age, title, icon, scene, niveluri: câte, fisier }
-  var files = {};     // fișierul descărcat → { id: jocul cu rundele lui }
+  var files = {};     // fișierul descărcat → { jocuri, replici, cuvinte, vagoane }
+  var voices = {};    // fișierul descărcat → manifestul vocilor lui
 
   function levelled(id) { return LEVELS.filter(function (g) { return g.id === id.replace(/-[1-9]$/, ""); })[0]; }
   function finished(g, level) { return Iamlio.starsFor(g.id + "-" + level) > 0; }
   function anyFinished(g) { for (var n = 1; n <= g.niveluri; n++) if (finished(g, n)) return true; return false; }
 
+  var load = J.once(function () {
+    return LEVELS.length ? null : J.json("assets/jocuri/index.json").then(function (data) {
+      if (!data.jocuri) throw new Error("lista jocurilor nu s-a încărcat");
+      LEVELS = data.jocuri;
+      J.versioned(data.versiuni);
+    });
+  });
+
+  // Ce nu se poate descărca nu se ține minte: se cere din nou la următoarea deschidere.
   function fetchFor(id) {
+    if (simple(id)) return null;
+    if (!LEVELS.length) return load().then(function () { return fetchFor(id); });
     var g = levelled(id);
-    if (!g || files[g.fisier]) return null;
-    var message = document.getElementById("mesaj");
-    message.textContent = "";
-    return Promise.all([J.json("assets/jocuri/" + g.fisier + ".json"), J.json("assets/audio/manifeste/joc-" + g.fisier + ".json"), Tehnici.load()])
-      .then(function (data) {
-        if (!data[0].jocuri) throw new Error("jocul nu s-a încărcat");
-        Tehnici.add(data[0], data[1]);
-        files[g.fisier] = {};
-        data[0].jocuri.forEach(function (x) { files[g.fisier][x.id] = x; });
-      }).catch(function () { message.textContent = "Jocul nu a putut fi deschis. Verifică internetul și mai încearcă o dată."; });
+    var name = g && g.fisier;
+    if (!g || (files[name] && voices[name] && !Tehnici.load())) return null;
+    return Promise.all([files[name] || J.json("assets/jocuri/" + name + ".json"),
+      voices[name] || J.voices("assets/audio/manifeste/joc-" + name + ".json"), Tehnici.load()]).then(function (data) {
+      if (!data[0].jocuri) throw new Error("jocul nu s-a încărcat");
+      if (!playable(g, data[0])) { // meniul (sau codul) din fila asta e mai vechi decât jocurile
+        if (J.refresh("lipsa-" + g.id)) return new Promise(function () {});
+        throw new Error("jocul nu se potrivește cu pagina");
+      }
+      Tehnici.add(data[0], data[1]);
+      files[name] = data[0];
+      voices[name] = data[1];
+    });
+  }
+
+  function levelsOf(g, content) {
+    var game = content.jocuri.filter(function (x) { return x.id === g.id; })[0];
+    return game ? game.niveluri : [];
+  }
+
+  function playable(g, content) {
+    var levels = levelsOf(g, content);
+    return levels.length >= g.niveluri && levels.every(function (level) { return Tehnici.knows(level.runde); });
   }
 
   // Un nivel e o activitate obișnuită, cu stelele lui: „bate-1”, „bate-2”, „bate-3”.
   function levelGame(g, level, id) {
-    var content = files[g.fisier][g.id].niveluri[level - 1];
+    var content = levelsOf(g, files[g.fisier])[level - 1];
     var screens = content.runde.map(function (r, i) {
       return i ? r : Object.assign({}, r, { intro: level === 1 ? ["nume-" + g.id, content.intro] : [content.intro] });
     });
@@ -461,8 +486,8 @@
   // Cine a mai jucat își alege nivelul: una, două sau trei urme de labă, fără nimic de citit. Toate sunt deschise.
   function chooser(g) {
     return { id: g.id, title: g.title, color: TINTS[g.id], scene: g.scene, rounds: 0, play: function () {
-      J.show("nume-" + g.id, "Alege: ușor, mai greu sau greu de tot?");
-      J.say("nume-" + g.id);
+      J.show("alege-nivelul");
+      J.say(["nume-" + g.id, "alege-nivelul"]);
       var box = el("div", "niveluri");
       var next = 1;
       while (next < g.niveluri && finished(g, next)) next++;
@@ -472,7 +497,7 @@
   }
 
   function levelButton(g, n, current) {
-    var node = button("nivel" + (current ? " e-aici" : ""), undefined, "Nivelul " + n + ": " + files[g.fisier][g.id].niveluri[n - 1].titlu +
+    var node = button("nivel" + (current ? " e-aici" : ""), undefined, "Nivelul " + n + ": " + levelsOf(g, files[g.fisier])[n - 1].titlu +
       ", " + Iamlio.starsFor(g.id + "-" + n) + " din 3 stele");
     var paws = el("span", "urme-mici");
     for (var i = 0; i < n; i++) {
@@ -488,9 +513,10 @@
     return node;
   }
 
+  function simple(id) { return GAMES.filter(function (g) { return g.id === id; })[0]; }
+
   function find(id) {
-    var simple = GAMES.filter(function (g) { return g.id === id; })[0];
-    if (simple) return simple;
+    if (simple(id)) return simple(id);
     var g = levelled(id);
     if (!g || !files[g.fisier]) return null;
     var level = Number((/-([1-9])$/.exec(id) || [])[1]);
@@ -498,7 +524,21 @@
     return anyFinished(g) ? chooser(g) : levelGame(g, 1, id);
   }
 
-  function tileFor(g, stars, label) {
+  // 1-2-3, câte o urmă de labă pentru fiecare nivel, colorată când e terminat: stelele ar spune altceva (cât de bine).
+  function levelBadges(g, label) {
+    var row = el("span", "nivele-mici");
+    row.setAttribute("role", "img");
+    row.setAttribute("aria-label", label);
+    for (var n = 1; n <= g.niveluri; n++) {
+      var badge = el("span", finished(g, n) ? "e-facut" : "");
+      badge.innerHTML = J.PAW;
+      badge.appendChild(el("b", "", String(n)));
+      row.appendChild(badge);
+    }
+    return row;
+  }
+
+  function tileFor(g, row) {
     var tile = button("tile");
     tile.dataset.sunet = "";
     tile.dataset.game = g.id;
@@ -507,8 +547,6 @@
     icon.setAttribute("aria-hidden", "true");
     var text = el("span", "tile-text");
     text.appendChild(el("span", "tile-title", g.title));
-    var row = starRow(stars);
-    if (label) row.setAttribute("aria-label", label);
     text.appendChild(row);
     var scene = el("span", "tile-scene fundal-" + g.scene);
     scene.appendChild(icon);
@@ -521,11 +559,13 @@
   J.start({
     greeting: "meniu",
     other: "Alt joc",
-    load: J.json("assets/jocuri/index.json").then(function (data) { LEVELS = data.jocuri || []; }),
+    load: load,
+    trouble: "Jocul nu a ajuns până la Lio. Verifică internetul și mai încearcă o dată.",
+    menuTrouble: "Câteva jocuri nu au ajuns până la Lio. Verifică internetul și mai încearcă o dată.",
     fetch: fetchFor,
     find: find,
     arrive: function (id) {
-      var g = levelled(id) || GAMES.filter(function (x) { return x.id === id; })[0];
+      var g = levelled(id) || simple(id);
       if (g) Iamlio.writeSetting("iamlio-varsta", g.age);
     },
     drawMenu: function (age) {
@@ -534,9 +574,9 @@
       LEVELS.filter(function (g) { return g.age === age; }).forEach(function (g) {
         var done = 0;
         for (var n = 1; n <= g.niveluri; n++) if (finished(g, n)) done++;
-        tiles.appendChild(tileFor(g, done, done + " din " + g.niveluri + " niveluri terminate")); // o stea pentru fiecare nivel
+        tiles.appendChild(tileFor(g, levelBadges(g, done + " din " + g.niveluri + " niveluri terminate")));
       });
-      GAMES.filter(function (g) { return g.age === age; }).forEach(function (g) { tiles.appendChild(tileFor(g, Iamlio.starsFor(g.id))); });
+      GAMES.filter(function (g) { return g.age === age; }).forEach(function (g) { tiles.appendChild(tileFor(g, starRow(Iamlio.starsFor(g.id)))); });
       tiles.style.setProperty("--n", tiles.children.length);
     }
   });
