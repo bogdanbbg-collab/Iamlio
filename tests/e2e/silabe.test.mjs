@@ -1226,8 +1226,9 @@ test("bate: cine a bătut greșit cât vorbea Lio aude „Acum e rândul tău!�
     HTMLMediaElement.prototype.play = function () { window.last = this; window.spoken.push(this.src); window.toate.push([Math.round(performance.now()), this.src.split("/").pop()]); return Promise.resolve(); };
     window.toate = [];
     addEventListener("click", (e) => window.toate.push([Math.round(performance.now()), e.target.className]), true);
-    // un browser fără mp3 ar da eroare și replica s-ar încheia singură; aici se încheie doar când spune testul
-    Object.defineProperty(HTMLMediaElement.prototype, "onerror", { set() {}, get() { return null; } });
+    // Fișierul de probă e mai scurt decât „#t=0.4”: Firefox și Safari l-ar socoti terminat pe loc. Aici o replică se încheie
+    // doar când spune testul.
+    Object.defineProperty(HTMLMediaElement.prototype, "onended", { set(f) { this.sfarsit = f; }, get() { return null; } });
   });
   const at = place("silabe-doua", "bate", "singur");
   await openAt(p, "invata", "silabe-doua", at);
@@ -1235,7 +1236,7 @@ test("bate: cine a bătut greșit cât vorbea Lio aude „Acum e rândul tău!�
   await p.click(".laba-mare"); // o bătaie, în loc de două
   await p.waitForFunction(() => !document.querySelector(".urma.e-aprinsa"), null, { timeout: 10000 }); // șirul s-a încheiat, cât Lio încă vorbește
   for (let i = 0; i < 40 && !(await p.locator(".te-asteapta").count()); i++) {
-    await p.evaluate(() => window.last.onended?.());
+    await p.evaluate(() => window.last.sfarsit?.());
     await p.waitForTimeout(40);
   }
   assert.equal(await p.locator(".laba-mare.te-asteapta").count(), 1, JSON.stringify(await p.evaluate(() => [window.spoken.map((s) => s.split("/").pop()), window.toate,
