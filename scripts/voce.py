@@ -565,6 +565,14 @@ def loudest(pcm, rate=SAMPLE_RATE):
     return 10 * math.log10(max(max(levels, default=0), 1)) - 90.3
 
 
+def onset(pcm, rate=SAMPLE_RATE):
+    """După câte secunde se aude cu adevărat o bucată: atunci bate Lio din labe, nu la „s”-ul abia șoptit de dinainte."""
+    samples, block = array.array("h", pcm), rate // 100
+    levels = [math.sqrt(sum(v * v for v in samples[i:i + block]) / block) for i in range(0, len(samples) - block + 1, block)]
+    top = max(levels, default=0)
+    return min(0.3, next((i for i, level in enumerate(levels) if level > top / 4), 0) / 100)
+
+
 def sounds_right(text, length, pcm):
     """O bucată se aude, are lungimea textului ei, iar o silabă e dintr-o suflare („să”, nu „să-ă”)."""
     if loudest(pcm) < SILENT_DB:

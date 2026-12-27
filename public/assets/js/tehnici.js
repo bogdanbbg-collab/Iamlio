@@ -610,13 +610,14 @@ window.Tehnici = (function () {
     asks(screen, { names: kind === "imagini" ? list.map(function (x, i) { return [x, box.children[i]]; }) : null });
   }
 
+  // Un copil mic ține degetul mult pe ecran când răspunde: abia aproape o secundă înseamnă „spune-mi cum se numește”.
   function longPress(node, action) {
     var timer = 0;
     var done = false;
     node.addEventListener("pointerdown", function () {
       done = false;
       clearTimeout(timer);
-      timer = setTimeout(function () { done = true; if (!J.isLocked() && node.isConnected) action(); }, 550);
+      timer = setTimeout(function () { done = true; if (!J.isLocked() && node.isConnected) action(); }, 950);
     });
     ["pointerup", "pointercancel", "pointerleave"].forEach(function (type) { node.addEventListener(type, function () { clearTimeout(timer); }); });
     node.addEventListener("contextmenu", function (event) { event.preventDefault(); });

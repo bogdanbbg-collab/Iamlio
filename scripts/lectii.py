@@ -437,19 +437,35 @@ def views():
     return out
 
 
-def view(names, manifest):
-    """Partea din manifest de care are nevoie pagina: versiunea fiecărui fișier și momentele replicilor cu pauze."""
+def view(names, manifest, onsets=None):
+    """Partea din manifest de care are nevoie pagina: versiunea fiecărui fișier și momentele replicilor cu pauze.
+    onsets (debut.json): cu cât întârzie sunetul față de începutul fiecărei bucăți, măsurat în fișier."""
+    onsets = onsets or {}
     files = manifest.get(VOICE) or {}
     times = (manifest.get("timing") or {}).get(VOICE) or {}
     have = [f"{n}.mp3" for n in names if f"{n}.mp3" in files]
     return {VOICE: {n: files[n][:10] for n in have},
-            "timing": {VOICE: {n: times[n] for n in have if len(times.get(n) or []) > 1}}}
+            "timing": {VOICE: {n: heard(times[n], onsets.get(n), files[n]) for n in have
+                               if len(times.get(n) or []) > 1 or times.get(n) and n in onsets}}}
+
+
+def heard(times, onset, digest):
+    """Momentele mutate pe sunetul adevărat; o măsurătoare făcută pe alt fișier (altă amprentă) nu se ia în seamă."""
+    if not onset or onset[0] != digest[:10] or len(onset[1]) != len(times):
+        return times
+    return [[round(start + late, 2), end] for (start, end), late in zip(times, onset[1])]
+
+
+def on_clap(name, times):
+    """Fișierele pe care bate Lio: replicile cu pauze și cuvintele."""
+    return len(times) > 1 or name.startswith(("cuv-", "vagon-"))
 
 
 def write_views(assets=ASSETS):
     """După generarea vocilor: manifestele mici, câte unul pentru fiecare fișier de conținut."""
     audio = assets / "audio"
     lessons, english = (read(audio / name / "manifest.json") for name in ("invata", "engleza"))
+    onsets = read(audio / "invata" / "debut.json")
     folder = audio / "manifeste"
     folder.mkdir(parents=True, exist_ok=True)
     made = views()
@@ -457,7 +473,7 @@ def write_views(assets=ASSETS):
         if old.stem not in made:
             old.unlink()
     for name, (mine, words) in made.items():
-        data = {"invata": view(mine, lessons), **({"engleza": view(words, english)} if words else {})}
+        data = {"invata": view(mine, lessons, onsets), **({"engleza": view(words, english)} if words else {})}
         (folder / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 

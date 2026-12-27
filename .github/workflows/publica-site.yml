@@ -97,6 +97,7 @@ jobs:
       fail-fast: true
       matrix:
         browser: [chromium, firefox, webkit]
+        parte: [silabe, restul] # pe mașini separate: împreună, browserele lente depășesc limitele de timp ale testelor
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -125,19 +126,23 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           scripts/instaleaza_browser.sh ${{ matrix.browser }}
 
-      - name: Teste în browser — ${{ matrix.browser }}
+      - name: Teste în browser — ${{ matrix.browser }}, ${{ matrix.parte }}
         run: |
           python scripts/stories.py prepare
           python scripts/stories.py index
           python scripts/stories.py stage
-          BROWSER=${{ matrix.browser }} node --test tests/e2e/*.test.mjs
+          if [ "$PARTE" = silabe ]; then teste=(tests/e2e/silabe.test.mjs)
+          else mapfile -t teste < <(ls tests/e2e/*.test.mjs | grep -v /silabe.test.mjs); fi
+          BROWSER=${{ matrix.browser }} node --test "${teste[@]}"
+        env:
+          PARTE: ${{ matrix.parte }}
 
       # Capturile de ecran, pentru verificarea vizuală (Actions → rularea → Artifacts).
       - name: Salvează capturile de ecran
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: capturi-ecran-${{ matrix.browser }}
+          name: capturi-ecran-${{ matrix.browser }}-${{ matrix.parte }}
           path: build/capturi/
           retention-days: 14
           if-no-files-found: ignore
@@ -371,7 +376,7 @@ jobs:
               echo "::error::Testele din browser nu au trecut; nu se publică nimic."
               exit 1
             fi
-            if [ "$(grep -c 'completed success$' browsere.txt)" -ge 3 ]; then
+            if [ "$(grep -c 'completed success$' browsere.txt)" -ge 6 ]; then
               cat browsere.txt
               echo "Toate testele din browser au trecut."
               break
