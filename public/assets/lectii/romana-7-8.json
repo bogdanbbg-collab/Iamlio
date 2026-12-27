@@ -30,7 +30,7 @@
    "age": "7-8",
    "subject": "romana",
    "unit": "silabe-7-8",
-   "title": "Floa-re: două vocale, o bătaie",
+   "title": "Două vocale împreună: floa-re",
    "icon": "🌸",
    "scene": "pajiste",
    "sursa": "pilot-silabe",
@@ -527,13 +527,13 @@
   },
   "silabe-consoane-gata": {"text": "Azi ai pus punți printre consoane, chiar și în castravete!", "ton": "entuziasmat"},
   "silabe-impreuna-01": {
-   "text": "floa-re. O și A se spun dintr-o suflare, așa că stau în aceeași silabă. Două bătăi, nu trei!",
+   "text": "Floa-re. O și A se spun dintr-o suflare, așa că stau în aceeași silabă. Două bătăi, nu trei!",
    "tts": "Floa… re. O și A se spun dintr-o suflare, așa că stau în aceeași silabă. Două bătăi, nu trei!",
    "ton": "vesel",
    "batai": [["floare", [[0, 0], [1, 0]]]]
   },
   "silabe-impreuna-02": {
-   "text": "câi-ne. Â și I se țin de mână. Dacă le desparți, câinele nu mai știe că îl strigi!",
+   "text": "Câi-ne. Â și I se țin de mână. Dacă le desparți, câinele nu mai știe că îl strigi!",
    "tts": "Câi… ne. Â și I se țin de mână. Dacă le desparți, câinele nu mai știe că îl strigi!",
    "ton": "vesel",
    "batai": [["câine", [[0, 0], [1, 0]]]]
@@ -653,13 +653,13 @@
    "tts": "C, H și E fac echipă… che. Apoi vine… ie. Două bătăi, cât să învârți cheia de două ori.",
    "ton": "calm"
   },
-  "silabe-capcane-06": {"text": "E din lâna Miei! Bate tu: ghem!", "ton": "vesel"},
+  "silabe-capcane-06": {"text": "Pisica se joacă cu el! Bate tu: ghem!", "ton": "vesel"},
   "silabe-capcane-06-g": {
    "text": "H nu se aude, doar îl ajută pe G. Rămâne o singură vocală, E, deci o bătaie: ghem!",
    "ton": "calm",
    "batai": [["ghem", [[0, 0.94]]]]
   },
-  "silabe-capcane-07": {"text": "Mor, mor! Bate tu: urși!", "ton": "vesel"},
+  "silabe-capcane-07": {"text": "Mormăie amândoi! Bate tu: urși!", "ton": "vesel"},
   "silabe-capcane-07-g": {
    "text": "Un urs, doi urși. Sunt mai mulți, dar bătaia e tot una: I de la sfârșit e șoptit.",
    "ton": "calm",
@@ -681,7 +681,7 @@
   },
   "silabe-capcane-10": {"text": "Care cuvânt are o singură silabă?", "ton": "vesel"},
   "silabe-capcane-10-g": {
-   "text": "Caută un I șoptit la sfârșit. min-ge are două silabe, iar gi-ra-fă are trei.",
+   "text": "Caută un I șoptit la sfârșit. Min-ge are două silabe, iar gi-ra-fă are trei.",
    "tts": "Caută un I șoptit la sfârșit. Min… ge… are două silabe, iar… gi… ra… fă… are trei.",
    "ton": "calm",
    "batai": [["minge", [[1, 0], [2, 0]]], ["girafă", [[4, 0], [5, 0], [6, 0]]]]
@@ -702,7 +702,7 @@
   },
   "silabe-capcane-13": {"text": "Care cuvânt are cele mai multe silabe?", "ton": "vesel"},
   "silabe-capcane-13-g": {
-   "text": "Nu te lua după litere, bate: cinci, una. ra-che-tă, trei. cio-co-la-tă, patru!",
+   "text": "Nu te lua după litere, bate: cinci, una. Ra-che-tă, trei. Cio-co-la-tă, patru!",
    "tts": "Nu te lua după litere, bate: cinci, una. Ra… che… tă… trei. Cio… co… la… tă… patru!",
    "ton": "calm",
    "batai": [["rachetă", [[1, 0], [2, 0], [3, 0]]], ["ciocolată", [[5, 0], [6, 0], [7, 0], [8, 0]]]]
@@ -724,7 +724,7 @@
    "ton": "vesel",
    "batai": [["stea", [[0, 0.0]]]]
   },
-  "silabe-rand-04": {"text": "Împreună: unde o rupem pe aripă la capăt de rând?", "ton": "vesel"},
+  "silabe-rand-04": {"text": "Împreună: unde rupem cuvântul aripă, la capăt de rând?", "ton": "vesel"},
   "silabe-rand-04-g": {
    "text": "Silabele sunt a-ri-pă, dar A nu stă singur la capăt. Îl ținem lângă ri: ari, liniuță, pă.",
    "tts": "Silabele sunt… a… ri… pă… dar A nu stă singur la capăt. Îl ținem lângă… ri… ari… liniuță… pă.",

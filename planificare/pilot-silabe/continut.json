@@ -24,17 +24,26 @@
  "ritual": {
   "inceput": {
    "gest": "Lio ridică labele și ciulește urechile; copilul face la fel.",
-   "versuri": ["Labe sus, urechi ciulite:", "lucruri noi, nebănuite!"],
+   "versuri": [
+    "Labe sus, urechi ciulite:",
+    "lucruri noi, nebănuite!"
+   ],
    "linie": {
     "text": "Labe sus, urechi ciulite: lucruri noi, nebănuite!"
    },
    "scurt": {
-    "text": "Labe sus, urechi ciulite!"
+    "text": "Labe sus, urechi ciulite!",
+    "versuri": [
+     "Labe sus, urechi ciulite!"
+    ]
    }
   },
   "sfarsit": {
    "gest": "Lio întinde laba; copilul „bate palma” pe ecran.",
-   "versuri": ["Laba mea și palma ta:", "azi am învățat ceva!"],
+   "versuri": [
+    "Laba mea și palma ta:",
+    "azi am învățat ceva!"
+   ],
    "linie": {
     "text": "Laba mea și palma ta: azi am învățat ceva!"
    },
@@ -48,7 +57,10 @@
   "id": "bat-din-labe",
   "nume": "Bat din labe",
   "gest": "O bătaie din palme pentru fiecare silabă; la final palmele rămân lipite și cuvântul se spune întreg.",
-  "versuri": ["Bat din palme, bat din labe,", "fac din vorbe mici silabe!"],
+  "versuri": [
+   "Bat din palme, bat din labe,",
+   "fac din vorbe mici silabe!"
+  ],
   "linie": {
    "text": "Bat din palme, bat din labe, fac din vorbe mici silabe!"
   },
@@ -115,16 +127,24 @@
  ],
  "laude": [
   {
-   "text": "Da! Am auzit fiecare bătaie!"
+   "text": "Da! Am auzit fiecare bătaie!",
+   "pentru": [
+    "BATE"
+   ]
   },
   {
    "text": "Exact! Ce urechi bune ai!"
   },
   {
-   "text": "Așa da! Bate laba!"
+   "text": "Așa da! Lăbuța sus!"
   },
   {
-   "text": "Ai prins toate silabele!"
+   "text": "Ai prins toate silabele!",
+   "pentru": [
+    "BATE",
+    "TREN",
+    "PUNTE"
+   ]
   }
  ],
  "lectii": [
@@ -178,7 +198,10 @@
      },
      "imagine": "🐮",
      "corect": 2,
-     "gresite": [1, 3],
+     "gresite": [
+      1,
+      3
+     ],
      "laGreseala": {
       "text": "Hai la vaca noastră, fără grabă: va-că. Două bătăi.",
       "tts": "Hai la vaca noastră, fără grabă… va… că. Două bătăi."
@@ -195,7 +218,10 @@
      },
      "imagine": "🐟",
      "corect": 2,
-     "gresite": [1, 3],
+     "gresite": [
+      1,
+      3
+     ],
      "laGreseala": {
       "text": "Peștele dă din coadă de două ori: peș-te.",
       "tts": "Peștele dă din coadă de două ori… peș… te."
@@ -211,7 +237,10 @@
      },
      "imagine": "🥁",
      "corect": 2,
-     "gresite": [1, 3],
+     "gresite": [
+      1,
+      3
+     ],
      "laGreseala": {
       "text": "Pune mâna sub bărbie și spune: to-bă. Coboară de două ori.",
       "tts": "Pune mâna sub bărbie și spune… to… bă. Coboară de două ori."
@@ -227,7 +256,10 @@
      },
      "imagine": "🍐",
      "corect": 2,
-     "gresite": [1, 3],
+     "gresite": [
+      1,
+      3
+     ],
      "laGreseala": {
       "text": "Mușcăm para de două ori: pa-ră. Ham, ham!",
       "tts": "Mușcăm para de două ori… pa… ră. Ham, ham!"
@@ -243,7 +275,10 @@
      },
      "imagine": "🌙",
      "corect": 2,
-     "gresite": [1, 3],
+     "gresite": [
+      1,
+      3
+     ],
      "laGreseala": {
       "text": "Batem pe vârfuri, ca noaptea: lu-nă. Două bătăi moi.",
       "tts": "Batem pe vârfuri, ca noaptea… lu… nă. Două bătăi moi."
@@ -259,7 +294,10 @@
      },
      "imagine": "🎈",
      "corect": 2,
-     "gresite": [1, 3],
+     "gresite": [
+      1,
+      3
+     ],
      "laGreseala": {
       "text": "Suflăm în balon de două ori: ba-lon. Gata, e mare!",
       "tts": "Suflăm în balon de două ori… ba… lon. Gata, e mare!"
@@ -275,7 +313,10 @@
      "imagine": "🦊",
      "variante": "urme",
      "corect": 2,
-     "gresite": [1, 3],
+     "gresite": [
+      1,
+      3
+     ],
      "laGreseala": {
       "text": "Vulpea face doi pași: vul-pe. Câte un pas la fiecare bătaie.",
       "tts": "Vulpea face doi pași… vul… pe. Câte un pas la fiecare bătaie."
@@ -287,13 +328,16 @@
      "faza": "provocare",
      "mecanica": "ALEGE",
      "linie": {
-      "text": "Eu bat rar. Pe cine am strigat? ti-gru!",
+      "text": "Eu bat rar. Pe cine am strigat? Ti-gru!",
       "tts": "Eu bat rar. Pe cine am strigat? Ti… gru!"
      },
      "imagine": null,
      "variante": "imagini",
      "corect": "tigru",
-     "gresite": ["zebră", "panda"],
+     "gresite": [
+      "zebră",
+      "panda"
+     ],
      "laGreseala": {
       "text": "Lipim cele două bucăți: ti-gru. Tigru! Face rrr!",
       "tts": "Lipim cele două bucăți… ti… gru. Tigru! Face rrr!"
@@ -347,7 +391,9 @@
      },
      "imagine": "🐺",
      "corect": 1,
-     "gresite": [2],
+     "gresite": [
+      2
+     ],
      "laGreseala": {
       "text": "Lupul spune scurt: lup! Batem o dată, apoi ținem palmele lipite."
      }
@@ -362,7 +408,9 @@
      },
      "imagine": "🍎",
      "corect": 1,
-     "gresite": [2],
+     "gresite": [
+      2
+     ],
      "laGreseala": {
       "text": "Un măr, o mușcătură, o bătaie: măr!"
      }
@@ -377,7 +425,9 @@
      },
      "imagine": "🐷",
      "corect": 1,
-     "gresite": [2],
+     "gresite": [
+      2
+     ],
      "laGreseala": {
       "text": "Bărbia coboară o dată: porc! O bătaie ajunge."
      }
@@ -392,7 +442,9 @@
      },
      "imagine": "☁️",
      "corect": 1,
-     "gresite": [2],
+     "gresite": [
+      2
+     ],
      "laGreseala": {
       "text": "Norul e moale și scurt: nor! Bate o dată, ca un fulg."
      }
@@ -407,7 +459,9 @@
      },
      "imagine": "🚂",
      "corect": 1,
-     "gresite": [2],
+     "gresite": [
+      2
+     ],
      "laGreseala": {
       "text": "Trenul e lung, dar cuvântul e scurt: tren! O bătaie."
      }
@@ -422,7 +476,10 @@
      },
      "imagine": "🦆",
      "corect": 2,
-     "gresite": [1, 3],
+     "gresite": [
+      1,
+      3
+     ],
      "laGreseala": {
       "text": "Rața vrea două bătăi: ra-ță. Nu se lasă cu una!",
       "tts": "Rața vrea două bătăi… ra… ță. Nu se lasă cu una!"
@@ -438,7 +495,10 @@
      "imagine": "🐴",
      "variante": "urme",
      "corect": 1,
-     "gresite": [2, 3],
+     "gresite": [
+      2,
+      3
+     ],
      "laGreseala": {
       "text": "Calul bate o dată din copită: cal! Tropa, și gata."
      },
@@ -455,11 +515,19 @@
      "corect": [
       {
        "eticheta": "🐾",
-       "cuvinte": ["melc", "brad", "tort"]
+       "cuvinte": [
+        "melc",
+        "brad",
+        "tort"
+       ]
       },
       {
        "eticheta": "🐾🐾",
-       "cuvinte": ["panda", "cocoș", "zebră"]
+       "cuvinte": [
+        "panda",
+        "cocoș",
+        "zebră"
+       ]
       }
      ],
      "gresite": "cuvântul pus în celălalt coș",
@@ -519,7 +587,10 @@
      },
      "imagine": "🚗",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Mașina face trei bip-uri: ma-și-nă. Bip, bip, bip!",
       "tts": "Mașina face trei bip-uri… ma… și… nă. Bip, bip, bip!"
@@ -536,7 +607,10 @@
      },
      "imagine": "🐘",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Elefantul începe cu o bătaie mică: e-le-fant. Să n-o pierdem!",
       "tts": "Elefantul începe cu o bătaie mică… e… le… fant. Să n-o pierdem!"
@@ -552,7 +626,10 @@
      },
      "imagine": "🍓",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Trei căpșuni, trei bătăi: căp-șu-nă. Una pentru Lio!",
       "tts": "Trei căpșuni, trei bătăi… căp… șu… nă. Una pentru Lio!"
@@ -568,7 +645,10 @@
      },
      "imagine": "🐜",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Furnica nu sare niciun pas: fur-ni-că. Trei pași.",
       "tts": "Furnica nu sare niciun pas… fur… ni… că. Trei pași."
@@ -584,7 +664,10 @@
      },
      "imagine": "🦋",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Dă din aripi de trei ori: flu-tu-re. Și zboară!",
       "tts": "Dă din aripi de trei ori… flu… tu… re. Și zboară!"
@@ -600,7 +683,10 @@
      },
      "imagine": "🦜",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Papagalul spune pa de două ori: pa-pa-gal. Bate-le pe amândouă!",
       "tts": "Papagalul spune… pa… de două ori… pa… pa… gal. Bate-le pe amândouă!"
@@ -615,9 +701,18 @@
      },
      "imagine": null,
      "corect": [
-      ["urs", 1],
-      ["lună", 2],
-      ["ananas", 3]
+      [
+       "urs",
+       1
+      ],
+      [
+       "lună",
+       2
+      ],
+      [
+       "ananas",
+       3
+      ]
      ],
      "gresite": "orice altă pereche",
      "laGreseala": {
@@ -629,13 +724,16 @@
      "faza": "provocare",
      "mecanica": "ALEGE",
      "linie": {
-      "text": "Eu bat rar. Cine înoată? ba-le-nă!",
+      "text": "Eu bat rar. Cine înoată? Ba-le-nă!",
       "tts": "Eu bat rar. Cine înoată? Ba… le… nă!"
      },
      "imagine": null,
      "variante": "imagini",
      "corect": "balenă",
-     "gresite": ["banană", "pește"],
+     "gresite": [
+      "banană",
+      "pește"
+     ],
      "laGreseala": {
       "text": "Ascultă mijlocul: ba-le-nă. Balena stropește pe toată lumea!",
       "tts": "Ascultă mijlocul… ba… le… nă. Balena stropește pe toată lumea!"
@@ -661,7 +759,7 @@
      "mecanica": "BATE",
      "cuvant": "veveriță",
      "linie": {
-      "text": "ve-ve-ri-ță. Patru bătăi! Ce cuvânt lung!",
+      "text": "Ve-ve-ri-ță. Patru bătăi! Ce cuvânt lung!",
       "tts": "Ve… ve… ri… ță. Patru bătăi! Ce cuvânt lung!"
      },
      "imagine": "🐿️",
@@ -691,7 +789,10 @@
      },
      "imagine": "🐞",
      "corect": 4,
-     "gresite": [3, 5],
+     "gresite": [
+      3,
+      5
+     ],
      "laGreseala": {
       "text": "Merge pe patru petale, câte o bătaie: bu-bu-ru-ză. Patru!",
       "tts": "Merge pe patru petale, câte o bătaie… bu… bu… ru… ză. Patru!"
@@ -707,9 +808,11 @@
      "imagine": null,
      "variante": "imagini",
      "corect": "albină",
-     "gresite": ["urs"],
+     "gresite": [
+      "urs"
+     ],
      "laGreseala": {
-      "text": "Ursul e mare, dar are o bătaie. al-bi-nă are trei!",
+      "text": "Ursul e mare, dar are o bătaie. Al-bi-nă are trei!",
       "tts": "Ursul e mare, dar are o bătaie. Al… bi… nă… are trei!"
      }
     },
@@ -723,7 +826,9 @@
      "imagine": null,
      "variante": "imagini",
      "corect": "furnică",
-     "gresite": ["cal"],
+     "gresite": [
+      "cal"
+     ],
      "laGreseala": {
       "text": "Nu ne uităm cât e de mare! Batem: cal. Apoi: fur-ni-că.",
       "tts": "Nu ne uităm cât e de mare! Batem: cal. Apoi… fur… ni… că."
@@ -739,10 +844,12 @@
      "imagine": null,
      "variante": "imagini",
      "corect": "melc",
-     "gresite": ["umbrelă"],
+     "gresite": [
+      "umbrelă"
+     ],
      "laGreseala": {
-      "text": "um-bre-lă are trei bătăi. Melc are una. Scurt înseamnă puține.",
-      "tts": "Um… bre… lă… are trei bătăi. Melc are una. Scurt înseamnă puține."
+      "text": "Um-bre-lă are trei bătăi. Melc are una. Scurt înseamnă puține bătăi.",
+      "tts": "Um… bre… lă… are trei bătăi. Melc are una. Scurt înseamnă puține bătăi."
      }
     },
     {
@@ -755,7 +862,10 @@
      },
      "imagine": "🦛",
      "corect": 4,
-     "gresite": [3, 5],
+     "gresite": [
+      3,
+      5
+     ],
      "laGreseala": {
       "text": "O luăm ușor, bucată cu bucată: hi-po-po-tam. Patru bătăi.",
       "tts": "O luăm ușor, bucată cu bucată… hi… po… po… tam. Patru bătăi."
@@ -771,9 +881,11 @@
      "imagine": null,
      "variante": "imagini",
      "corect": "morcov",
-     "gresite": ["pat"],
+     "gresite": [
+      "pat"
+     ],
      "laGreseala": {
-      "text": "În pat te întinzi, dar cuvântul e scurt: pat! mor-cov are două.",
+      "text": "În pat te întinzi, dar cuvântul e scurt: pat! Mor-cov are două.",
       "tts": "În pat te întinzi, dar cuvântul e scurt: pat! Mor… cov… are două."
      }
     },
@@ -787,7 +899,10 @@
      },
      "imagine": "🐙",
      "corect": 5,
-     "gresite": [4, 6],
+     "gresite": [
+      4,
+      6
+     ],
      "laGreseala": {
       "text": "Numără cu degetele de la o mână: ca-ra-ca-ti-ță. Cinci!",
       "tts": "Numără cu degetele de la o mână… ca… ra… ca… ti… ță. Cinci!"
@@ -803,9 +918,12 @@
      "imagine": null,
      "variante": "imagini",
      "corect": "bufniță",
-     "gresite": ["măr", "vacă"],
+     "gresite": [
+      "măr",
+      "vacă"
+     ],
      "laGreseala": {
-      "text": "Batem pe rând: măr, una. va-că, două. buf-ni-ță, trei!",
+      "text": "Batem pe rând: măr, una. Va-că, două. Buf-ni-ță, trei!",
       "tts": "Batem pe rând: măr, una. Va… că… două. Buf… ni… ță… trei!"
      }
     }
@@ -860,7 +978,10 @@
      },
      "imagine": "🥔",
      "corect": 2,
-     "gresite": [1, 3],
+     "gresite": [
+      1,
+      3
+     ],
      "laGreseala": {
       "text": "Cartoful sare de două ori din oală: car-tof. O săritură e o silabă.",
       "tts": "Cartoful sare de două ori din oală… car… tof. O săritură e o silabă."
@@ -877,7 +998,10 @@
      },
      "imagine": "🦢",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Lebăda vâslește de trei ori: le-bă-dă. Simți bărbia? Coboară la fiecare silabă.",
       "tts": "Lebăda vâslește de trei ori… le… bă… dă. Simți bărbia? Coboară la fiecare silabă."
@@ -893,7 +1017,9 @@
      },
      "imagine": "🦀",
      "corect": 1,
-     "gresite": [2],
+     "gresite": [
+      2
+     ],
      "laGreseala": {
       "text": "Crabul prinde o singură dată: crab! Cuvântul se spune dintr-o mișcare, deci are o silabă."
      }
@@ -908,7 +1034,10 @@
      },
      "imagine": "🐬",
      "corect": 2,
-     "gresite": [1, 3],
+     "gresite": [
+      1,
+      3
+     ],
      "laGreseala": {
       "text": "Delfinul sare de două ori peste val: del-fin. La fiecare săritură, o bătaie.",
       "tts": "Delfinul sare de două ori peste val… del… fin. La fiecare săritură, o bătaie."
@@ -924,7 +1053,10 @@
      },
      "imagine": "🎺",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Suflă rar în trompetă: trom-pe-tă. Trom e prima suflare, apoi încă două.",
       "tts": "Suflă rar în trompetă… trom… pe… tă. Trom… e prima suflare, apoi încă două."
@@ -940,7 +1072,9 @@
      },
      "imagine": "🎲",
      "corect": 1,
-     "gresite": [2],
+     "gresite": [
+      2
+     ],
      "laGreseala": {
       "text": "Zarul cade o singură dată: zar! E un cuvânt mic, cu o silabă."
      }
@@ -955,7 +1089,10 @@
      },
      "imagine": "🐊",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Deschidem gura crocodilului de trei ori: cro-co-dil. Trei silabe și niciun deget lipsă!",
       "tts": "Deschidem gura crocodilului de trei ori… cro… co… dil. Trei silabe și niciun deget lipsă!"
@@ -971,7 +1108,10 @@
      "imagine": "🧳",
      "variante": "urme",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Punem în valiză câte o silabă: va, apoi li, apoi ză. Câte am pus?",
       "tts": "Punem în valiză câte o silabă… va… apoi… li… apoi… ză. Câte am pus?"
@@ -988,9 +1128,12 @@
      "imagine": null,
      "variante": "imagini",
      "corect": "foc",
-     "gresite": ["săpun", "salată"],
+     "gresite": [
+      "săpun",
+      "salată"
+     ],
      "laGreseala": {
-      "text": "să-pun are două, sa-la-tă are trei. Caută cuvântul pe care îl spui dintr-odată.",
+      "text": "Să-pun are două, sa-la-tă are trei. Caută cuvântul pe care îl spui dintr-odată.",
       "tts": "Să… pun… are două… sa… la… tă… are trei. Caută cuvântul pe care îl spui dintr-odată."
      }
     },
@@ -1004,7 +1147,10 @@
      },
      "imagine": "🚑",
      "corect": 4,
-     "gresite": [3, 5],
+     "gresite": [
+      3,
+      5
+     ],
      "laGreseala": {
       "text": "Sirena se aprinde de patru ori: am-bu-lan-ță. Spune cu mine, fără grabă.",
       "tts": "Sirena se aprinde de patru ori… am… bu… lan… ță. Spune cu mine, fără grabă."
@@ -1021,11 +1167,19 @@
      "corect": [
       {
        "eticheta": "🐾🐾",
-       "cuvinte": ["borcan", "cangur", "hartă"]
+       "cuvinte": [
+        "borcan",
+        "cangur",
+        "hartă"
+       ]
       },
       {
        "eticheta": "🐾🐾🐾",
-       "cuvinte": ["cămilă", "mătură", "vânătă"]
+       "cuvinte": [
+        "cămilă",
+        "mătură",
+        "vânătă"
+       ]
       }
      ],
      "gresite": "cuvântul pus în celălalt coș",
@@ -1053,7 +1207,7 @@
      "mecanica": "BATE",
      "cuvant": "banană",
      "linie": {
-      "text": "S-a rupt un cuvânt! ba-na-nă. Lipesc labele, lipesc silabele: banană!",
+      "text": "S-a rupt un cuvânt! Ba-na-nă. Lipesc labele, lipesc silabele: banană!",
       "tts": "S-a rupt un cuvânt! Ba… na… nă. Lipesc labele, lipesc silabele: banană!"
      },
      "imagine": "🍌",
@@ -1084,7 +1238,10 @@
      },
      "imagine": "🍁",
      "corect": 2,
-     "gresite": [1, 3],
+     "gresite": [
+      1,
+      3
+     ],
      "laGreseala": {
       "text": "Întâi rar, apoi repede: frun-ză. Frunză! Lipiciul e în palme.",
       "tts": "Întâi rar, apoi repede… frun… ză. Frunză! Lipiciul e în palme."
@@ -1101,7 +1258,10 @@
      },
      "imagine": "🧭",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Pornim în explorare din trei bucăți: bu-so-lă. Busolă! Acum știm drumul.",
       "tts": "Pornim în explorare din trei bucăți… bu… so… lă. Busolă! Acum știm drumul."
@@ -1112,15 +1272,18 @@
      "faza": "singur",
      "mecanica": "ALEGE",
      "linie": {
-      "text": "Ce am spus? po-rumb!",
+      "text": "Ce am spus? Po-rumb!",
       "tts": "Ce am spus? Po… rumb!"
      },
      "imagine": null,
      "variante": "imagini",
      "corect": "porumb",
-     "gresite": ["porumbel", "panda"],
+     "gresite": [
+      "porumbel",
+      "panda"
+     ],
      "laGreseala": {
-      "text": "După rumb nu mai vine nimic, deci nu zboară. po-rumb: porumb, bun de fiert!",
+      "text": "După rumb nu mai vine nimic, deci nu zboară. Po-rumb: porumb, bun de fiert!",
       "tts": "După… rumb… nu mai vine nimic, deci nu zboară. Po… rumb… porumb, bun de fiert!"
      }
     },
@@ -1129,13 +1292,16 @@
      "faza": "singur",
      "mecanica": "ALEGE",
      "linie": {
-      "text": "Ce am spus? car-te!",
+      "text": "Ce am spus? Car-te!",
       "tts": "Ce am spus? Car… te!"
      },
      "imagine": null,
      "variante": "imagini",
      "corect": "carte",
-     "gresite": ["cartof", "castor"],
+     "gresite": [
+      "cartof",
+      "castor"
+     ],
      "laGreseala": {
       "text": "Începe cu car, ca un cartof, dar se termină cu te. Carte! Pe aceasta o citim.",
       "tts": "Începe cu… car… ca un cartof, dar se termină cu… te. Carte! Pe aceasta o citim."
@@ -1146,13 +1312,16 @@
      "faza": "singur",
      "mecanica": "ALEGE",
      "linie": {
-      "text": "Ce am spus? bu-ni-că!",
+      "text": "Ce am spus? Bu-ni-că!",
       "tts": "Ce am spus? Bu… ni… că!"
      },
      "imagine": null,
      "variante": "imagini",
      "corect": "bunică",
-     "gresite": ["bunic", "buburuză"],
+     "gresite": [
+      "bunic",
+      "buburuză"
+     ],
      "laGreseala": {
       "text": "Bunicul are două silabe, bunica are trei. Ascultă ultima: bu-ni-că.",
       "tts": "Bunicul are două silabe, bunica are trei. Ascultă ultima… bu… ni… că."
@@ -1163,13 +1332,16 @@
      "faza": "singur",
      "mecanica": "ALEGE",
      "linie": {
-      "text": "Ce am spus? cas-ta-nă!",
+      "text": "Ce am spus? Cas-ta-nă!",
       "tts": "Ce am spus? Cas… ta… nă!"
      },
      "imagine": null,
      "variante": "imagini",
      "corect": "castană",
-     "gresite": ["castor", "castel"],
+     "gresite": [
+      "castor",
+      "castel"
+     ],
      "laGreseala": {
       "text": "Toate încep cu cas! Ascultă ce urmează: ta, apoi nă. Castană!",
       "tts": "Toate încep cu… cas! Ascultă ce urmează… ta… apoi… nă. Castană!"
@@ -1180,13 +1352,16 @@
      "faza": "singur",
      "mecanica": "ALEGE",
      "linie": {
-      "text": "Ce am spus? ba-lon!",
+      "text": "Ce am spus? Ba-lon!",
       "tts": "Ce am spus? Ba… lon!"
      },
      "imagine": null,
      "variante": "imagini",
      "corect": "balon",
-     "gresite": ["balenă", "banană"],
+     "gresite": [
+      "balenă",
+      "banană"
+     ],
      "laGreseala": {
       "text": "Numai două silabe: ba-lon. Balena și banana au câte trei. Balon, sus pe cer!",
       "tts": "Numai două silabe… ba… lon. Balena și banana au câte trei. Balon, sus pe cer!"
@@ -1197,13 +1372,16 @@
      "faza": "singur",
      "mecanica": "ALEGE",
      "linie": {
-      "text": "Ce am spus? tran-da-fir!",
+      "text": "Ce am spus? Tran-da-fir!",
       "tts": "Ce am spus? Tran… da… fir!"
      },
      "imagine": null,
      "variante": "imagini",
      "corect": "trandafir",
-     "gresite": ["trompetă", "tractor"],
+     "gresite": [
+      "trompetă",
+      "tractor"
+     ],
      "laGreseala": {
       "text": "Miroase frumos și are ghimpi: tran-da-fir. Trandafir! Trompeta doar cântă.",
       "tts": "Miroase frumos și are ghimpi… tran… da… fir. Trandafir! Trompeta doar cântă."
@@ -1220,7 +1398,10 @@
      },
      "imagine": "🐛",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Omida începe cu o silabă cât un punct: o. Apoi vin mi și dă. Trei bătăi.",
       "tts": "Omida începe cu o silabă cât un punct… o. Apoi vin… mi… și… dă. Trei bătăi."
@@ -1237,7 +1418,10 @@
      },
      "imagine": "❤️",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Pune palma pe piept și bate rar: i-ni-mă. Prima silabă e un singur sunet.",
       "tts": "Pune palma pe piept și bate rar… i… ni… mă. Prima silabă e un singur sunet."
@@ -1248,13 +1432,16 @@
      "faza": "provocare",
      "mecanica": "ALEGE",
      "linie": {
-      "text": "Greu de tot! Ce am spus? tro-ti-ne-tă!",
+      "text": "Greu de tot! Ce am spus? Tro-ti-ne-tă!",
       "tts": "Greu de tot! Ce am spus? Tro… ti… ne… tă!"
      },
      "imagine": null,
      "variante": "imagini",
      "corect": "trotinetă",
-     "gresite": ["trompetă", "ambulanță"],
+     "gresite": [
+      "trompetă",
+      "ambulanță"
+     ],
      "laGreseala": {
       "text": "Are patru silabe și două roți: tro-ti-ne-tă. Trompeta are trei și nicio roată!",
       "tts": "Are patru silabe și două roți… tro… ti… ne… tă. Trompeta are trei și nicio roată!"
@@ -1311,7 +1498,10 @@
      },
      "imagine": "🪶",
      "corect": 2,
-     "gresite": [1, 3],
+     "gresite": [
+      1,
+      3
+     ],
      "laGreseala": {
       "text": "Pana cade în două legănări: pa-nă. La prima bătaie auzi pa.",
       "tts": "Pana cade în două legănări… pa… nă. La prima bătaie auzi… pa."
@@ -1328,7 +1518,10 @@
      },
      "imagine": "🧽",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Stoarcem buretele de trei ori: bu-re-te. Prima stoarcere face bu!",
       "tts": "Stoarcem buretele de trei ori… bu… re… te. Prima stoarcere face… bu!"
@@ -1345,7 +1538,10 @@
      "imagine": null,
      "variante": "imagini",
      "corect": "balenă",
-     "gresite": ["tobă", "mașină"],
+     "gresite": [
+      "tobă",
+      "mașină"
+     ],
      "laGreseala": {
       "text": "Balon începe cu ba. Spune începutul fiecăreia: to, ma, ba. Care e la fel?",
       "tts": "Balon începe cu… ba. Spune începutul fiecăreia… to… ma… ba. Care e la fel?"
@@ -1362,7 +1558,10 @@
      "imagine": null,
      "variante": "imagini",
      "corect": "cartof",
-     "gresite": ["tigru", "mână"],
+     "gresite": [
+      "tigru",
+      "mână"
+     ],
      "laGreseala": {
       "text": "Bate doar prima dată: car. Acum caută-l în farfurie: car-tof!",
       "tts": "Bate doar prima dată… car. Acum caută-l în farfurie… car… tof!"
@@ -1379,7 +1578,10 @@
      "imagine": null,
      "variante": "imagini",
      "corect": "busolă",
-     "gresite": ["pisică", "valiză"],
+     "gresite": [
+      "pisică",
+      "valiză"
+     ],
      "laGreseala": {
       "text": "Începutul bunicului e bu. Pisica începe cu pi, valiza cu va. Mai rămâne una!",
       "tts": "Începutul bunicului e… bu. Pisica începe cu… pi… valiza cu… va. Mai rămâne una!"
@@ -1396,7 +1598,10 @@
      "imagine": null,
      "variante": "imagini",
      "corect": "picătură",
-     "gresite": ["pară", "pepene"],
+     "gresite": [
+      "pară",
+      "pepene"
+     ],
      "laGreseala": {
       "text": "Toate încep cu același sunet, dar silaba e alta: pi, pa, pe. Pisica vrea pi!",
       "tts": "Toate încep cu același sunet, dar silaba e alta… pi… pa… pe. Pisica vrea… pi!"
@@ -1412,10 +1617,17 @@
      },
      "imagine": "🥗",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Lio ronțăie salata în trei: sa-la-tă. La prima bătaie se aude sa.",
       "tts": "Lio ronțăie salata în trei… sa… la… tă. La prima bătaie se aude… sa."
+     },
+     "dupa": {
+      "text": "La prima bătaie se aude sa. Sa, ca la salam!",
+      "tts": "La prima bătaie se aude… sa. Ca la salam!"
      }
     },
     {
@@ -1427,9 +1639,18 @@
      },
      "imagine": null,
      "corect": [
-      ["casă", "capră"],
-      ["vacă", "valiză"],
-      ["bunică", "burete"]
+      [
+       "casă",
+       "capră"
+      ],
+      [
+       "vacă",
+       "valiză"
+      ],
+      [
+       "bunică",
+       "burete"
+      ]
      ],
      "gresite": "orice altă pereche",
      "laGreseala": {
@@ -1445,13 +1666,22 @@
      },
      "imagine": null,
      "corect": [
-      ["castel", "castor"],
-      ["carte", "cartof"],
-      ["porumb", "porumbel"]
+      [
+       "castel",
+       "castor"
+      ],
+      [
+       "carte",
+       "cartof"
+      ],
+      [
+       "porumb",
+       "porumbel"
+      ]
      ],
      "gresite": "orice altă pereche",
      "laGreseala": {
-      "text": "cas și car seamănă, dar sfârșitul lor e altul. Castorul sâsâie: cas!",
+      "text": "Cas și car seamănă, dar sfârșitul lor e altul. Castorul sâsâie: cas!",
       "tts": "Cas… și… car… seamănă, dar sfârșitul lor e altul. Castorul sâsâie… cas!"
      }
     },
@@ -1465,7 +1695,10 @@
      },
      "imagine": "🥨",
      "corect": 2,
-     "gresite": [1, 3],
+     "gresite": [
+      1,
+      3
+     ],
      "laGreseala": {
       "text": "Rupem covrigul în două, unul pentru tine: co-vrig. Două silabe, prima e co.",
       "tts": "Rupem covrigul în două, unul pentru tine… co… vrig. Două silabe, prima e… co."
@@ -1480,9 +1713,18 @@
      },
      "imagine": null,
      "corect": [
-      ["cămilă", "cărămidă"],
-      ["aripă", "avocado"],
-      ["mamut", "mașină"]
+      [
+       "cămilă",
+       "cărămidă"
+      ],
+      [
+       "aripă",
+       "avocado"
+      ],
+      [
+       "mamut",
+       "mașină"
+      ]
      ],
      "gresite": "orice altă pereche",
      "laGreseala": {
@@ -1510,7 +1752,7 @@
      "mecanica": "BATE",
      "cuvant": "lingură",
      "linie": {
-      "text": "Ascund o silabă sub labă! lin-gu-ră. Fără lin rămâne gu-ră. Gură! Acolo merge lingura.",
+      "text": "Ascund o silabă sub labă! Lin-gu-ră. Fără lin rămâne gu-ră. Gură! Acolo merge lingura.",
       "tts": "Ascund o silabă sub labă! Lin… gu… ră. Fără… lin… rămâne… gu… ră. Gură! Acolo merge lingura."
      },
      "imagine": "🥄",
@@ -1524,7 +1766,7 @@
      "mecanica": "BATE",
      "cuvant": "cocoș",
      "linie": {
-      "text": "co-coș. Ascund primul co și rămâne coș. Cocoșul stătea într-un coș!",
+      "text": "Co-coș. Ascund primul co și rămâne coș. Cocoșul stătea într-un coș!",
       "tts": "Co… coș. Ascund primul… co… și rămâne coș. Cocoșul stătea într-un coș!"
      },
      "imagine": "🐓",
@@ -1543,12 +1785,19 @@
      },
      "imagine": "🚗",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Trei bătăi: ma-și-nă. Ascundem ma și rămâne și-nă. Șină, pe unde trece trenul!",
       "tts": "Trei bătăi… ma… și… nă. Ascundem… ma… și rămâne… și… nă. Șină, pe unde trece trenul!"
      },
-     "imagineDupa": "🚂"
+     "imagineDupa": "🚂",
+     "dupa": {
+      "text": "Ascund ma… și rămâne și-nă. Șină!",
+      "tts": "Ascund… ma… și rămâne… și… nă. Șină!"
+     }
     },
     {
      "id": "silabe-ascund-04",
@@ -1561,10 +1810,17 @@
      },
      "imagine": "🐼",
      "corect": 2,
-     "gresite": [1, 3],
+     "gresite": [
+      1,
+      3
+     ],
      "laGreseala": {
       "text": "Două bătăi: pan-da. Ascundem pan și rămâne da. Panda spune da!",
       "tts": "Două bătăi… pan… da. Ascundem… pan… și rămâne… da. Panda spune da!"
+     },
+     "dupa": {
+      "text": "Ascund pan… și rămâne da. Panda spune da!",
+      "tts": "Ascund… pan… și rămâne… da. Panda spune da!"
      }
     },
     {
@@ -1578,13 +1834,18 @@
      "imagine": "🥜",
      "variante": "imagini",
      "corect": "lună",
-     "gresite": ["alună", "lup"],
+     "gresite": [
+      "alună",
+      "lup"
+     ],
      "laGreseala": {
-      "text": "Mănânc prima bucățică, a. Ce a rămas? lu-nă. Luminează noaptea!",
+      "text": "Mănânc prima bucățică, a. Ce a rămas? Lu-nă. Luminează noaptea!",
       "tts": "Mănânc prima bucățică… a. Ce a rămas? Lu… nă. Luminează noaptea!"
      },
      "cuvant": "alună",
-     "ascunde": [0]
+     "ascunde": [
+      0
+     ]
     },
     {
      "id": "silabe-ascund-06",
@@ -1597,13 +1858,18 @@
      "imagine": "🍉",
      "variante": "imagini",
      "corect": "pene",
-     "gresite": ["pepene", "pană"],
+     "gresite": [
+      "pepene",
+      "pană"
+     ],
      "laGreseala": {
       "text": "Are pe de două ori! Ascund doar unul și rămâne pe-ne. Mai multe pene, nu una.",
       "tts": "Are… pe… de două ori! Ascund doar unul și rămâne… pe… ne. Mai multe pene, nu una."
      },
      "cuvant": "pepene",
-     "ascunde": [0]
+     "ascunde": [
+      0
+     ]
     },
     {
      "id": "silabe-ascund-07",
@@ -1616,13 +1882,19 @@
      "imagine": "🍍",
      "variante": "imagini",
      "corect": "nas",
-     "gresite": ["ananas", "os"],
+     "gresite": [
+      "ananas",
+      "os"
+     ],
      "laGreseala": {
       "text": "Acum am ascuns două silabe, a-na. A rămas ultima: nas! Cu el miroși ananasul.",
       "tts": "Acum am ascuns două silabe… a… na. A rămas ultima: nas! Cu el miroși ananasul."
      },
      "cuvant": "ananas",
-     "ascunde": [0, 1]
+     "ascunde": [
+      0,
+      1
+     ]
     },
     {
      "id": "silabe-ascund-08",
@@ -1635,12 +1907,21 @@
      },
      "imagine": "☂️",
      "corect": 2,
-     "gresite": [1, 3],
+     "gresite": [
+      1,
+      3
+     ],
      "laGreseala": {
       "text": "Um s-a ascuns de ploaie, pe el nu-l batem. Rămâne bre-lă: două bătăi.",
       "tts": "Um… s-a ascuns de ploaie, pe el nu-l batem. Rămâne… bre… lă… două bătăi."
      },
-     "ascunde": [0]
+     "ascunde": [
+      0
+     ],
+     "dupa": {
+      "text": "Fără um rămâne bre-lă. Ce nume caraghios!",
+      "tts": "Fără… um… rămâne… bre… lă. Ce nume caraghios!"
+     }
     },
     {
      "id": "silabe-ascund-09",
@@ -1653,13 +1934,18 @@
      "imagine": null,
      "variante": "imagini",
      "corect": "crocodil",
-     "gresite": ["delfin", "papagal"],
+     "gresite": [
+      "delfin",
+      "papagal"
+     ],
      "laGreseala": {
       "text": "Pune la început cro, cum fac dinții lui: cro-co-dil. Acum e întreg!",
       "tts": "Pune la început… cro… cum fac dinții lui… cro… co… dil. Acum e întreg!"
      },
      "cuvant": "crocodil",
-     "ascunde": [0]
+     "ascunde": [
+      0
+     ]
     },
     {
      "id": "silabe-ascund-10",
@@ -1672,13 +1958,19 @@
      "imagine": null,
      "variante": "imagini",
      "corect": "buburuză",
-     "gresite": ["balenă", "furnică"],
+     "gresite": [
+      "balenă",
+      "furnică"
+     ],
      "laGreseala": {
       "text": "Lipsește bu-bu. Pune-l la loc: bu-bu-ru-ză. Are puncte negre pe spate.",
       "tts": "Lipsește… bu… bu. Pune-l la loc… bu… bu… ru… ză. Are puncte negre pe spate."
      },
      "cuvant": "buburuză",
-     "ascunde": [0, 1]
+     "ascunde": [
+      0,
+      1
+     ]
     },
     {
      "id": "silabe-ascund-11",
@@ -1691,13 +1983,18 @@
      "imagine": null,
      "variante": "imagini",
      "corect": "trandafir",
-     "gresite": ["tractor", "trompetă"],
+     "gresite": [
+      "tractor",
+      "trompetă"
+     ],
      "laGreseala": {
       "text": "Mai pun o silabă la coadă, fir: tran-da-fir. Acum miroase a floare!",
       "tts": "Mai pun o silabă la coadă… fir… tran… da… fir. Acum miroase a floare!"
      },
      "cuvant": "trandafir",
-     "ascunde": [2]
+     "ascunde": [
+      2
+     ]
     },
     {
      "id": "silabe-ascund-12",
@@ -1710,12 +2007,21 @@
      },
      "imagine": "🥒",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Am ronțăit doar cas. Au rămas tra, ve și te: trei bătăi.",
       "tts": "Am ronțăit doar… cas. Au rămas… tra… ve… și… te… trei bătăi."
      },
-     "ascunde": [0]
+     "ascunde": [
+      0
+     ],
+     "dupa": {
+      "text": "Fără cas rămâne tra-ve-te. L-am ronțăit!",
+      "tts": "Fără… cas… rămâne… tra… ve… te. L-am ronțăit!"
+     }
     },
     {
      "id": "silabe-ascund-13",
@@ -1725,16 +2031,21 @@
       "text": "Ascund a. Ce rămâne din a-ca-să?",
       "tts": "Ascund… a. Ce rămâne din… a… ca… să?"
      },
-     "imagine": "🦁",
+     "imagine": "🏡",
      "variante": "imagini",
      "corect": "casă",
-     "gresite": ["capră", "castel"],
+     "gresite": [
+      "capră",
+      "castel"
+     ],
      "laGreseala": {
-      "text": "Fără a rămâne ca-să. Bravo, Lio a ajuns la ușă!",
-      "tts": "Fără… a… rămâne… ca… să. Bravo, Lio a ajuns la ușă!"
+      "text": "Fără a rămâne ca-să. Acasă e o casă care te așteaptă!",
+      "tts": "Fără… a… rămâne… ca… să. Acasă e o casă care te așteaptă!"
      },
      "cuvant": "acasă",
-     "ascunde": [0]
+     "ascunde": [
+      0
+     ]
     }
    ]
   },
@@ -1761,7 +2072,9 @@
      },
      "imagine": "🏔️",
      "mod": "silabe",
-     "corect": [3],
+     "corect": [
+      3
+     ],
      "gresite": []
     },
     {
@@ -1775,7 +2088,9 @@
      },
      "imagine": "🐐",
      "mod": "silabe",
-     "corect": [2],
+     "corect": [
+      2
+     ],
      "gresite": []
     },
     {
@@ -1789,7 +2104,11 @@
      },
      "imagine": "🥒",
      "mod": "silabe",
-     "corect": [3, 6, 8],
+     "corect": [
+      3,
+      6,
+      8
+     ],
      "gresite": []
     },
     {
@@ -1803,7 +2122,10 @@
      },
      "imagine": "🥄",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Fiecare silabă are o vocală a ei: I, U, Ă. Trei vocale aici, trei bătăi: lin-gu-ră.",
       "tts": "Fiecare silabă are o vocală a ei: I, U, Ă. Trei vocale aici, trei bătăi… lin… gu… ră."
@@ -1819,8 +2141,14 @@
      },
      "imagine": "🦊",
      "mod": "silabe",
-     "corect": [3],
-     "gresite": [1, 2, 4],
+     "corect": [
+      3
+     ],
+     "gresite": [
+      1,
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "La mijloc sunt L și P. Una rămâne, una trece: vul-pe. Spune-o rar și o auzi.",
       "tts": "La mijloc sunt L și P. Una rămâne, una trece… vul… pe. Spune-o rar și o auzi."
@@ -1836,8 +2164,14 @@
      },
      "imagine": "🐯",
      "mod": "silabe",
-     "corect": [2],
-     "gresite": [1, 3, 4],
+     "corect": [
+      2
+     ],
+     "gresite": [
+      1,
+      3,
+      4
+     ],
      "laGreseala": {
       "text": "G și R se spun împreună, ca un mârâit: gr! Nu le despărțim: ti-gru.",
       "tts": "G și R se spun împreună, ca un mârâit: gr! Nu le despărțim… ti… gru."
@@ -1853,8 +2187,14 @@
      },
      "imagine": "🗺️",
      "mod": "silabe",
-     "corect": [3],
-     "gresite": [1, 2, 4],
+     "corect": [
+      3
+     ],
+     "gresite": [
+      1,
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "R e în față, nu în spate, deci nu se lipește de T. Fiecare pe malul ei: har-tă.",
       "tts": "R e în față, nu în spate, deci nu se lipește de T. Fiecare pe malul ei… har… tă."
@@ -1870,8 +2210,16 @@
      },
      "imagine": "☂️",
      "mod": "silabe",
-     "corect": [2, 5],
-     "gresite": [1, 3, 4, 6],
+     "corect": [
+      2,
+      5
+     ],
+     "gresite": [
+      1,
+      3,
+      4,
+      6
+     ],
      "laGreseala": {
       "text": "Sunt trei consoane: M, B, R. M rămâne, iar BR merg împreună: um-bre-lă.",
       "tts": "Sunt trei consoane: M, B, R. M rămâne, iar be, re merg împreună… um… bre… lă."
@@ -1887,7 +2235,10 @@
      },
      "imagine": "👷",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Are multe consoane, dar numai trei vocale: O, U, O. Trei bătăi: con-struc-tor.",
       "tts": "Are multe consoane, dar numai trei vocale: O, U, O. Trei bătăi… con… struc… tor."
@@ -1903,8 +2254,16 @@
      },
      "imagine": "👹",
      "mod": "silabe",
-     "corect": [3],
-     "gresite": [1, 2, 4, 5, 6],
+     "corect": [
+      3
+     ],
+     "gresite": [
+      1,
+      2,
+      4,
+      5,
+      6
+     ],
      "laGreseala": {
       "text": "Patru consoane la rând! Rămâne doar N, iar STR trece cu totul: mon-stru.",
       "tts": "Patru consoane la rând! Rămâne doar N, iar se, te, re trece cu totul… mon… stru."
@@ -1920,8 +2279,16 @@
      },
      "imagine": "🪞",
      "mod": "silabe",
-     "corect": [1, 5],
-     "gresite": [2, 3, 4, 6],
+     "corect": [
+      1,
+      5
+     ],
+     "gresite": [
+      2,
+      3,
+      4,
+      6
+     ],
      "laGreseala": {
       "text": "G și L nu se despart, dar N și D da: o-glin-dă. O rămâne o silabă de o literă.",
       "tts": "G și L nu se despart, dar N și D da… o… glin… dă. O rămâne o silabă de o literă."
@@ -1937,8 +2304,18 @@
      },
      "imagine": "🗿",
      "mod": "silabe",
-     "corect": [5, 7],
-     "gresite": [1, 2, 3, 4, 6, 8],
+     "corect": [
+      5,
+      7
+     ],
+     "gresite": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8
+     ],
      "laGreseala": {
       "text": "Aici e o excepție: L și P rămân împreună, iar T trece: sculp-tu-ră. Așa e mai ușor de spus.",
       "tts": "Aici e o excepție: L și P rămân împreună, iar T trece… sculp… tu… ră. Așa e mai ușor de spus."
@@ -1951,7 +2328,7 @@
    "varsta": "7-8",
    "materie": "romana",
    "unitate": "Silabe la școală",
-   "titlu": "Floa-re: două vocale, o bătaie",
+   "titlu": "Două vocale împreună: floa-re",
    "iconita": "🌸",
    "scena": "pajiste",
    "laFinal": {
@@ -1964,7 +2341,7 @@
      "mecanica": "BATE",
      "cuvant": "floare",
      "linie": {
-      "text": "floa-re. O și A se spun dintr-o suflare, așa că stau în aceeași silabă. Două bătăi, nu trei!",
+      "text": "Floa-re. O și A se spun dintr-o suflare, așa că stau în aceeași silabă. Două bătăi, nu trei!",
       "tts": "Floa… re. O și A se spun dintr-o suflare, așa că stau în aceeași silabă. Două bătăi, nu trei!"
      },
      "imagine": "🌸",
@@ -1977,7 +2354,7 @@
      "mecanica": "BATE",
      "cuvant": "câine",
      "linie": {
-      "text": "câi-ne. Â și I se țin de mână. Dacă le desparți, câinele nu mai știe că îl strigi!",
+      "text": "Câi-ne. Â și I se țin de mână. Dacă le desparți, câinele nu mai știe că îl strigi!",
       "tts": "Câi… ne. Â și I se țin de mână. Dacă le desparți, câinele nu mai știe că îl strigi!"
      },
      "imagine": "🐶",
@@ -2008,7 +2385,10 @@
      },
      "imagine": "☀️",
      "corect": 2,
-     "gresite": [1, 3],
+     "gresite": [
+      1,
+      3
+     ],
      "laGreseala": {
       "text": "Trage-l pe O spre A, dintr-o suflare: soa. Apoi vine re. Două bătăi, deci două silabe.",
       "tts": "Trage-l pe O spre A, dintr-o suflare… soa. Apoi vine… re. Două bătăi, deci două silabe."
@@ -2025,7 +2405,10 @@
      },
      "imagine": "🐰",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Iepurele sare de trei ori, nu de patru. Prima săritură e ie, dintr-odată: ie-pu-re.",
       "tts": "Iepurele sare de trei ori, nu de patru. Prima săritură e… ie… dintr-odată… ie… pu… re."
@@ -2041,7 +2424,10 @@
      },
      "imagine": "🏫",
      "corect": 2,
-     "gresite": [1, 3],
+     "gresite": [
+      1,
+      3
+     ],
      "laGreseala": {
       "text": "Pune palma sub bărbie: la școa coboară o singură dată. Apoi lă. În total, două.",
       "tts": "Pune palma sub bărbie: la… școa… coboară o singură dată. Apoi… lă. În total, două."
@@ -2057,7 +2443,9 @@
      },
      "imagine": "⭐",
      "corect": 1,
-     "gresite": [2],
+     "gresite": [
+      2
+     ],
      "laGreseala": {
       "text": "E și A strălucesc împreună, într-o singură silabă: stea! O bătaie."
      }
@@ -2072,7 +2460,10 @@
      },
      "imagine": "🐵",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "A și I fac echipă la început: mai. Apoi mu și ță. Trei bătăi: mai-mu-ță.",
       "tts": "A și I fac echipă la început… mai. Apoi… mu… și… ță. Trei bătăi… mai… mu… ță."
@@ -2088,7 +2479,10 @@
      },
      "imagine": "🚚",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Aici I și O nu se înțeleg, fiecare vrea bătaia lui: ca-mi-on. Trei bătăi.",
       "tts": "Aici I și O nu se înțeleg, fiecare vrea bătaia lui… ca… mi… on. Trei bătăi."
@@ -2104,7 +2498,10 @@
      },
      "imagine": "🌈",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "E și U de la sfârșit se spun dintr-o suflare: beu. Trei bătăi: cur-cu-beu.",
       "tts": "E și U de la sfârșit se spun dintr-o suflare… beu. Trei bătăi… cur… cu… beu."
@@ -2120,7 +2517,10 @@
      },
      "imagine": "🦕",
      "corect": 4,
-     "gresite": [3, 5],
+     "gresite": [
+      3,
+      5
+     ],
      "laGreseala": {
       "text": "A și U se despart aici: za, apoi ur. Patru bătăi: di-no-za-ur.",
       "tts": "A și U se despart aici… za… apoi… ur. Patru bătăi… di… no… za… ur."
@@ -2136,7 +2536,10 @@
      "imagine": "🐸",
      "variante": "urme",
      "corect": 2,
-     "gresite": [1, 3],
+     "gresite": [
+      1,
+      3
+     ],
      "laGreseala": {
       "text": "O și A sar împreună pe același nufăr: broas-că. Câte sărituri ai auzit?",
       "tts": "O și A sar împreună pe același nufăr… broas… că. Câte sărituri ai auzit?"
@@ -2154,11 +2557,19 @@
      "corect": [
       {
        "eticheta": "🤝 împreună",
-       "cuvinte": ["coroană", "pâine", "miere"]
+       "cuvinte": [
+        "coroană",
+        "pâine",
+        "miere"
+       ]
       },
       {
        "eticheta": "✌️ se despart",
-       "cuvinte": ["liliac", "roșie", "sanie"]
+       "cuvinte": [
+        "liliac",
+        "roșie",
+        "sanie"
+       ]
       }
      ],
      "gresite": "cuvântul pus în celălalt coș",
@@ -2227,7 +2638,9 @@
      },
      "imagine": "🐺🐺",
      "corect": 1,
-     "gresite": [2],
+     "gresite": [
+      2
+     ],
      "laGreseala": {
       "text": "Pune mâna la gură: la I iese doar puțin aer. Nu e silabă! Lupi are o bătaie."
      }
@@ -2243,7 +2656,10 @@
      },
      "imagine": "🔑",
      "corect": 2,
-     "gresite": [1, 3],
+     "gresite": [
+      1,
+      3
+     ],
      "laGreseala": {
       "text": "C, H și E fac echipă: che. Apoi vine ie. Două bătăi, cât să învârți cheia de două ori.",
       "tts": "C, H și E fac echipă… che. Apoi vine… ie. Două bătăi, cât să învârți cheia de două ori."
@@ -2255,11 +2671,13 @@
      "mecanica": "BATE",
      "cuvant": "ghem",
      "linie": {
-      "text": "E din lâna Miei! Bate tu: ghem!"
+      "text": "Pisica se joacă cu el! Bate tu: ghem!"
      },
      "imagine": "🧶",
      "corect": 1,
-     "gresite": [2],
+     "gresite": [
+      2
+     ],
      "laGreseala": {
       "text": "H nu se aude, doar îl ajută pe G. Rămâne o singură vocală, E, deci o bătaie: ghem!"
      }
@@ -2270,11 +2688,13 @@
      "mecanica": "BATE",
      "cuvant": "urși",
      "linie": {
-      "text": "Mor, mor! Bate tu: urși!"
+      "text": "Mormăie amândoi! Bate tu: urși!"
      },
      "imagine": "🐻🐻",
      "corect": 1,
-     "gresite": [2],
+     "gresite": [
+      2
+     ],
      "laGreseala": {
       "text": "Un urs, doi urși. Sunt mai mulți, dar bătaia e tot una: I de la sfârșit e șoptit."
      }
@@ -2289,7 +2709,10 @@
      },
      "imagine": "🍄",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "I de după C e doar un semn de scriere, nu îl batem: ciu-per-că. Trei bătăi.",
       "tts": "I de după C e doar un semn de scriere, nu îl batem… ciu… per… că. Trei bătăi."
@@ -2305,7 +2728,10 @@
      },
      "imagine": "🎒",
      "corect": 2,
-     "gresite": [1, 3],
+     "gresite": [
+      1,
+      3
+     ],
      "laGreseala": {
       "text": "G, H și I lucrează pentru O: ghioz, dintr-o mișcare. Apoi dan. Două bătăi: ghioz-dan.",
       "tts": "G, H și I lucrează pentru O… ghioz… dintr-o mișcare. Apoi… dan. Două bătăi… ghioz… dan."
@@ -2321,9 +2747,12 @@
      "imagine": null,
      "variante": "imagini",
      "corect": "melci",
-     "gresite": ["minge", "girafă"],
+     "gresite": [
+      "minge",
+      "girafă"
+     ],
      "laGreseala": {
-      "text": "Caută un I șoptit la sfârșit. min-ge are două silabe, iar gi-ra-fă are trei.",
+      "text": "Caută un I șoptit la sfârșit. Min-ge are două silabe, iar gi-ra-fă are trei.",
       "tts": "Caută un I șoptit la sfârșit. Min… ge… are două silabe, iar… gi… ra… fă… are trei."
      }
     },
@@ -2337,7 +2766,10 @@
      "imagine": "🧒👧",
      "variante": "urme",
      "corect": 2,
-     "gresite": [1, 3],
+     "gresite": [
+      1,
+      3
+     ],
      "laGreseala": {
       "text": "Pii de la sfârșit se spune dintr-o suflare: co-pii. Câte bătăi ai făcut?",
       "tts": "Pii… de la sfârșit se spune dintr-o suflare… co… pii. Câte bătăi ai făcut?"
@@ -2354,7 +2786,10 @@
      "imagine": "🧒👧",
      "variante": "urme",
      "corect": 3,
-     "gresite": [2, 4],
+     "gresite": [
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Ultimul I are și el bătaia lui: co-pi-ii. Ascultă, e mai lung decât „copii”!",
       "tts": "Ultimul I are și el bătaia lui… co… pi… ii. Ascultă, e mai lung decât „copii”!"
@@ -2371,9 +2806,12 @@
      "imagine": null,
      "variante": "imagini",
      "corect": "ciocolată",
-     "gresite": ["rachetă", "cinci"],
+     "gresite": [
+      "rachetă",
+      "cinci"
+     ],
      "laGreseala": {
-      "text": "Nu te lua după litere, bate: cinci, una. ra-che-tă, trei. cio-co-la-tă, patru!",
+      "text": "Nu te lua după litere, bate: cinci, una. Ra-che-tă, trei. Cio-co-la-tă, patru!",
       "tts": "Nu te lua după litere, bate: cinci, una. Ra… che… tă… trei. Cio… co… la… tă… patru!"
      }
     }
@@ -2402,7 +2840,9 @@
      },
      "imagine": "☀️",
      "mod": "rand",
-     "corect": [3],
+     "corect": [
+      3
+     ],
      "gresite": []
     },
     {
@@ -2416,7 +2856,9 @@
      },
      "imagine": "🥜",
      "mod": "rand",
-     "corect": [3],
+     "corect": [
+      3
+     ],
      "gresite": []
     },
     {
@@ -2438,12 +2880,18 @@
      "mecanica": "PUNTE",
      "cuvant": "aripă",
      "linie": {
-      "text": "Împreună: unde o rupem pe aripă la capăt de rând?"
+      "text": "Împreună: unde rupem cuvântul aripă, la capăt de rând?"
      },
      "imagine": "🪽",
      "mod": "rand",
-     "corect": [3],
-     "gresite": [1, 2, 4],
+     "corect": [
+      3
+     ],
+     "gresite": [
+      1,
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Silabele sunt a-ri-pă, dar A nu stă singur la capăt. Îl ținem lângă ri: ari, liniuță, pă.",
       "tts": "Silabele sunt… a… ri… pă… dar A nu stă singur la capăt. Îl ținem lângă… ri… ari… liniuță… pă."
@@ -2459,8 +2907,14 @@
      },
      "imagine": "📖",
      "mod": "rand",
-     "corect": [3],
-     "gresite": [1, 2, 4],
+     "corect": [
+      3
+     ],
+     "gresite": [
+      1,
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Liniuța cade exact unde batem: car-te. Încearcă să spui rte. Nu se poate!",
       "tts": "Liniuța cade exact unde batem… car… te. Încearcă să spui… rte. Nu se poate!"
@@ -2476,8 +2930,15 @@
      },
      "imagine": "🏫",
      "mod": "rand",
-     "corect": [4],
-     "gresite": [1, 2, 3, 5],
+     "corect": [
+      4
+     ],
+     "gresite": [
+      1,
+      2,
+      3,
+      5
+     ],
      "laGreseala": {
       "text": "OA nu se rupe nici la capăt de rând. Întâi silaba școa, apoi lă.",
       "tts": "O și a nu se rupe nici la capăt de rând. Întâi silaba… școa… apoi… lă."
@@ -2493,8 +2954,14 @@
      },
      "imagine": "🐛",
      "mod": "rand",
-     "corect": [3],
-     "gresite": [1, 2, 4],
+     "corect": [
+      3
+     ],
+     "gresite": [
+      1,
+      2,
+      4
+     ],
      "laGreseala": {
       "text": "Dacă lași doar O, se simte singur la capăt de rând. Ia-l și pe mi: omi, liniuță, dă.",
       "tts": "Dacă lași doar O, se simte singur la capăt de rând. Ia-l și pe… mi… omi… liniuță… dă."
@@ -2510,7 +2977,10 @@
      "imagine": "🦁",
      "variante": "text",
      "corect": "leu",
-     "gresite": ["le-u", "l-eu"],
+     "gresite": [
+      "le-u",
+      "l-eu"
+     ],
      "laGreseala": {
       "text": "Bate-l: leu, o singură dată. Ce are o silabă nu se rupe, ci trece întreg pe rândul următor."
      },
@@ -2527,8 +2997,15 @@
      },
      "imagine": "👂",
      "mod": "rand",
-     "corect": [3],
-     "gresite": [1, 2, 4, 5],
+     "corect": [
+      3
+     ],
+     "gresite": [
+      1,
+      2,
+      4,
+      5
+     ],
      "laGreseala": {
       "text": "CHE rămâne întreg, iar U nu stă singur la capăt: ure, liniuță, che.",
       "tts": "Che rămâne întreg, iar U nu stă singur la capăt… ure… liniuță… che."
@@ -2544,7 +3021,10 @@
      "imagine": "🐵",
      "variante": "text",
      "corect": "mai-muță",
-     "gresite": ["ma-imuță", "maim-uță"],
+     "gresite": [
+      "ma-imuță",
+      "maim-uță"
+     ],
      "laGreseala": {
       "text": "Caută silabele: mai-mu-ță. A și I stau împreună, iar M trece lângă U.",
       "tts": "Caută silabele… mai… mu… ță. A și I stau împreună, iar M trece lângă U."
@@ -2561,8 +3041,19 @@
      },
      "imagine": "🥒",
      "mod": "rand",
-     "corect": [3],
-     "gresite": [1, 2, 4, 5, 6, 7, 8, 9],
+     "corect": [
+      3
+     ],
+     "gresite": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
      "laGreseala": {
       "text": "Rândul e scurt! Rămâne doar prima silabă, iar celelalte coboară: cas-tra-ve-te.",
       "tts": "Rândul e scurt! Rămâne doar prima silabă, iar celelalte coboară… cas… tra… ve… te."
@@ -2579,7 +3070,10 @@
      "imagine": "💙",
      "variante": "text",
      "corect": "albas-tru",
-     "gresite": ["alba-stru", "albast-ru"],
+     "gresite": [
+      "alba-stru",
+      "albast-ru"
+     ],
      "laGreseala": {
       "text": "Din S, T, R, doar prima rămâne sus. TR nu se desparte: al-bas-tru.",
       "tts": "Din S, T, R, doar prima rămâne sus. Te, re nu se desparte… al… bas… tru."
@@ -2594,19 +3088,37 @@
    "id": "rec-romana-3-4-3",
    "unitate": "Bat din labe",
    "varsta": "3-4",
-   "ecrane": ["silabe-doua-05", "silabe-una-05", "silabe-trei-06", "silabe-scurt-lung-05", "silabe-una-10"]
+   "ecrane": [
+    "silabe-doua-05",
+    "silabe-una-05",
+    "silabe-trei-06",
+    "silabe-scurt-lung-05",
+    "silabe-una-10"
+   ]
   },
   {
    "id": "rec-romana-5-6-1",
    "unitate": "Silabe",
    "varsta": "5-6",
-   "ecrane": ["silabe-07", "silabe-lipesc-08", "silabe-prima-06", "silabe-ascund-05", "silabe-prima-10"]
+   "ecrane": [
+    "silabe-07",
+    "silabe-lipesc-08",
+    "silabe-prima-06",
+    "silabe-ascund-05",
+    "silabe-prima-10"
+   ]
   },
   {
    "id": "rec-romana-7-8-1",
    "unitate": "Silabe la școală",
    "varsta": "7-8",
-   "ecrane": ["silabe-consoane-08", "silabe-impreuna-08", "silabe-capcane-12", "silabe-rand-07", "silabe-impreuna-13"]
+   "ecrane": [
+    "silabe-consoane-08",
+    "silabe-impreuna-08",
+    "silabe-capcane-12",
+    "silabe-rand-07",
+    "silabe-impreuna-13"
+   ]
   }
  ],
  "jocuri": [
@@ -2634,7 +3146,10 @@
        },
        "imagine": "🐼",
        "corect": 2,
-       "gresite": [1, 3],
+       "gresite": [
+        1,
+        3
+       ],
        "laGreseala": {
         "text": "Panda ronțăie de două ori: pan-da. Cronț, cronț!",
         "tts": "Panda ronțăie de două ori… pan… da. Cronț, cronț!"
@@ -2649,7 +3164,9 @@
        },
        "imagine": "🌲",
        "corect": 1,
-       "gresite": [2],
+       "gresite": [
+        2
+       ],
        "laGreseala": {
         "text": "Bradul stă drept, într-un picior: brad! O bătaie."
        }
@@ -2664,7 +3181,10 @@
        },
        "imagine": "🐍",
        "corect": 2,
-       "gresite": [1, 3],
+       "gresite": [
+        1,
+        3
+       ],
        "laGreseala": {
         "text": "Șarpele face două unduiri: șar-pe. Sss!",
         "tts": "Șarpele face două unduiri… șar… pe. Sss!"
@@ -2680,10 +3200,13 @@
        },
        "imagine": "🍉",
        "corect": 3,
-       "gresite": [2, 4],
+       "gresite": [
+        2,
+        4
+       ],
        "laGreseala": {
-        "text": "Trei felii, trei bătăi: pe-pe-ne. Una e a ta!",
-        "tts": "Trei felii, trei bătăi… pe… pe… ne. Una e a ta!"
+        "text": "Mușc de trei ori: pe-pe-ne. Ce zemos!",
+        "tts": "Mușc de trei ori… pe… pe… ne. Ce zemos!"
        }
       },
       {
@@ -2696,7 +3219,10 @@
        },
        "imagine": "🐝",
        "corect": 3,
-       "gresite": [2, 4],
+       "gresite": [
+        2,
+        4
+       ],
        "laGreseala": {
         "text": "Albina trece pe la trei flori: al-bi-nă. Bâzzz!",
         "tts": "Albina trece pe la trei flori… al… bi… nă. Bâzzz!"
@@ -2720,7 +3246,10 @@
        },
        "imagine": "🐓",
        "corect": 2,
-       "gresite": [1, 3],
+       "gresite": [
+        1,
+        3
+       ],
        "laGreseala": {
         "text": "Cocoșul strigă de două ori: co-coș. Cucurigu!",
         "tts": "Cocoșul strigă de două ori… co… coș. Cucurigu!"
@@ -2735,9 +3264,11 @@
        },
        "imagine": "🎂",
        "corect": 1,
-       "gresite": [2],
+       "gresite": [
+        2
+       ],
        "laGreseala": {
-        "text": "O lumânare, o bătaie: tort! Acum suflă!"
+        "text": "Suflăm o singură dată: tort! O bătaie."
        }
       },
       {
@@ -2749,7 +3280,10 @@
        },
        "imagine": "☂️",
        "corect": 3,
-       "gresite": [2, 4],
+       "gresite": [
+        2,
+        4
+       ],
        "laGreseala": {
         "text": "Trei picături pe umbrelă: um-bre-lă. Pic, pic, pic!",
         "tts": "Trei picături pe umbrelă… um… bre… lă. Pic, pic, pic!"
@@ -2764,7 +3298,10 @@
        },
        "imagine": "🦓",
        "corect": 2,
-       "gresite": [1, 3],
+       "gresite": [
+        1,
+        3
+       ],
        "laGreseala": {
         "text": "O dungă albă, o dungă neagră: ze-bră. Două!",
         "tts": "O dungă albă, o dungă neagră… ze… bră. Două!"
@@ -2779,7 +3316,10 @@
        },
        "imagine": "🍍",
        "corect": 3,
-       "gresite": [2, 4],
+       "gresite": [
+        2,
+        4
+       ],
        "laGreseala": {
         "text": "Nu uita bătaia mică de la început: a-na-nas. Trei!",
         "tts": "Nu uita bătaia mică de la început… a… na… nas. Trei!"
@@ -2798,12 +3338,14 @@
        "id": "bate-n3-1",
        "mecanica": "ALEGE",
        "linie": {
-        "text": "Care e mai lung: nor sau rață?"
+        "text": "Care e mai lung: rață sau nor?"
        },
        "imagine": null,
        "variante": "imagini",
        "corect": "rață",
-       "gresite": ["nor"],
+       "gresite": [
+        "nor"
+       ],
        "laGreseala": {
         "text": "Norul trece repede: nor! Rața merge legănat: ra-ță.",
         "tts": "Norul trece repede: nor! Rața merge legănat… ra… ță."
@@ -2818,7 +3360,9 @@
        "imagine": null,
        "variante": "imagini",
        "corect": "pisică",
-       "gresite": ["lup"],
+       "gresite": [
+        "lup"
+       ],
        "laGreseala": {
         "text": "Lupul e mai mare, dar pisica bate mai mult: pi-si-că.",
         "tts": "Lupul e mai mare, dar pisica bate mai mult… pi… si… că."
@@ -2828,14 +3372,16 @@
        "id": "bate-n3-3",
        "mecanica": "ALEGE",
        "linie": {
-        "text": "Care e mai lung: cactus sau elefant?"
+        "text": "Care e mai lung: elefant sau cactus?"
        },
        "imagine": null,
        "variante": "imagini",
        "corect": "elefant",
-       "gresite": ["cactus"],
+       "gresite": [
+        "cactus"
+       ],
        "laGreseala": {
-        "text": "cac-tus are două bătăi. e-le-fant are trei!",
+        "text": "Cac-tus are două bătăi. E-le-fant are trei!",
         "tts": "Cac… tus… are două bătăi. E… le… fant… are trei!"
        }
       },
@@ -2848,9 +3394,11 @@
        "imagine": null,
        "variante": "imagini",
        "corect": "veveriță",
-       "gresite": ["pară"],
+       "gresite": [
+        "pară"
+       ],
        "laGreseala": {
-        "text": "Pe degete: pa-ră, două. ve-ve-ri-ță, patru!",
+        "text": "Pe degete: pa-ră, două. Ve-ve-ri-ță, patru!",
         "tts": "Pe degete… pa… ră… două. Ve… ve… ri… ță… patru!"
        }
       },
@@ -2858,12 +3406,14 @@
        "id": "bate-n3-5",
        "mecanica": "ALEGE",
        "linie": {
-        "text": "Care e mai lung: tren sau căpșună?"
+        "text": "Care e mai lung: căpșună sau tren?"
        },
        "imagine": null,
        "variante": "imagini",
        "corect": "căpșună",
-       "gresite": ["tren"],
+       "gresite": [
+        "tren"
+       ],
        "laGreseala": {
         "text": "Trenul e lung doar pe șine. Batem: tren! Apoi: căp-șu-nă.",
         "tts": "Trenul e lung doar pe șine. Batem: tren! Apoi… căp… șu… nă."
@@ -2895,7 +3445,10 @@
         "text": "Leagă vagoanele și fă-mi cu mâna: mână!"
        },
        "imagine": "🖐️",
-       "corect": ["mâ", "nă"],
+       "corect": [
+        "mâ",
+        "nă"
+       ],
        "gresite": "orice altă ordine",
        "vagoaneInPlus": [],
        "laGreseala": {
@@ -2911,7 +3464,10 @@
         "text": "Fum pe horn! Leagă vagoanele: dragon!"
        },
        "imagine": "🐲",
-       "corect": ["dra", "gon"],
+       "corect": [
+        "dra",
+        "gon"
+       ],
        "gresite": "orice altă ordine",
        "vagoaneInPlus": [],
        "laGreseala": {
@@ -2927,7 +3483,10 @@
         "text": "Șoricelul așteaptă! Leagă vagoanele: brânză!"
        },
        "imagine": "🧀",
-       "corect": ["brân", "ză"],
+       "corect": [
+        "brân",
+        "ză"
+       ],
        "gresite": "orice altă ordine",
        "vagoaneInPlus": [],
        "laGreseala": {
@@ -2940,10 +3499,13 @@
        "mecanica": "TREN",
        "cuvant": "castor",
        "linie": {
-        "text": "El a făcut podul! Leagă vagoanele: castor!"
+        "text": "El a făcut barajul! Leagă vagoanele: castor!"
        },
        "imagine": "🦫",
-       "corect": ["cas", "tor"],
+       "corect": [
+        "cas",
+        "tor"
+       ],
        "gresite": "orice altă ordine",
        "vagoaneInPlus": [],
        "laGreseala": {
@@ -2959,7 +3521,10 @@
         "text": "Alunecă! Leagă vagoanele: săpun!"
        },
        "imagine": "🧼",
-       "corect": ["să", "pun"],
+       "corect": [
+        "să",
+        "pun"
+       ],
        "gresite": "orice altă ordine",
        "vagoaneInPlus": [],
        "laGreseala": {
@@ -2984,12 +3549,16 @@
         "text": "Lin, pe lac! Leagă vagoanele: lebădă!"
        },
        "imagine": "🦢",
-       "corect": ["le", "bă", "dă"],
+       "corect": [
+        "le",
+        "bă",
+        "dă"
+       ],
        "gresite": "orice altă ordine",
        "vagoaneInPlus": [],
        "laGreseala": {
-        "text": "Spune rar și ridică trei degete: le, bă, dă. Primul deget e locomotiva.",
-        "tts": "Spune rar și ridică trei degete… le… bă… dă. Primul deget e locomotiva."
+        "text": "Spune rar și ridică trei degete: le, bă, dă. Primul deget e primul vagon.",
+        "tts": "Spune rar și ridică trei degete… le… bă… dă. Primul deget e primul vagon."
        }
       },
       {
@@ -3000,7 +3569,11 @@
         "text": "Plecăm în vacanță! Leagă vagoanele: valiză!"
        },
        "imagine": "🧳",
-       "corect": ["va", "li", "ză"],
+       "corect": [
+        "va",
+        "li",
+        "ză"
+       ],
        "gresite": "orice altă ordine",
        "vagoaneInPlus": [],
        "laGreseala": {
@@ -3013,10 +3586,14 @@
        "mecanica": "TREN",
        "cuvant": "porumbel",
        "linie": {
-        "text": "Duce o scrisoare! Leagă vagoanele: porumbel!"
+        "text": "Aduce o crenguță! Leagă vagoanele: porumbel!"
        },
        "imagine": "🕊️",
-       "corect": ["po", "rum", "bel"],
+       "corect": [
+        "po",
+        "rum",
+        "bel"
+       ],
        "gresite": "orice altă ordine",
        "vagoaneInPlus": [],
        "laGreseala": {
@@ -3032,7 +3609,11 @@
         "text": "Praful fuge! Leagă vagoanele: mătură!"
        },
        "imagine": "🧹",
-       "corect": ["mă", "tu", "ră"],
+       "corect": [
+        "mă",
+        "tu",
+        "ră"
+       ],
        "gresite": "orice altă ordine",
        "vagoaneInPlus": [],
        "laGreseala": {
@@ -3048,7 +3629,11 @@
         "text": "Supa e gata! Leagă vagoanele: lingură!"
        },
        "imagine": "🥄",
-       "corect": ["lin", "gu", "ră"],
+       "corect": [
+        "lin",
+        "gu",
+        "ră"
+       ],
        "gresite": "orice altă ordine",
        "vagoaneInPlus": [],
        "laGreseala": {
@@ -3073,9 +3658,15 @@
         "text": "Bunica urcă în tren! Leagă vagoanele: bunică!"
        },
        "imagine": "👵",
-       "corect": ["bu", "ni", "că"],
+       "corect": [
+        "bu",
+        "ni",
+        "că"
+       ],
        "gresite": "orice altă ordine sau vagonul în plus",
-       "vagoaneInPlus": ["pi"],
+       "vagoaneInPlus": [
+        "pi"
+       ],
        "laGreseala": {
         "text": "Strigă bunica: bu-ni-că! Pe pi îl auzi? Nu, deci rămâne în gară.",
         "tts": "Strigă bunica… bu… ni… că! Pe… pi… îl auzi? Nu, deci rămâne în gară."
@@ -3089,11 +3680,17 @@
         "text": "A căzut din copac! Leagă vagoanele: castană!"
        },
        "imagine": "🌰",
-       "corect": ["cas", "ta", "nă"],
+       "corect": [
+        "cas",
+        "ta",
+        "nă"
+       ],
        "gresite": "orice altă ordine sau vagonul în plus",
-       "vagoaneInPlus": ["tor"],
+       "vagoaneInPlus": [
+        "tor"
+       ],
        "laGreseala": {
-        "text": "cas-ta-nă. Vagonul tor e al castorului. Lasă-l să-l aștepte!",
+        "text": "Cas-ta-nă. Vagonul tor e al castorului. Lasă-l să-l aștepte!",
         "tts": "Cas… ta… nă. Vagonul… tor… e al castorului. Lasă-l să-l aștepte!"
        }
       },
@@ -3105,9 +3702,15 @@
         "text": "Maimuța a sărit în tren! Leagă vagoanele: banană!"
        },
        "imagine": "🍌",
-       "corect": ["ba", "na", "nă"],
+       "corect": [
+        "ba",
+        "na",
+        "nă"
+       ],
        "gresite": "orice altă ordine sau vagonul în plus",
-       "vagoaneInPlus": ["le"],
+       "vagoaneInPlus": [
+        "le"
+       ],
        "laGreseala": {
         "text": "Cu le la mijloc ar ieși balenă, și n-ar încăpea în tren! Noi vrem ba-na-nă.",
         "tts": "Cu… le… la mijloc ar ieși balenă, și n-ar încăpea în tren! Noi vrem… ba… na… nă."
@@ -3121,9 +3724,15 @@
         "text": "Ține mâinile înăuntru! Leagă vagoanele: crocodil!"
        },
        "imagine": "🐊",
-       "corect": ["cro", "co", "dil"],
+       "corect": [
+        "cro",
+        "co",
+        "dil"
+       ],
        "gresite": "orice altă ordine sau vagonul în plus",
-       "vagoaneInPlus": ["fin"],
+       "vagoaneInPlus": [
+        "fin"
+       ],
        "laGreseala": {
         "text": "Trei vagoane: cro, co, dil. Vagonul fin îl așteaptă pe delfin.",
         "tts": "Trei vagoane… cro… co… dil. Vagonul… fin… îl așteaptă pe delfin."
@@ -3137,9 +3746,15 @@
         "text": "Tu-tuuu! Leagă vagoanele: trompetă!"
        },
        "imagine": "🎺",
-       "corect": ["trom", "pe", "tă"],
+       "corect": [
+        "trom",
+        "pe",
+        "tă"
+       ],
        "gresite": "orice altă ordine sau vagonul în plus",
-       "vagoaneInPlus": ["ti"],
+       "vagoaneInPlus": [
+        "ti"
+       ],
        "laGreseala": {
         "text": "Trompeta nu are ti. Trotineta are! Noi cântăm: trom-pe-tă.",
         "tts": "Trompeta nu are… ti. Trotineta are! Noi cântăm… trom… pe… tă."
@@ -3158,7 +3773,7 @@
    "niveluri": [
     {
      "nivel": 1,
-     "titlu": "Două silabe",
+     "titlu": "Primele punți",
      "intro": {
       "text": "Lio vrea să treacă râul. Pune puntea între silabe!"
      },
@@ -3172,10 +3787,15 @@
        },
        "imagine": "🌙",
        "mod": "silabe",
-       "corect": [2],
-       "gresite": [1, 3],
+       "corect": [
+        2
+       ],
+       "gresite": [
+        1,
+        3
+       ],
        "laGreseala": {
-        "text": "O singură consoană între vocale trece mai departe: N merge cu Ă. lu-nă!",
+        "text": "O singură consoană între vocale trece mai departe: N merge cu Ă. Lu-nă!",
         "tts": "O singură consoană între vocale trece mai departe: N merge cu Ă. Lu… nă!"
        }
       },
@@ -3188,8 +3808,14 @@
        },
        "imagine": "🐓",
        "mod": "silabe",
-       "corect": [2],
-       "gresite": [1, 3, 4],
+       "corect": [
+        2
+       ],
+       "gresite": [
+        1,
+        3,
+        4
+       ],
        "laGreseala": {
         "text": "Al doilea C pleacă spre vocala lui: co-coș. Silabei îi place să înceapă cu o consoană.",
         "tts": "Al doilea C pleacă spre vocala lui… co… coș. Silabei îi place să înceapă cu o consoană."
@@ -3204,8 +3830,13 @@
        },
        "imagine": "🪶",
        "mod": "silabe",
-       "corect": [2],
-       "gresite": [1, 3],
+       "corect": [
+        2
+       ],
+       "gresite": [
+        1,
+        3
+       ],
        "laGreseala": {
         "text": "Suflă rar în pană: pa, apoi nă. Puntea stă chiar în locul pauzei.",
         "tts": "Suflă rar în pană… pa… apoi… nă. Puntea stă chiar în locul pauzei."
@@ -3220,8 +3851,14 @@
        },
        "imagine": "🎈",
        "mod": "silabe",
-       "corect": [2],
-       "gresite": [1, 3, 4],
+       "corect": [
+        2
+       ],
+       "gresite": [
+        1,
+        3,
+        4
+       ],
        "laGreseala": {
         "text": "Bal-on? Așa se dezumflă! L trece la silaba a doua: ba-lon.",
         "tts": "Bal… on? Așa se dezumflă! L trece la silaba a doua… ba… lon."
@@ -3236,8 +3873,15 @@
        },
        "imagine": "🧽",
        "mod": "silabe",
-       "corect": [2, 4],
-       "gresite": [1, 3, 5],
+       "corect": [
+        2,
+        4
+       ],
+       "gresite": [
+        1,
+        3,
+        5
+       ],
        "laGreseala": {
         "text": "Fiecare consoană pleacă la vocala de după ea: bu-re-te. De aceea sunt două punți.",
         "tts": "Fiecare consoană pleacă la vocala de după ea… bu… re… te. De aceea sunt două punți."
@@ -3261,8 +3905,15 @@
        },
        "imagine": "🥕",
        "mod": "silabe",
-       "corect": [3],
-       "gresite": [1, 2, 4, 5],
+       "corect": [
+        3
+       ],
+       "gresite": [
+        1,
+        2,
+        4,
+        5
+       ],
        "laGreseala": {
         "text": "R și C se despart ca doi iepurași la masă: mor-cov. Fiecare cu jumătatea lui.",
         "tts": "R și C se despart ca doi iepurași la masă… mor… cov. Fiecare cu jumătatea lui."
@@ -3277,8 +3928,14 @@
        },
        "imagine": "🦓",
        "mod": "silabe",
-       "corect": [2],
-       "gresite": [1, 3, 4],
+       "corect": [
+        2
+       ],
+       "gresite": [
+        1,
+        3,
+        4
+       ],
        "laGreseala": {
         "text": "B și R sunt nedespărțite, ca dungile zebrei: ze-bră. Puntea cade înaintea lor.",
         "tts": "B și R sunt nedespărțite, ca dungile zebrei… ze… bră. Puntea cade înaintea lor."
@@ -3293,8 +3950,14 @@
        },
        "imagine": "🔌",
        "mod": "silabe",
-       "corect": [2],
-       "gresite": [1, 3, 4],
+       "corect": [
+        2
+       ],
+       "gresite": [
+        1,
+        3,
+        4
+       ],
        "laGreseala": {
         "text": "Dacă tai între B și L, nu mai merge curentul! BL stau împreună: ca-blu.",
         "tts": "Dacă tai între B și L, nu mai merge curentul! Be, le stau împreună… ca… blu."
@@ -3309,8 +3972,16 @@
        },
        "imagine": "🚜",
        "mod": "silabe",
-       "corect": [4],
-       "gresite": [1, 2, 3, 5, 6],
+       "corect": [
+        4
+       ],
+       "gresite": [
+        1,
+        2,
+        3,
+        5,
+        6
+       ],
        "laGreseala": {
         "text": "La mijloc, C și T se despart. T nu e nici L, nici R, așa că nu se ține de C: trac-tor.",
         "tts": "La mijloc, C și T se despart. T nu e nici L, nici R, așa că nu se ține de C… trac… tor."
@@ -3325,8 +3996,18 @@
        },
        "imagine": "🚑",
        "mod": "silabe",
-       "corect": [2, 4, 7],
-       "gresite": [1, 3, 5, 6, 8],
+       "corect": [
+        2,
+        4,
+        7
+       ],
+       "gresite": [
+        1,
+        3,
+        5,
+        6,
+        8
+       ],
        "laGreseala": {
         "text": "M și B se despart, N și Ț la fel: am-bu-lan-ță. Patru silabe, trei punți.",
         "tts": "M și B se despart, N și Ț la fel… am… bu… lan… ță. Patru silabe, trei punți."
@@ -3350,8 +4031,16 @@
        },
        "imagine": "🐸",
        "mod": "silabe",
-       "corect": [5],
-       "gresite": [1, 2, 3, 4, 6],
+       "corect": [
+        5
+       ],
+       "gresite": [
+        1,
+        2,
+        3,
+        4,
+        6
+       ],
        "laGreseala": {
         "text": "OA nu se rupe, sunt o singură silabă. S rămâne, C trece: broas-că.",
         "tts": "O și a nu se rupe, sunt o singură silabă. S rămâne, C trece… broas… că."
@@ -3366,8 +4055,14 @@
        },
        "imagine": "🧅",
        "mod": "silabe",
-       "corect": [3],
-       "gresite": [1, 2, 4],
+       "corect": [
+        3
+       ],
+       "gresite": [
+        1,
+        2,
+        4
+       ],
        "laGreseala": {
         "text": "CEA se spune dintr-o mișcare, fără punte înăuntru: cea-pă. Și fără lacrimi!",
         "tts": "Cea se spune dintr-o mișcare, fără punte înăuntru… cea… pă. Și fără lacrimi!"
@@ -3382,8 +4077,14 @@
        },
        "imagine": "🌷",
        "mod": "silabe",
-       "corect": [2],
-       "gresite": [1, 3, 4],
+       "corect": [
+        2
+       ],
+       "gresite": [
+        1,
+        3,
+        4
+       ],
        "laGreseala": {
         "text": "EA de la sfârșit stă împreună, deci e o singură punte: la-lea.",
         "tts": "E și a de la sfârșit stă împreună, deci e o singură punte… la… lea."
@@ -3398,8 +4099,14 @@
        },
        "imagine": "❤️",
        "mod": "rand",
-       "corect": [3],
-       "gresite": [1, 2, 4],
+       "corect": [
+        3
+       ],
+       "gresite": [
+        1,
+        2,
+        4
+       ],
        "laGreseala": {
         "text": "Silabele sunt i-ni-mă, dar I nu rămâne singur la capăt. Scriem ini, liniuță, mă.",
         "tts": "Silabele sunt… i… ni… mă… dar I nu rămâne singur la capăt. Scriem… ini… liniuță… mă."
@@ -3414,8 +4121,15 @@
        },
        "imagine": "🍍",
        "mod": "rand",
-       "corect": [3],
-       "gresite": [1, 2, 4, 5],
+       "corect": [
+        3
+       ],
+       "gresite": [
+        1,
+        2,
+        4,
+        5
+       ],
        "laGreseala": {
         "text": "Un A singur la capăt de rând se pierde. Rămâne ana, iar nas coboară.",
         "tts": "Un A singur la capăt de rând se pierde. Rămâne… ana… iar… nas… coboară."
@@ -3432,7 +4146,12 @@
    "varsta": "3-4",
    "titlu": "Ce am învățat azi de la Lio",
    "silabe": "Să bat din palme o dată pentru fiecare bucățică de cuvânt.",
-   "cuvinte": ["casă", "urs", "pisică", "veveriță"],
+   "cuvinte": [
+    "casă",
+    "urs",
+    "pisică",
+    "veveriță"
+   ],
    "acasa": "La masă, spuneți numele fiecăruia și bateți-l din palme: ma-ma, ta-ta. Cine are cel mai lung nume?",
    "dacaGreseste": "Bateți împreună, rar, apoi spuneți cuvântul întreg. Fără „nu e bine”.",
    "pregatit": "E pregătit pentru mai mult când bate singur, corect, 8 din 10 cuvinte noi de una, două sau trei bătăi.",
@@ -3443,7 +4162,12 @@
    "varsta": "5-6",
    "titlu": "Ce am învățat azi de la Lio",
    "silabe": "Să despart cuvinte în silabe, să le lipesc la loc și să aud prima silabă.",
-   "cuvinte": ["cartof", "lebădă", "balon", "trandafir"],
+   "cuvinte": [
+    "cartof",
+    "lebădă",
+    "balon",
+    "trandafir"
+   ],
    "acasa": "În mașină, spuneți rar „ba – na – nă”; copilul ghicește cuvântul. Apoi schimbați rolurile. Pentru curioși: ce rămâne din „alună” fără „a”?",
    "dacaGreseste": "Puneți mâna sub bărbie și spuneți cuvântul rar: bărbia coboară cam o dată la fiecare silabă.",
    "pregatit": "E pregătit pentru mai mult când bate corect 8 din 10 cuvinte noi și lipește singur trei silabe.",
@@ -3454,7 +4178,12 @@
    "varsta": "7-8",
    "titlu": "Ce am învățat azi de la Lio",
    "silabe": "Să pun liniuța între silabe, chiar și când sunt mai multe consoane sau vocale alăturate.",
-   "cuvinte": ["castravete", "floare", "ceas", "copiii"],
+   "cuvinte": [
+    "castravete",
+    "floare",
+    "ceas",
+    "copiii"
+   ],
    "acasa": "Alegeți trei cuvinte din cartea de seară. Copilul le bate, apoi le scrie cu liniuțe între silabe. Bateți și „doi copii”, apoi „toți copiii”: se aude diferența?",
    "dacaGreseste": "Nu îi spuneți regula. Rugați-l să bată cuvântul rar și să asculte unde se oprește.",
    "pregatit": "E pregătit pentru mai mult când desparte corect în scris 8 din 10 cuvinte noi.",
@@ -3464,12 +4193,16 @@
  "cuvinte": [
   {
    "cuvant": "urs",
-   "silabe": ["urs"],
+   "silabe": [
+    "urs"
+   ],
    "numar": 1,
    "varsta": "3-4",
    "iconita": "🐻",
    "iconitaExista": true,
-   "regula": ["R0"],
+   "regula": [
+    "R0"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -3491,12 +4224,16 @@
   },
   {
    "cuvant": "măr",
-   "silabe": ["măr"],
+   "silabe": [
+    "măr"
+   ],
    "numar": 1,
    "varsta": "3-4",
    "iconita": "🍎",
    "iconitaExista": true,
-   "regula": ["R0"],
+   "regula": [
+    "R0"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -3518,12 +4255,16 @@
   },
   {
    "cuvant": "tren",
-   "silabe": ["tren"],
+   "silabe": [
+    "tren"
+   ],
    "numar": 1,
    "varsta": "3-4",
    "iconita": "🚂",
    "iconitaExista": true,
-   "regula": ["R0"],
+   "regula": [
+    "R0"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -3545,12 +4286,16 @@
   },
   {
    "cuvant": "porc",
-   "silabe": ["porc"],
+   "silabe": [
+    "porc"
+   ],
    "numar": 1,
    "varsta": "3-4",
    "iconita": "🐷",
    "iconitaExista": true,
-   "regula": ["R0"],
+   "regula": [
+    "R0"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -3572,12 +4317,16 @@
   },
   {
    "cuvant": "nor",
-   "silabe": ["nor"],
+   "silabe": [
+    "nor"
+   ],
    "numar": 1,
    "varsta": "3-4",
    "iconita": "☁️",
    "iconitaExista": true,
-   "regula": ["R0"],
+   "regula": [
+    "R0"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -3599,12 +4348,16 @@
   },
   {
    "cuvant": "lup",
-   "silabe": ["lup"],
+   "silabe": [
+    "lup"
+   ],
    "numar": 1,
    "varsta": "3-4",
    "iconita": "🐺",
    "iconitaExista": true,
-   "regula": ["R0"],
+   "regula": [
+    "R0"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -3626,12 +4379,16 @@
   },
   {
    "cuvant": "nas",
-   "silabe": ["nas"],
+   "silabe": [
+    "nas"
+   ],
    "numar": 1,
    "varsta": "3-4",
    "iconita": "👃",
    "iconitaExista": true,
-   "regula": ["R0"],
+   "regula": [
+    "R0"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -3653,12 +4410,16 @@
   },
   {
    "cuvant": "brad",
-   "silabe": ["brad"],
+   "silabe": [
+    "brad"
+   ],
    "numar": 1,
    "varsta": "3-4",
    "iconita": "🌲",
    "iconitaExista": true,
-   "regula": ["R0"],
+   "regula": [
+    "R0"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -3680,12 +4441,16 @@
   },
   {
    "cuvant": "cal",
-   "silabe": ["cal"],
+   "silabe": [
+    "cal"
+   ],
    "numar": 1,
    "varsta": "3-4",
    "iconita": "🐴",
    "iconitaExista": true,
-   "regula": ["R0"],
+   "regula": [
+    "R0"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -3707,12 +4472,16 @@
   },
   {
    "cuvant": "tort",
-   "silabe": ["tort"],
+   "silabe": [
+    "tort"
+   ],
    "numar": 1,
    "varsta": "3-4",
    "iconita": "🎂",
    "iconitaExista": true,
-   "regula": ["R0"],
+   "regula": [
+    "R0"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -3734,12 +4503,16 @@
   },
   {
    "cuvant": "melc",
-   "silabe": ["melc"],
+   "silabe": [
+    "melc"
+   ],
    "numar": 1,
    "varsta": "3-4",
    "iconita": "🐌",
    "iconitaExista": true,
-   "regula": ["R0"],
+   "regula": [
+    "R0"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -3761,12 +4534,16 @@
   },
   {
    "cuvant": "pat",
-   "silabe": ["pat"],
+   "silabe": [
+    "pat"
+   ],
    "numar": 1,
    "varsta": "3-4",
    "iconita": "🛏️",
    "iconitaExista": true,
-   "regula": ["R0"],
+   "regula": [
+    "R0"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -3788,12 +4565,17 @@
   },
   {
    "cuvant": "casă",
-   "silabe": ["ca", "să"],
+   "silabe": [
+    "ca",
+    "să"
+   ],
    "numar": 2,
    "varsta": "3-4",
    "iconita": "🏠",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -3819,12 +4601,17 @@
   },
   {
    "cuvant": "lună",
-   "silabe": ["lu", "nă"],
+   "silabe": [
+    "lu",
+    "nă"
+   ],
    "numar": 2,
    "varsta": "3-4",
    "iconita": "🌙",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -3850,12 +4637,17 @@
   },
   {
    "cuvant": "pară",
-   "silabe": ["pa", "ră"],
+   "silabe": [
+    "pa",
+    "ră"
+   ],
    "numar": 2,
    "varsta": "3-4",
    "iconita": "🍐",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -3881,12 +4673,17 @@
   },
   {
    "cuvant": "carte",
-   "silabe": ["car", "te"],
+   "silabe": [
+    "car",
+    "te"
+   ],
    "numar": 2,
    "varsta": "3-4",
    "iconita": "📖",
    "iconitaExista": true,
-   "regula": ["R2"],
+   "regula": [
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -3912,12 +4709,17 @@
   },
   {
    "cuvant": "tobă",
-   "silabe": ["to", "bă"],
+   "silabe": [
+    "to",
+    "bă"
+   ],
    "numar": 2,
    "varsta": "3-4",
    "iconita": "🥁",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -3943,12 +4745,17 @@
   },
   {
    "cuvant": "vacă",
-   "silabe": ["va", "că"],
+   "silabe": [
+    "va",
+    "că"
+   ],
    "numar": 2,
    "varsta": "3-4",
    "iconita": "🐮",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -3974,12 +4781,17 @@
   },
   {
    "cuvant": "zebră",
-   "silabe": ["ze", "bră"],
+   "silabe": [
+    "ze",
+    "bră"
+   ],
    "numar": 2,
    "varsta": "3-4",
    "iconita": "🦓",
    "iconitaExista": true,
-   "regula": ["R3"],
+   "regula": [
+    "R3"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4006,12 +4818,17 @@
   },
   {
    "cuvant": "tigru",
-   "silabe": ["ti", "gru"],
+   "silabe": [
+    "ti",
+    "gru"
+   ],
    "numar": 2,
    "varsta": "3-4",
    "iconita": "🐯",
    "iconitaExista": true,
-   "regula": ["R3"],
+   "regula": [
+    "R3"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4038,12 +4855,17 @@
   },
   {
    "cuvant": "panda",
-   "silabe": ["pan", "da"],
+   "silabe": [
+    "pan",
+    "da"
+   ],
    "numar": 2,
    "varsta": "3-4",
    "iconita": "🐼",
    "iconitaExista": true,
-   "regula": ["R2"],
+   "regula": [
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4069,12 +4891,17 @@
   },
   {
    "cuvant": "vulpe",
-   "silabe": ["vul", "pe"],
+   "silabe": [
+    "vul",
+    "pe"
+   ],
    "numar": 2,
    "varsta": "3-4",
    "iconita": "🦊",
    "iconitaExista": true,
-   "regula": ["R2"],
+   "regula": [
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4100,12 +4927,17 @@
   },
   {
    "cuvant": "șarpe",
-   "silabe": ["șar", "pe"],
+   "silabe": [
+    "șar",
+    "pe"
+   ],
    "numar": 2,
    "varsta": "3-4",
    "iconita": "🐍",
    "iconitaExista": true,
-   "regula": ["R2"],
+   "regula": [
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4131,12 +4963,17 @@
   },
   {
    "cuvant": "pește",
-   "silabe": ["peș", "te"],
+   "silabe": [
+    "peș",
+    "te"
+   ],
    "numar": 2,
    "varsta": "3-4",
    "iconita": "🐟",
    "iconitaExista": true,
-   "regula": ["R2"],
+   "regula": [
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4162,12 +4999,17 @@
   },
   {
    "cuvant": "rață",
-   "silabe": ["ra", "ță"],
+   "silabe": [
+    "ra",
+    "ță"
+   ],
    "numar": 2,
    "varsta": "3-4",
    "iconita": "🦆",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4196,12 +5038,17 @@
   },
   {
    "cuvant": "morcov",
-   "silabe": ["mor", "cov"],
+   "silabe": [
+    "mor",
+    "cov"
+   ],
    "numar": 2,
    "varsta": "3-4",
    "iconita": "🥕",
    "iconitaExista": true,
-   "regula": ["R2"],
+   "regula": [
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4227,12 +5074,17 @@
   },
   {
    "cuvant": "balon",
-   "silabe": ["ba", "lon"],
+   "silabe": [
+    "ba",
+    "lon"
+   ],
    "numar": 2,
    "varsta": "3-4",
    "iconita": "🎈",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "prin regulă",
    "surse": [
     {
@@ -4254,12 +5106,17 @@
   },
   {
    "cuvant": "cocoș",
-   "silabe": ["co", "coș"],
+   "silabe": [
+    "co",
+    "coș"
+   ],
    "numar": 2,
    "varsta": "3-4",
    "iconita": "🐓",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4285,12 +5142,17 @@
   },
   {
    "cuvant": "cactus",
-   "silabe": ["cac", "tus"],
+   "silabe": [
+    "cac",
+    "tus"
+   ],
    "numar": 2,
    "varsta": "3-4",
    "iconita": "🌵",
    "iconitaExista": true,
-   "regula": ["R2"],
+   "regula": [
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4316,12 +5178,18 @@
   },
   {
    "cuvant": "pisică",
-   "silabe": ["pi", "si", "că"],
+   "silabe": [
+    "pi",
+    "si",
+    "că"
+   ],
    "numar": 3,
    "varsta": "3-4",
    "iconita": "🐱",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4347,12 +5215,18 @@
   },
   {
    "cuvant": "banană",
-   "silabe": ["ba", "na", "nă"],
+   "silabe": [
+    "ba",
+    "na",
+    "nă"
+   ],
    "numar": 3,
    "varsta": "3-4",
    "iconita": "🍌",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4378,12 +5252,18 @@
   },
   {
    "cuvant": "mașină",
-   "silabe": ["ma", "și", "nă"],
+   "silabe": [
+    "ma",
+    "și",
+    "nă"
+   ],
    "numar": 3,
    "varsta": "3-4",
    "iconita": "🚗",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4409,12 +5289,19 @@
   },
   {
    "cuvant": "căpșună",
-   "silabe": ["căp", "șu", "nă"],
+   "silabe": [
+    "căp",
+    "șu",
+    "nă"
+   ],
    "numar": 3,
    "varsta": "3-4",
    "iconita": "🍓",
    "iconitaExista": true,
-   "regula": ["R1", "R2"],
+   "regula": [
+    "R1",
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4440,12 +5327,18 @@
   },
   {
    "cuvant": "ananas",
-   "silabe": ["a", "na", "nas"],
+   "silabe": [
+    "a",
+    "na",
+    "nas"
+   ],
    "numar": 3,
    "varsta": "3-4",
    "iconita": "🍍",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4474,12 +5367,18 @@
   },
   {
    "cuvant": "elefant",
-   "silabe": ["e", "le", "fant"],
+   "silabe": [
+    "e",
+    "le",
+    "fant"
+   ],
    "numar": 3,
    "varsta": "3-4",
    "iconita": "🐘",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4508,12 +5407,18 @@
   },
   {
    "cuvant": "balenă",
-   "silabe": ["ba", "le", "nă"],
+   "silabe": [
+    "ba",
+    "le",
+    "nă"
+   ],
    "numar": 3,
    "varsta": "3-4",
    "iconita": "🐳",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4539,12 +5444,19 @@
   },
   {
    "cuvant": "furnică",
-   "silabe": ["fur", "ni", "că"],
+   "silabe": [
+    "fur",
+    "ni",
+    "că"
+   ],
    "numar": 3,
    "varsta": "3-4",
    "iconita": "🐜",
    "iconitaExista": true,
-   "regula": ["R1", "R2"],
+   "regula": [
+    "R1",
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4570,12 +5482,19 @@
   },
   {
    "cuvant": "albină",
-   "silabe": ["al", "bi", "nă"],
+   "silabe": [
+    "al",
+    "bi",
+    "nă"
+   ],
    "numar": 3,
    "varsta": "3-4",
    "iconita": "🐝",
    "iconitaExista": true,
-   "regula": ["R1", "R2"],
+   "regula": [
+    "R1",
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4601,12 +5520,18 @@
   },
   {
    "cuvant": "fluture",
-   "silabe": ["flu", "tu", "re"],
+   "silabe": [
+    "flu",
+    "tu",
+    "re"
+   ],
    "numar": 3,
    "varsta": "3-4",
    "iconita": "🦋",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4632,12 +5557,19 @@
   },
   {
    "cuvant": "bufniță",
-   "silabe": ["buf", "ni", "ță"],
+   "silabe": [
+    "buf",
+    "ni",
+    "ță"
+   ],
    "numar": 3,
    "varsta": "3-4",
    "iconita": "🦉",
    "iconitaExista": true,
-   "regula": ["R1", "R2"],
+   "regula": [
+    "R1",
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4666,12 +5598,18 @@
   },
   {
    "cuvant": "papagal",
-   "silabe": ["pa", "pa", "gal"],
+   "silabe": [
+    "pa",
+    "pa",
+    "gal"
+   ],
    "numar": 3,
    "varsta": "3-4",
    "iconita": "🦜",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4697,12 +5635,20 @@
   },
   {
    "cuvant": "umbrelă",
-   "silabe": ["um", "bre", "lă"],
+   "silabe": [
+    "um",
+    "bre",
+    "lă"
+   ],
    "numar": 3,
    "varsta": "3-4",
    "iconita": "☂️",
    "iconitaExista": true,
-   "regula": ["R1", "R3", "R4"],
+   "regula": [
+    "R1",
+    "R3",
+    "R4"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4731,12 +5677,18 @@
   },
   {
    "cuvant": "pepene",
-   "silabe": ["pe", "pe", "ne"],
+   "silabe": [
+    "pe",
+    "pe",
+    "ne"
+   ],
    "numar": 3,
    "varsta": "3-4",
    "iconita": "🍉",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4762,12 +5714,19 @@
   },
   {
    "cuvant": "veveriță",
-   "silabe": ["ve", "ve", "ri", "ță"],
+   "silabe": [
+    "ve",
+    "ve",
+    "ri",
+    "ță"
+   ],
    "numar": 4,
    "varsta": "3-4",
    "iconita": "🐿️",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4796,12 +5755,19 @@
   },
   {
    "cuvant": "buburuză",
-   "silabe": ["bu", "bu", "ru", "ză"],
+   "silabe": [
+    "bu",
+    "bu",
+    "ru",
+    "ză"
+   ],
    "numar": 4,
    "varsta": "3-4",
    "iconita": "🐞",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4827,12 +5793,19 @@
   },
   {
    "cuvant": "hipopotam",
-   "silabe": ["hi", "po", "po", "tam"],
+   "silabe": [
+    "hi",
+    "po",
+    "po",
+    "tam"
+   ],
    "numar": 4,
    "varsta": "3-4",
    "iconita": "🦛",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4858,12 +5831,20 @@
   },
   {
    "cuvant": "caracatiță",
-   "silabe": ["ca", "ra", "ca", "ti", "ță"],
+   "silabe": [
+    "ca",
+    "ra",
+    "ca",
+    "ti",
+    "ță"
+   ],
    "numar": 5,
    "varsta": "3-4",
    "iconita": "🐙",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4892,12 +5873,16 @@
   },
   {
    "cuvant": "foc",
-   "silabe": ["foc"],
+   "silabe": [
+    "foc"
+   ],
    "numar": 1,
    "varsta": "5-6",
    "iconita": "🔥",
    "iconitaExista": true,
-   "regula": ["R0"],
+   "regula": [
+    "R0"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4919,12 +5904,16 @@
   },
   {
    "cuvant": "bec",
-   "silabe": ["bec"],
+   "silabe": [
+    "bec"
+   ],
    "numar": 1,
    "varsta": "5-6",
    "iconita": "💡",
    "iconitaExista": true,
-   "regula": ["R0"],
+   "regula": [
+    "R0"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4946,12 +5935,16 @@
   },
   {
    "cuvant": "crab",
-   "silabe": ["crab"],
+   "silabe": [
+    "crab"
+   ],
    "numar": 1,
    "varsta": "5-6",
    "iconita": "🦀",
    "iconitaExista": true,
-   "regula": ["R0"],
+   "regula": [
+    "R0"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -4974,12 +5967,16 @@
   },
   {
    "cuvant": "zar",
-   "silabe": ["zar"],
+   "silabe": [
+    "zar"
+   ],
    "numar": 1,
    "varsta": "5-6",
    "iconita": "🎲",
    "iconitaExista": true,
-   "regula": ["R0"],
+   "regula": [
+    "R0"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5001,12 +5998,16 @@
   },
   {
    "cuvant": "os",
-   "silabe": ["os"],
+   "silabe": [
+    "os"
+   ],
    "numar": 1,
    "varsta": "5-6",
    "iconita": "🦴",
    "iconitaExista": true,
-   "regula": ["R0"],
+   "regula": [
+    "R0"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5028,12 +6029,16 @@
   },
   {
    "cuvant": "coș",
-   "silabe": ["coș"],
+   "silabe": [
+    "coș"
+   ],
    "numar": 1,
    "varsta": "5-6",
    "iconita": "🧺",
    "iconitaExista": true,
-   "regula": ["R0"],
+   "regula": [
+    "R0"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5055,12 +6060,17 @@
   },
   {
    "cuvant": "capră",
-   "silabe": ["ca", "pră"],
+   "silabe": [
+    "ca",
+    "pră"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "🐐",
    "iconitaExista": true,
-   "regula": ["R3"],
+   "regula": [
+    "R3"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5087,12 +6097,17 @@
   },
   {
    "cuvant": "cartof",
-   "silabe": ["car", "tof"],
+   "silabe": [
+    "car",
+    "tof"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "🥔",
    "iconitaExista": true,
-   "regula": ["R2"],
+   "regula": [
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5118,12 +6133,17 @@
   },
   {
    "cuvant": "porumb",
-   "silabe": ["po", "rumb"],
+   "silabe": [
+    "po",
+    "rumb"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "🌽",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5149,12 +6169,17 @@
   },
   {
    "cuvant": "brânză",
-   "silabe": ["brân", "ză"],
+   "silabe": [
+    "brân",
+    "ză"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "🧀",
    "iconitaExista": true,
-   "regula": ["R2"],
+   "regula": [
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5180,12 +6205,17 @@
   },
   {
    "cuvant": "delfin",
-   "silabe": ["del", "fin"],
+   "silabe": [
+    "del",
+    "fin"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "🐬",
    "iconitaExista": true,
-   "regula": ["R2"],
+   "regula": [
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5211,12 +6241,17 @@
   },
   {
    "cuvant": "dragon",
-   "silabe": ["dra", "gon"],
+   "silabe": [
+    "dra",
+    "gon"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "🐲",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "prin regulă",
    "surse": [
     {
@@ -5238,12 +6273,17 @@
   },
   {
    "cuvant": "tractor",
-   "silabe": ["trac", "tor"],
+   "silabe": [
+    "trac",
+    "tor"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "🚜",
    "iconitaExista": true,
-   "regula": ["R2"],
+   "regula": [
+    "R2"
+   ],
    "confirmat": "prin regulă",
    "surse": [
     {
@@ -5265,12 +6305,17 @@
   },
   {
    "cuvant": "frunză",
-   "silabe": ["frun", "ză"],
+   "silabe": [
+    "frun",
+    "ză"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "🍁",
    "iconitaExista": true,
-   "regula": ["R2"],
+   "regula": [
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5296,12 +6341,17 @@
   },
   {
    "cuvant": "pană",
-   "silabe": ["pa", "nă"],
+   "silabe": [
+    "pa",
+    "nă"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "🪶",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5327,12 +6377,17 @@
   },
   {
    "cuvant": "castel",
-   "silabe": ["cas", "tel"],
+   "silabe": [
+    "cas",
+    "tel"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "🏰",
    "iconitaExista": true,
-   "regula": ["R2"],
+   "regula": [
+    "R2"
+   ],
    "confirmat": "prin regulă",
    "surse": [
     {
@@ -5354,12 +6409,17 @@
   },
   {
    "cuvant": "covrig",
-   "silabe": ["co", "vrig"],
+   "silabe": [
+    "co",
+    "vrig"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "🥨",
    "iconitaExista": true,
-   "regula": ["R3"],
+   "regula": [
+    "R3"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5382,12 +6442,17 @@
   },
   {
    "cuvant": "săpun",
-   "silabe": ["să", "pun"],
+   "silabe": [
+    "să",
+    "pun"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "🧼",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "prin regulă",
    "surse": [
     {
@@ -5409,12 +6474,17 @@
   },
   {
    "cuvant": "munte",
-   "silabe": ["mun", "te"],
+   "silabe": [
+    "mun",
+    "te"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "🏔️",
    "iconitaExista": true,
-   "regula": ["R2"],
+   "regula": [
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5440,12 +6510,17 @@
   },
   {
    "cuvant": "bunic",
-   "silabe": ["bu", "nic"],
+   "silabe": [
+    "bu",
+    "nic"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "👴",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5471,12 +6546,17 @@
   },
   {
    "cuvant": "mână",
-   "silabe": ["mâ", "nă"],
+   "silabe": [
+    "mâ",
+    "nă"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "🖐️",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5503,12 +6583,17 @@
   },
   {
    "cuvant": "castor",
-   "silabe": ["cas", "tor"],
+   "silabe": [
+    "cas",
+    "tor"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "🦫",
    "iconitaExista": true,
-   "regula": ["R2"],
+   "regula": [
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5535,12 +6620,17 @@
   },
   {
    "cuvant": "cangur",
-   "silabe": ["can", "gur"],
+   "silabe": [
+    "can",
+    "gur"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "🦘",
    "iconitaExista": true,
-   "regula": ["R2"],
+   "regula": [
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5566,12 +6656,17 @@
   },
   {
    "cuvant": "mamut",
-   "silabe": ["ma", "mut"],
+   "silabe": [
+    "ma",
+    "mut"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "🦣",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5598,12 +6693,17 @@
   },
   {
    "cuvant": "borcan",
-   "silabe": ["bor", "can"],
+   "silabe": [
+    "bor",
+    "can"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "🫙",
    "iconitaExista": true,
-   "regula": ["R2"],
+   "regula": [
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5629,12 +6729,17 @@
   },
   {
    "cuvant": "hartă",
-   "silabe": ["har", "tă"],
+   "silabe": [
+    "har",
+    "tă"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "🗺️",
    "iconitaExista": true,
-   "regula": ["R2"],
+   "regula": [
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5660,12 +6765,17 @@
   },
   {
    "cuvant": "pene",
-   "silabe": ["pe", "ne"],
+   "silabe": [
+    "pe",
+    "ne"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "🪶🪶🪶",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "prin regulă",
    "surse": [
     {
@@ -5688,12 +6798,18 @@
   },
   {
    "cuvant": "vânătă",
-   "silabe": ["vâ", "nă", "tă"],
+   "silabe": [
+    "vâ",
+    "nă",
+    "tă"
+   ],
    "numar": 3,
    "varsta": "5-6",
    "iconita": "🍆",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5719,12 +6835,18 @@
   },
   {
    "cuvant": "salată",
-   "silabe": ["sa", "la", "tă"],
+   "silabe": [
+    "sa",
+    "la",
+    "tă"
+   ],
    "numar": 3,
    "varsta": "5-6",
    "iconita": "🥗",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5750,12 +6872,18 @@
   },
   {
    "cuvant": "lebădă",
-   "silabe": ["le", "bă", "dă"],
+   "silabe": [
+    "le",
+    "bă",
+    "dă"
+   ],
    "numar": 3,
    "varsta": "5-6",
    "iconita": "🦢",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5781,12 +6909,18 @@
   },
   {
    "cuvant": "cămilă",
-   "silabe": ["că", "mi", "lă"],
+   "silabe": [
+    "că",
+    "mi",
+    "lă"
+   ],
    "numar": 3,
    "varsta": "5-6",
    "iconita": "🐫",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5812,12 +6946,18 @@
   },
   {
    "cuvant": "crocodil",
-   "silabe": ["cro", "co", "dil"],
+   "silabe": [
+    "cro",
+    "co",
+    "dil"
+   ],
    "numar": 3,
    "varsta": "5-6",
    "iconita": "🐊",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5843,12 +6983,19 @@
   },
   {
    "cuvant": "trompetă",
-   "silabe": ["trom", "pe", "tă"],
+   "silabe": [
+    "trom",
+    "pe",
+    "tă"
+   ],
    "numar": 3,
    "varsta": "5-6",
    "iconita": "🎺",
    "iconitaExista": true,
-   "regula": ["R1", "R2"],
+   "regula": [
+    "R1",
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5874,12 +7021,19 @@
   },
   {
    "cuvant": "trandafir",
-   "silabe": ["tran", "da", "fir"],
+   "silabe": [
+    "tran",
+    "da",
+    "fir"
+   ],
    "numar": 3,
    "varsta": "5-6",
    "iconita": "🌹",
    "iconitaExista": true,
-   "regula": ["R1", "R2"],
+   "regula": [
+    "R1",
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5905,12 +7059,19 @@
   },
   {
    "cuvant": "lingură",
-   "silabe": ["lin", "gu", "ră"],
+   "silabe": [
+    "lin",
+    "gu",
+    "ră"
+   ],
    "numar": 3,
    "varsta": "5-6",
    "iconita": "🥄",
    "iconitaExista": true,
-   "regula": ["R1", "R2"],
+   "regula": [
+    "R1",
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5936,12 +7097,18 @@
   },
   {
    "cuvant": "bunică",
-   "silabe": ["bu", "ni", "că"],
+   "silabe": [
+    "bu",
+    "ni",
+    "că"
+   ],
    "numar": 3,
    "varsta": "5-6",
    "iconita": "👵",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -5967,12 +7134,18 @@
   },
   {
    "cuvant": "inimă",
-   "silabe": ["i", "ni", "mă"],
+   "silabe": [
+    "i",
+    "ni",
+    "mă"
+   ],
    "numar": 3,
    "varsta": "5-6",
    "iconita": "❤️",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6001,12 +7174,19 @@
   },
   {
    "cuvant": "porumbel",
-   "silabe": ["po", "rum", "bel"],
+   "silabe": [
+    "po",
+    "rum",
+    "bel"
+   ],
    "numar": 3,
    "varsta": "5-6",
    "iconita": "🕊️",
    "iconitaExista": true,
-   "regula": ["R1", "R2"],
+   "regula": [
+    "R1",
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6033,12 +7213,18 @@
   },
   {
    "cuvant": "omidă",
-   "silabe": ["o", "mi", "dă"],
+   "silabe": [
+    "o",
+    "mi",
+    "dă"
+   ],
    "numar": 3,
    "varsta": "5-6",
    "iconita": "🐛",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6068,12 +7254,19 @@
   },
   {
    "cuvant": "castană",
-   "silabe": ["cas", "ta", "nă"],
+   "silabe": [
+    "cas",
+    "ta",
+    "nă"
+   ],
    "numar": 3,
    "varsta": "5-6",
    "iconita": "🌰",
    "iconitaExista": true,
-   "regula": ["R1", "R2"],
+   "regula": [
+    "R1",
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6099,12 +7292,18 @@
   },
   {
    "cuvant": "busolă",
-   "silabe": ["bu", "so", "lă"],
+   "silabe": [
+    "bu",
+    "so",
+    "lă"
+   ],
    "numar": 3,
    "varsta": "5-6",
    "iconita": "🧭",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6131,12 +7330,18 @@
   },
   {
    "cuvant": "valiză",
-   "silabe": ["va", "li", "ză"],
+   "silabe": [
+    "va",
+    "li",
+    "ză"
+   ],
    "numar": 3,
    "varsta": "5-6",
    "iconita": "🧳",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6162,12 +7367,18 @@
   },
   {
    "cuvant": "mătură",
-   "silabe": ["mă", "tu", "ră"],
+   "silabe": [
+    "mă",
+    "tu",
+    "ră"
+   ],
    "numar": 3,
    "varsta": "5-6",
    "iconita": "🧹",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6193,12 +7404,18 @@
   },
   {
    "cuvant": "burete",
-   "silabe": ["bu", "re", "te"],
+   "silabe": [
+    "bu",
+    "re",
+    "te"
+   ],
    "numar": 3,
    "varsta": "5-6",
    "iconita": "🧽",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6224,12 +7441,18 @@
   },
   {
    "cuvant": "aripă",
-   "silabe": ["a", "ri", "pă"],
+   "silabe": [
+    "a",
+    "ri",
+    "pă"
+   ],
    "numar": 3,
    "varsta": "5-6",
    "iconita": "🪽",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6258,12 +7481,18 @@
   },
   {
    "cuvant": "alună",
-   "silabe": ["a", "lu", "nă"],
+   "silabe": [
+    "a",
+    "lu",
+    "nă"
+   ],
    "numar": 3,
    "varsta": "5-6",
    "iconita": "🥜",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6293,12 +7522,18 @@
   },
   {
    "cuvant": "acasă",
-   "silabe": ["a", "ca", "să"],
+   "silabe": [
+    "a",
+    "ca",
+    "să"
+   ],
    "numar": 3,
    "varsta": "5-6",
    "iconita": "🏡",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6328,12 +7563,21 @@
   },
   {
    "cuvant": "castravete",
-   "silabe": ["cas", "tra", "ve", "te"],
+   "silabe": [
+    "cas",
+    "tra",
+    "ve",
+    "te"
+   ],
    "numar": 4,
    "varsta": "5-6",
    "iconita": "🥒",
    "iconitaExista": true,
-   "regula": ["R1", "R3", "R4"],
+   "regula": [
+    "R1",
+    "R3",
+    "R4"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6359,12 +7603,20 @@
   },
   {
    "cuvant": "ambulanță",
-   "silabe": ["am", "bu", "lan", "ță"],
+   "silabe": [
+    "am",
+    "bu",
+    "lan",
+    "ță"
+   ],
    "numar": 4,
    "varsta": "5-6",
    "iconita": "🚑",
    "iconitaExista": true,
-   "regula": ["R1", "R2"],
+   "regula": [
+    "R1",
+    "R2"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6393,12 +7645,19 @@
   },
   {
    "cuvant": "trotinetă",
-   "silabe": ["tro", "ti", "ne", "tă"],
+   "silabe": [
+    "tro",
+    "ti",
+    "ne",
+    "tă"
+   ],
    "numar": 4,
    "varsta": "5-6",
    "iconita": "🛴",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6424,12 +7683,19 @@
   },
   {
    "cuvant": "picătură",
-   "silabe": ["pi", "că", "tu", "ră"],
+   "silabe": [
+    "pi",
+    "că",
+    "tu",
+    "ră"
+   ],
    "numar": 4,
    "varsta": "5-6",
    "iconita": "💧",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6456,12 +7722,19 @@
   },
   {
    "cuvant": "avocado",
-   "silabe": ["a", "vo", "ca", "do"],
+   "silabe": [
+    "a",
+    "vo",
+    "ca",
+    "do"
+   ],
    "numar": 4,
    "varsta": "5-6",
    "iconita": "🥑",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6490,12 +7763,19 @@
   },
   {
    "cuvant": "cărămidă",
-   "silabe": ["că", "ră", "mi", "dă"],
+   "silabe": [
+    "că",
+    "ră",
+    "mi",
+    "dă"
+   ],
    "numar": 4,
    "varsta": "5-6",
    "iconita": "🧱",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6522,12 +7802,17 @@
   },
   {
    "cuvant": "gură",
-   "silabe": ["gu", "ră"],
+   "silabe": [
+    "gu",
+    "ră"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "👄",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6553,12 +7838,17 @@
   },
   {
    "cuvant": "șină",
-   "silabe": ["și", "nă"],
+   "silabe": [
+    "și",
+    "nă"
+   ],
    "numar": 2,
    "varsta": "5-6",
    "iconita": "🛤️",
    "iconitaExista": true,
-   "regula": ["R1"],
+   "regula": [
+    "R1"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6584,12 +7874,18 @@
   },
   {
    "cuvant": "monstru",
-   "silabe": ["mon", "stru"],
+   "silabe": [
+    "mon",
+    "stru"
+   ],
    "numar": 2,
    "varsta": "7-8",
    "iconita": "👹",
    "iconitaExista": true,
-   "regula": ["R3", "R4"],
+   "regula": [
+    "R3",
+    "R4"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6615,12 +7911,19 @@
   },
   {
    "cuvant": "sculptură",
-   "silabe": ["sculp", "tu", "ră"],
+   "silabe": [
+    "sculp",
+    "tu",
+    "ră"
+   ],
    "numar": 3,
    "varsta": "7-8",
    "iconita": "🗿",
    "iconitaExista": true,
-   "regula": ["R1", "R5"],
+   "regula": [
+    "R1",
+    "R5"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6647,12 +7950,20 @@
   },
   {
    "cuvant": "constructor",
-   "silabe": ["con", "struc", "tor"],
+   "silabe": [
+    "con",
+    "struc",
+    "tor"
+   ],
    "numar": 3,
    "varsta": "7-8",
    "iconita": "👷",
    "iconitaExista": true,
-   "regula": ["R2", "R3", "R4"],
+   "regula": [
+    "R2",
+    "R3",
+    "R4"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6678,12 +7989,17 @@
   },
   {
    "cuvant": "cablu",
-   "silabe": ["ca", "blu"],
+   "silabe": [
+    "ca",
+    "blu"
+   ],
    "numar": 2,
    "varsta": "7-8",
    "iconita": "🔌",
    "iconitaExista": true,
-   "regula": ["R3"],
+   "regula": [
+    "R3"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6710,12 +8026,20 @@
   },
   {
    "cuvant": "albastru",
-   "silabe": ["al", "bas", "tru"],
+   "silabe": [
+    "al",
+    "bas",
+    "tru"
+   ],
    "numar": 3,
    "varsta": "7-8",
    "iconita": "💙",
    "iconitaExista": true,
-   "regula": ["R2", "R3", "R4"],
+   "regula": [
+    "R2",
+    "R3",
+    "R4"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6742,12 +8066,19 @@
   },
   {
    "cuvant": "oglindă",
-   "silabe": ["o", "glin", "dă"],
+   "silabe": [
+    "o",
+    "glin",
+    "dă"
+   ],
    "numar": 3,
    "varsta": "7-8",
    "iconita": "🪞",
    "iconitaExista": true,
-   "regula": ["R2", "R3"],
+   "regula": [
+    "R2",
+    "R3"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6777,12 +8108,17 @@
   },
   {
    "cuvant": "leu",
-   "silabe": ["leu"],
+   "silabe": [
+    "leu"
+   ],
    "numar": 1,
    "varsta": "7-8",
    "iconita": "🦁",
    "iconitaExista": true,
-   "regula": ["R0", "R6"],
+   "regula": [
+    "R0",
+    "R6"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6804,12 +8140,17 @@
   },
   {
    "cuvant": "stea",
-   "silabe": ["stea"],
+   "silabe": [
+    "stea"
+   ],
    "numar": 1,
    "varsta": "7-8",
    "iconita": "⭐",
    "iconitaExista": true,
-   "regula": ["R0", "R6"],
+   "regula": [
+    "R0",
+    "R6"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6831,12 +8172,18 @@
   },
   {
    "cuvant": "soare",
-   "silabe": ["soa", "re"],
+   "silabe": [
+    "soa",
+    "re"
+   ],
    "numar": 2,
    "varsta": "7-8",
    "iconita": "☀️",
    "iconitaExista": true,
-   "regula": ["R1", "R6"],
+   "regula": [
+    "R1",
+    "R6"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6865,12 +8212,18 @@
   },
   {
    "cuvant": "floare",
-   "silabe": ["floa", "re"],
+   "silabe": [
+    "floa",
+    "re"
+   ],
    "numar": 2,
    "varsta": "7-8",
    "iconita": "🌸",
    "iconitaExista": true,
-   "regula": ["R1", "R6"],
+   "regula": [
+    "R1",
+    "R6"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6899,12 +8252,18 @@
   },
   {
    "cuvant": "broască",
-   "silabe": ["broas", "că"],
+   "silabe": [
+    "broas",
+    "că"
+   ],
    "numar": 2,
    "varsta": "7-8",
    "iconita": "🐸",
    "iconitaExista": true,
-   "regula": ["R2", "R6"],
+   "regula": [
+    "R2",
+    "R6"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6933,12 +8292,18 @@
   },
   {
    "cuvant": "școală",
-   "silabe": ["școa", "lă"],
+   "silabe": [
+    "școa",
+    "lă"
+   ],
    "numar": 2,
    "varsta": "7-8",
    "iconita": "🏫",
    "iconitaExista": true,
-   "regula": ["R1", "R6"],
+   "regula": [
+    "R1",
+    "R6"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6967,12 +8332,18 @@
   },
   {
    "cuvant": "câine",
-   "silabe": ["câi", "ne"],
+   "silabe": [
+    "câi",
+    "ne"
+   ],
    "numar": 2,
    "varsta": "7-8",
    "iconita": "🐶",
    "iconitaExista": true,
-   "regula": ["R1", "R6"],
+   "regula": [
+    "R1",
+    "R6"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -6998,12 +8369,18 @@
   },
   {
    "cuvant": "pâine",
-   "silabe": ["pâi", "ne"],
+   "silabe": [
+    "pâi",
+    "ne"
+   ],
    "numar": 2,
    "varsta": "7-8",
    "iconita": "🍞",
    "iconitaExista": true,
-   "regula": ["R1", "R6"],
+   "regula": [
+    "R1",
+    "R6"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7029,12 +8406,18 @@
   },
   {
    "cuvant": "miere",
-   "silabe": ["mie", "re"],
+   "silabe": [
+    "mie",
+    "re"
+   ],
    "numar": 2,
    "varsta": "7-8",
    "iconita": "🍯",
    "iconitaExista": true,
-   "regula": ["R1", "R6"],
+   "regula": [
+    "R1",
+    "R6"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7060,12 +8443,18 @@
   },
   {
    "cuvant": "lalea",
-   "silabe": ["la", "lea"],
+   "silabe": [
+    "la",
+    "lea"
+   ],
    "numar": 2,
    "varsta": "7-8",
    "iconita": "🌷",
    "iconitaExista": true,
-   "regula": ["R1", "R6"],
+   "regula": [
+    "R1",
+    "R6"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7091,12 +8480,19 @@
   },
   {
    "cuvant": "iepure",
-   "silabe": ["ie", "pu", "re"],
+   "silabe": [
+    "ie",
+    "pu",
+    "re"
+   ],
    "numar": 3,
    "varsta": "7-8",
    "iconita": "🐰",
    "iconitaExista": true,
-   "regula": ["R1", "R6"],
+   "regula": [
+    "R1",
+    "R6"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7125,12 +8521,19 @@
   },
   {
    "cuvant": "coroană",
-   "silabe": ["co", "roa", "nă"],
+   "silabe": [
+    "co",
+    "roa",
+    "nă"
+   ],
    "numar": 3,
    "varsta": "7-8",
    "iconita": "👑",
    "iconitaExista": true,
-   "regula": ["R1", "R6"],
+   "regula": [
+    "R1",
+    "R6"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7156,12 +8559,19 @@
   },
   {
    "cuvant": "maimuță",
-   "silabe": ["mai", "mu", "ță"],
+   "silabe": [
+    "mai",
+    "mu",
+    "ță"
+   ],
    "numar": 3,
    "varsta": "7-8",
    "iconita": "🐵",
    "iconitaExista": true,
-   "regula": ["R1", "R6"],
+   "regula": [
+    "R1",
+    "R6"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7190,12 +8600,20 @@
   },
   {
    "cuvant": "curcubeu",
-   "silabe": ["cur", "cu", "beu"],
+   "silabe": [
+    "cur",
+    "cu",
+    "beu"
+   ],
    "numar": 3,
    "varsta": "7-8",
    "iconita": "🌈",
    "iconitaExista": true,
-   "regula": ["R1", "R2", "R6"],
+   "regula": [
+    "R1",
+    "R2",
+    "R6"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7221,12 +8639,19 @@
   },
   {
    "cuvant": "avion",
-   "silabe": ["a", "vi", "on"],
+   "silabe": [
+    "a",
+    "vi",
+    "on"
+   ],
    "numar": 3,
    "varsta": "7-8",
    "iconita": "✈️",
    "iconitaExista": true,
-   "regula": ["R1", "R7"],
+   "regula": [
+    "R1",
+    "R7"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7256,12 +8681,19 @@
   },
   {
    "cuvant": "camion",
-   "silabe": ["ca", "mi", "on"],
+   "silabe": [
+    "ca",
+    "mi",
+    "on"
+   ],
    "numar": 3,
    "varsta": "7-8",
    "iconita": "🚚",
    "iconitaExista": true,
-   "regula": ["R1", "R7"],
+   "regula": [
+    "R1",
+    "R7"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7288,12 +8720,19 @@
   },
   {
    "cuvant": "liliac",
-   "silabe": ["li", "li", "ac"],
+   "silabe": [
+    "li",
+    "li",
+    "ac"
+   ],
    "numar": 3,
    "varsta": "7-8",
    "iconita": "🦇",
    "iconitaExista": true,
-   "regula": ["R1", "R7"],
+   "regula": [
+    "R1",
+    "R7"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7320,12 +8759,20 @@
   },
   {
    "cuvant": "dinozaur",
-   "silabe": ["di", "no", "za", "ur"],
+   "silabe": [
+    "di",
+    "no",
+    "za",
+    "ur"
+   ],
    "numar": 4,
    "varsta": "7-8",
    "iconita": "🦕",
    "iconitaExista": true,
-   "regula": ["R1", "R7"],
+   "regula": [
+    "R1",
+    "R7"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7352,12 +8799,19 @@
   },
   {
    "cuvant": "roșie",
-   "silabe": ["ro", "și", "e"],
+   "silabe": [
+    "ro",
+    "și",
+    "e"
+   ],
    "numar": 3,
    "varsta": "7-8",
    "iconita": "🍅",
    "iconitaExista": true,
-   "regula": ["R1", "R7"],
+   "regula": [
+    "R1",
+    "R7"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7387,12 +8841,19 @@
   },
   {
    "cuvant": "sanie",
-   "silabe": ["sa", "ni", "e"],
+   "silabe": [
+    "sa",
+    "ni",
+    "e"
+   ],
    "numar": 3,
    "varsta": "7-8",
    "iconita": "🛷",
    "iconitaExista": true,
-   "regula": ["R1", "R7"],
+   "regula": [
+    "R1",
+    "R7"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7422,12 +8883,17 @@
   },
   {
    "cuvant": "ceas",
-   "silabe": ["ceas"],
+   "silabe": [
+    "ceas"
+   ],
    "numar": 1,
    "varsta": "7-8",
    "iconita": "⏰",
    "iconitaExista": true,
-   "regula": ["R0", "R8"],
+   "regula": [
+    "R0",
+    "R8"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7449,12 +8915,17 @@
   },
   {
    "cuvant": "ghem",
-   "silabe": ["ghem"],
+   "silabe": [
+    "ghem"
+   ],
    "numar": 1,
    "varsta": "7-8",
    "iconita": "🧶",
    "iconitaExista": true,
-   "regula": ["R0", "R8"],
+   "regula": [
+    "R0",
+    "R8"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7476,12 +8947,18 @@
   },
   {
    "cuvant": "cinci",
-   "silabe": ["cinci"],
+   "silabe": [
+    "cinci"
+   ],
    "numar": 1,
    "varsta": "7-8",
    "iconita": "🖐️",
    "iconitaExista": true,
-   "regula": ["R0", "R8", "R9"],
+   "regula": [
+    "R0",
+    "R8",
+    "R9"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7504,12 +8981,18 @@
   },
   {
    "cuvant": "ceapă",
-   "silabe": ["cea", "pă"],
+   "silabe": [
+    "cea",
+    "pă"
+   ],
    "numar": 2,
    "varsta": "7-8",
    "iconita": "🧅",
    "iconitaExista": true,
-   "regula": ["R1", "R8"],
+   "regula": [
+    "R1",
+    "R8"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7539,12 +9022,18 @@
   },
   {
    "cuvant": "cheie",
-   "silabe": ["che", "ie"],
+   "silabe": [
+    "che",
+    "ie"
+   ],
    "numar": 2,
    "varsta": "7-8",
    "iconita": "🔑",
    "iconitaExista": true,
-   "regula": ["R6", "R8"],
+   "regula": [
+    "R6",
+    "R8"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7573,12 +9062,18 @@
   },
   {
    "cuvant": "ghiozdan",
-   "silabe": ["ghioz", "dan"],
+   "silabe": [
+    "ghioz",
+    "dan"
+   ],
    "numar": 2,
    "varsta": "7-8",
    "iconita": "🎒",
    "iconitaExista": true,
-   "regula": ["R2", "R8"],
+   "regula": [
+    "R2",
+    "R8"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7604,12 +9099,18 @@
   },
   {
    "cuvant": "minge",
-   "silabe": ["min", "ge"],
+   "silabe": [
+    "min",
+    "ge"
+   ],
    "numar": 2,
    "varsta": "7-8",
    "iconita": "⚽",
    "iconitaExista": true,
-   "regula": ["R2", "R8"],
+   "regula": [
+    "R2",
+    "R8"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7635,12 +9136,19 @@
   },
   {
    "cuvant": "girafă",
-   "silabe": ["gi", "ra", "fă"],
+   "silabe": [
+    "gi",
+    "ra",
+    "fă"
+   ],
    "numar": 3,
    "varsta": "7-8",
    "iconita": "🦒",
    "iconitaExista": true,
-   "regula": ["R1", "R8"],
+   "regula": [
+    "R1",
+    "R8"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7666,12 +9174,20 @@
   },
   {
    "cuvant": "ciupercă",
-   "silabe": ["ciu", "per", "că"],
+   "silabe": [
+    "ciu",
+    "per",
+    "că"
+   ],
    "numar": 3,
    "varsta": "7-8",
    "iconita": "🍄",
    "iconitaExista": true,
-   "regula": ["R1", "R2", "R8"],
+   "regula": [
+    "R1",
+    "R2",
+    "R8"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7701,12 +9217,19 @@
   },
   {
    "cuvant": "ureche",
-   "silabe": ["u", "re", "che"],
+   "silabe": [
+    "u",
+    "re",
+    "che"
+   ],
    "numar": 3,
    "varsta": "7-8",
    "iconita": "👂",
    "iconitaExista": true,
-   "regula": ["R1", "R8"],
+   "regula": [
+    "R1",
+    "R8"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7735,12 +9258,19 @@
   },
   {
    "cuvant": "rachetă",
-   "silabe": ["ra", "che", "tă"],
+   "silabe": [
+    "ra",
+    "che",
+    "tă"
+   ],
    "numar": 3,
    "varsta": "7-8",
    "iconita": "🚀",
    "iconitaExista": true,
-   "regula": ["R1", "R8"],
+   "regula": [
+    "R1",
+    "R8"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7766,12 +9296,20 @@
   },
   {
    "cuvant": "ciocolată",
-   "silabe": ["cio", "co", "la", "tă"],
+   "silabe": [
+    "cio",
+    "co",
+    "la",
+    "tă"
+   ],
    "numar": 4,
    "varsta": "7-8",
    "iconita": "🍫",
    "iconitaExista": true,
-   "regula": ["R1", "R8"],
+   "regula": [
+    "R1",
+    "R8"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7800,12 +9338,17 @@
   },
   {
    "cuvant": "pomi",
-   "silabe": ["pomi"],
+   "silabe": [
+    "pomi"
+   ],
    "numar": 1,
    "varsta": "7-8",
    "iconita": "🌳🌳🌳",
    "iconitaExista": true,
-   "regula": ["R0", "R9"],
+   "regula": [
+    "R0",
+    "R9"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7823,12 +9366,17 @@
   },
   {
    "cuvant": "lupi",
-   "silabe": ["lupi"],
+   "silabe": [
+    "lupi"
+   ],
    "numar": 1,
    "varsta": "7-8",
    "iconita": "🐺🐺",
    "iconitaExista": true,
-   "regula": ["R0", "R9"],
+   "regula": [
+    "R0",
+    "R9"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7846,12 +9394,17 @@
   },
   {
    "cuvant": "urși",
-   "silabe": ["urși"],
+   "silabe": [
+    "urși"
+   ],
    "numar": 1,
    "varsta": "7-8",
    "iconita": "🐻🐻",
    "iconitaExista": true,
-   "regula": ["R0", "R9"],
+   "regula": [
+    "R0",
+    "R9"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7869,12 +9422,18 @@
   },
   {
    "cuvant": "melci",
-   "silabe": ["melci"],
+   "silabe": [
+    "melci"
+   ],
    "numar": 1,
    "varsta": "7-8",
    "iconita": "🐌🐌",
    "iconitaExista": true,
-   "regula": ["R0", "R8", "R9"],
+   "regula": [
+    "R0",
+    "R8",
+    "R9"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7892,12 +9451,18 @@
   },
   {
    "cuvant": "copii",
-   "silabe": ["co", "pii"],
+   "silabe": [
+    "co",
+    "pii"
+   ],
    "numar": 2,
    "varsta": "7-8",
    "iconita": "🧒👧",
    "iconitaExista": true,
-   "regula": ["R1", "R6"],
+   "regula": [
+    "R1",
+    "R6"
+   ],
    "confirmat": "deplin",
    "surse": [
     {
@@ -7928,12 +9493,20 @@
   },
   {
    "cuvant": "copiii",
-   "silabe": ["co", "pi", "ii"],
+   "silabe": [
+    "co",
+    "pi",
+    "ii"
+   ],
    "numar": 3,
    "varsta": "7-8",
    "iconita": "🧒👧",
    "iconitaExista": true,
-   "regula": ["R1", "R6", "R7"],
+   "regula": [
+    "R1",
+    "R6",
+    "R7"
+   ],
    "confirmat": "deplin",
    "surse": [
     {

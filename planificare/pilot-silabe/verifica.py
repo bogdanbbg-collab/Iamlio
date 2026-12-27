@@ -128,12 +128,12 @@ def verifica_ecran(e, varsta, banca, limite):
             if "o singură silabă" in t and (n[corect] != 1 or 1 in [n[x] for x in e["gresite"]]):
                 rau(unde, "nu e singurul cu o silabă")
             if "începe la fel" in t:
-                tinta = RAR.search(t).group().split("-")[0]
+                tinta = RAR.search(t).group().lower().split("-")[0]
                 bune = [x for x in n if banca[x]["silabe"][0] == tinta]
                 if bune != [corect]:
                     rau(unde, f"prima silabă „{tinta}” o au: {bune}")
             if "Ce am spus" in t or "am strigat" in t or "Cine înoată" in t:
-                if RAR.search(t).group() != "-".join(banca[corect]["silabe"]):
+                if RAR.search(t).group().lower() != "-".join(banca[corect]["silabe"]):
                     rau(unde, "Lio spune alt cuvânt decât răspunsul")
             if "Ce rămâne" in t:
                 rest = [s for i, s in enumerate(banca[e["cuvant"]]["silabe"]) if i not in e["ascunde"]]
@@ -245,7 +245,7 @@ def main():
     despartite = {"-".join(c["silabe"]) for c in d["cuvinte"]}
     bucati = {"-".join(c["silabe"][a:b]) for c in d["cuvinte"] for a in range(c["numar"]) for b in range(a + 2, c["numar"] + 1)}
     # legături obișnuite cu cratimă și greșelile spuse anume de Lio
-    obisnuite = re.compile(r"^(pun-să|nă-mâ|bal-on|bip-uri|ta-ta-ta-taaa|ni-no|tu-tuuu|dintr-\w+|într-\w+|\w+-(l|o|i|le|ți|te|mi|mă|a)|n-\w+|s-\w+|de-a|de-al)$", re.I)
+    obisnuite = re.compile(r"^(pun-să|nă-mâ|bal-on|bip-uri|ta-ta-ta-taaa|ni-no|tu-tuuu|dintr-\w+|într-\w+|\w+-(l|o|i|le|ți|te|mi|mă|a)|n-\w+|[lm]-\w+|s-\w+|de-a|de-al)$", re.I)
     linii = list(replici(d))
     for cale, r in linii:
         for x in RAR.findall(r["text"]):

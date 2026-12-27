@@ -1210,7 +1210,7 @@ async def generate_audio_set(audio_dir, items, characters, chirp=None, gemini=No
                     print(f"    🔊 {rel}")
                     try:
                         result = await voce.render(segments, key, characters, target, synth=chirp.synthesize,
-                                                   engine="chirp")
+                                                   engine="chirp", chirp=chirp)
                     except voce.ChirpUnavailable:
                         result = None  # motivul se afișează o singură dată, la final
             if result is None:

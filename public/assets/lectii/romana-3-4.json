@@ -396,7 +396,7 @@
    "batai": [["vulpe", [[1, 0], [2, 0]]]]
   },
   "silabe-doua-10": {
-   "text": "Eu bat rar. Pe cine am strigat? ti-gru!",
+   "text": "Eu bat rar. Pe cine am strigat? Ti-gru!",
    "tts": "Eu bat rar. Pe cine am strigat? Ti… gru!",
    "ton": "vesel",
    "batai": [["tigru", [[1, 0], [2, 0]]]]
@@ -515,7 +515,7 @@
   "silabe-trei-09": {"text": "Câte bătăi are fiecare? Fă perechi!", "ton": "vesel"},
   "silabe-trei-09-g": {"text": "Atinge imaginea, ascultă și bate. Apoi numără urmele de labă.", "ton": "calm"},
   "silabe-trei-10": {
-   "text": "Eu bat rar. Cine înoată? ba-le-nă!",
+   "text": "Eu bat rar. Cine înoată? Ba-le-nă!",
    "tts": "Eu bat rar. Cine înoată? Ba… le… nă!",
    "ton": "vesel",
    "batai": [["balenă", [[1, 0], [2, 0], [3, 0]]]]
@@ -532,7 +532,7 @@
    "ton": "entuziasmat"
   },
   "silabe-scurt-lung-01": {
-   "text": "ve-ve-ri-ță. Patru bătăi! Ce cuvânt lung!",
+   "text": "Ve-ve-ri-ță. Patru bătăi! Ce cuvânt lung!",
    "tts": "Ve… ve… ri… ță. Patru bătăi! Ce cuvânt lung!",
    "ton": "vesel",
    "batai": [["veveriță", [[0, 0], [1, 0], [2, 0], [3, 0]]]]
@@ -556,7 +556,7 @@
   },
   "silabe-scurt-lung-04": {"text": "Care cuvânt e mai lung: urs sau albină?", "ton": "vesel"},
   "silabe-scurt-lung-04-g": {
-   "text": "Ursul e mare, dar are o bătaie. al-bi-nă are trei!",
+   "text": "Ursul e mare, dar are o bătaie. Al-bi-nă are trei!",
    "tts": "Ursul e mare, dar are o bătaie. Al… bi… nă… are trei!",
    "ton": "calm",
    "batai": [["albină", [[1, 0], [2, 0], [3, 0]]]]
@@ -570,8 +570,8 @@
   },
   "silabe-scurt-lung-06": {"text": "Care cuvânt e mai scurt: melc sau umbrelă?", "ton": "vesel"},
   "silabe-scurt-lung-06-g": {
-   "text": "um-bre-lă are trei bătăi. Melc are una. Scurt înseamnă puține.",
-   "tts": "Um… bre… lă… are trei bătăi. Melc are una. Scurt înseamnă puține.",
+   "text": "Um-bre-lă are trei bătăi. Melc are una. Scurt înseamnă puține bătăi.",
+   "tts": "Um… bre… lă… are trei bătăi. Melc are una. Scurt înseamnă puține bătăi.",
    "ton": "calm",
    "batai": [["umbrelă", [[0, 0], [1, 0], [2, 0]]]]
   },
@@ -584,7 +584,7 @@
   },
   "silabe-scurt-lung-08": {"text": "Care cuvânt e mai lung: pat sau morcov?", "ton": "vesel"},
   "silabe-scurt-lung-08-g": {
-   "text": "În pat te întinzi, dar cuvântul e scurt: pat! mor-cov are două.",
+   "text": "În pat te întinzi, dar cuvântul e scurt: pat! Mor-cov are două.",
    "tts": "În pat te întinzi, dar cuvântul e scurt: pat! Mor… cov… are două.",
    "ton": "calm",
    "batai": [["morcov", [[1, 0], [2, 0]]]]
@@ -598,7 +598,7 @@
   },
   "silabe-scurt-lung-10": {"text": "Cel mai lung cuvânt: măr, vacă sau bufniță?", "ton": "vesel"},
   "silabe-scurt-lung-10-g": {
-   "text": "Batem pe rând: măr, una. va-că, două. buf-ni-ță, trei!",
+   "text": "Batem pe rând: măr, una. Va-că, două. Buf-ni-ță, trei!",
    "tts": "Batem pe rând: măr, una. Va… că… două. Buf… ni… ță… trei!",
    "ton": "calm",
    "batai": [["vacă", [[1, 0], [2, 0]]], ["bufniță", [[4, 0], [5, 0], [6, 0]]]]

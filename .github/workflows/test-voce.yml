@@ -44,11 +44,12 @@ jobs:
           MAX_TTS_CHARS_MONTH: ${{ vars.MAX_TTS_CHARS_MONTH }}
           GEMINI_TTS_DAILY: "0"
         run: |
-          python scripts/stories.py audio
-          mkdir -p build/voci && git add -AN && git status --porcelain | cut -c1-120 | tail -5
-          tar cf build/voci/voci.tar public/assets/audio rapoarte
+          code=0; python scripts/stories.py audio || code=$?
+          mkdir -p build/voci
+          tar cf build/voci/voci.tar public/assets/audio rapoarte  # și ce s-a făcut înaintea unei erori
+          exit $code
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: inputs.pregatire == 'da'
+        if: always() && inputs.pregatire == 'da'
         with:
           name: voci
           path: build/voci/

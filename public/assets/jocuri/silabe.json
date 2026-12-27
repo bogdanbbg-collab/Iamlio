@@ -32,7 +32,7 @@
    "icon": "🌉",
    "scene": "lac",
    "niveluri": [
-    {"titlu": "Două silabe", "intro": "liniuta-n1-intro", "runde": [{"id": "liniuta-n1-1", "mec": "punte", "cuvant": "lună", "imagine": "🌙", "mod": "silabe", "corect": [2], "gresite": [1, 3], "faza": "singur", "linie": "liniuta-n1-1", "greseala": "liniuta-n1-1-g"}, {"id": "liniuta-n1-2", "mec": "punte", "cuvant": "cocoș", "imagine": "🐓", "mod": "silabe", "corect": [2], "gresite": [1, 3, 4], "faza": "singur", "linie": "liniuta-n1-2", "greseala": "liniuta-n1-2-g"}, {"id": "liniuta-n1-3", "mec": "punte", "cuvant": "pană", "imagine": "🪶", "mod": "silabe", "corect": [2], "gresite": [1, 3], "faza": "singur", "linie": "liniuta-n1-3", "greseala": "liniuta-n1-3-g"}, {"id": "liniuta-n1-4", "mec": "punte", "cuvant": "balon", "imagine": "🎈", "mod": "silabe", "corect": [2], "gresite": [1, 3, 4], "faza": "singur", "linie": "liniuta-n1-4", "greseala": "liniuta-n1-4-g"}, {"id": "liniuta-n1-5", "mec": "punte", "cuvant": "burete", "imagine": "🧽", "mod": "silabe", "corect": [2, 4], "gresite": [1, 3, 5], "faza": "singur", "linie": "liniuta-n1-5", "greseala": "liniuta-n1-5-g"}]},
+    {"titlu": "Primele punți", "intro": "liniuta-n1-intro", "runde": [{"id": "liniuta-n1-1", "mec": "punte", "cuvant": "lună", "imagine": "🌙", "mod": "silabe", "corect": [2], "gresite": [1, 3], "faza": "singur", "linie": "liniuta-n1-1", "greseala": "liniuta-n1-1-g"}, {"id": "liniuta-n1-2", "mec": "punte", "cuvant": "cocoș", "imagine": "🐓", "mod": "silabe", "corect": [2], "gresite": [1, 3, 4], "faza": "singur", "linie": "liniuta-n1-2", "greseala": "liniuta-n1-2-g"}, {"id": "liniuta-n1-3", "mec": "punte", "cuvant": "pană", "imagine": "🪶", "mod": "silabe", "corect": [2], "gresite": [1, 3], "faza": "singur", "linie": "liniuta-n1-3", "greseala": "liniuta-n1-3-g"}, {"id": "liniuta-n1-4", "mec": "punte", "cuvant": "balon", "imagine": "🎈", "mod": "silabe", "corect": [2], "gresite": [1, 3, 4], "faza": "singur", "linie": "liniuta-n1-4", "greseala": "liniuta-n1-4-g"}, {"id": "liniuta-n1-5", "mec": "punte", "cuvant": "burete", "imagine": "🧽", "mod": "silabe", "corect": [2, 4], "gresite": [1, 3, 5], "faza": "singur", "linie": "liniuta-n1-5", "greseala": "liniuta-n1-5-g"}]},
     {"titlu": "Consoane alăturate", "intro": "liniuta-n2-intro", "runde": [{"id": "liniuta-n2-1", "mec": "punte", "cuvant": "morcov", "imagine": "🥕", "mod": "silabe", "corect": [3], "gresite": [1, 2, 4, 5], "faza": "singur", "linie": "liniuta-n2-1", "greseala": "liniuta-n2-1-g"}, {"id": "liniuta-n2-2", "mec": "punte", "cuvant": "zebră", "imagine": "🦓", "mod": "silabe", "corect": [2], "gresite": [1, 3, 4], "faza": "singur", "linie": "liniuta-n2-2", "greseala": "liniuta-n2-2-g"}, {"id": "liniuta-n2-3", "mec": "punte", "cuvant": "cablu", "imagine": "🔌", "mod": "silabe", "corect": [2], "gresite": [1, 3, 4], "faza": "singur", "linie": "liniuta-n2-3", "greseala": "liniuta-n2-3-g"}, {"id": "liniuta-n2-4", "mec": "punte", "cuvant": "tractor", "imagine": "🚜", "mod": "silabe", "corect": [4], "gresite": [1, 2, 3, 5, 6], "faza": "singur", "linie": "liniuta-n2-4", "greseala": "liniuta-n2-4-g"}, {"id": "liniuta-n2-5", "mec": "punte", "cuvant": "ambulanță", "imagine": "🚑", "mod": "silabe", "corect": [2, 4, 7], "gresite": [1, 3, 5, 6, 8], "faza": "singur", "linie": "liniuta-n2-5", "greseala": "liniuta-n2-5-g"}]},
     {"titlu": "Capcane pe drum", "intro": "liniuta-n3-intro", "runde": [{"id": "liniuta-n3-1", "mec": "punte", "cuvant": "broască", "imagine": "🐸", "mod": "silabe", "corect": [5], "gresite": [1, 2, 3, 4, 6], "faza": "singur", "linie": "liniuta-n3-1", "greseala": "liniuta-n3-1-g"}, {"id": "liniuta-n3-2", "mec": "punte", "cuvant": "ceapă", "imagine": "🧅", "mod": "silabe", "corect": [3], "gresite": [1, 2, 4], "faza": "singur", "linie": "liniuta-n3-2", "greseala": "liniuta-n3-2-g"}, {"id": "liniuta-n3-3", "mec": "punte", "cuvant": "lalea", "imagine": "🌷", "mod": "silabe", "corect": [2], "gresite": [1, 3, 4], "faza": "singur", "linie": "liniuta-n3-3", "greseala": "liniuta-n3-3-g"}, {"id": "liniuta-n3-4", "mec": "punte", "cuvant": "inimă", "imagine": "❤️", "mod": "rand", "corect": [3], "gresite": [1, 2, 4], "faza": "singur", "linie": "liniuta-n3-4", "greseala": "liniuta-n3-4-g"}, {"id": "liniuta-n3-5", "mec": "punte", "cuvant": "ananas", "imagine": "🍍", "mod": "rand", "corect": [3], "gresite": [1, 2, 4, 5], "faza": "singur", "linie": "liniuta-n3-5", "greseala": "liniuta-n3-5-g"}]}
    ]
@@ -77,8 +77,8 @@
    "batai": [["pepene", [[1, 0], [2, 0], [3, 0]]]]
   },
   "bate-n1-4-g": {
-   "text": "Trei felii, trei bătăi: pe-pe-ne. Una e a ta!",
-   "tts": "Trei felii, trei bătăi… pe… pe… ne. Una e a ta!",
+   "text": "Mușc de trei ori: pe-pe-ne. Ce zemos!",
+   "tts": "Mușc de trei ori… pe… pe… ne. Ce zemos!",
    "ton": "calm",
    "batai": [["pepene", [[1, 0], [2, 0], [3, 0]]]]
   },
@@ -103,7 +103,7 @@
    "batai": [["cocoș", [[1, 0], [2, 0]]]]
   },
   "bate-n2-2": {"text": "La mulți ani! Bate: tort!", "ton": "vesel"},
-  "bate-n2-2-g": {"text": "O lumânare, o bătaie: tort! Acum suflă!", "ton": "calm", "batai": [["tort", [[0, 0.56]]]]},
+  "bate-n2-2-g": {"text": "Suflăm o singură dată: tort! O bătaie.", "ton": "calm", "batai": [["tort", [[0, 0.61]]]]},
   "bate-n2-3": {"text": "Vine ploaia! Bate: umbrelă!", "ton": "vesel"},
   "bate-n2-3-g": {
    "text": "Trei picături pe umbrelă: um-bre-lă. Pic, pic, pic!",
@@ -126,7 +126,7 @@
    "batai": [["ananas", [[1, 0], [2, 0], [3, 0]]]]
   },
   "bate-n2-intro": {"text": "Acum Lio ascultă. Laba e a ta!", "ton": "vesel"},
-  "bate-n3-1": {"text": "Care e mai lung: nor sau rață?", "ton": "vesel"},
+  "bate-n3-1": {"text": "Care e mai lung: rață sau nor?", "ton": "vesel"},
   "bate-n3-1-g": {
    "text": "Norul trece repede: nor! Rața merge legănat: ra-ță.",
    "tts": "Norul trece repede: nor! Rața merge legănat… ra… ță.",
@@ -140,21 +140,21 @@
    "ton": "calm",
    "batai": [["pisică", [[1, 0], [2, 0], [3, 0]]]]
   },
-  "bate-n3-3": {"text": "Care e mai lung: cactus sau elefant?", "ton": "vesel"},
+  "bate-n3-3": {"text": "Care e mai lung: elefant sau cactus?", "ton": "vesel"},
   "bate-n3-3-g": {
-   "text": "cac-tus are două bătăi. e-le-fant are trei!",
+   "text": "Cac-tus are două bătăi. E-le-fant are trei!",
    "tts": "Cac… tus… are două bătăi. E… le… fant… are trei!",
    "ton": "calm",
    "batai": [["cactus", [[0, 0], [1, 0]]], ["elefant", [[3, 0], [4, 0], [5, 0]]]]
   },
   "bate-n3-4": {"text": "Care e mai lung: pară sau veveriță?", "ton": "vesel"},
   "bate-n3-4-g": {
-   "text": "Pe degete: pa-ră, două. ve-ve-ri-ță, patru!",
+   "text": "Pe degete: pa-ră, două. Ve-ve-ri-ță, patru!",
    "tts": "Pe degete… pa… ră… două. Ve… ve… ri… ță… patru!",
    "ton": "calm",
    "batai": [["pară", [[1, 0], [2, 0]]], ["veveriță", [[4, 0], [5, 0], [6, 0], [7, 0]]]]
   },
-  "bate-n3-5": {"text": "Care e mai lung: tren sau căpșună?", "ton": "vesel"},
+  "bate-n3-5": {"text": "Care e mai lung: căpșună sau tren?", "ton": "vesel"},
   "bate-n3-5-g": {
    "text": "Trenul e lung doar pe șine. Batem: tren! Apoi: căp-șu-nă.",
    "tts": "Trenul e lung doar pe șine. Batem: tren! Apoi… căp… șu… nă.",
@@ -181,7 +181,7 @@
    "tts": "Ascultă începutul… brân. El trage trenul, iar… ză… vine la coadă.",
    "ton": "calm"
   },
-  "silabe-tren-n1-4": {"text": "El a făcut podul! Leagă vagoanele: castor!", "ton": "vesel"},
+  "silabe-tren-n1-4": {"text": "El a făcut barajul! Leagă vagoanele: castor!", "ton": "vesel"},
   "silabe-tren-n1-4-g": {
    "text": "Atinge vagoanele și ascultă: cas e primul, tor e ultimul.",
    "tts": "Atinge vagoanele și ascultă… cas… e primul… tor… e ultimul.",
@@ -196,8 +196,8 @@
   "silabe-tren-n1-intro": {"text": "Fiecare vagon duce o silabă. Leagă-le în ordine!", "ton": "vesel"},
   "silabe-tren-n2-1": {"text": "Lin, pe lac! Leagă vagoanele: lebădă!", "ton": "vesel"},
   "silabe-tren-n2-1-g": {
-   "text": "Spune rar și ridică trei degete: le, bă, dă. Primul deget e locomotiva.",
-   "tts": "Spune rar și ridică trei degete… le… bă… dă. Primul deget e locomotiva.",
+   "text": "Spune rar și ridică trei degete: le, bă, dă. Primul deget e primul vagon.",
+   "tts": "Spune rar și ridică trei degete… le… bă… dă. Primul deget e primul vagon.",
    "ton": "calm",
    "batai": [["lebădă", [[1, 0], [2, 0], [3, 0]]]]
   },
@@ -207,7 +207,7 @@
    "tts": "Valiza se închide la sfârșit… ză! Începe cu… va… iar la mijloc e… li.",
    "ton": "calm"
   },
-  "silabe-tren-n2-3": {"text": "Duce o scrisoare! Leagă vagoanele: porumbel!", "ton": "vesel"},
+  "silabe-tren-n2-3": {"text": "Aduce o crenguță! Leagă vagoanele: porumbel!", "ton": "vesel"},
   "silabe-tren-n2-3-g": {
    "text": "Primele două fac aproape un porumb: po-rum. La coadă pune bel.",
    "tts": "Primele două fac aproape un porumb… po… rum. La coadă pune… bel.",
@@ -236,7 +236,7 @@
   },
   "silabe-tren-n3-2": {"text": "A căzut din copac! Leagă vagoanele: castană!", "ton": "vesel"},
   "silabe-tren-n3-2-g": {
-   "text": "cas-ta-nă. Vagonul tor e al castorului. Lasă-l să-l aștepte!",
+   "text": "Cas-ta-nă. Vagonul tor e al castorului. Lasă-l să-l aștepte!",
    "tts": "Cas… ta… nă. Vagonul… tor… e al castorului. Lasă-l să-l aștepte!",
    "ton": "calm",
    "batai": [["castană", [[0, 0], [1, 0], [2, 0]]]]
@@ -266,7 +266,7 @@
   "nume-liniuta": {"text": "Liniuța la locul ei", "ton": "vesel"},
   "liniuta-n1-1": {"text": "Unde cade puntea în lună?", "ton": "vesel"},
   "liniuta-n1-1-g": {
-   "text": "O singură consoană între vocale trece mai departe: N merge cu Ă. lu-nă!",
+   "text": "O singură consoană între vocale trece mai departe: N merge cu Ă. Lu-nă!",
    "tts": "O singură consoană între vocale trece mai departe: N merge cu Ă. Lu… nă!",
    "ton": "calm",
    "batai": [["lună", [[1, 0], [2, 0]]]]
