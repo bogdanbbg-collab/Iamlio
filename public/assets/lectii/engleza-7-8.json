@@ -103,6 +103,30 @@
    }
   },
   {
+   "id": "en-ora",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "ziua-mea-en",
+   "title": "What time is it?",
+   "tts": "Cât e ceasul? Spunem în engleză.",
+   "icon": "🕗",
+   "scene": "apus",
+   "words": [
+    {"pic": "@ceas 1:00", "en": "one o'clock", "ro": "ora unu"},
+    {"pic": "@ceas 3:00", "en": "three o'clock", "ro": "ora trei"},
+    {"pic": "@ceas 5:00", "en": "five o'clock", "ro": "ora cinci"},
+    {"pic": "@ceas 8:00", "en": "eight o'clock", "ro": "ora opt"},
+    {"pic": "@ceas 10:00", "en": "ten o'clock", "ro": "ora zece"},
+    {"pic": "@ceas 12:00", "en": "twelve o'clock", "ro": "ora douăsprezece"}
+   ],
+   "practica": [
+    {"mec": "ceas", "en": "three o'clock", "ora": "3:00", "start": "2:15", "pas": 15, "say": "Ascultă ora în engleză și pune ceasul la ea:"},
+    {"mec": "ceas", "ora": "5:00", "variante": ["five o'clock", "twelve o'clock", "ten o'clock"], "say": "Citește ceasul. Cum spui ora asta în engleză?"},
+    {"mec": "ceas", "en": "eight o'clock", "ora": "8:00", "start": "7:15", "pas": 15, "say": "Încă o oră în engleză. Mută acul mare:"},
+    {"mec": "ceas", "en": "one o'clock", "ora": "1:00", "start": "12:15", "pas": 15, "say": "Și ultima! Ce oră auzi acum?"}
+   ]
+  },
+  {
    "id": "en-program",
    "age": "7-8",
    "subject": "engleza",

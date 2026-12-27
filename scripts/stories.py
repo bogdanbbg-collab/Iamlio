@@ -1295,7 +1295,7 @@ def games_items():
 
 def lesson_items():
     """Ce spune Lio în lecții (/invata/), cu aceleași nume ca în assets/js/invata.js: <lecție>-<n> (explicația),
-    <lecție>-<n>-q (întrebarea), <lecție>-final (provocarea) și cum-<cuvânt englezesc> (ce înseamnă, în română);
+    <lecție>-<n>-q (întrebarea), <lecție>-p<n> (ecranele „practica”), <lecție>-final (provocarea) și cum-<cuvânt englezesc> (ce înseamnă, în română);
     apoi replicile lecțiilor și jocurilor cu tehnică (scripts/lectii.py)."""
     data = lectii.all_lessons()
     items = []
@@ -1316,6 +1316,8 @@ def lesson_items():
             if name not in meanings:  # același cuvânt în două lecții = o singură înregistrare
                 meanings.add(name)
                 add(name, "vesel", data["cum"].replace("{ro}", word["ro"]))
+        for n, screen in enumerate(lesson.get("practica") or [], start=1):
+            add(f"{lesson['id']}-p{n}", "vesel", screen["say"])
         final = lesson.get("sort") or lesson.get("order")
         if final:
             add(f"{lesson['id']}-final", "vesel", final["ask"])

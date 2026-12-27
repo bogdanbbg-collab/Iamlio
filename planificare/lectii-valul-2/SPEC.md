@@ -16,6 +16,13 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
   lecției, deci **imaginile trebuie să nu se poată confunda**. `en` are doar litere, spații și apostrof. Un cuvânt folosit în două lecții are
   aceeași traducere peste tot.
 - `sort`: `{"ask", "groups":[{"name":"🌊 În apă","items":[…3]}, {…3}]}`. `order`: `{"ask","items":[…3–6 în ordinea corectă]}`.
+- `practica` (opțional, în locul lui `sort`/`order` sau înaintea lor): 2–5 ecrane cu mecanică, `{"mec", "say", …}`, jucate după întrebări. `say`
+  (cel mult 95 de semne) primește voce ca `<lecție>-p<n>`. Mecanicile sunt în `public/assets/js/mecanici.js` (cum se adaugă una: comentariul
+  de la început), iar câmpurile lor le verifică `PRACTICE` din `scripts/verifica_lectii.py`:
+  - `urma`: `semn` = o literă sau o cifră de scris cu degetul (ori două, una lângă alta). Trăsăturile sunt în `SIGNS`.
+  - `ceas`, de potrivit: `ora` „3:30”, `start` „2:45” (cu 1–6 pași înainte), `pas` 5 sau 15; `en` = un cuvânt din `words`, auzit după replică.
+  - `ceas`, de citit: `ora` și `variante` (prima e cea bună).
+- Un ceas cu ace poate sta oriunde stă o imagine: `"@ceas 3:30"` în `pic`, `askPic` sau `options`.
 - `scene`: apus, gradina, iarna, lac, padure, toamna, pajiste.
 - Imagini: numai emoji cu iconiță 3D în site (`verifica_lectii.py` le știe), pătrate/cercuri colorate, text și cifre în `pic`/`askPic`, steaguri `@ro @fr @it @de
   @hu @bg @ua`. „🍎🍎 | 🍎🍎” = grupe în cutii; „🎈🎈~🎈” = ultimul a plecat.
@@ -36,7 +43,7 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
 
 ## Ce nu se face acum
 
-- Lecțiile a căror esență e o mecanică încă neconstruită: URMĂ, CEAS, PIAȚA, TREN, BATE, SUFLĂ, STRADA, LABIRINT, RITM, SALTURI, DEGETE, TAIE.
+- Lecțiile a căror esență e o mecanică încă neconstruită: PIAȚA, TREN, BATE, SUFLĂ, STRADA, LABIRINT, RITM, SALTURI, DEGETE, TAIE.
 - Lecțiile sensibile, care trebuie citite întâi de un specialist: `corpul-meu`, `ma-pierd`, `sun-112`, `foc-cutremur`, `ecrane`; iar `nu-ating`, `masina`, `bicicleta` sunt scrise în `asteapta-specialist.json`.
 - Cele la care curriculumul cere SCENĂ, LOCUL, ASCULTĂ, PERECHI sau NUMĂRĂ se fac **numai dacă** ies bune și cinstite cu piesele de acum.
 

@@ -2,7 +2,7 @@
    Meniul e în assets/lectii/index.json; lecțiile unei materii la o vârstă se descarcă abia când se deschide una
    (assets/lectii/<materie>-<vârstă>.json). Ecranul, vocea și stelele sunt în joaca.js, iar lecțiile cu tehnică (au
    „ecrane”) în tehnici.js. O lecție obișnuită: 3 noțiuni explicate (2 la cele scurte, de 3–4 ani) → întrebările despre ele → celelalte noțiuni → întrebările lor → ce a fost greșit se mai
-   întreabă o dată → o provocare (sortare sau ordonare). La o greșeală, Lio explică din nou noțiunea. */
+   întreabă o dată → ecranele „practica” (mecanici.js: scrie cu degetul, mută acele) → o provocare (sortare sau ordonare). La o greșeală, Lio explică din nou noțiunea. */
 (function () {
   "use strict";
 
@@ -11,7 +11,7 @@
   var button = J.button;
   var subjects = [];
 
-  // „🐱 pisică” → { icon, text }; „@ro România” → steag; „carte” → doar text.
+  // „🐱 pisică” → { icon, text }; „@ro România” → steag; „@ceas 3:30” → un ceas cu ace; „carte” → doar text.
   var FLAGS = { ro: ["v", "#002B7F", "#FCD116", "#CE1126"], fr: ["v", "#0055A4", "#FFFFFF", "#EF4135"],
     it: ["v", "#009246", "#FFFFFF", "#CE2B37"], de: ["h", "#000000", "#DD0000", "#FFCE00"],
     hu: ["h", "#CD2A3E", "#FFFFFF", "#436F4D"], bg: ["h", "#FFFFFF", "#00966E", "#D62612"], ua: ["h", "#0057B7", "#FFD700"] };
@@ -19,6 +19,7 @@
   function parse(value) {
     var at = value.indexOf(" ");
     var first = at === -1 ? value : value.slice(0, at);
+    if (first === "@ceas") return { clock: value.slice(at + 1), text: "" };
     if (first[0] === "@") {
       var rest = { text: at === -1 ? "" : value.slice(at + 1) };
       rest[FLAGS[first.slice(1)] ? "flag" : "drawing"] = first.slice(1);
@@ -50,6 +51,13 @@
   // „🐘 _🐜” = al doilea e desenat mic (doar în fața unei imagini: „ki_i” rămâne cuvânt cu un loc gol).
   function picture(value) {
     var node = el("div", "lesson-picture");
+    var clock = parse(value).clock;
+    if (clock) {
+      node.style.setProperty("--em", 2.4);
+      node.appendChild(Mecanici.clock(clock));
+      J.area.appendChild(node);
+      return node; // ceasul spune și cititorului de ecran unde stau acele
+    }
     if (FLAGS[value.slice(1)]) node.appendChild(flag(value.slice(1)));
     else {
       var groups = value.split(" | ");
@@ -93,6 +101,7 @@
     var parts = parse(value);
     var node = el("span", "opt");
     if (parts.flag) node.appendChild(flag(parts.flag));
+    if (parts.clock) node.appendChild(el("span", "opt-icon")).appendChild(Mecanici.clock(parts.clock));
     if (parts.icon || parts.drawing) {
       var icon = el("span", "opt-icon", parts.icon);
       if (parts.drawing) icon.appendChild(drawing(parts.drawing));
@@ -109,7 +118,7 @@
   }
 
   function options(list, right, onRight) {
-    var texts = !list.some(function (o) { var p = parse(o); return p.icon || p.flag || p.drawing; });
+    var texts = !list.some(function (o) { var p = parse(o); return p.icon || p.flag || p.drawing || p.clock; });
     var long = texts && list.some(function (o) { return o.length > 3; });
     J.choices(J.shuffle(list).map(function (o) {
       return { node: face(o), right: o === right };
@@ -163,7 +172,7 @@
     function missed(n, count) {
       if (count && again.indexOf(n) === -1) {
         again.push(n);
-        steps.splice(steps.length - (challenge ? 1 : 0), 0, quiz(n)); // înainte de provocare
+        steps.splice(steps.length - last.length, 0, quiz(n)); // înainte de ecranele de la sfârșit
         activity.rounds = steps.length;
       }
     }
@@ -203,17 +212,29 @@
 
     Iconite.preload(JSON.stringify(lesson));
 
-    var challenge = lesson.sort ? sorting(lesson) : lesson.order ? ordering(lesson) : null;
+    var last = (lesson.practica || []).map(function (screen, n) { return practice(lesson, screen, n); }); // ce vine după întrebări
+    if (lesson.sort || lesson.order) last.push(lesson.sort ? sorting(lesson) : ordering(lesson));
     order.forEach(function (group) {
       if (!review) group.slice().sort().forEach(function (n) { steps.push(teach(n)); });
       group.forEach(function (n) { steps.push(quiz(n)); });
     });
     again.forEach(function (n) { steps.push(quiz(n)); });
-    if (challenge) steps.push(challenge);
+    steps = steps.concat(last);
 
     var activity = { id: lesson.id, title: lesson.title, color: subjectOf(lesson).color, scene: lesson.scene, rounds: steps.length,
       play: function (n) { steps[n](); }, keep: function () { return { order: order, again: again }; } };
     return activity;
+  }
+
+  // Un ecran cu mecanică. `en`: cuvântul englezesc care se aude după replică (e unul dintre cuvintele lecției).
+  function practice(lesson, screen, n) {
+    return function () {
+      var id = lesson.id + "-p" + (n + 1);
+      J.scene(lesson.scene);
+      if (screen.en) J.ask([id, "en-" + slug(screen.en)], screen.say + " „" + screen.en + "”");
+      else J.ask(id);
+      Mecanici.play(screen, { options: options, picture: picture }, function () { J.won(J.praise()); });
+    };
   }
 
   // Câte un obiect pe rând, de pus în unul din cele două coșuri; motorul e în joaca.js.
@@ -344,7 +365,7 @@
   function playable(unit, content, id) {
     var lesson = by(content.lectii, id);
     var review = by(content.recapitulari || [], id);
-    if (lesson) return lesson.ecrane ? Tehnici.knows(lesson.ecrane) : !!(lesson.facts || lesson.words);
+    if (lesson) return lesson.ecrane ? Tehnici.knows(lesson.ecrane) : !!(lesson.facts || lesson.words) && Mecanici.knows(lesson.practica || []);
     if (review) return Tehnici.knows(screensOf(content, review));
     return id === unit.rec && content.lectii.some(function (l) { return l.unit === unit.id && (l.facts || l.words); });
   }
@@ -367,6 +388,7 @@
         english["en-" + slug(w.en)] = w.en;
         lines["cum-" + slug(w.en)] = index.cum.replace("{ro}", w.ro);
       });
+      (l.practica || []).forEach(function (s, i) { lines[l.id + "-p" + (i + 1)] = s.say; });
       if (l.sort || l.order) lines[l.id + "-final"] = (l.sort || l.order).ask;
     });
     J.addLines("invata", lines, voices.invata);

@@ -103,6 +103,32 @@
    "laFinal": "silabe-rand-gata"
   },
   {
+   "id": "b-d",
+   "age": "7-8",
+   "subject": "romana",
+   "unit": "litere-incurca",
+   "title": "b sau d?",
+   "tts": "Litera b sau litera d?",
+   "icon": "🥖",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "b", "teach": "Citim spre dreapta, deci literele merg spre dreapta. Litera b are burta în față, iar burtă începe chiar cu b!", "ask": "Care dintre acestea este litera b?", "options": ["b", "d", "p"]},
+    {"pic": "🥣 bol", "teach": "Bol, barză, bunic: toate încep cu b. Dacă ai o îndoială, pune palma pe burtă!", "ask": "Care cuvânt este scris corect?", "options": ["baghetă", "daghetă"], "askPic": "🥖"},
+    {"pic": "b", "teach": "Pe b îl scriem de sus în jos: întâi linia lungă, apoi burta, spre dreapta.", "ask": "Ce scrii întâi la litera b?", "options": ["linia lungă", "burta"]},
+    {"pic": "d", "teach": "Litera d își duce turta în spate, ca un drumeț cu rucsacul plin. Și drumeț începe cu d!", "ask": "Care dintre acestea este litera d?", "options": ["d", "b", "p"]},
+    {"pic": "🎒 d", "teach": "Pe d îl scriem altfel: întâi turta rotundă, apoi linia lungă, de sus în jos.", "ask": "Litera d merge spre dreapta. Unde îi stă turta?", "options": ["în spate, la stânga", "în față, la dreapta"]},
+    {"pic": "dop, bob", "teach": "Citește fără grabă și uită-te unde stă rotundul. La dop e în spate, la bob e în față.", "ask": "Care cuvânt este scris corect?", "options": ["dinte", "binte"], "askPic": "🦷"}
+   ],
+   "practica": [
+    {"mec": "urma", "semn": "b", "say": "Scrie litera b: linia lungă, apoi burta în față."},
+    {"mec": "urma", "semn": "d", "say": "Scrie litera d: turta din spate, apoi linia lungă, de sus în jos."}
+   ],
+   "sort": {
+    "ask": "A fugit prima literă! Care cuvinte încep cu b și care încep cu d?",
+    "groups": [{"name": "b, burta în față", "items": ["🎈 _alon", "🐸 _roască", "🍌 _anană"]}, {"name": "d, turta în spate", "items": ["🐬 _elfin", "🦕 _inozaur", "🎃 _ovleac"]}]
+   }
+  },
+  {
    "id": "alfabet",
    "age": "7-8",
    "subject": "romana",
