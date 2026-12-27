@@ -81,6 +81,8 @@ confirmă; cercul se repetă până nu mai rămâne nimic grav. Agenții sunt î
   - `assets/js/tehnici.js` + `assets/css/tehnici.css` — ecranele cu tehnică (bate din labe, trenul, puntea, coșul…) și ritualul;
     conținutul lor („ecrane”, `assets/jocuri/silabe.json`) se scrie în `planificare/pilot-silabe/continut.json` și se transformă
     cu `python3 scripts/lectii.py` — nu se modifică de mână în `assets/`
+  - `assets/js/mecanici.js` + `assets/css/mecanici.css` — ecranele de practică ale lecțiilor obișnuite („practica”: scris cu degetul,
+    ceasul…); cum se scriu: `planificare/lectii-valul-2/SPEC.md`
   - `assets/js/parinti.js` — cartonașul „Pentru părinți” și „Trimite tehnica”; `metoda/silabe/index.html` — pagina tehnicii
   - `assets/js/joaca.js` + `assets/css/joaca.css` — motorul comun al jocurilor și lecțiilor (voce, runde, stele)
   - vocile lor sunt în `assets/audio/jocuri|invata|engleza/` (generate automat); subpaginile au `<base href="../">`
