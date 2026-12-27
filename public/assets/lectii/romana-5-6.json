@@ -100,7 +100,7 @@
     {"id": "silabe-ascund-10", "mec": "alege", "faza": "singur", "cuvant": "buburuză", "ascunde": [0, 1], "variante": "imagini", "corect": "buburuză", "gresite": ["balenă", "furnică"], "linie": "silabe-ascund-10", "greseala": "silabe-ascund-10-g"},
     {"id": "silabe-ascund-11", "mec": "alege", "faza": "singur", "cuvant": "trandafir", "ascunde": [2], "variante": "imagini", "corect": "trandafir", "gresite": ["tractor", "trompetă"], "linie": "silabe-ascund-11", "greseala": "silabe-ascund-11-g"},
     {"id": "silabe-ascund-12", "mec": "bate", "faza": "singur", "cuvant": "castravete", "imagine": "🥒", "ascunde": [0], "corect": 3, "gresite": [2, 4], "linie": "silabe-ascund-12", "greseala": "silabe-ascund-12-g"},
-    {"id": "silabe-ascund-13", "mec": "alege", "faza": "provocare", "cuvant": "acasă", "imagine": "🦁", "ascunde": [0], "variante": "imagini", "corect": "casă", "gresite": ["capră", "castel"], "linie": "silabe-ascund-13", "greseala": "silabe-ascund-13-g"}
+    {"id": "silabe-ascund-13", "mec": "alege", "faza": "provocare", "cuvant": "acasă", "imagine": "🏡", "ascunde": [0], "variante": "imagini", "corect": "casă", "gresite": ["capră", "castel"], "linie": "silabe-ascund-13", "greseala": "silabe-ascund-13-g"}
    ],
    "laFinal": "silabe-ascund-gata"
   },
@@ -592,7 +592,7 @@
   },
   "silabe-11": {"text": "Care cuvânt are o singură silabă?", "ton": "vesel"},
   "silabe-11-g": {
-   "text": "să-pun are două, sa-la-tă are trei. Caută cuvântul pe care îl spui dintr-odată.",
+   "text": "Să-pun are două, sa-la-tă are trei. Caută cuvântul pe care îl spui dintr-odată.",
    "tts": "Să… pun… are două… sa… la… tă… are trei. Caută cuvântul pe care îl spui dintr-odată.",
    "ton": "calm",
    "batai": [["săpun", [[0, 0], [1, 0]]], ["salată", [[3, 0], [4, 0], [5, 0]]]]
@@ -611,7 +611,7 @@
   },
   "silabe-gata": {"text": "Azi ai despărțit cuvinte în silabe. Unul avea chiar patru!", "ton": "entuziasmat"},
   "silabe-lipesc-01": {
-   "text": "S-a rupt un cuvânt! ba-na-nă. Lipesc labele, lipesc silabele: banană!",
+   "text": "S-a rupt un cuvânt! Ba-na-nă. Lipesc labele, lipesc silabele: banană!",
    "tts": "S-a rupt un cuvânt! Ba… na… nă. Lipesc labele, lipesc silabele: banană!",
    "ton": "vesel",
    "batai": [["banană", [[1, 0], [2, 0], [3, 0]]]]
@@ -647,19 +647,19 @@
    "batai": [["busolă", [[1, 0], [2, 0], [3, 0]]]]
   },
   "silabe-lipesc-05": {
-   "text": "Ce am spus? po-rumb!",
+   "text": "Ce am spus? Po-rumb!",
    "tts": "Ce am spus? Po… rumb!",
    "ton": "vesel",
    "batai": [["porumb", [[1, 0], [2, 0]]]]
   },
   "silabe-lipesc-05-g": {
-   "text": "După rumb nu mai vine nimic, deci nu zboară. po-rumb: porumb, bun de fiert!",
+   "text": "După rumb nu mai vine nimic, deci nu zboară. Po-rumb: porumb, bun de fiert!",
    "tts": "După… rumb… nu mai vine nimic, deci nu zboară. Po… rumb… porumb, bun de fiert!",
    "ton": "calm",
    "batai": [["porumb", [[3, 0], [4, 0]]]]
   },
   "silabe-lipesc-06": {
-   "text": "Ce am spus? car-te!",
+   "text": "Ce am spus? Car-te!",
    "tts": "Ce am spus? Car… te!",
    "ton": "vesel",
    "batai": [["carte", [[1, 0], [2, 0]]]]
@@ -670,7 +670,7 @@
    "ton": "calm"
   },
   "silabe-lipesc-07": {
-   "text": "Ce am spus? bu-ni-că!",
+   "text": "Ce am spus? Bu-ni-că!",
    "tts": "Ce am spus? Bu… ni… că!",
    "ton": "vesel",
    "batai": [["bunică", [[1, 0], [2, 0], [3, 0]]]]
@@ -682,7 +682,7 @@
    "batai": [["bunică", [[1, 0], [2, 0], [3, 0]]]]
   },
   "silabe-lipesc-08": {
-   "text": "Ce am spus? cas-ta-nă!",
+   "text": "Ce am spus? Cas-ta-nă!",
    "tts": "Ce am spus? Cas… ta… nă!",
    "ton": "vesel",
    "batai": [["castană", [[1, 0], [2, 0], [3, 0]]]]
@@ -693,7 +693,7 @@
    "ton": "calm"
   },
   "silabe-lipesc-09": {
-   "text": "Ce am spus? ba-lon!",
+   "text": "Ce am spus? Ba-lon!",
    "tts": "Ce am spus? Ba… lon!",
    "ton": "vesel",
    "batai": [["balon", [[1, 0], [2, 0]]]]
@@ -705,7 +705,7 @@
    "batai": [["balon", [[1, 0], [2, 0]]]]
   },
   "silabe-lipesc-10": {
-   "text": "Ce am spus? tran-da-fir!",
+   "text": "Ce am spus? Tran-da-fir!",
    "tts": "Ce am spus? Tran… da… fir!",
    "ton": "vesel",
    "batai": [["trandafir", [[1, 0], [2, 0], [3, 0]]]]
@@ -740,7 +740,7 @@
    "batai": [["inimă", [[1, 0], [2, 0], [3, 0]]]]
   },
   "silabe-lipesc-13": {
-   "text": "Greu de tot! Ce am spus? tro-ti-ne-tă!",
+   "text": "Greu de tot! Ce am spus? Tro-ti-ne-tă!",
    "tts": "Greu de tot! Ce am spus? Tro… ti… ne… tă!",
    "ton": "vesel",
    "batai": [["trotinetă", [[1, 0], [2, 0], [3, 0], [4, 0]]]]
@@ -847,7 +847,7 @@
   },
   "silabe-prima-11": {"text": "Mai greu! Care încep la fel?", "ton": "vesel"},
   "silabe-prima-11-g": {
-   "text": "cas și car seamănă, dar sfârșitul lor e altul. Castorul sâsâie: cas!",
+   "text": "Cas și car seamănă, dar sfârșitul lor e altul. Castorul sâsâie: cas!",
    "tts": "Cas… și… car… seamănă, dar sfârșitul lor e altul. Castorul sâsâie… cas!",
    "ton": "calm"
   },
@@ -867,13 +867,13 @@
   },
   "silabe-prima-gata": {"text": "Azi ai găsit cuvinte care încep cu aceeași silabă!", "ton": "entuziasmat"},
   "silabe-ascund-01": {
-   "text": "Ascund o silabă sub labă! lin-gu-ră. Fără lin rămâne gu-ră. Gură! Acolo merge lingura.",
+   "text": "Ascund o silabă sub labă! Lin-gu-ră. Fără lin rămâne gu-ră. Gură! Acolo merge lingura.",
    "tts": "Ascund o silabă sub labă! Lin… gu… ră. Fără… lin… rămâne… gu… ră. Gură! Acolo merge lingura.",
    "ton": "vesel",
    "batai": [["lingură", [[1, 0], [2, 0], [3, 0]]], ["gură", [[7, 0], [8, 0]]]]
   },
   "silabe-ascund-02": {
-   "text": "co-coș. Ascund primul co și rămâne coș. Cocoșul stătea într-un coș!",
+   "text": "Co-coș. Ascund primul co și rămâne coș. Cocoșul stătea într-un coș!",
    "tts": "Co… coș. Ascund primul… co… și rămâne coș. Cocoșul stătea într-un coș!",
    "ton": "vesel",
    "batai": [["cocoș", [[0, 0], [1, 0]]]]
@@ -909,7 +909,7 @@
    "batai": [["alună", [[2, 0], [3, 0], [4, 0]]]]
   },
   "silabe-ascund-05-g": {
-   "text": "Mănânc prima bucățică, a. Ce a rămas? lu-nă. Luminează noaptea!",
+   "text": "Mănânc prima bucățică, a. Ce a rămas? Lu-nă. Luminează noaptea!",
    "tts": "Mănânc prima bucățică… a. Ce a rămas? Lu… nă. Luminează noaptea!",
    "ton": "calm",
    "batai": [["lună", [[2, 0], [3, 0]]]]
@@ -997,8 +997,8 @@
    "batai": [["acasă", [[2, 0], [3, 0], [4, 0]]]]
   },
   "silabe-ascund-13-g": {
-   "text": "Fără a rămâne ca-să. Bravo, Lio a ajuns la ușă!",
-   "tts": "Fără… a… rămâne… ca… să. Bravo, Lio a ajuns la ușă!",
+   "text": "Fără a rămâne ca-să. Acasă e o casă care te așteaptă!",
+   "tts": "Fără… a… rămâne… ca… să. Acasă e o casă care te așteaptă!",
    "ton": "calm",
    "batai": [["casă", [[3, 0], [4, 0]]]]
   },

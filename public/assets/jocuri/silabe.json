@@ -142,14 +142,14 @@
   },
   "bate-n3-3": {"text": "Care e mai lung: elefant sau cactus?", "ton": "vesel"},
   "bate-n3-3-g": {
-   "text": "cac-tus are două bătăi. e-le-fant are trei!",
+   "text": "Cac-tus are două bătăi. E-le-fant are trei!",
    "tts": "Cac… tus… are două bătăi. E… le… fant… are trei!",
    "ton": "calm",
    "batai": [["cactus", [[0, 0], [1, 0]]], ["elefant", [[3, 0], [4, 0], [5, 0]]]]
   },
   "bate-n3-4": {"text": "Care e mai lung: pară sau veveriță?", "ton": "vesel"},
   "bate-n3-4-g": {
-   "text": "Pe degete: pa-ră, două. ve-ve-ri-ță, patru!",
+   "text": "Pe degete: pa-ră, două. Ve-ve-ri-ță, patru!",
    "tts": "Pe degete… pa… ră… două. Ve… ve… ri… ță… patru!",
    "ton": "calm",
    "batai": [["pară", [[1, 0], [2, 0]]], ["veveriță", [[4, 0], [5, 0], [6, 0], [7, 0]]]]
@@ -236,7 +236,7 @@
   },
   "silabe-tren-n3-2": {"text": "A căzut din copac! Leagă vagoanele: castană!", "ton": "vesel"},
   "silabe-tren-n3-2-g": {
-   "text": "cas-ta-nă. Vagonul tor e al castorului. Lasă-l să-l aștepte!",
+   "text": "Cas-ta-nă. Vagonul tor e al castorului. Lasă-l să-l aștepte!",
    "tts": "Cas… ta… nă. Vagonul… tor… e al castorului. Lasă-l să-l aștepte!",
    "ton": "calm",
    "batai": [["castană", [[0, 0], [1, 0], [2, 0]]]]
@@ -266,7 +266,7 @@
   "nume-liniuta": {"text": "Liniuța la locul ei", "ton": "vesel"},
   "liniuta-n1-1": {"text": "Unde cade puntea în lună?", "ton": "vesel"},
   "liniuta-n1-1-g": {
-   "text": "O singură consoană între vocale trece mai departe: N merge cu Ă. lu-nă!",
+   "text": "O singură consoană între vocale trece mai departe: N merge cu Ă. Lu-nă!",
    "tts": "O singură consoană între vocale trece mai departe: N merge cu Ă. Lu… nă!",
    "ton": "calm",
    "batai": [["lună", [[1, 0], [2, 0]]]]
