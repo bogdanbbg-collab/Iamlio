@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  actions: read # citește dacă și verificările dinainte au fost interceptate de host
   issues: write
 
 env:
@@ -23,7 +24,36 @@ jobs:
     steps:
       - name: Verifică pagina, biblioteca, o poveste, vocea și contorul
         id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # Protecția hostului îi dă uneori calculatorului GitHub aceeași pagină străină (HTTP 200) la orice adresă, chiar
+          # și la una care nu există; vizitatorii văd site-ul. O dată sau de două ori nu e o alarmă; a treia oară în
+          # 12 ore, da: atunci chiar poate fi o problemă a site-ului.
+          strain() {
+            local home fake
+            home=$(curl -s --max-time 20 -w "\n%{http_code}" "$SITE_URL/") || return 1
+            fake=$(curl -s --max-time 20 -w "\n%{http_code}" "$SITE_URL/nu-exista-$RANDOM$RANDOM.json") || return 1
+            [ "${home##*$'\n'}" = "200" ] && [ "${fake##*$'\n'}" = "200" ] && ! grep -qi "iamlio\|Lio" <<< "$fake" \
+              && ! grep -Eq "Lumea lui Lio|Lio îți citește o poveste" <<< "$home"
+          }
+          for wait in 30 60 90 0; do
+            strain || break
+            if [ "$wait" = 0 ]; then
+              curl -s --max-time 20 "$SITE_URL/" | tr -s '[:space:]' ' ' | cut -c1-400 | tee /tmp/interceptat.txt
+              since=$(date -u -d "12 hours ago" +%Y-%m-%dT%H:%M:%SZ)
+              before=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=interceptat&per_page=20" \
+                --jq "[.artifacts[] | select(.created_at > \"$since\")] | length")
+              echo "interceptat=true" >> "$GITHUB_OUTPUT"
+              if [ "$before" -lt 2 ]; then
+                echo "::warning::hostul răspunde de aici cu o pagină străină la orice adresă; site-ul nu s-a putut verifica acum"
+                echo "ok=neverificat" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              break
+            fi
+            sleep "$wait"
+          done
           problems=""
           dir=$(mktemp -d)
           # fiecare adresă are fișierul ei; conținutul se verifică doar dacă serverul a răspuns cu 200 și tipul așteptat
@@ -80,6 +110,14 @@ jobs:
             echo "Site-ul funcționează corect."
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Ține minte că verificarea a fost interceptată de host
+        if: steps.check.outputs.interceptat == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: interceptat
+          path: /tmp/interceptat.txt
+          retention-days: 2
 
       # O copie a contorului în afara hostului (datele sunt oricum publice pe site), păstrată 30 de zile.
       - name: Păstrează o copie a citirilor

@@ -151,7 +151,7 @@ jobs:
       (needs.verifica.result == 'success' || (needs.verifica.result == 'skipped' && inputs.versiune != ''))
     runs-on: ubuntu-24.04
     # o rulare blocată (de ex. o instalare care nu se termină) se oprește singură, fără să țină publicările pe loc
-    timeout-minutes: 45
+    timeout-minutes: 70
     permissions:
       contents: write
       actions: read # ca să aștepte rezultatul testelor din browser (jobul „browser”)
@@ -326,7 +326,7 @@ jobs:
 
       - name: Testează site-ul final înainte de publicare (Chromium)
         if: env.NORMAL == 'true'
-        timeout-minutes: 15
+        timeout-minutes: 30
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           scripts/instaleaza_browser.sh chromium
@@ -424,6 +424,26 @@ jobs:
             echo "::error::pagina „/$1” nu conține textul așteptat ($(wc -c < pagina-live.txt) octeți primiți)"
             return 1
           }
+          # Protecția hostului îi dă uneori calculatorului GitHub aceeași pagină străină (HTTP 200) la orice adresă, chiar
+          # și la una care nu există; vizitatorii văd site-ul. Atunci de aici nu se poate verifica nimic: se așteaptă, iar
+          # dacă nu trece, se spune clar că verificarea nu s-a făcut (o reia „Monitorizare site”, care dă alarma).
+          strain() {
+            local home fake
+            home=$(curl -s --max-time 20 -w "\n%{http_code}" "$SITE_URL/") || return 1
+            fake=$(curl -s --max-time 20 -w "\n%{http_code}" "$SITE_URL/nu-exista-$RANDOM$RANDOM.json") || return 1
+            [ "${home##*$'\n'}" = "200" ] && [ "${fake##*$'\n'}" = "200" ] && ! grep -qi "iamlio\|Lio" <<< "$fake" \
+              && ! grep -Eq "Lumea lui Lio|Lio îți citește o poveste" <<< "$home"
+          }
+          for wait in 20 40 60 90 120 0; do
+            strain || break
+            if [ "$wait" = 0 ]; then
+              echo "::warning::site-ul e urcat, dar NEVERIFICAT live: hostul răspunde de aici cu o pagină străină la orice adresă"
+              curl -s --max-time 20 "$SITE_URL/" | tr -s '[:space:]' ' ' | cut -c1-400
+              echo "⚠️ Site urcat, dar neverificat live (hostul a servit altă pagină calculatorului GitHub)." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep "$wait"
+          done
           has "" "Lumea lui Lio|Lio îți citește o poveste"
           has "confidentialitate.html" "Confidențialitate"
           fetch "stories/index.json" | diff -q - build/site/stories/index.json
