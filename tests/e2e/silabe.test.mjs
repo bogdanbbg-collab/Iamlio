@@ -28,6 +28,9 @@ const WORDS = { ...CONTENT.cuvinte, ...GAMES.cuvinte };
 const AT_ONCE = NAME === "chromium" ? 6 : 3; // câte pagini deodată: celelalte browsere sunt mai lente pe mașina de test
 const NOISE = ['[JavaScript Error: "InvalidStateError: Navigated away from page"]', "Failed to load resource: WebKit encountered an internal error"];
 
+const CRASH = /WebKit encountered an internal error/; // i-a căzut procesul de rețea, care ține și ce a salvat pagina
+let crashes = 0;
+
 let server, browser, site;
 
 before(async () => {
@@ -53,6 +56,7 @@ async function page([width, height], { fast = 10, motion = "reduce", clips = fal
   const p = await context.newPage();
   p.problems = [];
   p.on("pageerror", (e) => p.problems.push(e.message));
+  p.on("requestfailed", (q) => { if (CRASH.test(q.failure()?.errorText)) crashes++; });
   // Mesajele excluse sunt ale browserelor de test înseși (fără fișier și linie), nu ale paginii.
   p.on("console", (m) => { if (m.type() === "error" && !NOISE.includes(m.text())) p.problems.push(m.text()); });
   await p.addInitScript(([k, real]) => {
@@ -184,7 +188,7 @@ const watchCalm = (p) => p.evaluate(() => {
 });
 
 // WebKit-ul de test cade uneori singur la schimbarea paginii („internal error”); orice altă eroare rămâne eroare.
-const go = (p, url) => p.goto(url).catch((e) => { if (!/WebKit encountered an internal error/.test(e.message)) throw e; return p.goto(url); });
+const go = (p, url) => p.goto(url).catch((e) => { if (!CRASH.test(e.message)) throw e; crashes++; return p.goto(url); });
 
 async function open(p, address) {
   await go(p, `${BASE}/${address}`);
@@ -243,7 +247,10 @@ async function inParallel(list, count, run) {
   const queue = [...list];
   const failed = []; // toate greșelile odată, nu doar prima
   await Promise.all(Array.from({ length: count }, async () => {
-    for (let x = queue.shift(); x; x = queue.shift()) await run(x).catch((e) => failed.push(e.message));
+    for (let x = queue.shift(); x; x = queue.shift()) {
+      const before = crashes;
+      await run(x).catch((e) => { if (crashes === before) throw e; return run(x); }).catch((e) => failed.push(e.message)); // încă o dată doar după o cădere a browserului
+    }
   }));
   assert.deepEqual(failed, []);
 }
@@ -1217,6 +1224,8 @@ test("bate: cine a bătut greșit cât vorbea Lio aude „Acum e rândul tău!�
   await withVoices(p);
   await p.addInitScript(() => {
     HTMLMediaElement.prototype.play = function () { window.last = this; window.spoken.push(this.src); return Promise.resolve(); };
+    window.toate = [];
+    addEventListener("click", (e) => window.toate.push([Math.round(performance.now()), e.target.className]), true);
     // un browser fără mp3 ar da eroare și replica s-ar încheia singură; aici se încheie doar când spune testul
     Object.defineProperty(HTMLMediaElement.prototype, "onerror", { set() {}, get() { return null; } });
   });
@@ -1229,7 +1238,8 @@ test("bate: cine a bătut greșit cât vorbea Lio aude „Acum e rândul tău!�
     await p.evaluate(() => window.last.onended?.());
     await p.waitForTimeout(40);
   }
-  assert.equal(await p.locator(".laba-mare.te-asteapta").count(), 1);
+  assert.equal(await p.locator(".laba-mare.te-asteapta").count(), 1, JSON.stringify(await p.evaluate(() => [window.spoken.map((s) => s.split("/").pop()), window.toate,
+    document.querySelector("#area").innerHTML.slice(0, 900), document.querySelector("#ask").textContent, sessionStorage.getItem("iamlio-in-joc"), Joaca.isLocked(), Joaca.isTalking(), Joaca.isBlocked()])));
   assert.match(await p.evaluate(() => window.spoken.at(-1)), new RegExp(COMMON.treceri.singur));
   assert.equal(await p.evaluate(() => JSON.parse(sessionStorage.getItem("iamlio-in-joc")).mistakes), 0);
 });
@@ -1320,6 +1330,16 @@ test("cu vocile adevărate: Lio vorbește, laba bate pe silabe, iar copilul poat
   const manifest = json(BUILT, "assets/audio/manifeste/romana-3-4.json");
   if (!manifest.invata.feminin[`${screen.linie}.mp3`]) return t.skip("vocile nu sunt generate încă");
   if (!await p.evaluate(() => new Audio().canPlayType("audio/mpeg"))) return t.skip("browserul de test nu redă mp3");
+  await p.goto(`${BASE}/confidentialitate.html`);
+  await p.click("body", { position: { x: 5, y: 5 } });
+  const moves = await p.evaluate(async (src) => { // un sunet simplu, fără nimic din site
+    const a = new Audio(src);
+    const error = await a.play().then(() => "", (e) => e.message);
+    await new Promise((done) => setTimeout(done, 3000));
+    return [a.currentTime, a.duration, error, a.error?.message];
+  }, `assets/audio/invata/feminin/${screen.linie}.mp3`);
+  t.diagnostic(`sunet simplu: ${moves}`);
+  if (!moves[0]) return t.skip(`mașina de test nu redă sunet: ${moves}`);
   await p.addInitScript(() => {
     window.beats = [];
     window.sounds = []; // ce s-a întâmplat cu sunetul, dacă testul cade
