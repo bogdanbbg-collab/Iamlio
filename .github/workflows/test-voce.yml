@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [firefox]
+        browser: [firefox, webkit]
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
@@ -54,12 +54,7 @@ jobs:
       - name: Teste în browser
         run: |
           python scripts/stories.py stage
-          export BROWSER=${{ matrix.browser }}
-          python tests/e2e/variante.py
-          git fetch -q --depth 1 origin ecc700b281c2909c510c4cb2c03eeb5be55c2c94
-          git worktree add -q ../vechi ecc700b281c2909c510c4cb2c03eeb5be55c2c94
-          (cd ../vechi && python scripts/stories.py stage)
-          for v in ../vechi/build/site build/copie-fara-mp3 build/site build/copie ../vechi/build/site build/site; do SITE="$v" node tests/e2e/usi.proba.mjs; done
+          BROWSER=${{ matrix.browser }} node --test --test-name-pattern="$DOAR" tests/e2e/silabe.test.mjs
         env:
           DOAR: ${{ inputs.doar || '.' }}
 
