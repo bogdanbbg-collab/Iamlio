@@ -72,7 +72,7 @@ async function open(p, game, section = "jocuri") {
 const layoutProblems = (p) => p.evaluate(() => {
   const found = [];
   const boxes = [];
-  for (const e of document.querySelectorAll("#game button, #area .picture, #area .sum, #area .sequence, #area .slots, #area .lesson-picture, #area .order-done, #area .opt, #ask, #game-title")) {
+  for (const e of document.querySelectorAll("#game button, #area .picture, #area .sum, #area .sequence, #area .slots, #area .lesson-picture, #area .order-done, #area .mec-urma, #area .ceas-cadran, #area .opt, #ask, #game-title")) {
     const r = e.getBoundingClientRect();
     if (!r.width || getComputedStyle(e).visibility === "hidden") continue;
     const name = `${e.className || e.id} ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}`;
@@ -81,12 +81,12 @@ const layoutProblems = (p) => p.evaluate(() => {
     // textul nu are voie să iasă din butonul lui
     if (e.tagName === "BUTTON" && (e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 2)) found.push(`textul nu încape: ${name}`);
     if (e.classList.contains("opt")) continue;
-    for (const [other, o] of boxes) {
-      if (Math.min(r.right, o.right) - Math.max(r.left, o.left) > 4 && Math.min(r.bottom, o.bottom) - Math.max(r.top, o.top) > 4) {
+    for (const [other, o, node] of boxes) {
+      if (!node.contains(e) && Math.min(r.right, o.right) - Math.max(r.left, o.left) > 4 && Math.min(r.bottom, o.bottom) - Math.max(r.top, o.top) > 4) {
         found.push(`suprapuse: ${name} / ${other}`);
       }
     }
-    boxes.push([name, r]);
+    boxes.push([name, r, e]);
   }
   // căsuțele unui cuvânt și un șir se citesc pe un singur rând
   for (const row of document.querySelectorAll("#area .slots, #area .sequence")) {
@@ -514,10 +514,21 @@ async function playLesson(p, lesson, mistakes) {
       const all = (s) => [...document.querySelectorAll(`#area ${s}`)];
       const ask = document.querySelector("#ask").textContent;
       all("button").forEach((b) => b.classList.add("is-old")); // ecranul următor are butoane noi
-      const label = (n) => n.textContent.trim();
+      const label = (n) => n.querySelector("[data-ceas]")?.dataset.ceas ?? n.textContent.trim(); // un ceas: ora pe care o arată
       const flat = (o) => o.replace(/^@\w+ /, "").replace(/ /g, "");
       const go = document.querySelector("#area .go");
       if (go) return go.click();
+      // ecranele cu mecanică: scrisul din atingeri, punct cu punct; acul mare mutat din butoane
+      for (let dot, i = 0; (dot = document.querySelector("#area .urma-punct")); i++) {
+        if (i > 80) throw new Error("scrisul nu se termină");
+        dot.click();
+      }
+      if (all(".mec-urma").length) return;
+      if (all(".ceas-joc").length) {
+        const { ora } = content.practica.find((s) => ask.startsWith(s.say));
+        for (let i = 0; i < 12 && label(document.querySelector(".ceas-cadran")) !== ora; i++) all(".ceas-pas")[1].click();
+        return document.querySelector(".ceas-gata").click();
+      }
       if (all(".bin").length) {
         for (let i = content.sort.groups.flatMap((g) => g.items).length; i > 0; i--) {
           const item = label(document.querySelector(".piece-big"));
@@ -530,6 +541,8 @@ async function playLesson(p, lesson, mistakes) {
         content.order.items.forEach((x) => all(".order-item").find((b) => b.dataset.item === x).click());
         return;
       }
+      const read = (content.practica || []).find((s) => s.variante && s.say === ask);
+      if (read) return all(".choice").find((b) => label(b) === read.variante[0]).click();
       const same = (f) => f.options.map(flat).sort().join() === all(".choice").map((b) => label(b).replace(/ /g, "")).sort().join();
       const fact = (content.facts || []).find((f) => f.ask === ask && same(f)); // aceeași întrebare poate veni de două ori, cu alte variante
       const word = (content.words || []).find((w) => ask.includes(`„${w.en}”`) || ask.includes(`„${w.ro}”`));
@@ -555,12 +568,13 @@ async function playLesson(p, lesson, mistakes) {
 const PLAYED = Object.entries(SCREENS).filter((_, i) => !process.env.LECTII || i % 3 + 1 === Number(process.env.LECTII));
 for (const [name, size] of PLAYED) {
   test(`lecții, ${name}: toate se termină și încap pe ecran`, { timeout: 780000 }, async () => {
-    const queue = [...CONTENT.obisnuite];
+    // DOAR=id,id: numai lecțiile la care se lucrează (la publicare nu e pusă niciodată)
+    const queue = CONTENT.obisnuite.filter((l) => !process.env.DOAR || process.env.DOAR.split(",").includes(l.id));
     const failed = []; // toate greșelile dintr-o dată, cu numele lecției
     await Promise.all(Array.from({ length: 10 }, async () => {
       for (let lesson = queue.shift(); lesson; lesson = queue.shift()) {
         const p = await page(size);
-        const challenge = lesson.sort || lesson.order ? 1 : 0;
+        const challenge = (lesson.sort || lesson.order ? 1 : 0) + (lesson.practica || []).length;
         try {
           assert.equal(await playLesson(p, lesson, false), 2 * (lesson.facts || lesson.words).length + challenge, lesson.id);
           assert.equal(await p.locator(".final-stars .is-on").count(), 3, lesson.id);
@@ -579,6 +593,192 @@ test("lecții: ce a greșit copilul se explică din nou și se mai întreabă o 
   const lesson = CONTENT.lectii.find((l) => l.id === "ferma");
   const p = await page(SCREENS.telefon);
   assert.equal(await playLesson(p, lesson, true), 14);
+  // cu ecrane „practica”, întrebarea repetată vine tot înaintea lor
+  assert.equal(await playLesson(p, CONTENT.lectii.find((l) => l.id === "ceas-jumatate"), true), 17);
+});
+
+// ---------- mecanicile: scrisul cu degetul și acele ceasului ----------
+
+// Deschide direct al n-lea ecran „practica” al unei lecții, ca după o reîncărcare a paginii.
+async function openPractice(p, id, n) {
+  await openAt(p, id, 12 + n - 1, "invata");
+}
+
+const barOf = (p) => p.getAttribute("#progress", "aria-label");
+
+// Ecranul s-a terminat: bara a înaintat (următorul apare imediat după aceea).
+const stepAfter = (p, before) => p.waitForFunction((old) => document.querySelector("#progress").getAttribute("aria-label") !== old, before, { timeout: 5000 });
+
+// Drumul unei trăsături (a `stroke`-a), în pixeli pe ecran, din doi în doi; shake: cât tremură degetul, în pixeli.
+const pathOf = (p, stroke, shake = 0) => p.evaluate(([i, wobble]) => {
+  const path = document.querySelectorAll(".urma-drum path")[i];
+  const m = path.getScreenCTM();
+  return Array.from({ length: 60 }, (_, k) => {
+    const q = path.getPointAtLength(path.getTotalLength() * k / 59).matrixTransform(m);
+    return [q.x + wobble * Math.sin(k * 1.7), q.y + wobble * Math.cos(k * 2.3)];
+  });
+}, [stroke, shake]);
+
+// Cât din trăsătura i e colorat (0–1).
+const filled = (p, i) => p.evaluate((n) => {
+  const s = document.querySelectorAll(".urma-umplut path")[n];
+  if (s.style.visibility === "hidden") return 0;
+  return s.style.strokeDasharray === "none" ? 1 : parseFloat(s.style.strokeDasharray) / s.getTotalLength();
+}, i);
+
+async function drag(p, points) {
+  await p.mouse.move(...points[0]);
+  await p.mouse.down();
+  for (const point of points.slice(1)) await p.mouse.move(...point);
+  await p.mouse.up();
+}
+
+test("urmă: litera se scrie cu un deget tremurat, ridicat la mijloc și pus la loc", async () => {
+  const p = await page(SCREENS.telefon);
+  await openPractice(p, "litere-1", 1);
+  const before = await barOf(p);
+  const first = await pathOf(p, 0, 9);
+  await drag(p, first.slice().reverse()); // de jos în sus: nu ăsta e sensul
+  assert.ok(await filled(p, 0) < 0.3, "invers nu se umple");
+  assert.equal(await p.locator("#area .is-wrong").count(), 0, "fără reproș");
+  await drag(p, first.slice(0, 30));
+  const half = await filled(p, 0);
+  assert.ok(half > 0.35 && half < 0.65, `jumătate de linie: ${half}`);
+  await drag(p, [[5, 300], [30, 320], [60, 300]]); // o zgârietură în altă parte nu strică nimic
+  assert.equal(await filled(p, 0), half);
+  await drag(p, first.slice(27)); // de unde a rămas
+  assert.equal(await filled(p, 0), 1);
+  for (const i of [1, 2]) await drag(p, await pathOf(p, i, 9));
+  await stepAfter(p, before);
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("urmă: fiecare semn din lecții se poate scrie dintr-o mișcare iute pe fiecare trăsătură, și două câte două", async () => {
+  await Promise.all(["telefon mic", "calculator"].map(async (size) => {
+    const p = await page(SCREENS[size]);
+    for (const lesson of CONTENT.obisnuite) for (const [i, screen] of (lesson.practica || []).entries()) {
+      if (screen.mec !== "urma") continue;
+      await openPractice(p, lesson.id, i + 1);
+      const before = await barOf(p);
+      const count = await p.locator(".urma-drum path").count();
+      for (let k = 0; k < count; k++) {
+        assert.ok(await filled(p, k) < 0.2, `${screen.semn}, linia ${k + 1}: încă nescrisă`); // la L, colțul e al amândurora
+        await drag(p, (await pathOf(p, k, 4)).filter((_, n) => n % 3 === 0 || n === 59)); // un deget iute lasă puncte rare
+        if (k < count - 1) assert.equal(await filled(p, k), 1, `${size}: ${screen.semn}, linia ${k + 1}`);
+      }
+      await stepAfter(p, before).catch(() => assert.fail(`${size}: ${screen.semn} nu s-a terminat`));
+    }
+    assert.deepEqual(p.problems, []);
+    await p.context().close();
+  }));
+});
+
+test("urmă: merge și din atingeri, punct cu punct, și numai din tastatură; pagina nu se derulează", async () => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, reducedMotion: "reduce", bypassCSP: true });
+  const p = await context.newPage();
+  await openPractice(p, "litere-2", 3); // R: trei trăsături
+  assert.equal(await p.$eval(".mec-urma", (n) => getComputedStyle(n).touchAction), "none");
+  assert.equal(await p.getAttribute(".urma-punct", "aria-label"), "Punctul 1 din 3, linia 1 din 3");
+  let taps = 0;
+  for (; taps < 60 && await p.locator(".urma-punct").count(); taps++) {
+    const dot = await p.locator(".urma-punct").boundingBox();
+    await p.touchscreen.tap(dot.x + dot.width / 2, dot.y + dot.height / 2); // o atingere = un singur punct
+  }
+  assert.equal(await p.locator(".mec-urma.e-gata").count(), 1);
+  assert.ok(taps >= 9 && taps < 20, `${taps} atingeri`);
+  // degetul care desenează (evenimente touch adevărate în Chromium): linia se umple, pagina stă pe loc
+  await openPractice(p, "litere-3", 3); // S
+  const path = await pathOf(p, 0, 5);
+  const before = await barOf(p);
+  if ((process.env.BROWSER || "chromium") === "chromium") {
+    const cdp = await context.newCDPSession(p);
+    const touch = (type, point) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: point ? [{ x: point[0], y: point[1] }] : [] });
+    await touch("touchStart", path[0]);
+    for (const point of path.slice(1)) await touch("touchMove", point);
+    await touch("touchEnd");
+  } else {
+    await p.evaluate((points) => points.forEach(([clientX, clientY], i) => document.querySelector(".mec-urma").dispatchEvent(new PointerEvent(
+      i === 0 ? "pointerdown" : i === points.length - 1 ? "pointerup" : "pointermove", { clientX, clientY, pointerId: 7, pointerType: "touch", bubbles: true, cancelable: true }))), [...path, path[59]]);
+  }
+  await stepAfter(p, before);
+  assert.equal(await p.evaluate(() => scrollY), 0);
+  await context.close();
+
+  const k = await page(SCREENS.calculator);
+  await openPractice(k, "cifre-urme", 1);
+  const start = await barOf(k);
+  await k.focus(".urma-punct");
+  for (let i = 0; i < 40 && await barOf(k) === start; i++) await k.keyboard.press(i % 2 ? "Enter" : "Space");
+  await stepAfter(k, start);
+  await k.context().close();
+});
+
+const handsOf = (p) => p.evaluate(() => ["mic", "mare"].map((x) => parseFloat(document.querySelector(`.ceas-cadran .ac-${x}`).getAttribute("transform").slice(7))));
+
+test("ceas: acul mare se trage, acul mic vine singur, puțin câte puțin; se așază la pas și trece peste ora douăsprezece", async () => {
+  const p = await page(SCREENS.telefon);
+  await openPractice(p, "ceas-jumatate", 1); // de la 2:45 la 3:30
+  assert.deepEqual(await handsOf(p), [82.5, 270]);
+  const c = await p.locator(".ceas-cadran .ceas-fata").boundingBox();
+  const at = (minute, r = 0.36) => [c.x + c.width / 2 + c.width * r * Math.sin(minute * Math.PI / 30), c.y + c.height / 2 - c.height * r * Math.cos(minute * Math.PI / 30)];
+  await p.mouse.move(...at(45));
+  await p.mouse.down();
+  for (let m = 45; m <= 60 + 21; m += 3) await p.mouse.move(...at(m));
+  let [small, big] = await handsOf(p);
+  assert.ok(Math.abs(big - 21 * 6) < 2 && Math.abs(small - (90 + 10.5)) < 0.3, `în timpul mișcării: ${small}, ${big}`);
+  await p.mouse.up();
+  assert.deepEqual(await handsOf(p), [97.5, 90], "se așază la și un sfert");
+  await p.click(".ceas-gata");
+  assert.equal(await p.locator(".ceas-indiciu path").count(), 0);
+  await p.click(".ceas-gata");
+  assert.equal(await p.locator(".ceas-indiciu path").count(), 2, "după două încercări se văd acele căutate");
+  await p.click(".ceas-pas >> nth=1");
+  assert.deepEqual(await handsOf(p), [105, 180], "la trei și jumătate, acul mic e între trei și patru");
+  const before = await barOf(p);
+  await p.click(".ceas-gata");
+  await stepAfter(p, before);
+  // tastatura, cu trecere peste douăsprezece înainte și înapoi
+  await openPractice(p, "ceas-jumatate", 4); // de la 11:45 la 12:30
+  await p.focus(".ceas-cadran");
+  for (const key of ["ArrowRight", "ArrowLeft", "ArrowLeft", "ArrowUp", "ArrowUp", "ArrowUp"]) await p.keyboard.press(key);
+  assert.equal(await p.getAttribute(".ceas-cadran", "aria-valuetext"), "ora douăsprezece și 15 minute");
+  assert.deepEqual(await handsOf(p), [7.5, 90]);
+  await p.keyboard.press("ArrowRight");
+  const last = await barOf(p);
+  await p.click(".ceas-gata");
+  await stepAfter(p, last);
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("ceas: după o atingere pe cadran, acul mare vine acolo; în engleză se aude și cuvântul", async () => {
+  const p = await page(SCREENS["telefon mic"]);
+  await openPractice(p, "ceas-sfert", 1); // de la 3:30 la 4:15
+  const c = await p.locator(".ceas-cadran").boundingBox();
+  await p.mouse.click(c.x + c.width / 2, c.y + 12); // sus, la doisprezece
+  await p.mouse.click(c.x + c.width - 12, c.y + c.height / 2 + 6); // la trei, cam pe lângă
+  assert.deepEqual(await handsOf(p), [127.5, 90]);
+  await openPractice(p, "en-ora", 1);
+  assert.match(await p.textContent("#ask"), /„three o'clock”$/);
+  await p.context().close();
+});
+
+test("mecanici: ecranul de acum rămâne după reîncărcare, iar accesibilitatea e bună (axe)", async () => {
+  const p = await page(SCREENS.telefon);
+  for (const [id, n] of [["litere-1", 2], ["ceas-fix", 1], ["ceas-fix", 3], ["en-ora", 1]]) {
+    await openPractice(p, id, n);
+    const before = [await barOf(p), await p.textContent("#ask")];
+    await p.reload();
+    await p.waitForSelector("#area:not(.is-new) button");
+    assert.deepEqual([await barOf(p), await p.textContent("#ask")], before);
+    await p.addScriptTag({ path: AXE });
+    const bad = await p.evaluate(async () => (await window.axe.run(document, {
+      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] } })).violations
+      .map((v) => `${v.id}: ${v.nodes[0].target}`));
+    assert.deepEqual(bad, [], id);
+  }
+  await p.context().close();
 });
 
 test("lecții: conținut complet pentru fiecare materie și vârstă, cu voce pentru toate replicile", () => {
@@ -600,6 +800,7 @@ test("lecții: conținut complet pentru fiecare materie și vârstă, cu voce pe
     }
     (l.facts || []).forEach((_, i) => { for (const id of [`${l.id}-${i + 1}`, `${l.id}-${i + 1}-q`]) if (!audio("invata", id)) missing.push(id); });
     (l.words || []).forEach((w) => { const id = w.en.toLowerCase().replace(/'/g, "").replace(/ /g, "-"); if (!audio("engleza", `en-${id}`)) missing.push(`en-${id}`); if (!audio("invata", `cum-${id}`)) missing.push(`cum-${id}`); });
+    (l.practica || []).forEach((_, i) => { if (!audio("invata", `${l.id}-p${i + 1}`)) missing.push(`${l.id}-p${i + 1}`); });
     if ((l.sort || l.order) && !audio("invata", `${l.id}-final`)) missing.push(`${l.id}-final`);
   }
   // Replicile noi primesc voce la publicare: acolo (NORMAL=true) nu are voie să lipsească nimic. În verificarea de dinainte
@@ -638,7 +839,7 @@ test("iconițe: fiecare emoji din jocuri și lecții are imaginea lui 3D, iar li
   const list = [...code.match(/var CODES = \(([\s\S]*?)\)\.split/)[1].matchAll(/"([^"]*)"/g)].map((m) => m[1]).join("").split(" ");
   const files = readdirSync(join(BUILT, "assets/img/iconite")).filter((f) => f.endsWith(".webp")).map((f) => f.slice(0, -5));
   assert.deepEqual([...list].sort(), files.sort());
-  const used = ["assets/lectii", "assets/jocuri"].flatMap((d) => readdirSync(join(BUILT, d)).map((f) => `${d}/${f}`)).concat(["assets/js/jocuri.js", "assets/js/invata.js", "assets/js/tehnici.js", "assets/js/iamlio.js"]).flatMap((f) =>
+  const used = ["assets/lectii", "assets/jocuri"].flatMap((d) => readdirSync(join(BUILT, d)).map((f) => `${d}/${f}`)).concat(["assets/js/jocuri.js", "assets/js/invata.js", "assets/js/tehnici.js", "assets/js/mecanici.js", "assets/js/iamlio.js"]).flatMap((f) =>
     readFileSync(join(BUILT, f), "utf-8").match(/[\u{1F000}-\u{1FAFF}\u2600-\u26FF\u2702-\u27BF\u2B50](?:\uFE0F|\u200D\p{Extended_Pictographic}\uFE0F?)*/gu) || []);
   const code3d = (e) => [...e.replace(/\uFE0F/g, "")].map((c) => c.codePointAt(0).toString(16)).join("-");
   assert.deepEqual([...new Set(used)].filter((e) => !/[★☆♥♡✕]/.test(e) && !list.includes(code3d(e))), []);

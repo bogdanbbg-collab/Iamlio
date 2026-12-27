@@ -334,6 +334,76 @@
    "order": {"ask": "Pune zilele în ordine, începând cu luni.", "items": ["luni", "marți", "miercuri", "joi", "vineri"]}
   },
   {
+   "id": "ceas-fix",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "ceas-calendar",
+   "title": "Ora fixă",
+   "icon": "🕛",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "@ceas 4:00", "teach": "La ora fixă, acul mare stă drept în sus, la doisprezece. Acul mic arată ora: aici, patru.", "ask": "Ce oră arată ceasul?", "options": ["ora 9", "ora 12", "ora 10"], "askPic": "@ceas 9:00"},
+    {"pic": "@ceas 7:00", "teach": "Ține minte: acul mic, e ora, clar! Acul mare, minutar!", "ask": "Care ceas arată ora două fix?", "options": ["@ceas 2:00", "@ceas 12:10", "@ceas 10:00"]},
+    {"pic": "@ceas 12:00", "teach": "La ora douăsprezece fix, acele se întâlnesc sus, ca doi prieteni.", "ask": "Cum stau acele la ora șase fix?", "options": ["pe o linie dreaptă", "unul peste altul"]},
+    {"pic": "@ceas 5:00", "teach": "Acul mare face un tur întreg într-o oră. În timpul ăsta, acul mic ajunge la numărul următor.", "ask": "E ora cinci fix. Unde ajunge acul mic peste o oră?", "options": ["la 6", "la 5", "la 12"], "askPic": "@ceas 5:00"},
+    {"pic": "@ceas 8:00", "teach": "Ora opt e și dimineața, și seara. Ceasul arată la fel, așa că mă uit și pe fereastră!", "ask": "Lio se trezește la ora șapte. Care ceas arată ora șapte?", "options": ["@ceas 7:00", "@ceas 12:35", "@ceas 5:00"]},
+    {"pic": "10:00", "teach": "Un ceas cu cifre arată ora, apoi minutele. La ora fixă, minutele sunt două zerouri.", "ask": "Care dintre acestea este o oră fixă?", "options": ["11:00", "11:30", "11:15"]}
+   ],
+   "practica": [
+    {"mec": "ceas", "ora": "3:00", "start": "2:15", "pas": 15, "say": "Pune ceasul la ora trei fix. Mută acul mare, iar cel mic vine singur!"},
+    {"mec": "ceas", "ora": "7:00", "start": "6:15", "pas": 15, "say": "Lio se trezește la șapte fix. Pune acele la locul lor!"},
+    {"mec": "ceas", "ora": "11:00", "variante": ["ora 11", "ora 12", "ora 10"], "say": "Acum citește tu. Ce oră arată ceasul?"},
+    {"mec": "ceas", "ora": "12:00", "start": "11:15", "pas": 15, "say": "E ora prânzului: douăsprezece fix! Unde se întâlnesc acele?"}
+   ]
+  },
+  {
+   "id": "ceas-jumatate",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "ceas-calendar",
+   "title": "Și jumătate",
+   "icon": "🌓",
+   "scene": "lac",
+   "facts": [
+    {"pic": "@ceas 10:30", "teach": "La și jumătate, acul mare e jos, la șase. A făcut jumătate de tur, adică treizeci de minute.", "ask": "Ce oră arată ceasul?", "options": ["8 și jumătate", "9 și jumătate", "6 și jumătate"], "askPic": "@ceas 8:30"},
+    {"pic": "@ceas 3:30", "teach": "La trei și jumătate, acul mic e între trei și patru. A plecat de la trei, dar mai are până la patru.", "ask": "Unde stă acul mic la cinci și jumătate?", "options": ["între 5 și 6", "pe 5", "pe 6"]},
+    {"pic": "10:30", "teach": "Pe un ceas cu cifre, jumătatea se vede ușor: la minute scrie treizeci.", "ask": "Filmul începe la patru și jumătate. Ce scrie pe bilet?", "options": ["4:30", "5:30", "4:15"], "askPic": "🎫"},
+    {"pic": "@ceas 7:30", "teach": "Acul mare la șase înseamnă și jumătate, nu ora șase. Ora o spune tot acul mic!", "ask": "Care ceas arată ora două și jumătate?", "options": ["@ceas 2:30", "@ceas 6:10", "@ceas 1:30"]},
+    {"pic": "@ceas 9:00", "teach": "În jumătate de oră, acul mare trece exact în partea cealaltă: de sus, jos, sau de jos, sus.", "ask": "E ora nouă fix. Cât va fi ceasul peste o jumătate de oră?", "options": ["9 și jumătate", "ora 10", "8 și jumătate"], "askPic": "@ceas 9:00"},
+    {"pic": "@ceas 12:30", "teach": "La douăsprezece și jumătate, acul mic abia a trecut de doisprezece. Merge încet, ca melcul!", "ask": "Ce oră arată ceasul?", "options": ["11 și jumătate", "12 și jumătate", "6 și jumătate"], "askPic": "@ceas 11:30"}
+   ],
+   "practica": [
+    {"mec": "ceas", "ora": "3:30", "start": "2:45", "pas": 15, "say": "Pune ceasul la trei și jumătate. Vezi unde se oprește acul mic?"},
+    {"mec": "ceas", "ora": "6:30", "variante": ["6 și jumătate", "5 și jumătate", "ora 6"], "say": "Amândouă acele sunt jos! Ce oră este?"},
+    {"mec": "ceas", "ora": "9:30", "start": "8:45", "pas": 15, "say": "La nouă și jumătate, Lio stinge lumina. Arată ora pe ceas!"},
+    {"mec": "ceas", "ora": "12:30", "start": "11:45", "pas": 15, "say": "Încă una, mai isteață: douăsprezece și jumătate."}
+   ]
+  },
+  {
+   "id": "ceas-sfert",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "ceas-calendar",
+   "title": "Și un sfert, fără un sfert",
+   "icon": "⏰",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "@ceas 2:15", "teach": "Un sfert de oră are cincisprezece minute. La două și un sfert, acul mare stă la trei.", "ask": "Ce oră arată ceasul?", "options": ["5 și un sfert", "5 și jumătate", "3 și un sfert"], "askPic": "@ceas 5:15"},
+    {"pic": "@ceas 7:45", "teach": "Acul mare la nouă mai are un sfert de drum până sus. Spunem: opt fără un sfert.", "ask": "Ce oră arată ceasul?", "options": ["4 fără un sfert", "3 fără un sfert", "4 și un sfert"], "askPic": "@ceas 3:45"},
+    {"pic": "@ceas 1:20", "teach": "De la un număr la următorul, acul mare face cinci minute. Numără din cinci în cinci!", "ask": "Acul mare a mers de la doisprezece la doi. Câte minute au trecut?", "options": ["10", "2", "12"]},
+    {"pic": "@ceas 6:50", "teach": "După jumătate, socotim cât mai e până la ora următoare. Aici e șapte fără zece minute.", "ask": "Care ceas arată ora opt fără cinci minute?", "options": ["@ceas 7:55", "@ceas 8:05", "@ceas 8:55"]},
+    {"pic": "🍕🍕🍕🍕", "teach": "Patru sferturi fac o oră întreagă, așa cum patru felii mari fac o pizza.", "ask": "Câte minute sunt în două sferturi de oră?", "options": ["30", "15", "45"]},
+    {"pic": "@ceas 10:15", "teach": "E zece și un sfert. Peste încă un sfert va fi zece și jumătate. Pas cu pas, sfert cu sfert!", "ask": "E șase și jumătate. Cât va fi ceasul peste un sfert de oră?", "options": ["7 fără un sfert", "6 și un sfert", "7 și un sfert"], "askPic": "@ceas 6:30"}
+   ],
+   "practica": [
+    {"mec": "ceas", "ora": "4:15", "start": "3:30", "pas": 15, "say": "Pune ceasul la patru și un sfert."},
+    {"mec": "ceas", "ora": "8:45", "start": "8:00", "pas": 15, "say": "Acum pune-l la nouă fără un sfert. Unde trebuie să ajungă acul mare?"},
+    {"mec": "ceas", "ora": "1:40", "variante": ["2 fără 20 de minute", "1 și 20 de minute", "8 și 5 minute"], "say": "Numără din cinci în cinci. Ce oră arată ceasul?"},
+    {"mec": "ceas", "ora": "7:10", "start": "6:50", "pas": 5, "say": "Autobuzul vine la șapte și zece minute. Arată ora pe ceas!"},
+    {"mec": "ceas", "ora": "10:55", "start": "10:35", "pas": 5, "say": "Ultima, pentru campioni: unsprezece fără cinci minute!"}
+   ]
+  },
+  {
    "id": "lunile",
    "age": "7-8",
    "subject": "matematica",

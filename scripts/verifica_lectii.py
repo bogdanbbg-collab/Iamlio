@@ -26,6 +26,62 @@ EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u23E9-\u23F
 FREE = set("🟢🔴🔵🟡🟠🟣🟤⚫⚪🟥🟦🟨🟩🟧🟪⬛⬜")
 
 
+CLOCK = re.compile(r"@ceas (1[0-2]|[1-9]):([0-5]\d)")  # „@ceas 3:30”: un ceas cu ace, desenat de mecanici.js
+
+
+def signs():
+    """Literele și cifrele pe care mecanica „urma” știe să le arate."""
+    text = (lectii.ASSETS / "js" / "mecanici.js").read_text(encoding="utf-8")
+    return set(re.findall(r'^    "(.)": ', text.split("var SIGNS = {")[1].split("};")[0], re.M))
+
+
+def minutes(time):
+    hour, minute = time.split(":")
+    return int(hour) % 12 * 60 + int(minute)
+
+
+def check_practice(lesson):
+    """Ecranele cu mecanică („practica”); câte o verificare pentru fiecare mecanică din mecanici.js."""
+    screens = lesson["practica"]
+    if not 2 <= len(screens) <= 5:
+        yield f"practica: {len(screens)} ecrane (2–5)"
+    for n, s in enumerate(screens, 1):
+        check = PRACTICE.get(s.get("mec"))
+        if not check:
+            yield f"practica {n}: mecanică necunoscută „{s.get('mec')}”"
+            continue
+        if not re.search(r"[.!?:]$", s.get("say", "")) or len(s["say"]) > 95:
+            yield f"practica {n}: replica are cel mult 95 de semne și se termină cu punct, !, ? sau :"
+        if "en" in s and s["en"] not in [w["en"] for w in lesson.get("words", [])]:
+            yield f"practica {n}: „{s['en']}” nu e un cuvânt al lecției, deci nu are voce"
+        for problem in check(s):
+            yield f"practica {n}: {problem}"
+
+
+def check_trace(s):
+    if not 1 <= len(s.get("semn", "")) <= 2 or set(s["semn"]) - signs():
+        yield f"„{s.get('semn')}” nu se poate scrie cu degetul (unul sau două semne din mecanici.js)"
+
+
+def check_clock(s):
+    if not CLOCK.fullmatch(f"@ceas {s.get('ora')}"):
+        yield f"ora „{s.get('ora')}” nu e scrisă ca 3:30"
+        return
+    if "variante" in s:
+        if not 2 <= len(s["variante"]) <= 4 or len(set(s["variante"])) != len(s["variante"]) or any(len(x) > 28 for x in s["variante"]):
+            yield "2–4 variante diferite, scurte (prima e cea bună)"
+        return
+    if s.get("pas") not in (5, 15) or not CLOCK.fullmatch(f"@ceas {s.get('start')}"):
+        yield "are nevoie de `pas` (5 sau 15) și de `start`"
+        return
+    way = (minutes(s["ora"]) - minutes(s["start"])) % 720
+    if way % s["pas"] or minutes(s["ora"]) % s["pas"] or not 0 < way // s["pas"] <= 6:
+        yield "de la `start` la `ora` trebuie să fie 1–6 pași înainte"
+
+
+PRACTICE = {"urma": check_trace, "ceas": check_clock}
+
+
 def icon_codes():
     text = (lectii.ASSETS / "js" / "iconite.js").read_text(encoding="utf-8")
     return set(re.findall(r"\b[0-9a-f]{4,5}(?:-[0-9a-f]{4,5})*\b", text)) & {p.stem for p in ICONS.glob("*.webp")}
@@ -37,6 +93,8 @@ def code(emoji):
 
 def label(option):
     """Textul spus sau citit al unei variante, fără imagine."""
+    if CLOCK.fullmatch(option):
+        return ""
     return EMOJI.sub("", re.sub(r"@[a-z]+", "", option)).strip()
 
 
@@ -108,9 +166,13 @@ def check(lesson, icons):
     final = lesson.get("sort") or lesson.get("order")
     if final and len(final["ask"]) > 100:
         fail("provocarea are întrebarea prea lungă")
-    if not final and not lesson.get("words"):
-        fail("lipsește provocarea de la final (sort sau order)")
+    if lesson.get("practica"):
+        out.extend(check_practice(lesson))
+    elif not final and not lesson.get("words"):
+        fail("lipsește provocarea de la final (practica, sort sau order)")
     for text in pictures:
+        if CLOCK.fullmatch(text):
+            continue
         for drawing in re.findall(r"@([a-z]+)", text):
             if drawing not in FLAGS and not (DRAWINGS / f"{drawing}.webp").exists():
                 fail(f"desen necunoscut: @{drawing}")

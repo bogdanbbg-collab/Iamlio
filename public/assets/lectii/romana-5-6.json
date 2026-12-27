@@ -211,6 +211,127 @@
    }
   },
   {
+   "id": "litere-1",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "literele-mari",
+   "title": "A, M, I, N",
+   "tts": "Literele A, M, I, N",
+   "icon": "✏️",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🥑 A", "teach": "Litera A are două picioare și o punte la mijloc. Avocado începe cu litera A!", "ask": "Cu ce literă începe cuvântul arici?", "options": ["A", "M", "N"], "askPic": "🦔"},
+    {"pic": "🏔️ M", "teach": "Litera M are două vârfuri, ca doi munți lipiți. Munte începe cu sunetul mmm!", "ask": "Care cuvânt începe cu litera M?", "options": ["🍯 miere", "🦊 vulpe", "🧀 brânză"]},
+    {"pic": "I", "teach": "Litera I stă dreaptă, ca o lumânare. O auzi la începutul cuvântului insulă.", "ask": "Care literă se scrie cu o singură linie?", "options": ["I", "N", "A"]},
+    {"pic": "☁️ N", "teach": "Litera N are doi stâlpi și un tobogan între ei. Nor începe cu sunetul nnn!", "ask": "Care cuvânt începe la fel ca nor?", "options": ["🪷 nufăr", "🐢 țestoasă", "🦉 bufniță"]},
+    {"pic": "👀 A 👂", "teach": "Litera o vezi și o scrii. Sunetul îl auzi și îl spui.", "ask": "Ce literă vezi la începutul numelui MIA?", "options": ["M", "I", "A"], "askPic": "MIA"},
+    {"pic": "AM", "teach": "Puse una lângă alta, literele fac un cuvânt. A și M, împreună, scriu: am.", "ask": "Ce literă lipsește din numele ANA?", "options": ["A", "I", "M"], "askPic": "AN_"}
+   ],
+   "practica": [
+    {"mec": "urma", "semn": "A", "say": "Scrie litera A! Pune degetul pe punctul verde și mergi după săgeată."},
+    {"mec": "urma", "semn": "M", "say": "Acum litera M, cu doi munți. Întâi stâlpul, de sus în jos."},
+    {"mec": "urma", "semn": "I", "say": "Litera I e o singură linie. De sus în jos, hop!"},
+    {"mec": "urma", "semn": "N", "say": "Litera N: un stâlp, un tobogan și încă un stâlp. Tu cu degetul, eu cu laba!"}
+   ]
+  },
+  {
+   "id": "litere-2",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "literele-mari",
+   "title": "E, U, R, O",
+   "tts": "Literele E, U, R, O",
+   "icon": "🍚",
+   "scene": "lac",
+   "facts": [
+    {"pic": "🚁 E", "teach": "Litera E are un stâlp și trei brațe, ca un pieptene. Elicopter începe cu E!", "ask": "Cu ce literă începe cuvântul excursie?", "options": ["E", "O", "U"], "askPic": "🎒"},
+    {"pic": "👂 U", "teach": "Litera U e adâncă, ca o cană. Ureche începe cu sunetul uuu!", "ask": "Cu ce literă începe cuvântul umbrelă?", "options": ["U", "O", "E"], "askPic": "☂️"},
+    {"pic": "🦈 R", "teach": "Litera R are burtică sus și un picior întins. Rechin începe cu un rrr de motoraș!", "ask": "Care cuvânt începe cu litera R?", "options": ["🦝 raton", "🐙 caracatiță", "🦭 focă"]},
+    {"pic": "🦴 O", "teach": "Litera O e rotundă ca o roată. Os începe cu litera O!", "ask": "Cu ce literă începe cuvântul orez?", "options": ["O", "U", "E"], "askPic": "🍚"},
+    {"pic": "🎤 E U O", "teach": "Literele E, U și O sunt vocale: le cânți cu gura deschisă. Litera R mârâie, nu cântă.", "ask": "Care dintre aceste litere nu este vocală?", "options": ["R", "E", "O"]},
+    {"pic": "🥚 OU", "teach": "Două litere fac deja un cuvânt. O și U, împreună, scriu ou. Poftă bună!", "ask": "Ce literă lipsește din cuvântul URS?", "options": ["R", "E", "O"], "askPic": "🐻 U_S"}
+   ],
+   "practica": [
+    {"mec": "urma", "semn": "E", "say": "Scrie litera E: stâlpul, apoi cele trei brațe, de sus în jos."},
+    {"mec": "urma", "semn": "U", "say": "Litera U coboară, se întoarce și urcă la loc. Urmează săgeata!"},
+    {"mec": "urma", "semn": "R", "say": "Litera R: stâlpul, burtica și piciorul. Rrr, pornim motorul!"},
+    {"mec": "urma", "semn": "O", "say": "Litera O pornește de sus și se rotește spre stânga, până se închide."}
+   ]
+  },
+  {
+   "id": "litere-3",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "literele-mari",
+   "title": "L, T, S, C",
+   "tts": "Literele L, T, S, C",
+   "icon": "🦇",
+   "scene": "apus",
+   "facts": [
+    {"pic": "🦇 L", "teach": "Litera L are un picior lung și o talpă. Liliac începe cu L, ca Lio!", "ask": "Care cuvânt începe cu litera L?", "options": ["🦢 lebădă", "🦩 flamingo", "🦚 păun"]},
+    {"pic": "🎂 T", "teach": "Litera T e un stâlp cu acoperiș drept. Tort începe cu litera T!", "ask": "Cu ce literă începe cuvântul trifoi?", "options": ["T", "L", "S"], "askPic": "🍀"},
+    {"pic": "⭐ S", "teach": "Litera S e numai curbe, ca un drum de munte. Stea începe cu sunetul sss!", "ask": "Care literă nu are nicio linie dreaptă?", "options": ["S", "T", "L"]},
+    {"pic": "🦫 C", "teach": "Litera C e un cerc care a uitat să se închidă. Castor începe cu litera C!", "ask": "Cu ce literă începe cuvântul canguru?", "options": ["C", "T", "S"], "askPic": "🦘"},
+    {"pic": "L T", "teach": "Literele L și T au câte două linii drepte: una stă în picioare, una e culcată.", "ask": "La care literă stă linia culcată jos?", "options": ["L", "T", "C"]},
+    {"pic": "LAC", "teach": "L, A și C, una după alta, scriu lac. Citim mereu de la stânga la dreapta.", "ask": "Ce literă lipsește din cuvântul CAL?", "options": ["L", "T", "S"], "askPic": "🐴 CA_"}
+   ],
+   "practica": [
+    {"mec": "urma", "semn": "L", "say": "Scrie litera L: jos pe stâlp, apoi talpa, spre dreapta."},
+    {"mec": "urma", "semn": "T", "say": "Litera T: întâi stâlpul, apoi acoperișul."},
+    {"mec": "urma", "semn": "S", "say": "Litera S șerpuiește încet: o curbă într-o parte, o curbă în cealaltă."},
+    {"mec": "urma", "semn": "C", "say": "Litera C pornește de sus și merge spre stânga, ca o lună subțire."}
+   ],
+   "order": {"ask": "Numele meu are trei litere. Pune-le în ordine: Lio!", "items": ["L", "I", "O"]}
+  },
+  {
+   "id": "litere-4",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "literele-mari",
+   "title": "P, D, Ă, Î",
+   "tts": "Literele P, D, Ă, Î",
+   "icon": "🐉",
+   "scene": "iarna",
+   "facts": [
+    {"pic": "🍊 P", "teach": "Litera P are un stâlp și o burtică sus de tot. Portocală începe cu litera P!", "ask": "Care cuvânt începe cu litera P?", "options": ["🍕 pizza", "🥨 covrig", "🧅 ceapă"]},
+    {"pic": "🐉 D", "teach": "Litera D are o burtă mare, cât tot stâlpul. Dragon începe cu litera D!", "ask": "Cu ce literă începe cuvântul dovleac?", "options": ["D", "P", "Î"], "askPic": "🎃"},
+    {"pic": "🍓 Ă", "teach": "Litera Ă e un A cu căciuliță rotundă. O auzi la sfârșitul cuvântului căpșună.", "ask": "Cu ce literă se termină cuvântul girafă?", "options": ["Ă", "A", "Î"], "askPic": "🦒"},
+    {"pic": "🧊 Î", "teach": "Litera Î e un I cu acoperiș ascuțit. Îngheț începe cu litera Î!", "ask": "Cu ce literă începe cuvântul întuneric?", "options": ["Î", "I", "Ă"], "askPic": "🌃"},
+    {"pic": "A Ă", "teach": "Fără căciuliță, litera Ă redevine A. Un semn mic schimbă tot sunetul!", "ask": "Care literă poartă o căciuliță rotundă?", "options": ["Ă", "Î", "P"]},
+    {"pic": "💧 APĂ", "teach": "Trei litere știute fac un cuvânt nou. A, P și Ă scriu apă. Poți citi deja!", "ask": "Ce literă lipsește din cuvântul PAT?", "options": ["P", "D", "Î"], "askPic": "🛏️ _AT"}
+   ],
+   "practica": [
+    {"mec": "urma", "semn": "P", "say": "Scrie litera P: stâlpul de sus în jos, apoi burtica de sus."},
+    {"mec": "urma", "semn": "D", "say": "Litera D: stâlpul, apoi o burtă mare, de sus până jos."},
+    {"mec": "urma", "semn": "Ă", "say": "Litera Ă: scrii un A, iar la sfârșit îi pui căciulița."},
+    {"mec": "urma", "semn": "Î", "say": "Litera Î: o linie dreaptă și un acoperiș ascuțit."}
+   ]
+  },
+  {
+   "id": "litere-5",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "literele-mari",
+   "title": "V, Ș, F, B",
+   "tts": "Literele V, Ș, F, B",
+   "icon": "🐿️",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "🐿️ V", "teach": "Litera V coboară și urcă la loc, ca o vale. Veveriță începe cu sunetul vvv!", "ask": "Care cuvânt începe cu litera V?", "options": ["🎻 vioară", "🎷 saxofon", "🎹 pian"]},
+    {"pic": "🦎 Ș", "teach": "Litera Ș e un S cu o virguliță dedesubt. Șopârlă începe cu sunetul șșș!", "ask": "Cu ce literă începe cuvântul șoricel?", "options": ["Ș", "S", "F"], "askPic": "🐁"},
+    {"pic": "🍂 F", "teach": "Litera F e un E căruia i-a căzut brațul de jos. Frunză începe cu sunetul fff!", "ask": "Cu ce literă începe cuvântul fluier?", "options": ["F", "V", "B"], "askPic": "🪈"},
+    {"pic": "🍬 B", "teach": "Litera B are două burtici, una peste alta. Bomboană începe cu litera B. De aici burticile!", "ask": "Cu ce literă începe cuvântul brad?", "options": ["B", "P", "V"], "askPic": "🎄"},
+    {"pic": "S Ș", "teach": "Virgulița schimbă sunetul: fără ea spui sss, cu ea spui șșș.", "ask": "Care cuvânt începe cu S, nu cu Ș?", "options": ["🧼 săpun", "🦎 șopârlă", "🐁 șoricel"]},
+    {"pic": "💡 BEC", "teach": "B, E și C scriu bec. Uite, parcă s-a aprins o lumină!", "ask": "Ce literă lipsește din cuvântul FULG?", "options": ["F", "V", "B"], "askPic": "❄️ _ULG"}
+   ],
+   "practica": [
+    {"mec": "urma", "semn": "V", "say": "Scrie litera V: cobori în vale și urci dealul."},
+    {"mec": "urma", "semn": "Ș", "say": "Litera Ș: un S rotunjit, apoi virgulița dedesubt."},
+    {"mec": "urma", "semn": "F", "say": "Litera F: stâlpul, brațul de sus și brațul din mijloc."},
+    {"mec": "urma", "semn": "B", "say": "Litera B: stâlpul, burtica de sus, burtica de jos. Gata literele!"}
+   ]
+  },
+  {
    "id": "unul-multe",
    "age": "5-6",
    "subject": "romana",

@@ -8,7 +8,7 @@ public/assets/jocuri/index.json, silabe.json   jocurile pe niveluri (generate)
 public/assets/audio/manifeste/<nume>.json      ce voci folosește fiecare fișier de mai sus (generat din manifestele
                                                din audio/invata și audio/engleza, care rămân ale robotului de voce)
 
-O lecție obișnuită (`facts` sau `words`) se scrie direct în fișierul ei. Lecțiile pilotului de silabe vin din
+O lecție obișnuită (`facts` sau `words`, plus ecranele cu mecanică din `practica`) se scrie direct în fișierul ei. Lecțiile pilotului de silabe vin din
 planificare/pilot-silabe/continut.json (singura lor sursă) și au „sursa”: nu se modifică aici, ci acolo.
 
     python3 scripts/lectii.py            scrie din nou tot ce e generat
@@ -418,6 +418,7 @@ def lesson_names(lesson):
     for word in lesson.get("words") or []:
         names.append("cum-" + slug(word["en"]))
         english.append("en-" + slug(word["en"]))
+    names += [f"{lesson['id']}-p{n}" for n in range(1, len(lesson.get("practica") or []) + 1)]
     if lesson.get("sort") or lesson.get("order"):
         names.append(lesson["id"] + "-final")
     return names, english

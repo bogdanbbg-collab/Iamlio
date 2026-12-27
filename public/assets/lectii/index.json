@@ -64,6 +64,14 @@
    "rec": "rec-sunete"
   },
   {
+   "id": "literele-mari",
+   "subject": "romana",
+   "age": "5-6",
+   "name": "Literele mari",
+   "sticker": ["✏️", "creion"],
+   "rec": "rec-literele-mari"
+  },
+  {
    "id": "povestesc-bine",
    "subject": "romana",
    "age": "5-6",
@@ -686,6 +694,51 @@
    "unit": "sunete"
   },
   {
+   "id": "litere-1",
+   "title": "A, M, I, N",
+   "tts": "Literele A, M, I, N",
+   "icon": "✏️",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "literele-mari"
+  },
+  {
+   "id": "litere-2",
+   "title": "E, U, R, O",
+   "tts": "Literele E, U, R, O",
+   "icon": "🍚",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "literele-mari"
+  },
+  {
+   "id": "litere-3",
+   "title": "L, T, S, C",
+   "tts": "Literele L, T, S, C",
+   "icon": "🦇",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "literele-mari"
+  },
+  {
+   "id": "litere-4",
+   "title": "P, D, Ă, Î",
+   "tts": "Literele P, D, Ă, Î",
+   "icon": "🐉",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "literele-mari"
+  },
+  {
+   "id": "litere-5",
+   "title": "V, Ș, F, B",
+   "tts": "Literele V, Ș, F, B",
+   "icon": "🐿️",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "literele-mari"
+  },
+  {
    "id": "unul-multe",
    "title": "Unul și mai multe",
    "icon": "🍎",
@@ -750,6 +803,15 @@
    "age": "7-8",
    "subject": "romana",
    "unit": "silabe-7-8"
+  },
+  {
+   "id": "b-d",
+   "title": "b sau d?",
+   "tts": "Litera b sau litera d?",
+   "icon": "🥖",
+   "age": "7-8",
+   "subject": "romana",
+   "unit": "litere-incurca"
   },
   {
    "id": "alfabet",
@@ -1003,6 +1065,14 @@
    "id": "pana10",
    "title": "Până la zece",
    "icon": "🐌",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "numere-10"
+  },
+  {
+   "id": "cifre-urme",
+   "title": "Scriu cifrele",
+   "icon": "✍️",
    "age": "5-6",
    "subject": "matematica",
    "unit": "numere-10"
@@ -1275,6 +1345,30 @@
    "id": "timp",
    "title": "Ceasul și timpul",
    "icon": "🕒",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "ceas-calendar"
+  },
+  {
+   "id": "ceas-fix",
+   "title": "Ora fixă",
+   "icon": "🕛",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "ceas-calendar"
+  },
+  {
+   "id": "ceas-jumatate",
+   "title": "Și jumătate",
+   "icon": "🌓",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "ceas-calendar"
+  },
+  {
+   "id": "ceas-sfert",
+   "title": "Și un sfert, fără un sfert",
+   "icon": "⏰",
    "age": "7-8",
    "subject": "matematica",
    "unit": "ceas-calendar"
@@ -1619,6 +1713,15 @@
    "age": "7-8",
    "subject": "engleza",
    "unit": "ma-prezint"
+  },
+  {
+   "id": "en-ora",
+   "title": "What time is it?",
+   "tts": "Cât e ceasul? Spunem în engleză.",
+   "icon": "🕗",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "ziua-mea-en"
   },
   {
    "id": "en-program",

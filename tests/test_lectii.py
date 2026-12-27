@@ -158,6 +158,48 @@ class Closing(unittest.TestCase):
             self.assertTrue([x for x in common["laude"] if mechanic in common["laudePentru"].get(x, [mechanic])], mechanic)
 
 
+class Practice(unittest.TestCase):
+    """Ecranele cu mecanică („practica”) ale lecțiilor obișnuite."""
+
+    LESSONS = {name: lesson for name, lesson in LESSONS.items() if lesson.get("practica")}
+
+    def test_each_line_gets_a_voice_and_a_place_in_the_manifest(self):
+        self.assertGreaterEqual(len(self.LESSONS), 11)
+        items = dict(stories.lesson_items())
+        for name, lesson in self.LESSONS.items():
+            view = lectii.views()[f"{lesson['subject']}-{lesson['age']}"][0]
+            for n, screen in enumerate(lesson["practica"], 1):
+                self.assertEqual([s.text for s in items[f"{name}-p{n}.mp3"]], [screen["say"]])
+                self.assertIn(f"{name}-p{n}", view)
+
+    def test_every_mechanic_of_the_page_is_checked(self):
+        import verifica_lectii
+        script = (lectii.ASSETS / "js" / "mecanici.js").read_text(encoding="utf-8")
+        self.assertEqual(set(re.findall(r'^  add\("(\w+)"', script, re.M)), set(verifica_lectii.PRACTICE))
+
+    def test_letters_and_digits_of_the_curriculum_can_be_traced(self):
+        import verifica_lectii
+        self.assertEqual(verifica_lectii.signs(), set("AMINEUROLTSCPDĂÎVȘFBbd0123456789"))
+        traced = [sign for x in self.LESSONS.values() for s in x["practica"] for sign in s.get("semn", "")]
+        self.assertEqual(sorted(traced), sorted(verifica_lectii.signs()), "fiecare se scrie o singură dată")
+
+    def test_mistakes_are_found(self):
+        import verifica_lectii
+
+        def wrong(*screens, **lesson):
+            return list(verifica_lectii.check_practice({"practica": list(screens), **lesson}))
+
+        good = {"mec": "urma", "semn": "A", "say": "Scrie litera A!"}
+        clock = {"mec": "ceas", "ora": "3:30", "start": "2:45", "pas": 15, "say": "Pune ceasul!"}
+        read = {"mec": "ceas", "ora": "3:30", "variante": ["3 și jumătate", "ora 6"], "say": "Ce oră e?"}
+        self.assertEqual(wrong(good, clock, read), [])
+        for bad in ({**good, "semn": "Q"}, {**good, "semn": "ABC"}, {**good, "say": "fără punct"}, {**good, "mec": "dans"},
+                    {**clock, "ora": "13:00"}, {**clock, "ora": "3:25"}, {**clock, "start": "3:30"}, {**clock, "start": "4:00"},
+                    {**clock, "pas": 10}, {**clock, "en": "half past three"}, {**read, "variante": ["ora 3", "ora 3"]}):
+            self.assertTrue(wrong(good, bad), bad)
+        self.assertTrue(wrong(good), "un singur ecran e prea puțin")
+
+
 class Versions(unittest.TestCase):
     def test_index_knows_the_version_written_in_each_file(self):
         import shutil

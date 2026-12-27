@@ -19,6 +19,30 @@
    "order": {"ask": "Lio numără de la cinci la zece. Pune numerele în ordine.", "items": ["5", "6", "7", "8", "9", "10"]}
   },
   {
+   "id": "cifre-urme",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "numere-10",
+   "title": "Scriu cifrele",
+   "icon": "✍️",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "0 1", "teach": "Zero e rotund ca un ou. Unu e drept și are un cioc mic în vârf.", "ask": "Nu mai e nicio prăjitură pe farfurie. Ce cifră scriem?", "options": ["0", "1", "2"]},
+    {"pic": "🦢 2", "teach": "Doi are gâtul îndoit și coada întinsă, ca o lebădă pe lac.", "ask": "Câte lebede vezi?", "options": ["2", "5", "3"], "askPic": "🦢🦢"},
+    {"pic": "3 4", "teach": "Trei are două burtici, una peste alta. Patru se scrie numai cu linii drepte.", "ask": "Care cifră are numai linii drepte?", "options": ["4", "3", "6"]},
+    {"pic": "5", "teach": "Cinci are gâtul drept, burta rotundă și o șapcă deasupra.", "ask": "Câte degete are o mână?", "options": ["5", "2", "3"], "askPic": "🖐️"},
+    {"pic": "6 9", "teach": "Șase are cercul jos. Nouă are cercul sus. Dacă le întorci, se încurcă!", "ask": "Care dintre ele este cifra nouă?", "options": ["9", "6", "8"]},
+    {"pic": "7 8", "teach": "Șapte are acoperiș și un picior oblic. Opt e ca un om de zăpadă cu două bile.", "ask": "Caracatița are opt brațe. Care este cifra opt?", "options": ["8", "3", "6"], "askPic": "🐙"}
+   ],
+   "practica": [
+    {"mec": "urma", "semn": "01", "say": "Scrie zero, apoi unu. Pune degetul pe punctul verde și mergi după săgeată!"},
+    {"mec": "urma", "semn": "23", "say": "Acum doi și trei. Pornim de sus și rotunjim frumos."},
+    {"mec": "urma", "semn": "45", "say": "Patru, apoi cinci. La cinci, șapca se pune la sfârșit."},
+    {"mec": "urma", "semn": "67", "say": "Șase coboară și se rotește. Șapte merge drept, apoi oblic."},
+    {"mec": "urma", "semn": "89", "say": "Opt face un S și se întoarce acasă. Nouă face un cerc și coboară."}
+   ]
+  },
+  {
    "id": "comparam",
    "age": "5-6",
    "subject": "matematica",
