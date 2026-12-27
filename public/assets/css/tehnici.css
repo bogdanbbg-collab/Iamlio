@@ -134,7 +134,7 @@
 
 /* ---------- trenul ---------- */
 
-.sina { --v: min(104px, 14vh, (100vw - 36px) / (var(--n) * 1.04 + 1.5)); position: relative; display: flex; align-items: flex-end; padding: 0 0 calc(var(--v) * .16); }
+.sina { --v: min(104px, 12.4vh, (100vw - 36px) / (var(--n) * 1.04 + 1.5)); position: relative; display: flex; align-items: flex-end; padding: 0 0 calc(var(--v) * .16); }
 .sina::after, .gara::after { content: ""; position: absolute; z-index: -1; left: -50vw; right: -50vw; bottom: 0; height: calc(var(--v) * .17); border-top: 4px solid #7B8494; background: repeating-linear-gradient(90deg, #8A5A2B 0 12px, transparent 12px 26px); }
 .sina, .gara { isolation: isolate; }
 .locomotiva { flex: 0 0 auto; width: calc(var(--v) * 1.42); margin-right: calc(var(--v) * -.02); }
@@ -143,7 +143,7 @@
 @keyframes soseste { from { transform: translateX(80vw); } }
 .loc-vagon { position: relative; flex: 0 0 auto; width: calc(var(--v) * 1.04); height: calc(var(--v) * .92); }
 .loc-vagon:not(.e-prins):not(:has(.vagon))::before { content: ""; position: absolute; left: 12%; right: 8%; bottom: 2px; height: 8px; border-radius: 9px; background: rgba(255, 255, 255, .75); }
-.gara { --v: min(104px, 14vh, (100vw - 40px) / (var(--n) * 1.14)); position: relative; display: flex; justify-content: center; gap: calc(var(--v) * .12); padding: 0 0 calc(var(--v) * .16); }
+.gara { --v: min(104px, 12.4vh, (100vw - 40px) / (var(--n) * 1.14)); position: relative; display: flex; justify-content: center; gap: calc(var(--v) * .12); padding: 0 0 calc(var(--v) * .16); }
 .vagon-buton { min-width: 48px; min-height: 48px; padding: 0; border: 0; border-radius: 16px; background: none; cursor: pointer; animation: apare .45s cubic-bezier(.3, 1.5, .5, 1) backwards; }
 .vagon-buton:nth-child(2) { animation-delay: .07s; }
 .vagon-buton:nth-child(3) { animation-delay: .14s; }
