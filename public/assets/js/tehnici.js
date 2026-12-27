@@ -522,7 +522,10 @@ window.Tehnici = (function () {
   function cos(screen) {
     var asked = false;
     J.sorting({
-      groups: screen.corect.map(function (g) { return { label: g.nume, items: g.cuvinte }; }),
+      groups: screen.corect.map(function (g) {
+        var beats = /^(🐾)+$/u.test(g.nume) ? Array.from(g.nume).length : 0; // iconița 🐾 are două urme: s-ar număra greșit
+        return { label: beats ? (beats === 1 ? "o bătaie" : beats + " bătăi") : g.nume, mark: beats ? paws(beats) : null, items: g.cuvinte };
+      }),
       face: function (word) { return face(words[word].imagine); },
       label: function (word) { return word; },
       inside: function (word) { return words[word].imagine; },
@@ -958,7 +961,10 @@ window.Tehnici = (function () {
     J.area.addEventListener("click", skip);
     var left = false;
 
-    function skip() { leave(); }
+    function skip() {
+      if (!J.area.contains(go)) J.area.removeEventListener("click", skip); // a ieșit între timp
+      leave();
+    }
 
     function leave() { // o atingere oriunde sare peste ritual
       if (left || !J.area.contains(go)) return;
@@ -1000,7 +1006,7 @@ window.Tehnici = (function () {
   function ending() {
     var full = Iamlio.readSetting(FULL_ONCE + "-gata", "") !== Iamlio.today();
     var part = common.ritual.sfarsit;
-    J.area.classList.add("e-ritual");
+    J.area.classList.add("e-ritual", "e-incheiere");
     verses(full ? part.versuri : part.versuri.slice(0, 1));
     var hand = button("laba-mare e-palma", undefined, "Bate palma cu Lio");
     hand.innerHTML = '<span class="laba-umbra"></span><span class="laba-corp">' + J.PAW + "</span>";
@@ -1032,6 +1038,10 @@ window.Tehnici = (function () {
     }
 
     function tap() {
+      if (!J.area.contains(hand)) { // a ieșit din lecție în timpul ritualului: atingerea e pentru alt ecran
+        J.area.removeEventListener("click", tap);
+        return;
+      }
       if (step) leave();
       else clap();
     }

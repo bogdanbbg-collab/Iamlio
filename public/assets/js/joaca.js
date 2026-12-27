@@ -856,7 +856,11 @@ window.Joaca = (function () {
     var baskets = el("div", "baskets");
     var nodes = o.groups.map(function (group) {
       var node = button("bin");
-      node.appendChild(el("span", "bin-name", group.label));
+      var name = node.appendChild(el("span", "bin-name", group.mark ? "" : group.label));
+      if (group.mark) { // un desen în loc de nume
+        name.appendChild(group.mark);
+        node.setAttribute("aria-label", group.label);
+      }
       node.appendChild(el("span", "bin-items"));
       node.addEventListener("click", function () { drop(node); });
       baskets.appendChild(node);

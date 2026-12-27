@@ -428,6 +428,23 @@ test("ieșire și întoarcere: „înapoi” duce la meniu, iar reîncărcarea �
   assert.deepEqual(p.problems, []);
 });
 
+test("ieșirea în timpul ritualului de sfârșit nu lasă nimic în urmă: în lecția următoare, o atingere nu sare ecranul", async () => {
+  const p = await page(PHONE);
+  const lesson = CONTENT.pilot.find((l) => l.id === "silabe-doua");
+  await openAt(p, "invata", "silabe-doua", lesson.ecrane.length + 1);
+  await p.waitForSelector(".e-palma");
+  await p.click(".exit-btn");
+  await p.waitForSelector("#traseu .lesson", { state: "visible" });
+  await p.click("[data-lesson=silabe-una]");
+  await p.waitForSelector("#area:not(.is-new).e-ritual");
+  await p.evaluate(() => document.querySelector(".e-ritual .go")?.click());
+  await p.waitForFunction(() => JSON.parse(sessionStorage.getItem("iamlio-in-joc")).round === 1);
+  await p.click("#area", { position: { x: 5, y: 5 } });
+  await p.waitForTimeout(200);
+  assert.equal(await roundOf(p), 1);
+  assert.deepEqual(p.problems, []);
+});
+
 // ---------- meniul ----------
 
 test("meniul: vârstă → materie → potecă; fiecare materie e plină, nimic încuiat, totul se deschide", async () => {
