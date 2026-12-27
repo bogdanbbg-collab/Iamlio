@@ -72,7 +72,7 @@ const layoutProblems = (p) => p.evaluate(() => {
   if (document.documentElement.scrollHeight > innerHeight + 1 && getComputedStyle(document.body).overflow !== "hidden") found.push("ecranul se derulează");
   const area = document.querySelector("#area");
   if (area.scrollHeight > area.clientHeight + 2 && getComputedStyle(area).overflowY !== "visible") found.push("zona de joc se derulează");
-  for (const e of document.querySelectorAll("#game button, #area .imagine, #area .urme, #area .sina .locomotiva, #area .loc-vagon, #area .litere, #area .bin, #area .caiet-mare, #area .capat, #area .versuri, #ask, .game-lio")) {
+  for (const e of document.querySelectorAll("#game button, #area .imagine, #area .urme, #area .sina .locomotiva, #area .loc-vagon, #area .gara, #area .litere, #area .bin, #area .caiet-mare, #area .capat, #area .versuri, #ask, .game-lio")) {
     const r = e.getBoundingClientRect();
     if (!r.width || getComputedStyle(e).visibility === "hidden") continue;
     const name = `${e.className || e.id} ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}`;

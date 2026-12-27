@@ -296,9 +296,10 @@
 /* ---------- tabletă și calculator: obiectele cresc odată cu ecranul ---------- */
 
 @media (min-width: 700px) and (min-height: 600px) {
-  .sina { --v: min(168px, 17vh, (100vw - 80px) / (var(--n) * 1.04 + 1.5)); }
-  .gara { --v: min(168px, 17vh, (100vw - 80px) / (var(--n) * 1.14)); }
+  .sina { --v: min(168px, 14.5vh, (100vw - 80px) / (var(--n) * 1.04 + 1.5)); }
+  .gara { --v: min(168px, 14.5vh, (100vw - 80px) / (var(--n) * 1.14)); }
   .tehnici .mec-alege .imagine.is-teaching, .tehnici .mec-punte .imagine.is-teaching, .tehnici .mec-tren .imagine.is-teaching { font-size: clamp(2.8rem, min(60vw / var(--em, 2), 16vh), 10rem); }
+  .tehnici .mec-tren .imagine.is-teaching { font-size: clamp(2.8rem, min(60vw / var(--em, 2), 13vh), 10rem); }
   .nivel { --mica: min(9vw, 9vh, 84px); flex-basis: 320px; min-height: min(38vh, 380px); gap: 18px; }
   .nivel .stars { font-size: 2.2rem; }
   .laba-mare { width: min(44vw, 32vh, 320px); }
