@@ -4,6 +4,11 @@ name: Test voce
 # GOOGLE_TTS_API_KEY) și, pentru comparație, cu vocea de acum. Mostrele apar la Artifacts și pe ramura mostre-voce.
 on:
   workflow_dispatch:
+    inputs:
+      pregatire:
+        description: "da = generează vocile care lipsesc pe ramura aceasta (doar Chirp) și le pune la Artifacts, ca să fie ascultate înainte de publicare"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -30,19 +35,38 @@ jobs:
         run: |
           pip install -r requirements.lock
           scripts/instaleaza_ffmpeg.sh
+      # Exact ce ar face publicarea, dar fără să schimbe repository-ul: vocile se ascultă, apoi se pun pe ramură odată cu
+      # conținutul nou, iar publicarea nu le mai face încă o dată (amprentele sunt aceleași).
+      - name: Generează vocile care lipsesc (pregătire)
+        if: inputs.pregatire == 'da'
+        env:
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          MAX_TTS_CHARS_MONTH: ${{ vars.MAX_TTS_CHARS_MONTH }}
+          GEMINI_TTS_DAILY: "0"
+        run: |
+          python scripts/stories.py audio
+          mkdir -p build/voci && git add -AN && git status --porcelain | cut -c1-120 | tail -5
+          tar cf build/voci/voci.tar public/assets/audio rapoarte
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: inputs.pregatire == 'da'
+        with:
+          name: voci
+          path: build/voci/
+          retention-days: 3
       - name: Generează mostrele
+        if: inputs.pregatire != 'da'
         env:
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/test_voce.py | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        if: always()
+        if: always() && inputs.pregatire != 'da'
         with:
           name: mostre-voce
           path: build/test-voce/
           if-no-files-found: ignore
       - name: Pune mostrele pe ramura mostre-voce
-        if: always()
+        if: always() && inputs.pregatire != 'da'
         run: |
           [ -n "$(ls build/test-voce/*.mp3 2>/dev/null)" ] || exit 0
           cd build/test-voce
