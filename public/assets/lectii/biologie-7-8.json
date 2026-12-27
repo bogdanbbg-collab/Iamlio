@@ -31,7 +31,7 @@
    "scene": "pajiste",
    "facts": [
     {"pic": "❤️ 🏃", "teach": "Când alergăm, mușchii cer mai mult oxigen. Inima bate mai repede, ca să li-l trimită.", "ask": "Sari coarda un minut, apoi pui mâna pe piept. Ce simți?", "options": ["inima bate mai repede", "inima bate mai rar", "inima s-a oprit"]},
-    {"pic": "❤️ ✋", "teach": "Inima ta este cam cât pumnul tău strâns. Pe măsură ce crești, crește și ea.", "ask": "Cum îți dai seama cam cât de mare este inima ta?", "options": ["îmi strâng pumnul", "îmi măsor capul", "îmi umflu obrajii"]},
+    {"pic": "❤️ ✊", "teach": "Inima ta este cam cât pumnul tău strâns. Pe măsură ce crești, crește și ea.", "ask": "Cum îți dai seama cam cât de mare este inima ta?", "options": ["îmi strâng pumnul", "îmi măsor capul", "îmi umflu obrajii"]},
     {"pic": "✋", "teach": "Fiecare bătaie a inimii împinge sângele. O simți cu degetele la încheietura mâinii: este pulsul.", "ask": "Vrei să-ți numeri bătăile inimii. Unde pui degetele?", "options": ["la încheietura mâinii", "pe vârful nasului", "pe unghie"]},
     {"pic": "👃 🫁", "teach": "Aerul intră pe nas, coboară printr-un tub numit trahee și ajunge în plămâni.", "ask": "Prin ce tub coboară aerul spre plămâni?", "options": ["prin trahee", "prin esofag", "prin venă"]},
     {"pic": "🫁 ❤️", "teach": "În plămâni, oxigenul trece în sânge, iar sângele îl duce în tot corpul.", "ask": "Cum ajunge oxigenul la degetele de la picioare?", "options": ["îl duce sângele", "intră prin piele", "îl duc oasele"]},
@@ -52,8 +52,8 @@
    "scene": "gradina",
    "facts": [
     {"pic": "🍎 😋", "teach": "Digestia începe în gură: dinții mărunțesc mâncarea, iar saliva o înmoaie.", "ask": "De ce e bine să mestecăm pe îndelete?", "options": ["mâncarea alunecă ușor", "dinții cresc mai lungi", "se răcește limba"]},
-    {"pic": "🚀 🍝", "teach": "Esofagul este un tub cu mușchi. El împinge mâncarea spre stomac, ca un val.", "ask": "De ce pot înghiți și astronauții, deși la ei totul plutește?", "askPic": "🚀", "options": ["esofagul împinge mâncarea", "mâncarea cade singură", "beau multă apă"]},
-    {"pic": "🥣", "teach": "Stomacul frământă mâncarea și o amestecă cu sucuri, până devine ca o supă groasă.", "ask": "Cu ce seamănă cel mai bine un stomac la lucru?", "options": ["cu un mixer", "cu un frigider", "cu un ventilator"]},
+    {"pic": "🍝", "teach": "Esofagul este un tub cu mușchi. El împinge mâncarea spre stomac, ca un val.", "ask": "De ce pot înghiți și astronauții, deși la ei totul plutește?", "askPic": "🚀", "options": ["esofagul împinge mâncarea", "mâncarea cade singură", "beau multă apă"]},
+    {"pic": "🍲", "teach": "Stomacul frământă mâncarea și o amestecă cu sucuri, până devine ca o supă groasă.", "ask": "Cu ce seamănă cel mai bine un stomac la lucru?", "options": ["cu un mixer", "cu un frigider", "cu un ventilator"]},
     {"pic": "❤️ 🍞", "teach": "În intestinul subțire, substanțele hrănitoare trec în sânge.", "ask": "Unde ajung în sânge vitaminele dintr-un măr?", "askPic": "🍎", "options": ["în intestinul subțire", "în gură", "în esofag"]},
     {"pic": "🧵", "teach": "Intestinul subțire este foarte lung: la un om mare are câțiva metri.", "ask": "Cum încape un tub atât de lung în burtă?", "askPic": "🧵", "options": ["stă încolăcit", "stă întins", "iese pe spate"]},
     {"pic": "💧", "teach": "Intestinul gros trimite apa înapoi în corp. Ce rămâne nefolosit iese din corp, la toaletă.", "ask": "Ce ia corpul înapoi din resturile de mâncare?", "options": ["apa", "aerul", "mirosul"]}
@@ -174,7 +174,7 @@
    "icon": "🐪",
    "scene": "iarna",
    "facts": [
-    {"pic": "🐻 ❄️", "teach": "Ursul polar are blană deasă, iar sub piele un strat gros de grăsime.", "ask": "De ce nu îngheață ursul polar când înoată printre ghețuri?", "options": ["îl apără grăsimea", "apa e caldă", "înoată foarte încet"]},
+    {"pic": "🐻‍❄️ ❄️", "teach": "Ursul polar are blană deasă, iar sub piele un strat gros de grăsime.", "ask": "De ce nu îngheață ursul polar când înoată printre ghețuri?", "options": ["îl apără grăsimea", "apa e caldă", "înoată foarte încet"]},
     {"pic": "🐪", "teach": "În cocoașă, cămila păstrează grăsime. Din ea ia energie când nu găsește mâncare.", "ask": "Ce are cămila în cocoașă?", "askPic": "🐪", "options": ["grăsime", "apă", "nisip"]},
     {"pic": "🦒", "teach": "Cu gâtul ei lung, girafa ajunge la frunze unde alte animale nu ajung.", "ask": "Ce câștigă girafa cu un gât atât de lung?", "askPic": "🦒", "options": ["hrană de sus", "somn mai bun", "o voce puternică"]},
     {"pic": "🦆", "teach": "Rața are pielițe între degete. Ele împing apa, ca niște vâsle.", "ask": "Cu ce seamănă cel mai bine labele raței?", "askPic": "🦆", "options": ["cu niște vâsle", "cu niște foarfeci", "cu niște cârlige"]},
@@ -195,16 +195,16 @@
    "icon": "🫘",
    "scene": "gradina",
    "facts": [
-    {"pic": "🫘 🫘", "teach": "Punem boabe de fasole în două pahare, pe vată udă. Unul stă la geam, altul în dulap.", "ask": "Ce este diferit la cele două pahare?", "askPic": "🫘 | 🫘", "options": ["lumina", "apa", "felul boabelor"]},
+    {"pic": "🫘 ☀️", "teach": "Punem boabe de fasole în două pahare, pe vată udă. Unul stă la geam, altul în dulap.", "ask": "Ce este diferit la cele două pahare?", "askPic": "🫘 | 🫘", "options": ["lumina", "apa", "felul boabelor"]},
     {"pic": "🫘", "teach": "Bobul încolțește și pe întuneric, fiindcă are hrană pusă deoparte înăuntru.", "ask": "Cu ce se hrănește colțul de fasole la început?", "options": ["cu hrana din bob", "cu lumina din dulap", "cu vata"]},
-    {"pic": "@radacina", "teach": "Din bob iese mai întâi rădăcina. Abia apoi se ridică tulpina.", "ask": "La ce îi folosește bobului să scoată întâi rădăcina?", "options": ["să găsească apă", "să prindă lumină", "să cheme albinele"]},
-    {"pic": "🌱", "teach": "Fără lumină, planta se lungește, dar rămâne subțire și gălbuie.", "ask": "O plantă este lungă, subțire și gălbuie. De unde vine?", "options": ["din dulapul întunecat", "de la geamul însorit", "din grădină"]},
+    {"pic": "@bobincoltit", "teach": "Din bob iese mai întâi rădăcina. Abia apoi se ridică tulpina.", "ask": "La ce îi folosește bobului să scoată întâi rădăcina?", "options": ["să găsească apă", "să prindă lumină", "să cheme albinele"]},
+    {"pic": "@plantapalida", "teach": "Fără lumină, planta se lungește, dar rămâne subțire și gălbuie.", "ask": "O plantă este lungă, subțire și gălbuie. De unde vine?", "options": ["din dulapul întunecat", "de la geamul însorit", "din grădină"]},
     {"pic": "🌿", "teach": "Frunzele au clorofilă, o substanță verde care prinde lumina.", "ask": "De unde au frunzele culoarea verde?", "askPic": "🌿", "options": ["de la clorofilă", "de la apă", "de la pământ"]},
     {"pic": "🌱 ☀️", "teach": "Planta crește spre lumină. Dacă întorci ghiveciul, se îndreaptă din nou spre ea.", "ask": "Ghiveciul stă lângă geam. Încotro se apleacă planta?", "askPic": "🪴", "options": ["spre geam", "spre perete", "spre podea"]}
    ],
    "order": {
     "ask": "Cum crește fasolea? Începe cu bobul.",
-    "items": ["🫘 bob", "@radacina rădăcină", "🌱 tulpină și frunze", "🌸 floare", "🫛 păstaie"]
+    "items": ["🫘 bob", "@bobincoltit rădăcină", "🌱 tulpină și frunze", "🌸 floare", "🫛 păstaie"]
    }
   },
   {
@@ -261,7 +261,7 @@
     {"pic": "💪 🚪", "teach": "Când împingi un lucru, îl depărtezi de tine. Când îl tragi, îl aduci spre tine.", "ask": "Vrei să deschizi sertarul, să iei un tricou. Ce faci?", "options": ["tragi", "împingi", "apeși"]},
     {"pic": "⚽", "teach": "Și o lovitură este o împingere, doar că scurtă și puternică.", "ask": "Lovești mingea spre poartă. Ce i-ai făcut?", "askPic": "⚽", "options": ["ai împins-o", "ai tras-o", "ai cântărit-o"]},
     {"pic": "🛷", "teach": "Când două lucruri se freacă, mișcarea încetinește. Forța asta se numește frecare.", "ask": "Unde este cea mai mică frecare pentru sanie?", "askPic": "🛷", "options": ["pe zăpadă", "pe nisip", "pe iarbă"]},
-    {"pic": "👟", "teach": "Uneori frecarea ne ajută: ghetele cu talpa zimțată se agață mai bine de drum.", "ask": "De ce au ghetele de iarnă talpa zimțată?", "askPic": "👟 ❄️", "options": ["ca să nu alunece", "ca să fie ușoare", "ca să facă urme"]},
+    {"pic": "🥾", "teach": "Uneori frecarea ne ajută: ghetele cu talpa zimțată se agață mai bine de drum.", "ask": "De ce au ghetele de iarnă talpa zimțată?", "askPic": "🥾 ❄️", "options": ["ca să nu alunece", "ca să fie ușoare", "ca să facă urme"]},
     {"pic": "🍎 🌍", "teach": "Pământul trage totul spre el. Forța aceasta se numește gravitație.", "ask": "De ce cade mărul în jos, nu în sus?", "askPic": "🍎", "options": ["îl trage Pământul", "îl apasă vântul", "îl împing frunzele"]},
     {"pic": "📦 📦", "teach": "Ca să miști un lucru greu, ai nevoie de o forță mai mare.", "ask": "Ai o cutie cu pene și una la fel, cu cărți. Pe care o împingi ușor?", "askPic": "🪶 📚", "options": ["pe cea cu pene", "pe cea cu cărți", "la fel pe amândouă"]}
    ],
@@ -282,7 +282,7 @@
     {"pic": "🍦 ☀️", "teach": "Topirea: la căldură, ceva tare devine lichid, cum face gheața.", "ask": "Ai uitat înghețata pe masă, la soare. Ce i se întâmplă?", "askPic": "🍦 ☀️", "options": ["se topește", "îngheață", "se evaporă toată"]},
     {"pic": "❄️", "teach": "Înghețarea: la zero grade sau mai puțin, apa devine gheață.", "ask": "Termometrul arată minus zece grade. Ce face balta?", "askPic": "🌡️", "options": ["îngheață", "fierbe", "se topește"]},
     {"pic": "👕 💨", "teach": "Evaporarea: apa se face vapori și pleacă în aer. Căldura și vântul o grăbesc.", "ask": "Unde se usucă rufele cel mai repede?", "askPic": "👕", "options": ["afară, la soare și vânt", "în pivniță", "într-o pungă"]},
-    {"pic": "🥤 💧", "teach": "Condensarea: vaporii din aer ating ceva rece și se fac picături.", "ask": "Paharul cu apă rece s-a umplut de picături pe dinafară. De unde vin?", "askPic": "🥤", "options": ["din aer", "din pahar, prin sticlă", "din masă"]},
+    {"pic": "🥤 💧", "teach": "Condensarea: vaporii din aer ating ceva rece și se fac picături.", "ask": "Paharul cu apă rece s-a umplut de picături pe dinafară. De unde vin?", "askPic": "🥤", "options": ["din aer", "din pahar, prin pereți", "din masă"]},
     {"pic": "🍲 💨", "teach": "Apa fierbe la aproximativ o sută de grade. De oala fierbinte se ocupă un adult.", "ask": "Care apă este cea mai fierbinte?", "options": ["cea care clocotește", "cea cu gheață", "cea din piscină"]},
     {"pic": "🐟 ❄️", "teach": "Gheața plutește. Sub ea, apa lacului rămâne lichidă.", "ask": "Lacul are gheață deasupra. Unde sunt peștii?", "askPic": "❄️", "options": ["în apa de sub gheață", "pe mal", "în țări calde"]}
    ],
@@ -323,7 +323,7 @@
    "facts": [
     {"pic": "🌍 🌊", "teach": "Aproape toată apa de pe Pământ este sărată. Doar puțină este dulce.", "ask": "De ce nu ne potolim setea cu apă de mare?", "askPic": "🌊", "options": ["e sărată", "e albastră", "e prea adâncă"]},
     {"pic": "😀 💧", "teach": "Cât ne periem dinții, robinetul poate sta închis. Economisim câteva pahare cu apă.", "ask": "Ce faci cu robinetul în timp ce te periezi pe dinți?", "options": ["îl închid", "îl deschid mai tare", "îl las să curgă"]},
-    {"pic": "🛁", "teach": "Un duș scurt folosește, de obicei, mai puțină apă decât o cadă plină.", "ask": "Lio s-a jucat în noroi, dar vrea să economisească apa. Ce alege?", "askPic": "🦁", "options": ["un duș scurt", "o cadă plină", "un duș de o oră"]},
+    {"pic": "🚿", "teach": "Un duș scurt folosește, de obicei, mai puțină apă decât o cadă plină.", "ask": "Lio s-a jucat în noroi, dar vrea să economisească apa. Ce alege?", "askPic": "🦁", "options": ["un duș scurt", "o cadă plină", "un duș de o oră"]},
     {"pic": "💧 💧 💧", "teach": "Un robinet care picură mereu poate pierde, într-un an, mii de litri de apă.", "ask": "Robinetul de la școală picură. Ce faci?", "askPic": "💧", "options": ["îi spun unui adult", "nu e treaba mea", "pun muzica mai tare"]},
     {"pic": "🏭 💧", "teach": "În orașe, apa murdară merge prin canalizare la stația de epurare, unde este curățată.", "ask": "Unde este curățată apa murdară înainte să ajungă în râu?", "options": ["la stația de epurare", "în robinet", "la piscină"]},
     {"pic": "🍳", "teach": "Uleiul vărsat în chiuvetă înfundă țevile. După ce se răcește, uleiul folosit se strânge și un adult îl duce la colectare.", "ask": "Uleiul de la cartofii prăjiți s-a răcit. Unde îl punem?", "askPic": "🍟", "options": ["într-o sticlă cu dop", "în chiuvetă", "în toaletă"]}
@@ -364,9 +364,9 @@
    "scene": "padure",
    "facts": [
     {"pic": "🦬", "teach": "Zimbrul, cel mai mare animal de uscat din Europa, dispăruse de la noi. Oamenii l-au adus înapoi.", "ask": "De ce avem din nou zimbri în pădurile noastre?", "askPic": "🦬", "options": ["i-au adus oamenii", "au venit înot", "nu au plecat niciodată"]},
-    {"pic": "🌲", "teach": "Râsul este o felină sălbatică. Are coada scurtă și smocuri de păr în vârful urechilor.", "ask": "După ce recunoști un râs?", "options": ["smocurile de pe urechi", "coama mare", "coada foarte lungă"]},
+    {"pic": "🌲 🐾", "teach": "Râsul este o felină sălbatică. Are coada scurtă și smocuri de păr în vârful urechilor.", "ask": "După ce recunoști un râs?", "options": ["smocurile de pe urechi", "coama mare", "coada foarte lungă"]},
     {"pic": "🏔️", "teach": "Capra neagră trăiește sus, în munți. Copitele ei se țin bine de stânci.", "ask": "Unde ai putea zări o capră neagră, cu binoclul?", "options": ["pe stânci, la munte", "în stuful din Deltă", "în lanul de porumb"]},
-    {"pic": "🐦 🐟", "teach": "Pelicanul cuibărește în Delta Dunării. Sub cioc are o pungă mare de piele.", "ask": "La ce îi folosește pelicanului punga de sub cioc?", "options": ["la prins pești", "la dormit", "la cărat ouă"]},
+    {"pic": "🐟 💧", "teach": "Pelicanul cuibărește în Delta Dunării. Sub cioc are o pungă mare de piele.", "ask": "La ce îi folosește pelicanului punga de sub cioc?", "options": ["la prins pești", "la dormit", "la cărat ouă"]},
     {"pic": "🐢", "teach": "Țestoasa dobrogeană este ocrotită. Trăiește liberă, la uscat, și mănâncă plante.", "ask": "Întâlnești o țestoasă pe un câmp din Dobrogea. Ce faci?", "askPic": "🐢", "options": ["o las în pace", "o iau acasă", "îi dau drumul în mare"]},
     {"pic": "📖 🐾", "teach": "Unele animale au rămas puține. Legea nu ne lasă să le vânăm sau să le prindem.", "ask": "Ce înseamnă că un animal este ocrotit?", "options": ["legea îl apără", "e foarte bătrân", "trăiește la zoo"]}
    ],

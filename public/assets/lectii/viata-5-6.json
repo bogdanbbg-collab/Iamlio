@@ -10,15 +10,15 @@
    "scene": "pajiste",
    "facts": [
     {"pic": "😄", "teach": "Bucuria ne face să zâmbim, să râdem și uneori chiar să țopăim.", "ask": "Mia dansează prin casă, pentru că vine bunica! Ce simte?", "options": ["bucurie", "frică", "furie"], "askPic": "@mia"},
-    {"pic": "😢", "teach": "Tristețea vine când ne e dor sau când pierdem ceva drag. Lacrimile au voie să curgă.", "ask": "Lui Pufi îi e dor de un prieten plecat departe. Ce simte?", "options": ["tristețe", "bucurie", "mirare"], "askPic": "@pufi"},
-    {"pic": "🙈", "teach": "Frica ne spune să fim atenți. Inima bate mai repede și ne vine să ne ascundem.", "ask": "Lio aude un zgomot în întuneric și se bagă sub pătură. Ce simte?", "options": ["frică", "bucurie", "furie"], "askPic": "🌙 🛏️"},
+    {"pic": "😢", "teach": "Tristețea vine când ne e dor sau când pierdem ceva drag. Lacrimile au voie să curgă.", "ask": "Lui Pufi îi e dor de un prieten plecat departe. Ce simte?", "options": ["tristețe", "bucurie", "mirare"], "askPic": "@pufi 🧳"},
+    {"pic": "😨", "teach": "Frica ne spune să fim atenți. Inima bate mai repede și ne vine să ne ascundem.", "ask": "Lio aude un zgomot în întuneric și se bagă sub pătură. Ce simte?", "options": ["frică", "bucurie", "furie"], "askPic": "🌙 🛏️"},
     {"pic": "😠", "teach": "Furia ne încinge ca o sobă: ne încruntăm și strângem pumnii.", "ask": "Cineva i-a stricat lui Lio castelul dinadins. Cum arată fața lui?", "options": ["😠 furioasă", "😄 bucuroasă", "😴 adormită"], "askPic": "🏰"},
     {"pic": "😮", "teach": "Când ne mirăm, facem ochii mari și gura rotundă.", "ask": "Din pălăria magicianului iese un iepure! Ce simte Hopi?", "options": ["mirare", "furie", "tristețe"], "askPic": "🎩 🐰"},
-    {"pic": "😄 😢 🙈 😠 😮", "teach": "Nicio emoție nu e rea. Fiecare vine să ne spună ceva.", "ask": "Care emoții au voie să vină la noi?", "options": ["toate", "doar bucuria", "niciuna"]}
+    {"pic": "😄 😢 😨 😠 😮", "teach": "Nicio emoție nu e rea. Fiecare vine să ne spună ceva.", "ask": "Care emoții au voie să vină la noi?", "options": ["toate", "doar bucuria", "niciuna"]}
    ],
    "order": {
     "ask": "Emoțiile se schimbă! Ce i s-a întâmplat lui Lio? Începe cu zgomotul.",
-    "items": ["🔊 un zgomot", "🙈 frică", "🐱 era pisica!", "😄 bucurie"]
+    "items": ["🔊 un zgomot", "😨 frică", "🐱 era pisica!", "😄 bucurie"]
    }
   },
   {
@@ -51,11 +51,11 @@
    "icon": "🤗",
    "scene": "gradina",
    "facts": [
-    {"pic": "💬 😢", "teach": "Când un prieten e trist, îl întrebăm întâi ce s-a întâmplat.", "ask": "Hopi stă deoparte și oftează. Ce îi spui?", "options": ["ce ai pățit, Hopi?", "nu mai ofta!", "ești plictisitoare"], "askPic": "@hopi"},
-    {"pic": "👂", "teach": "Să asculți e un ajutor mare, chiar dacă nu ai o soluție.", "ask": "Mia îți povestește de ce e tristă. Ce faci?", "options": ["👂 o asculți", "🏃 pleci la joacă", "🎤 cânți peste ea"], "askPic": "@mia"},
+    {"pic": "💬 😢", "teach": "Când un prieten e trist, îl întrebăm întâi ce s-a întâmplat.", "ask": "Hopi stă deoparte și oftează. Ce îi spui?", "options": ["ce ai pățit, Hopi?", "nu mai ofta!", "ești plictisitoare"], "askPic": "@hopi 😢"},
+    {"pic": "👂", "teach": "Să asculți e un ajutor mare, chiar dacă nu ai o soluție.", "ask": "Mia îți povestește de ce e tristă. Ce faci?", "options": ["👂 o asculți", "🏃 pleci la joacă", "🎤 cânți peste ea"], "askPic": "@mia 😢"},
     {"pic": "🤗", "teach": "Nu toți vor o îmbrățișare. De aceea întrebăm înainte.", "ask": "Un prieten trist nu vrea să fie îmbrățișat. Ce faci?", "options": ["stai lângă el", "îl strângi tare", "te superi pe el"], "askPic": "😢"},
-    {"pic": "😢 💜", "teach": "Nu îi cerem nimănui să nu mai plângă. Îi arătăm că suntem alături.", "ask": "Care vorbă îl alină pe Pufi când plânge?", "options": ["sunt lângă tine", "nu ai de ce să plângi", "plâng doar bebelușii"], "askPic": "@pufi"},
-    {"pic": "🎨 🤝", "teach": "Putem ajuta și cu fapte: căutăm, reparăm sau împărțim ceva.", "ask": "Miei i s-a rupt desenul și e tristă. Cum o ajuți?", "options": ["îl lipiți împreună", "îi spui că era urât", "te faci că nu vezi"], "askPic": "@mia 🎨"},
+    {"pic": "😢 💜", "teach": "Nu îi cerem nimănui să nu mai plângă. Îi arătăm că suntem alături.", "ask": "Care vorbă îl alină pe Pufi când plânge?", "options": ["sunt lângă tine", "nu ai de ce să plângi", "plâng doar bebelușii"], "askPic": "@pufi 😢"},
+    {"pic": "🎨 🤝", "teach": "Putem ajuta și cu fapte: căutăm, reparăm sau împărțim ceva.", "ask": "Miei i s-a rupt desenul și e tristă. Cum o ajuți?", "options": ["îl lipiți împreună", "îi spui că era urât", "te faci că nu vezi"], "askPic": "@mia 😢 🎨"},
     {"pic": "👩 👨", "teach": "Uneori un prieten are nevoie de ajutorul unui om mare. Îl chemăm repede.", "ask": "Un prieten plânge, pentru că îl doare burta. Pe cine chemi?", "options": ["un adult", "alt copil", "pe nimeni"], "askPic": "😢"}
    ],
    "order": {
@@ -77,11 +77,11 @@
     {"pic": "🦠 🔎", "teach": "Microbii sunt atât de mici, că nu îi vedem. Unii ne pot îmbolnăvi.", "ask": "Mâinile par curate. De ce le spălăm înainte de masă?", "options": ["microbii nu se văd", "ca să se încălzească", "ca să crească mai mari"], "askPic": "🖐️ 🍽️"},
     {"pic": "🧻 ⚽ 🍴", "teach": "Ne spălăm pe mâini după toaletă, după joacă și înainte de mâncare.", "ask": "Lio a mângâiat un cățel și vrea un covrig. Ce face întâi?", "options": ["se spală pe mâini", "mănâncă covrigul", "mai mângâie cățelul"], "askPic": "🐶 🥨"},
     {"pic": "💨 💪", "teach": "Când strănutăm fără șervețel, ducem cotul la nas și la gură. Așa palmele rămân curate.", "ask": "Lui Lio îi vine să strănute și nu are șervețel. Unde strănută?", "options": ["în cot", "în palme", "spre Mia"], "askPic": "🦁 💨"},
-    {"pic": "🫗 🧻", "teach": "La final clătim toată spuma și ne ștergem bine cu ceva curat.", "ask": "Lio și-a clătit mâinile, dar picură pe podea. Ce urmează?", "options": ["ia un prosop curat", "pune iar săpun", "se șterge pe tricou"], "askPic": "🖐️ 💧"}
+    {"pic": "🫗 @prosop", "teach": "La final clătim toată spuma și ne ștergem bine cu ceva curat.", "ask": "Lio și-a clătit mâinile, dar picură pe podea. Ce urmează?", "options": ["ia un prosop curat", "pune iar săpun", "se șterge pe tricou"], "askPic": "🖐️ 💧"}
    ],
    "order": {
-    "ask": "Lio vine de la joacă. Pune pașii în ordine, până la mâini uscate.",
-    "items": ["⚽ vine de la joacă", "💧 udă mâinile", "🧼 ia săpun", "👏 freacă bine", "🫗 clătește", "🧻 se șterge"]
+    "ask": "Cum se spală Lio pe mâini? Pune pașii în ordine, până la mâini uscate.",
+    "items": ["💧 udă mâinile", "🧼 ia săpun", "👏 freacă bine", "🫗 clătește", "@prosop se șterge"]
    }
   },
   {
@@ -94,7 +94,7 @@
    "scene": "toamna",
    "facts": [
     {"pic": "🏠 ❤️", "teach": "Regulile casei au un rost: să fim în siguranță și să ne simțim bine împreună.", "ask": "De ce avem reguli în casă?", "options": ["ca să ne fie bine", "ca să nu ne jucăm", "ca să se supere cineva"], "askPic": "👪"},
-    {"pic": "🏠 🏃", "teach": "În casă mergem la pas, ca să nu ne lovim de mobilă.", "ask": "Podeaua tocmai a fost spălată. De ce mergem încet?", "options": ["ca să nu alunecăm", "ca să o udăm iar", "ca să ajungem ultimii"], "askPic": "🧽 💧"},
+    {"pic": "🏠 🚶", "teach": "În casă mergem la pas, ca să nu ne lovim de mobilă.", "ask": "Podeaua tocmai a fost spălată. De ce mergem încet?", "options": ["ca să nu alunecăm", "ca să o udăm iar", "ca să ajungem ultimii"], "askPic": "🧽 💧"},
     {"pic": "💡", "teach": "Când ieșim ultimii din cameră, stingem lumina, ca să nu o risipim.", "ask": "Nu mai e nimeni în baie, dar becul arde. Ce faci?", "options": ["stingi lumina", "o lași așa", "mai aprinzi una"], "askPic": "🛁 💡"},
     {"pic": "🚪 ✋", "teach": "Batem la ușa închisă, fiindcă oricine vrea uneori să stea singur.", "ask": "Bunicul e în cameră, cu ușa închisă. Ce faci întâi?", "options": ["bați la ușă", "intri repede", "strigi de pe hol"], "askPic": "🚪"},
     {"pic": "🔊 🚪", "teach": "Când sună cineva la ușă, răspunde un adult. Noi îl chemăm.", "ask": "Se aude soneria! Ce face Lio?", "options": ["cheamă un adult", "deschide el", "întreabă, apoi deschide"], "askPic": "🚪 🔊"},

@@ -107,6 +107,7 @@ body.is-playing { overflow: hidden; }
 .game-ask { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 6px 0; }
 .game-lio { flex: 0 0 auto; width: clamp(92px, 17vh, 170px); aspect-ratio: 27 / 30; padding: 0; border: 0; background: none; cursor: pointer; }
 .ask {
+  font-kerning: none; /* altfel, spațiul de după „…” aproape dispare */
   max-width: 480px;
   margin: 0;
   padding: 12px 18px;
@@ -321,6 +322,7 @@ body.is-playing { overflow: hidden; }
 .lesson-picture.is-groups { display: flex; justify-content: center; gap: .3em; font-size: clamp(1rem, min(90vw / var(--em, 8), 12vh), 7rem); }
 .group { display: grid; grid-template-columns: repeat(var(--columns), 1.2em); place-items: center; place-content: center; padding: .15em .2em; border: 4px solid #BFD9A0; border-radius: .35em; background: #fff; }
 /* ce s-a luat din grămadă, la scădere: șters și tăiat cu roșu */
+.is-small { font-size: .5em; }
 .is-away { position: relative; display: inline-block; }
 .is-away .ico { opacity: .6; animation: none !important; }
 .is-away::after { content: ""; position: absolute; inset: 20% 10% 14%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M7 7l26 26M33 7L7 33' stroke='%23D3372C' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
@@ -328,7 +330,7 @@ body.is-playing { overflow: hidden; }
 .joaca .go { min-height: clamp(60px, 9vh, 84px); padding: 0 1.5em; font-size: clamp(1.35rem, 2.8vh, 1.9rem); color: #fff; }
 .word { padding: 0 30px; border: 0; border-radius: 22px; background: #fff; font-size: clamp(2.2rem, min(11vw, 11vh), 4.4rem); font-weight: 800; line-height: 1.6; cursor: pointer; box-shadow: 0 5px 0 rgba(43, 45, 66, .14); }
 .word { max-width: 100%; padding-block: .17em; line-height: 1.26; text-wrap: balance; } /* o expresie lungă trece pe rândul următor */
-.word::after { content: "\a0🔊"; font-size: .45em; line-height: 1; }
+.word::after { content: ""; display: inline-block; width: .5em; height: .5em; margin-left: .16em; vertical-align: -.02em; background: url("../img/iconite/1f50a.webp") center / contain no-repeat; }
 
 /* --lat: cât de lat e cartonașul; imaginea și textul din el cresc odată cu el */
 .answers { --lat: min(29vw, 27vh, 280px); }
@@ -342,6 +344,7 @@ body.is-playing { overflow: hidden; }
 .opt-text { font-size: clamp(1rem, min(4.2vw, 3.6vh), 1.5rem); font-weight: 700; line-height: 1.15; text-align: center; }
 .answers { gap: clamp(8px, 2.4vw, 24px); }
 .joaca .answers .choice { width: var(--lat); min-width: 88px; padding: 4px; border-radius: 24px; }
+.piece-big .flag { margin-bottom: 8px; }
 .answers .flag { margin-bottom: 8px; font-size: calc(var(--lat) * .46); }
 .answers-short .opt-text { font-size: clamp(2rem, min(10vw, 9vh), 4rem); font-weight: 800; }
 .answers-long { flex-direction: column; align-items: center; }
@@ -352,6 +355,7 @@ body.is-playing { overflow: hidden; }
   .answers-pictures { --lat: min(43vw, 26vh, 300px); }
   /* sub o imagine, trei variante încap pe un singur rând; pe două rânduri, ultima ar ieși din ecran pe telefoanele mici */
   .lesson-picture + .answers-pictures:has(.choice:nth-child(3):last-child) { --lat: min(29vw, 25vh, 250px); flex-wrap: nowrap; }
+  .lesson-picture + .answers-pictures:has(.choice:nth-child(3):last-child) .opt-text { font-size: clamp(.86rem, min(4.3vw, 3.6vh), 1.5rem); } /* „castravetele” */
   .answers-short { --lat: min(29vw, 25vh, 220px); }
 }
 
@@ -366,7 +370,12 @@ body.is-playing { overflow: hidden; }
 .bin-name { font-size: clamp(1.1rem, 4.6vw, 1.6rem); font-weight: 800; line-height: 1.1; }
 .bin-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; font-size: clamp(1.2rem, min(5.6vw, 4.6vh), 2.2rem); font-weight: 700; line-height: 1.2; }
 .order-done, .order-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 760px; }
+@media (orientation: portrait) and (max-width: 480px) {
+  .order-done { margin-top: 10px; } /* loc pentru difuzorul balonului */
+  .order-done:has(.order-slot:nth-child(6):last-child) { display: grid; grid-template-columns: repeat(3, auto); } /* 3 + 3, nu 5 + 1 */
+}
 .order-slot, .order-item { display: grid; place-items: center; min-width: clamp(50px, min(15vw, 11.8vh), 110px); min-height: clamp(48px, 11.8vh, 110px); padding: 4px 12px; border-radius: 18px; }
+.order-item:has(.opt-text:only-child) { min-height: clamp(48px, 9.6vh, 96px); } /* propoziții, una sub alta */
 .order-slot { border: 3px dashed #8B86A6; background: rgba(255, 255, 255, .5); font-size: 1.3rem; font-weight: 700; }
 .order-slot.is-full { border: 3px solid var(--teal); background: #fff; }
 .order-item { border: 0; background: #fff; cursor: pointer; box-shadow: 0 5px 0 rgba(43, 45, 66, .14); }

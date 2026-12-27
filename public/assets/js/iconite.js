@@ -35,7 +35,8 @@ window.Iconite = (function () {
     "1fab0 1fab1 1fab2 1fab3 1fab4 1fab5 1fab6 1fab7 1fab8 1fab9 1faba 1fabb 1fabc 1fabd 1fabf 1fad0 1fad1 1fad2 " +
     "1fad3 1fad4 1fad5 1fad6 1fad7 1fad8 1fad9 1fada 1fadb 23f0 23f3 2600 2601 2602 2615 2665 2696 26aa 26bd " +
     "26c4 26f8 2708 2709 270b 270c 270d 270f 2716 2744 2764 2795 27a1 2b50 1f9b4 1f9e0 1fac1 " +
-    "1f535 1f7e0 1f7e1 1f7e3 1f7e4 1f7e5 1f7e6 1f7e7 1f7e8 1f7e9 1f7ea 26ab 2b1b 2b1c").split(" ");
+    "1f535 1f7e0 1f7e1 1f7e3 1f7e4 1f7e5 1f7e6 1f7e7 1f7e8 1f7e9 1f7ea 26ab 2b1b 2b1c " +
+    "1fa90 1f526 270a 1f6bf 1f971 1f628 1f9b7 1f4d5 26fa 1f43b-200d-2744 1f97e 1f6b6 1f630 1f9ca").split(" ");
   var EMOJI = /[\u{1F000}-\u{1FAFF}\u2190-\u2BFF\u3030](?:\uFE0F|\u200D[\u{1F000}-\u{1FAFF}\u2190-\u2BFF]\uFE0F?|[\u{1F3FB}-\u{1F3FF}])*/gu;
   var have = {};
   CODES.forEach(function (c) { have[c] = true; });

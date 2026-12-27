@@ -102,7 +102,7 @@
    ],
    "order": {
     "ask": "Cum apare un fluture? Pune totul în ordine, începând cu oul.",
-    "items": ["🥚 ou", "🐛 omidă", "@crisalida crisalidă", "🦋 fluture"]
+    "items": ["@ouafluture ou", "🐛 omidă", "@crisalida crisalidă", "🦋 fluture"]
    }
   },
   {
@@ -136,7 +136,7 @@
    "scene": "iarna",
    "facts": [
     {"pic": "🦔 🍂", "teach": "Ariciul își face un culcuș de frunze și doarme acolo toată iarna.", "ask": "Ninge! Unde este ariciul?", "askPic": "❄️", "options": ["în culcușul de frunze", "pe derdeluș", "în țări calde"]},
-    {"pic": "🪽 ☀️", "teach": "Barza pleacă toamna în Africa. La noi, iarna, nu mai găsește hrană.", "ask": "De ce pleacă barza de la noi toamna?", "options": ["nu mai are ce mânca", "vrea să vadă marea", "îi e somn"]},
+    {"pic": "🍂 ➡️ 🌍", "teach": "Barza pleacă toamna în Africa. La noi, iarna, nu mai găsește hrană.", "ask": "De ce pleacă barza de la noi toamna?", "options": ["nu mai are ce mânca", "vrea să vadă marea", "îi e somn"]},
     {"pic": "🐹", "teach": "Hârciogul cară boabe în obraji, până în cămara lui de sub pământ.", "ask": "Hârciogul are obrajii umflați. Ce are în ei?", "askPic": "🐹", "options": ["boabe pentru iarnă", "apă de băut", "pufuri de blană"]},
     {"pic": "🦊 ❄️", "teach": "Vulpea nu doarme toată iarna. Îi crește o blană mai deasă.", "ask": "Ce îi ține de cald vulpii iarna?", "askPic": "🦊", "options": ["blana deasă", "un somn lung", "penele"]},
     {"pic": "🐸", "teach": "Iarna, broasca stă nemișcată, ascunsă în mâl sau sub frunze.", "ask": "De ce nu auzim broaște când ninge?", "options": ["stau ascunse", "sunt în Africa", "cântă în șoaptă"]},
@@ -156,7 +156,7 @@
    "icon": "🦋",
    "scene": "gradina",
    "facts": [
-    {"pic": "🥚 🍃", "teach": "Fluturele își pune ouăle micuțe chiar pe frunzele care îi plac omizii.", "ask": "De ce pune fluturele ouăle pe o frunză bună?", "options": ["să aibă omida mâncare", "să le vadă păsările", "să le ude ploaia"]},
+    {"pic": "@ouafluture", "teach": "Fluturele își pune ouăle micuțe chiar pe frunzele care îi plac omizii.", "ask": "De ce pune fluturele ouăle pe o frunză bună?", "options": ["să aibă omida mâncare", "să le vadă păsările", "să le ude ploaia"]},
     {"pic": "🐛", "teach": "Omida crește repede. Când pielea îi rămâne mică, o schimbă cu una nouă.", "ask": "Ce face omida când nu mai încape în pielea ei?", "askPic": "🐛", "options": ["o schimbă", "o coase", "nu mai crește"]},
     {"pic": "@crisalida", "teach": "Crisalida pare că doarme, dar înăuntru omida se transformă.", "ask": "Crisalida stă nemișcată. Ce se petrece înăuntru?", "askPic": "@crisalida", "options": ["se face un fluture", "se face miere", "nu se petrece nimic"]},
     {"pic": "🦋", "teach": "Când iese din crisalidă, fluturele are aripile ude și șifonate.", "ask": "De ce nu zboară fluturele imediat ce iese?", "options": ["are aripile ude", "îi e foame", "nu are aripi"]},
@@ -174,19 +174,19 @@
    "subject": "biologie",
    "unit": "cresc-sanatos",
    "title": "Dinții mei",
-   "icon": "😀",
+   "icon": "🦷",
    "scene": "apus",
    "facts": [
-    {"pic": "😀", "teach": "Pe la șase ani, dinții de lapte încep să cadă. Le iau locul dinții mari.", "ask": "De ce cade un dinte de lapte?", "options": ["vine unul nou", "am râs prea tare", "s-a supărat"]},
+    {"pic": "🦷", "teach": "Pe la șase ani, dinții de lapte încep să cadă. Le iau locul dinții mari.", "ask": "De ce cade un dinte de lapte?", "options": ["vine unul nou", "am râs prea tare", "s-a supărat"]},
     {"pic": "🍎", "teach": "Dinții din față taie. Măselele, din spate, mestecă și zdrobesc.", "ask": "Cu ce zdrobim morcovul tare, după ce am mușcat din el?", "askPic": "🥕", "options": ["cu măselele", "cu limba", "cu buzele"]},
     {"pic": "☀️ 🌙", "teach": "Ne spălăm pe dinți de două ori pe zi: dimineața și seara.", "ask": "Lio s-a spălat pe dinți dimineața. Când se mai spală?", "askPic": "☀️ 🦁", "options": ["seara", "abia mâine", "abia duminică"]},
     {"pic": "🍬", "teach": "Microbii din gură se hrănesc cu zahăr și fac un acid care strică dinții.", "ask": "Ce le place microbilor din gură?", "options": ["🍬 bomboanele", "💧 apa", "🧀 brânza"]},
-    {"pic": "😄", "teach": "Dinții au o haină tare, numită smalț. E mai tare chiar decât osul!", "ask": "Ce este cel mai tare în corpul nostru?", "options": ["smalțul dinților", "unghia", "osul"]},
-    {"pic": "🔍 😀", "teach": "Dentistul se uită la dinți și are grijă să fie sănătoși.", "ask": "La cine mergem ca să ne vadă dinții?", "options": ["la dentist", "la frizer", "la bucătar"]}
+    {"pic": "🦷", "teach": "Dinții au o haină tare, numită smalț. E mai tare chiar decât osul!", "ask": "Ce este cel mai tare în corpul nostru?", "options": ["smalțul dinților", "unghia", "osul"]},
+    {"pic": "🔍 🦷", "teach": "Dentistul se uită la dinți și are grijă să fie sănătoși.", "ask": "La cine mergem ca să ne vadă dinții?", "options": ["la dentist", "la frizer", "la bucătar"]}
    ],
    "sort": {
     "ask": "Ce le face bine dinților și ce păstrăm doar pentru câteodată?",
-    "groups": [{"name": "😀 Le face bine", "items": ["💧 apă", "🥛 lapte", "🥕 morcov"]}, {"name": "🎂 Doar câteodată", "items": ["🍭 acadea", "🥤 suc dulce", "🍫 ciocolată"]}]
+    "groups": [{"name": "🦷 Le face bine", "items": ["💧 apă", "🥛 lapte", "🥕 morcov"]}, {"name": "🎂 Doar câteodată", "items": ["🍭 acadea", "🥤 suc dulce", "🍫 ciocolată"]}]
    }
   },
   {
@@ -203,7 +203,7 @@
     {"pic": "👶 👨", "teach": "Copiii au nevoie de mai mult somn decât oamenii mari.", "ask": "Cine trebuie să se culce mai devreme?", "askPic": "🌙", "options": ["👧 copilul", "👨 tata", "👵 bunica"]},
     {"pic": "🎮 🌙", "teach": "Lumina ecranului îi spune creierului că este încă zi.", "ask": "Vrem să ne vină somnul. Ce facem cu ecranul?", "options": ["îl stingem", "îl facem mai luminos", "îl luăm în pat"]},
     {"pic": "💭", "teach": "Visele sunt povești făcute de creier. Unele sunt tare caraghioase!", "ask": "Ai visat un elefant pe role. Cine a făcut povestea?", "askPic": "🐘 🛼", "options": ["creierul", "perna", "luna"]},
-    {"pic": "😮", "teach": "Când căscăm și ne frecăm la ochi, corpul ne spune că este obosit.", "ask": "Lio tot cască. Ce îi trebuie?", "askPic": "🦁 😮", "options": ["somn", "încă un joc", "o înghețată"]}
+    {"pic": "🥱", "teach": "Când căscăm și ne frecăm la ochi, corpul ne spune că este obosit.", "ask": "Lio tot cască. Ce îi trebuie?", "askPic": "🦁 🥱", "options": ["somn", "încă un joc", "o înghețată"]}
    ],
    "sort": {
     "ask": "E seară. Ce ne ajută să adormim și ce ne ține treji?",
@@ -216,10 +216,10 @@
    "subject": "biologie",
    "unit": "cresc-sanatos",
    "title": "De unde am putere?",
-   "icon": "🥣",
+   "icon": "🍲",
    "scene": "pajiste",
    "facts": [
-    {"pic": "🚗 🥣", "teach": "Mașina merge cu benzină. Corpul nostru merge cu mâncare!", "ask": "De unde ia corpul putere să alerge?", "options": ["🥣 din mâncare", "👟 din pantofi", "🎵 din muzică"]},
+    {"pic": "🚗 🍲", "teach": "Mașina merge cu benzină. Corpul nostru merge cu mâncare!", "ask": "De unde ia corpul putere să alerge?", "options": ["🍲 din mâncare", "👟 din pantofi", "🎵 din muzică"]},
     {"pic": "🍞 🍝 🍚", "teach": "Pâinea, pastele și orezul ne dau energie pentru joacă.", "ask": "Urmează o drumeție lungă. Ce ne dă energie?", "options": ["🍝 pastele", "💧 apa", "🍵 ceaiul simplu"]},
     {"pic": "🥚 🐟 🫘", "teach": "Oul, peștele și fasolea ajută mușchii să crească.", "ask": "Ce mâncăm ca să ne crească mușchii?", "askPic": "💪", "options": ["🥚 ou", "🍬 bomboane", "🍭 acadele"]},
     {"pic": "🥛 🧀", "teach": "Laptele și brânza ajută oasele să fie tari.", "ask": "Ce se bucură cel mai mult când bem lapte?", "askPic": "🥛", "options": ["oasele", "părul", "urechile"]},
@@ -249,7 +249,7 @@
    ],
    "sort": {
     "ask": "Cine are oase și cine nu are niciun os?",
-    "groups": [{"name": "🦴 Are oase", "items": ["🐟 pește", "🐦 pasăre", "🐸 broască"]}, {"name": "☁️ Fără oase", "items": ["🐙 caracatiță", "🪱 râmă", "🪼 meduză"]}]
+    "groups": [{"name": "Are oase", "items": ["🐟 pește", "🐦 pasăre", "🐸 broască"]}, {"name": "Fără oase", "items": ["🐙 caracatiță", "🪱 râmă", "🪼 meduză"]}]
    }
   },
   {
@@ -305,7 +305,7 @@
     {"pic": "🌇", "teach": "La prânz, soarele e sus și umbra e scurtă. Spre seară, umbra se lungește.", "ask": "Când e umbra ta uriașă?", "askPic": "🌇", "options": ["spre seară", "la prânz", "când plouă"]},
     {"pic": "👕", "teach": "Umbra nu ține minte culorile. Este doar un loc cu mai puțină lumină.", "ask": "Porți un tricou roșu. Cum este umbra ta?", "options": ["închisă la culoare", "roșie", "cu dungi"]},
     {"pic": "📖", "teach": "Lumina nu trece printr-o carte, dar trece printr-un geam curat.", "ask": "Ce face umbra cea mai întunecată?", "options": ["o carte", "un geam curat", "aerul"]},
-    {"pic": "✋ 💡", "teach": "Cu cât mâna e mai aproape de lanternă, cu atât umbra de pe perete e mai mare.", "ask": "Ai făcut din mână un iepuraș de umbră. Cum îl faci mai mare?", "askPic": "🐰", "options": ["apropii mâna de lanternă", "stingi lanterna", "vorbești mai tare"]}
+    {"pic": "✋ 🔦", "teach": "Cu cât mâna e mai aproape de lanternă, cu atât umbra de pe perete e mai mare.", "ask": "Ai făcut din mână un iepuraș de umbră. Cum îl faci mai mare?", "askPic": "🐰", "options": ["apropii mâna de lanternă", "stingi lanterna", "vorbești mai tare"]}
    ],
    "sort": {
     "ask": "Cine face lumină și cine face umbră?",

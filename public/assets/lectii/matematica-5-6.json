@@ -13,7 +13,7 @@
     {"pic": "🦋🦋🦋 | 🦋🦋🦋🦋🦋", "teach": "Nu contează de unde începi. Dacă nu sari peste niciunul, tot opt fluturi găsești!", "ask": "Câte frunze a strâns Lio?", "options": ["9", "8", "10"], "askPic": "🍁🍁🍁🍁🍁🍁 | 🍁🍁🍁"},
     {"pic": "🐝🐝🐝🐝🐝 | 🐝🐝🐝🐝🐝", "teach": "Zece albine! Ultimul număr spus îți arată câte sunt cu toatele.", "ask": "Lio numără scoici: unu, doi, trei, patru, cinci, șase. Câte scoici sunt?", "options": ["6", "1", "5"]},
     {"pic": "🪹 0", "teach": "Un cuib gol are zero ouă. Zero înseamnă niciunul.", "ask": "Câți elefanți ai în buzunar?", "options": ["0", "1", "10"]},
-    {"pic": "🌷🌷🌷 | 🌷🌷🌷", "teach": "Șase lalele, puse mai rar sau mai des, sunt tot șase.", "ask": "Lio strânge cele opt nuci mai aproape una de alta. Câte nuci sunt acum?", "options": ["8", "7", "9"]},
+    {"pic": "🌷🌷🌷 | 🌷🌷🌷", "teach": "Șase lalele, puse în două grupuri, sunt tot șase.", "ask": "Lio strânge cele opt nuci mai aproape una de alta. Câte nuci sunt acum?", "options": ["8", "7", "9"]},
     {"pic": "🦆🦆🦆🦆 | 🐸🐸🐸", "teach": "Patru rățuște și trei broscuțe, numărate împreună, fac șapte animale.", "ask": "Câte animale sunt cu totul?", "options": ["8", "5", "3"], "askPic": "🐰🐰🐰🐰🐰 | 🦊🦊🦊"}
    ],
    "order": {"ask": "Lio numără de la cinci la zece. Pune numerele în ordine.", "items": ["5", "6", "7", "8", "9", "10"]}
@@ -213,7 +213,7 @@
     {"pic": "🐤🐤🐤 + 🐤🐤", "teach": "Când mai vine cineva, adunăm. Erau trei pui și au venit doi: sunt cinci.", "ask": "Lio are patru timbre și primește încă trei. Ce facem?", "options": ["adunăm", "scădem"]},
     {"pic": "🦉🦉🦉~🦉~🦉", "teach": "Când pleacă cineva, scădem. Erau cinci bufnițe, două au zburat, au rămas trei.", "ask": "În autobuz sunt nouă oameni. Coboară patru. Câți rămân?", "options": ["5", "13", "6"]},
     {"pic": "🚗🚗 + 🚕🚕🚕🚕", "teach": "Câte sunt cu totul? Le punem la un loc: două mașini și patru taxiuri fac șase.", "ask": "În vază sunt două lalele și cinci margarete. Câte flori sunt?", "options": ["7", "3", "6"], "askPic": "🌷🌷 + 🌼🌼🌼🌼🌼"},
-    {"pic": "🐶🦴 | 🐶🦴 | 🐶🦴 | 🐶", "teach": "Patru căței, trei oase. Cățeii sunt cu unu mai mulți: unul a rămas fără os.", "ask": "Lio are șase baloane, ursul are patru. Cu câte are Lio mai mult?", "options": ["2", "10", "4"]},
+    {"pic": "🐶🦴 | 🐶🦴 | 🐶🦴 | 🐶", "teach": "Patru căței, trei oase. Cățeii sunt cu unu mai mulți: unul a rămas fără os.", "ask": "Lio are șase baloane, ursul are patru. Cu câte are Lio mai multe?", "options": ["2", "10", "4"]},
     {"pic": "📖", "teach": "Ascultă povestea până la capăt: unele numere nu ne trebuie.", "ask": "Un cățel de cinci ani are două mingi și mai primește una. Câte mingi are?", "options": ["3", "8", "6"]},
     {"pic": "3 + 1 = 4", "teach": "Erau trei și acum sunt patru? Înseamnă că a mai venit unul!", "ask": "Lio avea două nuci. A mai găsit câteva și acum are șase. Câte a găsit?", "options": ["4", "8", "6"], "askPic": "2 + … = 6"}
    ],
@@ -313,7 +313,7 @@
     {"pic": "🚪", "teach": "Ușa e un dreptunghi: are patru colțuri, două laturi lungi și două scurte.", "ask": "Ce are formă de dreptunghi?", "options": ["✉️ plic", "🍪 biscuit", "🍕 felie de pizza"]},
     {"pic": "🔺", "teach": "Triunghiul are trei laturi și trei colțuri. Nici mai multe, nici mai puține!", "ask": "Câte bețișoare îți trebuie, ca să faci un triunghi?", "options": ["3", "4", "6"]},
     {"pic": "🟠", "teach": "Cercul nu are colțuri și nici laturi drepte. De asta se rostogolește!", "ask": "Ce formă are o roată?", "options": ["cerc", "pătrat", "triunghi"]},
-    {"pic": "🟪🟪", "teach": "Din forme mici faci forme noi: două pătrate lipite fac un dreptunghi.", "ask": "Tai un pătrat dintr-un colț până în colțul opus. Ce obții?", "options": ["două triunghiuri", "două pătrate", "două cercuri"]},
+    {"pic": "@patratelipite", "teach": "Din forme mici faci forme noi: două pătrate lipite fac un dreptunghi.", "ask": "Tai un pătrat dintr-un colț până în colțul opus. Ce obții?", "options": ["două triunghiuri", "două pătrate", "două cercuri"]},
     {"pic": "🔷", "teach": "Și așa, sprijinit într-un colț, pătratul tot pătrat este. Doar s-a întors!", "ask": "Întorci un triunghi cu vârful în jos. Ce este acum?", "options": ["tot triunghi", "pătrat", "cerc"]}
    ],
    "sort": {
@@ -331,7 +331,7 @@
    "scene": "iarna",
    "facts": [
     {"pic": "🎲", "teach": "Zarul este un cub. Are șase fețe, toate pătrate.", "ask": "Lipești câte un abțibild pe fiecare față a unui cub. Câte îți trebuie?", "options": ["6", "4", "8"]},
-    {"pic": "📚", "teach": "O carte închisă e un cuboid: are șase fețe, ca un cub, dar nu toate sunt pătrate.", "ask": "Ce seamănă cu un cuboid?", "options": ["🧳 valiză", "🏀 minge", "🍩 gogoașă"]},
+    {"pic": "📕", "teach": "O carte închisă e un cuboid: are șase fețe, ca un cub, dar nu toate sunt pătrate.", "ask": "Ce seamănă cu un cuboid?", "options": ["🧳 valiză", "🏀 minge", "🍩 gogoașă"]},
     {"pic": "⚽", "teach": "Mingea este o sferă: e rotundă din toate părțile.", "ask": "Ce seamănă cu o sferă?", "options": ["🍊 portocală", "📦 cutie", "🍕 felie de pizza"]},
     {"pic": "🏀", "teach": "Sfera se rostogolește în orice parte. Cubul stă cuminte pe loc.", "ask": "Ce pui jos, ca să nu se dărâme turnul?", "options": ["un cub", "o sferă"]},
     {"pic": "🟦 🎲", "teach": "Pătratul e desenat pe foaie. Cubul are pătrate pe toate părțile și îl ții în mână.", "ask": "Apeși un cub în plastilină. Ce formă rămâne?", "options": ["pătrat", "cerc", "triunghi"]},
@@ -351,9 +351,9 @@
    "icon": "👟",
    "scene": "pajiste",
    "facts": [
-    {"pic": "👟👟👟👟👟", "teach": "Lio pune talpă lângă talpă și numără. Covorul are cinci tălpi!", "ask": "Câte tălpi sunt de la Lio până la copac?", "options": ["6", "5", "7"], "askPic": "🦁👟👟👟👟👟👟🌳"},
+    {"pic": "👟👟👟👟👟", "teach": "Lio pune talpă lângă talpă și numără. Covorul are cinci tălpi!", "ask": "Câte tălpi sunt de la Lio până la copac?", "options": ["4", "3", "5"], "askPic": "🦁👟👟👟👟🌳"},
     {"pic": "🖐️🖐️🖐️", "teach": "Măsori și cu palma: pui palmele una lângă alta, fără goluri. Aici sunt trei.", "ask": "O panglică roșie are șase palme și una albastră are nouă. Care e mai lungă?", "options": ["cea albastră", "cea roșie"]},
-    {"pic": "🐘 | 🐁", "teach": "Pașii mari sunt puțini. Pașii mici sunt mulți!", "ask": "Cine face cei mai mulți pași până la ușă?", "options": ["🐜 furnica", "🐶 cățelul", "🐴 calul"]},
+    {"pic": "🐘 | _🐁", "teach": "Pașii mari sunt puțini. Pașii mici sunt mulți!", "ask": "Cine face cei mai mulți pași până la ușă?", "options": ["🐜 furnica", "🐶 cățelul", "🐴 calul"]},
     {"pic": "🖐️ 🖐️", "teach": "Ca să compari corect, măsori cu același lucru. Ori numai cu palma, ori numai cu talpa!", "ask": "Ai măsurat raftul cu palma. Cu ce măsori cutia, ca să le compari?", "options": ["tot cu palma", "cu talpa", "cu lingura"]},
     {"pic": "8 − 6 = 2", "teach": "O panglică de opt palme e cu două palme mai lungă decât una de șase.", "ask": "Un raft e lung cât cinci creioane, altul cât opt. Cu câte creioane e mai lung?", "options": ["3", "13", "2"], "askPic": "8 − 5"},
     {"pic": "🥛🥛🥛", "teach": "Și apa se măsoară: numeri câte pahare încap.", "ask": "Oala se umple cu șase căni, iar castronul cu două. Unde încape mai mult?", "options": ["în oală", "în castron"]}

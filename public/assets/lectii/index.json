@@ -16,6 +16,14 @@
  },
  "unitati": [
   {
+   "id": "bat-din-labe",
+   "subject": "romana",
+   "age": "3-4",
+   "name": "Bat din labe",
+   "sticker": ["🥁", "tobă"],
+   "rec": "rec-romana-3-4-3"
+  },
+  {
    "id": "cuvinte-lume",
    "subject": "romana",
    "age": "3-4",
@@ -30,14 +38,6 @@
    "name": "Ascult cu urechile",
    "sticker": ["🎧", "căști"],
    "rec": "rec-ascult"
-  },
-  {
-   "id": "bat-din-labe",
-   "subject": "romana",
-   "age": "3-4",
-   "name": "Bat din labe",
-   "sticker": ["🥁", "tobă"],
-   "rec": "rec-romana-3-4-3"
   },
   {
    "id": "povestesc",
@@ -1463,9 +1463,9 @@
   },
   {
    "id": "en-culori-2",
-   "title": "A red ball",
+   "title": "A red apple",
    "tts": "O minge roșie, în engleză",
-   "icon": "🔴",
+   "icon": "🍎",
    "age": "5-6",
    "subject": "engleza",
    "unit": "eu-familia"
@@ -2170,7 +2170,7 @@
   {
    "id": "dinti",
    "title": "Dinții mei",
-   "icon": "😀",
+   "icon": "🦷",
    "age": "5-6",
    "subject": "biologie",
    "unit": "cresc-sanatos"
@@ -2186,7 +2186,7 @@
   {
    "id": "mancare-energie",
    "title": "De unde am putere?",
-   "icon": "🥣",
+   "icon": "🍲",
    "age": "5-6",
    "subject": "biologie",
    "unit": "cresc-sanatos"

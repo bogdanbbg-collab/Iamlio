@@ -46,7 +46,8 @@
   }
 
   // Imaginea mare de deasupra întrebării: emoji, cuvinte, socoteli, „@ro” = steag, „@crisalida” = desen.
-  // „🍎🍎 | 🍎🍎” = grupe despărțite, fiecare în cutia ei; „🎈🎈~🎈” = ultimul a plecat (scădere).
+  // „🍎🍎 | 🍎🍎” = grupe despărțite, fiecare în cutia ei; „🎈🎈~🎈” = ultimul a plecat (scădere);
+  // „🐘 _🐜” = al doilea e desenat mic.
   function picture(value) {
     var node = el("div", "lesson-picture");
     if (FLAGS[value.slice(1)]) node.appendChild(flag(value.slice(1)));
@@ -72,16 +73,16 @@
   }
 
   function write(node, text) {
-    text.split(/(@[a-z]+|~.\uFE0F?)/u).forEach(function (part) {
+    text.split(/(@[a-z]+|[~_].\uFE0F?)/u).forEach(function (part) {
       if (part[0] === "@") node.appendChild(drawing(part.slice(1)));
-      else if (part[0] === "~") node.appendChild(el("span", "is-away", part.slice(1)));
+      else if (part[0] === "~" || part[0] === "_") node.appendChild(el("span", part[0] === "~" ? "is-away" : "is-small", part.slice(1)));
       else node.appendChild(document.createTextNode(part));
     });
   }
 
   // Lățimea aproximativă, în „em”: imaginile sunt cam de două ori mai late decât literele.
   function width(text) {
-    return Array.from(text.replace(/@[a-z]+/g, "🦋").replace(/[~\uFE0F\u200D]/g, "")).reduce(function (sum, c) {
+    return Array.from(text.replace(/@[a-z]+/g, "🦋").replace(/[~_\uFE0F]|\u200D./gu, "")).reduce(function (sum, c) {
       return sum + (c === " " ? 0.3 : c.codePointAt(0) > 0x2000 ? 1.2 : 0.62);
     }, 0);
   }

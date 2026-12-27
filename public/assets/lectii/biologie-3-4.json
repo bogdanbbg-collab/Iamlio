@@ -87,7 +87,7 @@
    "scene": "gradina",
    "facts": [
     {"pic": "🥚 🐣", "teach": "Puiul de găină iese dintr-un ou. Piu-piu!", "ask": "Pe cine strigă puiul galben?", "askPic": "🐣", "options": ["🐔 găina", "🐱 pisica", "🐶 cățelușa"]},
-    {"pic": "🐑", "teach": "Puiul oii se numește miel. E mic și creț.", "ask": "Cine este mama mielului?", "options": ["🐑 oaia", "🐔 găina", "🐱 pisica"]},
+    {"pic": "🐑 _🐑", "teach": "Puiul oii se numește miel. E mic și creț.", "ask": "Cine este mama mielului?", "options": ["🐑 oaia", "🐔 găina", "🐱 pisica"]},
     {"pic": "🦆", "teach": "Puii de rață se numesc boboci. Merg în șir după mama lor.", "ask": "După cine merg bobocii spre lac?", "options": ["🦆 rața", "🐶 cățelușa", "🐑 oaia"]},
     {"pic": "🐮", "teach": "Vițelul crește întâi în burtica mamei lui, vaca.", "ask": "Cine îi dă lapte vițelului?", "askPic": "🥛", "options": ["🐮 vaca", "🦆 rața", "🐔 găina"]}
    ],
@@ -181,14 +181,14 @@
    "icon": "🌳",
    "scene": "toamna",
    "facts": [
-    {"pic": "@radacina", "teach": "Rădăcina stă în pământ și ține copacul bine.", "ask": "Ce ține copacul să nu cadă când bate vântul?", "askPic": "🌳 🌬️", "options": ["@radacina rădăcina", "🍃 frunza", "🍒 cireașa"]},
+    {"pic": "@copacradacini", "teach": "Rădăcina stă în pământ și ține copacul bine.", "ask": "Ce ține copacul să nu cadă când bate vântul?", "askPic": "🌳 🌬️", "options": ["@copacradacini rădăcina", "🍃 frunza", "🍒 cireașa"]},
     {"pic": "🪵", "teach": "Trunchiul este tare. E făcut din lemn.", "ask": "Din ce parte a copacului facem scânduri?", "options": ["🪵 trunchiul", "🍃 frunza", "🌸 floarea"]},
-    {"pic": "🍃", "teach": "Frunzele sunt multe și ne țin umbră vara.", "ask": "Ce cade toamna din copac și foșnește?", "options": ["🍂 frunzele", "🪵 trunchiul", "@radacina rădăcina"]},
+    {"pic": "🍃", "teach": "Frunzele sunt multe și ne țin umbră vara.", "ask": "Ce cade toamna din copac și foșnește?", "options": ["🍂 frunzele", "🪵 trunchiul", "@copacradacini rădăcina"]},
     {"pic": "🌳 🐦", "teach": "Crengile sunt brațele copacului. Păsările stau pe ele.", "ask": "Cine se odihnește pe o creangă?", "options": ["🐦 pasărea", "🐟 peștele", "🐴 calul"]}
    ],
    "order": {
     "ask": "Pornim de sub pământ și urcăm în copac. Ce întâlnim întâi?",
-    "items": ["@radacina rădăcină", "🪵 trunchi", "🍃 frunze"]
+    "items": ["@copacradacini rădăcină", "🪵 trunchi", "🍃 frunze"]
    }
   },
   {

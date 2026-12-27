@@ -223,7 +223,7 @@
     {"pic": "🌼 | 🌼🌼", "teach": "O floare, două flori. Ascultă cum se scurtează cuvântul!", "ask": "O scrisoare, două… Cum spunem corect?", "options": ["scrisori", "scrisoari", "scrisoare"], "askPic": "✉️✉️"},
     {"pic": "🐴 | 🐴🐴", "teach": "Un cal, doi cai. Sunetul de la coadă a plecat la galop!", "ask": "Un cățel, doi… Cum spunem corect?", "options": ["căței", "cățeli", "cățeluri"], "askPic": "🐶🐶"},
     {"pic": "✋ | ✋✋", "teach": "O mână, două mâini. Ridică-le pe amândouă!", "ask": "Un ou, două… Cum spunem corect?", "options": ["ouă", "ouri", "oule"], "askPic": "🥚🥚"},
-    {"pic": "🧒 | 🧒🧒", "teach": "Un copil, doi copii. Așa e mai distractiv!", "ask": "Un om, doi… Cum spunem corect?", "options": ["oameni", "omi", "omuri"], "askPic": "👨👨"},
+    {"pic": "🧒 | 🧒🧒", "teach": "Un copil, doi copii. Așa e mai distractiv!", "ask": "Un om, doi… Cum spunem corect?", "options": ["oameni", "omi", "omuri"], "askPic": "👴👨"},
     {"pic": "🐥 | 🐥🐥", "teach": "Un pui, doi pui. Cuvântul acesta nu se schimbă deloc!", "ask": "Care cuvânt rămâne la fel când sunt doi?", "options": ["🦔 arici", "🐻 urs", "🐺 lup"]}
    ],
    "sort": {
@@ -263,7 +263,7 @@
    "facts": [
     {"pic": "🎈 🌵", "teach": "Balonul s-a apropiat prea mult de cactus. Poc! De aceea s-a spart.", "ask": "Lio a uitat înghețata la soare. Ce s-a întâmplat?", "options": ["s-a topit", "a înghețat tare", "a crescut"], "askPic": "🍦 ☀️"},
     {"pic": "🚪 🔑", "teach": "Bunica și-a uitat cheia, așa că a sunat la ușă.", "ask": "Luminile s-au stins. Ce caută Lio?", "options": ["o lanternă", "o lingură", "o pălărie"]},
-    {"pic": "🐝 🌸", "teach": "Cuvintele pentru că arată motivul: albina stă pe floare pentru că adună nectar.", "ask": "De ce și-a pus Ana mănușile?", "options": ["pentru că era frig", "pentru că îi era foame", "pentru că era vară"], "askPic": "🧤"},
+    {"pic": "🐝 🌸", "teach": "Cuvintele „pentru că” arată motivul: albina stă pe floare pentru că adună nectar.", "ask": "De ce și-a pus Ana mănușile?", "options": ["pentru că era frig", "pentru că îi era foame", "pentru că era vară"], "askPic": "🧤"},
     {"pic": "🐶 🦴", "teach": "Cățelul a ascuns osul, apoi a uitat unde. Acum sapă peste tot!", "ask": "Turnul de cuburi era foarte strâmb. Ce a urmat?", "options": ["s-a dărâmat", "s-a îndreptat singur", "a zburat pe Lună"]},
     {"pic": "🌱 💧", "teach": "Mia a udat mereu planta, așa că planta a crescut.", "ask": "Nimeni nu a mai udat floarea. Ce s-a întâmplat?", "options": ["s-a ofilit", "a înflorit", "a plecat după apă"]},
     {"pic": "😮 ⚽", "teach": "Uneori poți alege tu ce urmează. Gândește-te bine, apoi hotărăște!", "ask": "Mingea a căzut în lac. Ce e bine să facem?", "options": ["chemăm un om mare", "sărim după ea", "ne certăm cu lacul"]}
@@ -287,7 +287,7 @@
     {"pic": "🦛 😄", "teach": "Și un cuvânt lung e tot un cuvânt. Hipopotamul râde: două cuvinte!", "ask": "Câte cuvinte auzi? Caracatița dansează.", "options": ["2", "3", "4"]},
     {"pic": "⚽ 🛏️", "teach": "Și cuvintele mici se numără. Mingea e sub pat: patru cuvinte!", "ask": "Câte cuvinte auzi? Luna stă pe cer.", "options": ["4", "3", "5"]},
     {"pic": "🟦🟦🟦🟦🟦", "teach": "Mia are o pălărie roșie. Cinci cuvinte, cât degetele de la o mână!", "ask": "Câte cuvinte auzi? Bunica face o plăcintă bună.", "options": ["5", "4", "6"]},
-    {"pic": "🐱", "teach": "Pisica toarce este o propoziție: aflăm cine și ce face.", "ask": "Care este o propoziție?", "options": ["Peștele înoată", "Peștele auriu", "În acvariu"]}
+    {"pic": "🐱", "teach": "„Pisica toarce” este o propoziție: aflăm cine și ce face.", "ask": "Care este o propoziție?", "options": ["Peștele înoată", "Peștele auriu", "În acvariu"]}
    ],
    "sort": {
     "ask": "Câte cuvinte sunt scrise? Între două cuvinte este mereu un loc gol.",

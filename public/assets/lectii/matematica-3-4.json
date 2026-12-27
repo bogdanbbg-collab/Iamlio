@@ -81,10 +81,10 @@
    "icon": "🐘",
    "scene": "pajiste",
    "facts": [
-    {"pic": "🐘 | 🐁", "teach": "Elefantul este mare. Șoricelul este mic.", "ask": "Care animal este cel mai mare?", "options": ["🐳 balenă", "🐰 iepure", "🐱 pisică"]},
-    {"pic": "🐜", "teach": "Furnica e atât de mică, încât încape pe degetul tău!", "ask": "Care animal este cel mai mic?", "options": ["🐞 buburuză", "🐴 cal", "🐶 cățel"]},
-    {"pic": "🏠 | 🧸", "teach": "Casa e mult mai mare decât ursulețul.", "ask": "Ce este mai mare decât tine?", "options": ["🚌 autobuz", "🍐 pară", "🥄 lingură"]},
-    {"pic": "🐁 | 🐈 | 🐄", "teach": "Pisica e mare lângă un șoarece, dar mică lângă o vacă.", "ask": "Cine este mai mic decât o pisică?", "options": ["🐝 albină", "🐻 urs", "🦒 girafă"]}
+    {"pic": "🐘 | _🐁", "teach": "Elefantul este mare. Șoricelul este mic.", "ask": "Care animal este cel mai mare?", "options": ["🐳 balenă", "🐰 iepure", "🐱 pisică"]},
+    {"pic": "🖐️ _🐜", "teach": "Furnica e atât de mică, încât încape pe degetul tău!", "ask": "Care animal este cel mai mic?", "options": ["🐞 buburuză", "🐴 cal", "🐶 cățel"]},
+    {"pic": "🏠 | _🧸", "teach": "Casa e mult mai mare decât ursulețul.", "ask": "Ce este mai mare decât tine?", "options": ["🚌 autobuz", "🍐 pară", "🥄 lingură"]},
+    {"pic": "_🐁🐈 | _🐈🐄", "teach": "Pisica e mare lângă un șoarece, dar mică lângă o vacă.", "ask": "Cine este mai mic decât o pisică?", "options": ["🐝 albină", "🐻 urs", "🦒 girafă"]}
    ],
    "order": {"ask": "Așază animalele de la cel mai mic la cel mai mare.", "items": ["🐌 melc", "🦊 vulpe", "🦛 hipopotam"]}
   },
@@ -97,10 +97,10 @@
    "icon": "🦒",
    "scene": "toamna",
    "facts": [
-    {"pic": "🐍 | 🐛", "teach": "Șarpele este lung. Omida este scurtă.", "ask": "Cine are urechile cele mai lungi?", "options": ["🐰 iepure", "🐻 urs", "🐱 pisică"]},
-    {"pic": "🌲 | 🌷", "teach": "Bradul este înalt. Laleaua e scundă lângă el.", "ask": "Ce este cel mai înalt?", "options": ["🏢 bloc", "🚗 mașină", "🚪 ușă"]},
+    {"pic": "🚂🚃🚃🚃 🚗", "teach": "Trenul este lung. Mașina este scurtă.", "ask": "Cine are urechile cele mai lungi?", "options": ["🐰 iepure", "🐻 urs", "🐱 pisică"]},
+    {"pic": "🌲 | _🌷", "teach": "Bradul este înalt. Laleaua e scundă lângă el.", "ask": "Ce este cel mai înalt?", "options": ["🏢 bloc", "🚗 mașină", "🚪 ușă"]},
     {"pic": "🦒", "teach": "Girafa e tare înaltă. Are și gâtul lung, lung!", "ask": "Cine mai are gâtul lung?", "options": ["🦢 lebădă", "🐸 broască", "🦔 arici"]},
-    {"pic": "🚂🚃🚃🚃", "teach": "Trenul este lung: are multe vagoane.", "ask": "Cine are coada scurtă?", "options": ["🐢 țestoasă", "🐒 maimuță", "🐿️ veveriță"]}
+    {"pic": "🐍", "teach": "Șarpele este lung, din cap până în coadă.", "ask": "Cine are coada scurtă?", "options": ["🐢 țestoasă", "🐒 maimuță", "🐿️ veveriță"]}
    ],
    "sort": {
     "ask": "Ce este înalt și ce este scund?",
@@ -133,13 +133,13 @@
    "scene": "padure",
    "facts": [
     {"pic": "🪨 | 🪶", "teach": "Piatra e grea. Pana e ușoară: o ia și vântul!", "ask": "Ce poți ridica doar cu două degete?", "options": ["🍂 frunze", "🚗 mașină", "🛋️ canapea"]},
-    {"pic": "🐻 | 🐦", "teach": "Ursul e greu. Păsărica e ușoară și stă pe o crenguță.", "ask": "Cine este cel mai greu?", "options": ["🐘 elefant", "🐰 iepure", "🐤 pui"]},
-    {"pic": "🎈 | 🥔", "teach": "Balonul e mare, dar ușor. Cartoful e mic, dar mai greu!", "ask": "Ce face coșul cel mai greu?", "options": ["🍍 ananas", "🍒 cireșe", "🥐 corn"]},
+    {"pic": "🐻 | _🐦", "teach": "Ursul e greu. Păsărica e ușoară și stă pe o crenguță.", "ask": "Cine este cel mai greu?", "options": ["🐘 elefant", "🐰 iepure", "🐤 pui"]},
+    {"pic": "🎈 | _🥔", "teach": "Balonul e mare, dar ușor. Cartoful e mic, dar mai greu!", "ask": "Ce face coșul cel mai greu?", "options": ["🍍 ananas", "🍒 cireșe", "🥐 corn"]},
     {"pic": "⚖️", "teach": "Pe balanță, ce e mai greu coboară.", "ask": "Le punem pe balanță. Care coboară?", "options": ["📚 cărți", "🎀 fundă", "✉️ plic"]}
    ],
    "sort": {
     "ask": "Ce este greu și ce este ușor?",
-    "groups": [{"name": "🪨 Greu", "items": ["🚂 tren", "🐄 vacă", "🚪 ușă"]}, {"name": "🪶 Ușor", "items": ["🦋 fluture", "🌼 floare", "🎈 balon"]}]
+    "groups": [{"name": "🪨 Greu", "items": ["🚂 tren", "🐄 vacă", "🚪 ușă"]}, {"name": "🎈 Ușor", "items": ["🦋 fluture", "🌼 floare", "🪁 zmeu"]}]
    }
   },
   {

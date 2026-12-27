@@ -50,7 +50,7 @@
     {"pic": "😠", "en": "angry", "ro": "furios"},
     {"pic": "😮", "en": "surprised", "ro": "surprins"},
     {"pic": "😴", "en": "sleepy", "ro": "somnoros"},
-    {"pic": "🙈", "en": "scared", "ro": "speriat"}
+    {"pic": "😨", "en": "scared", "ro": "speriat"}
    ]
   },
   {
@@ -58,13 +58,13 @@
    "age": "5-6",
    "subject": "engleza",
    "unit": "eu-familia",
-   "title": "A red ball",
+   "title": "A red apple",
    "tts": "O minge roșie, în engleză",
-   "icon": "🔴",
+   "icon": "🍎",
    "scene": "toamna",
    "words": [
-    {"pic": "🔴", "en": "a red ball", "ro": "o minge roșie"},
-    {"pic": "🟢", "en": "a green ball", "ro": "o minge verde"},
+    {"pic": "❤️", "en": "a red heart", "ro": "o inimă roșie"},
+    {"pic": "🐸", "en": "a green frog", "ro": "o broască verde"},
     {"pic": "🍎", "en": "a red apple", "ro": "un măr roșu"},
     {"pic": "🍏", "en": "a green apple", "ro": "un măr verde"},
     {"pic": "🚗", "en": "a red car", "ro": "o mașină roșie"},

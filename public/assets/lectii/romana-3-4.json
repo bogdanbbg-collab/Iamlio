@@ -101,7 +101,7 @@
    "icon": "🐘",
    "scene": "pajiste",
    "facts": [
-    {"pic": "🐘 🐜", "teach": "Elefantul este mare. Furnica este mică.", "ask": "Cine este mare?", "options": ["🐘 elefant", "🐜 furnică", "🐞 buburuză"]},
+    {"pic": "🐘 _🐜", "teach": "Elefantul este mare. Furnica este mică.", "ask": "Cine este mare?", "options": ["🐘 elefant", "🐜 furnică", "🐞 buburuză"]},
     {"pic": "☀️ 🌙", "teach": "Ziua este lumină. Noaptea este întuneric.", "ask": "Când este întuneric?", "options": ["🌙 noaptea", "☀️ ziua"]},
     {"pic": "🍵 ⛄", "teach": "Ceaiul este cald. Omul de zăpadă este rece.", "ask": "Ce este rece?", "options": ["⛄ om de zăpadă", "🍵 ceai"]},
     {"pic": "🐢 🐰", "teach": "Țestoasa merge încet. Iepurele fuge repede.", "ask": "Cine fuge repede?", "options": ["🐰 iepure", "🐢 țestoasă", "🐌 melc"]},

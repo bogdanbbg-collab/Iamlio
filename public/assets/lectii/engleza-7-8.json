@@ -121,7 +121,7 @@
    ],
    "order": {
     "ask": "Pune ziua în ordine, de când te trezești până te culci.",
-    "items": ["I get up", "I go to school", "I have lunch", "I have dinner", "I go to bed"]
+    "items": ["I get up.", "I go to school.", "I have lunch.", "I have dinner.", "I go to bed."]
    }
   },
   {
@@ -198,7 +198,7 @@
    "scene": "padure",
    "words": [
     {"pic": "🐍", "en": "long", "ro": "lung"},
-    {"pic": "✏️", "en": "short", "ro": "scurt"},
+    {"pic": "✏️ _✏️", "en": "short", "ro": "scurt"},
     {"pic": "🦒", "en": "tall", "ro": "înalt"},
     {"pic": "🚀", "en": "fast", "ro": "rapid"},
     {"pic": "🐌", "en": "slow", "ro": "lent"},
@@ -315,7 +315,7 @@
    ],
    "order": {
     "ask": "Pune povestea puiului în ordine, de la început până la sfârșit.",
-    "items": ["this is an egg", "the egg cracks", "hello little chick", "it eats corn", "good night little chick"]
+    "items": ["This is an egg.", "The egg cracks.", "It eats corn.", "Good night, little chick!"]
    }
   }
  ]

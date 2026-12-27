@@ -218,7 +218,7 @@
    "facts": [
     {"pic": "s-a → s-au", "teach": "Proba lui Lio: pune mai mulți în loc de unul. Pisoiul s-a ascuns, pisoii s-au ascuns. Merge? Atunci pui cratimă!", "ask": "Ce punem în propoziția: Pisica … urcat în copac?", "options": ["s-a", "sa"]},
     {"pic": "sa → a lui, a ei", "teach": "Dacă poți spune a lui sau a ei, scrii sa, fără cratimă: bunica sa, adică bunica lui.", "ask": "Ce punem în propoziția: Vlad pleacă la plimbare cu bicicleta …?", "options": ["sa", "s-a"]},
-    {"pic": "se + a = s-a", "teach": "Cratima este o punte între două cuvinte mici, se și a. Împreună fac s-a.", "ask": "Care propoziție este scrisă corect?", "options": ["S-a stins lumina.", "Sa stins lumina."]},
+    {"pic": "se + a = s-a", "teach": "Cratima este o punte între două cuvinte mici, „se” și „a”. Împreună fac „s-a”.", "ask": "Care propoziție este scrisă corect?", "options": ["S-a stins lumina.", "Sa stins lumina."]},
     {"pic": "vocea sa", "teach": "Sa stă de obicei după numele unui lucru sau al unei ființe: vocea sa, vecina sa.", "ask": "Care variantă este scrisă corect?", "options": ["căsuța sa", "căsuța s-a"]},
     {"pic": "🌧️ s-a înnorat", "teach": "Uneori nu știm cine a făcut ceva, dar tot cu cratimă scriem: s-a înnorat, s-a făcut seară.", "ask": "Ce punem în propoziția: Ieri … făcut foarte frig?", "options": ["s-a", "sa"]},
     {"pic": "Sora sa s-a ascuns.", "teach": "Pot apărea amândouă în aceeași propoziție: Sora sa s-a ascuns. Fă proba pentru fiecare!", "ask": "Ce punem, pe rând: Mia … speriat de umbra …?", "options": ["s-a, sa", "sa, s-a", "s-a, s-a"]}
@@ -237,11 +237,11 @@
    "icon": "⚖️",
    "scene": "lac",
    "facts": [
-    {"pic": "☁️☁️ s-au adunat", "teach": "Când mai mulți au făcut ceva, scriem s-au, cu cratimă: Norii s-au adunat.", "ask": "Ce punem în propoziția: Frații … întors acasă?", "options": ["s-au", "sau"]},
-    {"pic": "🍵 sau 🥛", "teach": "Sau, fără cratimă, te lasă să alegi: Vrei ceai sau lapte?", "ask": "Ce punem în propoziția: Mergem la mare … la munte?", "options": ["sau", "s-au"]},
+    {"pic": "🌧️🌧️ s-au adunat", "teach": "Când mai mulți au făcut ceva, scriem „s-au”, cu cratimă: Norii s-au adunat.", "ask": "Ce punem în propoziția: Frații … întors acasă?", "options": ["s-au", "sau"]},
+    {"pic": "🍵 sau 🥛", "teach": "„Sau”, fără cratimă, te lasă să alegi: Vrei ceai sau lapte?", "ask": "Ce punem în propoziția: Mergem la mare … la munte?", "options": ["sau", "s-au"]},
     {"pic": "🍂 s-au uscat", "teach": "Proba lui Lio: vorbește despre unul singur. Frunzele s-au uscat, frunza s-a uscat. Merge, deci pui cratimă!", "ask": "Care propoziție este scrisă corect?", "options": ["Luminile s-au stins.", "Luminile sau stins."]},
-    {"pic": "sau = ori", "teach": "Altă probă: dacă poți spune ori, scrii sau, fără cratimă. Azi sau mâine, azi ori mâine.", "ask": "Care variantă este scrisă corect?", "options": ["cald sau rece", "cald s-au rece"]},
-    {"pic": "se + au = s-au", "teach": "Cratima din s-au leagă două cuvinte mici: se și au.", "ask": "În care propoziție s-a pierdut cratima?", "options": ["Ei sau împăcat.", "Vii azi sau mâine?", "Iei unu sau doi?"]},
+    {"pic": "sau = ori", "teach": "Altă probă: dacă poți spune „ori”, scrii „sau”, fără cratimă. Azi sau mâine, azi ori mâine.", "ask": "Care variantă este scrisă corect?", "options": ["cald sau rece", "cald s-au rece"]},
+    {"pic": "se + au = s-au", "teach": "Cratima din „s-au” leagă două cuvinte mici: „se” și „au”.", "ask": "În care propoziție s-a pierdut cratima?", "options": ["Ei sau împăcat.", "Vii azi sau mâine?", "Iei unu sau doi?"]},
     {"pic": "Dorm sau s-au ascuns?", "teach": "Uneori le întâlnești pe amândouă: Pisoii dorm sau s-au ascuns?", "ask": "Ce punem, pe rând: Iepurii … culcat … ronțăie morcovi?", "options": ["s-au, sau", "sau, s-au", "s-au, s-au"]}
    ],
    "sort": {
@@ -259,11 +259,11 @@
    "scene": "toamna",
    "facts": [
     {"pic": "🧺 într-un coș", "teach": "Un coș, într-un coș. Întotdeauna cu cratimă!", "ask": "Ce punem în propoziția: Ariciul doarme … cuib de frunze?", "options": ["într-un", "întrun", "într-o"]},
-    {"pic": "📦 într-o cutie", "teach": "O cutie, într-o cutie. Dacă putem spune o, scriem într-o.", "ask": "Ce punem în propoziția: Lio a intrat … peșteră?", "options": ["într-o", "întro", "într-un"]},
+    {"pic": "📦 într-o cutie", "teach": "O cutie, într-o cutie. Dacă putem spune „o”, scriem „într-o”.", "ask": "Ce punem în propoziția: Lio a intrat … peșteră?", "options": ["într-o", "întro", "într-un"]},
     {"pic": "🐣 dintr-un ou", "teach": "Dintr-un arată de unde vine ceva: Puiul a ieșit dintr-un ou.", "ask": "Ce punem în propoziția: Un iepure sare … joben?", "options": ["dintr-un", "dintrun", "dintr-o"], "askPic": "🎩"},
     {"pic": "☕ dintr-o ceașcă", "teach": "O ceașcă, dintr-o ceașcă. Și aici cratima este punte.", "ask": "Ce punem în propoziția: Pisica bea lapte … farfurie?", "options": ["dintr-o", "dintro", "dintr-un"]},
     {"pic": "într-un, într-o", "teach": "Cratima stă mereu după R. Acolo se întâlnesc cele două cuvinte.", "ask": "Unde este cratima la locul ei?", "options": ["într-o zi", "în-tro zi", "întro-zi"]},
-    {"pic": "un sac, o ladă", "teach": "Nu știi ce să alegi? Pune întâi un sau o înaintea cuvântului: un sac, o ladă.", "ask": "Ce punem în propoziția: Comoara era … cufăr vechi?", "options": ["într-un", "într-o", "întrun"]}
+    {"pic": "un sac, o ladă", "teach": "Nu știi ce să alegi? Pune întâi „un” sau „o” înaintea cuvântului: un sac, o ladă.", "ask": "Ce punem în propoziția: Comoara era … cufăr vechi?", "options": ["într-un", "într-o", "întrun"]}
    ],
    "sort": {
     "ask": "Alege ce se potrivește înaintea fiecărui cuvânt.",
@@ -281,7 +281,7 @@
    "facts": [
     {"pic": "❄️", "teach": "Zăpadă, omăt și nea spun același lucru. Cuvintele cu același înțeles se numesc sinonime.", "ask": "Ce cuvânt are același înțeles cu drum?", "options": ["cale", "pod", "roată"]},
     {"pic": "😀", "teach": "Unele sinonime au înțelesuri foarte apropiate, nu chiar la fel: vesel și voios.", "ask": "Care cuvânt se apropie ca înțeles de isteț?", "options": ["deștept", "înalt", "leneș"]},
-    {"pic": "💬", "teach": "Și acțiunile au sinonime: a vorbi și a grăi.", "ask": "Care este sinonimul lui a privi?", "options": ["a se uita", "a asculta", "a gusta"]},
+    {"pic": "🧒 💬", "teach": "Și acțiunile au sinonime: a vorbi și a grăi.", "ask": "Care este sinonimul lui a privi?", "options": ["a se uita", "a asculta", "a gusta"]},
     {"pic": "🌳", "teach": "Sinonimele te scapă de repetări. Ai scris o dată copac? A doua oară poți scrie arbore.", "ask": "Cum poți spune altfel: Lio este trist?", "options": ["mâhnit", "obosit", "flămând"]},
     {"pic": "mere, pere", "teach": "Nu te lăsa păcălit de rime! Mere și pere sună la fel la sfârșit, dar nu sunt sinonime.", "ask": "Care cuvinte au același înțeles?", "options": ["elev, școlar", "casă, masă", "rac, lac"]},
     {"pic": "🏰", "teach": "În povești găsești cuvinte vechi și frumoase: odaie înseamnă cameră, iar chip înseamnă față.", "ask": "Prințul purta straie noi. Ce sunt straiele?", "options": ["haine", "săbii", "daruri"]}
@@ -302,7 +302,7 @@
    "facts": [
     {"pic": "🐜", "teach": "Harnic este opusul lui leneș. Furnica e harnică, iar perna mea, tare leneșă!", "ask": "Care este opusul lui generos?", "options": ["zgârcit", "darnic", "bogat"]},
     {"pic": "🏔️", "teach": "Și acțiunile au opuse: a urca și a coborî.", "ask": "Care este opusul lui a deschide?", "options": ["a închide", "a intra", "a împinge"]},
-    {"pic": "ne + atent", "teach": "Uneori ajunge să pui ne la începutul cuvântului: atent, neatent.", "ask": "Care cuvânt își face opusul cu ne?", "options": ["răbdător", "mare", "sus"]},
+    {"pic": "ne + atent", "teach": "Uneori ajunge să pui „ne” la începutul cuvântului: atent, neatent.", "ask": "Care cuvânt își face opusul cu „ne”?", "options": ["răbdător", "mare", "sus"]},
     {"pic": "🕒", "teach": "Opusele stau la capete diferite: prima zi și ultima zi, început și sfârșit.", "ask": "Care este opusul lui devreme?", "options": ["târziu", "repede", "mâine"]},
     {"pic": "💪", "teach": "Și ce simțim are opuse: curaj și teamă.", "ask": "Care este opusul lui tristețe?", "options": ["bucurie", "furie", "liniște"]},
     {"pic": "💭", "teach": "Opusele te ajută la ghicitori: nu e plin, deci e gol.", "ask": "Tricoul nu mai e murdar. Cum este?", "options": ["curat", "rupt", "mic"], "askPic": "👕"}
@@ -365,7 +365,7 @@
    "facts": [
     {"pic": "Norii aleargă.", "teach": "Propoziția e ca un tren. Primul vagon poartă mereu literă mare: Norii aleargă.", "ask": "Care cuvânt stă primul în propoziție?", "options": ["Astăzi", "vântul", "bate"]},
     {"pic": "aleargă.", "teach": "Ultimul vagon poartă un semn la sfârșit. De cele mai multe ori este un punct.", "ask": "Care cuvânt stă ultimul în propoziție?", "options": ["acasă.", "merge", "Melcul"]},
-    {"pic": "🐶 🐱", "teach": "Ordinea contează! Câinele latră la pisică nu e totuna cu Pisica latră la câine.", "ask": "Care propoziție are cuvintele în ordine?", "options": ["Lio are o minge.", "Lio o are minge.", "O are Lio minge."]},
+    {"pic": "🐶 🐱", "teach": "Ordinea contează! „Câinele latră la pisică” nu e totuna cu „Pisica latră la câine”.", "ask": "Care propoziție are cuvintele în ordine?", "options": ["Lio are o minge.", "Lio o are minge.", "O are Lio minge."]},
     {"pic": "în, pe, sub", "teach": "Cuvintele mici stau chiar înaintea cuvântului lor: în ghiozdan, pe raft, sub pat.", "ask": "Ce lipsește din propoziția: Peștii înoată … acvariu?", "options": ["în", "pe", "sub"]},
     {"pic": "💨", "teach": "O propoziție întreagă îți spune ceva cu înțeles: Vântul șuieră.", "ask": "Care este o propoziție întreagă?", "options": ["Ploaia bate în geam", "Ploaia rece de toamnă", "Pe geamul cel mare"]},
     {"pic": "🔊", "teach": "Citește propoziția cu voce tare. Dacă sună ciudat, un vagon e la locul greșit.", "ask": "Care propoziție sună bine?", "options": ["Noi mergem la munte.", "Noi la mergem munte.", "La noi munte mergem."]}
@@ -387,7 +387,7 @@
     {"pic": ".", "teach": "Punctul se pune când spunem ceva liniștit: Plouă de dimineață.", "ask": "Melcul merge încet… Ce semn punem la sfârșit?", "options": ["punct", "virgulă", "semnul întrebării"]},
     {"pic": "?", "teach": "Semnul întrebării arată că vrem să aflăm ceva: Cine a ciocănit?", "ask": "Cât costă un covrig… Ce semn punem la sfârșit?", "options": ["semnul întrebării", "punct", "semnul mirării"]},
     {"pic": "!", "teach": "Semnul mirării arată uimire, bucurie sau un strigăt: Ce dinozaur uriaș!", "ask": "Vai, ce cadou frumos… Ce semn punem la sfârșit?", "options": ["semnul mirării", "semnul întrebării", "virgulă"]},
-    {"pic": "cine, unde, când", "teach": "Cuvintele cine, unde, când și de ce anunță adesea o întrebare.", "ask": "Care propoziție trebuie să aibă semnul întrebării?", "options": ["Unde este Pufi", "Pufi este aici", "Ce frumos este Pufi"]},
+    {"pic": "cine, unde, când", "teach": "Cuvintele „cine”, „unde”, „când” și „de ce” anunță adesea o întrebare.", "ask": "Care propoziție trebuie să aibă semnul întrebării?", "options": ["Unde este Pufi", "Pufi este aici", "Ce frumos este Pufi"]},
     {"pic": "Vine mama. Vine mama?", "teach": "Aceleași cuvinte, alt semn: Vine mama. Vine mama? Semnul îți spune cum să citești.", "ask": "Cum citești propoziția: Ai găsit cheia?", "options": ["ca pe o întrebare", "ca pe un strigăt", "ca pe o veste"]},
     {"pic": "A nins. Ieșim!", "teach": "După punct începe o propoziție nouă, cu literă mare: A nins. Ieșim la săniuș!", "ask": "Care variantă este scrisă corect?", "options": ["E vară. Mergem la mare.", "E vară, Mergem la mare.", "E vară mergem. La mare."]}
    ],
@@ -406,15 +406,15 @@
    "scene": "padure",
    "facts": [
     {"pic": "📖 🔍", "teach": "Fii detectiv! Citește tot, apoi întrebarea, apoi caută răspunsul în text.", "ask": "Ninge liniștit. Dan scoate sania. Dealul e alb. Ce anotimp este?", "options": ["iarna", "vara", "toamna"]},
-    {"pic": "👧 🧒 🦁", "teach": "Dacă întrebarea începe cu cine, cauți un nume sau o ființă.", "ask": "Ana udă florile. Dan mătură. Mia citește. Cine face curat?", "options": ["Dan", "Ana", "Mia"]},
-    {"pic": "🗺️", "teach": "Dacă întrebarea începe cu unde, cauți un loc: în pod, la bunici, sub pat.", "ask": "Rafturile sunt pline. Mama ia pâine și plătește. Unde este ea?", "options": ["la magazin", "la bazin", "în pădure"]},
-    {"pic": "🕒", "teach": "Dacă întrebarea începe cu când, cauți un timp: ieri, la prânz, sâmbătă.", "ask": "Stelele strălucesc. E liniște. Toți dorm. Când se întâmplă asta?", "options": ["noaptea", "dimineața", "la prânz"]},
-    {"pic": "❤️", "teach": "De ce cere un motiv. Răspunsul începe adesea cu pentru că.", "ask": "Mia a uitat umbrela. Afară plouă tare. De ce s-a udat Mia?", "options": ["pentru că a plouat", "pentru că a înotat", "pentru că s-a spălat"]},
+    {"pic": "👧 🧒 🦁", "teach": "Dacă întrebarea începe cu „cine”, cauți un nume sau o ființă.", "ask": "Ana udă florile. Dan mătură. Mia citește. Cine face curat?", "options": ["Dan", "Ana", "Mia"]},
+    {"pic": "🗺️", "teach": "Dacă întrebarea începe cu „unde”, cauți un loc: în pod, la bunici, sub pat.", "ask": "Rafturile sunt pline. Mama ia pâine și plătește. Unde este ea?", "options": ["la magazin", "la bazin", "în pădure"]},
+    {"pic": "🕒", "teach": "Dacă întrebarea începe cu „când”, cauți un timp: ieri, la prânz, sâmbătă.", "ask": "Stelele strălucesc. E liniște. Toți dorm. Când se întâmplă asta?", "options": ["noaptea", "dimineața", "la prânz"]},
+    {"pic": "❤️", "teach": "„De ce” cere un motiv. Răspunsul începe adesea cu „pentru că”.", "ask": "Mia a uitat umbrela. Afară plouă tare. De ce s-a udat Mia?", "options": ["pentru că a plouat", "pentru că a înotat", "pentru că s-a spălat"]},
     {"pic": "💡", "teach": "Uneori răspunsul nu e scris, dar îl ghicești din indicii.", "ask": "E un tort pe masă. Vlad suflă în lumânări. Ce sărbătorește?", "options": ["ziua lui de naștere", "prima zi de școală", "venirea iernii"]}
    ],
    "order": {
     "ask": "Citește propozițiile și pune povestea în ordine.",
-    "items": ["Puiul stă în ou.", "Coaja crapă.", "Puiul iese afară.", "Puiul aleargă prin curte."]
+    "items": ["Puiul stă în ou.", "Coaja crapă.", "Puiul iese afară.", "Puiul aleargă."]
    }
   },
   {

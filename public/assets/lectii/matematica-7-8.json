@@ -160,7 +160,7 @@
     {"pic": "5, 10, 15, 20, 25", "teach": "Rezultatele din tabla lui cinci se termină mereu în cinci sau în zero.", "ask": "Care număr este în tabla lui cinci?", "options": ["15", "51", "12"]},
     {"pic": "8 × 10 = 80", "teach": "Ori zece e ușor: opt ori zece înseamnă opt zeci, adică optzeci.", "ask": "Cât fac nouă ori zece?", "options": ["90", "19", "99"], "askPic": "9 × 10"},
     {"pic": "8 × 5 = 40", "teach": "Cinci e jumătate din zece. Opt ori zece fac optzeci, deci opt ori cinci fac jumătate: patruzeci.", "ask": "Cât fac nouă ori cinci?", "options": ["45", "50", "14"], "askPic": "9 × 5"},
-    {"pic": "🕒", "teach": "Pe ceas, de la un număr la următorul, acul mare face cinci minute. Până la trei face cincisprezece.", "ask": "Acul mare a mers de la doisprezece la cinci. Câte minute au trecut?", "options": ["25", "5", "20"]},
+    {"pic": "5, 10, 15", "teach": "Pe ceas, de la un număr la următorul, acul mare face cinci minute. Până la trei face cincisprezece.", "ask": "Acul mare a mers de la doisprezece la cinci. Câte minute au trecut?", "options": ["25", "5", "20"]},
     {"pic": "10 × 5 = 5 × 10", "teach": "Zece ori cinci e la fel ca cinci ori zece: cincizeci.", "ask": "Șapte stele de mare au câte cinci brațe. Câte brațe sunt?", "options": ["35", "12", "30"], "askPic": "7 × 5"}
    ],
    "order": {
@@ -388,12 +388,12 @@
     {"pic": "🥔", "teach": "Cartofii, făina și brânza se cântăresc în kilograme sau în grame.", "ask": "Vrei să cumperi mere. Cât ceri la piață?", "options": ["un kilogram", "un litru", "un metru"]},
     {"pic": "1 kg = 1000 g", "teach": "Un kilogram are o mie de grame. Cu gramele cântărești lucruri ușoare.", "ask": "Cât poate cântări o ciocolată?", "options": ["100 de grame", "100 de kilograme", "100 de litri"]},
     {"pic": "🐘", "teach": "Un elefant mare cântărește câteva mii de kilograme, cât câteva mașini la un loc!", "ask": "Cine cântărește cam patru kilograme?", "options": ["🐈 pisica", "🐄 vaca", "🐝 albina"]},
-    {"pic": "1 litru = 🥛🥛🥛🥛", "teach": "Dintr-un litru de lapte umpli patru pahare de câte un sfert de litru.", "ask": "Dintr-un litru ies patru pahare. Câte pahare ies din doi litri?", "options": ["8", "6", "4"]},
+    {"pic": "🥛🥛🥛🥛", "teach": "Dintr-un litru de lapte umpli patru pahare de câte un sfert de litru.", "ask": "Dintr-un litru ies patru pahare. Câte pahare ies din doi litri?", "options": ["8", "6", "4"]},
     {"pic": "🪶 ⚖️ 🪨", "teach": "Un kilogram e un kilogram! Penele ocupă mai mult loc, dar cântăresc cât pietrele.", "ask": "Ce e mai greu: un kilogram de vată sau un kilogram de cuie?", "options": ["sunt la fel", "vata", "cuiele"]}
    ],
    "sort": {
     "ask": "Le măsori în kilograme sau în litri?",
-    "groups": [{"name": "⚖️ Kilograme", "items": ["🥕 morcovi", "🍇 struguri", "🍞 pâine"]}, {"name": "🥛 Litri", "items": ["💧 apă", "🍵 ceai", "🥣 supă"]}]
+    "groups": [{"name": "⚖️ Kilograme", "items": ["🥕 morcovi", "🍇 struguri", "🍞 pâine"]}, {"name": "🫗 Litri", "items": ["💧 apă", "🍵 ceai", "🍲 supă"]}]
    }
   },
   {
@@ -408,7 +408,7 @@
     {"pic": "🥫", "teach": "Conserva este un cilindru: are câte un cerc sus și jos, iar între ele e rotunjită.", "ask": "Ce seamănă cu un cilindru?", "options": ["🥁 toba", "🎲 zarul", "🏀 mingea"]},
     {"pic": "🎉", "teach": "Cornetul cu confetti este un con: are un cerc la un capăt și un vârf la celălalt.", "ask": "Ce corp are un singur vârf?", "options": ["conul", "cubul", "cilindrul"]},
     {"pic": "🎲", "teach": "Dacă desfaci un cub de carton, găsești șase pătrate la fel.", "ask": "Ai decupat șase pătrate la fel. Ce poți lipi din ele?", "options": ["un cub", "un con", "un cilindru"]},
-    {"pic": "🧻", "teach": "Tai un tub de carton de-a lungul și îl întinzi. Ce surpriză: e un dreptunghi!", "ask": "Desfac un corp și găsesc două cercuri și un dreptunghi. Ce era?", "options": ["un cilindru", "un con", "un cub"]},
+    {"pic": "🧻", "teach": "Tai de-a lungul tubul de carton din mijlocul sulului și îl întinzi. Ce surpriză: e un dreptunghi!", "ask": "Desfac un corp și găsesc două cercuri și un dreptunghi. Ce era?", "options": ["un cilindru", "un con", "un cub"]},
     {"pic": "🥫 🎉", "teach": "Culcat, cilindrul se rostogolește drept înainte. Conul se învârte în cerc, în jurul vârfului.", "ask": "Care corp se rostogolește, dar poate sta și în picioare pe oricare capăt?", "options": ["cilindrul", "sfera", "cubul"]},
     {"pic": "🎲 🟦", "teach": "Un corp apăsat în nisip lasă urma feței lui. Cubul lasă un pătrat.", "ask": "Ce urmă lasă în nisip fundul unei conserve?", "options": ["un cerc", "un pătrat", "un triunghi"]}
    ],

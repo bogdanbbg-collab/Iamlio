@@ -9,7 +9,7 @@
    "icon": "🎭",
    "scene": "apus",
    "facts": [
-    {"pic": "😄 🙈", "teach": "Putem simți două emoții în același timp. De exemplu, poți fi și supărat, și curios.", "ask": "Lio abia așteaptă să urce pe scenă, dar îi tremură genunchii. Ce simte?", "options": ["bucurie și teamă", "numai bucurie", "numai teamă"], "askPic": "🎤 🦁"},
+    {"pic": "😠 🔎", "teach": "Putem simți două emoții în același timp. De exemplu, poți fi și supărat, și curios.", "ask": "Lio abia așteaptă să urce pe scenă, dar îi tremură genunchii. Ce simte?", "options": ["bucurie și teamă", "numai bucurie", "numai teamă"], "askPic": "🎤 🦁"},
     {"pic": "🏖️ 👋", "teach": "La sfârșitul unei vacanțe frumoase poți fi și bucuros, și trist.", "ask": "Mia a terminat o carte minunată, dar ar fi vrut să mai țină. Ce poate simți?", "options": ["și bucurie, și tristețe", "numai furie", "nu simte nimic"], "askPic": "@mia 📖"},
     {"pic": "💜 💛", "teach": "O emoție nu o alungă pe cealaltă. Nu trebuie să alegem una singură.", "ask": "Hopi se bucură pentru sora ei, dar e și geloasă. Ce e adevărat?", "options": ["le simte pe amândouă", "trebuie să aleagă una", "se preface că se bucură"], "askPic": "@hopi"},
     {"pic": "💬 ➕ 💬", "teach": "Când simți două lucruri deodată, le poți numi pe amândouă, legate cu „și” sau „dar”.", "ask": "Care propoziție numește două emoții?", "options": ["sunt trist și furios", "sunt foarte, foarte vesel", "sunt vesel și am opt ani"]},
@@ -54,7 +54,7 @@
     {"pic": "🧠 💡", "teach": "Când greșim, aflăm ce nu merge. Dacă mai încercăm, creierul învață.", "ask": "Lio a greșit o adunare. Ce îl ajută să învețe din ea?", "options": ["caută unde a greșit", "rupe foaia", "trece la altă adunare"], "askPic": "✏️"},
     {"pic": "💬 ⏳", "teach": "Cuvântul „încă” e mic, dar puternic. „Nu știu încă” înseamnă că poți învăța.", "ask": "Nu îți iese fluieratul. Cum o spui, ca să nu renunți?", "options": ["nu știu încă să fluier", "n-o să știu niciodată", "fluieratul e o prostie"], "askPic": "🎵"},
     {"pic": "💜 💭", "teach": "Vorbește cu tine așa cum ai vorbi cu un prieten bun.", "ask": "Ai căzut la patinaj. Ce îți spui?", "options": ["se întâmplă, mai încerc", "sunt tare împiedicat", "toți râd de mine"], "askPic": "⛸️"},
-    {"pic": "🔧 💡", "teach": "Dacă nu merge într-un fel, încercăm altfel.", "ask": "Turnul tău de cuburi cade mereu. Ce merită să încerci?", "options": ["să-i faci baza mai lată", "să-l faci mai înalt", "să-l faci mai repede"], "askPic": "🧱"},
+    {"pic": "🔧 💡", "teach": "Dacă nu merge într-un fel, încercăm altfel.", "ask": "Turnul tău de cuburi cade mereu. Ce merită să încerci?", "options": ["să-i faci baza mai lată", "să-l faci mai înalt", "să-l faci mai repede"], "askPic": "@cuburi"},
     {"pic": "⏳ 💡", "teach": "O pauză scurtă nu înseamnă că ai renunțat. După ea gândim mai limpede.", "ask": "Te-ai înfuriat pe un puzzle greu. Ce te ajută să îl termini?", "options": ["faci o pauză mică", "arunci piesele", "îl ascunzi sub pat"], "askPic": "🧩"},
     {"pic": "🙏 💬", "teach": "Și oamenii mari cer ajutor când nu le iese ceva.", "ask": "Ai încercat de multe ori și problema tot nu iese. Ce faci?", "options": ["ceri o idee cuiva", "copiezi răspunsul", "spui că ai reușit"], "askPic": "✏️ 📖"}
    ],

@@ -372,7 +372,7 @@ Cuvinte noi și primele propoziții gata făcute. Tot la ureche. 18 lecții.
 2. `en-eu` · **I am Lio** — înțelege I am…, my name is… · ASCULTĂ · 🦁 Șoaptă, voce, răget
 3. `en-emotii` · **Happy or sad?** — recunoaște happy, sad, angry, scared · ASCULTĂ, PERECHI · 🦁 Șoaptă, voce, răget
 4. `en-corp-2` · **Head, shoulders…** — arată 6 părți ale corpului · SCENĂ · 🦁 Șoaptă, voce, răget
-5. `en-culori-2` · **A red ball** — înțelege culoare + obiect: a red ball · LOCUL, ASCULTĂ · 🦁 Șoaptă, voce, răget
+5. `en-culori-2` · **A red apple** — înțelege culoare + obiect: a red apple · LOCUL, ASCULTĂ · 🦁 Șoaptă, voce, răget
 - *Recapitulare* `rec-engleza-5-6-1`
 
 **Unitatea 2. La masă** (lotul 6)

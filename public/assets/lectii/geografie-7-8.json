@@ -30,7 +30,7 @@
    "icon": "🏞️",
    "scene": "lac",
    "facts": [
-    {"pic": "🌊", "teach": "Dunărea izvorăște din Germania și trece prin multe țări până la noi.", "ask": "În ce țară își începe Dunărea drumul?", "options": ["Germania", "România", "Italia"]},
+    {"pic": "🏞️", "teach": "Dunărea izvorăște din Germania și trece prin multe țări până la noi.", "ask": "În ce țară își începe Dunărea drumul?", "options": ["Germania", "România", "Italia"]},
     {"pic": "🏔️", "teach": "Oltul trece printre munți, pe o vale îngustă, apoi se varsă în Dunăre.", "ask": "O frunză plutește pe Olt până la capătul râului. Unde ajunge?", "options": ["în Dunăre", "în Tisa", "în Prut"]},
     {"pic": "🏞️", "teach": "Mureșul izvorăște din Carpați, trece prin Transilvania și ajunge în Ungaria.", "ask": "Ce râu pornește din Carpați și ajunge în Ungaria?", "options": ["Mureșul", "Oltul", "Siretul"]},
     {"pic": "🌉", "teach": "Râul Prut curge între România și Republica Moldova.", "ask": "Treci podul din România în Republica Moldova. Ce râu e sub tine?", "options": ["Prutul", "Oltul", "Mureșul"]},
@@ -52,7 +52,7 @@
    "scene": "lac",
    "facts": [
     {"pic": "🗺️", "teach": "Aproape de mare, Dunărea se desparte în trei brațe mari: Chilia, Sulina și Sfântu Gheorghe.", "ask": "Câte brațe mari are Dunărea în deltă?", "options": ["trei", "două", "șapte"]},
-    {"pic": "🌊", "teach": "Dunărea aduce cu ea nisip și mâl. Ele se adună la vărsare și formează delta.", "ask": "Din ce s-a format Delta Dunării?", "options": ["din nisip și mâl", "din lavă întărită", "din gheață topită"]},
+    {"pic": "@delta", "teach": "Dunărea aduce cu ea nisip și mâl. Ele se adună la vărsare și formează delta.", "ask": "Din ce s-a format Delta Dunării?", "options": ["din nisip și mâl", "din lavă întărită", "din gheață topită"]},
     {"pic": "🐟", "teach": "Pelicanii vin primăvara în deltă. Prind peștele cu ciocul lor mare, ca o plasă.", "ask": "Cu ce prinde pelicanul peștele?", "options": ["cu ciocul", "cu ghearele", "cu aripile"]},
     {"pic": "🏡", "teach": "Stuful este o plantă înaltă, care crește în apă. Din el se fac acoperișuri în deltă.", "ask": "Din ce plantă de apă se fac acoperișuri în deltă?", "options": ["din stuf", "din grâu", "din floarea-soarelui"]},
     {"pic": "🪷", "teach": "Nufărul își ține rădăcinile în mâl, iar frunzele lui late plutesc pe apă.", "ask": "Unde stau frunzele late ale nufărului?", "options": ["pe apă", "în mâl", "într-un copac"]},
@@ -76,7 +76,7 @@
     {"pic": "🗺️", "teach": "Mai multe localități vecine formează un județ. Mai multe județe formează țara.", "ask": "Din ce este format un județ?", "options": ["din mai multe localități", "din mai multe țări", "dintr-o singură stradă"]},
     {"pic": "@ro", "teach": "România are patruzeci și unu de județe. București e separat, fiindcă e capitala.", "ask": "Câte județe are România?", "options": ["41", "12", "100"]},
     {"pic": "🏢", "teach": "Reședința este orașul din care se conduce județul.", "ask": "Reședința județului Cluj este Cluj-Napoca. Ce înseamnă asta?", "options": ["de acolo e condus județul", "acolo e cel mai înalt munte", "acolo stă președintele"]},
-    {"pic": "🚗 BV", "teach": "Primele litere de pe numărul mașinii arată județul în care a fost înscrisă.", "ask": "Ce județ arată literele de pe această mașină?", "options": ["Cluj", "Constanța", "Iași"], "askPic": "🚗 CJ"},
+    {"pic": "🚗 BV", "teach": "Primele litere de pe numărul mașinii arată județul în care e înscrisă. Cele de aici înseamnă Brașov.", "ask": "Ce județ arată literele de pe această mașină?", "options": ["Cluj", "Constanța", "Iași"], "askPic": "🚗 CJ"},
     {"pic": "✉️", "teach": "Pe un plic scriem strada, localitatea și județul, ca scrisoarea să nu se rătăcească.", "ask": "Două sate au același nume. Ce mai scrii ca să nu fie încurcate?", "options": ["județul", "culoarea casei", "vremea de azi"]}
    ],
    "order": {
@@ -139,7 +139,7 @@
     {"pic": "🏙️", "teach": "Capitala Republicii Moldova este Chișinău. Acolo poți întreba drumul în română.", "ask": "Care este capitala Republicii Moldova?", "options": ["Chișinău", "Kiev", "Belgrad"]},
     {"pic": "🌉", "teach": "Numele Budapestei vine de la Buda și Pesta, orașe așezate față în față, pe Dunăre.", "ask": "Ce țară vecină are capitala formată din Buda și Pesta?", "options": ["Ungaria", "Serbia", "Bulgaria"]},
     {"pic": "🏔️", "teach": "Chiar lângă Sofia, capitala Bulgariei, se ridică muntele Vitoșa.", "ask": "Ai ajuns în Sofia. În ce țară vecină ești?", "options": ["în Bulgaria", "în Serbia", "în Ucraina"]},
-    {"pic": "🌊", "teach": "Kiev, capitala Ucrainei, este așezat pe un fluviu mare, numit Nipru.", "ask": "Pe ce fluviu este așezat Kievul?", "options": ["Nipru", "Dunărea", "Nil"]},
+    {"pic": "🏞️", "teach": "Kiev, capitala Ucrainei, este așezat pe un fluviu mare, numit Nipru.", "ask": "Pe ce fluviu este așezat Kievul?", "options": ["Nipru", "Dunărea", "Nil"]},
     {"pic": "🚢", "teach": "Un vapor de pe Dunăre poate trece prin patru capitale: Viena, Bratislava, Budapesta și Belgrad.", "ask": "Pleci din Budapesta cu vaporul, pe Dunăre. În ce capitală poți ajunge?", "options": ["Belgrad", "Sofia", "Chișinău"]}
    ],
    "sort": {
@@ -219,12 +219,12 @@
    "icon": "🌡️",
    "scene": "iarna",
    "facts": [
-    {"pic": "☀️ 🌍", "teach": "Ecuatorul e o linie închipuită la mijlocul Pământului. În cele mai multe locuri de acolo e cald tot anul.", "ask": "Unde e cald și în ianuarie, și în iulie?", "options": ["la Ecuator", "la Polul Nord", "în Antarctica"]},
+    {"pic": "☀️ 🌍", "teach": "Ecuatorul e o linie închipuită la mijlocul Pământului. În cele mai multe locuri de acolo e cald tot anul.", "ask": "Unde e cald și în ianuarie, și în iulie?", "options": ["la Ecuator", "la Polul Nord", "în Antarctica"], "scene": "pajiste"},
     {"pic": "❄️", "teach": "La poli, razele Soarelui cad pieziș și încălzesc puțin.", "ask": "De ce este atât de frig la poli?", "options": ["razele cad pieziș", "acolo nu e Soare deloc", "Soarele e mai mic acolo"]},
-    {"pic": "🌳", "teach": "Între zona caldă și cea rece este zona temperată, cu vreme mai blândă. Aici e și România.", "ask": "În ce zonă se află România?", "options": ["temperată", "caldă", "rece"]},
-    {"pic": "❄️ 🦊", "teach": "Vulpea polară are blana albă iarna. Vara, blana ei se face mai închisă la culoare.", "ask": "La ce îi folosește vulpii polare blana albă, iarna?", "options": ["să nu se vadă pe zăpadă", "să se încălzească la Lună", "să pară mai înaltă"]},
+    {"pic": "🌳", "teach": "Între zona caldă și cea rece este zona temperată, cu vreme mai blândă. Aici e și România.", "ask": "În ce zonă se află România?", "options": ["temperată", "caldă", "rece"], "scene": "toamna"},
+    {"pic": "❄️", "teach": "Vulpea polară are blana albă iarna. Vara, blana ei se face mai închisă la culoare.", "ask": "La ce îi folosește vulpii polare blana albă, iarna?", "options": ["să nu se vadă pe zăpadă", "să se încălzească la Lună", "să pară mai înaltă"]},
     {"pic": "🌞", "teach": "Vara, la Polul Nord, Soarele nu apune luni întregi. Greu te mai duci la culcare!", "ask": "E vară și e miezul nopții la Polul Nord. Cum e afară?", "options": ["lumină", "întuneric", "cerul e plin de stele"]},
-    {"pic": "🦜", "teach": "În pădurile tropicale e cald și plouă des, așa că plantele cresc repede.", "ask": "De ce sunt atât de multe plante în pădurea tropicală?", "options": ["e cald și plouă des", "e frig și uscat", "le udă oamenii"]}
+    {"pic": "🦜", "teach": "În pădurile tropicale e cald și plouă des, așa că plantele cresc repede.", "ask": "De ce sunt atât de multe plante în pădurea tropicală?", "options": ["e cald și plouă des", "e frig și uscat", "le udă oamenii"], "scene": "padure"}
    ],
    "sort": {
     "ask": "Ce se potrivește cu zona caldă și ce se potrivește cu zona rece?",
@@ -262,7 +262,7 @@
    "scene": "apus",
    "facts": [
     {"pic": "🧱", "teach": "Marele Zid Chinezesc are mii de kilometri. A fost construit ca să apere țara.", "ask": "La ce a folosit Marele Zid Chinezesc?", "options": ["să apere țara", "să oprească marea", "să țină umbră"]},
-    {"pic": "🐪", "teach": "Marile piramide din Egipt au peste patru mii de ani. Au fost făcute pentru faraoni, regii de demult.", "ask": "Cum se numeau regii pentru care s-au făcut piramidele?", "options": ["faraoni", "cavaleri", "pirați"]},
+    {"pic": "@piramida", "teach": "Marile piramide din Egipt au peste patru mii de ani. Au fost făcute pentru faraoni, regii de demult.", "ask": "Cum se numeau regii pentru care s-au făcut piramidele?", "options": ["faraoni", "cavaleri", "pirați"]},
     {"pic": "🗼", "teach": "Turnul Eiffel e făcut din fier și are peste o sută de ani. La căldură, crește foarte puțin!", "ask": "Ce pățește Turnul Eiffel într-o zi foarte caldă?", "options": ["crește foarte puțin", "se topește", "își schimbă locul"]},
     {"pic": "🗿", "teach": "Pe Insula Paștelui sunt sute de statui uriașe, sculptate în piatră.", "ask": "Ce vezi pe Insula Paștelui?", "options": ["statui uriașe", "ouă uriașe", "piramide de gheață"]},
     {"pic": "@it", "teach": "Colosseumul din Roma are aproape două mii de ani. Acolo se adunau zeci de mii de oameni.", "ask": "În ce țară mergi ca să vezi Colosseumul?", "options": ["Italia", "Franța", "Egipt"]},
