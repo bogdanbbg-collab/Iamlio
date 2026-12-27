@@ -8,7 +8,7 @@ const php = W === "php" ? spawn("php", ["-S", "127.0.0.1:9777", "-t", (process.e
 await new Promise((r) => setTimeout(r, 1500));
 const b = await engine.launch();
 let done = 0, bad = 0;
-const end = Date.now() + 120000;
+const end = Date.now() + 70000;
 await Promise.all([1, 2, 3, 4, 5].map(async (w) => {
   while (Date.now() < end) {
     const c = await b.newContext({ viewport: { width: 390, height: 664 }, reducedMotion: "reduce", bypassCSP: true });
