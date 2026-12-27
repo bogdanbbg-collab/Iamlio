@@ -1,0 +1,788 @@
+{
+ "lectii": [
+  {
+   "id": "silabe-consoane",
+   "age": "7-8",
+   "subject": "romana",
+   "unit": "silabe-7-8",
+   "title": "Mun-te, cas-tra-ve-te",
+   "icon": "🥒",
+   "scene": "gradina",
+   "sursa": "pilot-silabe",
+   "ecrane": [
+    {"id": "silabe-consoane-01", "mec": "punte", "faza": "eu", "cuvant": "munte", "imagine": "🏔️", "mod": "silabe", "corect": [3], "linie": "silabe-consoane-01"},
+    {"id": "silabe-consoane-02", "mec": "punte", "faza": "eu", "cuvant": "capră", "imagine": "🐐", "mod": "silabe", "corect": [2], "linie": "silabe-consoane-02"},
+    {"id": "silabe-consoane-03", "mec": "punte", "faza": "eu", "cuvant": "castravete", "imagine": "🥒", "mod": "silabe", "corect": [3, 6, 8], "linie": "silabe-consoane-03"},
+    {"id": "silabe-consoane-04", "mec": "bate", "faza": "impreuna", "cuvant": "lingură", "imagine": "🥄", "corect": 3, "gresite": [2, 4], "linie": "silabe-consoane-04", "greseala": "silabe-consoane-04-g"},
+    {"id": "silabe-consoane-05", "mec": "punte", "faza": "impreuna", "cuvant": "vulpe", "imagine": "🦊", "mod": "silabe", "corect": [3], "gresite": [1, 2, 4], "linie": "silabe-consoane-05", "greseala": "silabe-consoane-05-g"},
+    {"id": "silabe-consoane-06", "mec": "punte", "faza": "singur", "cuvant": "tigru", "imagine": "🐯", "mod": "silabe", "corect": [2], "gresite": [1, 3, 4], "linie": "silabe-consoane-06", "greseala": "silabe-consoane-06-g"},
+    {"id": "silabe-consoane-07", "mec": "punte", "faza": "singur", "cuvant": "hartă", "imagine": "🗺️", "mod": "silabe", "corect": [3], "gresite": [1, 2, 4], "linie": "silabe-consoane-07", "greseala": "silabe-consoane-07-g"},
+    {"id": "silabe-consoane-08", "mec": "punte", "faza": "singur", "cuvant": "umbrelă", "imagine": "☂️", "mod": "silabe", "corect": [2, 5], "gresite": [1, 3, 4, 6], "linie": "silabe-consoane-08", "greseala": "silabe-consoane-08-g"},
+    {"id": "silabe-consoane-09", "mec": "bate", "faza": "singur", "cuvant": "constructor", "imagine": "👷", "corect": 3, "gresite": [2, 4], "linie": "silabe-consoane-09", "greseala": "silabe-consoane-09-g"},
+    {"id": "silabe-consoane-10", "mec": "punte", "faza": "singur", "cuvant": "monstru", "imagine": "👹", "mod": "silabe", "corect": [3], "gresite": [1, 2, 4, 5, 6], "linie": "silabe-consoane-10", "greseala": "silabe-consoane-10-g"},
+    {"id": "silabe-consoane-11", "mec": "punte", "faza": "singur", "cuvant": "oglindă", "imagine": "🪞", "mod": "silabe", "corect": [1, 5], "gresite": [2, 3, 4, 6], "linie": "silabe-consoane-11", "greseala": "silabe-consoane-11-g"},
+    {"id": "silabe-consoane-12", "mec": "punte", "faza": "provocare", "cuvant": "sculptură", "imagine": "🗿", "mod": "silabe", "corect": [5, 7], "gresite": [1, 2, 3, 4, 6, 8], "linie": "silabe-consoane-12", "greseala": "silabe-consoane-12-g"}
+   ],
+   "laFinal": "silabe-consoane-gata"
+  },
+  {
+   "id": "silabe-impreuna",
+   "age": "7-8",
+   "subject": "romana",
+   "unit": "silabe-7-8",
+   "title": "Floa-re: două vocale, o bătaie",
+   "icon": "🌸",
+   "scene": "pajiste",
+   "sursa": "pilot-silabe",
+   "ecrane": [
+    {"id": "silabe-impreuna-01", "mec": "bate", "faza": "eu", "cuvant": "floare", "imagine": "🌸", "corect": 2, "linie": "silabe-impreuna-01"},
+    {"id": "silabe-impreuna-02", "mec": "bate", "faza": "eu", "cuvant": "câine", "imagine": "🐶", "corect": 2, "linie": "silabe-impreuna-02"},
+    {"id": "silabe-impreuna-03", "mec": "bate", "faza": "eu", "cuvant": "avion", "imagine": "✈️", "corect": 3, "linie": "silabe-impreuna-03"},
+    {"id": "silabe-impreuna-04", "mec": "bate", "faza": "impreuna", "cuvant": "soare", "imagine": "☀️", "corect": 2, "gresite": [1, 3], "linie": "silabe-impreuna-04", "greseala": "silabe-impreuna-04-g"},
+    {"id": "silabe-impreuna-05", "mec": "bate", "faza": "impreuna", "cuvant": "iepure", "imagine": "🐰", "corect": 3, "gresite": [2, 4], "linie": "silabe-impreuna-05", "greseala": "silabe-impreuna-05-g"},
+    {"id": "silabe-impreuna-06", "mec": "bate", "faza": "singur", "cuvant": "școală", "imagine": "🏫", "corect": 2, "gresite": [1, 3], "linie": "silabe-impreuna-06", "greseala": "silabe-impreuna-06-g"},
+    {"id": "silabe-impreuna-07", "mec": "bate", "faza": "singur", "cuvant": "stea", "imagine": "⭐", "corect": 1, "gresite": [2], "linie": "silabe-impreuna-07", "greseala": "silabe-impreuna-07-g"},
+    {"id": "silabe-impreuna-08", "mec": "bate", "faza": "singur", "cuvant": "maimuță", "imagine": "🐵", "corect": 3, "gresite": [2, 4], "linie": "silabe-impreuna-08", "greseala": "silabe-impreuna-08-g"},
+    {"id": "silabe-impreuna-09", "mec": "bate", "faza": "singur", "cuvant": "camion", "imagine": "🚚", "corect": 3, "gresite": [2, 4], "linie": "silabe-impreuna-09", "greseala": "silabe-impreuna-09-g"},
+    {"id": "silabe-impreuna-10", "mec": "bate", "faza": "singur", "cuvant": "curcubeu", "imagine": "🌈", "corect": 3, "gresite": [2, 4], "linie": "silabe-impreuna-10", "greseala": "silabe-impreuna-10-g"},
+    {"id": "silabe-impreuna-11", "mec": "bate", "faza": "singur", "cuvant": "dinozaur", "imagine": "🦕", "corect": 4, "gresite": [3, 5], "linie": "silabe-impreuna-11", "greseala": "silabe-impreuna-11-g"},
+    {"id": "silabe-impreuna-12", "mec": "alege", "faza": "singur", "cuvant": "broască", "imagine": "🐸", "variante": "urme", "corect": 2, "gresite": [1, 3], "linie": "silabe-impreuna-12", "greseala": "silabe-impreuna-12-g"},
+    {"id": "silabe-impreuna-13", "mec": "cos", "faza": "provocare", "corect": [{"nume": "🤝 împreună", "cuvinte": ["coroană", "pâine", "miere"]}, {"nume": "✌️ se despart", "cuvinte": ["liliac", "roșie", "sanie"]}], "linie": "silabe-impreuna-13", "greseala": "silabe-impreuna-13-g"}
+   ],
+   "laFinal": "silabe-impreuna-gata"
+  },
+  {
+   "id": "silabe-capcane",
+   "age": "7-8",
+   "subject": "romana",
+   "unit": "silabe-7-8",
+   "title": "Capcanele: ceas, pomi, copiii",
+   "icon": "⏰",
+   "scene": "toamna",
+   "sursa": "pilot-silabe",
+   "ecrane": [
+    {"id": "silabe-capcane-01", "mec": "bate", "faza": "eu", "cuvant": "ceas", "imagine": "⏰", "corect": 1, "linie": "silabe-capcane-01"},
+    {"id": "silabe-capcane-02", "mec": "bate", "faza": "eu", "cuvant": "pomi", "imagine": "🌳🌳🌳", "corect": 1, "linie": "silabe-capcane-02"},
+    {"id": "silabe-capcane-03", "mec": "bate", "faza": "eu", "cuvant": "copiii", "imagine": "🧒👧", "corect": 3, "linie": "silabe-capcane-03"},
+    {"id": "silabe-capcane-04", "mec": "bate", "faza": "impreuna", "cuvant": "lupi", "imagine": "🐺🐺", "corect": 1, "gresite": [2], "linie": "silabe-capcane-04", "greseala": "silabe-capcane-04-g"},
+    {"id": "silabe-capcane-05", "mec": "bate", "faza": "impreuna", "cuvant": "cheie", "imagine": "🔑", "corect": 2, "gresite": [1, 3], "linie": "silabe-capcane-05", "greseala": "silabe-capcane-05-g"},
+    {"id": "silabe-capcane-06", "mec": "bate", "faza": "singur", "cuvant": "ghem", "imagine": "🧶", "corect": 1, "gresite": [2], "linie": "silabe-capcane-06", "greseala": "silabe-capcane-06-g"},
+    {"id": "silabe-capcane-07", "mec": "bate", "faza": "singur", "cuvant": "urși", "imagine": "🐻🐻", "corect": 1, "gresite": [2], "linie": "silabe-capcane-07", "greseala": "silabe-capcane-07-g"},
+    {"id": "silabe-capcane-08", "mec": "bate", "faza": "singur", "cuvant": "ciupercă", "imagine": "🍄", "corect": 3, "gresite": [2, 4], "linie": "silabe-capcane-08", "greseala": "silabe-capcane-08-g"},
+    {"id": "silabe-capcane-09", "mec": "bate", "faza": "singur", "cuvant": "ghiozdan", "imagine": "🎒", "corect": 2, "gresite": [1, 3], "linie": "silabe-capcane-09", "greseala": "silabe-capcane-09-g"},
+    {"id": "silabe-capcane-10", "mec": "alege", "faza": "singur", "variante": "imagini", "corect": "melci", "gresite": ["minge", "girafă"], "linie": "silabe-capcane-10", "greseala": "silabe-capcane-10-g"},
+    {"id": "silabe-capcane-11", "mec": "alege", "faza": "provocare", "cuvant": "copii", "imagine": "🧒👧", "variante": "urme", "corect": 2, "gresite": [1, 3], "linie": "silabe-capcane-11", "greseala": "silabe-capcane-11-g"},
+    {"id": "silabe-capcane-12", "mec": "alege", "faza": "provocare", "cuvant": "copiii", "imagine": "🧒👧", "variante": "urme", "corect": 3, "gresite": [2, 4], "linie": "silabe-capcane-12", "greseala": "silabe-capcane-12-g"},
+    {"id": "silabe-capcane-13", "mec": "alege", "faza": "provocare", "variante": "imagini", "corect": "ciocolată", "gresite": ["rachetă", "cinci"], "linie": "silabe-capcane-13", "greseala": "silabe-capcane-13-g"}
+   ],
+   "laFinal": "silabe-capcane-gata"
+  },
+  {
+   "id": "silabe-rand",
+   "age": "7-8",
+   "subject": "romana",
+   "unit": "silabe-7-8",
+   "title": "La capăt de rând",
+   "icon": "✏️",
+   "scene": "apus",
+   "sursa": "pilot-silabe",
+   "ecrane": [
+    {"id": "silabe-rand-01", "mec": "punte", "faza": "eu", "cuvant": "soare", "imagine": "☀️", "mod": "rand", "corect": [3], "linie": "silabe-rand-01"},
+    {"id": "silabe-rand-02", "mec": "punte", "faza": "eu", "cuvant": "alună", "imagine": "🥜", "mod": "rand", "corect": [3], "linie": "silabe-rand-02"},
+    {"id": "silabe-rand-03", "mec": "alege", "faza": "eu", "cuvant": "stea", "imagine": "⭐", "variante": "text", "corect": "stea", "linie": "silabe-rand-03"},
+    {"id": "silabe-rand-04", "mec": "punte", "faza": "impreuna", "cuvant": "aripă", "imagine": "🪽", "mod": "rand", "corect": [3], "gresite": [1, 2, 4], "linie": "silabe-rand-04", "greseala": "silabe-rand-04-g"},
+    {"id": "silabe-rand-05", "mec": "punte", "faza": "impreuna", "cuvant": "carte", "imagine": "📖", "mod": "rand", "corect": [3], "gresite": [1, 2, 4], "linie": "silabe-rand-05", "greseala": "silabe-rand-05-g"},
+    {"id": "silabe-rand-06", "mec": "punte", "faza": "singur", "cuvant": "școală", "imagine": "🏫", "mod": "rand", "corect": [4], "gresite": [1, 2, 3, 5], "linie": "silabe-rand-06", "greseala": "silabe-rand-06-g"},
+    {"id": "silabe-rand-07", "mec": "punte", "faza": "singur", "cuvant": "omidă", "imagine": "🐛", "mod": "rand", "corect": [3], "gresite": [1, 2, 4], "linie": "silabe-rand-07", "greseala": "silabe-rand-07-g"},
+    {"id": "silabe-rand-08", "mec": "alege", "faza": "singur", "cuvant": "leu", "imagine": "🦁", "variante": "text", "explicatie": "tot cuvântul pe rândul următor", "corect": "leu", "gresite": ["le-u", "l-eu"], "linie": "silabe-rand-08", "greseala": "silabe-rand-08-g"},
+    {"id": "silabe-rand-09", "mec": "punte", "faza": "singur", "cuvant": "ureche", "imagine": "👂", "mod": "rand", "corect": [3], "gresite": [1, 2, 4, 5], "linie": "silabe-rand-09", "greseala": "silabe-rand-09-g"},
+    {"id": "silabe-rand-10", "mec": "alege", "faza": "singur", "cuvant": "maimuță", "imagine": "🐵", "variante": "text", "corect": "mai-muță", "gresite": ["ma-imuță", "maim-uță"], "linie": "silabe-rand-10", "greseala": "silabe-rand-10-g"},
+    {"id": "silabe-rand-11", "mec": "punte", "faza": "singur", "cuvant": "castravete", "imagine": "🥒", "mod": "rand", "incap": 4, "corect": [3], "gresite": [1, 2, 4, 5, 6, 7, 8, 9], "linie": "silabe-rand-11", "greseala": "silabe-rand-11-g"},
+    {"id": "silabe-rand-12", "mec": "alege", "faza": "provocare", "cuvant": "albastru", "imagine": "💙", "variante": "text", "corect": "albas-tru", "gresite": ["alba-stru", "albast-ru"], "linie": "silabe-rand-12", "greseala": "silabe-rand-12-g"}
+   ],
+   "laFinal": "silabe-rand-gata"
+  },
+  {
+   "id": "corect",
+   "age": "7-8",
+   "subject": "romana",
+   "unit": "scriem-corect",
+   "title": "Scriem corect",
+   "icon": "✍️",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "s-a / sa", "teach": "Scriem s-a, cu cratimă, când s-a întâmplat ceva: s-a jucat. Scriem sa, fără cratimă, când este a cuiva: mama sa.", "ask": "Ce punem în propoziția: Ana … jucat în parc?", "options": ["s-a", "sa"]},
+    {"pic": "ia / i-a", "teach": "Scriem ia când cineva apucă ceva: Dan ia mingea. Scriem i-a în: i-a dat o carte.", "ask": "Ce punem în propoziția: Lio … umbrela din cui?", "options": ["ia", "i-a"]},
+    {"pic": "îmbrac, împart", "teach": "Înainte de B și de P scriem M, nu N: îmbrac, împart.", "ask": "Care cuvânt este scris corect?", "options": ["împreună", "înpreună"]},
+    {"pic": "?", "teach": "La sfârșitul unei întrebări punem semnul întrebării.", "ask": "Ce semn punem la sfârșit: Unde mergi…", "options": ["?", ".", ","]},
+    {"pic": "Azi plouă.", "teach": "Prima literă a unei propoziții este mare.", "ask": "Care propoziție este scrisă corect?", "options": ["Pisica toarce.", "pisica toarce."]},
+    {"pic": "copii, copiii", "teach": "Scriem „doi copii”, cu doi de i, și „toți copiii”, cu trei de i.", "ask": "Ce punem în propoziția: Toți … se joacă?", "options": ["copiii", "copii"]}
+   ],
+   "order": {
+    "ask": "Pune cuvintele în ordine, ca să faci o propoziție.",
+    "items": ["Lio", "citește", "o poveste", "copiilor."]
+   }
+  },
+  {
+   "id": "parti",
+   "age": "7-8",
+   "subject": "romana",
+   "unit": "comoara",
+   "title": "Substantiv, verb, adjectiv",
+   "icon": "🔎",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "📖 🧒 🏔️", "teach": "Substantivul numește ființe, lucruri sau locuri: copil, carte, munte.", "ask": "Care cuvânt este substantiv?", "options": ["carte", "aleargă", "frumos"]},
+    {"pic": "🏃 ✏️ 🎤", "teach": "Verbul arată ce face cineva: aleargă, scrie, cântă.", "ask": "Care cuvânt este verb?", "options": ["scrie", "creion", "verde"]},
+    {"pic": "🍎 😀", "teach": "Adjectivul arată cum este ceva: mare, roșu, vesel.", "ask": "Care cuvânt este adjectiv?", "options": ["vesel", "cântă", "floare"]},
+    {"pic": "🐶 latră", "teach": "În propoziția „Câinele latră”, verbul este latră.", "ask": "Care este verbul din propoziția „Pisica doarme liniștită”?", "options": ["doarme", "Pisica", "liniștită"]},
+    {"pic": "🍎 măr roșu", "teach": "În expresia „măr roșu”, adjectivul este roșu.", "ask": "Care este adjectivul din expresia „floare parfumată”?", "options": ["parfumată", "floare"]},
+    {"pic": "🏙️ București", "teach": "Numele de oameni și de locuri se scriu cu literă mare: Maria, București, Dunărea.", "ask": "Care cuvânt se scrie mereu cu literă mare?", "options": ["Dunărea", "râul", "orașul"]}
+   ],
+   "sort": {
+    "ask": "Care sunt substantive și care sunt verbe?",
+    "groups": [{"name": "📦 Substantive", "items": ["școală", "câine", "minge"]}, {"name": "🏃 Verbe", "items": ["citește", "doarme", "mănâncă"]}]
+   }
+  }
+ ],
+ "recapitulari": [
+  {
+   "id": "rec-romana-7-8-1",
+   "unit": "silabe-7-8",
+   "ecrane": ["silabe-consoane-08", "silabe-impreuna-08", "silabe-capcane-12", "silabe-rand-07", "silabe-impreuna-13"]
+  }
+ ],
+ "parinti": {
+  "silabe-7-8": {
+   "titlu": "Ce am învățat azi de la Lio",
+   "silabe": "Să pun liniuța între silabe, chiar și când sunt mai multe consoane sau vocale alăturate.",
+   "acasa": "Alegeți trei cuvinte din cartea de seară. Copilul le bate, apoi le scrie cu liniuțe între silabe. Bateți și „doi copii”, apoi „toți copiii”: se aude diferența?",
+   "dacaGreseste": "Nu îi spuneți regula. Rugați-l să bată cuvântul rar și să asculte unde se oprește.",
+   "pregatit": "E pregătit pentru mai mult când desparte corect în scris 8 din 10 cuvinte noi.",
+   "deStiut": "Bătaia nu e mereu totuna cu capătul de rând: „alună” are trei bătăi, dar pe rând o despărțim alu-nă.",
+   "cuvinte": ["cas-tra-ve-te", "floa-re", "ceas", "co-pi-ii"]
+  }
+ },
+ "cuvinte": {
+  "carte": {
+   "silabe": ["car", "te"],
+   "imagine": "📖",
+   "intreg": ["cuv-carte", "Carte!"],
+   "rar": ["sil-carte", "Car… te."]
+  },
+  "tigru": {
+   "silabe": ["ti", "gru"],
+   "imagine": "🐯",
+   "intreg": ["cuv-tigru", "Tigru!"],
+   "rar": ["sil-tigru", "Ti… gru."]
+  },
+  "vulpe": {
+   "silabe": ["vul", "pe"],
+   "imagine": "🦊",
+   "intreg": ["cuv-vulpe", "Vulpe!"],
+   "rar": ["sil-vulpe", "Vul… pe."]
+  },
+  "umbrelă": {
+   "silabe": ["um", "bre", "lă"],
+   "imagine": "☂️",
+   "intreg": ["cuv-umbrelax", "Umbrelă!"],
+   "rar": ["sil-umbrelax", "Um… bre… lă."]
+  },
+  "capră": {
+   "silabe": ["ca", "pră"],
+   "imagine": "🐐",
+   "intreg": ["cuv-caprax", "Capră!"],
+   "rar": ["sil-caprax", "Ca… pră."]
+  },
+  "munte": {
+   "silabe": ["mun", "te"],
+   "imagine": "🏔️",
+   "intreg": ["cuv-munte", "Munte!"],
+   "rar": ["sil-munte", "Mun… te."]
+  },
+  "hartă": {
+   "silabe": ["har", "tă"],
+   "imagine": "🗺️",
+   "intreg": ["cuv-hartax", "Hartă!"],
+   "rar": ["sil-hartax", "Har… tă."]
+  },
+  "lingură": {
+   "silabe": ["lin", "gu", "ră"],
+   "imagine": "🥄",
+   "intreg": ["cuv-lingurax", "Lingură!"],
+   "rar": ["sil-lingurax", "Lin… gu… ră."]
+  },
+  "omidă": {
+   "silabe": ["o", "mi", "dă"],
+   "imagine": "🐛",
+   "intreg": ["cuv-omidax", "Omidă!"],
+   "rar": ["sil-omidax", "O… mi… dă."]
+  },
+  "aripă": {
+   "silabe": ["a", "ri", "pă"],
+   "imagine": "🪽",
+   "intreg": ["cuv-aripax", "Aripă!"],
+   "rar": ["sil-aripax", "A… ri… pă."]
+  },
+  "alună": {
+   "silabe": ["a", "lu", "nă"],
+   "imagine": "🥜",
+   "intreg": ["cuv-alunax", "Alună!"],
+   "rar": ["sil-alunax", "A… lu… nă."]
+  },
+  "castravete": {
+   "silabe": ["cas", "tra", "ve", "te"],
+   "imagine": "🥒",
+   "intreg": ["cuv-castravete", "Castravete!"],
+   "rar": ["sil-castravete", "Cas… tra… ve… te."]
+  },
+  "monstru": {
+   "silabe": ["mon", "stru"],
+   "imagine": "👹",
+   "intreg": ["cuv-monstru", "Monstru!"],
+   "rar": ["sil-monstru", "Mon… stru."]
+  },
+  "sculptură": {
+   "silabe": ["sculp", "tu", "ră"],
+   "imagine": "🗿",
+   "intreg": ["cuv-sculpturax", "Sculptură!"],
+   "rar": ["sil-sculpturax", "Sculp… tu… ră."]
+  },
+  "constructor": {
+   "silabe": ["con", "struc", "tor"],
+   "imagine": "👷",
+   "intreg": ["cuv-constructor", "Constructor!"],
+   "rar": ["sil-constructor", "Con… struc… tor."]
+  },
+  "albastru": {
+   "silabe": ["al", "bas", "tru"],
+   "imagine": "💙",
+   "intreg": ["cuv-albastru", "Albastru!"],
+   "rar": ["sil-albastru", "Al… bas… tru."]
+  },
+  "oglindă": {
+   "silabe": ["o", "glin", "dă"],
+   "imagine": "🪞",
+   "intreg": ["cuv-oglindax", "Oglindă!"],
+   "rar": ["sil-oglindax", "O… glin… dă."]
+  },
+  "leu": {"silabe": ["leu"], "imagine": "🦁", "intreg": ["cuv-leu", "Leu!"]},
+  "stea": {"silabe": ["stea"], "imagine": "⭐", "intreg": ["cuv-stea", "Stea!"]},
+  "soare": {
+   "silabe": ["soa", "re"],
+   "imagine": "☀️",
+   "intreg": ["cuv-soare", "Soare!"],
+   "rar": ["sil-soare", "Soa… re."]
+  },
+  "floare": {
+   "silabe": ["floa", "re"],
+   "imagine": "🌸",
+   "intreg": ["cuv-floare", "Floare!"],
+   "rar": ["sil-floare", "Floa… re."]
+  },
+  "broască": {
+   "silabe": ["broas", "că"],
+   "imagine": "🐸",
+   "intreg": ["cuv-broascax", "Broască!"],
+   "rar": ["sil-broascax", "Broas… că."]
+  },
+  "școală": {
+   "silabe": ["școa", "lă"],
+   "imagine": "🏫",
+   "intreg": ["cuv-sxcoalax", "Școală!"],
+   "rar": ["sil-sxcoalax", "Școa… lă."]
+  },
+  "câine": {
+   "silabe": ["câi", "ne"],
+   "imagine": "🐶",
+   "intreg": ["cuv-cixine", "Câine!"],
+   "rar": ["sil-cixine", "Câi… ne."]
+  },
+  "pâine": {
+   "silabe": ["pâi", "ne"],
+   "imagine": "🍞",
+   "intreg": ["cuv-pixine", "Pâine!"],
+   "rar": ["sil-pixine", "Pâi… ne."]
+  },
+  "miere": {
+   "silabe": ["mie", "re"],
+   "imagine": "🍯",
+   "intreg": ["cuv-miere", "Miere!"],
+   "rar": ["sil-miere", "Mie… re."]
+  },
+  "iepure": {
+   "silabe": ["ie", "pu", "re"],
+   "imagine": "🐰",
+   "intreg": ["cuv-iepure", "Iepure!"],
+   "rar": ["sil-iepure", "Ie… pu… re."]
+  },
+  "coroană": {
+   "silabe": ["co", "roa", "nă"],
+   "imagine": "👑",
+   "intreg": ["cuv-coroanax", "Coroană!"],
+   "rar": ["sil-coroanax", "Co… roa… nă."]
+  },
+  "maimuță": {
+   "silabe": ["mai", "mu", "ță"],
+   "imagine": "🐵",
+   "intreg": ["cuv-maimutxax", "Maimuță!"],
+   "rar": ["sil-maimutxax", "Mai… mu… ță."]
+  },
+  "curcubeu": {
+   "silabe": ["cur", "cu", "beu"],
+   "imagine": "🌈",
+   "intreg": ["cuv-curcubeu", "Curcubeu!"],
+   "rar": ["sil-curcubeu", "Cur… cu… beu."]
+  },
+  "avion": {
+   "silabe": ["a", "vi", "on"],
+   "imagine": "✈️",
+   "intreg": ["cuv-avion", "Avion!"],
+   "rar": ["sil-avion", "A… vi… on."]
+  },
+  "camion": {
+   "silabe": ["ca", "mi", "on"],
+   "imagine": "🚚",
+   "intreg": ["cuv-camion", "Camion!"],
+   "rar": ["sil-camion", "Ca… mi… on."]
+  },
+  "liliac": {
+   "silabe": ["li", "li", "ac"],
+   "imagine": "🦇",
+   "intreg": ["cuv-liliac", "Liliac!"],
+   "rar": ["sil-liliac", "Li… li… ac."]
+  },
+  "dinozaur": {
+   "silabe": ["di", "no", "za", "ur"],
+   "imagine": "🦕",
+   "intreg": ["cuv-dinozaur", "Dinozaur!"],
+   "rar": ["sil-dinozaur", "Di… no… za… ur."]
+  },
+  "roșie": {
+   "silabe": ["ro", "și", "e"],
+   "imagine": "🍅",
+   "intreg": ["cuv-rosxie", "Roșie!"],
+   "rar": ["sil-rosxie", "Ro… și… e."]
+  },
+  "sanie": {
+   "silabe": ["sa", "ni", "e"],
+   "imagine": "🛷",
+   "intreg": ["cuv-sanie", "Sanie!"],
+   "rar": ["sil-sanie", "Sa… ni… e."]
+  },
+  "ceas": {"silabe": ["ceas"], "imagine": "⏰", "intreg": ["cuv-ceas", "Ceas!"]},
+  "ghem": {"silabe": ["ghem"], "imagine": "🧶", "intreg": ["cuv-ghem", "Ghem!"]},
+  "cinci": {"silabe": ["cinci"], "imagine": "🖐️", "intreg": ["cuv-cinci", "Cinci!"]},
+  "cheie": {
+   "silabe": ["che", "ie"],
+   "imagine": "🔑",
+   "intreg": ["cuv-cheie", "Cheie!"],
+   "rar": ["sil-cheie", "Che… ie."]
+  },
+  "ghiozdan": {
+   "silabe": ["ghioz", "dan"],
+   "imagine": "🎒",
+   "intreg": ["cuv-ghiozdan", "Ghiozdan!"],
+   "rar": ["sil-ghiozdan", "Ghioz… dan."]
+  },
+  "minge": {
+   "silabe": ["min", "ge"],
+   "imagine": "⚽",
+   "intreg": ["cuv-minge", "Minge!"],
+   "rar": ["sil-minge", "Min… ge."]
+  },
+  "girafă": {
+   "silabe": ["gi", "ra", "fă"],
+   "imagine": "🦒",
+   "intreg": ["cuv-girafax", "Girafă!"],
+   "rar": ["sil-girafax", "Gi… ra… fă."]
+  },
+  "ciupercă": {
+   "silabe": ["ciu", "per", "că"],
+   "imagine": "🍄",
+   "intreg": ["cuv-ciupercax", "Ciupercă!"],
+   "rar": ["sil-ciupercax", "Ciu… per… că."]
+  },
+  "ureche": {
+   "silabe": ["u", "re", "che"],
+   "imagine": "👂",
+   "intreg": ["cuv-ureche", "Ureche!"],
+   "rar": ["sil-ureche", "U… re… che."]
+  },
+  "rachetă": {
+   "silabe": ["ra", "che", "tă"],
+   "imagine": "🚀",
+   "intreg": ["cuv-rachetax", "Rachetă!"],
+   "rar": ["sil-rachetax", "Ra… che… tă."]
+  },
+  "ciocolată": {
+   "silabe": ["cio", "co", "la", "tă"],
+   "imagine": "🍫",
+   "intreg": ["cuv-ciocolatax", "Ciocolată!"],
+   "rar": ["sil-ciocolatax", "Cio… co… la… tă."]
+  },
+  "pomi": {"silabe": ["pomi"], "imagine": "🌳🌳🌳", "intreg": ["cuv-pomi", "Pomi!"]},
+  "lupi": {"silabe": ["lupi"], "imagine": "🐺🐺", "intreg": ["cuv-lupi", "Lupi!"]},
+  "urși": {"silabe": ["urși"], "imagine": "🐻🐻", "intreg": ["cuv-ursxi", "Urși!"]},
+  "melci": {"silabe": ["melci"], "imagine": "🐌🐌", "intreg": ["cuv-melci", "Melci!"]},
+  "copii": {
+   "silabe": ["co", "pii"],
+   "imagine": "🧒👧",
+   "intreg": ["cuv-copii", "Copii!"],
+   "rar": ["sil-copii", "Co… pii."]
+  },
+  "copiii": {
+   "silabe": ["co", "pi", "ii"],
+   "imagine": "🧒👧",
+   "intreg": ["cuv-copiii", "Copiii!"],
+   "rar": ["sil-copiii", "Co… pi… ii."]
+  }
+ },
+ "replici": {
+  "silabe-consoane-01": {
+   "text": "Când două consoane stau alăturate, de obicei puntea cade între ele: mun-te. N rămâne pe un mal, T pe celălalt.",
+   "tts": "Când două consoane stau alăturate, de obicei puntea cade între ele… mun… te. N rămâne pe un mal, T pe celălalt.",
+   "ton": "vesel",
+   "batai": [["munte", [[1, 0], [2, 0]]]]
+  },
+  "silabe-consoane-02": {
+   "text": "Dar L și R se țin de prietenul din față: ca-pră. P și R nu se despart, așa că puntea cade înaintea lor.",
+   "tts": "Dar L și R se țin de prietenul din față… ca… pră. P și R nu se despart, așa că puntea cade înaintea lor.",
+   "ton": "vesel",
+   "batai": [["capră", [[1, 0], [2, 0]]]]
+  },
+  "silabe-consoane-03": {
+   "text": "La trei consoane, puntea cade de obicei după prima: cas-tra-ve-te. S rămâne, TR pleacă mai departe.",
+   "tts": "La trei consoane, puntea cade de obicei după prima… cas… tra… ve… te. S rămâne, te, re pleacă mai departe.",
+   "ton": "vesel",
+   "batai": [["castravete", [[1, 0], [2, 0], [3, 0], [4, 0]]]]
+  },
+  "silabe-consoane-04": {
+   "text": "Batem împreună: lin-gu-ră!",
+   "tts": "Batem împreună… lin… gu… ră!",
+   "ton": "vesel",
+   "batai": [["lingură", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-consoane-04-g": {
+   "text": "Fiecare silabă are o vocală a ei: I, U, Ă. Trei vocale aici, trei bătăi: lin-gu-ră.",
+   "tts": "Fiecare silabă are o vocală a ei: I, U, Ă. Trei vocale aici, trei bătăi… lin… gu… ră.",
+   "ton": "calm",
+   "batai": [["lingură", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-consoane-05": {"text": "Împreună: unde cade puntea în vulpe?", "ton": "vesel"},
+  "silabe-consoane-05-g": {
+   "text": "La mijloc sunt L și P. Una rămâne, una trece: vul-pe. Spune-o rar și o auzi.",
+   "tts": "La mijloc sunt L și P. Una rămâne, una trece… vul… pe. Spune-o rar și o auzi.",
+   "ton": "calm",
+   "batai": [["vulpe", [[1, 0], [2, 0]]]]
+  },
+  "silabe-consoane-06": {"text": "Unde cade puntea în tigru?", "ton": "vesel"},
+  "silabe-consoane-06-g": {
+   "text": "G și R se spun împreună, ca un mârâit: gr! Nu le despărțim: ti-gru.",
+   "tts": "G și R se spun împreună, ca un mârâit: gr! Nu le despărțim… ti… gru.",
+   "ton": "calm",
+   "batai": [["tigru", [[1, 0], [2, 0]]]]
+  },
+  "silabe-consoane-07": {"text": "Unde cade puntea în hartă?", "ton": "vesel"},
+  "silabe-consoane-07-g": {
+   "text": "R e în față, nu în spate, deci nu se lipește de T. Fiecare pe malul ei: har-tă.",
+   "tts": "R e în față, nu în spate, deci nu se lipește de T. Fiecare pe malul ei… har… tă.",
+   "ton": "calm",
+   "batai": [["hartă", [[1, 0], [2, 0]]]]
+  },
+  "silabe-consoane-08": {"text": "Pune cele două punți în umbrelă!", "ton": "vesel"},
+  "silabe-consoane-08-g": {
+   "text": "Sunt trei consoane: M, B, R. M rămâne, iar BR merg împreună: um-bre-lă.",
+   "tts": "Sunt trei consoane: M, B, R. M rămâne, iar be, re merg împreună… um… bre… lă.",
+   "ton": "calm",
+   "batai": [["umbrelă", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-consoane-09": {"text": "Poartă cască! Bate tu: constructor!", "ton": "vesel"},
+  "silabe-consoane-09-g": {
+   "text": "Are multe consoane, dar numai trei vocale: O, U, O. Trei bătăi: con-struc-tor.",
+   "tts": "Are multe consoane, dar numai trei vocale: O, U, O. Trei bătăi… con… struc… tor.",
+   "ton": "calm",
+   "batai": [["constructor", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-consoane-10": {"text": "Nu te speria! Unde cade puntea în monstru?", "ton": "vesel"},
+  "silabe-consoane-10-g": {
+   "text": "Patru consoane la rând! Rămâne doar N, iar STR trece cu totul: mon-stru.",
+   "tts": "Patru consoane la rând! Rămâne doar N, iar se, te, re trece cu totul… mon… stru.",
+   "ton": "calm",
+   "batai": [["monstru", [[1, 0], [2, 0]]]]
+  },
+  "silabe-consoane-11": {"text": "Pune cele două punți în oglindă!", "ton": "vesel"},
+  "silabe-consoane-11-g": {
+   "text": "G și L nu se despart, dar N și D da: o-glin-dă. O rămâne o silabă de o literă.",
+   "tts": "G și L nu se despart, dar N și D da… o… glin… dă. O rămâne o silabă de o literă.",
+   "ton": "calm",
+   "batai": [["oglindă", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-consoane-12": {"text": "Proba grea: pune punțile în sculptură!", "ton": "vesel"},
+  "silabe-consoane-12-g": {
+   "text": "Aici e o excepție: L și P rămân împreună, iar T trece: sculp-tu-ră. Așa e mai ușor de spus.",
+   "tts": "Aici e o excepție: L și P rămân împreună, iar T trece… sculp… tu… ră. Așa e mai ușor de spus.",
+   "ton": "calm",
+   "batai": [["sculptură", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-consoane-gata": {"text": "Azi ai pus punți printre consoane, chiar și în castravete!", "ton": "entuziasmat"},
+  "silabe-impreuna-01": {
+   "text": "floa-re. O și A se spun dintr-o suflare, așa că stau în aceeași silabă. Două bătăi, nu trei!",
+   "tts": "Floa… re. O și A se spun dintr-o suflare, așa că stau în aceeași silabă. Două bătăi, nu trei!",
+   "ton": "vesel",
+   "batai": [["floare", [[0, 0], [1, 0]]]]
+  },
+  "silabe-impreuna-02": {
+   "text": "câi-ne. Â și I se țin de mână. Dacă le desparți, câinele nu mai știe că îl strigi!",
+   "tts": "Câi… ne. Â și I se țin de mână. Dacă le desparți, câinele nu mai știe că îl strigi!",
+   "ton": "vesel",
+   "batai": [["câine", [[0, 0], [1, 0]]]]
+  },
+  "silabe-impreuna-03": {
+   "text": "Uneori vocalele se ceartă: a-vi-on. I și O au fiecare bătaia lor. De aceea ascultăm, nu ghicim.",
+   "tts": "Uneori vocalele se ceartă… a… vi… on. I și O au fiecare bătaia lor. De aceea ascultăm, nu ghicim.",
+   "ton": "vesel",
+   "batai": [["avion", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-impreuna-04": {
+   "text": "Batem împreună: soa-re!",
+   "tts": "Batem împreună… soa… re!",
+   "ton": "vesel",
+   "batai": [["soare", [[1, 0], [2, 0]]]]
+  },
+  "silabe-impreuna-04-g": {
+   "text": "Trage-l pe O spre A, dintr-o suflare: soa. Apoi vine re. Două bătăi, deci două silabe.",
+   "tts": "Trage-l pe O spre A, dintr-o suflare… soa. Apoi vine… re. Două bătăi, deci două silabe.",
+   "ton": "calm"
+  },
+  "silabe-impreuna-05": {
+   "text": "Batem împreună: ie-pu-re!",
+   "tts": "Batem împreună… ie… pu… re!",
+   "ton": "vesel",
+   "batai": [["iepure", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-impreuna-05-g": {
+   "text": "Iepurele sare de trei ori, nu de patru. Prima săritură e ie, dintr-odată: ie-pu-re.",
+   "tts": "Iepurele sare de trei ori, nu de patru. Prima săritură e… ie… dintr-odată… ie… pu… re.",
+   "ton": "calm",
+   "batai": [["iepure", [[3, 0], [4, 0], [5, 0]]]]
+  },
+  "silabe-impreuna-06": {"text": "A sunat clopoțelul! Bate tu: școală!", "ton": "vesel"},
+  "silabe-impreuna-06-g": {
+   "text": "Pune palma sub bărbie: la școa coboară o singură dată. Apoi lă. În total, două.",
+   "tts": "Pune palma sub bărbie: la… școa… coboară o singură dată. Apoi… lă. În total, două.",
+   "ton": "calm"
+  },
+  "silabe-impreuna-07": {"text": "Pune-ți o dorință! Bate tu: stea!", "ton": "vesel"},
+  "silabe-impreuna-07-g": {
+   "text": "E și A strălucesc împreună, într-o singură silabă: stea! O bătaie.",
+   "ton": "calm",
+   "batai": [["stea", [[0, 0.77]]]]
+  },
+  "silabe-impreuna-08": {"text": "Cine se strâmbă? Bate tu: maimuță!", "ton": "vesel"},
+  "silabe-impreuna-08-g": {
+   "text": "A și I fac echipă la început: mai. Apoi mu și ță. Trei bătăi: mai-mu-ță.",
+   "tts": "A și I fac echipă la început… mai. Apoi… mu… și… ță. Trei bătăi… mai… mu… ță.",
+   "ton": "calm",
+   "batai": [["maimuță", [[6, 0], [7, 0], [8, 0]]]]
+  },
+  "silabe-impreuna-09": {"text": "Încarcă bine! Bate tu: camion!", "ton": "vesel"},
+  "silabe-impreuna-09-g": {
+   "text": "Aici I și O nu se înțeleg, fiecare vrea bătaia lui: ca-mi-on. Trei bătăi.",
+   "tts": "Aici I și O nu se înțeleg, fiecare vrea bătaia lui… ca… mi… on. Trei bătăi.",
+   "ton": "calm",
+   "batai": [["camion", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-impreuna-10": {"text": "A ieșit după ploaie! Bate tu: curcubeu!", "ton": "vesel"},
+  "silabe-impreuna-10-g": {
+   "text": "E și U de la sfârșit se spun dintr-o suflare: beu. Trei bătăi: cur-cu-beu.",
+   "tts": "E și U de la sfârșit se spun dintr-o suflare… beu. Trei bătăi… cur… cu… beu.",
+   "ton": "calm",
+   "batai": [["curcubeu", [[2, 0], [3, 0], [4, 0]]]]
+  },
+  "silabe-impreuna-11": {"text": "Vine de foarte departe! Bate tu: dinozaur!", "ton": "vesel"},
+  "silabe-impreuna-11-g": {
+   "text": "A și U se despart aici: za, apoi ur. Patru bătăi: di-no-za-ur.",
+   "tts": "A și U se despart aici… za… apoi… ur. Patru bătăi… di… no… za… ur.",
+   "ton": "calm",
+   "batai": [["dinozaur", [[4, 0], [5, 0], [6, 0], [7, 0]]]]
+  },
+  "silabe-impreuna-12": {"text": "Câte silabe are broască?", "ton": "vesel"},
+  "silabe-impreuna-12-g": {
+   "text": "O și A sar împreună pe același nufăr: broas-că. Câte sărituri ai auzit?",
+   "tts": "O și A sar împreună pe același nufăr… broas… că. Câte sărituri ai auzit?",
+   "ton": "calm",
+   "batai": [["broască", [[1, 0], [2, 0]]]]
+  },
+  "silabe-impreuna-13": {"text": "Vocalele vecine stau împreună sau se despart?", "ton": "vesel"},
+  "silabe-impreuna-13-g": {
+   "text": "Spune cuvântul rar și oprește-te între vocale. Dacă sună ciudat, ele stau împreună.",
+   "ton": "calm"
+  },
+  "silabe-impreuna-gata": {"text": "Azi ai auzit când două vocale fac o singură bătaie!", "ton": "entuziasmat"},
+  "silabe-capcane-01": {
+   "text": "Văd E și A, dar aud o singură bătaie: ceas! Aici E doar îl ajută pe C să sune ca în „cireașă”.",
+   "ton": "vesel",
+   "batai": [["ceas", [[0, 0.4]]]]
+  },
+  "silabe-capcane-02": {
+   "text": "Un pom, mai mulți pomi. I de la sfârșit e doar șoptit, nu primește bătaie: pomi! O silabă.",
+   "ton": "vesel",
+   "batai": [["pomi", [[0, 0.83]]]]
+  },
+  "silabe-capcane-03": {
+   "text": "Un copil, doi co-pii. Dar când vin toți pe care îi știm: co-pi-ii! Trei bătăi, trei de I.",
+   "tts": "Un copil, doi… co… pii. Dar când vin toți pe care îi știm… co… pi… ii! Trei bătăi, trei de I.",
+   "ton": "vesel",
+   "batai": [["copii", [[1, 0], [2, 0]]], ["copiii", [[3, 0], [4, 0], [5, 0]]]]
+  },
+  "silabe-capcane-04": {"text": "Șoptim împreună sfârșitul: lupi!", "ton": "vesel", "batai": [["lupi", [[0, 0.84]]]]},
+  "silabe-capcane-04-g": {
+   "text": "Pune mâna la gură: la I iese doar puțin aer. Nu e silabă! Lupi are o bătaie.",
+   "ton": "calm",
+   "batai": [["lupi", [[0, 0.76]]]]
+  },
+  "silabe-capcane-05": {
+   "text": "Batem împreună: che-ie!",
+   "tts": "Batem împreună… che… ie!",
+   "ton": "vesel",
+   "batai": [["cheie", [[1, 0], [2, 0]]]]
+  },
+  "silabe-capcane-05-g": {
+   "text": "C, H și E fac echipă: che. Apoi vine ie. Două bătăi, cât să învârți cheia de două ori.",
+   "tts": "C, H și E fac echipă… che. Apoi vine… ie. Două bătăi, cât să învârți cheia de două ori.",
+   "ton": "calm"
+  },
+  "silabe-capcane-06": {"text": "E din lâna Miei! Bate tu: ghem!", "ton": "vesel"},
+  "silabe-capcane-06-g": {
+   "text": "H nu se aude, doar îl ajută pe G. Rămâne o singură vocală, E, deci o bătaie: ghem!",
+   "ton": "calm",
+   "batai": [["ghem", [[0, 0.94]]]]
+  },
+  "silabe-capcane-07": {"text": "Mor, mor! Bate tu: urși!", "ton": "vesel"},
+  "silabe-capcane-07-g": {
+   "text": "Un urs, doi urși. Sunt mai mulți, dar bătaia e tot una: I de la sfârșit e șoptit.",
+   "ton": "calm",
+   "batai": [["urși", [[0, 0.15]]]]
+  },
+  "silabe-capcane-08": {"text": "Are pălărie roșie! Bate tu: ciupercă!", "ton": "vesel"},
+  "silabe-capcane-08-g": {
+   "text": "I de după C e doar un semn de scriere, nu îl batem: ciu-per-că. Trei bătăi.",
+   "tts": "I de după C e doar un semn de scriere, nu îl batem… ciu… per… că. Trei bătăi.",
+   "ton": "calm",
+   "batai": [["ciupercă", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-capcane-09": {"text": "Ce greu e! Bate tu: ghiozdan!", "ton": "vesel"},
+  "silabe-capcane-09-g": {
+   "text": "G, H și I lucrează pentru O: ghioz, dintr-o mișcare. Apoi dan. Două bătăi: ghioz-dan.",
+   "tts": "G, H și I lucrează pentru O… ghioz… dintr-o mișcare. Apoi… dan. Două bătăi… ghioz… dan.",
+   "ton": "calm",
+   "batai": [["ghiozdan", [[5, 0], [6, 0]]]]
+  },
+  "silabe-capcane-10": {"text": "Care cuvânt are o singură silabă?", "ton": "vesel"},
+  "silabe-capcane-10-g": {
+   "text": "Caută un I șoptit la sfârșit. min-ge are două silabe, iar gi-ra-fă are trei.",
+   "tts": "Caută un I șoptit la sfârșit. Min… ge… are două silabe, iar… gi… ra… fă… are trei.",
+   "ton": "calm",
+   "batai": [["minge", [[1, 0], [2, 0]]], ["girafă", [[4, 0], [5, 0], [6, 0]]]]
+  },
+  "silabe-capcane-11": {"text": "Câte silabe are copii, ca în „doi copii”?", "ton": "vesel"},
+  "silabe-capcane-11-g": {
+   "text": "Pii de la sfârșit se spune dintr-o suflare: co-pii. Câte bătăi ai făcut?",
+   "tts": "Pii… de la sfârșit se spune dintr-o suflare… co… pii. Câte bătăi ai făcut?",
+   "ton": "calm",
+   "batai": [["copii", [[2, 0], [3, 0]]]]
+  },
+  "silabe-capcane-12": {"text": "Câte silabe are copiii, ca în „toți copiii”?", "ton": "vesel"},
+  "silabe-capcane-12-g": {
+   "text": "Ultimul I are și el bătaia lui: co-pi-ii. Ascultă, e mai lung decât „copii”!",
+   "tts": "Ultimul I are și el bătaia lui… co… pi… ii. Ascultă, e mai lung decât „copii”!",
+   "ton": "calm",
+   "batai": [["copiii", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-capcane-13": {"text": "Care cuvânt are cele mai multe silabe?", "ton": "vesel"},
+  "silabe-capcane-13-g": {
+   "text": "Nu te lua după litere, bate: cinci, una. ra-che-tă, trei. cio-co-la-tă, patru!",
+   "tts": "Nu te lua după litere, bate: cinci, una. Ra… che… tă… trei. Cio… co… la… tă… patru!",
+   "ton": "calm",
+   "batai": [["rachetă", [[1, 0], [2, 0], [3, 0]]], ["ciocolată", [[5, 0], [6, 0], [7, 0], [8, 0]]]]
+  },
+  "silabe-capcane-gata": {"text": "Azi ai ocolit capcanele: ceas, pomi și copiii!", "ton": "entuziasmat"},
+  "silabe-rand-01": {
+   "text": "Cuvântul nu mai încape pe rând? Pun liniuța între silabe și restul coboară: soa-re.",
+   "tts": "Cuvântul nu mai încape pe rând? Pun liniuța între silabe și restul coboară… soa… re.",
+   "ton": "vesel",
+   "batai": [["soare", [[1, 0], [2, 0]]]]
+  },
+  "silabe-rand-02": {
+   "text": "Alună are trei silabe, dar nu las un A singur la capăt de rând. Scriu alu, liniuță, nă.",
+   "tts": "Alună are trei silabe, dar nu las un A singur la capăt de rând. Scriu… alu… liniuță… nă.",
+   "ton": "vesel"
+  },
+  "silabe-rand-03": {
+   "text": "Stea are o singură silabă, deci nu se rupe niciodată. O scriem toată pe rândul următor.",
+   "ton": "vesel",
+   "batai": [["stea", [[0, 0.0]]]]
+  },
+  "silabe-rand-04": {"text": "Împreună: unde o rupem pe aripă la capăt de rând?", "ton": "vesel"},
+  "silabe-rand-04-g": {
+   "text": "Silabele sunt a-ri-pă, dar A nu stă singur la capăt. Îl ținem lângă ri: ari, liniuță, pă.",
+   "tts": "Silabele sunt… a… ri… pă… dar A nu stă singur la capăt. Îl ținem lângă… ri… ari… liniuță… pă.",
+   "ton": "calm",
+   "batai": [["aripă", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-rand-05": {"text": "Împreună: unde pui liniuța în carte?", "ton": "vesel"},
+  "silabe-rand-05-g": {
+   "text": "Liniuța cade exact unde batem: car-te. Încearcă să spui rte. Nu se poate!",
+   "tts": "Liniuța cade exact unde batem… car… te. Încearcă să spui… rte. Nu se poate!",
+   "ton": "calm",
+   "batai": [["carte", [[1, 0], [2, 0]]]]
+  },
+  "silabe-rand-06": {"text": "Unde pui liniuța în școală?", "ton": "vesel"},
+  "silabe-rand-06-g": {
+   "text": "OA nu se rupe nici la capăt de rând. Întâi silaba școa, apoi lă.",
+   "tts": "O și a nu se rupe nici la capăt de rând. Întâi silaba… școa… apoi… lă.",
+   "ton": "calm"
+  },
+  "silabe-rand-07": {"text": "Unde pui liniuța în omidă?", "ton": "vesel"},
+  "silabe-rand-07-g": {
+   "text": "Dacă lași doar O, se simte singur la capăt de rând. Ia-l și pe mi: omi, liniuță, dă.",
+   "tts": "Dacă lași doar O, se simte singur la capăt de rând. Ia-l și pe… mi… omi… liniuță… dă.",
+   "ton": "calm"
+  },
+  "silabe-rand-08": {"text": "Leu nu mai încape pe rând. Ce faci?", "ton": "vesel"},
+  "silabe-rand-08-g": {
+   "text": "Bate-l: leu, o singură dată. Ce are o silabă nu se rupe, ci trece întreg pe rândul următor.",
+   "ton": "calm",
+   "batai": [["leu", [[0, 0.09]]]]
+  },
+  "silabe-rand-09": {"text": "Unde pui liniuța în ureche?", "ton": "vesel"},
+  "silabe-rand-09-g": {
+   "text": "CHE rămâne întreg, iar U nu stă singur la capăt: ure, liniuță, che.",
+   "tts": "Che rămâne întreg, iar U nu stă singur la capăt… ure… liniuță… che.",
+   "ton": "calm"
+  },
+  "silabe-rand-10": {"text": "Cum rupi corect maimuță la capăt de rând?", "ton": "vesel"},
+  "silabe-rand-10-g": {
+   "text": "Caută silabele: mai-mu-ță. A și I stau împreună, iar M trece lângă U.",
+   "tts": "Caută silabele… mai… mu… ță. A și I stau împreună, iar M trece lângă U.",
+   "ton": "calm",
+   "batai": [["maimuță", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-rand-11": {"text": "Mai încap trei litere și liniuța. Unde rupi castravete?", "ton": "vesel"},
+  "silabe-rand-11-g": {
+   "text": "Rândul e scurt! Rămâne doar prima silabă, iar celelalte coboară: cas-tra-ve-te.",
+   "tts": "Rândul e scurt! Rămâne doar prima silabă, iar celelalte coboară… cas… tra… ve… te.",
+   "ton": "calm",
+   "batai": [["castravete", [[1, 0], [2, 0], [3, 0], [4, 0]]]]
+  },
+  "silabe-rand-12": {"text": "Cum rupi corect albastru la capăt de rând?", "ton": "vesel"},
+  "silabe-rand-12-g": {
+   "text": "Din S, T, R, doar prima rămâne sus. TR nu se desparte: al-bas-tru.",
+   "tts": "Din S, T, R, doar prima rămâne sus. Te, re nu se desparte… al… bas… tru.",
+   "ton": "calm",
+   "batai": [["albastru", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-rand-gata": {"text": "Azi ai învățat să rupi corect cuvintele la capăt de rând!", "ton": "entuziasmat"}
+ }
+}

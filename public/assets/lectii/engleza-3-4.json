@@ -1,0 +1,38 @@
+{
+ "lectii": [
+  {
+   "id": "en-animale",
+   "age": "3-4",
+   "subject": "engleza",
+   "unit": "primele-cuvinte",
+   "title": "Animale în engleză",
+   "icon": "🐱",
+   "scene": "pajiste",
+   "words": [
+    {"pic": "🐱", "en": "cat", "ro": "pisică"},
+    {"pic": "🐶", "en": "dog", "ro": "câine"},
+    {"pic": "🐮", "en": "cow", "ro": "vacă"},
+    {"pic": "🐟", "en": "fish", "ro": "pește"},
+    {"pic": "🐦", "en": "bird", "ro": "pasăre"},
+    {"pic": "🐸", "en": "frog", "ro": "broască"}
+   ]
+  },
+  {
+   "id": "en-culori",
+   "age": "3-4",
+   "subject": "engleza",
+   "unit": "primele-cuvinte",
+   "title": "Culori în engleză",
+   "icon": "💙",
+   "scene": "lac",
+   "words": [
+    {"pic": "❤️", "en": "red", "ro": "roșu"},
+    {"pic": "💙", "en": "blue", "ro": "albastru"},
+    {"pic": "💛", "en": "yellow", "ro": "galben"},
+    {"pic": "💚", "en": "green", "ro": "verde"},
+    {"pic": "💜", "en": "purple", "ro": "mov"},
+    {"pic": "🖤", "en": "black", "ro": "negru"}
+   ]
+  }
+ ]
+}

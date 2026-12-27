@@ -1,0 +1,43 @@
+{
+ "lectii": [
+  {
+   "id": "en-salut",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "ma-prezint",
+   "title": "Vorbim politicos",
+   "icon": "👋",
+   "scene": "lac",
+   "words": [
+    {"pic": "👋 😀", "en": "hello", "ro": "bună"},
+    {"pic": "🌅 😀", "en": "good morning", "ro": "bună dimineața"},
+    {"pic": "🌙 😴", "en": "good night", "ro": "noapte bună"},
+    {"pic": "🎁 🤗", "en": "thank you", "ro": "mulțumesc"},
+    {"pic": "🍪 🙏", "en": "please", "ro": "te rog"},
+    {"pic": "🚪 👋", "en": "goodbye", "ro": "la revedere"}
+   ],
+   "order": {"ask": "Pune cuvintele în ordine, ca să spui: Numele meu este Lio.", "items": ["My", "name", "is", "Lio."]}
+  },
+  {
+   "id": "en-scoala",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "ma-prezint",
+   "title": "La școală, în engleză",
+   "icon": "🏫",
+   "scene": "toamna",
+   "words": [
+    {"pic": "📖", "en": "book", "ro": "carte"},
+    {"pic": "✏️", "en": "pencil", "ro": "creion"},
+    {"pic": "🏫", "en": "school", "ro": "școală"},
+    {"pic": "🎒", "en": "school bag", "ro": "ghiozdan"},
+    {"pic": "⏰", "en": "clock", "ro": "ceas"},
+    {"pic": "🚪", "en": "door", "ro": "ușă"}
+   ],
+   "order": {
+    "ask": "Pune cuvintele în ordine, ca să spui: Am o carte roșie.",
+    "items": ["I", "have", "a", "red", "book."]
+   }
+  }
+ ]
+}

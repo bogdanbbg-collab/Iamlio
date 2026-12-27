@@ -29,6 +29,7 @@ from pathlib import Path
 import canon
 import consum
 import imagini
+import lectii
 import loturi
 import pregatire
 import seo
@@ -41,7 +42,6 @@ LIO_LINES_FILE = ROOT / "public" / "assets" / "lio-replici.json"
 LIO_AUDIO_DIR = ROOT / "public" / "assets" / "audio"
 GAMES_LINES_FILE = ROOT / "public" / "assets" / "jocuri-replici.json"
 GAMES_AUDIO_DIR = LIO_AUDIO_DIR / "jocuri"
-LESSONS_FILE = ROOT / "public" / "assets" / "invata.json"
 LESSONS_AUDIO_DIR = LIO_AUDIO_DIR / "invata"
 ENGLISH_AUDIO_DIR = LIO_AUDIO_DIR / "engleza"
 ENGLISH_VOICES = {"feminin": "en-GB-SoniaNeural"}  # cuvintele englezești, cu accent corect
@@ -909,11 +909,13 @@ def cmd_stage():
         entry["cover"] = f"stories/{entry['id']}/{by_id[entry['id']]['cover']['image']}"
     write_index(BUILD_DIR / "stories" / "index.json", entries)
     stage_previews(previews)
+    lectii.write_views(BUILD_DIR / "assets")
     add_asset_versions(BUILD_DIR)
     library = json.loads((BUILD_DIR / "stories" / "index.json").read_text(encoding="utf-8"))
     seo.write_all(BUILD_DIR, library.get("stories") or [], published)
     # la final, ca să prindă și paginile făcute de seo.py (p/, categoriile) și manifestul aplicației
-    add_image_versions([*BUILD_DIR.glob("*.html"), *BUILD_DIR.glob("*/*.html"), BUILD_DIR / "manifest.webmanifest"],
+    add_image_versions([*BUILD_DIR.glob("*.html"), *BUILD_DIR.glob("*/*.html"), *BUILD_DIR.glob("metoda/*/*.html"),
+                        BUILD_DIR / "manifest.webmanifest"],
                        image_versions(BUILD_DIR))
     write_admin_info(entries, personal, invalid, waiting)  # la final, ca mărimea site-ului să includă tot
     print(f"Pregătit pentru publicare: {BUILD_DIR} ({len(entries)} povești pe site)")
@@ -1044,7 +1046,7 @@ def add_asset_versions(site):
         dynamic = {path: v for path, v in versions.items() if path.startswith("assets/img/lume/") or path.endswith("/")}
         common.write_text(common.read_text(encoding="utf-8").replace(
             "var IMAGE_VERSIONS = {};", f"var IMAGE_VERSIONS = {json.dumps(dynamic, sort_keys=True)};", 1), encoding="utf-8")
-    for page in [*site.glob("*.html"), *site.glob("*/index.html")]:  # subpaginile au <base href="../">
+    for page in [*site.glob("*.html"), *site.glob("*/index.html"), *site.glob("metoda/*/index.html")]:  # subpaginile au <base>
         html = page.read_text(encoding="utf-8")
         for asset in sorted((site / "assets").rglob("*")):
             if asset.suffix in (".css", ".js"):
@@ -1290,16 +1292,11 @@ def games_items():
             for name, text in lines.items()]
 
 
-def read_lessons():
-    if not LESSONS_FILE.exists():
-        return {"lectii": [], "replici": {}}
-    return json.loads(LESSONS_FILE.read_text(encoding="utf-8"))
-
-
 def lesson_items():
     """Ce spune Lio în lecții (/invata/), cu aceleași nume ca în assets/js/invata.js: <lecție>-<n> (explicația),
-    <lecție>-<n>-q (întrebarea), <lecție>-final (provocarea) și cum-<cuvânt englezesc> (ce înseamnă, în română)."""
-    data = read_lessons()
+    <lecție>-<n>-q (întrebarea), <lecție>-final (provocarea) și cum-<cuvânt englezesc> (ce înseamnă, în română);
+    apoi replicile lecțiilor și jocurilor cu tehnică (scripts/lectii.py)."""
+    data = lectii.all_lessons()
     items = []
 
     def add(name, mood, *texts):
@@ -1320,13 +1317,23 @@ def lesson_items():
     for mood, lines in data["replici"].items():
         for name, text in lines.items():
             add(name, mood, text)
+    for name, (text, mood) in lectii.voice_lines().items():
+        items.append((f"{name}.mp3", spaced_segments(text, mood)))
     return items
+
+
+def spaced_segments(text, mood):
+    """O replică în care silabele se spun rar („Bat din labe… ca… să.”): fiecare e o bucată cu pauză după ea, iar
+    momentul fiecărei bucăți ajunge în manifest, ca laba lui Lio să bată odată cu vocea."""
+    parts = lectii.parts_of(text)
+    return [voce.Segment(part, mood, "Lio", voce.default_pause(part)) if len(parts) > 1 else voce.Segment(part, mood, "Lio")
+            for part in parts]
 
 
 def english_items():
     """Cuvintele englezești din lecții: (nume fișier, cuvânt)."""
     return [(f"en-{word['en'].replace(' ', '-')}.mp3", word["en"])
-            for lesson in read_lessons()["lectii"] for word in lesson.get("words") or []]
+            for lesson in lectii.all_lessons()["lectii"] for word in lesson.get("words") or []]
 
 
 async def generate_english():
@@ -1489,6 +1496,7 @@ def cmd_audio():
         print(f"[audio] Gemini: {gemini.made} fișiere refăcute azi cu povestitorul "
               f"({gemini.budget.used}/{gemini.budget.limit} cereri folosite)"
               + (f"; oprit: {gemini.broken}" if gemini.broken else ""))
+    lectii.write_views()  # fiecare pagină își ia doar partea ei din manifestul lecțiilor
     return 1 if failed else 0
 
 

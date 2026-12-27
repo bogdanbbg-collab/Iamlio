@@ -1,0 +1,43 @@
+{
+ "lectii": [
+  {
+   "id": "inmultire",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "tabla-inmultirii",
+   "title": "Înmulțirea",
+   "icon": "✖️",
+   "scene": "apus",
+   "facts": [
+    {"pic": "🍎🍎 | 🍎🍎 | 🍎🍎", "teach": "Înmulțirea este o adunare care se repetă. Trei grupe a câte două mere înseamnă doi plus doi plus doi: trei ori doi fac șase.", "ask": "Cât fac patru ori doi?", "options": ["8", "6", "10"], "askPic": "4 × 2"},
+    {"pic": "5 × 1 = 5", "teach": "Orice număr înmulțit cu unu rămâne la fel.", "ask": "Cât fac nouă ori unu?", "options": ["9", "1", "10"], "askPic": "9 × 1"},
+    {"pic": "3 × 0 = 0", "teach": "Orice număr înmulțit cu zero face zero. Trei farfurii goale nu au niciun măr!", "ask": "Cât fac șase ori zero?", "options": ["0", "6", "1"], "askPic": "6 × 0"},
+    {"pic": "4 × 10 = 40", "teach": "Patru ori zece înseamnă patru zeci, adică patruzeci.", "ask": "Cât fac șapte ori zece?", "options": ["70", "17", "10"], "askPic": "7 × 10"},
+    {"pic": "5, 10, 15, 20", "teach": "Tabla lui cinci merge din cinci în cinci: cinci, zece, cincisprezece, douăzeci.", "ask": "Cât fac trei ori cinci?", "options": ["15", "12", "18"], "askPic": "3 × 5"},
+    {"pic": "3 × 4 = 4 × 3", "teach": "Ordinea nu contează. Trei ori patru fac doisprezece, iar patru ori trei fac tot doisprezece.", "ask": "Dacă trei ori șase fac optsprezece, cât fac șase ori trei?", "options": ["18", "9", "24"], "askPic": "6 × 3"}
+   ],
+   "order": {
+    "ask": "Socotește și pune-le în ordine, de la rezultatul cel mai mic la cel mai mare.",
+    "items": ["2 × 2", "3 × 2", "3 × 4", "4 × 5"]
+   }
+  },
+  {
+   "id": "timp",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "ceas-calendar",
+   "title": "Ceasul și timpul",
+   "icon": "🕒",
+   "scene": "apus",
+   "facts": [
+    {"pic": "🕒", "teach": "Acul mic arată ora, iar acul mare arată minutele. Aici este ora trei fix.", "ask": "Cât arată ceasul?", "options": ["8:00", "12:40", "6:00"], "askPic": "🕗"},
+    {"pic": "60 min = 1 h", "teach": "O oră are șaizeci de minute.", "ask": "Câte minute are o oră?", "options": ["60", "100", "24"]},
+    {"pic": "30 min", "teach": "O jumătate de oră are treizeci de minute.", "ask": "Desenele încep la ora 5 și țin o jumătate de oră. Când se termină?", "options": ["5:30", "6:00", "5:15"]},
+    {"pic": "☀️ 🌙 24 h", "teach": "O zi și o noapte au împreună douăzeci și patru de ore.", "ask": "Câte ore au o zi și o noapte împreună?", "options": ["24", "12", "60"]},
+    {"pic": "📅 7", "teach": "O săptămână are șapte zile.", "ask": "Câte zile sunt în două săptămâni?", "options": ["14", "7", "10"]},
+    {"pic": "📅 12", "teach": "Un an are douăsprezece luni. Prima este ianuarie, ultima este decembrie.", "ask": "Câte luni are un an?", "options": ["12", "10", "7"]}
+   ],
+   "order": {"ask": "Pune zilele în ordine, începând cu luni.", "items": ["luni", "marți", "miercuri", "joi", "vineri"]}
+  }
+ ]
+}

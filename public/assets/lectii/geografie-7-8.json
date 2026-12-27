@@ -1,0 +1,46 @@
+{
+ "lectii": [
+  {
+   "id": "capitale",
+   "age": "7-8",
+   "subject": "geografie",
+   "unit": "europa",
+   "title": "Țări și capitale",
+   "icon": "🗼",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "@fr", "teach": "Capitala Franței este Paris. Acolo este Turnul Eiffel.", "ask": "Care este capitala Franței?", "options": ["Paris", "Roma", "Berlin"], "askPic": "@fr"},
+    {"pic": "@it", "teach": "Capitala Italiei este Roma. Italia are formă de cizmă.", "ask": "Care este capitala Italiei?", "options": ["Roma", "Madrid", "Paris"], "askPic": "@it"},
+    {"pic": "@de", "teach": "Capitala Germaniei este Berlin.", "ask": "Care este capitala Germaniei?", "options": ["Berlin", "Londra", "Roma"], "askPic": "@de"},
+    {"pic": "@hu", "teach": "Capitala Ungariei este Budapesta. Orașul este așezat pe Dunăre.", "ask": "Care este capitala Ungariei?", "options": ["Budapesta", "București", "Berlin"], "askPic": "@hu"},
+    {"pic": "@bg", "teach": "Capitala Bulgariei este Sofia. Bulgaria este vecina de la sud a României.", "ask": "Ce țară este la sud de România?", "options": ["Bulgaria", "Franța", "Italia"]},
+    {"pic": "@ua", "teach": "Capitala Ucrainei este Kiev. Ucraina este vecina României.", "ask": "Ce țară este vecină cu România?", "options": ["Ucraina", "Germania", "Franța"]}
+   ],
+   "sort": {
+    "ask": "Care sunt țări și care sunt capitale?",
+    "groups": [{"name": "🗺️ Țări", "items": ["Franța", "Italia", "Ungaria"]}, {"name": "🏙️ Capitale", "items": ["Paris", "Roma", "Budapesta"]}]
+   }
+  },
+  {
+   "id": "continente",
+   "age": "7-8",
+   "subject": "geografie",
+   "unit": "lumea",
+   "title": "Continente și oceane",
+   "icon": "🌏",
+   "scene": "lac",
+   "facts": [
+    {"pic": "🌍 🌎 🌏", "teach": "La școală învățăm că Pământul are șapte continente: Europa, Asia, Africa, America de Nord, America de Sud, Oceania și Antarctica.", "ask": "Care dintre acestea este un continent?", "options": ["Africa", "Atlantic", "București"]},
+    {"pic": "🌏 Asia", "teach": "Asia este cel mai mare continent.", "ask": "Care este cel mai mare continent?", "options": ["Asia", "Europa", "Antarctica"]},
+    {"pic": "🌊 Pacific", "teach": "Oceanul Pacific este cel mai mare ocean.", "ask": "Care este cel mai mare ocean?", "options": ["Pacific", "Atlantic", "Arctic"]},
+    {"pic": "❄️ Antarctica", "teach": "Antarctica este acoperită aproape toată de gheață. Este cel mai rece continent.", "ask": "Care este cel mai rece continent?", "options": ["Antarctica", "Africa", "Europa"]},
+    {"pic": "🏜️ Sahara", "teach": "Sahara, din Africa, este cel mai mare deșert fierbinte din lume.", "ask": "Pe ce continent este deșertul Sahara?", "options": ["Africa", "Asia", "Europa"]},
+    {"pic": "🧭 N", "teach": "Busola are un ac care arată mereu spre nord.", "ask": "Spre ce punct cardinal arată acul busolei?", "options": ["nord", "est", "vest"]}
+   ],
+   "sort": {
+    "ask": "Care sunt continente și care sunt oceane?",
+    "groups": [{"name": "🌍 Continente", "items": ["Europa", "Asia", "Africa"]}, {"name": "🌊 Oceane", "items": ["Pacific", "Atlantic", "Indian"]}]
+   }
+  }
+ ]
+}

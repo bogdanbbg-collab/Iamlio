@@ -100,9 +100,12 @@ def digest(segments, key, lang="ro-RO"):
 # sunet greșit acolo nu poate fi prins de verificarea textului.
 LETTERS = re.compile(r"(?<=\w )[A-ZĂÂÎȘȚ]\b|\bde i\b|…\s+\w|\b\w+-a\b")
 
+# cuvântul rar („sil-”), cuvântul scurt („cuv-”) și silaba unui vagon („vagon-”): transcrierea nu poate judeca o silabă
+ISOLATED = re.compile(r"(sil|cuv|vagon)-|silabe-\d+\.mp3$")
+
 
 def risky(name, text):
-    return bool(LETTERS.search(text)) or bool(re.match(r"silabe-\d+\.mp3$", name))
+    return bool(LETTERS.search(text)) or bool(ISOLATED.match(name))
 
 
 # ---------- ce se cere ----------
