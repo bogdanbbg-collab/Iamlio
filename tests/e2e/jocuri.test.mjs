@@ -790,13 +790,13 @@ test("acasă, noaptea: conturul butonului ales din tastatură se vede", async ()
   }
 });
 
-test("meniuri: butoanele vocii au cel puțin 44 px, iar subsolul nu e lipit de ele", async () => {
+test("meniuri: subsolul nu e lipit de ultimele cartonașe", async () => {
   const p = await page(SCREENS.telefon);
-  for (const path of ["jocuri/", "invata/"]) {
+  for (const [path, cards] of [["jocuri/", ".tile"], ["invata/", ".lesson"]]) {
     await p.goto(`${BASE}/${path}`);
-    for (const b of await p.locator(".menu-voice [data-voice]").all()) assert.ok((await b.boundingBox()).height >= 44, path);
-    const [voice, foot] = [await p.locator(".menu-voice").boundingBox(), await p.locator(".site-footer").boundingBox()];
-    assert.ok(foot.y - voice.y - voice.height >= 12, path);
+    await p.waitForSelector(cards);
+    const [last, foot] = [await p.locator(cards).last().boundingBox(), await p.locator(".site-footer").boundingBox()];
+    assert.ok(foot.y - last.y - last.height >= 12, path);
   }
 });
 

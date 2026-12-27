@@ -53,14 +53,12 @@ jobs:
                 || problems="$problems\n- stories/$story/story.json nu e o poveste validă"
             fi
             if fetch manifest "stories/$story/audio/manifest.json" "application/json"; then
-              python3 -c "import json,sys; d=json.load(open(sys.argv[1])); assert d['feminin'] and d['masculin']" "$dir/manifest" 2>/dev/null \
+              python3 -c "import json,sys; d=json.load(open(sys.argv[1])); assert d['feminin']" "$dir/manifest" 2>/dev/null \
                 || problems="$problems\n- manifestul vocilor pentru $story e incomplet"
             fi
-            for voice in feminin masculin; do
-              if fetch "mp3-$voice" "stories/$story/audio/$voice/coperta.mp3" "audio/mpeg"; then
-                [ "$(stat -c %s "$dir/mp3-$voice")" -gt 2000 ] || problems="$problems\n- vocea $voice pentru $story e prea scurtă"
-              fi
-            done
+            if fetch mp3 "stories/$story/audio/feminin/coperta.mp3" "audio/mpeg"; then
+              [ "$(stat -c %s "$dir/mp3")" -gt 2000 ] || problems="$problems\n- vocea pentru $story e prea scurtă"
+            fi
           fi
           if fetch counter "api/citiri.php" "application/json"; then
             python3 -c "import json,sys; assert isinstance(json.load(open(sys.argv[1]))['citiri'], dict)" "$dir/counter" 2>/dev/null \

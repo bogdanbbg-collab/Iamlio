@@ -424,7 +424,7 @@ def write_robots(site, base):
 def write_llms(site, entries, by_id, base, categories=()):
     lines = [f"# {SITE_NAME}", "",
              f"> {SITE_NAME} ({base}) este o bibliotecă gratuită de povești ilustrate pentru copii, în limba română. "
-             "Fiecare poveste este citită cu voce (feminină sau masculină, la alegere) de Lio, un pui de leu, iar paginile "
+             "Fiecare poveste este citită cu voce caldă de Lio, un pui de leu, iar paginile "
              "se întorc ca într-o carte, cu imagini în stil de film de animație. Poveștile au imaginație, umor, ceva "
              "folositor de învățat și un final liniștitor; la final, Lio pune câteva întrebări. Fără reclame și fără cont.",
              "",

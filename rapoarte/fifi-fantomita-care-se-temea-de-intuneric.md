@@ -12,4 +12,4 @@ Poveste: `public/stories/fifi-fantomita-care-se-temea-de-intuneric/story.json`
 
 ## Ce faci mai departe
 
-Nimic: povestea este pe site, cu vocea feminină și masculină generate automat.
+Nimic: povestea este pe site, cu vocea generată automat.

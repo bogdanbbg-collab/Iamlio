@@ -60,8 +60,6 @@ body.is-playing { overflow: hidden; }
 .tile-icon { flex: 0 0 auto; width: 1.25em; font-size: 4rem; line-height: 1.15; text-align: center; }
 .tile-title { font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
 
-.menu-voice { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 12px; margin: 26px 0 0; color: var(--ink-soft); }
-
 @media (min-width: 700px) {
   .tiles { grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .tile { flex-direction: column; justify-content: center; min-height: 250px; text-align: center; }

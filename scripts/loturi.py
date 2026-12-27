@@ -51,7 +51,7 @@ ENGLISH_STYLE = "warm, friendly and clear, unhurried"
 class Line:
     group: str  # „jocuri”, „invata”…: folderul, pentru mesaje
     folder: Path  # folderul cu manifest.json
-    key: str  # feminin / masculin
+    key: str  # vocea: folderul din audio/ (feminin)
     name: str  # numele fișierului mp3
     segments: list
     rank: int  # 0 = cele mai auzite
@@ -124,7 +124,7 @@ def waiting(lines, log):
 
 
 def plan(lines, log, day):
-    """Loturile de azi, în ordinea importanței: vocea feminină, apoi cea masculină; întâi laudele și încurajările.
+    """Loturile de azi, în ordinea importanței: întâi laudele și încurajările.
     Într-un lot intră doar replici cu aceeași voce, limbă, același ton și același număr de încercări."""
     groups = {}
     for line in sorted(waiting(lines, log), key=lambda item: item.rank):

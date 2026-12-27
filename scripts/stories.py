@@ -10,8 +10,8 @@ Comenzi:
   template  regenerează sablon/story.json din scripts/canon.py
   optimize  transformă imaginile .png/.jpg în .webp (max 1536×1024) și actualizează story.json
   validate  verifică toate poveștile după REGULI_POVESTI.md
-  audio     generează vocea feminină și masculină (mp3, edge-tts + regie de voce) pentru povești și replicile lui Lio
-  verify-audio  verifică faptul că toate fișierele audio există pentru ambele voci
+  audio     generează vocea lui Lio (mp3, edge-tts + regie de voce) pentru povești și replicile lui Lio
+  verify-audio  verifică faptul că toate fișierele audio există și sunt bune
   index     regenerează public/stories/index.json
   all       optimize + validate + audio + verify-audio + index
 """
@@ -44,9 +44,9 @@ GAMES_AUDIO_DIR = LIO_AUDIO_DIR / "jocuri"
 LESSONS_FILE = ROOT / "public" / "assets" / "invata.json"
 LESSONS_AUDIO_DIR = LIO_AUDIO_DIR / "invata"
 ENGLISH_AUDIO_DIR = LIO_AUDIO_DIR / "engleza"
-ENGLISH_VOICES = {"feminin": "en-GB-SoniaNeural", "masculin": "en-GB-RyanNeural"}  # cuvintele englezești, cu accent corect
+ENGLISH_VOICES = {"feminin": "en-GB-SoniaNeural"}  # cuvintele englezești, cu accent corect
 
-# Fiecare poveste primește ambele voci; cititorul alege una.
+# Lio are o singură voce, cea feminină; dacă se adaugă alta în voce.py, fiecare fișier se face în fiecare voce.
 VOICES = voce.VOICES
 TEMPLATE_FILE = ROOT / "sablon" / "story.json"
 REPORTS_DIR = ROOT / "rapoarte"
@@ -125,8 +125,8 @@ def validate_voice_profile(name, profile):
     errors = []
     if not isinstance(profile, dict):
         return [f"personajul {name}: voice trebuie să fie un obiect"]
-    if "type" in profile and profile["type"] not in VOICES:
-        errors.append(f"personajul {name}: voice.type trebuie să fie {' sau '.join(VOICES)}")
+    if "type" in profile and profile["type"] not in voce.CHARACTER_VOICES:
+        errors.append(f"personajul {name}: voice.type trebuie să fie {' sau '.join(voce.CHARACTER_VOICES)}")
     if "chirp" in profile and profile["chirp"] not in voce.CHIRP_VOICES:
         errors.append(f"personajul {name}: voice.chirp trebuie să fie una dintre vocile {', '.join(voce.CHIRP_VOICES)}")
     for key, bounds in (("pitch", voce.CHARACTER_PITCH), ("rate", voce.CHARACTER_RATE)):
@@ -749,7 +749,7 @@ def report_text(story_id, title, published, changes, errors, notes, warnings, wh
                   "atunci povestea apare în bibliotecă.",
                   f"3. Până atunci se poate vedea doar cu parola de administrator: {site}/poveste.html?previzualizare={story_id}"]
     elif published:
-        lines.append("Nimic: povestea este pe site, cu vocea feminină și masculină generate automat.")
+        lines.append("Nimic: povestea este pe site, cu vocea generată automat.")
     else:
         lines += ["1. Corectează în `story.json` (și în `images/`) fiecare punct de la „De corectat”, respectând "
                   "`REGULI_POVESTI.md`.",
@@ -821,8 +821,8 @@ def version_story_assets(folder, data):
 
 # Dintr-un folder de poveste se publică doar aceste fișiere (nimic executabil, nicio legătură simbolică).
 STORY_FILE = re.compile(r"^(story\.json|images/[a-z0-9][a-z0-9-]*\.(webp|png|jpe?g)|audio/manifest\.json"
-                        r"|audio/(feminin|masculin)/[a-z0-9][a-z0-9-]*\.mp3)$")
-STORY_DIRS = {"images", "audio", "audio/feminin", "audio/masculin"}
+                        r"|audio/feminin/[a-z0-9][a-z0-9-]*\.mp3)$")
+STORY_DIRS = {"images", "audio", "audio/feminin"}
 
 
 def story_ignore(directory, names, story_root):
@@ -842,9 +842,12 @@ def story_ignore(directory, names, story_root):
 
 
 def staging_ignore(directory, names):
-    """La copierea site-ului: fără legături simbolice; în poveștile din stories/ doar fișierele permise."""
+    """La copierea site-ului: fără legături simbolice și fără vocile la care s-a renunțat; în poveștile din stories/
+    doar fișierele permise."""
     directory = Path(directory)
     skipped = [n for n in names if (directory / n).is_symlink()]
+    if directory == LIO_AUDIO_DIR or LIO_AUDIO_DIR in directory.parents:
+        skipped += [n for n in names if n in voce.RETIRED_VOICES and n not in skipped]
     if STORIES_DIR in directory.parents:
         story_root = STORIES_DIR / directory.relative_to(STORIES_DIR).parts[0]
         skipped += [n for n in story_ignore(directory, names, story_root) if n not in skipped]
@@ -1140,6 +1143,12 @@ def narration_items(data):
 AUDIO_CONCURRENCY = 6  # câte fișiere audio se generează deodată (edge-tts + ffmpeg)
 
 
+def drop_retired_voices(audio_dir):
+    """Fișierele unei voci la care s-a renunțat pot reapărea dintr-o publicare pornită înainte de schimbare."""
+    for key in voce.RETIRED_VOICES:
+        shutil.rmtree(audio_dir / key, ignore_errors=True)
+
+
 async def generate_audio_set(audio_dir, items, characters, chirp=None, gemini=None, gemini_keys=(), style="",
                              gemini_digest=None):
     """Generează items pentru fiecare voce, doar ce s-a schimbat (după amprenta regiei), câte mai multe deodată.
@@ -1251,6 +1260,7 @@ async def generate_audio_set(audio_dir, items, characters, chirp=None, gemini=No
                 stale.unlink()
     for leftover in audio_dir.glob("*.mp3"):  # format vechi, fără folder pe voce
         leftover.unlink()
+    drop_retired_voices(audio_dir)
     manifest["timing"] = timing
     manifest["motor"] = {key: {name: motor[key][name] for name in order if name in motor[key]} for key in VOICES}
     save(manifest)
@@ -1348,6 +1358,7 @@ async def generate_english():
     made = await asyncio.gather(*[make(key, name, text) for key in VOICES for name, text in english_items()])
     write_json_atomic(ENGLISH_AUDIO_DIR / "manifest.json",
                       {key: {name: digest for k, name, digest in made if k == key} for key in VOICES})
+    drop_retired_voices(ENGLISH_AUDIO_DIR)
 
 
 def shared_lines():
@@ -1433,8 +1444,8 @@ def cmd_audio():
     """Vocile tuturor poveștilor; o poveste care eșuează (de ex. serviciul de voce nu răspunde) nu le oprește
     pe celelalte. La final, verify-audio spune exact ce lipsește.
     Gemini (povestitorul) are puține cereri gratuite pe zi: le primesc întâi replicile din jocuri și lecții (multe
-    într-o cerere, loturi.py), apoi poveștile, cele mai noi întâi: vocea feminină, apoi cea masculină; restul
-    fișierelor rămân cu Chirp până la zilele următoare."""
+    într-o cerere, loturi.py), apoi poveștile, cele mai noi întâi; restul fișierelor
+    rămân cu Chirp până la zilele următoare."""
     failed = []
     published = read_json(REPORTS_DIR / "publicari.json")
     stories_found = sorted(valid_stories(), key=lambda item: published.get(item[0].name, "9999"), reverse=True)
@@ -1459,17 +1470,14 @@ def cmd_audio():
             asyncio.run(loturi.run(shared_lines(), gemini, loturi.Transcriber(gemini.key), LOTS_FILE, adopt_line))
         except Exception as exc:  # noqa: BLE001 — vocile de până acum rămân bune
             print(f"::warning::replicile nu s-au putut trece pe vocea Gemini: {exc}")
-    passes = [("feminin",), ("masculin",)] if gemini else [()]
-    for gemini_keys in passes:
-        for label, audio_dir, group_items, characters, style in groups:
-            if label in failed:
-                continue
-            print(f"[audio] {label}" + (f" (Gemini: vocea {gemini_keys[0]})" if gemini_keys else ""))
-            try:
-                asyncio.run(generate_audio_set(audio_dir, group_items, characters, chirp, gemini, gemini_keys, style))
-            except Exception as exc:  # rețea, ffmpeg, limită de cereri
-                failed.append(label)
-                print(f"::warning::vocea pentru {label} nu s-a putut genera complet: {exc}")
+    gemini_keys = tuple(VOICES) if gemini else ()
+    for label, audio_dir, group_items, characters, style in groups:
+        print(f"[audio] {label}")
+        try:
+            asyncio.run(generate_audio_set(audio_dir, group_items, characters, chirp, gemini, gemini_keys, style))
+        except Exception as exc:  # rețea, ffmpeg, limită de cereri
+            failed.append(label)
+            print(f"::warning::vocea pentru {label} nu s-a putut genera complet: {exc}")
     if chirp:
         chirp.budget.save()
         write_voice_report(chirp)

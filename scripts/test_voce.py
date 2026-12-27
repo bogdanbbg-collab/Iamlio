@@ -161,7 +161,6 @@ def main():
         jobs = [("gemini-povestitor-p07-feminin.mp3", "regie", 7, "feminin"),
                 ("gemini-povestitor-scurt-p07-feminin.mp3", "scurt", 7, "feminin"),
                 ("gemini-replici-p07.mp3", "replici", 7, "feminin"),
-                ("gemini-povestitor-p07-masculin.mp3", "regie", 7, "masculin"),
                 ("gemini-povestitor-p01-feminin.mp3", "regie", 1, "feminin")]
         for model in models[:2]:
             ok = False

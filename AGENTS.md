@@ -1,7 +1,7 @@
 # Iamlio — instrucțiuni pentru agenți AI
 
 Iamlio („I Am Lio”) este un site static pentru copii, în limba română: povești ilustrate (3–7 ani), jocuri și lecții (3–8 ani).
-Lio, un pui de leu, „citește” poveștile cu voce (feminină sau masculină), iar paginile se întorc ca într-o carte.
+Lio, un pui de leu, „citește” poveștile cu voce (mereu cea feminină), iar paginile se întorc ca într-o carte.
 
 ## Regula principală
 
@@ -24,7 +24,7 @@ Pe scurt, o poveste Iamlio:
   emoție, siguranță, imagini, voce;
 - are **animație pe fiecare pagină** (`animation`: mișcarea camerei și un efect potrivit cu scena — secțiunea 6);
 - are **regie de voce** scrisă de tine (`narration` pe fiecare pagină, `voice` pentru personaje — secțiunea 7);
-  fișierele audio (feminin și masculin) **nu** le generezi tu, se generează automat.
+  fișierele audio **nu** le generezi tu, se generează automat.
 
 ## Ce produci
 
@@ -84,7 +84,7 @@ confirmă; cercul se repetă până nu mai rămâne nimic grav. Agenții sunt î
     butonul cu difuzor oprește tot, și vocea lui Lio din meniuri și jocuri (cititorul are butonul lui)
   - `assets/js/iconite.js` + `assets/img/iconite/` — iconițele 3D care înlocuiesc automat emoji-urile din pagini
     (scrii în continuare emoji obișnuit; unul fără imagine rămâne emoji)
-  - `assets/js/iamlio.js` — funcții comune (vocea aleasă, contorul de citiri, Lio animat)
+  - `assets/js/iamlio.js` — funcții comune (vocea, contorul de citiri, Lio animat)
   - `assets/css/style.css` — stilurile (responsive: telefon, tabletă, calculator)
   - `assets/img/og-image.jpg`, `assets/img/icon-*.png`, `favicon.png`, `favicon.ico` — făcute din Lio 3D (`assets/img/lume/lio.webp`) cu
     `node scripts/og_image.mjs`
@@ -99,7 +99,7 @@ confirmă; cercul se repetă până nu mai rămâne nimic grav. Agenții sunt î
     rezumat, ce învață copilul, textul complet, date structurate și copertă (Open Graph); stil în `assets/css/pagina.css`
   - `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt` (generate la publicare de `scripts/seo.py`)
   - `stories/<id>/` — poveștile
-- `scripts/stories.py` — `optimize` | `validate` | `audio` (ambele voci) | `verify-audio` | `index` | `all`
+- `scripts/stories.py` — `optimize` | `validate` | `audio` | `verify-audio` | `index` | `all`
 - `scripts/seo.py` — tot ce ajută la găsirea în Google și în asistenții AI (paginile statice, sitemap, llms.txt,
   datele structurate; codurile de verificare din variabilele `GOOGLE_SITE_VERIFICATION` și `BING_SITE_VERIFICATION`)
 - `scripts/canon.py` — valorile oficiale: stilul imaginilor, descrierea și vocea lui Lio, câmpurile `review`
