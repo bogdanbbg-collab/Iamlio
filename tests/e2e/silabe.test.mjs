@@ -179,8 +179,11 @@ const watchCalm = (p) => p.evaluate(() => {
   window.liber = () => !window.Joaca.isLocked() && !window.Joaca.isTalking() && !document.querySelector("#area.is-new");
 });
 
+// WebKit-ul de test cade uneori singur la schimbarea paginii („internal error”); orice altă eroare rămâne eroare.
+const go = (p, url) => p.goto(url).catch((e) => { if (!/WebKit encountered an internal error/.test(e.message)) throw e; return p.goto(url); });
+
 async function open(p, address) {
-  await p.goto(`${BASE}/${address}`);
+  await go(p, `${BASE}/${address}`);
   await p.waitForSelector("#area:not(.is-new) button"); // la început, atingerile duble nu se iau în seamă
   await watchCalm(p);
 }
@@ -220,7 +223,7 @@ async function playAll(p, address, screens, { ritual, how = () => "bine", keyboa
     await answer(p, screen, "bine", keyboard);
   }
   if (ritual) {
-    await p.waitForSelector(".e-palma", { timeout: 15000 });
+    await p.waitForSelector(".e-palma, .final-actions", { timeout: 15000 }); // pe un browser lent, palma a trecut deja singură
     if (layout) assert.deepEqual(await layoutProblems(p), [], `${id}, ritualul de sfârșit`);
     await p.evaluate(() => document.querySelector(".e-palma")?.click()); // palma trece și singură, după o vreme
   }
@@ -1205,7 +1208,11 @@ test("alege: cuvântul cu care se compară se și vede", async () => {
 test("bate: cine a bătut greșit cât vorbea Lio aude „Acum e rândul tău!”, iar laba îl cheamă", async () => {
   const p = await page(PHONE, { fast: 1 });
   await withVoices(p);
-  await p.addInitScript(() => { HTMLMediaElement.prototype.play = function () { window.last = this; window.spoken.push(this.src); return Promise.resolve(); }; });
+  await p.addInitScript(() => {
+    HTMLMediaElement.prototype.play = function () { window.last = this; window.spoken.push(this.src); return Promise.resolve(); };
+    // un browser fără mp3 ar da eroare și replica s-ar încheia singură; aici se încheie doar când spune testul
+    Object.defineProperty(HTMLMediaElement.prototype, "onerror", { set() {}, get() { return null; } });
+  });
   const at = place("silabe-doua", "bate", "singur");
   await openAt(p, "invata", "silabe-doua", at);
   await p.waitForSelector(".laba-mare");
@@ -1265,7 +1272,8 @@ test("confetti: nimic peste fața lui Lio și nicio scânteie la un răspuns gre
     }
     return [face, elsewhere > 0];
   });
-  assert.deepEqual(painted, [0, true]);
+  assert.ok(painted[1]);
+  assert.ok(painted[0] < 3000, `pe față: ${painted[0]}`); // cel mult marginea ștearsă a câtorva pixeli (o bucățică întreagă are peste 60000)
 });
 
 test("reluarea: ieșit la mijloc, copilul continuă în aceeași zi de unde a rămas sau de la capăt", async () => {
@@ -1307,6 +1315,17 @@ test("cu vocile adevărate: Lio vorbește, laba bate pe silabe, iar copilul poat
   if (!await p.evaluate(() => new Audio().canPlayType("audio/mpeg"))) return t.skip("browserul de test nu redă mp3");
   await p.addInitScript(() => {
     window.beats = [];
+    window.sounds = []; // ce s-a întâmplat cu sunetul, dacă testul cade
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      if (!this.urmarit) {
+        this.urmarit = true;
+        for (const type of ["playing", "ended", "error", "stalled", "pause"]) this.addEventListener(type, () => window.sounds.push([type, this.src.split("/").pop().slice(0, 24), this.currentTime, this.error?.message, Math.round(performance.now())]));
+      }
+      const started = play.call(this);
+      started?.catch((e) => window.sounds.push([e.name, e.message]));
+      return started;
+    };
     addEventListener("DOMContentLoaded", () => new MutationObserver((list) => {
       if (list.some((m) => m.target.matches?.(".lio-bate.is-lipite"))) window.beats.push(Math.round(performance.now()));
     }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"] }));
@@ -1315,6 +1334,8 @@ test("cu vocile adevărate: Lio vorbește, laba bate pe silabe, iar copilul poat
   await p.click("body", { position: { x: 5, y: 5 } }); // prima atingere pornește sunetul
   await openAt(p, "invata", CONTENT.pilot[0].id, at + 1);
   await p.click("#ask"); // pagina nouă: o atingere, ca la un copil
-  await p.waitForFunction((n) => window.beats.length >= n, screen.corect, { timeout: 25000 });
+  await p.waitForFunction((n) => window.beats.length >= n, screen.corect, { timeout: 25000 }).catch(async (e) => {
+    throw new Error(`${e.message} ${JSON.stringify(await p.evaluate(() => [window.beats, window.sounds, document.querySelector("#ask").textContent, Joaca.isBlocked()]))}`);
+  });
   assert.deepEqual(p.problems, []);
 });

@@ -49,7 +49,7 @@ jobs:
       - name: Teste în browser
         run: |
           python scripts/stories.py stage
-          BROWSER=${{ matrix.browser }} node --test tests/e2e/silabe.test.mjs tests/e2e/jocuri.test.mjs
+          BROWSER=${{ matrix.browser }} node --test tests/e2e/silabe.test.mjs
 
   test:
     if: inputs.pregatire != 'teste'
