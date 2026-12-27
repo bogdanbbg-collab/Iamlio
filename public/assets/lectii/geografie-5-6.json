@@ -22,6 +22,90 @@
    }
   },
   {
+   "id": "vecinii",
+   "age": "5-6",
+   "subject": "geografie",
+   "unit": "tara-mea",
+   "title": "Vecinii noștri",
+   "icon": "🤝",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🏠🏠", "teach": "Două țări vecine stau una lângă alta, ca două case pe aceeași stradă.", "ask": "Când sunt două țări vecine?", "options": ["când stau una lângă alta", "când sunt la fel de mari", "când au steaguri la fel"]},
+    {"pic": "@ro", "teach": "România are cinci țări vecine: Ungaria, Serbia, Bulgaria, Ucraina și Republica Moldova.", "ask": "Câte țări vecine are România?", "options": ["cinci", "două", "zece"]},
+    {"pic": "@hu", "teach": "Ungaria e vecina noastră dinspre apus, adică dinspre locul unde coboară Soarele.", "ask": "Care dintre aceste țări se află chiar lângă România?", "options": ["Ungaria", "Franța", "Italia"]},
+    {"pic": "@bg", "teach": "Ca să ajungem în Bulgaria, trecem adesea Dunărea pe un pod lung.", "ask": "Lio merge cu mașina în Bulgaria. Ce trece pe pod?", "options": ["Dunărea", "Marea Neagră", "Munții Carpați"]},
+    {"pic": "🏞️", "teach": "La Porțile de Fier, Dunărea curge printre munți, între România și Serbia.", "ask": "Suntem la Porțile de Fier. Ce țară se vede peste Dunăre?", "options": ["Serbia", "Germania", "Franța"]},
+    {"pic": "💬", "teach": "În Republica Moldova se vorbește românește, așa că ne înțelegem ușor.", "ask": "În ce țară vecină se vorbește tot românește?", "options": ["Republica Moldova", "Bulgaria", "Ungaria"]}
+   ],
+   "sort": {
+    "ask": "Care țări sunt vecine cu noi și care sunt mai departe?",
+    "groups": [{"name": "🤝 Vecine", "items": ["@hu Ungaria", "@bg Bulgaria"]}, {"name": "✈️ Mai departe", "items": ["@fr Franța", "@it Italia"]}]
+   }
+  },
+  {
+   "id": "relief-1",
+   "age": "5-6",
+   "subject": "geografie",
+   "unit": "tara-mea",
+   "title": "Munte, deal, câmpie, deltă",
+   "icon": "🏔️",
+   "scene": "padure",
+   "facts": [
+    {"pic": "🏔️", "teach": "Muntele e cel mai înalt. Sus, pe vârf, e răcoare și în mijlocul verii.", "ask": "E o zi fierbinte de vară. Unde găsim răcoare?", "options": ["sus, pe munte", "jos, la câmpie", "în mașină, la soare"]},
+    {"pic": "🍇", "teach": "Dealul e mai scund decât muntele. Pe multe dealuri cresc vii cu struguri.", "ask": "Urci pe el, dar e mai scund decât muntele. Ce este?", "options": ["un deal", "o câmpie", "o deltă"]},
+    {"pic": "🌾", "teach": "Câmpia e întinsă și aproape netedă. Acolo crește mult grâu.", "ask": "Unde mergi cel mai ușor cu bicicleta, fără urcușuri?", "options": ["la câmpie", "la munte", "la deal"]},
+    {"pic": "🏞️", "teach": "Valea e locul mai jos, dintre munți sau dealuri. Pe multe văi curge un râu.", "ask": "Cum se numește locul mai jos dintre doi munți?", "options": ["vale", "vârf", "câmpie"]},
+    {"pic": "🌊", "teach": "În deltă, fluviul se desparte în mai multe brațe înainte să ajungă la mare.", "ask": "Unde se desparte fluviul în mai multe brațe?", "options": ["în deltă", "pe vârful muntelui", "pe deal"]},
+    {"pic": "🛶", "teach": "În deltă e multă apă, așa că oamenii merg des cu barca.", "ask": "Cu ce e bine să ne plimbăm prin deltă?", "options": ["🛶 cu barca", "🎿 cu schiurile", "🛷 cu sania"]}
+   ],
+   "order": {
+    "ask": "Pune-le în ordine, de la cel mai înalt la cel mai jos: câmpia, muntele, dealul.",
+    "items": ["🏔️ munte", "🍇 deal", "🌾 câmpie"]
+   }
+  },
+  {
+   "id": "orase",
+   "age": "5-6",
+   "subject": "geografie",
+   "unit": "tara-mea",
+   "title": "Orașe din România",
+   "icon": "🏰",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🚢", "teach": "Constanța e un oraș la mare. În portul ei intră vapoare uriașe.", "ask": "În ce oraș intră vapoarele venite pe mare?", "options": ["Constanța", "Brașov", "Sibiu"]},
+    {"pic": "🏔️", "teach": "La Brașov, numele orașului e scris pe munte cu litere uriașe.", "ask": "Ce oraș își are numele scris pe munte?", "options": ["Brașov", "Constanța", "Timișoara"]},
+    {"pic": "👀", "teach": "La Sibiu, unele ferestre din acoperișuri seamănă cu niște ochi.", "ask": "În ce oraș parcă se uită casele la tine?", "options": ["Sibiu", "Constanța", "Hunedoara"]},
+    {"pic": "🏰", "teach": "La Hunedoara e un castel mare, cu turnuri și un pod lung la intrare.", "ask": "Lio vrea să se joace de-a cavalerul la castel. Unde merge?", "options": ["Hunedoara", "Constanța", "Galați"]},
+    {"pic": "⭐", "teach": "La Alba Iulia e o cetate care, văzută de sus, seamănă cu o stea.", "ask": "Ce oraș are o cetate ca o stea?", "options": ["Alba Iulia", "Constanța", "Sibiu"]},
+    {"pic": "💡", "teach": "Timișoara a fost printre primele orașe din Europa cu becuri electrice pe străzi.", "ask": "Care oraș a avut foarte devreme becuri pe străzi?", "options": ["Timișoara", "Hunedoara", "Alba Iulia"]}
+   ],
+   "sort": {
+    "ask": "Ce vezi la Constanța și ce vezi la Brașov?",
+    "groups": [{"name": "🌊 La Constanța", "items": ["🚢 vapoare", "🐚 scoici"]}, {"name": "🏔️ La Brașov", "items": ["🌲 brazi", "🐻 urși"]}]
+   }
+  },
+  {
+   "id": "sarbatori-ro",
+   "age": "5-6",
+   "subject": "geografie",
+   "unit": "tara-mea",
+   "title": "Sărbători și obiceiuri",
+   "icon": "🎉",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🎀", "teach": "La întâi martie dăruim mărțișoare, legate cu un șnur alb cu roșu.", "ask": "Ce culori are șnurul mărțișorului?", "options": ["alb și roșu", "galben și verde", "albastru și negru"]},
+    {"pic": "@ro", "teach": "Ziua Națională a României e la întâi decembrie. Atunci vedem steaguri peste tot.", "ask": "În ce anotimp e Ziua Națională a României?", "options": ["⛄ iarna", "🌸 primăvara", "🏖️ vara"]},
+    {"pic": "🎶", "teach": "De Crăciun, colindătorii merg din casă în casă și cântă.", "ask": "Ce fac colindătorii?", "options": ["cântă la ușă", "vopsesc ouă", "împart mărțișoare"]},
+    {"pic": "🥚", "teach": "De Paște vopsim ouă și le ciocnim. Oare al cui rămâne întreg?", "ask": "Ce ciocnim de Paște?", "options": ["🥚 ouă", "🥥 nuci de cocos", "🎈 baloane"]},
+    {"pic": "👨👧👩👴", "teach": "Hora se joacă în cerc: ne ținem de mâini și pășim împreună.", "ask": "Cum stăm când jucăm hora?", "options": ["în cerc", "unul după altul", "fiecare singur"]},
+    {"pic": "🌺", "teach": "De Anul Nou mergem cu sorcova și le urăm tuturor sănătate.", "ask": "Cu ce mergem să urăm sănătate de Anul Nou?", "options": ["cu sorcova", "cu mărțișorul", "cu ouăle roșii"]}
+   ],
+   "order": {
+    "ask": "Pornim de la Anul Nou! Pune sărbătorile în ordine, de la prima la ultima din an.",
+    "items": ["🎆 Anul Nou", "🌷 Mărțișor", "🥚 Paște", "🎄 Crăciun"]
+   }
+  },
+  {
    "id": "pamant",
    "age": "5-6",
    "subject": "geografie",
@@ -40,6 +124,153 @@
    "sort": {
     "ask": "Ce găsim unde este frig și ce găsim unde este cald?",
     "groups": [{"name": "❄️ Frig", "items": ["🐧 pinguin", "⛄ om de zăpadă", "⛸️ patine"]}, {"name": "☀️ Cald", "items": ["🐪 cămilă", "🌵 cactus", "🌴 palmier"]}]
+   }
+  },
+  {
+   "id": "de-ce-noapte",
+   "age": "5-6",
+   "subject": "geografie",
+   "unit": "planeta",
+   "title": "De ce se face noapte?",
+   "icon": "🌃",
+   "scene": "apus",
+   "facts": [
+    {"pic": "🌍", "teach": "Pământul se învârte pe loc, ca un titirez uriaș.", "ask": "Ce jucărie se învârte pe loc, ca Pământul?", "options": ["titirezul", "zmeul", "ursulețul"]},
+    {"pic": "☀️ 🌍", "teach": "Soarele luminează doar jumătatea de Pământ care e întoarsă spre el.", "ask": "Cât din Pământ poate lumina Soarele deodată?", "options": ["jumătate", "tot Pământul", "doar o țară"]},
+    {"pic": "🌃", "teach": "Pe partea luminată a Pământului e zi, iar pe partea cealaltă e noapte.", "ask": "La noi e zi. Cum e pe partea cealaltă a Pământului?", "options": ["🌙 noapte", "☀️ tot zi"]},
+    {"pic": "☀️", "teach": "Soarele nu se stinge niciodată seara. El luminează atunci alte țări.", "ask": "Ce face Soarele când la noi e noapte?", "options": ["luminează alte țări", "se stinge", "se ascunde în mare"]},
+    {"pic": "🌍", "teach": "Pământul se învârte o dată complet într-o zi și o noapte.", "ask": "În cât timp se învârte Pământul o dată complet?", "options": ["o zi și o noapte", "un minut", "un an"]},
+    {"pic": "😀", "teach": "Pământul se învârte lin, fără opriri, așa că noi nu simțim nimic.", "ask": "De ce nu simțim că Pământul se învârte?", "options": ["se învârte lin", "stă pe loc", "se învârte doar noaptea"]}
+   ],
+   "order": {
+    "ask": "Pune o zi întreagă în ordine. Începe cu dimineața!",
+    "items": ["🌄 dimineață", "☀️ prânz", "🌆 seară", "🌙 noapte"]
+   }
+  },
+  {
+   "id": "planete",
+   "age": "5-6",
+   "subject": "geografie",
+   "unit": "planeta",
+   "title": "Cele opt planete",
+   "icon": "🚀",
+   "scene": "apus",
+   "facts": [
+    {"pic": "☀️ 🌍", "teach": "În jurul Soarelui se rotesc opt planete. Una dintre ele e casa noastră.", "ask": "Câte planete se rotesc în jurul Soarelui?", "options": ["opt", "trei", "o sută"]},
+    {"pic": "☀️", "teach": "Mercur e planeta cea mai apropiată de Soare. E și cea mai mică.", "ask": "Ce planetă e cea mai aproape de Soare?", "options": ["Mercur", "Pământul", "Neptun"]},
+    {"pic": "🔴", "teach": "Pornim de la Soare: Mercur, Venus, Pământul, apoi Marte, planeta roșie.", "ask": "Pleci de la Soare și treci de Pământ. Ce planetă urmează?", "options": ["Marte", "Mercur", "Venus"]},
+    {"pic": "🟠", "teach": "Jupiter e planeta cea mai mare. E mai mare decât toate celelalte la un loc!", "ask": "Ce planetă e cea mai mare?", "options": ["Jupiter", "Pământul", "Marte"]},
+    {"pic": "🟡", "teach": "Saturn are inele late, făcute din bucăți de gheață și de piatră.", "ask": "Din ce sunt făcute inelele lui Saturn?", "options": ["gheață și piatră", "aur", "nori colorați"]},
+    {"pic": "🔵", "teach": "Neptun e planeta cea mai îndepărtată de Soare. Acolo e tare frig.", "ask": "Pe ce planetă ajunge cel mai târziu lumina Soarelui?", "options": ["Neptun", "Venus", "Marte"]}
+   ],
+   "order": {
+    "ask": "Pornim de la Soare! Pune în ordine primele patru planete.",
+    "items": ["⚪ Mercur", "🟡 Venus", "🌍 Pământ", "🔴 Marte"]
+   }
+  },
+  {
+   "id": "drumul-apei",
+   "age": "5-6",
+   "subject": "geografie",
+   "unit": "planeta",
+   "title": "Drumul apei",
+   "icon": "💧",
+   "scene": "lac",
+   "facts": [
+    {"pic": "☀️", "teach": "Soarele încălzește lacul, iar puțină apă se ridică în aer. Nici n-o vedem!", "ask": "Cine ajută apa să se ridice din lac?", "options": ["☀️ Soarele", "🌙 Luna", "🐟 peștele"]},
+    {"pic": "☁️", "teach": "Sus e frig. Apa din aer se adună în picături foarte mici și se face un nor.", "ask": "Din ce e făcut un nor de ploaie?", "options": ["din picături mici", "din vată", "din fum"]},
+    {"pic": "🌧️", "teach": "În nor, picăturile se unesc. Când sunt prea grele, cad și plouă.", "ask": "De ce cad picăturile din nor?", "options": ["sunt prea grele", "le împing păsările", "s-a stins Soarele"]},
+    {"pic": "🏞️", "teach": "Apa curge mereu la vale: din pârâu în râu, apoi spre mare.", "ask": "Încotro curge apa unui râu?", "options": ["la vale", "la deal", "în cerc"]},
+    {"pic": "❄️", "teach": "Când e frig, din nori cad fulgi de zăpadă. La căldură, ei se topesc.", "ask": "Ce rămâne în palmă după ce se topește un fulg?", "options": ["💧 apă", "🍬 zahăr", "🍃 frunză"]},
+    {"pic": "💧 ☁️", "teach": "Apa face mereu același drum: urcă în nor, cade și pornește din nou.", "ask": "Ce face apa după ce a plouat?", "options": ["pornește din nou", "dispare de tot", "rămâne mereu în baltă"]}
+   ],
+   "order": {
+    "ask": "Pornim din lac! Pune în ordine drumul picăturii.",
+    "items": ["🏞️ lac", "☁️ nor", "🌧️ ploaie", "💧 baltă"]
+   }
+  },
+  {
+   "id": "harta-camera",
+   "age": "5-6",
+   "subject": "geografie",
+   "unit": "ma-orientez",
+   "title": "Harta camerei",
+   "icon": "🗺️",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🐦", "teach": "Pe hartă vedem locurile de sus, ca o pasăre în zbor.", "ask": "Cine vede curtea de sus, ca pe o hartă?", "options": ["🐦 pasărea", "🐌 melcul", "🐭 șoarecele"]},
+    {"pic": "🛏️", "teach": "Privit de sus, un pat obișnuit seamănă cu un dreptunghi.", "ask": "Ce desenezi pe harta camerei pentru un pat obișnuit?", "options": ["un dreptunghi", "un cerc", "un triunghi"]},
+    {"pic": "🍽️", "teach": "Dacă privim o masă de sus, îi vedem blatul, dar nu și picioarele.", "ask": "Privești masa chiar de sus. Ce nu se vede?", "options": ["picioarele mesei", "blatul mesei", "farfuriile de pe masă"]},
+    {"pic": "✏️", "teach": "Pe hartă desenăm totul mai mic. Altfel, foaia ar fi cât camera!", "ask": "De ce desenăm camera mai mică pe hartă?", "options": ["ca să încapă pe foaie", "ca să fie mai veselă", "ca să terminăm culorile"]},
+    {"pic": "🚪", "teach": "Pe hartă desenăm ce stă la locul lui: patul, ușa, dulapul.", "ask": "Ce nu desenăm pe harta camerei, fiindcă se tot mută?", "options": ["🐱 pisica", "🛏️ patul", "🚪 ușa"]},
+    {"pic": "🗺️", "teach": "Ce e aproape în cameră trebuie să fie aproape și pe hartă.", "ask": "În cameră, dulapul e lângă ușă. Unde îl desenezi pe hartă?", "options": ["aproape de ușă", "lângă fereastră", "în mijlocul camerei"]}
+   ],
+   "sort": {
+    "ask": "Ce stă pe loc în casă și ce se tot mută?",
+    "groups": [{"name": "🗺️ Stă pe loc", "items": ["🛏️ pat", "🛋️ canapea", "🛁 cadă"]}, {"name": "🐾 Se tot mută", "items": ["🐶 cățel", "🐹 hamster", "🪰 muscă"]}]
+   }
+  },
+  {
+   "id": "semne-harta",
+   "age": "5-6",
+   "subject": "geografie",
+   "unit": "ma-orientez",
+   "title": "Semnele de pe hartă",
+   "icon": "🔎",
+   "scene": "padure",
+   "facts": [
+    {"pic": "🔎", "teach": "Legenda e lista care ne spune ce înseamnă semnele de pe hartă.", "ask": "Vezi pe hartă un semn necunoscut. Unde te uiți?", "options": ["în legendă", "pe fereastră", "în oglindă"]},
+    {"pic": "💙", "teach": "Pe hărți, apa se desenează de obicei cu albastru.", "ask": "Pe hartă e o pată albastră. Ce poate fi?", "options": ["un lac", "o pădure", "un oraș"]},
+    {"pic": "🌲", "teach": "Câțiva brăduți desenați pe hartă arată că acolo e o pădure.", "ask": "Lio vrea să culeagă conuri. Ce semn caută pe hartă?", "options": ["🌲 brăduți", "🌊 valuri", "🏠 căsuțe"]},
+    {"pic": "🔴", "teach": "Pe multe hărți, orașele mici au un punct mic, iar cele mari, un punct mare.", "ask": "Cauți pe hartă un oraș mare. Ce punct alegi?", "options": ["punctul mai mare", "punctul mai mic"]},
+    {"pic": "🏞️", "teach": "O linie albastră și șerpuită de pe hartă arată un râu.", "ask": "Pe hartă, o linie albastră trece prin pădure. Ce e acolo, de fapt?", "options": ["un râu", "o cale ferată", "o șosea"]},
+    {"pic": "✖️", "teach": "Pe harta comorii, o cruciuliță arată locul unde e ascunsă comoara.", "ask": "Unde sapă un pirat isteț?", "options": ["la cruciuliță", "sub fiecare copac", "la marginea hărții"]}
+   ],
+   "sort": {
+    "ask": "Colorăm o hartă! Ce facem albastru și ce facem verde?",
+    "groups": [{"name": "💙 Albastru", "items": ["🌊 mare", "💧 râu"]}, {"name": "💚 Verde", "items": ["🌲 pădure", "🌳 parc"]}]
+   }
+  },
+  {
+   "id": "animale-lume",
+   "age": "5-6",
+   "subject": "geografie",
+   "unit": "ma-orientez",
+   "title": "Cine trăiește unde?",
+   "icon": "🦒",
+   "scene": "lac",
+   "facts": [
+    {"pic": "🐒", "teach": "Multe maimuțe trăiesc în păduri calde, unde plouă des.", "ask": "Unde sar maimuțele din creangă în creangă?", "options": ["în pădurea caldă", "pe gheață", "în deșert"]},
+    {"pic": "🦒", "teach": "Girafa trăiește în savană, o câmpie caldă din Africa, cu copaci rari.", "ask": "Cine ajunge la frunzele de sus ale copacilor din savană?", "options": ["🦒 girafa", "🦓 zebra", "🦔 ariciul"]},
+    {"pic": "🦭", "teach": "Foca are sub piele un strat gros de grăsime, care o apără de frig.", "ask": "De ce nu îngheață foca în apa rece?", "options": ["are un strat de grăsime", "are pene", "înoată doar la soare"]},
+    {"pic": "🦂", "teach": "În deșert, multe animale stau ascunse ziua și ies noaptea, la răcoare.", "ask": "De ce ies multe animale din deșert abia noaptea?", "options": ["fiindcă e mai răcoare", "fiindcă plouă", "ca să vadă stelele"]},
+    {"pic": "🐼", "teach": "Ursul panda trăiește în China, în păduri de bambus.", "ask": "Ce pădure i-ar plăcea ursului panda?", "options": ["una de bambus", "una de brazi", "una de stejari"]},
+    {"pic": "🐋", "teach": "Cel mai mare animal din lume, balena albastră, trăiește în ocean.", "ask": "Unde are loc cel mai mare animal din lume?", "options": ["în ocean", "într-un lac", "în savană"]}
+   ],
+   "sort": {
+    "ask": "Cine trăiește în savana caldă și cine trăiește în mare?",
+    "groups": [{"name": "🌾 În savană", "items": ["🦁 leu", "🦓 zebră", "🦏 rinocer"]}, {"name": "🌊 În mare", "items": ["🐙 caracatiță", "🦈 rechin", "🪼 meduză"]}]
+   }
+  },
+  {
+   "id": "case-lume",
+   "age": "5-6",
+   "subject": "geografie",
+   "unit": "ma-orientez",
+   "title": "Case din lume",
+   "icon": "🏡",
+   "scene": "iarna",
+   "facts": [
+    {"pic": "❄️", "teach": "Unde ninge mult, multe case au acoperișul înclinat, ca să alunece zăpada.", "ask": "La ce e bun acoperișul înclinat, iarna?", "options": ["să alunece zăpada", "să se dea păsările", "să intre frigul"]},
+    {"pic": "☀️", "teach": "În locuri foarte calde, multe case sunt albe, ca să se încălzească mai puțin.", "ask": "Afară arde soarele. În ce casă e mai răcoare?", "options": ["într-o casă albă", "într-o casă neagră"]},
+    {"pic": "🌊", "teach": "Unele case de lângă apă stau pe picioare înalte, ca să rămână uscate.", "ask": "De ce au unele case picioare înalte?", "options": ["ca să nu intre apa", "ca să poată merge", "ca să vadă departe"]},
+    {"pic": "🐎", "teach": "Unii păstori se mută des, așa că locuiesc într-un cort mare și rotund.", "ask": "Ce casă poți strânge și muta în alt loc?", "options": ["un cort", "un bloc", "un castel"]},
+    {"pic": "🏢", "teach": "În orașele mari, multe familii locuiesc în același bloc, una deasupra alteia.", "ask": "Unde urci cu liftul până la vecinul de sus?", "options": ["🏢 la bloc", "🏡 la casa cu grădină"]},
+    {"pic": "⛄", "teach": "Un iglu e un adăpost făcut din bucăți mari de zăpadă tare.", "ask": "Din ce e făcut un iglu?", "options": ["din zăpadă", "din sticlă", "din nisip"]}
+   ],
+   "sort": {
+    "ask": "Din ce putem construi o casă și din ce nu?",
+    "groups": [{"name": "🏠 Da", "items": ["🧱 cărămidă", "🪵 lemn", "🪨 piatră"]}, {"name": "🙈 Nu", "items": ["🍫 ciocolată", "🧀 cașcaval", "🍦 înghețată"]}]
    }
   }
  ]

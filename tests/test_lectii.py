@@ -49,6 +49,19 @@ class Files(unittest.TestCase):
                     self.assertTrue([x for x in INDEX["lectii"] if x["unit"] == unit["id"]], unit["id"])
                     self.assertTrue(unit["rec"] and len(unit["sticker"]) == 2, unit["id"])
 
+    def test_every_sticker_is_unique(self):
+        script = (ROOT / "public" / "assets" / "js" / "iamlio.js").read_text(encoding="utf-8")
+        all_of_them = [u["sticker"][0] for u in INDEX["unitati"]] + re.findall(r'\[\d+, "([^"]+)"', script)
+        self.assertEqual([x for x in set(all_of_them) if all_of_them.count(x) > 1], [])
+
+    def test_only_syllable_titles_are_said_slowly(self):
+        self.assertEqual(lectii.title_line({"id": "x", "title": "s-a sau sa?"}), {"id": "x", "title": "s-a sau sa?"})
+        self.assertEqual(lectii.title_line({"id": "x", "title": "Două bătăi: ca-să", "ecrane": []})["tts"], "Două bătăi… ca… să")
+
+    def test_ordinary_lessons_follow_the_rules(self):
+        import verifica_lectii
+        self.assertEqual(verifica_lectii.problems(), [])
+
     def test_the_index_stays_small(self):
         size = (lectii.LESSONS_DIR / "index.json").stat().st_size
         self.assertLess(size / len(INDEX["lectii"]), 400, "în index stau doar numele, nu conținutul")

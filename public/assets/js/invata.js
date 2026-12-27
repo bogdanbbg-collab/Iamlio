@@ -1,7 +1,7 @@
 /* Lecțiile lui Lio (/invata/): vârsta → materia → unitățile, fiecare o potecă cu opriri și o recapitulare la capăt.
    Meniul e în assets/lectii/index.json; lecțiile unei materii la o vârstă se descarcă abia când se deschide una
    (assets/lectii/<materie>-<vârstă>.json). Ecranul, vocea și stelele sunt în joaca.js, iar lecțiile cu tehnică (au
-   „ecrane”) în tehnici.js. O lecție obișnuită: 3 noțiuni explicate → 3 întrebări despre ele → alte 3 noțiuni → 3 întrebări → ce a fost greșit se mai
+   „ecrane”) în tehnici.js. O lecție obișnuită: 3 noțiuni explicate (2 la cele scurte, de 3–4 ani) → întrebările despre ele → celelalte noțiuni → întrebările lor → ce a fost greșit se mai
    întreabă o dată → o provocare (sortare sau ordonare). La o greșeală, Lio explică din nou noțiunea. */
 (function () {
   "use strict";
@@ -106,7 +106,7 @@
   }
 
   function options(list, right, onRight) {
-    var texts = !list.some(function (o) { var p = parse(o); return p.icon || p.flag; });
+    var texts = !list.some(function (o) { var p = parse(o); return p.icon || p.flag || p.drawing; });
     var long = texts && list.some(function (o) { return o.length > 3; });
     J.choices(J.shuffle(list).map(function (o) {
       return { node: face(o), right: o === right };
@@ -115,13 +115,20 @@
 
   // ---------- pașii unei lecții ----------
 
+  // 6 noțiuni → [0, 1, 2], [3, 4, 5]; la 3–4 ani pot fi doar 4 → [0, 1], [2, 3]
+  function halves(count) {
+    var all = [];
+    for (var i = 0; i < count; i++) all.push(i);
+    return [all.slice(0, Math.ceil(count / 2)), all.slice(Math.ceil(count / 2))];
+  }
+
   // saved: { order, again } ale unei lecții începute, după o reîncărcare a paginii
   // review: recapitularea unei unități = întrebări despre noțiunile lecțiilor ei, fără explicațiile de dinainte
   function build(lesson, saved, review) {
     var steps = [];
     var again = saved ? saved.again : []; // noțiunile greșite, întrebate încă o dată
-    var order = saved ? saved.order : [[0, 1, 2], [3, 4, 5]].map(J.shuffle); // în ce ordine se pun întrebările
     var items = lesson.words || lesson.facts;
+    var order = saved ? saved.order : halves(items.length).map(J.shuffle); // în ce ordine se pun întrebările
     if (review && !saved) order = [review.map(function (x, i) { return i; })];
 
     // numele vocii: la recapitulare, fiecare noțiune vine din lecția ei
@@ -290,7 +297,7 @@
 
   // ---------- conținutul ----------
 
-  function slug(text) { return text.replace(/ /g, "-"); }
+  function slug(text) { return text.toLowerCase().replace(/'/g, "").replace(/ /g, "-"); } // la fel ca în scripts/lectii.py
 
   function by(list, id) { return list.filter(function (x) { return x.id === id; })[0]; }
 

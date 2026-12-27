@@ -513,7 +513,7 @@ async function playLesson(p, lesson, mistakes) {
       const go = document.querySelector("#area .go");
       if (go) return go.click();
       if (all(".bin").length) {
-        for (let i = 0; i < 6; i++) {
+        for (let i = content.sort.groups.flatMap((g) => g.items).length; i > 0; i--) {
           const item = label(document.querySelector(".piece-big"));
           const side = content.sort.groups.findIndex((g) => g.items.some((x) => flat(x) === item.replace(/ /g, "")));
           all(".bin")[side].click();
@@ -524,10 +524,11 @@ async function playLesson(p, lesson, mistakes) {
         content.order.items.forEach((x) => all(".order-item").find((b) => b.dataset.item === x).click());
         return;
       }
-      const fact = (content.facts || []).find((f) => f.ask === ask);
+      const same = (f) => f.options.map(flat).sort().join() === all(".choice").map((b) => label(b).replace(/ /g, "")).sort().join();
+      const fact = (content.facts || []).find((f) => f.ask === ask && same(f)); // aceeași întrebare poate veni de două ori, cu alte variante
       const word = (content.words || []).find((w) => ask.includes(`„${w.en}”`) || ask.includes(`„${w.ro}”`));
       const right = fact ? flat(fact.options[0]) : null;
-      const isRight = (b) => fact ? label(b).replace(/ /g, "") === right : [word.en, word.pic].includes(label(b));
+      const isRight = (b) => fact ? label(b).replace(/ /g, "") === right : [flat(word.en), flat(word.pic)].includes(label(b).replace(/ /g, ""));
       if (wrong) all(".choice").find((b) => !isRight(b)).click();
       all(".choice").find(isRight).click();
     }, { content: lesson, wrong: mistakes && steps === 3 });
@@ -541,18 +542,27 @@ async function playLesson(p, lesson, mistakes) {
   return steps;
 }
 
-for (const [name, size] of Object.entries(SCREENS)) {
-  test(`lecții, ${name}: toate se termină și încap pe ecran`, { timeout: 180000 }, async () => {
+// LECTII: la publicare, ecranele se împart pe trei mașini (1, 2, 3; 0 = niciunul aici); fără ea, toate
+const PLAYED = Object.entries(SCREENS).filter((_, i) => !process.env.LECTII || i % 3 + 1 === Number(process.env.LECTII));
+for (const [name, size] of PLAYED) {
+  test(`lecții, ${name}: toate se termină și încap pe ecran`, { timeout: 600000 }, async () => {
     const queue = [...CONTENT.obisnuite];
+    const failed = []; // toate greșelile dintr-o dată, cu numele lecției
     await Promise.all(Array.from({ length: 10 }, async () => {
       for (let lesson = queue.shift(); lesson; lesson = queue.shift()) {
         const p = await page(size);
         const challenge = lesson.sort || lesson.order ? 1 : 0;
-        assert.equal(await playLesson(p, lesson, false), 12 + challenge, lesson.id);
-        assert.equal(await p.locator(".final-stars .is-on").count(), 3, lesson.id);
+        try {
+          assert.equal(await playLesson(p, lesson, false), 2 * (lesson.facts || lesson.words).length + challenge, lesson.id);
+          assert.equal(await p.locator(".final-stars .is-on").count(), 3, lesson.id);
+        } catch (e) {
+          const ask = await p.textContent("#ask").catch(() => "");
+          failed.push(`${lesson.id} („${ask}”): ${e.message.slice(0, 500)}`);
+        }
         await p.context().close();
       }
     }));
+    assert.deepEqual(failed, []);
   });
 }
 
@@ -566,15 +576,21 @@ test("lecții: conținut complet pentru fiecare materie și vârstă, cu voce pe
   for (const subject of CONTENT.materii) for (const age of ["3-4", "5-6", "7-8"]) {
     assert.ok(CONTENT.lectii.filter((l) => l.subject === subject.id && l.age === age).length >= 2, `${subject.id} ${age}`);
   }
-  assert.equal(CONTENT.obisnuite.length, 29, "nicio lecție veche nu s-a pierdut la împărțirea pe fișiere");
+  const old = (
+    "opuse obiecte vocale corect parti pana5 forme-obiecte comparam adunare inmultire timp en-animale en-culori en-familie en-mancare en-salut en-scoala anotimpuri locuri romania pamant capitale continente simturi ferma plante hrana corp grupe").split(" "); // id-urile publicate rămân
+  for (const id of old) assert.ok(CONTENT.obisnuite.some((l) => l.id === id), id);
+  assert.ok(CONTENT.obisnuite.length >= 29, "nicio lecție veche nu s-a pierdut la împărțirea pe fișiere");
   const audio = (folder, id) => existsSync(join(BUILT, "assets/audio", folder, "feminin", `${id}.mp3`));
   const missing = [];
   for (const l of CONTENT.obisnuite) {
-    assert.equal((l.facts || l.words).length, 6, l.id);
+    assert.ok([6, ...(l.age === "3-4" ? [4] : [])].includes((l.facts || l.words).length), l.id);
     for (const f of l.facts || []) assert.equal(new Set(f.options).size, f.options.length, `${l.id}: ${f.ask}`);
-    if (l.sort) assert.equal(new Set(l.sort.groups.flatMap((g) => g.items)).size, 6, l.id);
+    if (l.sort) {
+      const items = l.sort.groups.flatMap((g) => g.items);
+      assert.equal(new Set(items).size, items.length, l.id);
+    }
     (l.facts || []).forEach((_, i) => { for (const id of [`${l.id}-${i + 1}`, `${l.id}-${i + 1}-q`]) if (!audio("invata", id)) missing.push(id); });
-    (l.words || []).forEach((w) => { const id = w.en.replace(/ /g, "-"); if (!audio("engleza", `en-${id}`)) missing.push(`en-${id}`); if (!audio("invata", `cum-${id}`)) missing.push(`cum-${id}`); });
+    (l.words || []).forEach((w) => { const id = w.en.toLowerCase().replace(/'/g, "").replace(/ /g, "-"); if (!audio("engleza", `en-${id}`)) missing.push(`en-${id}`); if (!audio("invata", `cum-${id}`)) missing.push(`cum-${id}`); });
     if ((l.sort || l.order) && !audio("invata", `${l.id}-final`)) missing.push(`${l.id}-final`);
   }
   // Replicile noi primesc voce la publicare: acolo (NORMAL=true) nu are voie să lipsească nimic. În verificarea de dinainte

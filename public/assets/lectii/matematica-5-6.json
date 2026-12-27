@@ -1,6 +1,24 @@
 {
  "lectii": [
   {
+   "id": "pana10",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "numere-10",
+   "title": "Până la zece",
+   "icon": "🐌",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🐞🐞🐞🐞🐞 | 🐞", "teach": "Atingi fiecare buburuză o singură dată. Cinci și încă una: sunt șase.", "ask": "Câți melci s-au adunat?", "options": ["7", "6", "8"], "askPic": "🐌🐌🐌 | 🐌🐌🐌🐌"},
+    {"pic": "🦋🦋🦋 | 🦋🦋🦋🦋🦋", "teach": "Nu contează de unde începi. Dacă nu sari peste niciunul, tot opt fluturi găsești!", "ask": "Câte frunze a strâns Lio?", "options": ["9", "8", "10"], "askPic": "🍁🍁🍁🍁🍁🍁 | 🍁🍁🍁"},
+    {"pic": "🐝🐝🐝🐝🐝 | 🐝🐝🐝🐝🐝", "teach": "Zece albine! Ultimul număr spus îți arată câte sunt cu toatele.", "ask": "Lio numără scoici: unu, doi, trei, patru, cinci, șase. Câte scoici sunt?", "options": ["6", "1", "5"]},
+    {"pic": "🪹 0", "teach": "Un cuib gol are zero ouă. Zero înseamnă niciunul.", "ask": "Câți elefanți ai în buzunar?", "options": ["0", "1", "10"]},
+    {"pic": "🌷🌷🌷 | 🌷🌷🌷", "teach": "Șase lalele, puse mai rar sau mai des, sunt tot șase.", "ask": "Lio strânge cele opt nuci mai aproape una de alta. Câte nuci sunt acum?", "options": ["8", "7", "9"]},
+    {"pic": "🦆🦆🦆🦆 | 🐸🐸🐸", "teach": "Patru rățuște și trei broscuțe, numărate împreună, fac șapte animale.", "ask": "Câte animale sunt cu totul?", "options": ["8", "5", "3"], "askPic": "🐰🐰🐰🐰🐰 | 🦊🦊🦊"}
+   ],
+   "order": {"ask": "Lio numără de la cinci la zece. Pune numerele în ordine.", "items": ["5", "6", "7", "8", "9", "10"]}
+  },
+  {
    "id": "comparam",
    "age": "5-6",
    "subject": "matematica",
@@ -22,6 +40,108 @@
    }
   },
   {
+   "id": "vecini",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "numere-10",
+   "title": "Vecinii numărului",
+   "icon": "🏠",
+   "scene": "apus",
+   "facts": [
+    {"pic": "4, 5, 6", "teach": "Numerele stau la rând, ca niște case. Vecinii lui cinci sunt patru și șase.", "ask": "Cine sunt vecinii lui trei?", "options": ["2 și 4", "1 și 2", "4 și 5"], "askPic": "…, 3, …"},
+    {"pic": "7, 8", "teach": "Vecinul de după este cu unu mai mare. După șapte vine opt.", "ask": "Ce număr vine imediat după patru?", "options": ["5", "3", "6"], "askPic": "4, …"},
+    {"pic": "5, 6", "teach": "Vecinul de dinainte este cu unu mai mic. Înainte de șase stă cinci.", "ask": "Ce număr stă chiar înainte de zece?", "options": ["9", "8", "11"], "askPic": "…, 10"},
+    {"pic": "1, 2, 3", "teach": "Între unu și trei stă un singur număr: doi. E vecin cu amândoi!", "ask": "Ce număr stă între șase și opt?", "options": ["7", "5", "9"], "askPic": "6, …, 8"},
+    {"pic": "3, 2, 1, 🚀", "teach": "Când numărăm înapoi, mergem mereu la vecinul mai mic. Trei, doi, unu… pornim!", "ask": "Numărăm înapoi. Ce urmează după patru?", "options": ["3", "5", "2"], "askPic": "6, 5, 4, …"},
+    {"pic": "0, 1, 2", "teach": "Unu are și el doi vecini: pe zero și pe doi.", "ask": "Vecinii mei sunt opt și zece. Ce număr sunt?", "options": ["9", "7", "11"]}
+   ],
+   "order": {"ask": "Racheta pornește! Numără înapoi, de la cinci la unu.", "items": ["5", "4", "3", "2", "1"]}
+  },
+  {
+   "id": "al-catelea",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "numere-10",
+   "title": "Al câtelea?",
+   "icon": "🚪",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "🚪🐢🐰🦔", "teach": "Rândul începe la ușă. Țestoasa e prima, iepurele e al doilea, ariciul e al treilea.", "ask": "Cine este al doilea de la ușă?", "options": ["🐱 pisica", "🐶 cățelul", "🐮 vaca"], "askPic": "🚪🐶🐱🐮"},
+    {"pic": "🚪🐸🐥🐭", "teach": "Ultimul stă la coada rândului. După el nu mai e nimeni: aici, șoricelul.", "ask": "Rândul începe la ușă. Cine este ultimul?", "options": ["🐨 koala", "🐻 ursul", "🦊 vulpea"], "askPic": "🚪🐻🐼🦊🐨"},
+    {"pic": "🚪🎈🎁🎂", "teach": "Al treilea nu înseamnă trei lucruri. E unul singur, cel de pe locul trei: tortul!", "ask": "Melcul pornește spre flori. Care este a treia floare din drum?", "options": ["🌷 laleaua", "🌹 trandafirul", "🌻 floarea-soarelui"], "askPic": "🌼🌷🌻🌹🐌"},
+    {"pic": "🐞🐝🐜", "teach": "Buburuza e prima dintr-un capăt și ultima din celălalt. Contează de unde începi!", "ask": "Cinci pui stau la rând. Al câtelea este cel din mijloc?", "options": ["al treilea", "al doilea", "al cincilea"]},
+    {"pic": "🚪🐶🐱🐮🐷", "teach": "Purcelul este al patrulea. Înaintea lui stau trei prieteni.", "ask": "Lio este al șaselea la rând. Câți stau în fața lui?", "options": ["5", "6", "7"]},
+    {"pic": "8, 9, 10", "teach": "După al optulea vine al nouălea, apoi al zecelea.", "ask": "Cine vine imediat după al șaptelea?", "options": ["al optulea", "al șaselea", "al nouălea"]}
+   ],
+   "order": {
+    "ask": "Așază-i la rând, de la primul la ultimul.",
+    "items": ["primul", "al doilea", "al treilea", "al patrulea", "ultimul"]
+   }
+  },
+  {
+   "id": "cinci-si",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "prietenii-zece",
+   "title": "Cinci și încă…",
+   "icon": "🥕",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🥕🥕🥕🥕🥕 | 🥕", "teach": "Cinci morcovi și încă unul fac șase. Nu trebuie să-i numeri iar pe toți!", "ask": "Câte lămâi sunt?", "options": ["8", "7", "9"], "askPic": "🍋🍋🍋🍋🍋 | 🍋🍋🍋"},
+    {"pic": "🐟🐟🐟🐟🐟 | 🐟🐟", "teach": "Cinci pești și încă doi fac șapte pești.", "ask": "Câți pești colorați sunt?", "options": ["9", "8", "10"], "askPic": "🐠🐠🐠🐠🐠 | 🐠🐠🐠🐠"},
+    {"pic": "5 + 3 = 8", "teach": "Opt înseamnă cinci și încă trei.", "ask": "Cât pui lângă cinci, ca să ai șapte?", "options": ["2", "3", "7"], "askPic": "5 + … = 7"},
+    {"pic": "🖐️ + 1", "teach": "O mână are cinci degete. Pentru șase, mai ridici unul de la cealaltă mână.", "ask": "Ridici o mână întreagă și încă trei degete. Câte degete sunt?", "options": ["8", "3", "9"]},
+    {"pic": "🍩🍩🍩🍩🍩 | 🍩🍩🍩🍩🍩", "teach": "Două cutii pline, cu câte cinci gogoși, fac zece gogoși.", "ask": "Câte stele mai pui, ca să fie cinci și în a doua cutie?", "options": ["2", "3", "5"], "askPic": "⭐⭐⭐⭐⭐ | ⭐⭐⭐"},
+    {"pic": "6, 7, 8, 9", "teach": "Șase, șapte, opt și nouă au fiecare câte un cinci ascuns în ele.", "ask": "În care număr nu încape un cinci?", "options": ["4", "6", "9"]}
+   ],
+   "order": {
+    "ask": "Cinci și încă ceva! Pune socotelile de la cea mai mică la cea mai mare.",
+    "items": ["5 + 1", "5 + 2", "5 + 3", "5 + 4"]
+   }
+  },
+  {
+   "id": "zece-perechi",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "prietenii-zece",
+   "title": "Perechile lui zece",
+   "icon": "🤗",
+   "scene": "lac",
+   "facts": [
+    {"pic": "9 + 1 = 10", "teach": "Nouă și unu sunt prieteni: împreună fac zece.", "ask": "Care este prietenul lui unu, ca să facă zece?", "options": ["9", "8", "10"], "askPic": "1 + … = 10"},
+    {"pic": "8 + 2 = 10", "teach": "Opt și doi fac zece. Și doi cu opt tot zece fac!", "ask": "Au venit doi pui. Câți mai vin, ca să fie zece?", "options": ["8", "7", "9"], "askPic": "🐥🐥"},
+    {"pic": "7 + 3 = 10", "teach": "Șapte și trei sunt pereche. Împreună fac exact zece.", "ask": "Care pereche face zece?", "options": ["3 + 7", "3 + 6", "4 + 7"]},
+    {"pic": "6 | 4", "teach": "Șase își dă mâna cu patru, iar patru cu șase: iar avem zece!", "ask": "Care este prietenul lui patru, ca să facă zece?", "options": ["6", "5", "7"], "askPic": "4 + … = 10"},
+    {"pic": "5 + 5 = 10", "teach": "Cinci se împrietenește cu alt cinci. E singurul care vrea un prieten la fel ca el!", "ask": "Doi frați au la fel de multe nuci, împreună zece. Câte are fiecare?", "options": ["5", "6", "4"]},
+    {"pic": "10 + 0 = 10", "teach": "Zece are deja tot ce îi trebuie. Prietenul lui e zero.", "ask": "Care pereche nu face zece?", "options": ["6 + 3", "0 + 10", "2 + 8"]}
+   ],
+   "sort": {
+    "ask": "Care perechi fac zece și care nu?",
+    "groups": [{"name": "🙂 Fac 10", "items": ["1 + 9", "4 + 6", "7 + 3"]}, {"name": "🙅 Nu fac 10", "items": ["5 + 4", "8 + 1", "6 + 6"]}]
+   }
+  },
+  {
+   "id": "zece-lipseste",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "prietenii-zece",
+   "title": "Cât mai e până la 10?",
+   "icon": "🥚",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🥚🥚🥚🥚🥚 | 🥚🥚🥚", "teach": "În cofraj încap zece ouă. Sunt opt, deci mai lipsesc două.", "ask": "Câte ouă mai încap până la zece?", "options": ["4", "3", "6"], "askPic": "🥚🥚🥚🥚🥚 | 🥚"},
+    {"pic": "8, 9, 10", "teach": "De la opt până la zece sunt doi pași: nouă, zece.", "ask": "Scara are zece trepte. Lio a urcat cinci. Câte mai are?", "options": ["5", "4", "6"]},
+    {"pic": "7, 8, 9, 10", "teach": "Ai șapte și vrei zece? Numeri mai departe: opt, nouă, zece. Sunt trei!", "ask": "Pe tort sunt două lumânări. Câte mai pui, ca să fie zece?", "options": ["8", "7", "9"]},
+    {"pic": "10 − 4 = 6", "teach": "Poți căuta și invers: din zece iei patru și rămân șase.", "ask": "Din zece popice au căzut trei. Câte au rămas în picioare?", "options": ["7", "6", "8"], "askPic": "10 − 3"},
+    {"pic": "1 + 9 = 10", "teach": "Dacă ai foarte puțin, lipsește mult. Dacă ai aproape tot, lipsește puțin.", "ask": "Cui îi lipsește cel mai mult până la zece?", "options": ["1", "5", "9"]},
+    {"pic": "🍓🍓🍓🍓🍓 | 🍓🍓🍓🍓🍓", "teach": "Sunt zece căpșuni. Nu mai lipsește niciuna!", "ask": "Lio are deja zece abțibilduri. Câte îi mai trebuie până la zece?", "options": ["0", "10", "1"]}
+   ],
+   "sort": {
+    "ask": "Mai lipsește puțin până la zece sau mai lipsește mult?",
+    "groups": [{"name": "🐁 Puțin", "items": ["7", "8", "9"]}, {"name": "🐘 Mult", "items": ["1", "2", "3"]}]
+   }
+  },
+  {
    "id": "adunare",
    "age": "5-6",
    "subject": "matematica",
@@ -38,6 +158,231 @@
     {"pic": "🎈🎈~🎈", "teach": "Scădem: luăm din grămadă. Aveam trei baloane, unul a zburat și au rămas două.", "ask": "Ai cinci mere și mănânci unul. Câte rămân?", "options": ["4", "5", "6"], "askPic": "🍎🍎🍎🍎~🍎"}
    ],
    "order": {"ask": "Pune numerele în ordine, de la cel mai mic la cel mai mare.", "items": ["2", "4", "7", "9"]}
+  },
+  {
+   "id": "adun-10",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "adun-scad",
+   "title": "Adun până la 10",
+   "icon": "🌰",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "🌰🌰🌰🌰 + 🌰", "teach": "Când adaugi unu, ajungi la numărul următor: patru plus unu fac cinci.", "ask": "Cât fac șase plus unu?", "options": ["7", "6", "8"], "askPic": "6 + 1"},
+    {"pic": "5, 6, 7", "teach": "Ca să aduni doi, faci doi pași înainte: de la cinci la șase, apoi la șapte.", "ask": "Cât fac opt plus doi?", "options": ["10", "9", "6"], "askPic": "8 + 2"},
+    {"pic": "2 + 6 = 6 + 2", "teach": "E mai ușor să pornești de la numărul mai mare: șase, apoi șapte, opt.", "ask": "Cât fac trei plus cinci?", "options": ["8", "7", "9"], "askPic": "3 + 5"},
+    {"pic": "4 + 4 = 8", "teach": "Patru plus patru fac opt. Numerele la fel se adună repede!", "ask": "Patru plus patru fac opt. Cât fac patru plus cinci?", "options": ["9", "8", "10"], "askPic": "4 + 5"},
+    {"pic": "🐝🐝 + 🐝🐝 + 🐝", "teach": "Putem aduna și trei grămezi: două, încă două și încă una fac cinci.", "ask": "Câte fructe sunt cu totul?", "options": ["7", "5", "8"], "askPic": "🍐🍐🍐 + 🍋🍋 + 🍊🍊"},
+    {"pic": "6 = 5 + 1 = 4 + 2", "teach": "Același număr se face în multe feluri. Cinci plus unu fac șase, patru plus doi tot șase!", "ask": "Care socoteală face șapte?", "options": ["4 + 3", "5 + 3", "4 + 4"]}
+   ],
+   "order": {
+    "ask": "Socotește și pune-le de la cel mai mic rezultat la cel mai mare.",
+    "items": ["2 + 1", "1 + 4", "6 + 0", "2 + 8"]
+   }
+  },
+  {
+   "id": "scad-10",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "adun-scad",
+   "title": "Scad până la 10",
+   "icon": "🦆",
+   "scene": "padure",
+   "facts": [
+    {"pic": "🐿️🐿️🐿️🐿️🐿️~🐿️", "teach": "Când iei unu, ajungi la numărul de dinainte: șase minus unu fac cinci.", "ask": "Cât fac opt minus unu?", "options": ["7", "6", "9"], "askPic": "8 − 1"},
+    {"pic": "🍁🍁🍁🍁🍁~🍁~🍁", "teach": "Pe creangă erau șapte frunze. Au căzut două și au rămas cinci.", "ask": "Pe lac erau șase rațe. Două au plecat. Câte au rămas?", "options": ["4", "3", "5"], "askPic": "🦆🦆🦆🦆~🦆~🦆"},
+    {"pic": "9, 8, 7, 6", "teach": "Ca să scazi trei, faci trei pași înapoi. De la nouă: opt, șapte, șase.", "ask": "Cât fac opt minus trei?", "options": ["5", "6", "4"], "askPic": "8 − 3"},
+    {"pic": "4 − 4 = 0", "teach": "Dacă iei tot, nu mai rămâne nimic: patru minus patru fac zero.", "ask": "Lio avea trei clătite și le-a mâncat pe toate. Câte au rămas?", "options": ["0", "3", "1"]},
+    {"pic": "4 − 0 = 4", "teach": "Dacă nu iei nimic, rămân toate.", "ask": "Cât fac nouă minus zero?", "options": ["9", "0", "8"], "askPic": "9 − 0"},
+    {"pic": "3 + 2 = 5", "teach": "Adunarea te ajută: trei plus doi fac cinci, deci cinci minus doi fac trei.", "ask": "Șase plus trei fac nouă. Cât fac nouă minus trei?", "options": ["6", "5", "7"], "askPic": "9 − 3"}
+   ],
+   "sort": {
+    "ask": "Mai rămâne ceva sau nu mai rămâne nimic?",
+    "groups": [{"name": "🙂 Rămâne ceva", "items": ["5 − 2", "8 − 7", "6 − 0"]}, {"name": "🪹 Nimic", "items": ["3 − 3", "7 − 7", "1 − 1"]}]
+   }
+  },
+  {
+   "id": "probleme-1",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "adun-scad",
+   "title": "Povești cu numere",
+   "icon": "📖",
+   "scene": "apus",
+   "facts": [
+    {"pic": "🐤🐤🐤 + 🐤🐤", "teach": "Când mai vine cineva, adunăm. Erau trei pui și au venit doi: sunt cinci.", "ask": "Lio are patru timbre și primește încă trei. Ce facem?", "options": ["adunăm", "scădem"]},
+    {"pic": "🦉🦉🦉~🦉~🦉", "teach": "Când pleacă cineva, scădem. Erau cinci bufnițe, două au zburat, au rămas trei.", "ask": "În autobuz sunt nouă oameni. Coboară patru. Câți rămân?", "options": ["5", "13", "6"]},
+    {"pic": "🚗🚗 + 🚕🚕🚕🚕", "teach": "Câte sunt cu totul? Le punem la un loc: două mașini și patru taxiuri fac șase.", "ask": "În vază sunt două lalele și cinci margarete. Câte flori sunt?", "options": ["7", "3", "6"], "askPic": "🌷🌷 + 🌼🌼🌼🌼🌼"},
+    {"pic": "🐶🦴 | 🐶🦴 | 🐶🦴 | 🐶", "teach": "Patru căței, trei oase. Cățeii sunt cu unu mai mulți: unul a rămas fără os.", "ask": "Lio are șase baloane, ursul are patru. Cu câte are Lio mai mult?", "options": ["2", "10", "4"]},
+    {"pic": "📖", "teach": "Ascultă povestea până la capăt: unele numere nu ne trebuie.", "ask": "Un cățel de cinci ani are două mingi și mai primește una. Câte mingi are?", "options": ["3", "8", "6"]},
+    {"pic": "3 + 1 = 4", "teach": "Erau trei și acum sunt patru? Înseamnă că a mai venit unul!", "ask": "Lio avea două nuci. A mai găsit câteva și acum are șase. Câte a găsit?", "options": ["4", "8", "6"], "askPic": "2 + … = 6"}
+   ],
+   "sort": {
+    "ask": "Adunăm sau scădem? Gândește-te ce se întâmplă cu grămada!",
+    "groups": [{"name": "Adunăm", "items": ["mai vin doi", "primim trei", "găsim una"]}, {"name": "Scădem", "items": ["pleacă doi", "mâncăm trei", "se sparge una"]}]
+   }
+  },
+  {
+   "id": "pana20",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "peste-zece",
+   "title": "De la 11 la 20",
+   "icon": "🍊",
+   "scene": "iarna",
+   "facts": [
+    {"pic": "🥕🥕🥕🥕🥕🥕🥕🥕🥕🥕 | 🥕🥕🥕🥕", "teach": "Paisprezece înseamnă zece și încă patru.", "ask": "Prima cutie are zece portocale. Câte sunt cu totul?", "options": ["13", "12", "3"], "askPic": "🍊🍊🍊🍊🍊🍊🍊🍊🍊🍊 | 🍊🍊🍊"},
+    {"pic": "10 + 1 = 11", "teach": "După zece vine unsprezece, adică zece și încă unu.", "ask": "Ce număr este zece și încă cinci?", "options": ["15", "50", "14"], "askPic": "10 + 5"},
+    {"pic": "17", "teach": "Șaptesprezece se scrie cu unu și șapte: o zece și încă șapte.", "ask": "Cum scriem optsprezece?", "options": ["18", "80", "81"]},
+    {"pic": "10 + 10 = 20", "teach": "Douăzeci înseamnă două grămezi de câte zece.", "ask": "Ce număr vine imediat după nouăsprezece?", "options": ["20", "18", "30"], "askPic": "19, …"},
+    {"pic": "11, 12, 13", "teach": "Doisprezece e mai mare decât unsprezece: vine după el când numărăm.", "ask": "Care număr este cel mai mare?", "options": ["16", "9", "12"]},
+    {"pic": "16 = 10 + 6", "teach": "Dacă din șaisprezece pui deoparte o zece, rămân șase.", "ask": "Din treisprezece lumânări, zece sunt aprinse. Câte sunt stinse?", "options": ["3", "13", "10"]}
+   ],
+   "order": {"ask": "Urcăm scara! Pune numerele de la cel mai mic la cel mai mare.", "items": ["11", "12", "15", "19"]}
+  },
+  {
+   "id": "pana31",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "peste-zece",
+   "title": "Până la 31, cât are luna",
+   "icon": "📅",
+   "scene": "apus",
+   "facts": [
+    {"pic": "20, 21, 22", "teach": "După douăzeci numărăm ca la început: douăzeci și unu, douăzeci și doi.", "ask": "Ce număr vine după douăzeci și trei?", "options": ["24", "33", "22"], "askPic": "22, 23, …"},
+    {"pic": "29, 30", "teach": "După douăzeci și nouă vine treizeci, adică trei grămezi de câte zece.", "ask": "Ce număr stă între douăzeci și opt și treizeci?", "options": ["29", "27", "31"], "askPic": "28, …, 30"},
+    {"pic": "30, 31, 1", "teach": "După ultima zi a lunii, numărătoarea începe iar de la unu, cu luna următoare.", "ask": "Ianuarie are treizeci și una de zile. Ce zi vine după ultima lui zi?", "options": ["1 februarie", "32 ianuarie", "31 februarie"]},
+    {"pic": "30 / 31", "teach": "Cele mai multe luni au treizeci sau treizeci și una de zile. Niciuna nu are mai mult!", "ask": "Care zi nu există în nicio lună?", "options": ["32", "30", "12"]},
+    {"pic": "15, 16, 17", "teach": "Azi e șaisprezece? Atunci ieri a fost cincisprezece, iar mâine va fi șaptesprezece.", "ask": "Azi este douăzeci și șase. Ce dată a fost ieri?", "options": ["25", "27", "16"]},
+    {"pic": "📅 + 7", "teach": "O săptămână are șapte zile. Peste o săptămână, data crește cu șapte.", "ask": "Azi e trei mai. Ce dată va fi peste o săptămână?", "options": ["10 mai", "4 mai", "13 mai"]}
+   ],
+   "order": {"ask": "Pune zilele lunii în ordine, de la prima la ultima.", "items": ["1", "12", "21", "30"]}
+  },
+  {
+   "id": "doi-cate-doi",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "peste-zece",
+   "title": "Din doi în doi",
+   "icon": "🐸",
+   "scene": "lac",
+   "facts": [
+    {"pic": "🛼🛼 | 🛼🛼 | 🛼🛼", "teach": "Trei perechi de role: doi, patru, șase. Numărăm mai repede așa!", "ask": "Câți pantofi sunt?", "options": ["8", "4", "10"], "askPic": "👟👟 | 👟👟 | 👟👟 | 👟👟"},
+    {"pic": "2, 4, 6", "teach": "Din doi în doi, sari mereu peste un număr. De la doi la patru, sari peste trei.", "ask": "Broscuța sare de la șase la opt. Peste ce număr sare?", "options": ["7", "5", "9"], "askPic": "🐸 6, …, 8"},
+    {"pic": "10, 12, 14", "teach": "Și după zece mergem tot așa: zece, doisprezece, paisprezece.", "ask": "Sărim mai departe din doi în doi. Ce urmează?", "options": ["18", "17", "20"], "askPic": "12, 14, 16, …"},
+    {"pic": "10, 8, 6", "teach": "Putem sări și înapoi: zece, opt, șase.", "ask": "Broscuța sare înapoi din doi în doi. Unde ajunge după patru?", "options": ["2", "3", "6"], "askPic": "8, 6, 4, …"},
+    {"pic": "1, 3, 5", "teach": "Dacă pornești de la unu, sari așa: unu, trei, cinci.", "ask": "Sărim tot din doi în doi. Ce număr lipsește?", "options": ["7", "6", "8"], "askPic": "3, 5, …, 9"},
+    {"pic": "🐱 | 🐱 | 🐱", "teach": "O pisică are două urechi. Trei pisici: două, patru, șase urechi!", "ask": "Câte urechi au cinci iepurași?", "options": ["10", "5", "7"], "askPic": "🐰 | 🐰 | 🐰 | 🐰 | 🐰"}
+   ],
+   "order": {
+    "ask": "Ajut-o pe broscuță să sară din doi în doi, de la zece mai departe.",
+    "items": ["10", "12", "14", "16", "18"]
+   }
+  },
+  {
+   "id": "trec-de-10",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "peste-zece",
+   "title": "Trec de zece",
+   "icon": "🐾",
+   "scene": "padure",
+   "facts": [
+    {"pic": "9 + 1 + 3 = 13", "teach": "Nouă plus patru? Dai unu lui nouă și ai zece. Mai rămân trei: treisprezece!", "ask": "Cât fac nouă plus trei?", "options": ["12", "11", "13"], "askPic": "9 + 3"},
+    {"pic": "8 + 2 + 3 = 13", "teach": "Opt mai vrea doi, ca să ajungă la zece. De aceea opt plus cinci fac treisprezece.", "ask": "Cât fac opt plus șase?", "options": ["14", "13", "15"], "askPic": "8 + 6"},
+    {"pic": "7 + 3 + 1 = 11", "teach": "Șapte plus patru: întâi pui trei și ai zece, apoi încă unu. Fac unsprezece.", "ask": "Șase plus cinci: cât pui întâi lângă șase, ca să ai zece?", "options": ["4", "5", "1"], "askPic": "6 + 5"},
+    {"pic": "6 + 6 = 12", "teach": "Șase plus șase fac doisprezece. Adică două cofraje de câte șase ouă!", "ask": "Șase plus șase fac doisprezece. Cât fac șase plus șapte?", "options": ["13", "12", "14"], "askPic": "6 + 7"},
+    {"pic": "13 − 3 − 1 = 9", "teach": "Treisprezece minus patru: întâi iei trei și ai zece, apoi încă unu. Rămân nouă.", "ask": "Cât fac paisprezece minus șase?", "options": ["8", "9", "10"], "askPic": "14 − 6"},
+    {"pic": "2 + 9 = 9 + 2", "teach": "Începe cu numărul mai mare! De la nouă ajungi la zece dintr-un singur pas.", "ask": "Cât fac trei plus opt?", "options": ["11", "10", "12"], "askPic": "3 + 8"}
+   ],
+   "sort": {
+    "ask": "Rezultatul trece de zece sau nu?",
+    "groups": [{"name": "🐁 Nu trece", "items": ["4 + 5", "6 + 3", "2 + 7"]}, {"name": "🐘 Trece", "items": ["9 + 5", "8 + 8", "5 + 7"]}]
+   }
+  },
+  {
+   "id": "forme-plane",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "forme-timp",
+   "title": "Pătrat, dreptunghi, cerc",
+   "icon": "🔷",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🟩", "teach": "Pătratul are patru colțuri și patru laturi, toate la fel de lungi.", "ask": "Două pătrate stau despărțite. Câte colțuri au cu totul?", "options": ["8", "4", "6"], "askPic": "🟦 🟦"},
+    {"pic": "🚪", "teach": "Ușa e un dreptunghi: are patru colțuri, două laturi lungi și două scurte.", "ask": "Ce are formă de dreptunghi?", "options": ["✉️ plic", "🍪 biscuit", "🍕 felie de pizza"]},
+    {"pic": "🔺", "teach": "Triunghiul are trei laturi și trei colțuri. Nici mai multe, nici mai puține!", "ask": "Câte bețișoare îți trebuie, ca să faci un triunghi?", "options": ["3", "4", "6"]},
+    {"pic": "🟠", "teach": "Cercul nu are colțuri și nici laturi drepte. De asta se rostogolește!", "ask": "Ce formă are o roată?", "options": ["cerc", "pătrat", "triunghi"]},
+    {"pic": "🟪🟪", "teach": "Din forme mici faci forme noi: două pătrate lipite fac un dreptunghi.", "ask": "Tai un pătrat dintr-un colț până în colțul opus. Ce obții?", "options": ["două triunghiuri", "două pătrate", "două cercuri"]},
+    {"pic": "🔷", "teach": "Și așa, sprijinit într-un colț, pătratul tot pătrat este. Doar s-a întors!", "ask": "Întorci un triunghi cu vârful în jos. Ce este acum?", "options": ["tot triunghi", "pătrat", "cerc"]}
+   ],
+   "sort": {
+    "ask": "Ce are colțuri și ce nu are niciunul?",
+    "groups": [{"name": "🔷 Cu colțuri", "items": ["🔺 triunghi", "🟥 pătrat", "⭐ stea"]}, {"name": "🔵 Fără colțuri", "items": ["🟡 cerc", "🌕 lună plină", "🍩 gogoașă"]}]
+   }
+  },
+  {
+   "id": "corpuri",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "forme-timp",
+   "title": "Cub, cuboid, sferă",
+   "icon": "🎲",
+   "scene": "iarna",
+   "facts": [
+    {"pic": "🎲", "teach": "Zarul este un cub. Are șase fețe, toate pătrate.", "ask": "Lipești câte un abțibild pe fiecare față a unui cub. Câte îți trebuie?", "options": ["6", "4", "8"]},
+    {"pic": "📚", "teach": "O carte închisă e un cuboid: are șase fețe, ca un cub, dar nu toate sunt pătrate.", "ask": "Ce seamănă cu un cuboid?", "options": ["🧳 valiză", "🏀 minge", "🍩 gogoașă"]},
+    {"pic": "⚽", "teach": "Mingea este o sferă: e rotundă din toate părțile.", "ask": "Ce seamănă cu o sferă?", "options": ["🍊 portocală", "📦 cutie", "🍕 felie de pizza"]},
+    {"pic": "🏀", "teach": "Sfera se rostogolește în orice parte. Cubul stă cuminte pe loc.", "ask": "Ce pui jos, ca să nu se dărâme turnul?", "options": ["un cub", "o sferă"]},
+    {"pic": "🟦 🎲", "teach": "Pătratul e desenat pe foaie. Cubul are pătrate pe toate părțile și îl ții în mână.", "ask": "Apeși un cub în plastilină. Ce formă rămâne?", "options": ["pătrat", "cerc", "triunghi"]},
+    {"pic": "🎲 ⚽", "teach": "Cubul are opt colțuri. Sfera nu are niciunul.", "ask": "Pipăi ceva într-un sac și simți colțuri. Ce nu poate fi?", "options": ["o sferă", "un cub", "un cuboid"]}
+   ],
+   "sort": {
+    "ask": "Ce se rostogolește și ce stă pe loc?",
+    "groups": [{"name": "⚽ Se rostogolește", "items": ["🍈 pepene galben", "🏀 minge", "🎱 bilă"]}, {"name": "🎲 Stă pe loc", "items": ["🎁 cadou", "🧱 zid", "📦 cutie"]}]
+   }
+  },
+  {
+   "id": "masor-pasi",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "forme-timp",
+   "title": "Măsor cu pași și cu palme",
+   "icon": "👟",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "👟👟👟👟👟", "teach": "Lio pune talpă lângă talpă și numără. Covorul are cinci tălpi!", "ask": "Câte tălpi sunt de la Lio până la copac?", "options": ["6", "5", "7"], "askPic": "🦁👟👟👟👟👟👟🌳"},
+    {"pic": "🖐️🖐️🖐️", "teach": "Măsori și cu palma: pui palmele una lângă alta, fără goluri. Aici sunt trei.", "ask": "O panglică roșie are șase palme și una albastră are nouă. Care e mai lungă?", "options": ["cea albastră", "cea roșie"]},
+    {"pic": "🐘 | 🐁", "teach": "Pașii mari sunt puțini. Pașii mici sunt mulți!", "ask": "Cine face cei mai mulți pași până la ușă?", "options": ["🐜 furnica", "🐶 cățelul", "🐴 calul"]},
+    {"pic": "🖐️ 🖐️", "teach": "Ca să compari corect, măsori cu același lucru. Ori numai cu palma, ori numai cu talpa!", "ask": "Ai măsurat raftul cu palma. Cu ce măsori cutia, ca să le compari?", "options": ["tot cu palma", "cu talpa", "cu lingura"]},
+    {"pic": "8 − 6 = 2", "teach": "O panglică de opt palme e cu două palme mai lungă decât una de șase.", "ask": "Un raft e lung cât cinci creioane, altul cât opt. Cu câte creioane e mai lung?", "options": ["3", "13", "2"], "askPic": "8 − 5"},
+    {"pic": "🥛🥛🥛", "teach": "Și apa se măsoară: numeri câte pahare încap.", "ask": "Oala se umple cu șase căni, iar castronul cu două. Unde încape mai mult?", "options": ["în oală", "în castron"]}
+   ],
+   "order": {
+    "ask": "Pune drumurile în ordine, de la cel mai scurt la cel mai lung.",
+    "items": ["2 pași", "5 pași", "8 pași", "10 pași"]
+   }
+  },
+  {
+   "id": "saptamana",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "forme-timp",
+   "title": "Zilele săptămânii",
+   "icon": "🌞",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "luni … duminică", "teach": "Săptămâna are șapte zile. Începe cu luni și se termină cu duminică.", "ask": "Ce zi vine imediat după duminică?", "options": ["luni", "marți", "sâmbătă"], "askPic": "duminică, …"},
+    {"pic": "luni, marți", "teach": "Mâine este ziua care vine. Dacă azi e luni, mâine e marți.", "ask": "Azi e miercuri. Ce zi este mâine?", "options": ["joi", "marți", "vineri"]},
+    {"pic": "joi, vineri", "teach": "Ieri este ziua care a trecut. Dacă azi e vineri, ieri a fost joi.", "ask": "Azi e duminică. Ce zi a fost ieri?", "options": ["sâmbătă", "vineri", "luni"]},
+    {"pic": "sâmbătă, duminică", "teach": "Sâmbăta și duminica sunt zile de stat cu familia. Celelalte cinci sunt de grădiniță.", "ask": "De obicei, care este ultima zi de grădiniță din săptămână?", "options": ["vineri", "duminică", "luni"]},
+    {"pic": "miercuri, joi, vineri", "teach": "Joi stă chiar la mijlocul săptămânii, între miercuri și vineri.", "ask": "Ce zi stă între luni și miercuri?", "options": ["marți", "joi", "duminică"], "askPic": "luni, …, miercuri"},
+    {"pic": "📅 7", "teach": "De luni până luni trec șapte zile. O săptămână întreagă!", "ask": "Azi e sâmbătă. Peste câte zile e iar sâmbătă?", "options": ["7", "6", "2"]}
+   ],
+   "order": {
+    "ask": "Pune zilele în ordine, de miercuri până duminică.",
+    "items": ["miercuri", "joi", "vineri", "sâmbătă", "duminică"]
+   }
   }
  ]
 }

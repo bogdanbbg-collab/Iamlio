@@ -106,6 +106,48 @@
    "laFinal": "silabe-ascund-gata"
   },
   {
+   "id": "sunet-primul",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "sunete",
+   "title": "Primul sunet",
+   "icon": "🐍",
+   "scene": "padure",
+   "facts": [
+    {"pic": "🐍 🏫", "teach": "Șarpe și școală încep cu același sunet: un șuierat lung.", "ask": "Care cuvânt mai începe ca șarpe?", "options": ["🐭 șoarece", "☀️ soare", "🐟 pește"]},
+    {"pic": "🪰 🐵", "teach": "Spune încet: muscă, maimuță. Buzele se lipesc chiar la început!", "ask": "Care cuvânt mai începe ca muscă?", "options": ["🥕 morcov", "👃 nas", "🐻 urs"]},
+    {"pic": "🦞 🚀", "teach": "Rac și rachetă încep la fel, de parcă ar porni un motor.", "ask": "Care cuvânt mai începe ca rachetă?", "options": ["🦆 rață", "🍐 pară", "🐯 tigru"]},
+    {"pic": "🦓 🪁", "teach": "Zebră și zmeu încep la fel, cu un bâzâit de albină.", "ask": "Care cuvânt mai începe ca zebră?", "options": ["🎲 zar", "🧼 săpun", "🐑 oaie"]},
+    {"pic": "🦋 🔥", "teach": "Fluture și foc încep cu același sunet, ca o suflare ușoară.", "ask": "Care cuvânt mai începe ca fluture?", "options": ["🐜 furnică", "🐮 vacă", "🐺 lup"]},
+    {"pic": "🦁 🌙", "teach": "Leu și lună încep cu același sunet. Limba atinge cerul gurii!", "ask": "Atenție! Care cuvânt nu începe ca leu și lună?", "options": ["🐸 broască", "🍋 lămâie", "🥄 lingură"]}
+   ],
+   "sort": {
+    "ask": "Care cuvinte încep ca pisică și care încep ca tren?",
+    "groups": [{"name": "🐱 Ca pisică", "items": ["🐧 pinguin", "🍞 pâine", "🐦 pasăre"]}, {"name": "🚂 Ca tren", "items": ["🐯 tigru", "🥁 tobă", "🎺 trompetă"]}]
+   }
+  },
+  {
+   "id": "sunet-ultimul",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "sunete",
+   "title": "Ultimul sunet",
+   "icon": "👂",
+   "scene": "lac",
+   "facts": [
+    {"pic": "👃 🐻", "teach": "Acum ascultăm coada cuvintelor! Nas și urs se termină cu același sunet.", "ask": "Care cuvânt se mai termină ca urs?", "options": ["🍍 ananas", "☀️ soare", "🐺 lup"]},
+    {"pic": "🍎 ☁️", "teach": "Măr și nor se termină la fel. Parcă mârâie puțin la sfârșit!", "ask": "Care cuvânt se mai termină ca nor?", "options": ["🧣 fular", "🚀 rachetă", "🍌 banană"]},
+    {"pic": "🚂 🎈", "teach": "Tren și balon se termină cu același sunet. Spune-le pe rând!", "ask": "Care cuvânt se mai termină ca tren?", "options": ["🐬 delfin", "👃 nas", "🦓 zebră"]},
+    {"pic": "🛏️ 🐘", "teach": "Un pat mic și un elefant mare se termină la fel. Dar elefantul tot nu încape!", "ask": "Care cuvânt se mai termină ca pat?", "options": ["🎫 bilet", "🥁 tobă", "🐯 tigru"]},
+    {"pic": "🌳 🦞", "teach": "Copac și rac se termină cu același sunet.", "ask": "Care cuvânt se mai termină ca rac?", "options": ["🐷 porc", "🥕 morcov", "🏠 casă"]},
+    {"pic": "🐓 🏙️", "teach": "Cocoș și oraș se termină cu un șuierat.", "ask": "Care cuvânt se mai termină ca oraș?", "options": ["🧺 coș", "🏫 școală", "🐭 șoarece"]}
+   ],
+   "sort": {
+    "ask": "Care cuvinte se termină ca lună și care se termină ca pește?",
+    "groups": [{"name": "🌙 Ca lună", "items": ["🐝 albină", "🐮 vacă", "🍐 pară"]}, {"name": "🐟 Ca pește", "items": ["🥒 castravete", "☀️ soare", "🍞 pâine"]}]
+   }
+  },
+  {
    "id": "vocale",
    "age": "5-6",
    "subject": "romana",
@@ -124,6 +166,132 @@
    "sort": {
     "ask": "Vocalele se cântă ușor. Celelalte litere sunt consoane. Pune fiecare literă la locul ei!",
     "groups": [{"name": "🎵 Vocale", "items": ["A", "E", "O"]}, {"name": "🧱 Consoane", "items": ["M", "S", "T"]}]
+   }
+  },
+  {
+   "id": "vocale-a-i",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "sunete",
+   "title": "Ă și Î, vocalele noastre",
+   "icon": "🎤",
+   "scene": "iarna",
+   "facts": [
+    {"pic": "🍎 Ă", "teach": "În măr se aude vocala Ă. Gura se deschide doar puțin.", "ask": "În care cuvânt se aude Ă, ca în măr?", "options": ["🚪 ușă", "🐻 urs", "🦁 leu"]},
+    {"pic": "👑 Î", "teach": "Împărat începe cu vocala Î. Zâmbește puțin când o spui!", "ask": "Care cuvânt începe cu Î, ca împărat?", "options": ["🤗 îmbrățișare", "🐘 elefant", "❤️ inimă"]},
+    {"pic": "🏠", "teach": "O casă se termină cu Ă. Casa mea se termină cu A. Auzi ce s-a schimbat?", "ask": "Lio mănâncă o… Ce cuvânt se potrivește?", "options": ["pară", "para"], "askPic": "🍐"},
+    {"pic": "🐶 Â", "teach": "În câine se aude același sunet ca în împărat. Doar că aici îl scriem Â.", "ask": "În care cuvânt se aude tot Î, ca în câine?", "options": ["🍞 pâine", "🐱 pisică", "🥕 morcov"]},
+    {"pic": "🍋 Ă Â", "teach": "Lămâie le are pe amândouă: întâi pe Ă, apoi pe Â. Ce cuvânt norocos!", "ask": "Care cuvânt le are și el pe amândouă, ca lămâie?", "options": ["🧀 brânză", "🐟 pește", "🦊 vulpe"]},
+    {"pic": "🌊 A", "teach": "În mare se aude A, cu gura larg deschisă. În măr, gura e mai închisă.", "ask": "În care cuvânt se aude A, ca în mare?", "options": ["🐴 cal", "🥁 tobă", "🌙 lună"]}
+   ],
+   "sort": {
+    "ask": "În care cuvinte se aude Ă, ca în măr, și în care se aude Î, ca în câine?",
+    "groups": [{"name": "🍎 Ca în măr", "items": ["🐝 albină", "🥄 lingură", "🐸 broască"]}, {"name": "🐶 Ca în câine", "items": ["🍞 pâine", "🌾 grâu", "🌬️ vânt"]}]
+   }
+  },
+  {
+   "id": "sunet-unde",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "sunete",
+   "title": "Unde se ascunde sunetul?",
+   "icon": "🔎",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "👂", "teach": "În ureche, U stă chiar la început. E primul la rând!", "ask": "Unde se ascunde O în cuvântul oglindă?", "options": ["la început", "la mijloc", "la sfârșit"], "askPic": "🪞"},
+    {"pic": "🌙", "teach": "În lună, U s-a strecurat la mijloc, între celelalte sunete.", "ask": "Unde se ascunde E în cuvântul tren?", "options": ["la mijloc", "la început", "la sfârșit"], "askPic": "🚂"},
+    {"pic": "🚕", "teach": "În taxi, I vine ultimul, ca vagonul din coada trenului.", "ask": "Unde se ascunde E în cuvântul floare?", "options": ["la sfârșit", "la început", "la mijloc"], "askPic": "🌼"},
+    {"pic": "🐴", "teach": "În cal, A stă la mijloc, ca brânza între două felii de pâine.", "ask": "În care cuvânt se ascunde O la mijloc?", "options": ["☁️ nor", "👀 ochi", "🐺 lup"]},
+    {"pic": "📖", "teach": "În carte, E vine la urmă. Întorci pagina și îl găsești!", "ask": "În care cuvânt se ascunde E la sfârșit?", "options": ["🏔️ munte", "🐘 elefant", "🍐 pară"]},
+    {"pic": "❤️", "teach": "În inimă, I se aude de două ori: la început și la mijloc. Ce jucăuș!", "ask": "În care cuvânt se aude O de două ori?", "options": ["🐓 cocoș", "🥁 tobă", "🐻 urs"]}
+   ],
+   "sort": {
+    "ask": "Unde se ascunde A: la început sau la mijloc?",
+    "groups": [{"name": "La început", "items": ["🐝 albină", "🦔 arici", "✈️ avion"]}, {"name": "La mijloc", "items": ["🛏️ pat", "🦞 rac", "👃 nas"]}]
+   }
+  },
+  {
+   "id": "unul-multe",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "povestesc-bine",
+   "title": "Unul și mai multe",
+   "icon": "🍎",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "🍎 | 🍎🍎", "teach": "Un măr, două mere! Când sunt mai multe, cuvântul își schimbă haina.", "ask": "Lio are o pară, iar Mia are trei… Cum spunem corect?", "options": ["pere", "pare", "pari"], "askPic": "🍐🍐🍐"},
+    {"pic": "🌼 | 🌼🌼", "teach": "O floare, două flori. Ascultă cum se scurtează cuvântul!", "ask": "O scrisoare, două… Cum spunem corect?", "options": ["scrisori", "scrisoari", "scrisoare"], "askPic": "✉️✉️"},
+    {"pic": "🐴 | 🐴🐴", "teach": "Un cal, doi cai. Sunetul de la coadă a plecat la galop!", "ask": "Un cățel, doi… Cum spunem corect?", "options": ["căței", "cățeli", "cățeluri"], "askPic": "🐶🐶"},
+    {"pic": "✋ | ✋✋", "teach": "O mână, două mâini. Ridică-le pe amândouă!", "ask": "Un ou, două… Cum spunem corect?", "options": ["ouă", "ouri", "oule"], "askPic": "🥚🥚"},
+    {"pic": "🧒 | 🧒🧒", "teach": "Un copil, doi copii. Așa e mai distractiv!", "ask": "Un om, doi… Cum spunem corect?", "options": ["oameni", "omi", "omuri"], "askPic": "👨👨"},
+    {"pic": "🐥 | 🐥🐥", "teach": "Un pui, doi pui. Cuvântul acesta nu se schimbă deloc!", "ask": "Care cuvânt rămâne la fel când sunt doi?", "options": ["🦔 arici", "🐻 urs", "🐺 lup"]}
+   ],
+   "sort": {
+    "ask": "Este doar unul sau sunt mai multe? Uită-te bine la imagine!",
+    "groups": [{"name": "Doar unul", "items": ["⭐ stea", "🐞 buburuză", "🍓 căpșună"]}, {"name": "Mai multe", "items": ["🍒 cireșe", "🐾 urme", "🥢 bețe"]}]
+   }
+  },
+  {
+   "id": "poveste-patru",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "povestesc-bine",
+   "title": "Povestea din patru imagini",
+   "icon": "📖",
+   "scene": "apus",
+   "facts": [
+    {"pic": "🦁 👧 🐉", "teach": "Orice poveste începe cu cineva: un leu, o fetiță sau un dragon somnoros.", "ask": "Cu ce propoziție poate începe o poveste?", "options": ["A fost odată un urs", "Și au trăit fericiți", "Așa s-a terminat totul"]},
+    {"pic": "🧸 🎒", "teach": "Apoi se întâmplă ceva: ursulețul își pierde ghiozdanul. Oare unde o fi?", "ask": "Vântul a luat pălăria bunicului. Ce poate urma?", "options": ["Lio aleargă după ea", "Lio o fierbe în supă", "Bunicul o are pe cap"]},
+    {"pic": "🎒 🎉", "teach": "La final, necazul se rezolvă: ursulețul găsește ghiozdanul sub pat. Ura!", "ask": "Un pisoi s-a rătăcit. Care este finalul fericit?", "options": ["Ajunge acasă, la mama", "Începe să plouă", "Nu mai știe drumul"]},
+    {"pic": "➡️", "teach": "Întâi, apoi, la urmă! Cuvintele acestea arată ordinea, ca niște săgeți.", "ask": "Lio se spală pe dinți. Ce face întâi?", "options": ["pune pastă pe periuță", "scuipă spuma", "pleacă din baie"]},
+    {"pic": "🎂", "teach": "Dacă amesteci imaginile, povestea se încurcă. Nu mănânci tortul înainte să-l faci!", "ask": "Facem o prăjitură. Ce vine la urmă?", "options": ["o mâncăm", "o coacem", "amestecăm făina"]},
+    {"pic": "📚", "teach": "Titlul este numele poveștii. El ne spune despre ce va fi vorba.", "ask": "Un melc câștigă o cursă. Ce titlu se potrivește?", "options": ["Melcul campion", "Supa de morcovi", "Luna și stelele"]}
+   ],
+   "order": {
+    "ask": "Cum a fost dimineața lui Lio? Pune cele patru imagini în ordine!",
+    "items": ["😴 doarme", "⏰ sună ceasul", "🥣 mănâncă", "🏫 ajunge la școală"]
+   }
+  },
+  {
+   "id": "cum-continua",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "povestesc-bine",
+   "title": "Și ce s-a întâmplat apoi?",
+   "icon": "💭",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🎈 🌵", "teach": "Balonul s-a apropiat prea mult de cactus. Poc! De aceea s-a spart.", "ask": "Lio a uitat înghețata la soare. Ce s-a întâmplat?", "options": ["s-a topit", "a înghețat tare", "a crescut"], "askPic": "🍦 ☀️"},
+    {"pic": "🚪 🔑", "teach": "Bunica și-a uitat cheia, așa că a sunat la ușă.", "ask": "Luminile s-au stins. Ce caută Lio?", "options": ["o lanternă", "o lingură", "o pălărie"]},
+    {"pic": "🐝 🌸", "teach": "Cuvintele pentru că arată motivul: albina stă pe floare pentru că adună nectar.", "ask": "De ce și-a pus Ana mănușile?", "options": ["pentru că era frig", "pentru că îi era foame", "pentru că era vară"], "askPic": "🧤"},
+    {"pic": "🐶 🦴", "teach": "Cățelul a ascuns osul, apoi a uitat unde. Acum sapă peste tot!", "ask": "Turnul de cuburi era foarte strâmb. Ce a urmat?", "options": ["s-a dărâmat", "s-a îndreptat singur", "a zburat pe Lună"]},
+    {"pic": "🌱 💧", "teach": "Mia a udat mereu planta, așa că planta a crescut.", "ask": "Nimeni nu a mai udat floarea. Ce s-a întâmplat?", "options": ["s-a ofilit", "a înflorit", "a plecat după apă"]},
+    {"pic": "😮 ⚽", "teach": "Uneori poți alege tu ce urmează. Gândește-te bine, apoi hotărăște!", "ask": "Mingea a căzut în lac. Ce e bine să facem?", "options": ["chemăm un om mare", "sărim după ea", "ne certăm cu lacul"]}
+   ],
+   "sort": {
+    "ask": "Ce se întâmplă când plouă și ce se întâmplă când ninge?",
+    "groups": [{"name": "🌧️ Când plouă", "items": ["☂️ luăm umbrela", "🐌 ies melcii", "🌈 vine curcubeul"]}, {"name": "❄️ Când ninge", "items": ["⛄ facem om de zăpadă", "🛷 luăm sania", "🎿 schiem"]}]
+   }
+  },
+  {
+   "id": "propozitie-1",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "povestesc-bine",
+   "title": "Câte cuvinte am spus?",
+   "icon": "💬",
+   "scene": "lac",
+   "facts": [
+    {"pic": "🟦🟦", "teach": "Lio doarme. Am spus două cuvinte. Ridică un deget pentru fiecare!", "ask": "Câte cuvinte auzi? Ursul cântă.", "options": ["2", "1", "3"]},
+    {"pic": "🟦🟦🟦", "teach": "Pisica bea lapte. Sunt trei cuvinte: pisica, bea, lapte.", "ask": "Câte cuvinte auzi? Iepurele roade morcovi.", "options": ["3", "2", "4"]},
+    {"pic": "🦛 😄", "teach": "Și un cuvânt lung e tot un cuvânt. Hipopotamul râde: două cuvinte!", "ask": "Câte cuvinte auzi? Caracatița dansează.", "options": ["2", "3", "4"]},
+    {"pic": "⚽ 🛏️", "teach": "Și cuvintele mici se numără. Mingea e sub pat: patru cuvinte!", "ask": "Câte cuvinte auzi? Luna stă pe cer.", "options": ["4", "3", "5"]},
+    {"pic": "🟦🟦🟦🟦🟦", "teach": "Mia are o pălărie roșie. Cinci cuvinte, cât degetele de la o mână!", "ask": "Câte cuvinte auzi? Bunica face o plăcintă bună.", "options": ["5", "4", "6"]},
+    {"pic": "🐱", "teach": "Pisica toarce este o propoziție: aflăm cine și ce face.", "ask": "Care este o propoziție?", "options": ["Peștele înoată", "Peștele auriu", "În acvariu"]}
+   ],
+   "sort": {
+    "ask": "Câte cuvinte sunt scrise? Între două cuvinte este mereu un loc gol.",
+    "groups": [{"name": "🟦🟦 Două", "items": ["Ana sare", "Tata citește", "Vaca doarme"]}, {"name": "🟦🟦🟦 Trei", "items": ["Noi bem apă", "Dan are mere", "Ea e veselă"]}]
    }
   }
  ],

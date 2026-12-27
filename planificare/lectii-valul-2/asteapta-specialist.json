@@ -1,0 +1,66 @@
+{
+ "cum": "Lecții de siguranță scrise, dar nepublicate: le citește întâi un specialist. Apoi se mută în public/assets/lectii/viata-<vârstă>.json.",
+ "lectii": [
+  {
+   "id": "nu-ating",
+   "age": "3-4",
+   "subject": "viata",
+   "unit": "grija-de-mine",
+   "title": "Nu ating!",
+   "icon": "✋",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "🔌", "teach": "Prizele și cablurile sunt treaba unui adult. Noi nu le atingem.", "ask": "Lampa nu e băgată în priză. Cine o conectează?", "options": ["👩 un adult", "👧 un copil", "🐶 cățelul"], "askPic": "🔌"},
+    {"pic": "🍳 🔥", "teach": "Aragazul și tigaia pot fi fierbinți. Stăm departe de ele.", "ask": "Ce poate să ne ardă în bucătărie?", "options": ["🍳 tigaia", "🍌 banana", "🧽 buretele"]},
+    {"pic": "🥄", "teach": "Siropul de tuse e medicament. Îl dă doar adultul care ne îngrijește.", "ask": "Lio tușește. Cine îi dă sirop?", "options": ["👨 un adult", "🧒 un prieten", "🦁 își ia singur"], "askPic": "🥄"},
+    {"pic": "✋ 👪", "teach": "Dacă nu știi ce e, nu atinge. Întreabă un adult!", "ask": "Lio a găsit ceva ciudat pe jos. Ce face?", "options": ["👪 întreabă", "👅 gustă", "✋ pune mâna"], "askPic": "👀"}
+   ],
+   "sort": {
+    "ask": "Cu ce te poți juca și ce lași în grija unui adult?",
+    "groups": [{"name": "⚽ Mă joc", "items": ["🧸 ursuleț", "🧩 puzzle", "🪀 yo-yo"]}, {"name": "👪 E pentru adulți", "items": ["🔌 ștecher", "🍳 tigaie", "🔥 foc"]}]
+   }
+  },
+  {
+   "id": "masina",
+   "age": "5-6",
+   "subject": "viata",
+   "unit": "strada",
+   "title": "În mașină",
+   "icon": "🚗",
+   "scene": "lac",
+   "facts": [
+    {"pic": "🚗 🧒", "teach": "În mașină, fiecare copil stă pe locurile din spate, în scaunul potrivit pentru el.", "ask": "Drumul până la magazin e foarte scurt. Unde stă Lio?", "options": ["în scaunul lui", "în brațe la bunicul", "în față, lângă șofer"], "askPic": "🚗 🏪"},
+    {"pic": "👩 👨", "teach": "Un adult ne prinde centura și verifică să stea bine.", "ask": "Toți sunt gata, dar centura lui Lio nu e prinsă. Ce face șoferul?", "options": ["așteaptă", "pornește încet", "pornește repede"], "askPic": "🚗 🦁"},
+    {"pic": "🚗 ✋", "teach": "Centura rămâne prinsă până când mașina e parcată și un adult ne spune că e gata.", "ask": "Mașina așteaptă la semafor. Ce faci cu centura?", "options": ["o las prinsă", "o desfac puțin", "o scot de tot"], "askPic": "🔴 🚗"},
+    {"pic": "🚗 🌬️", "teach": "Ținem mâinile și capul în mașină, chiar dacă geamul e deschis.", "ask": "Geamul e deschis și Lio vede o vacă. Cum o salută?", "options": ["din scaun, cu o vorbă", "cu mâna pe geam", "cu capul pe geam"], "askPic": "🐮"},
+    {"pic": "🔊 🚗", "teach": "Șoferul trebuie să fie atent la drum. Noi îl ajutăm cu puțină liniște.", "ask": "Lio vrea să cânte în mașină. Cum cântă?", "options": ["încetișor", "cât poate de tare", "la urechea șoferului"], "askPic": "🎵 🦁"},
+    {"pic": "🚪 👩", "teach": "Un adult ne deschide ușa și coborâm lângă el, pe partea cu trotuarul.", "ask": "Mașina a parcat. Cum coboară Lio?", "options": ["spre trotuar, cu tata", "spre stradă, cu tata", "singur, pe unde vrea"], "askPic": "🚗 🏡"}
+   ],
+   "order": {
+    "ask": "Lio pleacă la bunici. Pune drumul în ordine, începând cu ușa.",
+    "items": ["🚪 urcă în spate", "🧒 stă în scaun", "👩 prinde centura", "🚗 pornesc la drum", "👵 iată bunica!"]
+   }
+  },
+  {
+   "id": "bicicleta",
+   "age": "7-8",
+   "subject": "viata",
+   "unit": "mai-independent",
+   "title": "Bicicleta și trotineta",
+   "icon": "🛴",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "🧠 💪", "teach": "Casca ne apără capul dacă cădem. O purtăm la orice plimbare, bine prinsă sub bărbie.", "ask": "Faci doar o tură scurtă prin parc. Când porți casca?", "options": ["și de data asta", "doar la drum lung", "doar când ești începător"]},
+    {"pic": "🏞️ 🛴", "teach": "Pe drumurile publice, bicicleta se conduce abia de la paisprezece ani. Până atunci mergem cu un adult, în parc.", "ask": "Ana are opt ani și o bicicletă nouă. Unde se plimbă?", "options": ["în parc, cu un adult", "pe stradă, la margine", "pe stradă, cu un prieten"]},
+    {"pic": "🚗 ✋", "teach": "La trecerea de pietoni coborâm de pe bicicletă și traversăm la pas, cu un adult.", "ask": "Ai ajuns cu bicicleta la trecere și e verde. Cum traversezi?", "options": ["pe jos, lângă un adult", "pedalând repede", "pedalând încet"], "askPic": "🟢"},
+    {"pic": "🔧 🛴", "teach": "Înainte de plecare, un adult verifică frânele și roțile.", "ask": "Frâna scârțâie și nu mai prinde bine. Ce faci?", "options": ["îi spui unui adult", "frânezi cu talpa", "mergi mai încet"], "askPic": "🔧"},
+    {"pic": "🛴 🧒", "teach": "Pe o trotinetă stă o singură persoană. În doi e greu să ții echilibrul și să frânezi.", "ask": "Un prieten vrea să urce în spatele tău pe trotinetă. Ce îi spui?", "options": ["mergem pe rând", "urcă și ține-te bine", "urcă, dar mergem încet"], "askPic": "🛴"},
+    {"pic": "👶 👀", "teach": "În parc sunt și oameni care se plimbă. Mergem încet și păstrăm distanța.", "ask": "Pe alee, un copilaș abia învață să meargă. Ce faci?", "options": ["încetinești din timp", "claxonezi și treci", "treci cât mai repede"], "askPic": "👶"}
+   ],
+   "sort": {
+    "ask": "Ce faci când mergi cu bicicleta și ce nu faci?",
+    "groups": [{"name": "🟢 Da", "items": ["pun casca", "țin ghidonul", "frânez din timp"]}, {"name": "🔴 Nu", "items": ["ascult la căști", "mă uit la telefon", "ies pe stradă"]}]
+   }
+  }
+ ]
+}

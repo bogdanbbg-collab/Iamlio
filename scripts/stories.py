@@ -1299,6 +1299,7 @@ def lesson_items():
     apoi replicile lecțiilor și jocurilor cu tehnică (scripts/lectii.py)."""
     data = lectii.all_lessons()
     items = []
+    meanings = set()
 
     def add(name, mood, *texts):
         items.append((f"{name}.mp3", [voce.Segment(text, mood, "Lio") for text in texts]))
@@ -1311,7 +1312,10 @@ def lesson_items():
             words = lesson["age"] == "5-6" and all(len(o) > 1 and o[0].isalpha() for o in options)
             add(f"{lesson['id']}-{n}-q", "mirat", fact["ask"], *([options_sentence([{"text": o} for o in options])] if words else []))
         for word in lesson.get("words") or []:
-            add(f"cum-{word['en'].replace(' ', '-')}", "vesel", data["cum"].replace("{ro}", word["ro"]))
+            name = f"cum-{lectii.slug(word['en'])}"
+            if name not in meanings:  # același cuvânt în două lecții = o singură înregistrare
+                meanings.add(name)
+                add(name, "vesel", data["cum"].replace("{ro}", word["ro"]))
         final = lesson.get("sort") or lesson.get("order")
         if final:
             add(f"{lesson['id']}-final", "vesel", final["ask"])
@@ -1333,8 +1337,8 @@ def spaced_segments(text, mood):
 
 def english_items():
     """Cuvintele englezești din lecții: (nume fișier, cuvânt)."""
-    return [(f"en-{word['en'].replace(' ', '-')}.mp3", word["en"])
-            for lesson in lectii.all_lessons()["lectii"] for word in lesson.get("words") or []]
+    return list({f"en-{lectii.slug(word['en'])}.mp3": word["en"]
+                 for lesson in lectii.all_lessons()["lectii"] for word in lesson.get("words") or []}.items())
 
 
 async def generate_english():

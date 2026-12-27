@@ -22,6 +22,86 @@
    }
   },
   {
+   "id": "vremea",
+   "age": "3-4",
+   "subject": "geografie",
+   "unit": "vremea",
+   "title": "Cum e vremea azi?",
+   "icon": "🌤️",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "☀️", "teach": "Când cerul e senin, soarele strălucește și e lumină.", "ask": "Cerul e senin, fără niciun nor. Cum e afară?", "options": ["☀️ însorit", "🌧️ plouă", "🌨️ ninge"]},
+    {"pic": "☁️", "teach": "Când norii acoperă soarele, spunem că e înnorat.", "ask": "Cine a acoperit soarele de pe cer?", "options": ["☁️ norii", "⭐ stelele", "🐦 păsările"]},
+    {"pic": "🌬️", "teach": "Vântul nu se vede, dar mișcă frunzele și umflă hainele la uscat.", "ask": "Ce jucărie zboară sus când bate vântul?", "options": ["🪁 zmeul", "🧸 ursulețul", "🎲 zarul"]},
+    {"pic": "🌧️", "teach": "Când plouă mult, pe jos se fac bălți. Pleosc!", "ask": "Pe jos sunt multe bălți. Cum a fost vremea?", "options": ["🌧️ a plouat", "☀️ a fost soare", "🌬️ a bătut vântul"]},
+    {"pic": "🌨️", "teach": "Când ninge, din nori cad fulgi albi și reci.", "ask": "Ce trebuie să cadă ca să facem un om de zăpadă?", "options": ["❄️ fulgi", "💧 picături", "🍂 frunze"]},
+    {"pic": "🌩️", "teach": "La furtună fulgeră și tună. Norii bubuie ca o tobă!", "ask": "Cum e vremea când fulgeră și tună?", "options": ["🌩️ e furtună", "☀️ e senin", "🌨️ ninge"]}
+   ],
+   "order": {
+    "ask": "Întâi au venit norii, apoi a plouat, iar la urmă a ieșit curcubeul. Pune-le în ordine!",
+    "items": ["☁️ nori", "🌧️ ploaie", "🌈 curcubeu"]
+   }
+  },
+  {
+   "id": "ma-imbrac-vreme",
+   "age": "3-4",
+   "subject": "geografie",
+   "unit": "vremea",
+   "title": "Ce iau pe mine?",
+   "icon": "🧥",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "☂️", "teach": "Umbrela ne ține uscați când plouă. Pic, pic, pic!", "ask": "Lio nu vrea să se ude la ploaie. Ce ia cu el?", "options": ["☂️ umbrela", "🪁 zmeul", "🧸 ursulețul"]},
+    {"pic": "🧤", "teach": "Mănușile țin degetele la căldură.", "ask": "Lui Lio îi e frig la degete. Ce își pune?", "options": ["🧤 mănuși", "👟 pantofi", "👒 pălărie"]},
+    {"pic": "🧣", "teach": "Fularul se înfășoară în jurul gâtului și îl încălzește.", "ask": "Ce punem la gât când bate un vânt rece?", "options": ["🧣 fularul", "🧤 mănușile", "👟 pantofii"]},
+    {"pic": "👒", "teach": "Pălăria ne face umbră pe față, ca un copac mic.", "ask": "Soarele arde tare. Ce punem pe cap?", "options": ["👒 pălăria", "🧣 fularul", "👕 tricoul"]}
+   ],
+   "sort": {
+    "ask": "Ce luăm la zăpadă și ce luăm la plajă?",
+    "groups": [{"name": "⛄ La zăpadă", "items": ["🧥 palton", "🛷 sanie"]}, {"name": "🏖️ La plajă", "items": ["👙 costum de baie", "🧴 cremă de soare"]}]
+   }
+  },
+  {
+   "id": "zi-noapte",
+   "age": "3-4",
+   "subject": "geografie",
+   "unit": "vremea",
+   "title": "Ziua și noaptea",
+   "icon": "🌙",
+   "scene": "apus",
+   "facts": [
+    {"pic": "🌅", "teach": "Când răsare soarele, începe ziua și se face lumină.", "ask": "Soarele a răsărit. Ce a început?", "options": ["☀️ ziua", "🌙 noaptea"]},
+    {"pic": "🛏️", "teach": "Noaptea dormim, ca să avem putere de joacă a doua zi.", "ask": "Unde ne culcăm noaptea?", "options": ["🛏️ în pat", "🛁 în cadă", "🎠 în carusel"]},
+    {"pic": "🦉", "teach": "Multe bufnițe dorm ziua și sunt treze noaptea. Uhu!", "ask": "Cine e treaz noaptea?", "options": ["🦉 bufnița", "🐔 găina", "🐝 albina"]},
+    {"pic": "🐓", "teach": "Dimineața, cocoșul cântă: cucurigu! Bună dimineața!", "ask": "Cine cântă dimineața cucurigu?", "options": ["🐓 cocoșul", "🐸 broasca", "🐱 pisica"]},
+    {"pic": "💡", "teach": "Când se întunecă, aprindem becul și vedem iar.", "ask": "E întuneric în cameră. Ce aprindem?", "options": ["💡 becul", "📖 cartea", "🧸 ursulețul"]},
+    {"pic": "🌆", "teach": "După zi vine seara, iar apoi vine noaptea.", "ask": "S-a făcut seară. Ce vine acum?", "options": ["🌙 noaptea", "☀️ ziua"]}
+   ],
+   "sort": {
+    "ask": "Ce se potrivește cu ziua și ce se potrivește cu noaptea?",
+    "groups": [{"name": "☀️ Ziua", "items": ["🐝 albină", "🪁 zmeu", "🐓 cocoș"]}, {"name": "🌙 Noaptea", "items": ["⭐ stele", "🦉 bufniță", "🦇 liliac"]}]
+   }
+  },
+  {
+   "id": "cerul",
+   "age": "3-4",
+   "subject": "geografie",
+   "unit": "vremea",
+   "title": "Soare, Lună, stele",
+   "icon": "⭐",
+   "scene": "apus",
+   "facts": [
+    {"pic": "☀️", "teach": "Soarele ne încălzește, dar nu ne uităm drept la el.", "ask": "Cine ne încălzește de sus, de pe cer?", "options": ["☀️ Soarele", "🌙 Luna", "☁️ norul"]},
+    {"pic": "🌙 🌕", "teach": "Luna e uneori rotundă, alteori subțire ca o felie de pepene.", "ask": "Ce seamănă uneori cu o felie, pe cer?", "options": ["🌙 Luna", "☀️ Soarele", "⭐ steaua"]},
+    {"pic": "⭐", "teach": "Stelele par mici fiindcă sunt foarte, foarte departe.", "ask": "Ce sclipește pe cer noaptea, mic și departe?", "options": ["⭐ stelele", "🌈 curcubeul", "🐦 păsările"]},
+    {"pic": "✈️", "teach": "Avionul lasă uneori pe cer o dungă albă, lungă.", "ask": "Cine lasă pe cer o dungă albă?", "options": ["✈️ avionul", "🐦 pasărea", "🎈 balonul"]}
+   ],
+   "sort": {
+    "ask": "Ce vedem pe cer și ce vedem pe pământ?",
+    "groups": [{"name": "☁️ Pe cer", "items": ["🌙 Lună", "⭐ stea", "🌈 curcubeu"]}, {"name": "🏠 Pe pământ", "items": ["🌻 floare", "🚗 mașină", "🐌 melc"]}]
+   }
+  },
+  {
    "id": "locuri",
    "age": "3-4",
    "subject": "geografie",
@@ -40,6 +120,67 @@
    "sort": {
     "ask": "Ce găsim la mare și ce găsim la munte?",
     "groups": [{"name": "🌊 La mare", "items": ["🐚 scoică", "🐬 delfin", "🚢 vapor"]}, {"name": "🏔️ La munte", "items": ["🐻 urs", "🌲 brad", "🎿 schiuri"]}]
+   }
+  },
+  {
+   "id": "casa-mea",
+   "age": "3-4",
+   "subject": "geografie",
+   "unit": "locuri-lume",
+   "title": "Casa mea",
+   "icon": "🏠",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🥞", "teach": "În bucătărie gătim. Mmm, miroase a clătite!", "ask": "Unde fierbem supa?", "options": ["🍳 în bucătărie", "🛏️ în dormitor", "🛁 în baie"]},
+    {"pic": "🛁", "teach": "În baie ne spălăm, iar săpunul face spumă.", "ask": "Lio s-a umplut de noroi. Unde se spală?", "options": ["🛁 în baie", "🛏️ în dormitor", "🍳 în bucătărie"]},
+    {"pic": "🛏️", "teach": "În dormitor avem patul, perna și plapuma moale.", "ask": "Lui Lio îi e somn. Unde merge?", "options": ["🛏️ în dormitor", "🍳 în bucătărie", "🛁 în baie"]},
+    {"pic": "🛋️", "teach": "În camera de zi stăm împreună pe canapea.", "ask": "Unde citim o poveste, toți pe canapea?", "options": ["🛋️ în camera de zi", "🛁 în baie", "🍳 în bucătărie"]}
+   ],
+   "sort": {
+    "ask": "Ce găsim în bucătărie și ce găsim în baie?",
+    "groups": [{"name": "🍳 În bucătărie", "items": ["🫖 ceainic", "🥄 lingură", "🍽️ farfurie"]}, {"name": "🧼 În baie", "items": ["🛁 cadă", "🧴 șampon", "🧻 hârtie igienică"]}]
+   }
+  },
+  {
+   "id": "strada-mea",
+   "age": "3-4",
+   "subject": "geografie",
+   "unit": "locuri-lume",
+   "title": "Pe strada mea",
+   "icon": "🏫",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🏪", "teach": "La magazin cumpărăm pâine, lapte și fructe.", "ask": "S-a terminat laptele. Unde mergem?", "options": ["🏪 la magazin", "🏥 la spital", "🏫 la școală"]},
+    {"pic": "🏥", "teach": "La spital lucrează doctori, care ne ajută să ne facem bine.", "ask": "Unde lucrează mulți doctori?", "options": ["🏥 la spital", "🏪 la magazin", "🏫 la școală"]},
+    {"pic": "🏫", "teach": "La școală învățăm să citim și să scriem.", "ask": "Unde găsim o învățătoare și multe bănci?", "options": ["🏫 la școală", "🏥 la spital", "🏪 la magazin"]},
+    {"pic": "🌳", "teach": "În parc sunt copaci, alei și leagăne.", "ask": "Unde ne dăm în leagăn?", "options": ["🌳 în parc", "🏪 la magazin", "🏥 la spital"]},
+    {"pic": "🚌", "teach": "În stație așteptăm autobuzul. Apoi urcăm pe rând.", "ask": "Ce așteptăm în stație?", "options": ["🚌 autobuzul", "🚜 tractorul", "🚢 vaporul"]},
+    {"pic": "🚒", "teach": "Pompierii vin repede, cu mașina lor roșie, și sting focul.", "ask": "Cine stinge focul?", "options": ["🚒 pompierii", "🚑 doctorii", "🚓 polițiștii"]}
+   ],
+   "sort": {
+    "ask": "Ce luăm de la magazin și ce vedem în parc?",
+    "groups": [{"name": "🏪 La magazin", "items": ["🍞 pâine", "🥛 lapte", "🧀 brânză"]}, {"name": "🌳 În parc", "items": ["🐿️ veveriță", "🦆 rățușcă", "🐦 păsărică"]}]
+   }
+  },
+  {
+   "id": "transport",
+   "age": "3-4",
+   "subject": "geografie",
+   "unit": "locuri-lume",
+   "title": "Pe roți, pe apă, prin aer",
+   "icon": "🚗",
+   "scene": "lac",
+   "facts": [
+    {"pic": "🚗", "teach": "Mașina merge pe roți, pe șosea.", "ask": "Cine merge pe șosea?", "options": ["🚗 mașina", "🚢 vaporul", "🚀 racheta"]},
+    {"pic": "🚂", "teach": "Trenul merge pe șine și trage multe vagoane.", "ask": "Cine merge pe șine?", "options": ["🚂 trenul", "🚗 mașina", "🚁 elicopterul"]},
+    {"pic": "🛶", "teach": "Barca plutește pe apă. O împingem cu vâsla.", "ask": "Cu ce trecem lacul?", "options": ["🛶 cu barca", "🚌 cu autobuzul", "🚂 cu trenul"]},
+    {"pic": "✈️", "teach": "Avionul are aripi mari și zboară prin aer.", "ask": "Cine are aripi, dar nu are pene?", "options": ["✈️ avionul", "🦆 rața", "🐓 cocoșul"]},
+    {"pic": "🚁", "teach": "Elicopterul are deasupra o elice care se învârte repede.", "ask": "Cui i se învârte o elice deasupra?", "options": ["🚁 elicopterului", "🚒 mașinii", "🚢 vaporului"]},
+    {"pic": "🚀", "teach": "Racheta zboară cel mai sus, până în spațiu.", "ask": "Cu ce zburăm până la Lună?", "options": ["🚀 cu racheta", "🚁 cu elicopterul", "🎈 cu balonul"]}
+   ],
+   "sort": {
+    "ask": "Cine merge pe pământ și cine zboară prin aer?",
+    "groups": [{"name": "🛤️ Pe pământ", "items": ["🚌 autobuz", "🛴 trotinetă", "🚑 ambulanță"]}, {"name": "☁️ Prin aer", "items": ["🚁 elicopter", "🪂 parașută", "✈️ avion"]}]
    }
   }
  ]

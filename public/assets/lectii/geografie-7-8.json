@@ -1,6 +1,111 @@
 {
  "lectii": [
   {
+   "id": "relief-ro",
+   "age": "7-8",
+   "subject": "geografie",
+   "unit": "romania-aproape",
+   "title": "Carpații, dealurile, câmpia",
+   "icon": "🏔️",
+   "scene": "padure",
+   "facts": [
+    {"pic": "🏔️", "teach": "Pe hartă, Munții Carpați trec prin România ca un arc uriaș.", "ask": "Ce formă au Munții Carpați pe harta României?", "options": ["de arc", "de linie dreaptă", "de triunghi"]},
+    {"pic": "🏔️", "teach": "Cel mai înalt vârf din România este Moldoveanu. Are peste două mii cinci sute de metri.", "ask": "Vrei să urci cât mai sus în România. Ce vârf alegi?", "options": ["Moldoveanu", "Omu", "Toaca"]},
+    {"pic": "🗺️", "teach": "Un podiș este un loc înalt, dar destul de neted deasupra, ca o masă uriașă.", "ask": "Ai urcat pe un podiș. Cum e locul din jurul tău?", "options": ["înalt și destul de neted", "ascuțit ca un vârf", "jos, la nivelul mării"]},
+    {"pic": "🌾", "teach": "Câmpia Română se întinde în sudul țării. Acolo se cultivă mult grâu și porumb.", "ask": "De ce se lucrează ușor cu tractorul la câmpie?", "options": ["pământul e neted", "pământul e stâncos", "ninge tot anul"]},
+    {"pic": "❄️", "teach": "În Peștera Scărișoara, din Munții Apuseni, este gheață chiar și vara.", "ask": "E august și intri în Peștera Scărișoara. Ce găsești?", "options": ["gheață", "nisip fierbinte", "o livadă"]},
+    {"pic": "🌊", "teach": "În sud-est, România ajunge la Marea Neagră. Țărmul mării se numește litoral.", "ask": "Ești pe plajă, la Marea Neagră. Unde te afli?", "options": ["pe litoral", "pe un podiș", "în Carpați"]}
+   ],
+   "order": {
+    "ask": "Cobori de pe munte până la mare. Pune locurile în ordine, de sus în jos.",
+    "items": ["🏔️ munte", "🍇 deal", "🌾 câmpie", "🌊 mare"]
+   }
+  },
+  {
+   "id": "ape-ro",
+   "age": "7-8",
+   "subject": "geografie",
+   "unit": "romania-aproape",
+   "title": "Dunărea și râurile",
+   "icon": "🏞️",
+   "scene": "lac",
+   "facts": [
+    {"pic": "🌊", "teach": "Dunărea izvorăște din Germania și trece prin multe țări până la noi.", "ask": "În ce țară își începe Dunărea drumul?", "options": ["Germania", "România", "Italia"]},
+    {"pic": "🏔️", "teach": "Oltul trece printre munți, pe o vale îngustă, apoi se varsă în Dunăre.", "ask": "O frunză plutește pe Olt până la capătul râului. Unde ajunge?", "options": ["în Dunăre", "în Tisa", "în Prut"]},
+    {"pic": "🏞️", "teach": "Mureșul izvorăște din Carpați, trece prin Transilvania și ajunge în Ungaria.", "ask": "Ce râu pornește din Carpați și ajunge în Ungaria?", "options": ["Mureșul", "Oltul", "Siretul"]},
+    {"pic": "🌉", "teach": "Râul Prut curge între România și Republica Moldova.", "ask": "Treci podul din România în Republica Moldova. Ce râu e sub tine?", "options": ["Prutul", "Oltul", "Mureșul"]},
+    {"pic": "💧", "teach": "Un râu care se varsă în alt râu sau într-un fluviu se numește afluent.", "ask": "Siretul se varsă în Dunăre. Ce este Siretul pentru Dunăre?", "options": ["un afluent", "un izvor", "un lac"]},
+    {"pic": "🌋", "teach": "Lacul Sfânta Ana, din Carpați, s-a format în craterul unui vulcan vechi.", "ask": "Unde s-a format Lacul Sfânta Ana?", "options": ["în craterul unui vulcan", "într-o peșteră", "pe o plajă"]}
+   ],
+   "order": {
+    "ask": "Pune în ordine drumul unui râu, de la început până la sfârșit.",
+    "items": ["💧 izvor", "🏔️ pârâu de munte", "🌾 râu la câmpie", "🌊 vărsare în mare"]
+   }
+  },
+  {
+   "id": "delta",
+   "age": "7-8",
+   "subject": "geografie",
+   "unit": "romania-aproape",
+   "title": "Delta Dunării",
+   "icon": "🦆",
+   "scene": "lac",
+   "facts": [
+    {"pic": "🗺️", "teach": "Aproape de mare, Dunărea se desparte în trei brațe mari: Chilia, Sulina și Sfântu Gheorghe.", "ask": "Câte brațe mari are Dunărea în deltă?", "options": ["trei", "două", "șapte"]},
+    {"pic": "🌊", "teach": "Dunărea aduce cu ea nisip și mâl. Ele se adună la vărsare și formează delta.", "ask": "Din ce s-a format Delta Dunării?", "options": ["din nisip și mâl", "din lavă întărită", "din gheață topită"]},
+    {"pic": "🐟", "teach": "Pelicanii vin primăvara în deltă. Prind peștele cu ciocul lor mare, ca o plasă.", "ask": "Cu ce prinde pelicanul peștele?", "options": ["cu ciocul", "cu ghearele", "cu aripile"]},
+    {"pic": "🏡", "teach": "Stuful este o plantă înaltă, care crește în apă. Din el se fac acoperișuri în deltă.", "ask": "Din ce plantă de apă se fac acoperișuri în deltă?", "options": ["din stuf", "din grâu", "din floarea-soarelui"]},
+    {"pic": "🪷", "teach": "Nufărul își ține rădăcinile în mâl, iar frunzele lui late plutesc pe apă.", "ask": "Unde stau frunzele late ale nufărului?", "options": ["pe apă", "în mâl", "într-un copac"]},
+    {"pic": "🦢", "teach": "Delta Dunării este un loc ocrotit: plantele și animalele de acolo sunt apărate de lege.", "ask": "Vezi un cuib într-un loc ocrotit. Ce faci?", "options": ["privesc de departe", "iau un ou acasă", "strig la păsări"]}
+   ],
+   "sort": {
+    "ask": "Ce întâlnești în deltă și ce întâlnești sus, pe munte?",
+    "groups": [{"name": "🛶 În deltă", "items": ["🦢 lebădă", "🪷 nufăr", "🐢 țestoasă de apă"]}, {"name": "🏔️ Pe munte", "items": ["🐐 capră neagră", "🐻 urs", "🌲 brad"]}]
+   }
+  },
+  {
+   "id": "judetul",
+   "age": "7-8",
+   "subject": "geografie",
+   "unit": "romania-aproape",
+   "title": "Județul meu",
+   "icon": "🗺️",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🏡", "teach": "Satul și orașul sunt localități, adică locuri în care locuiesc oameni.", "ask": "Care dintre acestea este o localitate?", "options": ["un sat", "un râu", "un munte"]},
+    {"pic": "🗺️", "teach": "Mai multe localități vecine formează un județ. Mai multe județe formează țara.", "ask": "Din ce este format un județ?", "options": ["din mai multe localități", "din mai multe țări", "dintr-o singură stradă"]},
+    {"pic": "@ro", "teach": "România are patruzeci și unu de județe. București e separat, fiindcă e capitala.", "ask": "Câte județe are România?", "options": ["41", "12", "100"]},
+    {"pic": "🏢", "teach": "Reședința este orașul din care se conduce județul.", "ask": "Reședința județului Cluj este Cluj-Napoca. Ce înseamnă asta?", "options": ["de acolo e condus județul", "acolo e cel mai înalt munte", "acolo stă președintele"]},
+    {"pic": "🚗 BV", "teach": "Primele litere de pe numărul mașinii arată județul în care a fost înscrisă.", "ask": "Ce județ arată literele de pe această mașină?", "options": ["Cluj", "Constanța", "Iași"], "askPic": "🚗 CJ"},
+    {"pic": "✉️", "teach": "Pe un plic scriem strada, localitatea și județul, ca scrisoarea să nu se rătăcească.", "ask": "Două sate au același nume. Ce mai scrii ca să nu fie încurcate?", "options": ["județul", "culoarea casei", "vremea de azi"]}
+   ],
+   "order": {
+    "ask": "Pune-le în ordine, de la cel mai mic la cel mai mare.",
+    "items": ["casă", "stradă", "localitate", "județ", "țară", "continent"]
+   }
+  },
+  {
+   "id": "bucuresti",
+   "age": "7-8",
+   "subject": "geografie",
+   "unit": "romania-aproape",
+   "title": "București, capitala",
+   "icon": "🏙️",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🏢", "teach": "Capitala este orașul din care se conduce țara. La București sunt Parlamentul și Guvernul.", "ask": "De ce este București capitala?", "options": ["de acolo e condusă țara", "are cele mai multe parcuri", "e cel mai aproape de mare"]},
+    {"pic": "@ro", "teach": "Arcul de Triumf este o poartă uriașă. Lângă el are loc parada de Ziua Națională.", "ask": "Unde mergi la București să vezi parada de Ziua Națională?", "options": ["la Arcul de Triumf", "la Ateneul Român", "la Muzeul Antipa"]},
+    {"pic": "🎻", "teach": "Ateneul Român este o clădire cu o cupolă mare, unde se țin concerte.", "ask": "Unde mergi la București să asculți o orchestră?", "options": ["la Ateneul Român", "la Muzeul Antipa", "la Arcul de Triumf"]},
+    {"pic": "🦴", "teach": "La Muzeul Antipa vezi scheletul unui animal uriaș de demult, rudă cu elefantul.", "ask": "Vrei să vezi schelete și animale din toată lumea. Unde mergi?", "options": ["la Muzeul Antipa", "la Ateneul Român", "la Muzeul Satului"]},
+    {"pic": "🏡", "teach": "Muzeul Satului are case vechi, aduse din sate din toată țara.", "ask": "Cum au ajuns casele vechi la Muzeul Satului?", "options": ["au fost aduse din sate", "au fost desenate", "le-a adus Dunărea"]},
+    {"pic": "🚇", "teach": "Metroul este un tren care merge mai mult pe sub pământ, așa că nu stă la semafor cu mașinile.", "ask": "Afară, străzile sunt pline de mașini. Ce te duce pe sub ele?", "options": ["metroul", "tramvaiul", "autobuzul"]}
+   ],
+   "sort": {
+    "ask": "Ce găsești în București și ce găsești în altă parte a țării?",
+    "groups": [{"name": "🏙️ În București", "items": ["Arcul de Triumf", "Ateneul Român", "Muzeul Satului"]}, {"name": "🗺️ În altă parte", "items": ["Delta Dunării", "Marea Neagră", "Vârful Moldoveanu"]}]
+   }
+  },
+  {
    "id": "capitale",
    "age": "7-8",
    "subject": "geografie",
@@ -22,6 +127,48 @@
    }
   },
   {
+   "id": "vecini-capitale",
+   "age": "7-8",
+   "subject": "geografie",
+   "unit": "europa",
+   "title": "Capitalele vecinilor",
+   "icon": "🏢",
+   "scene": "lac",
+   "facts": [
+    {"pic": "🏙️", "teach": "Capitala Serbiei este Belgrad. Acolo, râul Sava se varsă în Dunăre.", "ask": "Care este capitala Serbiei?", "options": ["Belgrad", "Sofia", "Budapesta"]},
+    {"pic": "🏙️", "teach": "Capitala Republicii Moldova este Chișinău. Acolo poți întreba drumul în română.", "ask": "Care este capitala Republicii Moldova?", "options": ["Chișinău", "Kiev", "Belgrad"]},
+    {"pic": "🌉", "teach": "Numele Budapestei vine de la Buda și Pesta, orașe așezate față în față, pe Dunăre.", "ask": "Ce țară vecină are capitala formată din Buda și Pesta?", "options": ["Ungaria", "Serbia", "Bulgaria"]},
+    {"pic": "🏔️", "teach": "Chiar lângă Sofia, capitala Bulgariei, se ridică muntele Vitoșa.", "ask": "Ai ajuns în Sofia. În ce țară vecină ești?", "options": ["în Bulgaria", "în Serbia", "în Ucraina"]},
+    {"pic": "🌊", "teach": "Kiev, capitala Ucrainei, este așezat pe un fluviu mare, numit Nipru.", "ask": "Pe ce fluviu este așezat Kievul?", "options": ["Nipru", "Dunărea", "Nil"]},
+    {"pic": "🚢", "teach": "Un vapor de pe Dunăre poate trece prin patru capitale: Viena, Bratislava, Budapesta și Belgrad.", "ask": "Pleci din Budapesta cu vaporul, pe Dunăre. În ce capitală poți ajunge?", "options": ["Belgrad", "Sofia", "Chișinău"]}
+   ],
+   "sort": {
+    "ask": "Care sunt capitale ale vecinilor noștri și care sunt capitale mai îndepărtate?",
+    "groups": [{"name": "🤝 Ale vecinilor", "items": ["Belgrad", "Chișinău", "Sofia"]}, {"name": "✈️ Mai îndepărtate", "items": ["Paris", "Roma", "Berlin"]}]
+   }
+  },
+  {
+   "id": "steaguri",
+   "age": "7-8",
+   "subject": "geografie",
+   "unit": "europa",
+   "title": "Steaguri",
+   "icon": "🎌",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "@it", "teach": "Steagul Italiei are trei dungi în picioare: verde, alb și roșu.", "ask": "Al cărei țări este acest steag?", "options": ["Italia", "Franța", "Ungaria"], "askPic": "@it"},
+    {"pic": "@hu", "teach": "Ungaria are culorile Italiei, dar cu dungile culcate, de sus în jos: roșu, alb și verde.", "ask": "Dungile sunt culcate. Al cui este steagul?", "options": ["al Ungariei", "al Italiei", "al Bulgariei"], "askPic": "@hu"},
+    {"pic": "@fr", "teach": "Steagul Franței este albastru, alb și roșu, cu dungile în picioare.", "ask": "Steagul Franței seamănă cu al nostru. Ce culoare are la mijloc?", "options": ["alb", "galben", "verde"]},
+    {"pic": "@de", "teach": "Steagul Germaniei are trei dungi culcate: negru, roșu și auriu.", "ask": "Ce țară are pe steag o dungă neagră?", "options": ["Germania", "Italia", "Bulgaria"]},
+    {"pic": "@ua", "teach": "Steagul Ucrainei are două culori: albastru precum cerul și galben precum lanul de grâu.", "ask": "Care dintre aceste steaguri are doar două culori?", "options": ["@ua Ucraina", "@bg Bulgaria", "@de Germania"]},
+    {"pic": "@bg", "teach": "Steagul Bulgariei are, de sus în jos, alb, verde și roșu.", "ask": "Desenezi steagul Bulgariei. Cu ce culoare faci dunga de jos?", "options": ["cu roșu", "cu alb", "cu verde"]}
+   ],
+   "sort": {
+    "ask": "Cum sunt dungile de pe steag: în picioare sau culcate?",
+    "groups": [{"name": "În picioare", "items": ["@ro România", "@fr Franța", "@it Italia"]}, {"name": "Culcate", "items": ["@de Germania", "@hu Ungaria", "@bg Bulgaria"]}]
+   }
+  },
+  {
    "id": "continente",
    "age": "7-8",
    "subject": "geografie",
@@ -40,6 +187,174 @@
    "sort": {
     "ask": "Care sunt continente și care sunt oceane?",
     "groups": [{"name": "🌍 Continente", "items": ["Europa", "Asia", "Africa"]}, {"name": "🌊 Oceane", "items": ["Pacific", "Atlantic", "Indian"]}]
+   }
+  },
+  {
+   "id": "oceane",
+   "age": "7-8",
+   "subject": "geografie",
+   "unit": "lumea",
+   "title": "Cele cinci oceane",
+   "icon": "🌊",
+   "scene": "lac",
+   "facts": [
+    {"pic": "🌍 🌊", "teach": "Oceanele sunt cinci: Pacific, Atlantic, Indian, Arctic și Oceanul Sudic. Apele lor se întâlnesc.", "ask": "Câte oceane numărăm pe Pământ?", "options": ["cinci", "trei", "douăsprezece"]},
+    {"pic": "❄️", "teach": "Oceanul Arctic este cel mai mic. Se află în jurul Polului Nord și are multă gheață.", "ask": "Care este cel mai mic ocean?", "options": ["Arctic", "Atlantic", "Indian"]},
+    {"pic": "✈️", "teach": "Atlanticul este al doilea ocean ca mărime. El desparte Europa de America.", "ask": "Zbori din Europa în America. Peste ce ocean treci?", "options": ["Atlantic", "Indian", "Sudic"]},
+    {"pic": "🐠", "teach": "Oceanul Indian se află între Africa, Asia și Australia.", "ask": "Un vapor merge din Africa în Australia. Ce ocean străbate?", "options": ["Indian", "Arctic", "Atlantic"]},
+    {"pic": "🐧", "teach": "Oceanul Sudic înconjoară Antarctica din toate părțile.", "ask": "În ce ocean înoată pinguinii din Antarctica?", "options": ["Sudic", "Arctic", "Indian"]},
+    {"pic": "🐙", "teach": "Groapa Marianelor, din Pacific, e atât de adâncă, încât muntele Everest ar încăpea în ea.", "ask": "Dacă am pune Everestul în Groapa Marianelor, ce s-ar întâmpla?", "options": ["l-ar acoperi apa", "i-ar ieși vârful", "ar pluti"]}
+   ],
+   "order": {
+    "ask": "Pune oceanele în ordine, de la cel mai mare la cel mai mic.",
+    "items": ["Pacific", "Atlantic", "Arctic"]
+   }
+  },
+  {
+   "id": "zone-calde-reci",
+   "age": "7-8",
+   "subject": "geografie",
+   "unit": "lumea",
+   "title": "Cald, blând, rece",
+   "icon": "🌡️",
+   "scene": "iarna",
+   "facts": [
+    {"pic": "☀️ 🌍", "teach": "Ecuatorul e o linie închipuită la mijlocul Pământului. În cele mai multe locuri de acolo e cald tot anul.", "ask": "Unde e cald și în ianuarie, și în iulie?", "options": ["la Ecuator", "la Polul Nord", "în Antarctica"]},
+    {"pic": "❄️", "teach": "La poli, razele Soarelui cad pieziș și încălzesc puțin.", "ask": "De ce este atât de frig la poli?", "options": ["razele cad pieziș", "acolo nu e Soare deloc", "Soarele e mai mic acolo"]},
+    {"pic": "🌳", "teach": "Între zona caldă și cea rece este zona temperată, cu vreme mai blândă. Aici e și România.", "ask": "În ce zonă se află România?", "options": ["temperată", "caldă", "rece"]},
+    {"pic": "❄️ 🦊", "teach": "Vulpea polară are blana albă iarna. Vara, blana ei se face mai închisă la culoare.", "ask": "La ce îi folosește vulpii polare blana albă, iarna?", "options": ["să nu se vadă pe zăpadă", "să se încălzească la Lună", "să pară mai înaltă"]},
+    {"pic": "🌞", "teach": "Vara, la Polul Nord, Soarele nu apune luni întregi. Greu te mai duci la culcare!", "ask": "E vară și e miezul nopții la Polul Nord. Cum e afară?", "options": ["lumină", "întuneric", "cerul e plin de stele"]},
+    {"pic": "🦜", "teach": "În pădurile tropicale e cald și plouă des, așa că plantele cresc repede.", "ask": "De ce sunt atât de multe plante în pădurea tropicală?", "options": ["e cald și plouă des", "e frig și uscat", "le udă oamenii"]}
+   ],
+   "sort": {
+    "ask": "Ce se potrivește cu zona caldă și ce se potrivește cu zona rece?",
+    "groups": [{"name": "☀️ Zona caldă", "items": ["🦜 papagal", "🍌 banane", "🦛 hipopotam"]}, {"name": "❄️ Zona rece", "items": ["🦭 focă", "🦌 ren", "🛷 sanie"]}]
+   }
+  },
+  {
+   "id": "animale-continente",
+   "age": "7-8",
+   "subject": "geografie",
+   "unit": "lumea",
+   "title": "Animalele continentelor",
+   "icon": "🦘",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🦘", "teach": "Cangurul trăiește în Australia. Puiul lui stă în buzunarul mamei.", "ask": "Unde poți vedea canguri în libertate?", "options": ["în Australia", "în Europa", "în Africa"]},
+    {"pic": "🦁", "teach": "Cei mai mulți lei sălbatici trăiesc în Africa. Sunt rudele mele!", "ask": "Pe ce continent trăiesc cei mai mulți lei sălbatici?", "options": ["Africa", "Europa", "America de Sud"]},
+    {"pic": "🐅", "teach": "Tigrii sălbatici trăiesc numai în Asia. Dungile îi ajută să se ascundă prin iarba înaltă.", "ask": "Pe ce continent trăiesc tigrii sălbatici?", "options": ["Asia", "Africa", "America de Nord"]},
+    {"pic": "🦙", "teach": "În America de Sud, lamele cară poveri pe cărările din Munții Anzi.", "ask": "Pe ce continent cară lamele poveri prin munți?", "options": ["America de Sud", "Africa", "Europa"]},
+    {"pic": "🦬", "teach": "Bizonul trăiește în America de Nord. Zimbrul, ruda lui, trăiește în Europa, chiar și la noi.", "ask": "Ce rudă a bizonului trăiește și în România?", "options": ["zimbrul", "calul", "cerbul"]},
+    {"pic": "🐧", "teach": "Pinguinii trăiesc aproape toți în jumătatea de sud a Pământului.", "ask": "Unde nu trăiește niciun pinguin sălbatic?", "options": ["la Polul Nord", "în Antarctica", "în America de Sud"]}
+   ],
+   "sort": {
+    "ask": "Cine trăiește în Africa și cine trăiește în Australia?",
+    "groups": [{"name": "Africa", "items": ["🦒 girafă", "🦍 gorilă"]}, {"name": "Australia", "items": ["🐨 koala", "🦘 cangur"]}]
+   }
+  },
+  {
+   "id": "minuni",
+   "age": "7-8",
+   "subject": "geografie",
+   "unit": "lumea",
+   "title": "Locuri celebre",
+   "icon": "🗿",
+   "scene": "apus",
+   "facts": [
+    {"pic": "🧱", "teach": "Marele Zid Chinezesc are mii de kilometri. A fost construit ca să apere țara.", "ask": "La ce a folosit Marele Zid Chinezesc?", "options": ["să apere țara", "să oprească marea", "să țină umbră"]},
+    {"pic": "🐪", "teach": "Marile piramide din Egipt au peste patru mii de ani. Au fost făcute pentru faraoni, regii de demult.", "ask": "Cum se numeau regii pentru care s-au făcut piramidele?", "options": ["faraoni", "cavaleri", "pirați"]},
+    {"pic": "🗼", "teach": "Turnul Eiffel e făcut din fier și are peste o sută de ani. La căldură, crește foarte puțin!", "ask": "Ce pățește Turnul Eiffel într-o zi foarte caldă?", "options": ["crește foarte puțin", "se topește", "își schimbă locul"]},
+    {"pic": "🗿", "teach": "Pe Insula Paștelui sunt sute de statui uriașe, sculptate în piatră.", "ask": "Ce vezi pe Insula Paștelui?", "options": ["statui uriașe", "ouă uriașe", "piramide de gheață"]},
+    {"pic": "@it", "teach": "Colosseumul din Roma are aproape două mii de ani. Acolo se adunau zeci de mii de oameni.", "ask": "În ce țară mergi ca să vezi Colosseumul?", "options": ["Italia", "Franța", "Egipt"]},
+    {"pic": "🎁", "teach": "Statuia Libertății, din New York, a fost un dar făcut Americii de francezi.", "ask": "Din ce țară a venit în dar Statuia Libertății?", "options": ["Franța", "Egipt", "China"]}
+   ],
+   "order": {
+    "ask": "Pune locurile celebre în ordine, de la cel mai vechi la cel mai nou.",
+    "items": ["Marile piramide", "Colosseumul", "Turnul Eiffel"]
+   }
+  },
+  {
+   "id": "puncte-cardinale",
+   "age": "7-8",
+   "subject": "geografie",
+   "unit": "explorator",
+   "title": "Nord, sud, est, vest",
+   "icon": "🧭",
+   "scene": "apus",
+   "facts": [
+    {"pic": "🌄", "teach": "Dimineața, Soarele răsare dinspre est.", "ask": "Soarele tocmai răsare și îți bate în geam. Spre ce e geamul?", "options": ["spre est", "spre vest", "spre nord"]},
+    {"pic": "🌇", "teach": "Seara, Soarele apune spre vest.", "ask": "Vrei să vezi apusul Soarelui. Încotro privești?", "options": ["spre vest", "spre est", "spre nord"]},
+    {"pic": "☀️", "teach": "La prânz, la noi, Soarele e spre sud, iar umbra ta se întinde spre nord.", "ask": "E prânz, în România. Încotro se întinde umbra ta?", "options": ["spre nord", "spre sud", "spre est"]},
+    {"pic": "🧭", "teach": "Când stai cu fața spre nord, ai estul în dreapta, vestul în stânga și sudul în spate.", "ask": "Stai cu fața spre nord. Ce ai în dreapta?", "options": ["estul", "vestul", "sudul"]},
+    {"pic": "🗺️", "teach": "Pe cele mai multe hărți, nordul este sus, iar sudul este jos.", "ask": "Pe o hartă obișnuită, în ce parte cauți sudul?", "options": ["jos", "sus", "la dreapta"]},
+    {"pic": "⭐", "teach": "Noaptea, Steaua Polară ne arată unde este nordul.", "ask": "E noapte și nu ai busolă. Ce îți arată nordul?", "options": ["Steaua Polară", "un licurici", "cel mai mare nor"]}
+   ],
+   "order": {
+    "ask": "Pornește din nord și rotește-te spre dreapta. Pune punctele cardinale în ordine.",
+    "items": ["nord", "est", "sud", "vest"]
+   }
+  },
+  {
+   "id": "harta-legenda",
+   "age": "7-8",
+   "subject": "geografie",
+   "unit": "explorator",
+   "title": "Citesc o hartă",
+   "icon": "🔍",
+   "scene": "padure",
+   "facts": [
+    {"pic": "🟩", "teach": "Pe harta formelor de relief, câmpiile joase sunt colorate cu verde.", "ask": "Cauți pe harta de relief un loc jos și neted. Ce culoare alegi?", "options": ["🟢 verde", "🟤 maro", "🔵 albastru"]},
+    {"pic": "🟤", "teach": "Munții sunt colorați cu maro. De obicei, cu cât e mai închis maroul, cu atât sunt mai înalți.", "ask": "Pe hartă sunt doi munți. Care e, de obicei, mai înalt?", "options": ["cel maro-închis", "cel maro-deschis"]},
+    {"pic": "🟦", "teach": "Pe multe hărți, albastrul mai închis arată apa mai adâncă.", "ask": "Unde e marea mai adâncă pe hartă?", "options": ["la albastru-închis", "la albastru-deschis"]},
+    {"pic": "🔎", "teach": "Legenda hărții explică semnele și culorile ei.", "ask": "Pe hartă vezi un cort desenat. De unde afli ce înseamnă?", "options": ["din legendă", "din titlu", "din numele orașelor"]},
+    {"pic": "✏️", "teach": "Scara hărții ne spune cât de mare e în realitate o distanță mică de pe hartă.", "ask": "Un centimetru pe hartă înseamnă zece kilometri. Cât înseamnă doi?", "options": ["20 de kilometri", "12 kilometri", "2 kilometri"]},
+    {"pic": "🌍 🗺️", "teach": "Globul este rotund, ca Pământul. Harta este plată, dar o poți împături în rucsac.", "ask": "De ce seamănă globul cu Pământul mai mult decât harta?", "options": ["pentru că e rotund", "pentru că e colorat", "pentru că e mai mic"]}
+   ],
+   "sort": {
+    "ask": "Ce colorăm pe hartă cu albastru și ce colorăm cu maro?",
+    "groups": [{"name": "🟦 Albastru", "items": ["Dunărea", "Marea Neagră", "Oceanul Pacific"]}, {"name": "🟤 Maro", "items": ["Carpații", "Alpii", "Himalaya"]}]
+   }
+  },
+  {
+   "id": "fazele-lunii",
+   "age": "7-8",
+   "subject": "geografie",
+   "unit": "explorator",
+   "title": "Fazele Lunii",
+   "icon": "🌕",
+   "scene": "apus",
+   "facts": [
+    {"pic": "🌑", "teach": "La Lună nouă, partea luminată a Lunii nu e spre noi, așa că n-o vedem.", "ask": "De ce nu vedem Luna nouă pe cer?", "options": ["partea luminată e dincolo", "Luna s-a stins", "Luna a plecat departe"]},
+    {"pic": "🌓", "teach": "După Luna nouă, partea luminată crește. La primul pătrar vedem jumătate din disc.", "ask": "Cum arată Luna la primul pătrar?", "options": ["🌓 jumătate", "🌕 disc întreg", "🌑 întunecată"]},
+    {"pic": "🌕", "teach": "Când vedem tot discul luminat, spunem că este Lună plină.", "ask": "Luna e rotundă și luminoasă ca o farfurie. Ce fază este?", "options": ["Lună plină", "Lună nouă", "primul pătrar"]},
+    {"pic": "🌗", "teach": "După Luna plină, partea luminată scade până la ultimul pătrar, apoi până la Luna nouă.", "ask": "Aseară a fost Lună plină. Cum va fi partea luminată peste o săptămână?", "options": ["mai mică", "mai mare", "la fel"]},
+    {"pic": "🌙", "teach": "Luna nu are lumina ei. Strălucește fiindcă o luminează Soarele.", "ask": "De unde vine lumina Lunii?", "options": ["de la Soare", "din interiorul ei", "de la orașe"]},
+    {"pic": "📅", "teach": "De la o Lună plină la următoarea trec aproape treizeci de zile.", "ask": "În seara asta e Lună plină. Când va fi din nou?", "options": ["peste aproape o lună", "mâine seară", "peste un an"]}
+   ],
+   "order": {
+    "ask": "Pornește de la Luna nouă. Pune fazele Lunii în ordine.",
+    "items": ["🌑 Lună nouă", "🌓 primul pătrar", "🌕 Lună plină", "🌗 ultimul pătrar"]
+   }
+  },
+  {
+   "id": "sistemul-solar",
+   "age": "7-8",
+   "subject": "geografie",
+   "unit": "explorator",
+   "title": "Sistemul solar",
+   "icon": "🌞",
+   "scene": "apus",
+   "facts": [
+    {"pic": "☀️", "teach": "Soarele este o stea. Pare uriaș fiindcă e mult mai aproape decât celelalte stele.", "ask": "De ce pare Soarele mai mare decât alte stele?", "options": ["e mult mai aproape", "e singura stea", "celelalte s-au stins"]},
+    {"pic": "🌍", "teach": "O planetă se rotește în jurul unei stele. Pământul se rotește în jurul Soarelui.", "ask": "Care dintre acestea este o planetă?", "options": ["Marte", "Soarele", "Luna"]},
+    {"pic": "🌙", "teach": "Un satelit se rotește în jurul unei planete. Luna este satelitul natural al Pământului.", "ask": "Ce este Luna?", "options": ["un satelit", "o stea", "o planetă"]},
+    {"pic": "🌡️", "teach": "Venus este cea mai fierbinte planetă. Aerul ei gros ține căldura ca o plapumă.", "ask": "De ce este Venus cea mai fierbinte planetă?", "options": ["aerul ei ține căldura", "e cea mai aproape de Soare", "e cea mai mare"]},
+    {"pic": "🟠", "teach": "Jupiter este făcut mai ales din gaz. N-ai avea pe ce să stai în picioare!", "ask": "De ce n-ai putea să te plimbi pe Jupiter?", "options": ["nu are pământ tare", "e prea mic", "e acoperit de iarbă"]},
+    {"pic": "🎂", "teach": "Pământul înconjoară Soarele într-un an. La fiecare aniversare ai mai făcut o tură!", "ask": "De la o aniversare la alta, de câte ori înconjoară Pământul Soarele?", "options": ["o dată", "de zece ori", "niciodată"]}
+   ],
+   "sort": {
+    "ask": "Care sunt planete și care nu sunt?",
+    "groups": [{"name": "Planete", "items": ["Venus", "Saturn", "Neptun"]}, {"name": "Nu sunt planete", "items": ["Soarele", "Luna", "Steaua Polară"]}]
    }
   }
  ]

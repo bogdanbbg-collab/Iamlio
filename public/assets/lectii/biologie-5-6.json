@@ -22,6 +22,69 @@
    }
   },
   {
+   "id": "parti-planta",
+   "age": "5-6",
+   "subject": "biologie",
+   "unit": "plantele",
+   "title": "Rădăcină, tulpină, frunză",
+   "icon": "🌿",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🌱", "teach": "Tulpina ține planta dreaptă și duce apa până sus, la frunze.", "ask": "Pe unde urcă apa spre frunze?", "options": ["prin tulpină", "prin petale", "prin semințe"]},
+    {"pic": "🌿 ☀️", "teach": "Frunzele sunt bucătăria plantei: cu lumina soarelui, ele fac hrana.", "ask": "Ce parte a plantei gătește hrana?", "options": ["frunzele", "rădăcina", "petalele"]},
+    {"pic": "🌸 🐝", "teach": "Florile sunt colorate și parfumate, ca să cheme insectele.", "ask": "De ce au florile culori atât de vii?", "options": ["cheamă insectele", "sperie păsările", "țin de cald"]},
+    {"pic": "🍎", "teach": "Fructul ține ascunse semințele, ca într-o cutiuță.", "ask": "Lio a mâncat tot mărul, până la cotor. Ce găsește acolo?", "askPic": "🍎", "options": ["semințe", "rădăcini", "petale"]},
+    {"pic": "🥕", "teach": "Morcovul este rădăcina plantei. Frunzele lui stau afară, la soare.", "ask": "Ce parte a plantei ronțăie iepurele când mănâncă un morcov?", "askPic": "🐰 🥕", "options": ["rădăcina", "floarea", "tulpina"]},
+    {"pic": "🥦", "teach": "Broccoli este un buchet de boboci de floare care nu s-au deschis încă.", "ask": "Avem broccoli la prânz. Ce mâncăm, de fapt?", "askPic": "🍽️", "options": ["boboci de floare", "rădăcini", "semințe"]}
+   ],
+   "order": {
+    "ask": "O picătură urcă prin plantă. Pe unde trece, pe rând?",
+    "items": ["💧 pământul ud", "@radacina rădăcina", "🌱 tulpina", "🍃 frunza"]
+   }
+  },
+  {
+   "id": "fructe-anotimp",
+   "age": "5-6",
+   "subject": "biologie",
+   "unit": "plantele",
+   "title": "Ce se coace când?",
+   "icon": "🍒",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "🍓", "teach": "Căpșunile se coc devreme, la sfârșitul primăverii.", "ask": "Care fruct este gata primul în grădina noastră?", "options": ["🍓 căpșuna", "🍇 strugurele", "🍐 para"]},
+    {"pic": "🍒", "teach": "Cireșele se coc când începe vara. Unii și le pun cercei!", "ask": "Când culegem cireșe din pom?", "options": ["☀️ vara", "⛄ iarna", "🍂 toamna"]},
+    {"pic": "🍉", "teach": "Pepenele verde are nevoie de multă căldură ca să se coacă.", "ask": "De ce nu crește pepenele iarna, în grădină?", "askPic": "⛄", "options": ["e prea frig", "e prea cald", "nopțile sunt scurte"]},
+    {"pic": "🍇", "teach": "Toamna este culesul viilor. Atunci strângem strugurii.", "ask": "Ce culegem din vie când începe școala?", "options": ["🍇 struguri", "🍒 cireșe", "🍓 căpșuni"]},
+    {"pic": "🎃", "teach": "Dovleacul crește toată vara și este copt abia toamna.", "ask": "Ce culegem din grădină când cad frunzele?", "askPic": "🍂", "options": ["🎃 dovlecii", "🍓 căpșunile", "🍒 cireșele"]},
+    {"pic": "🍊 🚚", "teach": "Portocalele cresc în țări calde. La noi vin cu vaporul sau cu camionul.", "ask": "De unde vin portocalele de iarna?", "options": ["din țări calde", "de la Polul Nord", "din brazi"]}
+   ],
+   "sort": {
+    "ask": "Ce strângem vara și ce strângem toamna?",
+    "groups": [{"name": "☀️ Vara", "items": ["🍒 cireșe", "🍉 pepene verde", "🍑 piersici"]}, {"name": "🍂 Toamna", "items": ["🍇 struguri", "🎃 dovleac", "🌰 castane"]}]
+   }
+  },
+  {
+   "id": "seminte-calatoare",
+   "age": "5-6",
+   "subject": "biologie",
+   "unit": "plantele",
+   "title": "Semințe călătoare",
+   "icon": "🌬️",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🌬️", "teach": "Semințele de păpădie au puf. Vântul le poartă ca pe niște parașute.", "ask": "Suflăm într-o păpădie pufoasă. Ce zboară?", "options": ["semințele", "frunzele", "petalele"]},
+    {"pic": "🐿️", "teach": "Veverița îngroapă ghinde și mai uită de ele. Din unele pot crește stejari!", "ask": "Ce poate crește dintr-o ghindă uitată?", "options": ["un stejar", "un brad", "o veveriță"]},
+    {"pic": "🥥 🌊", "teach": "Nuca de cocos plutește. Marea o poate duce până la altă plajă.", "ask": "Cum ajunge o nucă de cocos pe altă insulă?", "askPic": "🥥", "options": ["plutește pe apă", "zboară cu vântul", "sare pe nisip"]},
+    {"pic": "🐶", "teach": "Scaieții au cârlige mici și se agață de blana animalelor.", "ask": "Câinele s-a întors din câmp plin de scaieți. De ce nu cad?", "askPic": "🐶", "options": ["au cârlige", "sunt uzi", "sunt grei"]},
+    {"pic": "🐦 🍒", "teach": "Pasărea mănâncă fructe, iar semințele ajung departe, în găinaț. Da, chiar așa!", "ask": "Un cireș a răsărit departe de livadă. Cine a adus sămânța?", "askPic": "🍒", "options": ["o pasăre", "un pește", "un melc"]},
+    {"pic": "🌳", "teach": "Sub copacul mare e umbră multă. De aceea semințele pleacă mai departe.", "ask": "Ce găsește sămânța dacă pleacă de sub copacul mare?", "options": ["mai multă lumină", "mai multă umbră", "mai mult frig"]}
+   ],
+   "sort": {
+    "ask": "Cine duce semințele: vântul sau animalele?",
+    "groups": [{"name": "🌬️ Vântul", "items": ["🌼 păpădie", "🍁 arțar", "🌳 plop"]}, {"name": "🐾 Animalele", "items": ["🍒 cireașă", "🫐 afină", "🌰 castană"]}]
+   }
+  },
+  {
    "id": "hrana",
    "age": "5-6",
    "subject": "biologie",
@@ -40,6 +103,234 @@
    "order": {
     "ask": "Cum apare un fluture? Pune totul în ordine, începând cu oul.",
     "items": ["🥚 ou", "🐛 omidă", "@crisalida crisalidă", "🦋 fluture"]
+   }
+  },
+  {
+   "id": "adapost",
+   "age": "5-6",
+   "subject": "biologie",
+   "unit": "animale-hrana",
+   "title": "Casa lor",
+   "icon": "🏠",
+   "scene": "lac",
+   "facts": [
+    {"pic": "🐝 🍯", "teach": "Albinele fac în stup faguri de ceară, cu multe căsuțe mici.", "ask": "Unde țin albinele mierea?", "askPic": "🍯", "options": ["în faguri", "în flori", "sub pământ"]},
+    {"pic": "🦫 🪵", "teach": "Castorul își face casa în apă, din crengi și noroi. Are dinți mari și foarte tari.", "ask": "Cu ce taie castorul crengile pentru casă?", "askPic": "🦫 🪵", "options": ["cu dinții", "cu coada", "cu ghearele"]},
+    {"pic": "🐦 🏠", "teach": "Rândunica își face cuib din noroi, la adăpost: sub un acoperiș sau într-un grajd.", "ask": "De ce îi trebuie cuibului de noroi un acoperiș?", "options": ["să nu îl ude ploaia", "să se vadă luna", "să cadă mai ușor"]},
+    {"pic": "🐜", "teach": "Furnicile locuiesc în mușuroi. Sub pământ au camere și tunele.", "ask": "Ce se ascunde sub un mușuroi?", "options": ["camere și tunele", "un lac", "un cuib de păsări"]},
+    {"pic": "🦀 🐚", "teach": "Crabul pustnic stă într-o cochilie goală, găsită pe fundul mării.", "ask": "Crabul pustnic a crescut și nu mai încape. Ce face?", "askPic": "🐚", "options": ["își caută alta", "o lărgește", "rămâne afară"]},
+    {"pic": "🐻", "teach": "Casa de iarnă a ursului se numește bârlog. E ferită de vânt și de zăpadă.", "ask": "Ce casă îi trebuie ursului iarna?", "askPic": "🐻 ❄️", "options": ["un bârlog", "un cuib", "un stup"]}
+   ],
+   "sort": {
+    "ask": "Cine își face singur casa și cine primește una de la oameni?",
+    "groups": [{"name": "💪 Și-o face singur", "items": ["🐦 pasăre", "🦫 castor", "🐜 furnică"]}, {"name": "🏡 De la oameni", "items": ["🐶 câine", "🐔 găină", "🐴 cal"]}]
+   }
+  },
+  {
+   "id": "iarna-animale",
+   "age": "5-6",
+   "subject": "biologie",
+   "unit": "animale-hrana",
+   "title": "Ce fac animalele iarna?",
+   "icon": "❄️",
+   "scene": "iarna",
+   "facts": [
+    {"pic": "🦔 🍂", "teach": "Ariciul își face un culcuș de frunze și doarme acolo toată iarna.", "ask": "Ninge! Unde este ariciul?", "askPic": "❄️", "options": ["în culcușul de frunze", "pe derdeluș", "în țări calde"]},
+    {"pic": "🪽 ☀️", "teach": "Barza pleacă toamna în Africa. La noi, iarna, nu mai găsește hrană.", "ask": "De ce pleacă barza de la noi toamna?", "options": ["nu mai are ce mânca", "vrea să vadă marea", "îi e somn"]},
+    {"pic": "🐹", "teach": "Hârciogul cară boabe în obraji, până în cămara lui de sub pământ.", "ask": "Hârciogul are obrajii umflați. Ce are în ei?", "askPic": "🐹", "options": ["boabe pentru iarnă", "apă de băut", "pufuri de blană"]},
+    {"pic": "🦊 ❄️", "teach": "Vulpea nu doarme toată iarna. Îi crește o blană mai deasă.", "ask": "Ce îi ține de cald vulpii iarna?", "askPic": "🦊", "options": ["blana deasă", "un somn lung", "penele"]},
+    {"pic": "🐸", "teach": "Iarna, broasca stă nemișcată, ascunsă în mâl sau sub frunze.", "ask": "De ce nu auzim broaște când ninge?", "options": ["stau ascunse", "sunt în Africa", "cântă în șoaptă"]},
+    {"pic": "🐻", "teach": "Toamna, ursul mănâncă foarte mult. Iarna trăiește din grăsimea strânsă.", "ask": "De ce mănâncă ursul așa de mult toamna?", "askPic": "🐻 🍂", "options": ["se pregătește de iarnă", "vrea să zboare", "are musafiri"]}
+   ],
+   "sort": {
+    "ask": "Cine doarme iarna și cine umblă prin zăpadă?",
+    "groups": [{"name": "😴 Doarme", "items": ["🦔 arici", "🐻 urs", "🦇 liliac"]}, {"name": "❄️ Prin zăpadă", "items": ["🦊 vulpe", "🐺 lup", "🦌 cerb"]}]
+   }
+  },
+  {
+   "id": "fluture",
+   "age": "5-6",
+   "subject": "biologie",
+   "unit": "animale-hrana",
+   "title": "Din ou, fluture",
+   "icon": "🦋",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🥚 🍃", "teach": "Fluturele își pune ouăle micuțe chiar pe frunzele care îi plac omizii.", "ask": "De ce pune fluturele ouăle pe o frunză bună?", "options": ["să aibă omida mâncare", "să le vadă păsările", "să le ude ploaia"]},
+    {"pic": "🐛", "teach": "Omida crește repede. Când pielea îi rămâne mică, o schimbă cu una nouă.", "ask": "Ce face omida când nu mai încape în pielea ei?", "askPic": "🐛", "options": ["o schimbă", "o coase", "nu mai crește"]},
+    {"pic": "@crisalida", "teach": "Crisalida pare că doarme, dar înăuntru omida se transformă.", "ask": "Crisalida stă nemișcată. Ce se petrece înăuntru?", "askPic": "@crisalida", "options": ["se face un fluture", "se face miere", "nu se petrece nimic"]},
+    {"pic": "🦋", "teach": "Când iese din crisalidă, fluturele are aripile ude și șifonate.", "ask": "De ce nu zboară fluturele imediat ce iese?", "options": ["are aripile ude", "îi e foame", "nu are aripi"]},
+    {"pic": "🦋 🌸", "teach": "Fluturele bea nectar printr-o trompă subțire, ca un pai.", "ask": "Ce folosește fluturele ca să bea din floare?", "askPic": "🌸", "options": ["o trompă", "un cioc", "aripile"]},
+    {"pic": "🦋 🍃", "teach": "Fluturele simte gustul cu picioarele. Imaginează-ți să guști așa supa!", "ask": "Fluturele s-a așezat pe o frunză. Cu ce o gustă?", "askPic": "🍃", "options": ["cu picioarele", "cu aripile", "cu ochii"]}
+   ],
+   "order": {
+    "ask": "Ce i se întâmplă omizii, pe rând?",
+    "items": ["🐛 iese din ou", "🍃 mănâncă și crește", "@crisalida se face crisalidă", "🦋 zboară"]
+   }
+  },
+  {
+   "id": "dinti",
+   "age": "5-6",
+   "subject": "biologie",
+   "unit": "cresc-sanatos",
+   "title": "Dinții mei",
+   "icon": "😀",
+   "scene": "apus",
+   "facts": [
+    {"pic": "😀", "teach": "Pe la șase ani, dinții de lapte încep să cadă. Le iau locul dinții mari.", "ask": "De ce cade un dinte de lapte?", "options": ["vine unul nou", "am râs prea tare", "s-a supărat"]},
+    {"pic": "🍎", "teach": "Dinții din față taie. Măselele, din spate, mestecă și zdrobesc.", "ask": "Cu ce zdrobim morcovul tare, după ce am mușcat din el?", "askPic": "🥕", "options": ["cu măselele", "cu limba", "cu buzele"]},
+    {"pic": "☀️ 🌙", "teach": "Ne spălăm pe dinți de două ori pe zi: dimineața și seara.", "ask": "Lio s-a spălat pe dinți dimineața. Când se mai spală?", "askPic": "☀️ 🦁", "options": ["seara", "abia mâine", "abia duminică"]},
+    {"pic": "🍬", "teach": "Microbii din gură se hrănesc cu zahăr și fac un acid care strică dinții.", "ask": "Ce le place microbilor din gură?", "options": ["🍬 bomboanele", "💧 apa", "🧀 brânza"]},
+    {"pic": "😄", "teach": "Dinții au o haină tare, numită smalț. E mai tare chiar decât osul!", "ask": "Ce este cel mai tare în corpul nostru?", "options": ["smalțul dinților", "unghia", "osul"]},
+    {"pic": "🔍 😀", "teach": "Dentistul se uită la dinți și are grijă să fie sănătoși.", "ask": "La cine mergem ca să ne vadă dinții?", "options": ["la dentist", "la frizer", "la bucătar"]}
+   ],
+   "sort": {
+    "ask": "Ce le face bine dinților și ce păstrăm doar pentru câteodată?",
+    "groups": [{"name": "😀 Le face bine", "items": ["💧 apă", "🥛 lapte", "🥕 morcov"]}, {"name": "🎂 Doar câteodată", "items": ["🍭 acadea", "🥤 suc dulce", "🍫 ciocolată"]}]
+   }
+  },
+  {
+   "id": "somn",
+   "age": "5-6",
+   "subject": "biologie",
+   "unit": "cresc-sanatos",
+   "title": "De ce dorm?",
+   "icon": "😴",
+   "scene": "iarna",
+   "facts": [
+    {"pic": "🧠 🌙", "teach": "Când dormim, creierul pune în ordine tot ce am învățat peste zi.", "ask": "Lio a învățat azi o poezie. Ce face noaptea creierul lui?", "askPic": "🦁 😴", "options": ["o așază în minte", "o șterge", "se oprește de tot"]},
+    {"pic": "👧", "teach": "Cât dormim, corpul se odihnește și crește.", "ask": "Ce face corpul tău noaptea, cât dormi?", "options": ["crește", "se oprește", "se micșorează"]},
+    {"pic": "👶 👨", "teach": "Copiii au nevoie de mai mult somn decât oamenii mari.", "ask": "Cine trebuie să se culce mai devreme?", "askPic": "🌙", "options": ["👧 copilul", "👨 tata", "👵 bunica"]},
+    {"pic": "🎮 🌙", "teach": "Lumina ecranului îi spune creierului că este încă zi.", "ask": "Vrem să ne vină somnul. Ce facem cu ecranul?", "options": ["îl stingem", "îl facem mai luminos", "îl luăm în pat"]},
+    {"pic": "💭", "teach": "Visele sunt povești făcute de creier. Unele sunt tare caraghioase!", "ask": "Ai visat un elefant pe role. Cine a făcut povestea?", "askPic": "🐘 🛼", "options": ["creierul", "perna", "luna"]},
+    {"pic": "😮", "teach": "Când căscăm și ne frecăm la ochi, corpul ne spune că este obosit.", "ask": "Lio tot cască. Ce îi trebuie?", "askPic": "🦁 😮", "options": ["somn", "încă un joc", "o înghețată"]}
+   ],
+   "sort": {
+    "ask": "E seară. Ce ne ajută să adormim și ce ne ține treji?",
+    "groups": [{"name": "🌙 Ne adoarme", "items": ["📖 poveste", "🤗 îmbrățișare", "🧸 ursuleț"]}, {"name": "🥁 Ne ține treji", "items": ["🎮 joc pe ecran", "🎺 trompetă", "⚽ meci prin casă"]}]
+   }
+  },
+  {
+   "id": "mancare-energie",
+   "age": "5-6",
+   "subject": "biologie",
+   "unit": "cresc-sanatos",
+   "title": "De unde am putere?",
+   "icon": "🥣",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🚗 🥣", "teach": "Mașina merge cu benzină. Corpul nostru merge cu mâncare!", "ask": "De unde ia corpul putere să alerge?", "options": ["🥣 din mâncare", "👟 din pantofi", "🎵 din muzică"]},
+    {"pic": "🍞 🍝 🍚", "teach": "Pâinea, pastele și orezul ne dau energie pentru joacă.", "ask": "Urmează o drumeție lungă. Ce ne dă energie?", "options": ["🍝 pastele", "💧 apa", "🍵 ceaiul simplu"]},
+    {"pic": "🥚 🐟 🫘", "teach": "Oul, peștele și fasolea ajută mușchii să crească.", "ask": "Ce mâncăm ca să ne crească mușchii?", "askPic": "💪", "options": ["🥚 ou", "🍬 bomboane", "🍭 acadele"]},
+    {"pic": "🥛 🧀", "teach": "Laptele și brânza ajută oasele să fie tari.", "ask": "Ce se bucură cel mai mult când bem lapte?", "askPic": "🥛", "options": ["oasele", "părul", "urechile"]},
+    {"pic": "🥝 🥦", "teach": "Fructele și legumele au vitamine, care ne ajută să fim sănătoși.", "ask": "Unde găsim multe vitamine?", "options": ["🥝 în kiwi", "🍬 în bomboane", "🍪 în biscuiți"]},
+    {"pic": "🍽️", "teach": "Niciun aliment nu le are pe toate. De aceea mâncăm de toate, pe rând.", "ask": "Lio vrea doar paste, în fiecare zi. Ce îi spui?", "askPic": "🦁 🍝", "options": ["mănâncă și altceva", "mănâncă doar paste", "nu mai mânca"]}
+   ],
+   "sort": {
+    "ask": "Ce vine de la plante și ce vine de la animale?",
+    "groups": [{"name": "🌱 De la plante", "items": ["🍞 pâine", "🍚 orez", "🍅 roșie"]}, {"name": "🐮 De la animale", "items": ["🥛 lapte", "🥚 ou", "🧀 brânză"]}]
+   }
+  },
+  {
+   "id": "oase-muschi",
+   "age": "5-6",
+   "subject": "biologie",
+   "unit": "cresc-sanatos",
+   "title": "Oase și mușchi",
+   "icon": "💪",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🦴", "teach": "Oasele sunt tari și ne țin drepți. Fără ele am fi moi ca o meduză!", "ask": "De ce nu ne facem grămadă când stăm în picioare?", "options": ["ne țin oasele", "ne ține părul", "ne țin hainele"]},
+    {"pic": "💪", "teach": "Mușchii trag de oase. Așa ne mișcăm.", "ask": "Lio ridică laba. Cine trage de oase?", "askPic": "🦁 👋", "options": ["mușchii", "unghiile", "pielea"]},
+    {"pic": "🏃", "teach": "Genunchiul se îndoaie. Oasele se întâlnesc acolo, ca la o balama.", "ask": "Stai pe scaun. Unde se îndoaie piciorul?", "options": ["la genunchi", "la talpă", "la unghie"]},
+    {"pic": "💀 🧠", "teach": "Craniul e osul tare al capului, ca o cască. Înăuntru stă creierul.", "ask": "Pe cine apără craniul, ca o cască?", "options": ["creierul", "burta", "genunchiul"]},
+    {"pic": "😀", "teach": "Și fața are mușchi. Fără ei nu am putea zâmbi!", "ask": "Ce lucrează când zâmbim?", "askPic": "😀", "options": ["mușchii feței", "oasele nasului", "urechile"]},
+    {"pic": "🏃 💪", "teach": "Mușchii se fac mai puternici când alergăm, sărim și ne cățărăm.", "ask": "Ce ne face mușchii mai puternici?", "options": ["joaca pe afară", "statul pe canapea", "cântatul la soare"]}
+   ],
+   "sort": {
+    "ask": "Cine are oase și cine nu are niciun os?",
+    "groups": [{"name": "🦴 Are oase", "items": ["🐟 pește", "🐦 pasăre", "🐸 broască"]}, {"name": "☁️ Fără oase", "items": ["🐙 caracatiță", "🪱 râmă", "🪼 meduză"]}]
+   }
+  },
+  {
+   "id": "pluteste",
+   "age": "5-6",
+   "subject": "biologie",
+   "unit": "experimente",
+   "title": "Plutește sau se scufundă?",
+   "icon": "🚢",
+   "scene": "lac",
+   "facts": [
+    {"pic": "🪵 💧", "teach": "Aproape orice lemn plutește, chiar și un buștean mare și greu.", "ask": "Un băț cade în lac. Ce face?", "options": ["plutește", "se duce la fund", "se topește"]},
+    {"pic": "🪨 💧", "teach": "Piatra se scufundă, chiar dacă este mică.", "ask": "Aruncăm o pietricică în apă. Unde ajunge?", "askPic": "🪨", "options": ["pe fund", "pe valuri", "sus, în aer"]},
+    {"pic": "🚢", "teach": "Vaporul este din metal greu, dar plutește: are mult loc gol, plin cu aer.", "ask": "Ce îl ajută pe vaporul cel greu să plutească?", "options": ["aerul dinăuntru", "vopseaua", "steagul"]},
+    {"pic": "🍊", "teach": "Coaja portocalei are bule mici de aer, ca o vestă de salvare.", "ask": "Curățăm portocala și se scufundă. Ce i-a lipsit?", "askPic": "🍊 💧", "options": ["coaja cu aer", "culoarea", "semințele"]},
+    {"pic": "🥚 💧", "teach": "Oul proaspăt se scufundă în apă. În apă foarte sărată, plutește!", "ask": "Ce punem în apă ca să urce oul?", "askPic": "🥚", "options": ["multă sare", "o pietricică", "puțin nisip"]},
+    {"pic": "⚽ 💧", "teach": "Mingea este plină cu aer, așa că plutește.", "ask": "Împingi mingea sub apă și îi dai drumul. Ce face?", "askPic": "⚽", "options": ["țâșnește în sus", "rămâne jos", "se umple de pești"]}
+   ],
+   "sort": {
+    "ask": "Ghicește, apoi încearcă în chiuvetă, cu un adult: ce plutește?",
+    "groups": [{"name": "🚢 Plutește", "items": ["🪶 pană", "🍎 măr", "🍋 lămâie"]}, {"name": "🪨 Se scufundă", "items": ["🔑 cheie", "🥔 cartof", "🥄 lingură de metal"]}]
+   }
+  },
+  {
+   "id": "gheata-apa-abur",
+   "age": "5-6",
+   "subject": "biologie",
+   "unit": "experimente",
+   "title": "Gheață, apă, abur",
+   "icon": "💧",
+   "scene": "iarna",
+   "facts": [
+    {"pic": "⛄ ☀️", "teach": "La căldură, zăpada și gheața se topesc și se fac apă.", "ask": "A venit soarele! Ce rămâne din omul de zăpadă?", "askPic": "⛄ ☀️", "options": ["o baltă", "o piatră", "o grămadă de nisip"]},
+    {"pic": "❄️", "teach": "Când e foarte frig, apa îngheață și se face tare.", "ask": "Vrem cuburi de gheață. Unde punem apa?", "askPic": "💧", "options": ["în congelator", "la soare", "în dulap"]},
+    {"pic": "🍲 💨", "teach": "Când apa fierbe, se face abur și se ridică în aer. Atenție, aburul frige!", "ask": "Ce iese dintr-o oală cu supă care fierbe?", "askPic": "🍲", "options": ["abur", "gheață", "fum negru"]},
+    {"pic": "🪞 💧", "teach": "Aburul din baie se răcește pe oglindă și se face la loc picături de apă.", "ask": "De unde au venit picăturile de pe oglinda din baie?", "askPic": "🪞", "options": ["din abur", "din oglindă", "din săpun"]},
+    {"pic": "👕 ☀️", "teach": "Rufele ude se usucă: apa pleacă în aer, fără să o vedem.", "ask": "Unde a plecat apa din tricoul care s-a uscat?", "askPic": "👕", "options": ["în aer", "în pământ", "în dulap"]},
+    {"pic": "❄️ 💧 💨", "teach": "Gheața, apa și aburul sunt același lucru: apă!", "ask": "Ce au la fel un fulg de nea și o picătură de ploaie?", "askPic": "❄️ 🌧️", "options": ["sunt din apă", "sunt calde", "sunt colorate"]}
+   ],
+   "order": {"ask": "Încălzim o bucată de gheață. Ce se întâmplă, pe rând?", "items": ["❄️ gheață", "💧 apă", "💨 abur"]}
+  },
+  {
+   "id": "umbra",
+   "age": "5-6",
+   "subject": "biologie",
+   "unit": "experimente",
+   "title": "Umbra mea",
+   "icon": "☀️",
+   "scene": "apus",
+   "facts": [
+    {"pic": "☀️ 🧒", "teach": "Umbra apare când ceva stă în calea luminii.", "ask": "Ce trebuie să avem ca să apară o umbră?", "options": ["☀️ lumină", "🌧️ ploaie", "🌬️ vânt"]},
+    {"pic": "🧒 ☀️", "teach": "Umbra stă mereu în partea cealaltă față de lumină.", "ask": "Soarele îți bate în față. Unde este umbra ta?", "askPic": "☀️", "options": ["în spatele tău", "în fața ta", "pe nasul tău"]},
+    {"pic": "🌇", "teach": "La prânz, soarele e sus și umbra e scurtă. Spre seară, umbra se lungește.", "ask": "Când e umbra ta uriașă?", "askPic": "🌇", "options": ["spre seară", "la prânz", "când plouă"]},
+    {"pic": "👕", "teach": "Umbra nu ține minte culorile. Este doar un loc cu mai puțină lumină.", "ask": "Porți un tricou roșu. Cum este umbra ta?", "options": ["închisă la culoare", "roșie", "cu dungi"]},
+    {"pic": "📖", "teach": "Lumina nu trece printr-o carte, dar trece printr-un geam curat.", "ask": "Ce face umbra cea mai întunecată?", "options": ["o carte", "un geam curat", "aerul"]},
+    {"pic": "✋ 💡", "teach": "Cu cât mâna e mai aproape de lanternă, cu atât umbra de pe perete e mai mare.", "ask": "Ai făcut din mână un iepuraș de umbră. Cum îl faci mai mare?", "askPic": "🐰", "options": ["apropii mâna de lanternă", "stingi lanterna", "vorbești mai tare"]}
+   ],
+   "sort": {
+    "ask": "Cine face lumină și cine face umbră?",
+    "groups": [{"name": "💡 Face lumină", "items": ["☀️ soare", "⭐ stea", "🔥 foc"]}, {"name": "🌳 Face umbră", "items": ["🏠 casă", "🐘 elefant", "☂️ umbrelă"]}]
+   }
+  },
+  {
+   "id": "reciclez",
+   "age": "5-6",
+   "subject": "biologie",
+   "unit": "experimente",
+   "title": "Fiecare la coșul lui",
+   "icon": "📦",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "📦 🟦", "teach": "Hârtia și cartonul merg la coșul albastru.", "ask": "Unde punem un ziar vechi?", "options": ["🟦 albastru", "🟨 galben", "🟩 verde"]},
+    {"pic": "🧴 🟨", "teach": "Plasticul și metalul merg împreună, la coșul galben.", "ask": "Unde punem conserva goală?", "askPic": "🥫", "options": ["🟨 galben", "🟦 albastru", "🟩 verde"]},
+    {"pic": "🫙 🟩", "teach": "Sticla merge la coșul verde. Cioburile le strânge doar un adult.", "ask": "Unde punem un borcan gol de dulceață?", "askPic": "🫙", "options": ["🟩 verde", "🟨 galben", "🟦 albastru"]},
+    {"pic": "🍌 🌱", "teach": "Cojile de fructe pot deveni compost, adică hrană pentru plante.", "ask": "Ce pot deveni cojile de banană?", "askPic": "🍌", "options": ["hrană pentru plante", "hârtie nouă", "un borcan"]},
+    {"pic": "📖 🌳", "teach": "Din hârtie veche se face hârtie nouă. Așa tăiem mai puțini copaci.", "ask": "Cui îi face bine când reciclăm hârtia?", "options": ["🌳 pădurii", "🌙 lunii", "🚗 mașinilor"]},
+    {"pic": "📦 🏰", "teach": "Unele lucruri mai pot fi folosite. O cutie goală poate fi castel!", "ask": "Ce facem întâi cu o cutie bună și curată?", "askPic": "📦", "options": ["ne jucăm cu ea", "o udăm", "o aruncăm în parc"]}
+   ],
+   "sort": {
+    "ask": "Hârtie sau plastic și metal? Pune fiecare lucru la coșul lui!",
+    "groups": [{"name": "🟦 Hârtie", "items": ["📦 cutie de carton", "✉️ plic", "📅 calendar vechi"]}, {"name": "🟨 Plastic și metal", "items": ["🥫 conservă", "🧴 flacon", "🥤 pahar de plastic"]}]
    }
   }
  ]

@@ -327,8 +327,8 @@ body.is-playing { overflow: hidden; }
 .flag { display: inline-block; width: 1.5em; height: 1em; border-radius: .08em; box-shadow: 0 0 0 2px rgba(43, 45, 66, .28); font-size: clamp(3.4rem, 14vh, 7rem); }
 .joaca .go { min-height: clamp(60px, 9vh, 84px); padding: 0 1.5em; font-size: clamp(1.35rem, 2.8vh, 1.9rem); color: #fff; }
 .word { padding: 0 30px; border: 0; border-radius: 22px; background: #fff; font-size: clamp(2.2rem, min(11vw, 11vh), 4.4rem); font-weight: 800; line-height: 1.6; cursor: pointer; box-shadow: 0 5px 0 rgba(43, 45, 66, .14); }
-.word { white-space: nowrap; }
-.word::after { content: " 🔊"; font-size: .45em; line-height: 1; }
+.word { max-width: 100%; padding-block: .17em; line-height: 1.26; text-wrap: balance; } /* o expresie lungă trece pe rândul următor */
+.word::after { content: "\a0🔊"; font-size: .45em; line-height: 1; }
 
 /* --lat: cât de lat e cartonașul; imaginea și textul din el cresc odată cu el */
 .answers { --lat: min(29vw, 27vh, 280px); }
@@ -350,6 +350,8 @@ body.is-playing { overflow: hidden; }
 
 @media (orientation: portrait) {
   .answers-pictures { --lat: min(43vw, 26vh, 300px); }
+  /* sub o imagine, trei variante încap pe un singur rând; pe două rânduri, ultima ar ieși din ecran pe telefoanele mici */
+  .lesson-picture + .answers-pictures:has(.choice:nth-child(3):last-child) { --lat: min(29vw, 25vh, 250px); flex-wrap: nowrap; }
   .answers-short { --lat: min(29vw, 25vh, 220px); }
 }
 
@@ -461,7 +463,7 @@ body.is-playing { overflow: hidden; }
   .lesson-picture { font-size: clamp(1rem, min(66vw / var(--em, 2), 20vh), 5rem); }
   .lesson-picture.is-teaching { font-size: clamp(1rem, min(66vw / var(--em, 2), 30vh), 8rem); }
   .lesson-picture.is-teaching:has(+ .word) { font-size: clamp(1rem, min(66vw / var(--em, 2), 21vh), 6rem); }
-  .word { font-size: min(11vh, 3rem); line-height: 1.5; }
+  .word { font-size: min(11vh, 3rem); }
   .joaca .go { min-height: 54px; }
   .order-item .opt-icon:not(.is-many), .order-slot .opt-icon:not(.is-many) { font-size: 13vh; }
   .lesson-picture.is-groups { font-size: clamp(1rem, min(66vw / var(--em, 8), 17vh), 5rem); }

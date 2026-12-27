@@ -33,6 +33,220 @@
     {"pic": "💜", "en": "purple", "ro": "mov"},
     {"pic": "🖤", "en": "black", "ro": "negru"}
    ]
+  },
+  {
+   "id": "en-hello",
+   "age": "3-4",
+   "subject": "engleza",
+   "unit": "primele-cuvinte",
+   "title": "Hello, Lio!",
+   "tts": "Salutăm în engleză",
+   "icon": "👋",
+   "scene": "gradina",
+   "words": [
+    {"pic": "@lio", "en": "hello", "ro": "bună"},
+    {"pic": "🎁", "en": "thank you", "ro": "mulțumesc"},
+    {"pic": "🌙", "en": "good night", "ro": "noapte bună"},
+    {"pic": "🙅", "en": "no", "ro": "nu"}
+   ]
+  },
+  {
+   "id": "en-numere-5",
+   "age": "3-4",
+   "subject": "engleza",
+   "unit": "primele-cuvinte",
+   "title": "One, two, three",
+   "tts": "Unu, doi, trei, în engleză",
+   "icon": "⭐",
+   "scene": "apus",
+   "words": [
+    {"pic": "⭐", "en": "one", "ro": "unu"},
+    {"pic": "⭐⭐", "en": "two", "ro": "doi"},
+    {"pic": "⭐⭐⭐", "en": "three", "ro": "trei"},
+    {"pic": "⭐⭐⭐⭐", "en": "four", "ro": "patru"}
+   ]
+  },
+  {
+   "id": "en-corp",
+   "age": "3-4",
+   "subject": "engleza",
+   "unit": "primele-cuvinte",
+   "title": "My body",
+   "tts": "Corpul meu, în engleză",
+   "icon": "👃",
+   "scene": "pajiste",
+   "words": [
+    {"pic": "👃", "en": "nose", "ro": "nas"},
+    {"pic": "👀", "en": "eyes", "ro": "ochi"},
+    {"pic": "👂", "en": "ear", "ro": "ureche"},
+    {"pic": "✋", "en": "hand", "ro": "mână"}
+   ]
+  },
+  {
+   "id": "en-miscari",
+   "age": "3-4",
+   "subject": "engleza",
+   "unit": "ma-joc-en",
+   "title": "Jump, clap, stop!",
+   "tts": "Sari, bate din palme, stop! În engleză",
+   "icon": "👏",
+   "scene": "pajiste",
+   "words": [
+    {"pic": "🦘", "en": "jump", "ro": "sari"},
+    {"pic": "👏", "en": "clap", "ro": "bate din palme"},
+    {"pic": "✋", "en": "stop", "ro": "oprește-te"},
+    {"pic": "🏃", "en": "run", "ro": "aleargă"},
+    {"pic": "😴", "en": "sleep", "ro": "dormi"},
+    {"pic": "🤗", "en": "hug", "ro": "îmbrățișează"}
+   ]
+  },
+  {
+   "id": "en-jucarii",
+   "age": "3-4",
+   "subject": "engleza",
+   "unit": "ma-joc-en",
+   "title": "My toys",
+   "tts": "Jucăriile mele, în engleză",
+   "icon": "🧸",
+   "scene": "toamna",
+   "words": [
+    {"pic": "⚽", "en": "ball", "ro": "minge"},
+    {"pic": "🪆", "en": "doll", "ro": "păpușă"},
+    {"pic": "🧸", "en": "teddy", "ro": "ursuleț"},
+    {"pic": "🥁", "en": "drum", "ro": "tobă"},
+    {"pic": "🪁", "en": "kite", "ro": "zmeu"},
+    {"pic": "🎈", "en": "balloon", "ro": "balon"}
+   ]
+  },
+  {
+   "id": "en-ferma",
+   "age": "3-4",
+   "subject": "engleza",
+   "unit": "ma-joc-en",
+   "title": "On the farm",
+   "tts": "La fermă, în engleză",
+   "icon": "🐴",
+   "scene": "gradina",
+   "words": [
+    {"pic": "🐴", "en": "horse", "ro": "cal"},
+    {"pic": "🐷", "en": "pig", "ro": "porc"},
+    {"pic": "🐑", "en": "sheep", "ro": "oaie"},
+    {"pic": "🦆", "en": "duck", "ro": "rață"},
+    {"pic": "🐔", "en": "hen", "ro": "găină"},
+    {"pic": "🐰", "en": "rabbit", "ro": "iepure"}
+   ]
+  },
+  {
+   "id": "en-fructe",
+   "age": "3-4",
+   "subject": "engleza",
+   "unit": "ma-joc-en",
+   "title": "Fruit",
+   "tts": "Fructele, în engleză",
+   "icon": "🍓",
+   "scene": "lac",
+   "words": [
+    {"pic": "🍐", "en": "pear", "ro": "pară"},
+    {"pic": "🍊", "en": "orange", "ro": "portocală"},
+    {"pic": "🍇", "en": "grapes", "ro": "struguri"},
+    {"pic": "🍓", "en": "strawberry", "ro": "căpșună"},
+    {"pic": "🍉", "en": "watermelon", "ro": "pepene verde"},
+    {"pic": "🍍", "en": "pineapple", "ro": "ananas"}
+   ]
+  },
+  {
+   "id": "en-vehicule",
+   "age": "3-4",
+   "subject": "engleza",
+   "unit": "ma-joc-en",
+   "title": "Car, bus, train",
+   "tts": "Mașina, autobuzul și trenul, în engleză",
+   "icon": "🚗",
+   "scene": "apus",
+   "words": [
+    {"pic": "🚗", "en": "car", "ro": "mașină"},
+    {"pic": "🚌", "en": "bus", "ro": "autobuz"},
+    {"pic": "🚂", "en": "train", "ro": "tren"},
+    {"pic": "✈️", "en": "plane", "ro": "avion"},
+    {"pic": "🚢", "en": "ship", "ro": "vapor"},
+    {"pic": "🚀", "en": "rocket", "ro": "rachetă"}
+   ]
+  },
+  {
+   "id": "en-haine",
+   "age": "3-4",
+   "subject": "engleza",
+   "unit": "in-jurul-meu-en",
+   "title": "Clothes",
+   "tts": "Hainele, în engleză",
+   "icon": "🧣",
+   "scene": "iarna",
+   "words": [
+    {"pic": "👒", "en": "hat", "ro": "pălărie"},
+    {"pic": "🧥", "en": "coat", "ro": "palton"},
+    {"pic": "🧣", "en": "scarf", "ro": "fular"},
+    {"pic": "🧤", "en": "gloves", "ro": "mănuși"},
+    {"pic": "👟👟", "en": "shoes", "ro": "pantofi"},
+    {"pic": "👑", "en": "crown", "ro": "coroană"}
+   ]
+  },
+  {
+   "id": "en-vreme",
+   "age": "3-4",
+   "subject": "engleza",
+   "unit": "in-jurul-meu-en",
+   "title": "Sun, rain, snow",
+   "tts": "Soare, ploaie și zăpadă, în engleză",
+   "icon": "🌧️",
+   "scene": "lac",
+   "words": [
+    {"pic": "☀️", "en": "sun", "ro": "soare"},
+    {"pic": "🌧️", "en": "rain", "ro": "ploaie"},
+    {"pic": "❄️", "en": "snow", "ro": "zăpadă"},
+    {"pic": "🌬️", "en": "the wind", "ro": "vântul"},
+    {"pic": "🌈", "en": "rainbow", "ro": "curcubeu"},
+    {"pic": "☂️", "en": "umbrella", "ro": "umbrelă"}
+   ]
+  },
+  {
+   "id": "en-mare-mic",
+   "age": "3-4",
+   "subject": "engleza",
+   "unit": "in-jurul-meu-en",
+   "title": "Big and small",
+   "tts": "Mare și mic, în engleză",
+   "icon": "🐳",
+   "scene": "pajiste",
+   "words": [
+    {"pic": "🐳", "en": "a big whale", "ro": "o balenă mare"},
+    {"pic": "🐜", "en": "a small ant", "ro": "o furnică mică"},
+    {"pic": "🐮", "en": "a big cow", "ro": "o vacă mare"},
+    {"pic": "🐸", "en": "a small frog", "ro": "o broască mică"},
+    {"pic": "🐻", "en": "a big bear", "ro": "un urs mare"},
+    {"pic": "🐝", "en": "a small bee", "ro": "o albină mică"}
+   ],
+   "sort": {
+    "ask": "Pune animalele mari la balenă, iar pe cele mici la furnică.",
+    "groups": [{"name": "🐳 Big", "items": ["🦒", "🐫", "🦛"]}, {"name": "🐜 Small", "items": ["🐞", "🐌", "🐭"]}]
+   }
+  },
+  {
+   "id": "en-jungla",
+   "age": "3-4",
+   "subject": "engleza",
+   "unit": "in-jurul-meu-en",
+   "title": "In the jungle",
+   "tts": "În junglă, în engleză",
+   "icon": "🐵",
+   "scene": "padure",
+   "words": [
+    {"pic": "🦁", "en": "lion", "ro": "leu"},
+    {"pic": "🐵", "en": "monkey", "ro": "maimuță"},
+    {"pic": "🐘", "en": "elephant", "ro": "elefant"},
+    {"pic": "🐍", "en": "snake", "ro": "șarpe"},
+    {"pic": "🐯", "en": "tiger", "ro": "tigru"},
+    {"pic": "🦜", "en": "parrot", "ro": "papagal"}
+   ]
   }
  ]
 }

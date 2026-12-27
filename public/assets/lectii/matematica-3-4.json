@@ -1,6 +1,41 @@
 {
  "lectii": [
   {
+   "id": "unu-doi",
+   "age": "3-4",
+   "subject": "matematica",
+   "unit": "numar-cu-laba",
+   "title": "Unu și doi",
+   "icon": "🐸",
+   "scene": "lac",
+   "facts": [
+    {"pic": "🐸", "teach": "O broscuță stă pe mal. Este una singură.", "ask": "Unde este o singură albină?", "options": ["🐝 1", "🐝🐝 2", "🐝🐝🐝 3"]},
+    {"pic": "🐸🐸", "teach": "Unu, doi. Acum sunt două broscuțe!", "ask": "Unde sunt două rățuște?", "options": ["🦆🦆 2", "🦆 1", "🦆🦆🦆 3"]},
+    {"pic": "🦁🧒", "teach": "Lio și cu tine: unu, doi. Sunteți doi prieteni!", "ask": "O pară pentru Lio și una pentru tine. Câte pere luăm?", "options": ["🍐🍐 2", "🍐 1", "🍐🍐🍐 3"]},
+    {"pic": "☀️", "teach": "Pe cer este un singur soare.", "ask": "Câți nori sunt pe cer?", "options": ["🔴🔴 2", "🔴🔴🔴 3"], "askPic": "☁️☁️"}
+   ],
+   "sort": {
+    "ask": "Este unul singur sau sunt două la fel?",
+    "groups": [{"name": "🔵 Unul singur", "items": ["🚗", "🌵", "🪁"]}, {"name": "🔵🔵 Două la fel", "items": ["🚗🚗", "🌵🌵", "🪁🪁"]}]
+   }
+  },
+  {
+   "id": "pana3",
+   "age": "3-4",
+   "subject": "matematica",
+   "unit": "numar-cu-laba",
+   "title": "Până la trei",
+   "icon": "🐞",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🐌🐌🐌", "teach": "Atingem melcii pe rând: unu, doi, trei!", "ask": "Unde sunt trei fluturi?", "options": ["🦋🦋🦋 3", "🦋🦋 2", "🦋🦋🦋🦋 4"]},
+    {"pic": "🐞🐞 | 🐞", "teach": "Două buburuze și încă una fac trei buburuze.", "ask": "Lio are două lalele și mai culege una. Câte are?", "options": ["🌷🌷🌷 3", "🌷🌷 2", "🌷 1"]},
+    {"pic": "🦉🦉🦉", "teach": "Unu, doi, trei. Ultimul număr îți spune câte bufnițe sunt!", "ask": "Câte ciuperci sunt?", "options": ["🔴🔴🔴 3", "🔴🔴 2", "🔴🔴🔴🔴 4"], "askPic": "🍄 🍄 🍄"},
+    {"pic": "🍌🍋🥝", "teach": "O banană, o lămâie și un kiwi: sunt trei fructe!", "ask": "Câți prieteni au venit?", "options": ["🟢🟢🟢 3", "🟢 1", "🟢🟢 2"], "askPic": "🐰 🐢 🦊"}
+   ],
+   "order": {"ask": "Pune scoicile în ordine: întâi una, apoi două, apoi trei.", "items": ["🐚", "🐚🐚", "🐚🐚🐚"]}
+  },
+  {
    "id": "pana5",
    "age": "3-4",
    "subject": "matematica",
@@ -17,6 +52,95 @@
     {"pic": "🐥🐥🐥🐥 | 🐥", "teach": "Patru pui sunt mai mulți decât un pui.", "ask": "Unde sunt mai mulți pui?", "options": ["🐥🐥🐥🐥 patru", "🐥 unu"]}
    ],
    "order": {"ask": "Pune-le în ordine, de la cele mai puține la cele mai multe.", "items": ["🍓", "🍓🍓", "🍓🍓🍓", "🍓🍓🍓🍓"]}
+  },
+  {
+   "id": "la-fel-de-multe",
+   "age": "3-4",
+   "subject": "matematica",
+   "unit": "numar-cu-laba",
+   "title": "La fel de multe",
+   "icon": "🐰",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🐰🥕 | 🐰🥕", "teach": "Fiecare iepuraș are un morcov. Niciunul nu rămâne fără!", "ask": "Doi cai vor câte un măr. Câte mere aducem?", "options": ["🍏🍏 2", "🍏 1", "🍏🍏🍏 3"]},
+    {"pic": "🐶🦴 | 🐶🦴 | 🐶🦴", "teach": "Trei căței, trei oase. Sunt la fel de multe!", "ask": "Fiecare vrea o banană. Câte dăm?", "options": ["🍌🍌🍌 3", "🍌🍌 2", "🍌🍌🍌🍌 4"], "askPic": "🐵 🐵 🐵"},
+    {"pic": "🐭🧀 | 🐭", "teach": "Un șoricel a rămas fără brânză. Mai trebuie o bucată!", "ask": "Fiecare vrea un pește. Câți mai aducem?", "options": ["🐟 1", "🐟🐟 2", "🐟🐟🐟 3"], "askPic": "🐱🐟 🐱🐟 🐱"},
+    {"pic": "🐝🌸 | 🐝🌸 | 🐝🌸 | 🐝🌸", "teach": "Patru albine, patru flori. Fiecare are floarea ei!", "ask": "Fiecare vrea miere. Câte borcane?", "options": ["🍯🍯🍯🍯 4", "🍯🍯🍯 3", "🍯🍯 2"], "askPic": "🧸🧸🧸🧸"}
+   ],
+   "sort": {
+    "ask": "Câți iepurași, atâtea bunătăți! Unde merge fiecare?",
+    "groups": [{"name": "🐰🐰 Pentru doi", "items": ["🥬🥬", "🍪🍪", "🍓🍓"]}, {"name": "🐰🐰🐰 Pentru trei", "items": ["🥬🥬🥬", "🍪🍪🍪", "🍓🍓🍓"]}]
+   }
+  },
+  {
+   "id": "mare-mic",
+   "age": "3-4",
+   "subject": "matematica",
+   "unit": "compar",
+   "title": "Mare și mic",
+   "icon": "🐘",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🐘 | 🐁", "teach": "Elefantul este mare. Șoricelul este mic.", "ask": "Care animal este cel mai mare?", "options": ["🐳 balenă", "🐰 iepure", "🐱 pisică"]},
+    {"pic": "🐜", "teach": "Furnica e atât de mică, încât încape pe degetul tău!", "ask": "Care animal este cel mai mic?", "options": ["🐞 buburuză", "🐴 cal", "🐶 cățel"]},
+    {"pic": "🏠 | 🧸", "teach": "Casa e mult mai mare decât ursulețul.", "ask": "Ce este mai mare decât tine?", "options": ["🚌 autobuz", "🍐 pară", "🥄 lingură"]},
+    {"pic": "🐁 | 🐈 | 🐄", "teach": "Pisica e mare lângă un șoarece, dar mică lângă o vacă.", "ask": "Cine este mai mic decât o pisică?", "options": ["🐝 albină", "🐻 urs", "🦒 girafă"]}
+   ],
+   "order": {"ask": "Așază animalele de la cel mai mic la cel mai mare.", "items": ["🐌 melc", "🦊 vulpe", "🦛 hipopotam"]}
+  },
+  {
+   "id": "lung-scurt",
+   "age": "3-4",
+   "subject": "matematica",
+   "unit": "compar",
+   "title": "Lung și scurt, înalt și scund",
+   "icon": "🦒",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "🐍 | 🐛", "teach": "Șarpele este lung. Omida este scurtă.", "ask": "Cine are urechile cele mai lungi?", "options": ["🐰 iepure", "🐻 urs", "🐱 pisică"]},
+    {"pic": "🌲 | 🌷", "teach": "Bradul este înalt. Laleaua e scundă lângă el.", "ask": "Ce este cel mai înalt?", "options": ["🏢 bloc", "🚗 mașină", "🚪 ușă"]},
+    {"pic": "🦒", "teach": "Girafa e tare înaltă. Are și gâtul lung, lung!", "ask": "Cine mai are gâtul lung?", "options": ["🦢 lebădă", "🐸 broască", "🦔 arici"]},
+    {"pic": "🚂🚃🚃🚃", "teach": "Trenul este lung: are multe vagoane.", "ask": "Cine are coada scurtă?", "options": ["🐢 țestoasă", "🐒 maimuță", "🐿️ veveriță"]}
+   ],
+   "sort": {
+    "ask": "Ce este înalt și ce este scund?",
+    "groups": [{"name": "🌳 Înalt", "items": ["🌴 palmier", "🗼 turn", "🚀 rachetă"]}, {"name": "🌱 Scund", "items": ["🍄 ciupercă", "🐌 melc", "🌼 floare"]}]
+   }
+  },
+  {
+   "id": "multe-putine",
+   "age": "3-4",
+   "subject": "matematica",
+   "unit": "compar",
+   "title": "Multe și puține",
+   "icon": "🐑",
+   "scene": "apus",
+   "facts": [
+    {"pic": "🐑🐑🐑🐑🐑🐑 | 🐑", "teach": "Aici sunt multe oi. Dincolo este numai una!", "ask": "Unde sunt cele mai multe castane?", "options": ["🌰🌰🌰🌰🌰🌰 6", "🌰🌰 2", "🌰 1"]},
+    {"pic": "🐓🐓 | 🐓🐓🐓🐓🐓", "teach": "Doi cocoși sunt puțini. Cinci cocoși sunt mai mulți!", "ask": "Unde sunt cele mai puține frunze?", "options": ["🍁🍁 2", "🍁🍁🍁🍁 4", "🍁🍁🍁🍁🍁🍁 6"]},
+    {"pic": "🐘 | 🐜🐜🐜🐜🐜🐜", "teach": "Elefantul e mare, dar furnicile sunt mai multe!", "ask": "Unde sunt cele mai multe animale?", "options": ["🐭🐭🐭🐭🐭 5", "🐴🐴 2", "🐻 1"]},
+    {"pic": "🪹", "teach": "Cuibul e gol. Nu are niciun ou!", "ask": "Unde nu este nimic de mâncat?", "options": ["🍽️ farfurie", "🥗 salată", "🍝 paste"]}
+   ],
+   "order": {"ask": "Pune mașinile în ordine, de la puține la multe.", "items": ["🚕 1", "🚕🚕🚕 3", "🚕🚕🚕🚕🚕🚕 6"]}
+  },
+  {
+   "id": "greu-usor",
+   "age": "3-4",
+   "subject": "matematica",
+   "unit": "compar",
+   "title": "Greu și ușor",
+   "icon": "🪶",
+   "scene": "padure",
+   "facts": [
+    {"pic": "🪨 | 🪶", "teach": "Piatra e grea. Pana e ușoară: o ia și vântul!", "ask": "Ce poți ridica doar cu două degete?", "options": ["🍂 frunze", "🚗 mașină", "🛋️ canapea"]},
+    {"pic": "🐻 | 🐦", "teach": "Ursul e greu. Păsărica e ușoară și stă pe o crenguță.", "ask": "Cine este cel mai greu?", "options": ["🐘 elefant", "🐰 iepure", "🐤 pui"]},
+    {"pic": "🎈 | 🥔", "teach": "Balonul e mare, dar ușor. Cartoful e mic, dar mai greu!", "ask": "Ce face coșul cel mai greu?", "options": ["🍍 ananas", "🍒 cireșe", "🥐 corn"]},
+    {"pic": "⚖️", "teach": "Pe balanță, ce e mai greu coboară.", "ask": "Le punem pe balanță. Care coboară?", "options": ["📚 cărți", "🎀 fundă", "✉️ plic"]}
+   ],
+   "sort": {
+    "ask": "Ce este greu și ce este ușor?",
+    "groups": [{"name": "🪨 Greu", "items": ["🚂 tren", "🐄 vacă", "🚪 ușă"]}, {"name": "🪶 Ușor", "items": ["🦋 fluture", "🌼 floare", "🎈 balon"]}]
+   }
   },
   {
    "id": "forme-obiecte",
@@ -38,6 +162,117 @@
     "ask": "Ce este rotund și ce are colțuri?",
     "groups": [{"name": "⚽ Rotund", "items": ["🍪 biscuite", "🍊 portocală", "🍩 gogoașă"]}, {"name": "🎁 Cu colțuri", "items": ["📖 carte", "📦 cutie", "🚪 ușă"]}]
    }
+  },
+  {
+   "id": "forme-nume",
+   "age": "3-4",
+   "subject": "matematica",
+   "unit": "forme-siruri",
+   "title": "Cerc, pătrat, triunghi",
+   "icon": "🔵",
+   "scene": "apus",
+   "facts": [
+    {"pic": "🔵", "teach": "Acesta este un cerc. E rotund și nu are colțuri.", "ask": "Unde este cercul?", "options": ["🟡 galben", "🟩 verde", "🔺 roșu"]},
+    {"pic": "🟦", "teach": "Pătratul are patru colțuri și patru laturi la fel.", "ask": "Unde este pătratul?", "options": ["🟧 portocaliu", "🟣 mov", "🔺 roșu"]},
+    {"pic": "🔺", "teach": "Triunghiul are trei colțuri. Seamănă cu un acoperiș!", "ask": "Lio numără colțurile: unu, doi, trei. Ce formă este?", "options": ["🔺 roșu", "⬛ negru", "🟤 maro"]},
+    {"pic": "🟥🟦🟨", "teach": "Roșu, albastru sau galben, pătratul tot pătrat rămâne!", "ask": "Care nu este cerc?", "options": ["🟩 verde", "🟡 galben", "🔵 albastru"]}
+   ],
+   "sort": {
+    "ask": "Unde merg cercurile și unde merg pătratele?",
+    "groups": [{"name": "🔵 Cercuri", "items": ["🟠 portocaliu", "🟤 maro", "🟣 mov"]}, {"name": "🟦 Pătrate", "items": ["🟥 roșu", "⬛ negru", "🟩 verde"]}]
+   }
+  },
+  {
+   "id": "sir-doua",
+   "age": "3-4",
+   "subject": "matematica",
+   "unit": "forme-siruri",
+   "title": "Roșu, galben, roșu…",
+   "icon": "🟡",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "🔴🟡🔴🟡", "teach": "Roșu, galben, roșu, galben. Culorile vin pe rând!", "ask": "Ce culoare urmează?", "options": ["🔵 albastru", "🟢 verde", "🔴 roșu"], "askPic": "🔵🟢🔵🟢 …"},
+    {"pic": "🍏🍌🍏🍌", "teach": "Măr, banană, măr, banană. Și acum? Iar un măr!", "ask": "Ce pune Lio acum la rând?", "options": ["🍋 lămâie", "🍇 strugure", "🍒 cireșe"], "askPic": "🍋🍇🍋🍇 …"},
+    {"pic": "🐱🐶🐱🐶", "teach": "Pisică, cățel, pisică, cățel. Tot așa merge șirul!", "ask": "Cine vine acum la rând?", "options": ["🐥 pui", "🐸 broască", "🐭 șoarece"], "askPic": "🐸🐥🐸🐥🐸 …"},
+    {"pic": "🌸🍄🌸🍄", "teach": "Floare, ciupercă, floare, ciupercă. Le știm pe de rost!", "ask": "Cineva s-a ascuns din șir. Cine?", "options": ["🌙 lună", "⭐ stea", "☀️ soare"], "askPic": "⭐🌙⭐ … ⭐🌙"}
+   ],
+   "sort": {
+    "ask": "Facem un șir cu fructe și animale. Pune-le întâi în coșuri!",
+    "groups": [{"name": "🍐 Fructe", "items": ["🍍 ananas", "🍓 căpșună", "🍊 portocală"]}, {"name": "🐷 Animale", "items": ["🐮 vacă", "🦔 arici", "🐧 pinguin"]}]
+   }
+  },
+  {
+   "id": "la-locul-lor",
+   "age": "3-4",
+   "subject": "matematica",
+   "unit": "forme-siruri",
+   "title": "Strâng după culoare și formă",
+   "icon": "🧺",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🔴🟥🔺", "teach": "Toate sunt roșii, chiar dacă au forme diferite.", "ask": "Strângem tot ce e verde. Ce luăm?", "options": ["🐸 broască", "🐥 pui", "🐷 porc"]},
+    {"pic": "🟡🔵🟠", "teach": "Toate sunt cercuri, chiar dacă au culori diferite.", "ask": "Strângem lucruri rotunde. Ce luăm?", "options": ["🎱 bilă", "📚 cărți", "✉️ plic"]},
+    {"pic": "🍋🐥", "teach": "Lămâia și puiul au aceeași culoare: galben!", "ask": "În coș stau lucruri galbene. Cine a greșit coșul?", "options": ["🥦 broccoli", "🍌 banană", "🧀 brânză"]},
+    {"pic": "🟦🔵", "teach": "Amândouă sunt albastre, dar au forme diferite.", "ask": "Strângem numai pătrate. Ce luăm?", "options": ["🟩 verde", "🟠 portocaliu", "🟣 mov"]}
+   ],
+   "sort": {
+    "ask": "Strânge după culoare: roșu sau verde?",
+    "groups": [{"name": "🔴 Roșu", "items": ["❤️ inimă", "🚒 pompieri", "🦞 homar"]}, {"name": "🟢 Verde", "items": ["🥒 castravete", "🐊 crocodil", "🥬 salată"]}]
+   }
+  },
+  {
+   "id": "intai-apoi",
+   "age": "3-4",
+   "subject": "matematica",
+   "unit": "acasa",
+   "title": "Întâi și apoi",
+   "icon": "🐣",
+   "scene": "iarna",
+   "facts": [
+    {"pic": "🌧️🌈", "teach": "Întâi a plouat. Apoi a ieșit curcubeul!", "ask": "Ce a fost copacul cel mare, la început?", "options": ["🌱 plăntuță", "🍂 frunze", "🪵 lemn"]},
+    {"pic": "🧼🍽️", "teach": "Întâi ne spălăm pe mâini, apoi mâncăm.", "ask": "Lio e plin de noroi. Ce face înainte de somn?", "options": ["🛁 baie", "🥁 muzică", "🪁 zmeu"]},
+    {"pic": "🎁🧸", "teach": "Întâi desfaci cadoul, apoi te joci cu ce e în el!", "ask": "Vrei să ieși la zăpadă. Ce faci întâi?", "options": ["🧥 îți pui haina", "⛄ faci un om", "🛷 te dai cu sania"]},
+    {"pic": "🍳😋", "teach": "Întâi gătim, apoi gustăm!", "ask": "Lio a terminat supa. Ce duce apoi la spălat?", "options": ["🥣 castron", "🧸 ursuleț", "📖 carte"]}
+   ],
+   "order": {
+    "ask": "Ce a fost întâi? Pune în ordine, până la găina cea mare.",
+    "items": ["🥚 ou", "🐣 iese puiul", "🐔 găină"]
+   }
+  },
+  {
+   "id": "perechi-casa",
+   "age": "3-4",
+   "subject": "matematica",
+   "unit": "acasa",
+   "title": "Perechi",
+   "icon": "👟",
+   "scene": "apus",
+   "facts": [
+    {"pic": "🛼🛼", "teach": "Două role la fel fac o pereche: una și încă una!", "ask": "Care este perechea lui?", "options": ["👟 pantof", "🛼 rolă"], "askPic": "👟"},
+    {"pic": "🧤", "teach": "O pereche de mănuși: câte una pentru fiecare mână!", "ask": "Unde este o pereche de patine?", "options": ["⛸️⛸️ 2", "⛸️ 1", "⛸️⛸️⛸️ 3"]},
+    {"pic": "👀", "teach": "Și ochii sunt o pereche. Unu, doi!", "ask": "Lio are un singur pantof. Câți mai caută?", "options": ["👟 1", "👟👟 2", "👟👟👟 3"]},
+    {"pic": "🐧🐧 | 🐻", "teach": "Pinguinii sunt doi, o pereche. Ursul e singur!", "ask": "Cine nu are pereche?", "options": ["🐢 țestoasă", "🦆 rață", "🐰 iepure"], "askPic": "🦆🐰🐢🦆🐰"}
+   ],
+   "sort": {
+    "ask": "Este o pereche sau nu se potrivesc?",
+    "groups": [{"name": "🙂 Pereche", "items": ["⛸️⛸️", "👟👟", "🛼🛼"]}, {"name": "🙅 Nu e pereche", "items": ["👟🛼", "⛸️👟", "🛼⛸️"]}]
+   }
+  },
+  {
+   "id": "cate-raman",
+   "age": "3-4",
+   "subject": "matematica",
+   "unit": "acasa",
+   "title": "A plecat unul",
+   "icon": "🐦",
+   "scene": "lac",
+   "facts": [
+    {"pic": "🐦🐦~🐦", "teach": "Erau trei păsărele. Una a zburat. Au rămas două.", "ask": "O barcă a plecat. Câte au rămas?", "options": ["🛶🛶 2", "🛶 1", "🛶🛶🛶 3"], "askPic": "🛶 🛶 ~🛶"},
+    {"pic": "🍪~🍪", "teach": "Erau doi biscuiți. Lio a mâncat unul. A rămas unul!", "ask": "Lio a mâncat una. Câte au rămas?", "options": ["🍩 1", "🍩🍩 2"], "askPic": "🍩~🍩"},
+    {"pic": "~🐸", "teach": "Era o broscuță. A sărit în lac și nu mai e niciuna!", "ask": "O rățușcă înota pe lac, apoi a plecat. Ce a rămas?", "options": ["🌊 doar apa", "🦆 o rață"], "askPic": "🌊~🦆"},
+    {"pic": "🐢🐢🐢~🐢", "teach": "Erau patru țestoase. Una a plecat. Au rămas trei.", "ask": "Un crab a plecat. Câți au rămas?", "options": ["🦀🦀🦀 3", "🦀🦀 2", "🦀🦀🦀🦀 4"], "askPic": "🦀🦀🦀~🦀"}
+   ],
+   "order": {"ask": "Peștii pleacă pe rând, câte unul. Pune pozele în ordine.", "items": ["🐠🐠🐠 3", "🐠🐠 2", "🐠 1"]}
   }
  ]
 }

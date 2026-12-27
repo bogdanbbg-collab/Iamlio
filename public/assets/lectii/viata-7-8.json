@@ -1,0 +1,88 @@
+{
+ "lectii": [
+  {
+   "id": "emotii-amestecate",
+   "age": "7-8",
+   "subject": "viata",
+   "unit": "cu-ceilalti",
+   "title": "Două emoții deodată",
+   "icon": "🎭",
+   "scene": "apus",
+   "facts": [
+    {"pic": "😄 🙈", "teach": "Putem simți două emoții în același timp. De exemplu, poți fi și supărat, și curios.", "ask": "Lio abia așteaptă să urce pe scenă, dar îi tremură genunchii. Ce simte?", "options": ["bucurie și teamă", "numai bucurie", "numai teamă"], "askPic": "🎤 🦁"},
+    {"pic": "🏖️ 👋", "teach": "La sfârșitul unei vacanțe frumoase poți fi și bucuros, și trist.", "ask": "Mia a terminat o carte minunată, dar ar fi vrut să mai țină. Ce poate simți?", "options": ["și bucurie, și tristețe", "numai furie", "nu simte nimic"], "askPic": "@mia 📖"},
+    {"pic": "💜 💛", "teach": "O emoție nu o alungă pe cealaltă. Nu trebuie să alegem una singură.", "ask": "Hopi se bucură pentru sora ei, dar e și geloasă. Ce e adevărat?", "options": ["le simte pe amândouă", "trebuie să aleagă una", "se preface că se bucură"], "askPic": "@hopi"},
+    {"pic": "💬 ➕ 💬", "teach": "Când simți două lucruri deodată, le poți numi pe amândouă, legate cu „și” sau „dar”.", "ask": "Care propoziție numește două emoții?", "options": ["sunt trist și furios", "sunt foarte, foarte vesel", "sunt vesel și am opt ani"]},
+    {"pic": "🦋", "teach": "Fluturii din stomac pot veni și din teamă, și din nerăbdare.", "ask": "Mâine pleci în prima tabără și ai fluturi în stomac. Ce înseamnă?", "options": ["ai emoții amestecate", "nu ești curajos", "ai făcut ceva greșit"], "askPic": "🎒"},
+    {"pic": "💬 ❤️", "teach": "Emoțiile încurcate se limpezesc când le povestești unui om drag.", "ask": "Simți două lucruri deodată și nu te lămurești. Ce te ajută?", "options": ["să povestești cuiva", "să ascunzi una", "să te prefaci vesel"], "askPic": "💭"}
+   ],
+   "sort": {
+    "ask": "Unde auzi o singură emoție și unde auzi două?",
+    "groups": [{"name": "😄 O emoție", "items": ["sunt tare trist", "sunt tare bucuros", "ce furios sunt"]}, {"name": "🎭 Două emoții", "items": ["vesel, dar speriat", "trist, dar mândru", "furios și gelos"]}]
+   }
+  },
+  {
+   "id": "cearta",
+   "age": "7-8",
+   "subject": "viata",
+   "unit": "cu-ceilalti",
+   "title": "O ceartă rezolvată",
+   "icon": "🤝",
+   "scene": "padure",
+   "facts": [
+    {"pic": "✋ 😠", "teach": "Când suntem furioși, auzim greu ce spune celălalt. De aceea, întâi facem o pauză.", "ask": "Doi prieteni strigă deodată unul la altul. Ce ajută întâi?", "options": ["o pauză scurtă", "un strigăt mai tare", "să aleagă un vinovat"], "askPic": "💬 💥 💬"},
+    {"pic": "👂 💬", "teach": "Fiecare povestește pe rând, iar celălalt ascultă până la capăt.", "ask": "Mia își amintește cearta altfel decât tine. Ce faci?", "options": ["o lași să termine", "o întrerupi și o corectezi", "pleci supărat"], "askPic": "@mia 💬"},
+    {"pic": "💬 💜", "teach": "Spunem ce ne-a supărat, nu cum e celălalt. Așa nu îl jignim.", "ask": "Care propoziție ajută la împăcare?", "options": ["m-a durut gluma ta", "mereu strici totul", "tu ai început"]},
+    {"pic": "💡 💡 💡", "teach": "Căutăm mai multe soluții împreună. Uneori cea mai trăsnită ne face să râdem!", "ask": "Doi copii vor aceeași tobă. Ce soluție îi ajută pe amândoi?", "options": ["cântă pe rând", "o ia cel mai mare", "o ia cine o apucă primul"], "askPic": "🥁"},
+    {"pic": "🤝", "teach": "O soluție e bună când amândoi spun da.", "ask": "Tu vrei puzzle, iar Hopi vrea fotbal. Care înțelegere e cinstită?", "options": ["un joc, apoi celălalt", "doar puzzle", "alege cine strigă tare"], "askPic": "🧩 ⚽"},
+    {"pic": "👩 👨", "teach": "Dacă cineva te lovește sau te jignește, nu e vina ta. Spui unui adult de încredere.", "ask": "Un copil te lovește în fiecare pauză. Ce faci?", "options": ["spui acasă și la școală", "îl lovești și tu", "aștepți să se plictisească"], "askPic": "🏫"}
+   ],
+   "order": {
+    "ask": "Cum se rezolvă o ceartă? Pune pașii în ordine, începând cu pauza.",
+    "items": ["✋ facem o pauză", "👂 ne ascultăm", "💡 căutăm soluții", "🤝 alegem una"]
+   }
+  },
+  {
+   "id": "gresesc",
+   "age": "7-8",
+   "subject": "viata",
+   "unit": "cu-ceilalti",
+   "title": "Greșesc și mai încerc",
+   "icon": "💪",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🧠 💡", "teach": "Când greșim, aflăm ce nu merge. Dacă mai încercăm, creierul învață.", "ask": "Lio a greșit o adunare. Ce îl ajută să învețe din ea?", "options": ["caută unde a greșit", "rupe foaia", "trece la altă adunare"], "askPic": "✏️"},
+    {"pic": "💬 ⏳", "teach": "Cuvântul „încă” e mic, dar puternic. „Nu știu încă” înseamnă că poți învăța.", "ask": "Nu îți iese fluieratul. Cum o spui, ca să nu renunți?", "options": ["nu știu încă să fluier", "n-o să știu niciodată", "fluieratul e o prostie"], "askPic": "🎵"},
+    {"pic": "💜 💭", "teach": "Vorbește cu tine așa cum ai vorbi cu un prieten bun.", "ask": "Ai căzut la patinaj. Ce îți spui?", "options": ["se întâmplă, mai încerc", "sunt tare împiedicat", "toți râd de mine"], "askPic": "⛸️"},
+    {"pic": "🔧 💡", "teach": "Dacă nu merge într-un fel, încercăm altfel.", "ask": "Turnul tău de cuburi cade mereu. Ce merită să încerci?", "options": ["să-i faci baza mai lată", "să-l faci mai înalt", "să-l faci mai repede"], "askPic": "🧱"},
+    {"pic": "⏳ 💡", "teach": "O pauză scurtă nu înseamnă că ai renunțat. După ea gândim mai limpede.", "ask": "Te-ai înfuriat pe un puzzle greu. Ce te ajută să îl termini?", "options": ["faci o pauză mică", "arunci piesele", "îl ascunzi sub pat"], "askPic": "🧩"},
+    {"pic": "🙏 💬", "teach": "Și oamenii mari cer ajutor când nu le iese ceva.", "ask": "Ai încercat de multe ori și problema tot nu iese. Ce faci?", "options": ["ceri o idee cuiva", "copiezi răspunsul", "spui că ai reușit"], "askPic": "✏️ 📖"}
+   ],
+   "sort": {
+    "ask": "Ce gând te ajută să mergi mai departe și ce gând te oprește?",
+    "groups": [{"name": "💪 Mă ajută", "items": ["nu știu încă", "încerc altfel", "pot cere ajutor"]}, {"name": "✋ Mă oprește", "items": ["n-are rost", "n-o să pot niciodată", "renunț din prima"]}]
+   }
+  },
+  {
+   "id": "prieten-nou",
+   "age": "7-8",
+   "subject": "viata",
+   "unit": "cu-ceilalti",
+   "title": "Un coleg nou",
+   "icon": "👋",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "👋 🙂", "teach": "O prietenie poate începe simplu: un zâmbet, un salut și numele tău.", "ask": "În clasă a venit un coleg nou. Cum începi?", "options": ["„Bună! Cum te cheamă?”", "„De ce ai venit aici?”", "„Banca asta e a mea!”"], "askPic": "🏫"},
+    {"pic": "⚽ 💬", "teach": "O invitație la joacă îl ajută pe cel nou să se simtă de-al vostru.", "ask": "Colega nouă stă singură în pauză. Ce faci?", "options": ["o chemi la joacă", "aștepți să vină ea", "arăți cu degetul spre ea"]},
+    {"pic": "💬 👂", "teach": "Când îl întrebi pe cineva ce îi place, îi arăți că îți pasă.", "ask": "Care întrebare începe o discuție prietenoasă?", "options": ["ce jocuri îți plac?", "de ce ești așa tăcut?", "ai jucării scumpe?"]},
+    {"pic": "🏫 🧭", "teach": "Într-o școală nouă, totul e necunoscut. Un mic ghid e de mare ajutor!", "ask": "Colegul nou nu găsește biblioteca. Cum îl ajuți?", "options": ["mergi cu el până acolo", "îi spui să caute singur", "îi spui că e ușor"], "askPic": "📚"},
+    {"pic": "✏️ 🖐️", "teach": "Prietenii se pot înțelege și fără multe cuvinte: prin gesturi, desene și joacă.", "ask": "Colegul nou încă învață limba română. Ce vă ajută?", "options": ["gesturi și desene", "să vorbești mai tare", "să nu îi vorbești"], "askPic": "🌍 💬"},
+    {"pic": "⏳ 💜", "teach": "Unii oameni se împrietenesc mai încet. Le lăsăm timp.", "ask": "Colega nouă nu vrea să se joace astăzi. Ce faci?", "options": ["o inviți și altă dată", "insiști până vrea", "nu îi mai vorbești"]}
+   ],
+   "order": {
+    "ask": "Cum poate începe o prietenie? Pune pașii în ordine, de la salut la joacă.",
+    "items": ["👋 salut și zâmbesc", "💬 îmi spun numele", "👂 aflu ce îi place", "⚽ ne jucăm împreună"]
+   }
+  }
+ ]
+}

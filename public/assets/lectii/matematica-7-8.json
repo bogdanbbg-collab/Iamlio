@@ -1,6 +1,111 @@
 {
  "lectii": [
   {
+   "id": "pana100",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "numere-mari",
+   "title": "Zeci și unități",
+   "icon": "🔢",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "47 = 40 + 7", "teach": "Patruzeci și șapte are patru zeci și șapte unități.", "ask": "Ce număr are șase zeci și două unități?", "options": ["62", "26", "8"]},
+    {"pic": "53 și 35", "teach": "Contează locul cifrei: în cincizeci și trei, cifra cinci arată zecile, iar trei arată unitățile.", "ask": "Câte zeci are numărul optzeci și patru?", "options": ["8", "4", "12"], "askPic": "84"},
+    {"pic": "70", "teach": "Zeroul de la urmă îți spune că nu sunt unități: șaptezeci are exact șapte zeci.", "ask": "Ce număr are nouă zeci și nicio unitate?", "options": ["90", "9", "99"]},
+    {"pic": "61 > 59", "teach": "Întâi compari zecile. Șaizeci și unu e mai mare decât cincizeci și nouă: șase zeci bat cinci zeci!", "ask": "Care număr este cel mai mare?", "options": ["71", "69", "17"]},
+    {"pic": "38, 39, 40", "teach": "După treizeci și nouă se umple încă o zece și ajungi la patruzeci.", "ask": "Ce număr vine imediat după șaptezeci și nouă?", "options": ["80", "70", "89"], "askPic": "79, …"},
+    {"pic": "10 × 10 = 100", "teach": "Zece zeci fac o sută. Este primul număr scris cu trei cifre!", "ask": "În nouă cutii sunt câte zece creioane. Câte creioane lipsesc până la o sută?", "options": ["10", "1", "90"]}
+   ],
+   "order": {
+    "ask": "Pune numerele în ordine crescătoare, de la cel mai mic la cel mai mare.",
+    "items": ["35", "53", "58", "85"]
+   }
+  },
+  {
+   "id": "par-impar",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "numere-mari",
+   "title": "Par și impar",
+   "icon": "🐧",
+   "scene": "lac",
+   "facts": [
+    {"pic": "🐧🐧 | 🐧🐧 | 🐧🐧", "teach": "Șase este par: îl împarți în perechi și nu rămâne nimeni singur.", "ask": "Care număr se împarte în perechi, fără să rămână unul?", "options": ["8", "7", "9"]},
+    {"pic": "🐧🐧 | 🐧🐧 | 🐧", "teach": "Cinci este impar: facem două perechi și un pinguin rămâne singur.", "ask": "Nouă dansatori se prind doi câte doi. Câți rămân fără pereche?", "options": ["1", "0", "2"]},
+    {"pic": "0, 2, 4, 6, 8", "teach": "Te uiți doar la ultima cifră. Dacă e zero, doi, patru, șase sau opt, numărul este par.", "ask": "Care număr este par?", "options": ["34", "43", "27"]},
+    {"pic": "1, 3, 5, 7, 9", "teach": "Dacă ultima cifră e unu, trei, cinci, șapte sau nouă, numărul este impar.", "ask": "Care număr este impar?", "options": ["61", "16", "60"]},
+    {"pic": "4, 5, 6, 7", "teach": "Când numeri, vin pe rând: unul par, unul impar, unul par, unul impar.", "ask": "Doisprezece este par. Cum este numărul care vine imediat după el?", "options": ["impar", "par"]},
+    {"pic": "3 + 5 = 8", "teach": "Aduni două numere impare și iese unul par. Cei doi rămași singuri fac și ei o pereche!", "ask": "Care rezultat este un număr par?", "options": ["7 + 9", "7 + 4", "6 + 5"]}
+   ],
+   "sort": {
+    "ask": "Care numere sunt pare și care sunt impare?",
+    "groups": [{"name": "🐧🐧 Pare", "items": ["14", "28", "50"]}, {"name": "🐧 Impare", "items": ["15", "37", "81"]}]
+   }
+  },
+  {
+   "id": "adun-100",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "numere-mari",
+   "title": "Adun până la 100",
+   "icon": "🧱",
+   "scene": "apus",
+   "facts": [
+    {"pic": "30 + 20 = 50", "teach": "Zecile se adună ca niște mere: trei zeci și două zeci fac cinci zeci.", "ask": "Cât fac patruzeci plus treizeci?", "options": ["70", "60", "43"], "askPic": "40 + 30"},
+    {"pic": "42 + 5 = 47", "teach": "Unitățile se adună cu unitățile. La patruzeci și doi plus cinci, zecile rămân pe loc.", "ask": "Cât fac șaizeci și trei plus patru?", "options": ["67", "64", "97"], "askPic": "63 + 4"},
+    {"pic": "34 + 25 = 59", "teach": "Aduni zecile cu zecile și unitățile cu unitățile: cinci zeci și nouă unități.", "ask": "Cât fac cincizeci și doi plus treizeci și șase?", "options": ["88", "78", "98"], "askPic": "52 + 36"},
+    {"pic": "38 + 2 = 40", "teach": "Când unitățile fac zece, se naște încă o zece: treizeci și opt plus doi fac patruzeci.", "ask": "Cât fac cincizeci și șase plus patru?", "options": ["60", "50", "96"], "askPic": "56 + 4"},
+    {"pic": "38 + 25 = 63", "teach": "Opt plus cinci fac treisprezece. Scrii trei la unități, iar zecea trece la zeci: șaizeci și trei.", "ask": "Cât fac patruzeci și șapte plus douăzeci și șase?", "options": ["73", "63", "83"], "askPic": "47 + 26"},
+    {"pic": "24 + 9 = 24 + 10 − 1", "teach": "Un truc: în loc de nouă, adaugi zece și iei unu înapoi. E mult mai rapid!", "ask": "Cât fac treizeci și cinci plus nouă?", "options": ["44", "45", "34"], "askPic": "35 + 9"}
+   ],
+   "order": {
+    "ask": "În ce ordine vin, de la suma cea mai mică la cea mai mare?",
+    "items": ["20 + 15", "28 + 12", "25 + 25", "45 + 16"]
+   }
+  },
+  {
+   "id": "scad-100",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "numere-mari",
+   "title": "Scad până la 100",
+   "icon": "🪂",
+   "scene": "padure",
+   "facts": [
+    {"pic": "80 − 30 = 50", "teach": "Din opt zeci iei trei zeci și rămân cinci zeci, adică cincizeci.", "ask": "Cât fac șaptezeci minus cincizeci?", "options": ["20", "30", "65"], "askPic": "70 − 50"},
+    {"pic": "58 − 6 = 52", "teach": "Dacă ajung unitățile, zecile stau pe loc: cincizeci și opt minus șase fac cincizeci și doi.", "ask": "Cât fac șaptezeci și nouă minus cinci?", "options": ["74", "29", "73"], "askPic": "79 − 5"},
+    {"pic": "67 − 24 = 43", "teach": "Scazi unitățile din unități și zecile din zeci: rămân patru zeci și trei unități.", "ask": "Cât fac optzeci și cinci minus treizeci și doi?", "options": ["53", "43", "57"], "askPic": "85 − 32"},
+    {"pic": "40 − 3 = 37", "teach": "Nu ai unități din care să iei? Desfaci o zece: patruzeci minus trei fac treizeci și șapte.", "ask": "Cât fac șaizeci minus opt?", "options": ["52", "62", "58"], "askPic": "60 − 8"},
+    {"pic": "52 − 27 = 25", "teach": "Din doi nu poți lua șapte, așa că desfaci o zece. Doisprezece minus șapte fac cinci.", "ask": "Cât fac șaizeci și patru minus douăzeci și opt?", "options": ["36", "44", "46"], "askPic": "64 − 28"},
+    {"pic": "25 + 27 = 52", "teach": "Faci proba prin adunare: ce a rămas plus ce ai luat trebuie să dea numărul de la început.", "ask": "Ce adunare verifică această scădere?", "options": ["32 + 19", "51 + 19", "51 + 32"], "askPic": "51 − 19 = 32"}
+   ],
+   "sort": {
+    "ask": "Trebuie să desfaci o zece sau ajung unitățile?",
+    "groups": [{"name": "🧱 Desfac o zece", "items": ["42 − 5", "61 − 28", "30 − 4"]}, {"name": "🙂 Ajung unitățile", "items": ["48 − 5", "69 − 28", "37 − 4"]}]
+   }
+  },
+  {
+   "id": "pana1000",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "numere-mari",
+   "title": "Până la 1000",
+   "icon": "🏔️",
+   "scene": "iarna",
+   "facts": [
+    {"pic": "10 × 100 = 1000", "teach": "Zece sute fac o mie. O mie se scrie cu patru cifre!", "ask": "Cât lipsește de la nouă sute până la o mie?", "options": ["100", "10", "1"], "askPic": "900 + … = 1000"},
+    {"pic": "352 = 300 + 50 + 2", "teach": "Trei sute cincizeci și doi are trei sute, cinci zeci și două unități.", "ask": "Ce număr are patru sute, o zece și șase unități?", "options": ["416", "461", "146"]},
+    {"pic": "705", "teach": "La șapte sute cinci, zeroul din mijloc ține locul zecilor. Fără el, ar rămâne șaptezeci și cinci!", "ask": "Cum scriem opt sute trei?", "options": ["803", "830", "8003"]},
+    {"pic": "512 > 498", "teach": "Întâi compari sutele, apoi zecile, apoi unitățile. Cinci sute bat patru sute, orice ar urma!", "ask": "Care număr este cel mai mare?", "options": ["620", "599", "602"]},
+    {"pic": "399, 400", "teach": "După trei sute nouăzeci și nouă se umple încă o sută: patru sute.", "ask": "Ce număr stă chiar înainte de șapte sute?", "options": ["699", "690", "701"], "askPic": "…, 700"},
+    {"pic": "50, 100, 150", "teach": "Poți sări și din cincizeci în cincizeci: cincizeci, o sută, o sută cincizeci.", "ask": "Sărim din cincizeci în cincizeci. Ce urmează?", "options": ["400", "351", "450"], "askPic": "250, 300, 350, …"}
+   ],
+   "order": {
+    "ask": "Atenție la cifre! Pune numerele de la cel mai mic la cel mai mare.",
+    "items": ["208", "280", "802", "820"]
+   }
+  },
+  {
    "id": "inmultire",
    "age": "7-8",
    "subject": "matematica",
@@ -22,6 +127,195 @@
    }
   },
   {
+   "id": "tabla-2",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "tabla-inmultirii",
+   "title": "Tabla lui 2",
+   "icon": "🦆",
+   "scene": "lac",
+   "facts": [
+    {"pic": "🦆🦆 | 🦆🦆 | 🦆🦆 | 🦆🦆 | 🦆🦆", "teach": "Cinci perechi de rațe: doi, patru, șase, opt, zece. Cinci ori doi fac zece.", "ask": "Cât fac șase ori doi?", "options": ["12", "8", "14"], "askPic": "6 × 2"},
+    {"pic": "2 × 7 = 7 + 7", "teach": "De două ori mai mult înseamnă dublu: șapte și încă șapte fac paisprezece.", "ask": "Cât este dublul lui opt?", "options": ["16", "10", "18"]},
+    {"pic": "2, 4, 6, 8, 10", "teach": "Toate rezultatele din tabla lui doi sunt numere pare.", "ask": "Care număr nu poate fi în tabla lui doi?", "options": ["13", "14", "18"]},
+    {"pic": "5 × 2 = 10", "teach": "Folosește ce știi deja: cinci ori doi fac zece, deci șase ori doi fac cu doi mai mult.", "ask": "Zece ori doi fac douăzeci. Cât fac nouă ori doi?", "options": ["18", "19", "22"], "askPic": "9 × 2"},
+    {"pic": "🐦 | 🐦 | 🐦", "teach": "O pasăre are două picioare. Trei păsări au de trei ori câte două, adică șase.", "ask": "Câte picioare au zece găini?", "options": ["20", "12", "10"]},
+    {"pic": "… × 2 = 6", "teach": "Mergi și invers: șase pantofi înseamnă trei perechi, fiindcă trei ori doi fac șase.", "ask": "În dulap sunt paisprezece pantofi. Câte perechi sunt?", "options": ["7", "14", "12"], "askPic": "… × 2 = 14"}
+   ],
+   "sort": {
+    "ask": "Rezultatul este sub zece sau peste zece?",
+    "groups": [{"name": "🐁 Sub 10", "items": ["1 × 2", "3 × 2", "4 × 2"]}, {"name": "🐘 Peste 10", "items": ["6 × 2", "8 × 2", "9 × 2"]}]
+   }
+  },
+  {
+   "id": "tabla-5-10",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "tabla-inmultirii",
+   "title": "Tabla lui 5 și a lui 10",
+   "icon": "🖐️",
+   "scene": "apus",
+   "facts": [
+    {"pic": "🖐️ 🖐️ 🖐️ 🖐️", "teach": "Patru mâini au de patru ori câte cinci degete, adică douăzeci.", "ask": "Câte degete au șase mâini?", "options": ["30", "11", "25"]},
+    {"pic": "5, 10, 15, 20, 25", "teach": "Rezultatele din tabla lui cinci se termină mereu în cinci sau în zero.", "ask": "Care număr este în tabla lui cinci?", "options": ["15", "51", "12"]},
+    {"pic": "8 × 10 = 80", "teach": "Ori zece e ușor: opt ori zece înseamnă opt zeci, adică optzeci.", "ask": "Cât fac nouă ori zece?", "options": ["90", "19", "99"], "askPic": "9 × 10"},
+    {"pic": "8 × 5 = 40", "teach": "Cinci e jumătate din zece. Opt ori zece fac optzeci, deci opt ori cinci fac jumătate: patruzeci.", "ask": "Cât fac nouă ori cinci?", "options": ["45", "50", "14"], "askPic": "9 × 5"},
+    {"pic": "🕒", "teach": "Pe ceas, de la un număr la următorul, acul mare face cinci minute. Până la trei face cincisprezece.", "ask": "Acul mare a mers de la doisprezece la cinci. Câte minute au trecut?", "options": ["25", "5", "20"]},
+    {"pic": "10 × 5 = 5 × 10", "teach": "Zece ori cinci e la fel ca cinci ori zece: cincizeci.", "ask": "Șapte stele de mare au câte cinci brațe. Câte brațe sunt?", "options": ["35", "12", "30"], "askPic": "7 × 5"}
+   ],
+   "order": {
+    "ask": "Care rezultat e cel mai mic? Pune-le în ordine, până la cel mai mare.",
+    "items": ["1 × 5", "1 × 10", "5 × 5", "3 × 10"]
+   }
+  },
+  {
+   "id": "tabla-3-4",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "tabla-inmultirii",
+   "title": "Tabla lui 3 și a lui 4",
+   "icon": "🍀",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🐈 | 🐈", "teach": "O pisică are patru labe. Două pisici au opt labe: doi ori patru fac opt.", "ask": "Câte labe au cinci pisici?", "options": ["20", "9", "16"], "askPic": "🐈 | 🐈 | 🐈 | 🐈 | 🐈"},
+    {"pic": "3, 6, 9, 12, 15", "teach": "Tabla lui trei merge din trei în trei: trei, șase, nouă, doisprezece, cincisprezece.", "ask": "Cât fac șapte ori trei?", "options": ["21", "18", "24"], "askPic": "7 × 3"},
+    {"pic": "3 × 8 = 8 × 3", "teach": "Trei rânduri de câte opt sau opt rânduri de câte trei: tot douăzeci și patru.", "ask": "Care are același rezultat ca patru ori șapte?", "options": ["7 × 4", "7 + 4", "7 × 7"], "askPic": "4 × 7"},
+    {"pic": "4 × 6 = 12 + 12", "teach": "Ori patru înseamnă dublul dublului: șase, apoi doisprezece, apoi douăzeci și patru.", "ask": "Cât fac patru ori opt?", "options": ["32", "16", "36"], "askPic": "4 × 8"},
+    {"pic": "10 × 3 − 3 = 27", "teach": "De la zece ori trei iei un trei și ai aflat nouă ori trei: douăzeci și șapte.", "ask": "Zece ori patru fac patruzeci. Cât fac nouă ori patru?", "options": ["36", "39", "32"], "askPic": "9 × 4"},
+    {"pic": "🍀 | 🍀 | 🍀", "teach": "Trei trifoi cu câte patru foi au douăsprezece foi. Și mult noroc!", "ask": "La trei mese stau câte trei prieteni. Câți prieteni sunt?", "options": ["9", "6", "12"], "askPic": "3 × 3"}
+   ],
+   "sort": {
+    "ask": "Ce rezultate sunt în tabla lui trei și ce rezultate sunt în tabla lui patru?",
+    "groups": [{"name": "Tabla lui 3", "items": ["9", "15", "21"]}, {"name": "Tabla lui 4", "items": ["8", "16", "20"]}]
+   }
+  },
+  {
+   "id": "tabla-6-7",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "tabla-inmultirii",
+   "title": "Tabla lui 6 și a lui 7",
+   "icon": "🐜",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🐜 | 🐜", "teach": "O furnică are șase picioare. Două furnici au doisprezece: doi ori șase.", "ask": "Câte picioare au trei furnici?", "options": ["18", "9", "12"], "askPic": "🐜 | 🐜 | 🐜"},
+    {"pic": "6 × 7 = 35 + 7", "teach": "Cinci ori șapte fac treizeci și cinci. Mai pui un șapte și ai șase ori șapte: patruzeci și doi.", "ask": "Cinci ori șase fac treizeci. Cât fac șase ori șase?", "options": ["36", "31", "42"], "askPic": "6 × 6"},
+    {"pic": "📅 | 📅 | 📅", "teach": "O săptămână are șapte zile. Trei săptămâni au douăzeci și una de zile.", "ask": "Câte zile sunt în patru săptămâni?", "options": ["28", "11", "24"], "askPic": "4 × 7"},
+    {"pic": "7 × 7 = 49", "teach": "Șapte ori șapte fac patruzeci și nouă. Doar un pas până la cincizeci: așa îl ții minte!", "ask": "Șapte ori șapte fac patruzeci și nouă. Cât fac opt ori șapte?", "options": ["56", "57", "50"], "askPic": "8 × 7"},
+    {"pic": "9 × 6 = 60 − 6", "teach": "Nouă ori șase e cu un șase mai puțin decât zece ori șase: cincizeci și patru.", "ask": "Zece ori șapte fac șaptezeci. Cât fac nouă ori șapte?", "options": ["63", "69", "77"], "askPic": "9 × 7"},
+    {"pic": "8 × 6 = 40 + 8", "teach": "Desfaci șase în cinci și unu: opt ori cinci fac patruzeci, plus opt fac patruzeci și opt.", "ask": "Șapte ori cinci fac treizeci și cinci. Cât fac șapte ori șase?", "options": ["42", "36", "41"], "askPic": "7 × 6"}
+   ],
+   "order": {
+    "ask": "Urcă scara înmulțirilor, de la rezultatul cel mai mic la cel mai mare.",
+    "items": ["2 × 7", "4 × 6", "5 × 7", "10 × 7"]
+   }
+  },
+  {
+   "id": "tabla-8-9",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "impart",
+   "title": "Tabla lui 8 și a lui 9",
+   "icon": "🕷️",
+   "scene": "lac",
+   "facts": [
+    {"pic": "🕷️ | 🕷️", "teach": "Un păianjen are opt picioare. Doi păianjeni au șaisprezece. Ce de pantofi le-ar trebui!", "ask": "Câte picioare au trei păianjeni?", "options": ["24", "11", "32"], "askPic": "🕷️ | 🕷️ | 🕷️"},
+    {"pic": "9 × 4 = 40 − 4", "teach": "Pentru nouă pleci de la zece: zece ori patru fac patruzeci, iei patru și ai treizeci și șase.", "ask": "Zece ori opt fac optzeci. Cât fac nouă ori opt?", "options": ["72", "79", "88"], "askPic": "9 × 8"},
+    {"pic": "2 + 7 = 9", "teach": "Un secret din tabla lui nouă: cifrele rezultatului adunate fac nouă. La douăzeci și șapte, doi plus șapte!", "ask": "Care număr este în tabla lui nouă?", "options": ["54", "56", "44"]},
+    {"pic": "8 × 8 = 64", "teach": "Opt ori opt fac șaizeci și patru. Atâtea pătrățele are o tablă de șah!", "ask": "Un rând al tablei de șah are opt pătrățele. Câte au cinci rânduri?", "options": ["40", "13", "48"], "askPic": "5 × 8"},
+    {"pic": "4 × 8 = 32", "teach": "Ori opt înseamnă să dublezi de trei ori. Patru devine opt, apoi șaisprezece, apoi treizeci și doi.", "ask": "Cât fac șase ori opt?", "options": ["48", "24", "42"], "askPic": "6 × 8"},
+    {"pic": "9 × 9 = 90 − 9", "teach": "Nouă ori nouă fac optzeci și unu, adică nouăzeci fără nouă.", "ask": "Șapte cutii au câte nouă nasturi. Câți nasturi sunt?", "options": ["63", "16", "70"], "askPic": "7 × 9"}
+   ],
+   "order": {
+    "ask": "Socotește și pune înmulțirile în ordine, până la rezultatul cel mai mare.",
+    "items": ["2 × 8", "3 × 9", "7 × 8", "9 × 9"]
+   }
+  },
+  {
+   "id": "impartire",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "impart",
+   "title": "Împărțirea",
+   "icon": "🍪",
+   "scene": "apus",
+   "facts": [
+    {"pic": "🍪🍪🍪 | 🍪🍪🍪", "teach": "Șase biscuiți, împărțiți egal la doi prieteni: fiecare primește trei.", "ask": "Împarți egal douăsprezece cireșe la trei prieteni. Câte primește fiecare?", "options": ["4", "9", "3"], "askPic": "12 : 3"},
+    {"pic": "🥕🥕 | 🥕🥕 | 🥕🥕 | 🥕🥕", "teach": "Opt morcovi, puși câte doi, ajung în patru farfurii: opt împărțit la doi fac patru.", "ask": "Ai cincisprezece nuci și pui câte cinci în pungă. Câte pungi umpli?", "options": ["3", "5", "10"], "askPic": "15 : 5"},
+    {"pic": "4 × 5 = 20", "teach": "Proba se face prin înmulțire: douăzeci împărțit la cinci fac patru, fiindcă patru ori cinci fac douăzeci.", "ask": "Ce înmulțire verifică această împărțire?", "options": ["6 × 3", "18 × 3", "6 × 2"], "askPic": "18 : 3 = 6"},
+    {"pic": "7 : 1 = 7", "teach": "Orice număr împărțit la unu rămâne la fel. Un singur prieten ia tot!", "ask": "Cât fac nouă împărțit la unu?", "options": ["9", "1", "0"], "askPic": "9 : 1"},
+    {"pic": "🍐🍐🍐 | 🍐🍐🍐 | 🍐", "teach": "Nu iese mereu fix. Șapte pere la doi prieteni: câte trei fiecare, și rămâne una.", "ask": "Împarți egal zece abțibilduri la trei prieteni. Câte rămân?", "options": ["1", "3", "0"], "askPic": "10 : 3"},
+    {"pic": "14 : 2 = 7", "teach": "Când împarți, cauți înmulțirea potrivită: ce număr ori doi face paisprezece? Șapte!", "ask": "Cât fac douăzeci și patru împărțit la patru?", "options": ["6", "8", "5"], "askPic": "24 : 4"}
+   ],
+   "sort": {
+    "ask": "Le împarți la cinci. Iese fix sau rămâne ceva?",
+    "groups": [{"name": "🙂 Iese fix", "items": ["10", "25", "40"]}, {"name": "🍪 Rămâne ceva", "items": ["12", "31", "44"]}]
+   }
+  },
+  {
+   "id": "jumatate-sfert",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "impart",
+   "title": "Jumătate și sfert",
+   "icon": "🍕",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🍋🍋🍋 | 🍋🍋🍋", "teach": "Jumătate înseamnă una din două părți egale. Jumătate din șase este trei.", "ask": "Cât este jumătate din zece?", "options": ["5", "2", "20"]},
+    {"pic": "🍕", "teach": "Tai o pizza în patru felii la fel de mari. Fiecare felie este un sfert.", "ask": "Câte sferturi sunt într-un măr întreg?", "options": ["4", "2", "3"]},
+    {"pic": "🍓🍓 | 🍓🍓 | 🍓🍓 | 🍓🍓", "teach": "Un sfert înseamnă una din patru părți egale. Un sfert din opt este doi.", "ask": "Cât este un sfert din douăsprezece?", "options": ["3", "4", "6"]},
+    {"pic": "1/2 și 1/4", "teach": "Cu cât tai în mai multe bucăți, cu atât fiecare bucată e mai mică. Sfertul e mai mic decât jumătatea.", "ask": "Lio e tare flămând. Ce bucată de turtă alege?", "options": ["jumătatea", "sfertul"]},
+    {"pic": "1/4 + 1/4 = 1/2", "teach": "Două sferturi puse la un loc fac o jumătate. Patru sferturi fac un întreg.", "ask": "Ai mâncat trei sferturi de turtă. Cât a mai rămas?", "options": ["un sfert", "o jumătate", "nimic"]},
+    {"pic": "🍰", "teach": "Jumătățile sunt mereu la fel de mari. Altfel sunt doar bucăți, oricât ar insista ursul!", "ask": "Tai o turtă într-o bucată mare și una mică. Ce ai obținut?", "options": ["două bucăți", "două jumătăți", "două sferturi"]}
+   ],
+   "sort": {
+    "ask": "Cât s-a luat din grup: jumătate sau un sfert?",
+    "groups": [{"name": "🍐 Jumătate", "items": ["2 din 4", "3 din 6", "5 din 10"]}, {"name": "🍕 Un sfert", "items": ["1 din 4", "2 din 8", "5 din 20"]}]
+   }
+  },
+  {
+   "id": "simetrie",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "impart",
+   "title": "Jumătatea din oglindă",
+   "icon": "🦋",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🦋", "teach": "Fluturele are două jumătăți la fel, ca în oglindă. Spunem că este simetric.", "ask": "Care literă are două jumătăți la fel, ca în oglindă?", "options": ["A", "F", "G"]},
+    {"pic": "🍐🍌🪞🍌🍐", "teach": "În oglindă, ordinea se întoarce: ce stă chiar lângă oglindă se vede chiar lângă ea.", "ask": "Ce se vede în oglindă, chiar lângă margine?", "options": ["🍋 lămâie", "🍓 căpșună", "🍐 pară"], "askPic": "🍓🍋🪞 …"},
+    {"pic": "❤️", "teach": "Îndoi o foaie pe mijloc și marginile se potrivesc? Atunci desenul este simetric.", "ask": "Îndoi pe mijloc o inimă de hârtie. Cum sunt cele două părți?", "options": ["la fel", "diferite", "una mai mare"]},
+    {"pic": "🟦", "teach": "Un pătrat se poate îndoi în patru feluri, ca să se potrivească. Are patru linii de oglindă!", "ask": "Ce formă se potrivește oricum ai îndoi-o prin mijloc?", "options": ["cercul", "pătratul", "triunghiul"]},
+    {"pic": "🐸🐥🐰🪞🐰🐥🐸", "teach": "Ce stă cel mai departe de oglindă se vede și în ea cel mai departe.", "ask": "Ce culoare se vede cel mai departe în oglindă?", "options": ["🔴 roșu", "🟢 verde", "🟡 galben"], "askPic": "🔴🟡🟢🪞 …"},
+    {"pic": "🐌", "teach": "Melcul nu e simetric: într-o parte are capul, în cealaltă, căsuța.", "ask": "Care literă nu are două jumătăți ca în oglindă?", "options": ["R", "H", "O"]}
+   ],
+   "sort": {
+    "ask": "Care litere sunt simetrice, ca fluturele?",
+    "groups": [{"name": "🦋 Simetrice", "items": ["M", "T", "V"]}, {"name": "🐌 Nu sunt", "items": ["J", "P", "G"]}]
+   }
+  },
+  {
+   "id": "probleme-2",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "impart",
+   "title": "Probleme în doi pași",
+   "icon": "🐾",
+   "scene": "padure",
+   "facts": [
+    {"pic": "🧾", "teach": "Unele probleme au doi pași: întâi afli cât costă tot, apoi scazi din ce aveai.", "ask": "Ai zece lei. Cumperi două mere de câte trei lei. Câți lei rămân?", "options": ["4", "7", "6"]},
+    {"pic": "2 × 3 + 1 = 7", "teach": "Întâi afli câte sunt în cutii, apoi adaugi ce e pe lângă. Două cutii a câte trei și încă una: șapte.", "ask": "Sunt trei cutii cu câte cinci bile și încă două bile. Câte sunt?", "options": ["17", "15", "10"]},
+    {"pic": "🌷🌷🌷 | 🌷🌷🌷", "teach": "Ai două buchete a câte trei lalele și dăruiești una? Întâi afli câte erau, apoi scazi.", "ask": "Ai două pungi cu câte nouă nuci și mănânci trei. Ce afli întâi?", "options": ["câte nuci erau", "câte nuci rămân", "câte pungi rămân"]},
+    {"pic": "6 − 2 = 4", "teach": "Cu două mai puține decât șase înseamnă patru. Abia apoi le aduni pe toate!", "ask": "Ursul are opt borcane, Lio cu două mai puține. Câte au împreună?", "options": ["14", "10", "6"]},
+    {"pic": "20 − 5 + 2 = 17", "teach": "Unii pleacă, alții vin. Din douăzeci pleacă cinci, apoi vin doi: sunt șaptesprezece.", "ask": "În tren sunt treizeci de oameni. Coboară zece și urcă șase. Câți sunt acum?", "options": ["26", "14", "46"]},
+    {"pic": "4 + 6 = 10", "teach": "Câteodată aduni întâi și împarți apoi. Patru și șase fac zece, iar la doi vine câte cinci.", "ask": "Nouă nuci și încă trei se împart egal în două coșuri. Câte sunt în fiecare?", "options": ["6", "12", "8"]}
+   ],
+   "order": {
+    "ask": "Cum rezolvi o problemă? Pune pașii în ordine.",
+    "items": ["citesc", "aleg ce calculez", "calculez", "verific răspunsul"]
+   }
+  },
+  {
    "id": "timp",
    "age": "7-8",
    "subject": "matematica",
@@ -38,6 +332,90 @@
     {"pic": "📅 12", "teach": "Un an are douăsprezece luni. Prima este ianuarie, ultima este decembrie.", "ask": "Câte luni are un an?", "options": ["12", "10", "7"]}
    ],
    "order": {"ask": "Pune zilele în ordine, începând cu luni.", "items": ["luni", "marți", "miercuri", "joi", "vineri"]}
+  },
+  {
+   "id": "lunile",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "ceas-calendar",
+   "title": "Lunile anului",
+   "icon": "📅",
+   "scene": "iarna",
+   "facts": [
+    {"pic": "🌷", "teach": "Primăvara are trei luni: martie, aprilie și mai. Apoi vine vara, cu iunie, iulie și august.", "ask": "Care lună este de vară?", "options": ["iulie", "aprilie", "octombrie"]},
+    {"pic": "❄️", "teach": "Iarna începe în decembrie și trece în anul nou, cu ianuarie și februarie.", "ask": "Care este prima lună din anul nou?", "options": ["ianuarie", "decembrie", "martie"]},
+    {"pic": "31", "teach": "Șapte luni au treizeci și una de zile: ianuarie, martie, mai, iulie, august, octombrie și decembrie.", "ask": "Care luni vin una după alta și au amândouă treizeci și una de zile?", "options": ["iulie și august", "mai și iunie", "martie și aprilie"]},
+    {"pic": "28 / 29", "teach": "Februarie are douăzeci și opt de zile. În anii bisecți, cam o dată la patru ani, are una în plus.", "ask": "Câte zile are februarie într-un an bisect?", "options": ["29", "28", "30"]},
+    {"pic": "🍂", "teach": "Școala începe în septembrie, prima lună de toamnă. Urmează octombrie și noiembrie.", "ask": "Care lună nu este de toamnă?", "options": ["august", "octombrie", "noiembrie"]},
+    {"pic": "6 = iunie", "teach": "În dată, luna se scrie și cu un număr: unu este ianuarie, iar șase este iunie.", "ask": "Pe caiet scrie ziua și luna. Ce lună este?", "options": ["aprilie", "martie", "octombrie"], "askPic": "10.04"}
+   ],
+   "order": {
+    "ask": "Pune lunile în ordine, de la începutul anului spre sfârșit.",
+    "items": ["februarie", "aprilie", "iulie", "septembrie", "noiembrie"]
+   }
+  },
+  {
+   "id": "masor-cm",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "masuri",
+   "title": "Măsor cu rigla",
+   "icon": "✏️",
+   "scene": "apus",
+   "facts": [
+    {"pic": "0, 1, 2, 3, 4", "teach": "Când măsori cu rigla, capătul lucrului stă la zero, nu la unu.", "ask": "Un creion stă pe riglă de la zero până la opt. Cât măsoară?", "options": ["8 cm", "9 cm", "7 cm"]},
+    {"pic": "1 cm", "teach": "Un centimetru este cam cât lățimea degetului tău mic.", "ask": "Cât poate măsura un creion nou?", "options": ["18 cm", "1 cm", "180 cm"]},
+    {"pic": "7 − 2 = 5", "teach": "Rigla ruptă merge și ea! De la doi până la șapte sunt cinci centimetri: faci o scădere.", "ask": "O panglică stă pe riglă de la trei până la nouă. Cât măsoară?", "options": ["6 cm", "9 cm", "12 cm"], "askPic": "9 − 3"},
+    {"pic": "100 cm = 1 m", "teach": "O sută de centimetri fac un metru. Cu metrul măsori lucruri mari: camera, grădina.", "ask": "O bandă de un metru se taie exact la jumătate. Cât are o bucată?", "options": ["50 cm", "10 cm", "20 cm"]},
+    {"pic": "5 cm + 3 cm = 8 cm", "teach": "Centimetrii se adună și se scad ca orice numere: cinci centimetri și încă trei fac opt.", "ask": "Un melc merge șase centimetri, apoi se întoarce doi. Cât e de departe de start?", "options": ["4 cm", "8 cm", "6 cm"]},
+    {"pic": "🧵", "teach": "Ceva strâmb sau rotund se măsoară cu o sfoară. Apoi întinzi sfoara pe riglă.", "ask": "Cu ce afli cât are un copac de jur împrejur?", "options": ["cu o sfoară", "cu o riglă dreaptă", "cu un cântar"]}
+   ],
+   "order": {
+    "ask": "Pune lungimile în ordine, de la cea mai mică la cea mai mare.",
+    "items": ["5 cm", "50 cm", "1 m", "2 m"]
+   }
+  },
+  {
+   "id": "kilogram-litru",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "masuri",
+   "title": "Kilogram și litru",
+   "icon": "🥛",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🥛", "teach": "Laptele, apa și sucul curg. Pe ele le măsurăm în litri.", "ask": "Ce măsori în litri?", "options": ["🛁 apa din cadă", "🥔 cartofii", "🧀 brânza"]},
+    {"pic": "🥔", "teach": "Cartofii, făina și brânza se cântăresc în kilograme sau în grame.", "ask": "Vrei să cumperi mere. Cât ceri la piață?", "options": ["un kilogram", "un litru", "un metru"]},
+    {"pic": "1 kg = 1000 g", "teach": "Un kilogram are o mie de grame. Cu gramele cântărești lucruri ușoare.", "ask": "Cât poate cântări o ciocolată?", "options": ["100 de grame", "100 de kilograme", "100 de litri"]},
+    {"pic": "🐘", "teach": "Un elefant mare cântărește câteva mii de kilograme, cât câteva mașini la un loc!", "ask": "Cine cântărește cam patru kilograme?", "options": ["🐈 pisica", "🐄 vaca", "🐝 albina"]},
+    {"pic": "1 litru = 🥛🥛🥛🥛", "teach": "Dintr-un litru de lapte umpli patru pahare de câte un sfert de litru.", "ask": "Dintr-un litru ies patru pahare. Câte pahare ies din doi litri?", "options": ["8", "6", "4"]},
+    {"pic": "🪶 ⚖️ 🪨", "teach": "Un kilogram e un kilogram! Penele ocupă mai mult loc, dar cântăresc cât pietrele.", "ask": "Ce e mai greu: un kilogram de vată sau un kilogram de cuie?", "options": ["sunt la fel", "vata", "cuiele"]}
+   ],
+   "sort": {
+    "ask": "Le măsori în kilograme sau în litri?",
+    "groups": [{"name": "⚖️ Kilograme", "items": ["🥕 morcovi", "🍇 struguri", "🍞 pâine"]}, {"name": "🥛 Litri", "items": ["💧 apă", "🍵 ceai", "🥣 supă"]}]
+   }
+  },
+  {
+   "id": "corpuri-2",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "masuri",
+   "title": "Cub, cilindru, con",
+   "icon": "🥫",
+   "scene": "iarna",
+   "facts": [
+    {"pic": "🥫", "teach": "Conserva este un cilindru: are câte un cerc sus și jos, iar între ele e rotunjită.", "ask": "Ce seamănă cu un cilindru?", "options": ["🥁 toba", "🎲 zarul", "🏀 mingea"]},
+    {"pic": "🎉", "teach": "Cornetul cu confetti este un con: are un cerc la un capăt și un vârf la celălalt.", "ask": "Ce corp are un singur vârf?", "options": ["conul", "cubul", "cilindrul"]},
+    {"pic": "🎲", "teach": "Dacă desfaci un cub de carton, găsești șase pătrate la fel.", "ask": "Ai decupat șase pătrate la fel. Ce poți lipi din ele?", "options": ["un cub", "un con", "un cilindru"]},
+    {"pic": "🧻", "teach": "Tai un tub de carton de-a lungul și îl întinzi. Ce surpriză: e un dreptunghi!", "ask": "Desfac un corp și găsesc două cercuri și un dreptunghi. Ce era?", "options": ["un cilindru", "un con", "un cub"]},
+    {"pic": "🥫 🎉", "teach": "Culcat, cilindrul se rostogolește drept înainte. Conul se învârte în cerc, în jurul vârfului.", "ask": "Care corp se rostogolește, dar poate sta și în picioare pe oricare capăt?", "options": ["cilindrul", "sfera", "cubul"]},
+    {"pic": "🎲 🟦", "teach": "Un corp apăsat în nisip lasă urma feței lui. Cubul lasă un pătrat.", "ask": "Ce urmă lasă în nisip fundul unei conserve?", "options": ["un cerc", "un pătrat", "un triunghi"]}
+   ],
+   "sort": {
+    "ask": "Care corpuri au vreun cerc și care nu au niciunul?",
+    "groups": [{"name": "🔵 Au cercuri", "items": ["conul", "cilindrul"]}, {"name": "🟦 Nu au", "items": ["cubul", "cuboidul"]}]
+   }
   }
  ]
 }

@@ -38,6 +38,285 @@
     "ask": "Pune cuvintele în ordine, ca să spui: Am o carte roșie.",
     "items": ["I", "have", "a", "red", "book."]
    }
+  },
+  {
+   "id": "en-prezint",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "ma-prezint",
+   "title": "My name is…",
+   "tts": "Mă prezint în engleză",
+   "icon": "🎵",
+   "scene": "gradina",
+   "words": [
+    {"pic": "👋 💬", "en": "how are you", "ro": "Ce mai faci?"},
+    {"pic": "🙂", "en": "I am fine", "ro": "Sunt bine"},
+    {"pic": "7 🎂", "en": "I am seven", "ro": "Am șapte ani"},
+    {"pic": "🎒 😀", "en": "I am a pupil", "ro": "Sunt elev"},
+    {"pic": "🎵 😍", "en": "I like music", "ro": "Îmi place muzica"},
+    {"pic": "👋", "en": "see you soon", "ro": "Pe curând"}
+   ],
+   "order": {"ask": "Pune cuvintele în ordine, ca să spui: Sunt din România.", "items": ["I", "am", "from", "Romania."]}
+  },
+  {
+   "id": "en-intrebari",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "ma-prezint",
+   "title": "What? Where? Who?",
+   "tts": "Ce, unde, cine? Întrebări în engleză",
+   "icon": "💬",
+   "scene": "padure",
+   "words": [
+    {"pic": "🎁 ?", "en": "what", "ro": "ce"},
+    {"pic": "🗺️ ?", "en": "where", "ro": "unde"},
+    {"pic": "👧 ?", "en": "who", "ro": "cine"},
+    {"pic": "📅 ?", "en": "when", "ro": "când"},
+    {"pic": "💭 ?", "en": "why", "ro": "de ce"},
+    {"pic": "🧩 ?", "en": "how", "ro": "cum"}
+   ],
+   "order": {
+    "ask": "Pune cuvintele în ordine, ca să întrebi: Unde este pisica?",
+    "items": ["Where", "is", "the", "cat?"]
+   }
+  },
+  {
+   "id": "en-clasa",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "ma-prezint",
+   "title": "Open your book",
+   "tts": "Deschide cartea, în engleză",
+   "icon": "📖",
+   "scene": "apus",
+   "words": [
+    {"pic": "📖", "en": "open your book", "ro": "Deschide cartea"},
+    {"pic": "👂", "en": "listen", "ro": "Ascultă"},
+    {"pic": "👀", "en": "look", "ro": "Privește"},
+    {"pic": "✍️", "en": "write", "ro": "Scrie"},
+    {"pic": "✏️ ⭐", "en": "draw a star", "ro": "Desenează o stea"},
+    {"pic": "✋ ✋", "en": "hands up", "ro": "Mâinile sus"}
+   ],
+   "order": {
+    "ask": "Pune cuvintele în ordine, ca să spui: Deschide cartea, te rog.",
+    "items": ["Open", "your", "book,", "please."]
+   }
+  },
+  {
+   "id": "en-program",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "ziua-mea-en",
+   "title": "My day",
+   "tts": "Ziua mea, în engleză",
+   "icon": "⏰",
+   "scene": "apus",
+   "words": [
+    {"pic": "⏰", "en": "I get up", "ro": "Mă trezesc"},
+    {"pic": "👕 👟", "en": "I get dressed", "ro": "Mă îmbrac"},
+    {"pic": "🏫", "en": "I go to school", "ro": "Merg la școală"},
+    {"pic": "🥪", "en": "I have lunch", "ro": "Iau prânzul"},
+    {"pic": "🍲 🌙", "en": "I have dinner", "ro": "Iau cina"},
+    {"pic": "🛏️ 😴", "en": "I go to bed", "ro": "Merg la culcare"}
+   ],
+   "order": {
+    "ask": "Pune ziua în ordine, de când te trezești până te culci.",
+    "items": ["I get up", "I go to school", "I have lunch", "I have dinner", "I go to bed"]
+   }
+  },
+  {
+   "id": "en-numere-20",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "ziua-mea-en",
+   "title": "Up to twenty",
+   "tts": "Numerele până la douăzeci, în engleză",
+   "icon": "🔢",
+   "scene": "iarna",
+   "words": [
+    {"pic": "11", "en": "eleven", "ro": "unsprezece"},
+    {"pic": "12", "en": "twelve", "ro": "doisprezece"},
+    {"pic": "13", "en": "thirteen", "ro": "treisprezece"},
+    {"pic": "15", "en": "fifteen", "ro": "cincisprezece"},
+    {"pic": "18", "en": "eighteen", "ro": "optsprezece"},
+    {"pic": "20", "en": "twenty", "ro": "douăzeci"}
+   ],
+   "order": {
+    "ask": "Pune numerele în ordine, de la cel mai mic la cel mai mare.",
+    "items": ["eleven", "twelve", "thirteen", "fifteen", "eighteen", "twenty"]
+   }
+  },
+  {
+   "id": "en-am",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "vorbesc-en",
+   "title": "I have a dog",
+   "tts": "Am un câine, în engleză",
+   "icon": "🐶",
+   "scene": "pajiste",
+   "words": [
+    {"pic": "🐶", "en": "I have a dog", "ro": "Am un câine"},
+    {"pic": "👧", "en": "I have a sister", "ro": "Am o soră"},
+    {"pic": "🪁", "en": "I have a kite", "ro": "Am un zmeu"},
+    {"pic": "🎸", "en": "I have a guitar", "ro": "Am o chitară"},
+    {"pic": "⚽", "en": "I have a ball", "ro": "Am o minge"},
+    {"pic": "💡", "en": "I have an idea", "ro": "Am o idee"}
+   ],
+   "order": {"ask": "Pune cuvintele în ordine, ca să spui: Am două pisici.", "items": ["I", "have", "two", "cats."]}
+  },
+  {
+   "id": "en-pot",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "vorbesc-en",
+   "title": "I can swim",
+   "tts": "Știu să înot, în engleză",
+   "icon": "🌊",
+   "scene": "lac",
+   "words": [
+    {"pic": "🌊 😀", "en": "I can swim", "ro": "Știu să înot"},
+    {"pic": "🏃", "en": "I can run", "ro": "Știu să alerg"},
+    {"pic": "🎤", "en": "I can sing", "ro": "Știu să cânt"},
+    {"pic": "🎨", "en": "I can paint", "ro": "Știu să pictez"},
+    {"pic": "🍳", "en": "I can cook", "ro": "Știu să gătesc"},
+    {"pic": "⛸️", "en": "I can skate", "ro": "Știu să patinez"}
+   ],
+   "order": {
+    "ask": "Pune cuvintele în ordine, ca să spui: Știu să cânt la chitară.",
+    "items": ["I", "can", "play", "the", "guitar."]
+   }
+  },
+  {
+   "id": "en-adjective",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "vorbesc-en",
+   "title": "Long, short, tall",
+   "tts": "Lung, scurt, înalt, în engleză",
+   "icon": "🦒",
+   "scene": "padure",
+   "words": [
+    {"pic": "🐍", "en": "long", "ro": "lung"},
+    {"pic": "✏️", "en": "short", "ro": "scurt"},
+    {"pic": "🦒", "en": "tall", "ro": "înalt"},
+    {"pic": "🚀", "en": "fast", "ro": "rapid"},
+    {"pic": "🐌", "en": "slow", "ro": "lent"},
+    {"pic": "🐘", "en": "heavy", "ro": "greu"}
+   ],
+   "order": {
+    "ask": "Pune cuvintele în ordine, ca să spui: Girafa este foarte înaltă.",
+    "items": ["The", "giraffe", "is", "very", "tall."]
+   }
+  },
+  {
+   "id": "en-locuri",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "vorbesc-en",
+   "title": "In the town",
+   "tts": "În oraș, în engleză",
+   "icon": "🏙️",
+   "scene": "toamna",
+   "words": [
+    {"pic": "🏪", "en": "shop", "ro": "magazin"},
+    {"pic": "🌳🌳", "en": "park", "ro": "parc"},
+    {"pic": "🏥", "en": "hospital", "ro": "spital"},
+    {"pic": "🏤", "en": "post office", "ro": "poștă"},
+    {"pic": "🚏", "en": "bus stop", "ro": "stație de autobuz"},
+    {"pic": "🌉", "en": "bridge", "ro": "pod"}
+   ],
+   "order": {
+    "ask": "Pune cuvintele în ordine, ca să spui: Parcul este aproape de școală.",
+    "items": ["The", "park", "is", "near", "the", "school."]
+   }
+  },
+  {
+   "id": "en-citesc",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "citesc-en",
+   "title": "Cat, dog, sun",
+   "tts": "Citesc cuvinte scurte în engleză",
+   "icon": "🐱",
+   "scene": "gradina",
+   "words": [
+    {"pic": "🐱", "en": "cat", "ro": "pisică"},
+    {"pic": "🐶", "en": "dog", "ro": "câine"},
+    {"pic": "☀️", "en": "sun", "ro": "soare"},
+    {"pic": "🛏️", "en": "bed", "ro": "pat"},
+    {"pic": "📦", "en": "box", "ro": "cutie"},
+    {"pic": "🗺️", "en": "map", "ro": "hartă"}
+   ],
+   "sort": {
+    "ask": "Citește cuvântul și pune-l la locul lui: este un animal sau un lucru?",
+    "groups": [{"name": "🐾 Animale", "items": ["dog", "cat"]}, {"name": "📦 Lucruri", "items": ["map", "bed", "box"]}]
+   }
+  },
+  {
+   "id": "en-altfel",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "citesc-en",
+   "title": "Se scrie altfel decât se aude",
+   "icon": "🔑",
+   "scene": "iarna",
+   "words": [
+    {"pic": "🏫", "en": "school", "ro": "școală"},
+    {"pic": "🍎", "en": "apple", "ro": "măr"},
+    {"pic": "🏠", "en": "house", "ro": "casă"},
+    {"pic": "🔑", "en": "key", "ro": "cheie"},
+    {"pic": "🌙", "en": "night", "ro": "noapte"},
+    {"pic": "💡", "en": "light", "ro": "lumină"}
+   ],
+   "order": {
+    "ask": "Pune cuvintele în ordine, ca să spui: Cheia este în casă.",
+    "items": ["The", "key", "is", "in", "the", "house."]
+   }
+  },
+  {
+   "id": "en-cumparaturi",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "citesc-en",
+   "title": "At the shop",
+   "tts": "La magazin, în engleză",
+   "icon": "🧺",
+   "scene": "toamna",
+   "words": [
+    {"pic": "🏪 👋", "en": "excuse me", "ro": "Scuzați-mă"},
+    {"pic": "🧺 🙏", "en": "can I have", "ro": "Îmi puteți da"},
+    {"pic": "🍞", "en": "some bread", "ro": "niște pâine"},
+    {"pic": "🥛", "en": "some milk", "ro": "niște lapte"},
+    {"pic": "🍞 🤝", "en": "here you are", "ro": "Poftim"},
+    {"pic": "🙂 🍞", "en": "of course", "ro": "Sigur că da"}
+   ],
+   "order": {
+    "ask": "Pune cuvintele în ordine, ca să ceri politicos niște pâine.",
+    "items": ["Can", "I", "have", "some", "bread,", "please?"]
+   }
+  },
+  {
+   "id": "en-poveste",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "citesc-en",
+   "title": "A little story",
+   "tts": "O mică poveste în engleză",
+   "icon": "🐣",
+   "scene": "pajiste",
+   "words": [
+    {"pic": "🥚", "en": "this is an egg", "ro": "Acesta este un ou"},
+    {"pic": "🥚 💥", "en": "the egg cracks", "ro": "Oul crapă"},
+    {"pic": "🐣", "en": "hello little chick", "ro": "Bună, puișorule"},
+    {"pic": "🐥 💭 🌽", "en": "it is hungry", "ro": "Îi este foame"},
+    {"pic": "🐥 🌽", "en": "it eats corn", "ro": "Mănâncă porumb"},
+    {"pic": "🐥 😴", "en": "good night little chick", "ro": "Noapte bună, puișorule"}
+   ],
+   "order": {
+    "ask": "Pune povestea puiului în ordine, de la început până la sfârșit.",
+    "items": ["this is an egg", "the egg cracks", "hello little chick", "it eats corn", "good night little chick"]
+   }
   }
  ]
 }

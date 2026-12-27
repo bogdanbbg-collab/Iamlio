@@ -451,7 +451,7 @@ def write_llms(site, entries, by_id, base, categories=()):
     lines += ["", "## Despre site", "",
               f"- [Biblioteca de povești]({base}/povesti/): toate poveștile, cu filtre după categorie și durată",
               f"- [Jocurile lui Lio]({base}/jocuri/): jocuri educative explicate cu voce, pentru 3–4, 5–6 și 7–8 ani",
-              f"- [Învață cu Lio]({base}/invata/): lecții interactive de română, matematică, engleză, geografie și biologie, pe vârste",
+              f"- [Învață cu Lio]({base}/invata/): lecții interactive de română, matematică, engleză, geografie, natură și viața de zi cu zi, pe vârste",
               *[f"- [{title}]({base}/metoda/{name}/): {about}" for name, (title, about) in METHOD_PAGES.items()],
               f"- [Despre Iamlio]({base}/despre.html): cum sunt făcute poveștile (reguli de calitate și siguranță)",
               f"- [Confidențialitate]({base}/confidentialitate.html): ce date se folosesc (doar totaluri, fără "

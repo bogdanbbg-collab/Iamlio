@@ -22,6 +22,22 @@
    }
   },
   {
+   "id": "fata-mea",
+   "age": "3-4",
+   "subject": "biologie",
+   "unit": "corpul-meu",
+   "title": "Fața mea",
+   "icon": "🙂",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "👄", "teach": "Cu gura vorbim, râdem și dăm pupici.", "ask": "Cu ce îi dăm mamei un pupic?", "options": ["👄 gură", "👂 ureche", "👃 nas"]},
+    {"pic": "👃", "teach": "Nasul stă chiar în mijlocul feței.", "ask": "Pune degetul în mijlocul feței. Ce ai găsit?", "options": ["👃 nas", "👂 ureche", "👄 gură"]},
+    {"pic": "👂", "teach": "Avem câte o ureche de fiecare parte a capului.", "ask": "Pe ce punem căștile, ca să ascultăm muzică?", "askPic": "🎧", "options": ["👂 urechi", "👃 nas", "👄 gură"]},
+    {"pic": "👀", "teach": "Ochii clipesc des. Așa rămân curați și umezi.", "ask": "Ce închidem când ne culcăm?", "askPic": "🛏️", "options": ["👀 ochi", "👂 urechi", "👃 nas"]}
+   ],
+   "order": {"ask": "Lio desenează o față, de sus în jos. Ce pune întâi?", "items": ["👀 ochi", "👃 nas", "👄 gură"]}
+  },
+  {
    "id": "ferma",
    "age": "3-4",
    "subject": "biologie",
@@ -40,6 +56,177 @@
    "sort": {
     "ask": "Cine trăiește în apă și cine trăiește pe uscat?",
     "groups": [{"name": "🌊 În apă", "items": ["🐟 pește", "🐳 balenă", "🐙 caracatiță"]}, {"name": "🌳 Pe uscat", "items": ["🐴 cal", "🐘 elefant", "🐰 iepure"]}]
+   }
+  },
+  {
+   "id": "padure-animale",
+   "age": "3-4",
+   "subject": "biologie",
+   "unit": "animalele",
+   "title": "Animalele pădurii",
+   "icon": "🦊",
+   "scene": "padure",
+   "facts": [
+    {"pic": "🦊", "teach": "Vulpea are blană roșcată și o coadă stufoasă.", "ask": "Cine are blana portocalie ca morcovul?", "options": ["🦊 vulpea", "🐻 ursul", "🐺 lupul"]},
+    {"pic": "🦔", "teach": "Ariciul are țepi. Când se sperie, se face ghem.", "ask": "Cine arată ca o pernuță cu ace?", "options": ["🦔 ariciul", "🐰 iepurele", "🦊 vulpea"]},
+    {"pic": "🐿️", "teach": "Veverița se cațără repede și sare din creangă în creangă.", "ask": "Cine ajunge cel mai repede sus, în copac?", "askPic": "🌳", "options": ["🐿️ veverița", "🦔 ariciul", "🦌 cerbul"]},
+    {"pic": "🐻", "teach": "Ursul este mare și puternic. Îi place mierea!", "ask": "Cine ar vrea să guste din borcanul cu miere?", "askPic": "🍯", "options": ["🐻 ursul", "🦌 cerbul", "🐰 iepurele"]}
+   ],
+   "sort": {
+    "ask": "Cine trăiește în pădure și cine trăiește la fermă?",
+    "groups": [{"name": "🌲 În pădure", "items": ["🐺 lup", "🦌 cerb", "🦉 bufniță"]}, {"name": "🏡 La fermă", "items": ["🐐 capră", "🐓 cocoș", "🦃 curcan"]}]
+   }
+  },
+  {
+   "id": "pui",
+   "age": "3-4",
+   "subject": "biologie",
+   "unit": "animalele",
+   "title": "Mama și puiul",
+   "icon": "🐣",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🥚 🐣", "teach": "Puiul de găină iese dintr-un ou. Piu-piu!", "ask": "Pe cine strigă puiul galben?", "askPic": "🐣", "options": ["🐔 găina", "🐱 pisica", "🐶 cățelușa"]},
+    {"pic": "🐑", "teach": "Puiul oii se numește miel. E mic și creț.", "ask": "Cine este mama mielului?", "options": ["🐑 oaia", "🐔 găina", "🐱 pisica"]},
+    {"pic": "🦆", "teach": "Puii de rață se numesc boboci. Merg în șir după mama lor.", "ask": "După cine merg bobocii spre lac?", "options": ["🦆 rața", "🐶 cățelușa", "🐑 oaia"]},
+    {"pic": "🐮", "teach": "Vițelul crește întâi în burtica mamei lui, vaca.", "ask": "Cine îi dă lapte vițelului?", "askPic": "🥛", "options": ["🐮 vaca", "🦆 rața", "🐔 găina"]}
+   ],
+   "sort": {
+    "ask": "Unii pui ies din ou, alții cresc în burtica mamei. Ajută-i!",
+    "groups": [{"name": "🥚 Din ou", "items": ["🐤 puișor", "🐧 pinguin", "🐢 țestoasă"]}, {"name": "🤗 Din burtică", "items": ["🐱 pisoi", "🐶 cățel", "🐰 iepuraș"]}]
+   }
+  },
+  {
+   "id": "casele-animalelor",
+   "age": "3-4",
+   "subject": "biologie",
+   "unit": "animalele",
+   "title": "Unde dorm animalele?",
+   "icon": "🪺",
+   "scene": "padure",
+   "facts": [
+    {"pic": "🐦 🪹", "teach": "Pasărea își face cuib din crenguțe.", "ask": "Cine a făcut cuibul acesta?", "askPic": "🪺", "options": ["🐦 pasărea", "🐸 broasca", "🐮 vaca"]},
+    {"pic": "🐝", "teach": "Albinele stau multe la un loc, în stup.", "ask": "Bâz! Cine locuiește în stup?", "options": ["🐝 albinele", "🐌 melcul", "🐦 pasărea"]},
+    {"pic": "🦊", "teach": "Puii de vulpe dorm sub pământ, în vizuină.", "ask": "Cine iese dintr-o vizuină de sub pământ?", "options": ["🦊 vulpea", "🐦 pasărea", "🐝 albina"]},
+    {"pic": "🐌", "teach": "Melcul își poartă casa în spate.", "ask": "Cine pleacă la plimbare cu tot cu casă?", "options": ["🐌 melcul", "🦊 vulpea", "🐸 broasca"]}
+   ],
+   "sort": {
+    "ask": "Cine doarme sus, în copac, și cine doarme la fermă?",
+    "groups": [{"name": "🌳 În copac", "items": ["🐿️ veveriță", "🐒 maimuță", "🐨 koala"]}, {"name": "🏡 La fermă", "items": ["🐴 cal", "🐮 vacă", "🐷 porc"]}]
+   }
+  },
+  {
+   "id": "animale-apa",
+   "age": "3-4",
+   "subject": "biologie",
+   "unit": "animalele",
+   "title": "Cine trăiește în apă?",
+   "icon": "🐬",
+   "scene": "lac",
+   "facts": [
+    {"pic": "🐬", "teach": "Delfinul trăiește în mare și e tare jucăuș.", "ask": "Cine sare din apă și se joacă în valuri?", "askPic": "🌊", "options": ["🐬 delfinul", "🐱 pisica", "🐔 găina"]},
+    {"pic": "🦀", "teach": "Crabul are clești și merge într-o parte.", "ask": "Cine ne poate ciupi de deget, la mare?", "options": ["🦀 crabul", "🐬 delfinul", "🐸 broasca"]},
+    {"pic": "🐸", "teach": "Broasca înoată bine, dar sare și pe mal, prin iarbă.", "ask": "Oac, oac! Cine cântă la baltă?", "options": ["🐸 broasca", "🐠 peștișorul", "🐬 delfinul"]},
+    {"pic": "🪼", "teach": "Meduza este moale și plutește ca o umbrelă.", "ask": "Cine arată ca o umbrelă în mare?", "askPic": "☂️", "options": ["🪼 meduza", "🦀 crabul", "🐠 peștișorul"]}
+   ],
+   "sort": {
+    "ask": "Lio face valuri! Cine stă în apă și cine stă pe uscat?",
+    "groups": [{"name": "🌊 În apă", "items": ["🦈 rechin", "🐠 peștișor", "🦐 crevete"]}, {"name": "🌳 Pe uscat", "items": ["🦒 girafă", "🐱 pisică", "🐭 șoarece"]}]
+   }
+  },
+  {
+   "id": "fructe-legume",
+   "age": "3-4",
+   "subject": "biologie",
+   "unit": "plante-gustari",
+   "title": "Fructe și legume",
+   "icon": "🍌",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🍌", "teach": "Banana este un fruct dulce. O curățăm de coajă.", "ask": "Care este un fruct?", "options": ["🍌 banana", "🥔 cartoful", "🥕 morcovul"]},
+    {"pic": "🥕", "teach": "Morcovul este o legumă și crește în pământ.", "ask": "Ce legumă scoatem din pământ?", "options": ["🥕 morcovul", "🥦 broccoli", "🥬 salata"]},
+    {"pic": "🥦", "teach": "Broccoli este o legumă. Seamănă cu un copăcel!", "ask": "Ce legumă ar putea fi pom într-o casă de păpuși?", "askPic": "🌳", "options": ["🥦 broccoli", "🥕 morcovul", "🧅 ceapa"]},
+    {"pic": "🍇", "teach": "Strugurele are multe boabe la un loc.", "ask": "Ce fruct mâncăm boabă cu boabă?", "options": ["🍇 strugurele", "🍌 banana", "🍎 mărul"]}
+   ],
+   "sort": {
+    "ask": "Lio s-a întors de la piață. Pune fructele și legumele la loc!",
+    "groups": [{"name": "🍎 Fructe", "items": ["🍊 portocală", "🍒 cireșe", "🍐 pară"]}, {"name": "🥕 Legume", "items": ["🥬 salată", "🧅 ceapă", "🥔 cartof"]}]
+   }
+  },
+  {
+   "id": "samanta",
+   "age": "3-4",
+   "subject": "biologie",
+   "unit": "plante-gustari",
+   "title": "O sămânță mică",
+   "icon": "🌱",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🫘", "teach": "Sămânța este mică. Înăuntru doarme o plantă.", "ask": "Ce punem în pământ ca să crească o plantă?", "options": ["🫘 semințe", "🧸 ursuleț", "🥄 linguriță"]},
+    {"pic": "💧", "teach": "Sămânței îi e sete. Îi dăm apă.", "ask": "Cu ce udăm sămânța?", "options": ["💧 apă", "🥛 lapte", "🍯 miere"]},
+    {"pic": "☀️", "teach": "Soarele încălzește pământul, iar sămânța se trezește.", "ask": "Cine îi ține de cald seminței?", "options": ["☀️ soarele", "⛄ omul de zăpadă", "🌙 luna"]},
+    {"pic": "🌱", "teach": "Întâi iese o plăntuță verde. Floarea vine mai târziu.", "ask": "Ce iese întâi din pământ?", "options": ["🌱 plăntuța", "🌼 floarea", "🍎 mărul"]}
+   ],
+   "order": {
+    "ask": "Cum crește floarea? Începe cu ce punem în pământ!",
+    "items": ["🫘 semințe", "🌱 plăntuță", "🌼 floare"]
+   }
+  },
+  {
+   "id": "copacul",
+   "age": "3-4",
+   "subject": "biologie",
+   "unit": "plante-gustari",
+   "title": "Copacul",
+   "icon": "🌳",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "@radacina", "teach": "Rădăcina stă în pământ și ține copacul bine.", "ask": "Ce ține copacul să nu cadă când bate vântul?", "askPic": "🌳 🌬️", "options": ["@radacina rădăcina", "🍃 frunza", "🍒 cireașa"]},
+    {"pic": "🪵", "teach": "Trunchiul este tare. E făcut din lemn.", "ask": "Din ce parte a copacului facem scânduri?", "options": ["🪵 trunchiul", "🍃 frunza", "🌸 floarea"]},
+    {"pic": "🍃", "teach": "Frunzele sunt multe și ne țin umbră vara.", "ask": "Ce cade toamna din copac și foșnește?", "options": ["🍂 frunzele", "🪵 trunchiul", "@radacina rădăcina"]},
+    {"pic": "🌳 🐦", "teach": "Crengile sunt brațele copacului. Păsările stau pe ele.", "ask": "Cine se odihnește pe o creangă?", "options": ["🐦 pasărea", "🐟 peștele", "🐴 calul"]}
+   ],
+   "order": {
+    "ask": "Pornim de sub pământ și urcăm în copac. Ce întâlnim întâi?",
+    "items": ["@radacina rădăcină", "🪵 trunchi", "🍃 frunze"]
+   }
+  },
+  {
+   "id": "gusturi",
+   "age": "3-4",
+   "subject": "biologie",
+   "unit": "plante-gustari",
+   "title": "Dulce, acru, sărat, amar",
+   "icon": "🍋",
+   "scene": "apus",
+   "facts": [
+    {"pic": "🍯", "teach": "Mierea este dulce și lipicioasă.", "ask": "Ce este dulce?", "options": ["🍯 mierea", "🍋 lămâia", "🥨 covrigul cu sare"]},
+    {"pic": "🍋", "teach": "Lămâia este acră. Ne strâmbăm când o gustăm!", "ask": "Ce ne face să ne strâmbăm, că e așa de acru?", "options": ["🍋 lămâia", "🍌 banana", "🍯 mierea"]},
+    {"pic": "🥨", "teach": "Punctele albe de pe covrig sunt boabe de sare.", "ask": "Ce este sărat?", "options": ["🥨 covrigul cu sare", "🍯 mierea", "🍌 banana"]},
+    {"pic": "☕", "teach": "Cafeaua fără zahăr este amară. O beau doar cei mari.", "ask": "Ce este amar?", "options": ["☕ cafeaua", "🍌 banana", "🍯 mierea"]}
+   ],
+   "sort": {
+    "ask": "Ce este dulce și ce este sărat?",
+    "groups": [{"name": "🍯 Dulce", "items": ["🍰 tort", "🍉 pepene", "🍦 înghețată"]}, {"name": "🥨 Sărat", "items": ["🍟 cartofi prăjiți", "🥓 șuncă", "🍕 pizza"]}]
+   }
+  },
+  {
+   "id": "culorile-farfuriei",
+   "age": "3-4",
+   "subject": "biologie",
+   "unit": "plante-gustari",
+   "title": "Farfuria colorată",
+   "icon": "🍓",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🍓", "teach": "Căpșuna este roșie și zemoasă.", "ask": "Ce punem în farfurie, ca să avem și roșu?", "askPic": "🔴", "options": ["🍓 căpșuna", "🥒 castravetele", "🌽 porumbul"]},
+    {"pic": "🥒", "teach": "Castravetele este verde. Cranț, ce bine sună!", "ask": "Farfuria vrea ceva verde. Ce îi dăm?", "askPic": "🟢", "options": ["🥒 castravetele", "🌽 porumbul", "🍓 căpșuna"]},
+    {"pic": "🌽", "teach": "Porumbul fiert este galben ca soarele.", "ask": "Farfuriei îi lipsește ceva galben. Ce punem?", "askPic": "🟡", "options": ["🌽 porumbul", "🫐 afinele", "🥒 castravetele"]},
+    {"pic": "🫐", "teach": "Afinele sunt albastre și mici ca niște mărgele.", "ask": "Ce fruct mic ne face limba albastră?", "askPic": "🔵", "options": ["🫐 afinele", "🌽 porumbul", "🍓 căpșuna"]}
+   ],
+   "sort": {
+    "ask": "Ce este roșu și ce este verde?",
+    "groups": [{"name": "🔴 Roșu", "items": ["🍅 roșie", "🍒 cireșe", "🍎 măr"]}, {"name": "🟢 Verde", "items": ["🫑 ardei", "🫛 mazăre", "🥦 broccoli"]}]
    }
   }
  ]

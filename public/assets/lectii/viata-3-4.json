@@ -1,0 +1,156 @@
+{
+ "lectii": [
+  {
+   "id": "vesel-trist",
+   "age": "3-4",
+   "subject": "viata",
+   "unit": "ce-simt",
+   "title": "Vesel sau trist?",
+   "icon": "😄",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "😄", "teach": "Când ne bucurăm, zâmbim și ne strălucesc ochii.", "ask": "Lio și-a găsit mingea pierdută. Cum se simte?", "options": ["😄 vesel", "😢 trist", "😴 somnoros"], "askPic": "🦁 ⚽"},
+    {"pic": "😢", "teach": "Când suntem triști, uneori curg lacrimi. E în regulă să plângem.", "ask": "Lui Lio i-a zburat balonul departe. Cum se simte?", "options": ["😢 trist", "😄 vesel", "😋 pofticios"], "askPic": "🎈"},
+    {"pic": "😢 🤗", "teach": "Când cineva e trist, putem sta lângă el.", "ask": "Mia plânge. Ce poate face Lio?", "options": ["🤗 stă cu ea", "😄 râde de ea", "🏃 pleacă"], "askPic": "@mia"},
+    {"pic": "😢 ➡️ 😄", "teach": "Tristețea trece încet, ca un nor. Apoi vine iar bucuria.", "ask": "Lio a plâns, dar acum râde. Ce simte acum?", "options": ["😄 bucurie", "😢 tristețe", "😠 furie"], "askPic": "🦁"}
+   ],
+   "order": {
+    "ask": "Ce s-a întâmplat cu Lio? Începe cu balonul care zboară.",
+    "items": ["🎈 zboară balonul", "😢 Lio e trist", "🤗 primește alint", "😄 Lio râde iar"]
+   }
+  },
+  {
+   "id": "mi-e-frica",
+   "age": "3-4",
+   "subject": "viata",
+   "unit": "ce-simt",
+   "title": "Mi-e frică",
+   "icon": "🌩️",
+   "scene": "apus",
+   "facts": [
+    {"pic": "🙈", "teach": "Tuturor ne e frică uneori. Chiar și leilor!", "ask": "Cine are voie să se teamă?", "options": ["👪 oricine", "👶 doar bebelușii", "🐰 doar iepurașii"]},
+    {"pic": "🙈 🤗", "teach": "Când ți-e frică, mergi la un om drag.", "ask": "Tună tare și lui Lio îi e frică. Unde merge?", "options": ["👪 la cineva drag", "🌧️ afară, în ploaie", "📦 singur în cutie"], "askPic": "🌩️"},
+    {"pic": "🌙 💡", "teach": "Dacă întunericul te sperie, cere o lumină mică.", "ask": "E noapte și Miei îi e frică. Ce o ajută să vadă?", "options": ["💡 o lumină mică", "🥁 o tobă mare", "🍦 o înghețată"], "askPic": "🌙 @mia"},
+    {"pic": "💬 🦁", "teach": "E un lucru curajos să spui: mi-e frică.", "ask": "Pufi e speriat, dar nu știe nimeni. Ce îl ajută?", "options": ["💬 să spună", "🙈 să se ascundă", "😄 să pară vesel"], "askPic": "@pufi"}
+   ],
+   "order": {
+    "ask": "Afară tună! Pune povestea lui Lio în ordine.",
+    "items": ["🌩️ afară tună", "🙈 Lio se sperie", "💬 îi spune bunicii", "🤗 stau împreună"]
+   }
+  },
+  {
+   "id": "ma-alin",
+   "age": "3-4",
+   "subject": "viata",
+   "unit": "ce-simt",
+   "title": "Ce mă ajută?",
+   "icon": "🤗",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🤗", "teach": "O îmbrățișare caldă ne liniștește. Avem voie să o cerem.", "ask": "Lio e supărat. Ce poate cere ca să se liniștească?", "options": ["🤗 o îmbrățișare", "🧳 o valiză", "🎺 o trompetă"], "askPic": "🦁 👵"},
+    {"pic": "💧", "teach": "Câteva înghițituri de apă ne ajută să ne liniștim.", "ask": "Lio a plâns mult și i s-a făcut sete. Ce bea?", "options": ["💧 apă", "☕ cafea", "🍯 miere"], "askPic": "😢"},
+    {"pic": "🧸", "teach": "O jucărie moale și dragă ne poate alina.", "ask": "Mia e supărată. Ce poate strânge în brațe?", "options": ["🧸 ursulețul", "🌵 cactusul", "⛄ omul de zăpadă"], "askPic": "@mia"},
+    {"pic": "🛋️", "teach": "Când e prea multă gălăgie, căutăm un loc liniștit.", "ask": "Pe Lio îl supără gălăgia. Unde merge?", "options": ["🛋️ pe canapea", "🎪 la circ", "🎢 la distracții"], "askPic": "🦁 🥁"}
+   ],
+   "sort": {
+    "ask": "Ce ne ajută să ne liniștim și ce face gălăgie?",
+    "groups": [{"name": "🤗 Ne liniștește", "items": ["🧸 ursuleț", "📖 poveste", "🛏️ pătuț"]}, {"name": "🔊 Face gălăgie", "items": ["🥁 tobă", "🎺 trompetă", "🚒 sirenă"]}]
+   }
+  },
+  {
+   "id": "te-rog",
+   "age": "3-4",
+   "subject": "viata",
+   "unit": "impreuna",
+   "title": "Te rog și mulțumesc",
+   "icon": "🙏",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🙏", "teach": "Când cerem ceva, spunem: te rog.", "ask": "Lio vrea niște apă. Ce spune când o cere?", "options": ["🙏 te rog", "👋 la revedere", "🌙 noapte bună"], "askPic": "🦁 💧"},
+    {"pic": "🎁 ❤️", "teach": "Când primim ceva, spunem: mulțumesc.", "ask": "Bunica îi dă lui Lio un măr. Ce îi spune el?", "options": ["❤️ mulțumesc", "🌙 noapte bună", "☀️ bună dimineața"], "askPic": "👵 🍎"},
+    {"pic": "☀️", "teach": "Dimineața ne salutăm așa: bună dimineața!", "ask": "Lio abia s-a trezit. Cum o salută pe Mia?", "options": ["☀️ bună dimineața", "🌙 noapte bună", "🎂 la mulți ani"], "askPic": "🛏️"},
+    {"pic": "👋", "teach": "La plecare facem cu mâna și spunem: la revedere!", "ask": "S-a terminat vizita la bunici. Ce le spune Lio?", "options": ["👋 la revedere", "🎂 la mulți ani", "🙏 te rog"], "askPic": "👵 👴"}
+   ],
+   "order": {
+    "ask": "Lio vrea o banană. Ce se întâmplă pe rând?",
+    "items": ["🙏 spune: te rog", "🍌 primește banana", "❤️ spune: mulțumesc"]
+   }
+  },
+  {
+   "id": "imi-cer-iertare",
+   "age": "3-4",
+   "subject": "viata",
+   "unit": "impreuna",
+   "title": "Îmi pare rău",
+   "icon": "💜",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🧱 💬", "teach": "Oricine poate greși. Atunci spunem: îmi pare rău.", "ask": "Lio i-a dărâmat Miei turnul. Ce îi spune?", "options": ["💬 îmi pare rău", "👉 e vina ta", "🙈 nimic"], "askPic": "🧱 @mia"},
+    {"pic": "🫗 🧽", "teach": "După ce ne cerem iertare, ajutăm să reparăm.", "ask": "Lio a vărsat apa pe masă. Cu ce ajută?", "options": ["🧽 cu buretele", "🥁 cu toba", "🪁 cu zmeul"], "askPic": "🫗"},
+    {"pic": "👟 💬", "teach": "Dacă lovim din greșeală, ne oprim și întrebăm: te doare?", "ask": "Lio a călcat-o pe Hopi pe picior. Ce face întâi?", "options": ["💬 întreabă: doare?", "😄 râde tare", "⚽ se joacă iar"], "askPic": "@hopi"},
+    {"pic": "⏳", "teach": "Uneori supărarea trece mai încet. Avem răbdare.", "ask": "Mia încă e supărată pe Lio. Ce face el?", "options": ["⏳ așteaptă puțin", "🔊 strigă la ea", "😠 se supără și el"], "askPic": "@mia"}
+   ],
+   "order": {
+    "ask": "Lio i-a rupt Miei zmeul, din greșeală. Întâi vorbește, apoi repară. Pune în ordine!",
+    "items": ["🪁 se rupe zmeul", "💬 îmi pare rău", "🔧 îl repară", "🤝 sunt împăcați"]
+   }
+  },
+  {
+   "id": "strang-jucarii",
+   "age": "3-4",
+   "subject": "viata",
+   "unit": "impreuna",
+   "title": "Strâng jucăriile",
+   "icon": "🧸",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "🧸 📦", "teach": "Când jucăriile stau la locul lor, le găsim ușor.", "ask": "S-a terminat joaca. Unde stă ursulețul?", "options": ["📦 în cutie", "🛁 în cadă", "🚪 lângă ușă"], "askPic": "🧸"},
+    {"pic": "📚", "teach": "Cărțile stau pe raft, una lângă alta.", "ask": "Lio face ordine pe raft. Ce pune lângă cărți?", "options": ["📖 altă carte", "👟 un pantof", "🍎 un măr"], "askPic": "📚"},
+    {"pic": "👕 🧺", "teach": "Hainele murdare le punem în coșul de rufe.", "ask": "Tricoul lui Lio e plin de noroi. Unde îl pune?", "options": ["🧺 în coș", "🛏️ pe pat", "📦 la jucării"], "askPic": "👕"},
+    {"pic": "👪", "teach": "Când strângem împreună, terminăm mai repede.", "ask": "Sunt multe jucării pe jos! Pe cine cheamă Lio?", "options": ["👪 familia", "🐟 peștele", "⛄ omul de zăpadă"], "askPic": "🧩 🪀 ⚽"}
+   ],
+   "sort": {
+    "ask": "Ce punem în cutia cu jucării și ce punem la haine?",
+    "groups": [{"name": "📦 Jucării", "items": ["🧸 ursuleț", "🪀 yo-yo", "🧩 puzzle"]}, {"name": "👕 Haine", "items": ["🧣 fular", "🧤 mănuși", "🧥 palton"]}]
+   }
+  },
+  {
+   "id": "spal-maini",
+   "age": "3-4",
+   "subject": "viata",
+   "unit": "grija-de-mine",
+   "title": "Mă spăl pe mâini",
+   "icon": "🧼",
+   "scene": "lac",
+   "facts": [
+    {"pic": "💧 🧼", "teach": "Apa și săpunul, împreună, duc murdăria de pe mâini.", "ask": "Mâinile sunt ude. Ce mai trebuie ca să le spălăm?", "options": ["🧼 săpun", "🍯 miere", "🎨 culori"], "askPic": "🖐️ 💧"},
+    {"pic": "🖐️", "teach": "Frecăm palmele, dosul mâinilor și printre degete.", "ask": "Palmele sunt curate. Unde mai e noroi pe mâini?", "options": ["🖐️ printre degete", "👂 în ureche", "👟 în pantof"], "askPic": "🧼"},
+    {"pic": "⚽ 🧼", "teach": "După ce ne jucăm afară, ne spălăm pe mâini.", "ask": "Lio s-a jucat afară și vrea un măr. Ce face întâi?", "options": ["🧼 se spală", "🍎 mușcă din măr", "📖 citește"], "askPic": "🦁 🍎"},
+    {"pic": "🫗 🧻", "teach": "La sfârșit, clătim spuma și ne ștergem.", "ask": "Lio are mâinile pline de spumă. Ce urmează?", "options": ["💧 le clătește", "🧤 ia mănuși", "🍪 ia un biscuit"], "askPic": "🧼 🖐️"}
+   ],
+   "order": {
+    "ask": "Cum ne spălăm pe mâini? Începe cu apa.",
+    "items": ["💧 udăm", "🧼 punem săpun", "👏 frecăm", "🫗 clătim", "🧻 ștergem"]
+   }
+  },
+  {
+   "id": "la-culcare",
+   "age": "3-4",
+   "subject": "viata",
+   "unit": "grija-de-mine",
+   "title": "Noapte bună, Lio",
+   "icon": "🌙",
+   "scene": "apus",
+   "facts": [
+    {"pic": "🛁", "teach": "Seara, o baie caldă ne ajută să ne liniștim.", "ask": "E seară și Lio are noroi pe coadă. Ce face?", "options": ["🛁 baie", "⚽ fotbal", "🛷 săniuș"], "askPic": "🌙 🦁"},
+    {"pic": "📖", "teach": "Înainte de somn, facem lucruri liniștite.", "ask": "Lio e deja în pătuț. Ce e potrivit acum?", "options": ["📖 o poveste", "🥁 un concert", "🛼 o cursă"], "askPic": "🛏️"},
+    {"pic": "💡", "teach": "Când ne culcăm, stingem lumina mare.", "ask": "Ce stinge Lio înainte să doarmă?", "options": ["💡 lumina", "🌙 luna", "⭐ steaua"], "askPic": "🛏️ 🦁"},
+    {"pic": "😴", "teach": "În timp ce dormim, corpul se odihnește și crește.", "ask": "Cum prinde Lio puteri pentru mâine?", "options": ["😴 doarme", "🎮 se joacă", "🥁 bate toba"], "askPic": "🦁"}
+   ],
+   "order": {
+    "ask": "Cum se pregătește Lio de culcare? Începe cu baia.",
+    "items": ["🛁 baie", "📖 poveste", "💡 stinge lumina", "😴 doarme"]
+   }
+  }
+ ]
+}

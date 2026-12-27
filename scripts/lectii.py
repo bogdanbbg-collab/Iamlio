@@ -312,7 +312,9 @@ def convert_pilot(pilot):
 # ---------- fișierele generate ----------
 
 def title_line(lesson):
-    voice = spoken_title(lesson["title"])
+    # `tts`: cum spune vocea română un titlu englezesc („My toys” → „Jucăriile mele, în engleză”)
+    # doar la lecțiile cu silabe cratima desparte silabe; „s-a sau sa?” se citește întreg
+    voice = spoken_title(lesson["title"]) if "ecrane" in lesson else lesson.get("tts") or lesson["title"]
     return {"id": lesson["id"], "title": lesson["title"], **({"tts": voice} if voice != lesson["title"] else {})}
 
 
@@ -357,7 +359,8 @@ def build():
 # ---------- tot conținutul, pentru voce și verificări ----------
 
 def slug(text):
-    return text.replace(" ", "-")
+    """„I am Lio” → „i-am-lio”, „It's hot” → „its-hot”: numele fișierului de voce (la fel ca în invata.js)."""
+    return text.lower().replace("'", "").replace(" ", "-")
 
 
 def all_lessons():

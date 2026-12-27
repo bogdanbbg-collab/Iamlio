@@ -1,0 +1,43 @@
+# Valul 2: lecții obișnuite la toate materiile
+
+Lecțiile din `../CURRICULUM.md` care se pot face bine cu piesele existente: explicație, întrebare cu variante, două coșuri
+(`sort`), așezare în ordine (`order`), iar la engleză cuvinte cu ascultare (`words`). Restul așteaptă mecanica lor.
+
+## Ce se scrie
+
+Lecțiile noi se adaugă în `public/assets/lectii/<materie>-<vârstă>.json`, în `lectii`, în ordinea din curriculum. Cele care
+există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele din curriculum; id-urile sunt definitive.
+
+    {"id","age","subject","unit","title","icon","scene", "facts":[…], "sort":{…} sau "order":{…}}
+
+- `facts`: **6 noțiuni; la 3–4 ani 4**. Fiecare: `pic` (imaginea explicației), `teach`, `ask`, `options` (**prima e cea bună**; site-ul
+  le amestecă), `askPic` opțional (ce se vede la întrebare; fără el, întrebarea are doar text și voce).
+- `words` (engleză): `{pic, en, ro}`; 4 sau 6 la 3–4 ani, 6 în rest. La 3–6 ani copilul aude cuvântul și alege imaginea dintre celelalte `pic` ale
+  lecției, deci **imaginile trebuie să nu se poată confunda**. `en` are doar litere, spații și apostrof. Un cuvânt folosit în două lecții are
+  aceeași traducere peste tot.
+- `sort`: `{"ask", "groups":[{"name":"🌊 În apă","items":[…3]}, {…3}]}`. `order`: `{"ask","items":[…3–6 în ordinea corectă]}`.
+- `scene`: apus, gradina, iarna, lac, padure, toamna, pajiste.
+- Imagini: numai emoji cu iconiță 3D în site (`verifica_lectii.py` le știe), pătrate/cercuri colorate, text și cifre în `pic`/`askPic`, steaguri `@ro @fr @it @de
+  @hu @bg @ua`. „🍎🍎 | 🍎🍎” = grupe în cutii; „🎈🎈~🎈” = ultimul a plecat.
+
+## Reguli de calitate
+
+1. **Adevărat.** Fiecare afirmație e corectă și verificată, nu din auzite. Simplificat e bine, fals nu. Româna corectă, cu diacritice, după DOOM 3.
+2. **Un singur răspuns bun**, chiar dacă un copil isteț caută altul. Greșitele sunt greșeli reale de copil, nu prostii.
+3. **Întrebarea nu e copia explicației.** Copilul trebuie să gândească: alt exemplu, altă situație. Întrebarea și `askPic` nu dau răspunsul.
+4. Varianta bună nu e mereu cea mai lungă și nu diferă la vedere de celelalte.
+5. Lungimi: `teach` ≤ 70 / 110 / 130 de semne (3–4 / 5–6 / 7–8 ani); `ask` scurt. O singură idee pe replică. Propoziții calde, vorbite, cum
+   le-ar spune Lio; din când în când o glumă mică. Fără „copii”, fără ton de manual.
+6. **La 3–4 ani** nimic de citit: fiecare variantă are imagine recognoscibilă. La 5–6 ani variantele scrise se citesc cu voce, deci scurte.
+7. Replicile se spun de o voce: numerele se scriu în litere în `teach`/`ask`, fără paranteze, abrevieri, săgeți sau semne; silabele și sunetele izolate se evită.
+8. Emoji-ul trebuie să arate exact cuvântul. Dacă nu există unul bun, schimbă exemplul. Nu pune imagini care seamănă (măr/roșie) ca variante.
+9. Exemplele nu se repetă în aceeași unitate și nici cu cele din lecțiile existente ale materiei.
+10. Variază: nu toate lecțiile cu aceleași formulări și nu toate cu `sort`. Fără teamă, rușine, stereotipuri, prescripții medicale sau mărci.
+
+## Ce nu se face acum
+
+- Lecțiile a căror esență e o mecanică încă neconstruită: URMĂ, CEAS, PIAȚA, TREN, BATE, SUFLĂ, STRADA, LABIRINT, RITM, SALTURI, DEGETE, TAIE.
+- Lecțiile sensibile, care trebuie citite întâi de un specialist: `corpul-meu`, `ma-pierd`, `sun-112`, `foc-cutremur`, `ecrane`; iar `nu-ating`, `masina`, `bicicleta` sunt scrise în `asteapta-specialist.json`.
+- Cele la care curriculumul cere SCENĂ, LOCUL, ASCULTĂ, PERECHI sau NUMĂRĂ se fac **numai dacă** ies bune și cinstite cu piesele de acum.
+
+Verificare: `python3 scripts/verifica_lectii.py <materie>` trebuie să afișeze `[OK]`.

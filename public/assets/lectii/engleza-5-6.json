@@ -18,6 +18,60 @@
    ]
   },
   {
+   "id": "en-eu",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "eu-familia",
+   "title": "I am Lio",
+   "tts": "Eu sunt Lio, în engleză",
+   "icon": "🦁",
+   "scene": "pajiste",
+   "words": [
+    {"pic": "@lio", "en": "my name is Lio", "ro": "Mă cheamă Lio"},
+    {"pic": "@mia", "en": "I am Mia", "ro": "Eu sunt Mia"},
+    {"pic": "🎂 6", "en": "I am six", "ro": "Am șase ani"},
+    {"pic": "💪", "en": "I am strong", "ro": "Sunt puternic"},
+    {"pic": "👑", "en": "I am a king", "ro": "Sunt rege"},
+    {"pic": "👷", "en": "I am a builder", "ro": "Sunt constructor"}
+   ]
+  },
+  {
+   "id": "en-emotii",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "eu-familia",
+   "title": "Happy or sad?",
+   "tts": "Vesel sau trist, în engleză",
+   "icon": "😀",
+   "scene": "lac",
+   "words": [
+    {"pic": "😀", "en": "happy", "ro": "vesel"},
+    {"pic": "😢", "en": "sad", "ro": "trist"},
+    {"pic": "😠", "en": "angry", "ro": "furios"},
+    {"pic": "😮", "en": "surprised", "ro": "surprins"},
+    {"pic": "😴", "en": "sleepy", "ro": "somnoros"},
+    {"pic": "🙈", "en": "scared", "ro": "speriat"}
+   ]
+  },
+  {
+   "id": "en-culori-2",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "eu-familia",
+   "title": "A red ball",
+   "tts": "O minge roșie, în engleză",
+   "icon": "🔴",
+   "scene": "toamna",
+   "words": [
+    {"pic": "🔴", "en": "a red ball", "ro": "o minge roșie"},
+    {"pic": "🟢", "en": "a green ball", "ro": "o minge verde"},
+    {"pic": "🍎", "en": "a red apple", "ro": "un măr roșu"},
+    {"pic": "🍏", "en": "a green apple", "ro": "un măr verde"},
+    {"pic": "🚗", "en": "a red car", "ro": "o mașină roșie"},
+    {"pic": "🚙", "en": "a blue car", "ro": "o mașină albastră"}
+   ]
+  },
+  {
    "id": "en-mancare",
    "age": "5-6",
    "subject": "engleza",
@@ -32,6 +86,205 @@
     {"pic": "🥚", "en": "egg", "ro": "ou"},
     {"pic": "🧀", "en": "cheese", "ro": "brânză"},
     {"pic": "🍌", "en": "banana", "ro": "banană"}
+   ]
+  },
+  {
+   "id": "en-legume",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "la-masa",
+   "title": "Vegetables",
+   "tts": "Legumele, în engleză",
+   "icon": "🥕",
+   "scene": "gradina",
+   "words": [
+    {"pic": "🥕", "en": "carrot", "ro": "morcov"},
+    {"pic": "🥔", "en": "potato", "ro": "cartof"},
+    {"pic": "🧅", "en": "onion", "ro": "ceapă"},
+    {"pic": "🥒", "en": "cucumber", "ro": "castravete"},
+    {"pic": "🌽", "en": "corn", "ro": "porumb"},
+    {"pic": "🫑", "en": "pepper", "ro": "ardei"}
+   ]
+  },
+  {
+   "id": "en-imi-place",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "la-masa",
+   "title": "I like pizza",
+   "tts": "Îmi place pizza, în engleză",
+   "icon": "😋",
+   "scene": "apus",
+   "words": [
+    {"pic": "😋", "en": "I like it", "ro": "Îmi place"},
+    {"pic": "🙅", "en": "I don't like it", "ro": "Nu-mi place"},
+    {"pic": "🍕", "en": "I like pizza", "ro": "Îmi place pizza"},
+    {"pic": "🍯", "en": "I like honey", "ro": "Îmi place mierea"},
+    {"pic": "🍲", "en": "I like soup", "ro": "Îmi place supa"},
+    {"pic": "🍝", "en": "I like pasta", "ro": "Îmi plac pastele"}
+   ]
+  },
+  {
+   "id": "en-numere-10",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "la-masa",
+   "title": "One to ten",
+   "tts": "Numerele până la zece, în engleză",
+   "icon": "🔢",
+   "scene": "lac",
+   "words": [
+    {"pic": "5", "en": "five", "ro": "cinci"},
+    {"pic": "6", "en": "six", "ro": "șase"},
+    {"pic": "7", "en": "seven", "ro": "șapte"},
+    {"pic": "8", "en": "eight", "ro": "opt"},
+    {"pic": "9", "en": "nine", "ro": "nouă"},
+    {"pic": "10", "en": "ten", "ro": "zece"}
+   ]
+  },
+  {
+   "id": "en-cate",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "la-masa",
+   "title": "How many?",
+   "tts": "Câte sunt, în engleză",
+   "icon": "🍋",
+   "scene": "toamna",
+   "words": [
+    {"pic": "🍐🍐", "en": "two pears", "ro": "două pere"},
+    {"pic": "🍐🍐🍐🍐", "en": "four pears", "ro": "patru pere"},
+    {"pic": "🍊🍊🍊", "en": "three oranges", "ro": "trei portocale"},
+    {"pic": "🍊🍊🍊🍊🍊", "en": "five oranges", "ro": "cinci portocale"},
+    {"pic": "🍋🍋🍋🍋🍋🍋", "en": "six lemons", "ro": "șase lămâi"},
+    {"pic": "🍋🍋🍋🍋🍋🍋🍋🍋", "en": "eight lemons", "ro": "opt lămâi"}
+   ]
+  },
+  {
+   "id": "en-parc",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "afara-en",
+   "title": "In the park",
+   "tts": "În parc, în engleză",
+   "icon": "🌳",
+   "scene": "pajiste",
+   "words": [
+    {"pic": "🌳", "en": "tree", "ro": "copac"},
+    {"pic": "🌼", "en": "flower", "ro": "floare"},
+    {"pic": "🐿️", "en": "squirrel", "ro": "veveriță"},
+    {"pic": "🦋", "en": "butterfly", "ro": "fluture"},
+    {"pic": "🛴", "en": "scooter", "ro": "trotinetă"},
+    {"pic": "🍦", "en": "ice cream", "ro": "înghețată"}
+   ]
+  },
+  {
+   "id": "en-anotimpuri",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "afara-en",
+   "title": "Four seasons",
+   "tts": "Cele patru anotimpuri, în engleză",
+   "icon": "🍂",
+   "scene": "toamna",
+   "words": [
+    {"pic": "🌱", "en": "spring", "ro": "primăvară"},
+    {"pic": "🏖️", "en": "summer", "ro": "vară"},
+    {"pic": "🍂", "en": "autumn", "ro": "toamnă"},
+    {"pic": "⛄", "en": "winter", "ro": "iarnă"},
+    {"pic": "📅", "en": "year", "ro": "an"},
+    {"pic": "🎂", "en": "birthday", "ro": "zi de naștere"}
+   ],
+   "order": {"ask": "Pune anotimpurile în ordine, începând cu primăvara.", "items": ["🌱", "🏖️", "🍂", "⛄"]}
+  },
+  {
+   "id": "en-animale-salbatice",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "afara-en",
+   "title": "Wild animals",
+   "tts": "Animalele sălbatice, în engleză",
+   "icon": "🦊",
+   "scene": "padure",
+   "words": [
+    {"pic": "🐻", "en": "bear", "ro": "urs"},
+    {"pic": "🦊", "en": "fox", "ro": "vulpe"},
+    {"pic": "🐺", "en": "wolf", "ro": "lup"},
+    {"pic": "🦉", "en": "owl", "ro": "bufniță"},
+    {"pic": "🦌", "en": "deer", "ro": "cerb"},
+    {"pic": "🦔", "en": "hedgehog", "ro": "arici"}
+   ]
+  },
+  {
+   "id": "en-pot-animale",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "afara-en",
+   "title": "It can fly",
+   "tts": "Ce pot face animalele, în engleză",
+   "icon": "🐝",
+   "scene": "gradina",
+   "words": [
+    {"pic": "🐝", "en": "bees can fly", "ro": "Albinele pot să zboare"},
+    {"pic": "🐟", "en": "fish can swim", "ro": "Peștii pot să înoate"},
+    {"pic": "🐎", "en": "horses can run", "ro": "Caii pot să alerge"},
+    {"pic": "🐸", "en": "frogs can jump", "ro": "Broaștele pot să sară"},
+    {"pic": "🐈", "en": "cats can climb", "ro": "Pisicile pot să se cațăre"},
+    {"pic": "🐕", "en": "dogs can dig", "ro": "Câinii pot să sape"}
+   ]
+  },
+  {
+   "id": "en-casa",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "in-casa-en",
+   "title": "My house",
+   "tts": "Casa mea, în engleză",
+   "icon": "🏠",
+   "scene": "apus",
+   "words": [
+    {"pic": "🏠", "en": "house", "ro": "casă"},
+    {"pic": "🍳", "en": "kitchen", "ro": "bucătărie"},
+    {"pic": "🛏️", "en": "bedroom", "ro": "dormitor"},
+    {"pic": "🛁", "en": "bathroom", "ro": "baie"},
+    {"pic": "🛋️", "en": "living room", "ro": "sufragerie"},
+    {"pic": "🌻", "en": "garden", "ro": "grădină"}
+   ]
+  },
+  {
+   "id": "en-forme",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "in-casa-en",
+   "title": "Circle, square",
+   "tts": "Cerc și pătrat, în engleză",
+   "icon": "🔺",
+   "scene": "iarna",
+   "words": [
+    {"pic": "🟠", "en": "circle", "ro": "cerc"},
+    {"pic": "🟩", "en": "square", "ro": "pătrat"},
+    {"pic": "🔺", "en": "triangle", "ro": "triunghi"},
+    {"pic": "⭐", "en": "star", "ro": "stea"},
+    {"pic": "💜", "en": "heart", "ro": "inimă"},
+    {"pic": "🌙", "en": "moon", "ro": "lună"}
+   ]
+  },
+  {
+   "id": "en-al-meu",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "in-casa-en",
+   "title": "This is my…",
+   "tts": "Lucrurile mele, în engleză",
+   "icon": "🔑",
+   "scene": "lac",
+   "words": [
+    {"pic": "🔑", "en": "this is my key", "ro": "Aceasta este cheia mea"},
+    {"pic": "☕", "en": "this is my cup", "ro": "Aceasta este ceașca mea"},
+    {"pic": "🎩", "en": "this is my hat", "ro": "Aceasta este pălăria mea"},
+    {"pic": "🧸", "en": "this is my toy", "ro": "Aceasta este jucăria mea"},
+    {"pic": "📦", "en": "this is my box", "ro": "Aceasta este cutia mea"},
+    {"pic": "🚗", "en": "this is my car", "ro": "Aceasta este mașina mea"}
    ]
   }
  ]

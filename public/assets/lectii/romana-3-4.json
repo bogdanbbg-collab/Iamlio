@@ -133,6 +133,120 @@
     "ask": "Ce mâncăm și cu ce ne jucăm?",
     "groups": [{"name": "🍴 Mâncăm", "items": ["🍎 măr", "🍞 pâine", "🧀 brânză"]}, {"name": "🎲 Ne jucăm", "items": ["⚽ minge", "🎈 balon", "🚂 trenuleț"]}]
    }
+  },
+  {
+   "id": "actiuni",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "cuvinte-lume",
+   "title": "Ce face Lio?",
+   "icon": "🏃",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🏃", "teach": "Fuga, fuga! Lio aleargă prin iarbă.", "ask": "Ce face Lio când se joacă de-a prinselea?", "options": ["🏃 aleargă", "😴 doarme", "🥛 bea"]},
+    {"pic": "😴", "teach": "Noaptea, Lio doarme și visează o prăjitură uriașă.", "ask": "Lio cască și închide ochii. Ce face el acum?", "options": ["😴 doarme", "🏃 aleargă", "👋 face cu mâna"]},
+    {"pic": "🥛", "teach": "Glu, glu, glu! Lio bea tot paharul.", "ask": "Ce face Lio când îi este sete?", "options": ["🥛 bea", "👏 bate din palme", "😴 doarme"]},
+    {"pic": "👋", "teach": "Bună, bună! Lio face cu mâna prietenilor.", "ask": "Bunica pleacă acasă. Ce face Lio la geam?", "options": ["👋 face cu mâna", "😴 doarme", "🥛 bea"]}
+   ],
+   "sort": {
+    "ask": "Ce facem cu gura și ce facem cu mâinile?",
+    "groups": [{"name": "👄 Cu gura", "items": ["🎈 umflăm balonul", "🎤 cântăm", "🥛 bem"]}, {"name": "🖐️ Cu mâinile", "items": ["👏 batem din palme", "🎨 pictăm", "🥁 batem toba"]}]
+   }
+  },
+  {
+   "id": "rime-1",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "ascult",
+   "title": "Cuvinte care sună la fel",
+   "icon": "👂",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🐝 🐔", "teach": "Albină, găină! Sună la fel la sfârșit.", "ask": "Ce mai sună la sfârșit ca albină și găină?", "options": ["🚗 mașină", "🐟 pește", "🌳 copac"]},
+    {"pic": "✈️ 🚚", "teach": "Avion, camion! Parcă sunt frați, așa seamănă.", "ask": "Ce mai sună la sfârșit ca avion și camion?", "options": ["✏️ creion", "🌙 lună", "🐸 broască"]},
+    {"pic": "🚪 🧤", "teach": "Ușă, mănușă! Se potrivesc la sfârșit.", "ask": "Ce mai sună la sfârșit ca ușă și mănușă?", "options": ["🪆 păpușă", "🐻 urs", "🍌 banană"]},
+    {"pic": "🦁 🪁", "teach": "Leu, zmeu! Lio a făcut o rimă.", "ask": "Ce mai sună la sfârșit ca leu și zmeu?", "options": ["🌈 curcubeu", "🏠 casă", "🐱 pisică"]}
+   ],
+   "sort": {
+    "ask": "Ce sună la sfârșit ca balon și ce sună la sfârșit ca rachetă?",
+    "groups": [{"name": "🎈 Ca balon", "items": ["✈️ avion", "🚚 camion"]}, {"name": "🚀 Ca rachetă", "items": ["🎺 trompetă", "🛴 trotinetă"]}]
+   }
+  },
+  {
+   "id": "incep-la-fel",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "ascult",
+   "title": "Încep la fel",
+   "icon": "🐧",
+   "scene": "iarna",
+   "facts": [
+    {"pic": "🐱 🦜", "teach": "Pisică, papagal! Încep la fel. Spune și tu!", "ask": "Ce mai începe la fel ca pisică?", "options": ["🐧 pinguin", "🦁 leu", "🐘 elefant"]},
+    {"pic": "☀️ 🛷", "teach": "Soare, sanie! Auzi? Încep cu un sâsâit.", "ask": "Ce mai începe la fel ca soare?", "options": ["🥪 sandvici", "🍐 pară", "🔑 cheie"]},
+    {"pic": "🐺 🍋", "teach": "Lup, lămâie! Încep la fel, dar numai una e acră.", "ask": "Ce mai începe la fel ca lup?", "options": ["🥄 lingură", "⚽ minge", "🐻 urs"]},
+    {"pic": "🐮 🦊", "teach": "Vacă, vulpe! Tare bine se potrivesc la început.", "ask": "Ce mai începe la fel ca vacă?", "options": ["🐿️ veveriță", "🐸 broască", "🐰 iepure"]}
+   ],
+   "sort": {
+    "ask": "Ce începe la fel ca mașină și ce începe la fel ca tobă?",
+    "groups": [{"name": "🚗 Ca mașină", "items": ["🐵 maimuță", "🥕 morcov", "🍎 măr"]}, {"name": "🥁 Ca tobă", "items": ["🚂 tren", "🚜 tractor", "🐯 tigru"]}]
+   }
+  },
+  {
+   "id": "ce-se-potriveste",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "povestesc",
+   "title": "Ce nu se potrivește?",
+   "icon": "🧺",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "🍎 🍌 🚗", "teach": "Mărul și banana se mănâncă. Mașina, nu!", "ask": "Care nu se potrivește cu celelalte?", "options": ["👟 pantof", "🍐 pară", "🍇 struguri"]},
+    {"pic": "🐶 🐷 ⚽", "teach": "Cățelul și porcul sunt animale. Mingea e jucărie.", "ask": "Cine s-a rătăcit printre animale?", "options": ["🥄 lingură", "🐑 oaie", "🦊 vulpe"]},
+    {"pic": "🚌 🚓 🌷", "teach": "Autobuzul și mașina au roți. Laleaua stă pe loc.", "ask": "Care nu are roți?", "options": ["🌳 copac", "🚜 tractor", "🚚 camion"]},
+    {"pic": "👕 🧤 🍞", "teach": "Tricoul și mănușile se îmbracă. Pâinea, nu!", "ask": "Ce nu punem pe noi când ieșim afară?", "options": ["🧀 brânză", "🧥 palton", "🧣 fular"]}
+   ],
+   "sort": {
+    "ask": "Ce găsim în baie și ce vedem pe cer?",
+    "groups": [{"name": "🛁 În baie", "items": ["🧼 săpun", "🧽 burete", "🧻 hârtie igienică"]}, {"name": "☁️ Pe cer", "items": ["⭐ stea", "🌈 curcubeu", "🌙 lună"]}]
+   }
+  },
+  {
+   "id": "ghicitori",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "povestesc",
+   "title": "Ghicitorile lui Lio",
+   "icon": "💭",
+   "scene": "padure",
+   "facts": [
+    {"pic": "🐘", "teach": "Are trompă și urechi mari. Este elefantul!", "ask": "Are gâtul lung, lung și multe pete. Cine este?", "options": ["🦒 girafă", "🦓 zebră", "🐻 urs"]},
+    {"pic": "🥁", "teach": "Bat în ea cu două bețe: bum, bum! Este toba!", "ask": "Are coadă și zboară când bate vântul. Ce este?", "options": ["🪁 zmeu", "🧸 ursuleț", "⚽ minge"]},
+    {"pic": "🌙", "teach": "Stă pe cer și luminează noaptea. Este luna!", "ask": "Are multe culori și apare după ploaie. Ce este?", "options": ["🌈 curcubeu", "☁️ nor", "⭐ stea"]},
+    {"pic": "🥕", "teach": "Crește în pământ și îi place iepurelui. E morcovul!", "ask": "E galbenă, iar maimuța îi dă coaja jos. Ce este?", "options": ["🍌 banană", "🍓 căpșună", "🍇 struguri"]}
+   ],
+   "sort": {
+    "ask": "Ghici cine are aripi și cine are blană!",
+    "groups": [{"name": "🪽 Aripi", "items": ["🦋 fluture", "🦉 bufniță", "🦆 rață"]}, {"name": "🐾 Blană", "items": ["🐻 urs", "🐱 pisică", "🐺 lup"]}]
+   }
+  },
+  {
+   "id": "poveste-ordine",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "povestesc",
+   "title": "Ce a fost întâi?",
+   "icon": "🐣",
+   "scene": "iarna",
+   "facts": [
+    {"pic": "🥚 🐣", "teach": "Întâi a fost oul. Apoi a ieșit puiul. Bună, puiule!", "ask": "Puiul a crescut mare, mare. Ce este acum?", "options": ["🐔 găină", "🥚 ou", "🐤 pui"]},
+    {"pic": "🌧️ 🌈", "teach": "Întâi a plouat. Apoi a apărut curcubeul.", "ask": "Lio e ud din cap până-n coadă. Ce a fost înainte?", "options": ["🌧️ ploaie", "☀️ soare", "⭐ stele"]},
+    {"pic": "🎂 🍰", "teach": "Întâi suflăm în lumânări. Apoi mâncăm tort.", "ask": "Burtica lui Lio e plină. Ce a făcut el înainte?", "options": ["🍽️ a mâncat", "😴 a dormit", "🏃 a alergat"]},
+    {"pic": "🌱 🌻", "teach": "Întâi a răsărit o plantă mică. Apoi a înflorit.", "ask": "Lio e în pijama și cască. Ce urmează?", "options": ["🛏️ se culcă", "⚽ joacă fotbal", "🎒 pleacă la joacă"]}
+   ],
+   "order": {
+    "ask": "Ce a fost întâi, ce a fost apoi și ce a fost la urmă?",
+    "items": ["🌨️ ninge", "⛄ om de zăpadă", "💧 s-a topit"]
+   }
   }
  ],
  "recapitulari": [

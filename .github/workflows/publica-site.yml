@@ -97,7 +97,7 @@ jobs:
       fail-fast: true
       matrix:
         browser: [chromium, firefox, webkit]
-        parte: [silabe, restul] # pe mașini separate: împreună, browserele lente depășesc limitele de timp ale testelor
+        parte: [silabe, restul, lectii-1, lectii-2, lectii-3] # pe mașini separate: împreună, browserele lente depășesc limitele de timp ale testelor
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -131,8 +131,12 @@ jobs:
           python scripts/stories.py prepare
           python scripts/stories.py index
           python scripts/stories.py stage
-          if [ "$PARTE" = silabe ]; then teste=(tests/e2e/silabe.test.mjs)
-          else mapfile -t teste < <(ls tests/e2e/*.test.mjs | grep -v /silabe.test.mjs); fi
+          # lecțiile se joacă toate, pe fiecare ecran: ecranele sunt împărțite pe trei mașini (LECTII, vezi jocuri.test.mjs)
+          case "$PARTE" in
+            silabe) teste=(tests/e2e/silabe.test.mjs) ;;
+            lectii-*) export LECTII="${PARTE#lectii-}"; teste=(--test-name-pattern="^lecții, " tests/e2e/jocuri.test.mjs) ;;
+            *) export LECTII=0; mapfile -t teste < <(ls tests/e2e/*.test.mjs | grep -v /silabe.test.mjs) ;;
+          esac
           BROWSER=${{ matrix.browser }} node --test "${teste[@]}"
         env:
           PARTE: ${{ matrix.parte }}
@@ -376,7 +380,7 @@ jobs:
               echo "::error::Testele din browser nu au trecut; nu se publică nimic."
               exit 1
             fi
-            if [ "$(grep -c 'completed success$' browsere.txt)" -ge 6 ]; then
+            if [ "$(grep -c 'completed success$' browsere.txt)" -ge 15 ]; then
               cat browsere.txt
               echo "Toate testele din browser au trecut."
               break
