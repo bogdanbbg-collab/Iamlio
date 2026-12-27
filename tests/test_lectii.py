@@ -90,6 +90,10 @@ class Pilot(unittest.TestCase):
                 for syllable in screen["corect"] + (screen.get("inPlus") or []):
                     self.assertIn(syllable, GAMES["vagoane"], name)
 
+    def test_last_syllable_stands_alone(self):
+        self.assertEqual(lectii.parts_of("Suflă rar… pa… apoi… nă. Puntea stă aici."),
+                         ["Suflă rar…", "pa…", "apoi…", "nă.", "Puntea stă aici."])
+
     def test_beats_point_inside_the_line(self):
         for data in [*FILES, GAMES, lectii.read(lectii.LESSONS_DIR / "comune.json")]:
             for name, line in data.get("replici", {}).items():

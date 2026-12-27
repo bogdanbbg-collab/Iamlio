@@ -810,7 +810,7 @@
    "text": "Bate doar prima dată: car. Acum caută-l în farfurie: car-tof!",
    "tts": "Bate doar prima dată… car. Acum caută-l în farfurie… car… tof!",
    "ton": "calm",
-   "batai": [["cartof", [[2, 0], [3, 0]]]]
+   "batai": [["cartof", [[3, 0], [4, 0]]]]
   },
   "silabe-prima-07": {
    "text": "Ce începe la fel ca bu-nic?",
@@ -925,19 +925,19 @@
    "text": "Ascund a. Ce rămâne din a-lu-nă?",
    "tts": "Ascund… a. Ce rămâne din… a… lu… nă?",
    "ton": "vesel",
-   "batai": [["alună", [[2, 0], [3, 0], [4, 0]]]]
+   "batai": [["alună", [[3, 0], [4, 0], [5, 0]]]]
   },
   "silabe-ascund-05-g": {
    "text": "Mănânc prima bucățică, a. Ce a rămas? Lu-nă. Luminează noaptea!",
    "tts": "Mănânc prima bucățică… a. Ce a rămas? Lu… nă. Luminează noaptea!",
    "ton": "calm",
-   "batai": [["lună", [[2, 0], [3, 0]]]]
+   "batai": [["lună", [[3, 0], [4, 0]]]]
   },
   "silabe-ascund-06": {
    "text": "Ascund pe. Ce rămâne din pe-pe-ne?",
    "tts": "Ascund… pe. Ce rămâne din… pe… pe… ne?",
    "ton": "vesel",
-   "batai": [["pepene", [[2, 0], [3, 0], [4, 0]]]]
+   "batai": [["pepene", [[3, 0], [4, 0], [5, 0]]]]
   },
   "silabe-ascund-06-g": {
    "text": "Are pe de două ori! Ascund doar unul și rămâne pe-ne. Mai multe pene, nu una.",
@@ -949,7 +949,7 @@
    "text": "Ascund a-na. Ce rămâne din a-na-nas?",
    "tts": "Ascund… a… na. Ce rămâne din… a… na… nas?",
    "ton": "vesel",
-   "batai": [["ananas", [[3, 0], [4, 0], [5, 0]]]]
+   "batai": [["ananas", [[4, 0], [5, 0], [6, 0]]]]
   },
   "silabe-ascund-07-g": {
    "text": "Acum am ascuns două silabe, a-na. A rămas ultima: nas! Cu el miroși ananasul.",
@@ -992,7 +992,7 @@
    "text": "Lipsește bu-bu. Pune-l la loc: bu-bu-ru-ză. Are puncte negre pe spate.",
    "tts": "Lipsește… bu… bu. Pune-l la loc… bu… bu… ru… ză. Are puncte negre pe spate.",
    "ton": "calm",
-   "batai": [["buburuză", [[3, 0], [4, 0], [5, 0], [6, 0]]]]
+   "batai": [["buburuză", [[4, 0], [5, 0], [6, 0], [7, 0]]]]
   },
   "silabe-ascund-11": {
    "text": "Am mâncat sfârșitul: tran-da! Ce e?",
@@ -1025,7 +1025,7 @@
    "text": "Ascund a. Ce rămâne din a-ca-să?",
    "tts": "Ascund… a. Ce rămâne din… a… ca… să?",
    "ton": "vesel",
-   "batai": [["acasă", [[2, 0], [3, 0], [4, 0]]]]
+   "batai": [["acasă", [[3, 0], [4, 0], [5, 0]]]]
   },
   "silabe-ascund-13-g": {
    "text": "Fără a rămâne ca-să. Acasă e o casă care te așteaptă!",

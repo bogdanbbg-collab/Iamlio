@@ -260,7 +260,7 @@
    "text": "Trompeta nu are ti. Trotineta are! Noi cântăm: trom-pe-tă.",
    "tts": "Trompeta nu are… ti. Trotineta are! Noi cântăm… trom… pe… tă.",
    "ton": "calm",
-   "batai": [["trompetă", [[2, 0], [3, 0], [4, 0]]]]
+   "batai": [["trompetă", [[3, 0], [4, 0], [5, 0]]]]
   },
   "silabe-tren-n3-intro": {"text": "Un vagon a greșit trenul. Pe acela lasă-l în gară!", "ton": "vesel"},
   "nume-liniuta": {"text": "Liniuța la locul ei", "ton": "vesel"},
@@ -289,7 +289,7 @@
    "text": "Bal-on? Așa se dezumflă! L trece la silaba a doua: ba-lon.",
    "tts": "Bal… on? Așa se dezumflă! L trece la silaba a doua… ba… lon.",
    "ton": "calm",
-   "batai": [["balon", [[2, 0], [3, 0]]]]
+   "batai": [["balon", [[3, 0], [4, 0]]]]
   },
   "liniuta-n1-5": {"text": "Aici sunt două punți! Unde cad în burete?", "ton": "vesel"},
   "liniuta-n1-5-g": {

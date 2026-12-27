@@ -485,8 +485,8 @@
   },
   "silabe-consoane-07": {"text": "Unde cade puntea în hartă?", "ton": "vesel"},
   "silabe-consoane-07-g": {
-   "text": "R e în față, nu în spate, deci nu se lipește de T. Fiecare pe malul ei: har-tă.",
-   "tts": "R e în față, nu în spate, deci nu se lipește de T. Fiecare pe malul ei… har… tă.",
+   "text": "R stă în față, nu în spate, deci nu se lipește de T. Fiecare pe malul ei: har-tă.",
+   "tts": "Re stă în față, nu în spate, deci nu se lipește de T. Fiecare pe malul ei… har… tă.",
    "ton": "calm",
    "batai": [["hartă", [[1, 0], [2, 0]]]]
   },
@@ -584,7 +584,7 @@
    "text": "A și I fac echipă la început: mai. Apoi mu și ță. Trei bătăi: mai-mu-ță.",
    "tts": "A și I fac echipă la început… mai. Apoi… mu… și… ță. Trei bătăi… mai… mu… ță.",
    "ton": "calm",
-   "batai": [["maimuță", [[6, 0], [7, 0], [8, 0]]]]
+   "batai": [["maimuță", [[7, 0], [8, 0], [9, 0]]]]
   },
   "silabe-impreuna-09": {"text": "Încarcă bine! Bate tu: camion!", "ton": "vesel"},
   "silabe-impreuna-09-g": {
@@ -598,14 +598,14 @@
    "text": "E și U de la sfârșit se spun dintr-o suflare: beu. Trei bătăi: cur-cu-beu.",
    "tts": "E și U de la sfârșit se spun dintr-o suflare… beu. Trei bătăi… cur… cu… beu.",
    "ton": "calm",
-   "batai": [["curcubeu", [[2, 0], [3, 0], [4, 0]]]]
+   "batai": [["curcubeu", [[3, 0], [4, 0], [5, 0]]]]
   },
   "silabe-impreuna-11": {"text": "Vine de foarte departe! Bate tu: dinozaur!", "ton": "vesel"},
   "silabe-impreuna-11-g": {
    "text": "A și U se despart aici: za, apoi ur. Patru bătăi: di-no-za-ur.",
    "tts": "A și U se despart aici… za… apoi… ur. Patru bătăi… di… no… za… ur.",
    "ton": "calm",
-   "batai": [["dinozaur", [[4, 0], [5, 0], [6, 0], [7, 0]]]]
+   "batai": [["dinozaur", [[5, 0], [6, 0], [7, 0], [8, 0]]]]
   },
   "silabe-impreuna-12": {"text": "Câte silabe are broască?", "ton": "vesel"},
   "silabe-impreuna-12-g": {
@@ -634,7 +634,7 @@
    "text": "Un copil, doi co-pii. Dar când vin toți pe care îi știm: co-pi-ii! Trei bătăi, trei de I.",
    "tts": "Un copil, doi… co… pii. Dar când vin toți pe care îi știm… co… pi… ii! Trei bătăi, trei de I.",
    "ton": "vesel",
-   "batai": [["copii", [[1, 0], [2, 0]]], ["copiii", [[3, 0], [4, 0], [5, 0]]]]
+   "batai": [["copii", [[1, 0], [2, 0]]], ["copiii", [[4, 0], [5, 0], [6, 0]]]]
   },
   "silabe-capcane-04": {"text": "Șoptim împreună sfârșitul: lupi!", "ton": "vesel", "batai": [["lupi", [[0, 0.84]]]]},
   "silabe-capcane-04-g": {
@@ -677,7 +677,7 @@
    "text": "G, H și I lucrează pentru O: ghioz, dintr-o mișcare. Apoi dan. Două bătăi: ghioz-dan.",
    "tts": "G, H și I lucrează pentru O… ghioz… dintr-o mișcare. Apoi… dan. Două bătăi… ghioz… dan.",
    "ton": "calm",
-   "batai": [["ghiozdan", [[5, 0], [6, 0]]]]
+   "batai": [["ghiozdan", [[6, 0], [7, 0]]]]
   },
   "silabe-capcane-10": {"text": "Care cuvânt are o singură silabă?", "ton": "vesel"},
   "silabe-capcane-10-g": {

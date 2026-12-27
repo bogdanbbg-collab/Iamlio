@@ -123,7 +123,8 @@ window.Joaca = (function () {
 
   // Bucățile rostite separat („Bat din labe… | ca… | să.”), la fel ca în scripts/lectii.py (parts_of).
   function partsOf(text) {
-    return text.replace(/…\s+/g, "…\n").replace(/([.!?])\s+(?=[^\s….,!?:;„”]+…)/g, "$1\n").split("\n");
+    return text.replace(/…\s+/g, "…\n").replace(/([.!?])\s+(?=[^\s….,!?:;„”]+…)/g, "$1\n")
+      .replace(/(…\n[^\s….,!?:;„”]{1,6}[.!?])[^\S\n]+/g, "$1\n").split("\n");
   }
 
   function partTime(part) { return Math.max(650, 160 + 62 * part.length); } // cât durează o bucată, fără fișier

@@ -72,8 +72,12 @@ def subject_files():
 
 def parts_of(text):
     """Bucățile rostite separat: după „…” vocea face o pauză, iar ce urmează e o silabă sau un cuvânt anume. Și o silabă
-    care începe o propoziție stă singură: „S-a rupt un cuvânt! | Ba… | na… | nă.”"""
-    return [p for p in re.split(r"(?<=…)\s+|(?<=[.!?])\s+(?=\w+…)", text.strip()) if p]
+    care începe o propoziție stă singură: „S-a rupt un cuvânt! | Ba… | na… | nă.”, ca și ultima silabă înainte de altă
+    propoziție: „pa… | nă. | Puntea stă…” (altfel vocea născocește sunete). La fel ca Joaca.partsOf."""
+    text = re.sub(r"…\s+", "…\n", text.strip())
+    text = re.sub(r"([.!?])\s+(?=\w+…)", r"\1\n", text)
+    text = re.sub(r"(?<=…\n)(\w{1,6}[.!?])[^\S\n]+", r"\1\n", text)
+    return [p for p in text.split("\n") if p]
 
 
 def plain(text):
