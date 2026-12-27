@@ -5,23 +5,23 @@
         "descriere": "a small baby goat with fluffy white fur, two tiny beige horns, long floppy ears, grey hooves and a red ribbon with a golden bell, on two legs"
       },
       "Scârț": {
-        "descriere": "a friendly living wooden footbridge like a giant caterpillar: big round honey-brown wooden head, sleepy green eyes, green moss eyebrows, broad wooden nose, soft toothless smile, long flat body of planks tied with rope"
+        "descriere": "a cute toy-like wooden caterpillar bridge: a smooth ball-shaped head of pale honey wood, two huge round bright green eyes, a small button nose, a sweet smile, one green leaf sprout on top, no ears, no arms, and a long flat body of six pale yellow planks joined by white rope"
       },
       "Mama Capră": {
         "descriere": "a tall kind mother goat with snow-white fur, two curved beige horns, floppy ears and a sky-blue apron, standing on two legs"
       }
     },
     "coperta": {
-      "imagePrompt": "A grassy bank with daisies beside a river of fluffy white clouds, golden light. in the center Lio claps his two paws together and laughs; on his left stands Tina; right behind them the big smiling wooden head of Scârț, his plank body rolled up in a neat spiral behind his head, like a snail shell.. wide cinematic cover shot, full bodies visible.",
-      "variante": 2
+      "imagePrompt": "A grassy bank with daisies beside a river of fluffy white clouds, golden light. In the center Lio claps his two paws together and laughs, Tina on his left. Scârț stretches behind them over the clouds as a long flat plank bridge, his big smiling head resting on the grass on the right. Wide cover shot, full bodies visible.",
+      "variante": 1
     },
     "01": {
       "imagePrompt": "A sunny green hill full of white daisies, late afternoon. Lio stands on the left and smells a single white daisy with his eyes closed; Tina stands on the right with puffed cheeks, chewing a bunch of daisies, one white petal stuck on her nose. peaceful and funny. daisies in the grass, the petal on the goat's nose. medium shot, full bodies visible.",
       "variante": 2
     },
     "02": {
-      "imagePrompt": "A grassy bank with daisies beside a river of fluffy white clouds, golden light. on the right, Scârț rests on the grass his plank body rolled up in a neat spiral behind his head, like a snail shell, his eyes closed; on the left, Lio and Tina stand side by side and look at him with open mouths. surprised and curious. the big wooden spiral, the river of fluffy clouds behind them. wide shot, full bodies visible.",
-      "variante": 2
+      "imagePrompt": "A grassy bank with daisies beside a river of fluffy white clouds, golden light. On the right Scârț sleeps on the grass, his flat plank body curled up in a round spiral like a cinnamon roll, eyes closed. On the left Lio and Tina stand side by side and look at him, surprised. Wide shot, full bodies visible.",
+      "variante": 1
     },
     "03": {
       "imagePrompt": "A grassy bank with daisies beside a river of fluffy white clouds, golden light. Scârț, his plank body rolled up in a neat spiral behind his head, like a snail shell, looks down with sad big green eyes; Lio stands in front of him, looks up and gently pats his wooden cheek with one paw. the bridge is hungry and a little sad, the lion cub is caring. the big wooden face close to the small lion cub. medium shot from the side.",
@@ -44,8 +44,8 @@
       "variante": 2
     },
     "08": {
-      "imagePrompt": "A grassy bank with daisies beside a river of fluffy white clouds, golden light. Lio stands in the center and claps his two front paws together in front of his chest; beside him Scârț licks his lips happily, the first two wooden planks of his body stretched out over the white clouds. proud and joyful. the two clapping paws, two flat planks above the clouds. medium shot, full bodies visible.",
-      "variante": 2
+      "imagePrompt": "A grassy bank with daisies beside a river of fluffy white clouds, golden light. Lio stands in the center and claps his two front paws together, laughing. Beside him Scârț smiles happily with full round cheeks, two flat planks of his body stretched out over the white clouds. Medium shot, full bodies visible.",
+      "variante": 1
     },
     "09": {
       "imagePrompt": "A grassy bank with daisies beside a river of fluffy white clouds, golden light. Lio and Tina stand side by side in front and clap, he with his paws, she with her hooves; behind them Scârț smiles with full round cheeks, his plank body stretching out over the white clouds. playful, joyful. clapping paws and hooves, the happy full wooden cheeks. medium wide shot, front view, full bodies visible.",
