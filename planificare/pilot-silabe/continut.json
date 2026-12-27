@@ -2682,8 +2682,8 @@
        "corect": 3,
        "gresite": [2, 4],
        "laGreseala": {
-        "text": "Trei felii, trei bătăi: pe-pe-ne. Una e a ta!",
-        "tts": "Trei felii, trei bătăi… pe… pe… ne. Una e a ta!"
+        "text": "Mușc de trei ori: pe-pe-ne. Ce zemos!",
+        "tts": "Mușc de trei ori… pe… pe… ne. Ce zemos!"
        }
       },
       {
@@ -2737,7 +2737,7 @@
        "corect": 1,
        "gresite": [2],
        "laGreseala": {
-        "text": "O lumânare, o bătaie: tort! Acum suflă!"
+        "text": "Suflăm o singură dată: tort! O bătaie."
        }
       },
       {
@@ -2798,7 +2798,7 @@
        "id": "bate-n3-1",
        "mecanica": "ALEGE",
        "linie": {
-        "text": "Care e mai lung: nor sau rață?"
+        "text": "Care e mai lung: rață sau nor?"
        },
        "imagine": null,
        "variante": "imagini",
@@ -2828,7 +2828,7 @@
        "id": "bate-n3-3",
        "mecanica": "ALEGE",
        "linie": {
-        "text": "Care e mai lung: cactus sau elefant?"
+        "text": "Care e mai lung: elefant sau cactus?"
        },
        "imagine": null,
        "variante": "imagini",
@@ -2858,7 +2858,7 @@
        "id": "bate-n3-5",
        "mecanica": "ALEGE",
        "linie": {
-        "text": "Care e mai lung: tren sau căpșună?"
+        "text": "Care e mai lung: căpșună sau tren?"
        },
        "imagine": null,
        "variante": "imagini",
@@ -2940,7 +2940,7 @@
        "mecanica": "TREN",
        "cuvant": "castor",
        "linie": {
-        "text": "El a făcut podul! Leagă vagoanele: castor!"
+        "text": "El a făcut barajul! Leagă vagoanele: castor!"
        },
        "imagine": "🦫",
        "corect": ["cas", "tor"],
@@ -2988,8 +2988,8 @@
        "gresite": "orice altă ordine",
        "vagoaneInPlus": [],
        "laGreseala": {
-        "text": "Spune rar și ridică trei degete: le, bă, dă. Primul deget e locomotiva.",
-        "tts": "Spune rar și ridică trei degete… le… bă… dă. Primul deget e locomotiva."
+        "text": "Spune rar și ridică trei degete: le, bă, dă. Primul deget e primul vagon.",
+        "tts": "Spune rar și ridică trei degete… le… bă… dă. Primul deget e primul vagon."
        }
       },
       {
@@ -3013,7 +3013,7 @@
        "mecanica": "TREN",
        "cuvant": "porumbel",
        "linie": {
-        "text": "Duce o scrisoare! Leagă vagoanele: porumbel!"
+        "text": "Aduce o crenguță! Leagă vagoanele: porumbel!"
        },
        "imagine": "🕊️",
        "corect": ["po", "rum", "bel"],
@@ -3158,7 +3158,7 @@
    "niveluri": [
     {
      "nivel": 1,
-     "titlu": "Două silabe",
+     "titlu": "Primele punți",
      "intro": {
       "text": "Lio vrea să treacă râul. Pune puntea între silabe!"
      },
