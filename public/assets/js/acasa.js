@@ -178,11 +178,11 @@
   $("next").textContent = goal;
   var goalTimer = 0;
 
-  Iamlio.STICKERS.forEach(function (s) {
-    var mine = s.stars <= total;
+  // mine: e câștigat; need: ce spune Lio la atingere, cât timp e ascuns; label: eticheta de lângă el
+  function addSticker(album, emoji, name, mine, need, label) {
     var item = J.el("li", mine ? "sticker is-mine" : "sticker");
     if (mine) {
-      var button = J.button("sticker-btn", s.emoji, s.name);
+      var button = J.button("sticker-btn", emoji, name);
       button.dataset.sunet = "";
       button.addEventListener("click", function () {
         replay(button, "sare");
@@ -191,26 +191,45 @@
       });
       item.appendChild(button);
     } else {
-      // umbra abțibildului: la atingere tremură și spune câte stele mai trebuie
-      var left = s.stars - total;
-      var need = left === 1 ? "Mai ai nevoie de o stea!" : "Mai ai nevoie de " + left + (left % 100 > 0 && left % 100 < 20 ? "" : " de") + " stele!";
+      // umbra abțibildului: la atingere tremură și spune ce mai trebuie
       var locked = J.button("sticker-ascuns", undefined, "Abțibild ascuns. " + need);
       locked.dataset.sunet = "";
-      locked.appendChild(J.el("span", "umbra", s.emoji));
+      locked.appendChild(J.el("span", "umbra", emoji));
       locked.addEventListener("click", function () {
         replay(locked, "is-wrong");
         E.sound("bad");
-        var old = album.querySelector(".cat-mai");
+        var old = document.querySelector(".cat-mai");
         if (old) old.remove();
-        var label = J.el("span", "cat-mai", "★ încă " + left);
-        label.setAttribute("aria-hidden", "true");
-        item.appendChild(label);
+        var bubble = J.el("span", "cat-mai", label);
+        bubble.setAttribute("aria-hidden", "true");
+        item.appendChild(bubble);
         $("next").textContent = need;
         clearTimeout(goalTimer);
-        goalTimer = setTimeout(function () { label.remove(); $("next").textContent = goal; }, 3200);
+        goalTimer = setTimeout(function () { bubble.remove(); $("next").textContent = goal; }, 3200);
       });
       item.appendChild(locked);
     }
     album.appendChild(item);
+  }
+
+  Iamlio.STICKERS.forEach(function (s) {
+    var left = s.stars - total;
+    addSticker(album, s.emoji, s.name, s.stars <= total,
+      left === 1 ? "Mai ai nevoie de o stea!" : "Mai ai nevoie de " + left + (left % 100 > 0 && left % 100 < 20 ? "" : " de") + " stele!", "★ încă " + left);
+  });
+
+  // Câte un abțibild pentru fiecare unitate terminată la /invata/: cele de la vârsta aleasă și cele deja câștigate.
+  J.json("assets/lectii/index.json").then(function (index) {
+    var age = J.currentAge();
+    var units = (index.unitati || []).map(function (u) {
+      return Object.assign({}, u, { lessons: index.lectii.filter(function (l) { return l.unit === u.id; }).map(function (l) { return l.id; }) });
+    }).filter(function (u) { return u.age === age || Iamlio.unitDone(u); });
+    if (!units.length) return;
+    var box = $("album-unitati");
+    units.forEach(function (u) {
+      addSticker(box, u.sticker[0], u.sticker[1] + ", de la „" + u.name + "”", Iamlio.unitDone(u),
+        "Termină „" + u.name + "” la Învață!", u.name);
+    });
+    $("titlu-unitati").hidden = box.hidden = false;
   });
 })();

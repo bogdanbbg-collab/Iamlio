@@ -102,6 +102,8 @@ window.Efecte = (function () {
     open: function () { air(0.4, 0.4, 300, 2600); run([392, 523, 659, 784], 0.06, 0.14); },
     day: function () { run([392, 494, 587, 784, 988], 0.09, 0.14); },
     night: function () { run([784, 659, 523, 392], 0.16, 0.12); },
+    clap: function () { air(0.05, 0.5, 1900, 1100); air(0.1, 0.26, 900, 520); }, // o bătaie din labe, moale
+    couple: function () { tone(150, 0, 0.26, 0.09, 90); note(784, 0.02, 0.05); },
     flip: function () { air(0.13, 0.5, 900, 3200); },
     rain: function () { for (var i = 0; i < 9; i++) note(1200 + Math.random() * 1400, i * 0.07 + Math.random() * 0.04, 0.05); },
     train: function () {
