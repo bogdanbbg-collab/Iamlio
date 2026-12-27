@@ -47,7 +47,7 @@
 
   // Imaginea mare de deasupra întrebării: emoji, cuvinte, socoteli, „@ro” = steag, „@crisalida” = desen.
   // „🍎🍎 | 🍎🍎” = grupe despărțite, fiecare în cutia ei; „🎈🎈~🎈” = ultimul a plecat (scădere);
-  // „🐘 _🐜” = al doilea e desenat mic.
+  // „🐘 _🐜” = al doilea e desenat mic (doar în fața unei imagini: „ki_i” rămâne cuvânt cu un loc gol).
   function picture(value) {
     var node = el("div", "lesson-picture");
     if (FLAGS[value.slice(1)]) node.appendChild(flag(value.slice(1)));
@@ -73,16 +73,18 @@
   }
 
   function write(node, text) {
-    text.split(/(@[a-z]+|[~_].\uFE0F?)/u).forEach(function (part) {
-      if (part[0] === "@") node.appendChild(drawing(part.slice(1)));
-      else if (part[0] === "~" || part[0] === "_") node.appendChild(el("span", part[0] === "~" ? "is-away" : "is-small", part.slice(1)));
+    text.split(/(_?@[a-z]+|~.\uFE0F?|_\p{Extended_Pictographic}\uFE0F?)/u).forEach(function (part) {
+      var small = /^_[@\p{Extended_Pictographic}]/u.test(part);
+      if (small && part[1] === "@") node.appendChild(el("span", "is-small")).appendChild(drawing(part.slice(2)));
+      else if (part[0] === "@") node.appendChild(drawing(part.slice(1)));
+      else if (part[0] === "~" || small) node.appendChild(el("span", part[0] === "~" ? "is-away" : "is-small", part.slice(1)));
       else node.appendChild(document.createTextNode(part));
     });
   }
 
   // Lățimea aproximativă, în „em”: imaginile sunt cam de două ori mai late decât literele.
   function width(text) {
-    return Array.from(text.replace(/@[a-z]+/g, "🦋").replace(/[~_\uFE0F]|\u200D./gu, "")).reduce(function (sum, c) {
+    return Array.from(text.replace(/@[a-z]+/g, "🦋").replace(/[~\uFE0F]|\u200D.|_(?=\p{Extended_Pictographic})/gu, "")).reduce(function (sum, c) {
       return sum + (c === " " ? 0.3 : c.codePointAt(0) > 0x2000 ? 1.2 : 0.62);
     }, 0);
   }
@@ -170,7 +172,7 @@
       return function () {
         var item = items[n];
         var id = voice(n);
-        J.scene(lesson.scene);
+        J.scene(item.scene || lesson.scene);
         if (lesson.words) {
           var sound = "en-" + slug(item.en);
           var others = J.withOthers(item, items, 3);

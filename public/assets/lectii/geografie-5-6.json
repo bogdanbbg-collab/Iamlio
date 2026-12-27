@@ -157,7 +157,7 @@
    "scene": "apus",
    "facts": [
     {"pic": "☀️ 🌍", "teach": "În jurul Soarelui se rotesc opt planete. Una dintre ele e casa noastră.", "ask": "Câte planete se rotesc în jurul Soarelui?", "options": ["opt", "trei", "o sută"]},
-    {"pic": "☀️ @mercur", "teach": "Mercur e planeta cea mai apropiată de Soare. E și cea mai mică.", "ask": "Ce planetă e cea mai aproape de Soare?", "options": ["Mercur", "Pământul", "Neptun"]},
+    {"pic": "☀️ _@mercur", "teach": "Mercur e planeta cea mai apropiată de Soare. E și cea mai mică.", "ask": "Ce planetă e cea mai aproape de Soare?", "options": ["Mercur", "Pământul", "Neptun"]},
     {"pic": "🔴", "teach": "Pornim de la Soare: Mercur, Venus, Pământul, apoi Marte, planeta roșie.", "ask": "Pleci de la Soare și treci de Pământ. Ce planetă urmează?", "options": ["Marte", "Mercur", "Venus"]},
     {"pic": "🟠", "teach": "Jupiter e planeta cea mai mare. E mai mare decât toate celelalte la un loc!", "ask": "Ce planetă e cea mai mare?", "options": ["Jupiter", "Pământul", "Marte"]},
     {"pic": "🪐", "teach": "Saturn are inele late, făcute din bucăți de gheață și de piatră.", "ask": "Din ce sunt făcute inelele lui Saturn?", "options": ["gheață și piatră", "aur", "nori colorați"]},

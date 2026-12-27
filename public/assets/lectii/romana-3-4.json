@@ -106,7 +106,7 @@
     {"pic": "🍵 ⛄", "teach": "Ceaiul este cald. Omul de zăpadă este rece.", "ask": "Ce este rece?", "options": ["⛄ om de zăpadă", "🍵 ceai"]},
     {"pic": "🐢 🐰", "teach": "Țestoasa merge încet. Iepurele fuge repede.", "ask": "Cine fuge repede?", "options": ["🐰 iepure", "🐢 țestoasă", "🐌 melc"]},
     {"pic": "😀 😢", "teach": "Copilul vesel râde. Copilul trist plânge.", "ask": "Cine este trist?", "options": ["😢 copilul trist", "😀 copilul vesel"]},
-    {"pic": "🐳 🐟", "teach": "Balena este grea. Peștișorul este ușor.", "ask": "Cine este ușor?", "options": ["🐟 peștișor", "🐳 balenă", "🐘 elefant"]}
+    {"pic": "🐳 _🐟", "teach": "Balena este grea. Peștișorul este ușor.", "ask": "Cine este ușor?", "options": ["🐟 peștișor", "🐳 balenă", "🐘 elefant"]}
    ],
    "sort": {
     "ask": "Ce este mare și ce este mic?",

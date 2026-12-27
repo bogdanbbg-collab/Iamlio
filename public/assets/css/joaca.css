@@ -330,7 +330,7 @@ body.is-playing { overflow: hidden; }
 .joaca .go { min-height: clamp(60px, 9vh, 84px); padding: 0 1.5em; font-size: clamp(1.35rem, 2.8vh, 1.9rem); color: #fff; }
 .word { padding: 0 30px; border: 0; border-radius: 22px; background: #fff; font-size: clamp(2.2rem, min(11vw, 11vh), 4.4rem); font-weight: 800; line-height: 1.6; cursor: pointer; box-shadow: 0 5px 0 rgba(43, 45, 66, .14); }
 .word { max-width: 100%; padding-block: .17em; line-height: 1.26; text-wrap: balance; } /* o expresie lungă trece pe rândul următor */
-.word::after { content: ""; display: inline-block; width: .5em; height: .5em; margin-left: .16em; vertical-align: -.02em; background: url("../img/iconite/1f50a.webp") center / contain no-repeat; }
+.word::after { content: ""; display: inline-block; width: .62em; height: .62em; margin-left: .2em; border-radius: 50%; vertical-align: -.06em; background: #C9560F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23fff' d='M4 9.5v5h3.5l5 4v-13l-5 4z'/%3E%3Cpath d='M15.5 9a4 4 0 0 1 0 6M18.3 6.5a7.5 7.5 0 0 1 0 11'/%3E%3C/svg%3E") center / 66% no-repeat; }
 
 /* --lat: cât de lat e cartonașul; imaginea și textul din el cresc odată cu el */
 .answers { --lat: min(29vw, 27vh, 280px); }

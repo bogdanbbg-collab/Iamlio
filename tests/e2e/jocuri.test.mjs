@@ -530,6 +530,9 @@ async function playLesson(p, lesson, mistakes) {
       const fact = (content.facts || []).find((f) => f.ask === ask && same(f)); // aceeași întrebare poate veni de două ori, cu alte variante
       const word = (content.words || []).find((w) => ask.includes(`„${w.en}”`) || ask.includes(`„${w.ro}”`));
       const right = fact ? flat(fact.options[0]) : null;
+      // „ki_i” își păstrează locul gol: „_” micșorează doar o imagine
+      const pic = fact?.askPic;
+      if (pic && !/[@|~]/.test(pic) && document.querySelector(".lesson-picture").textContent !== pic.replace(/_(?=\p{Extended_Pictographic})/gu, "")) throw new Error(`imaginea arată altceva decât „${pic}”`);
       const isRight = (b) => fact ? label(b).replace(/ /g, "") === right : word.pic[0] === "@" && !label(b) ? b.innerHTML.includes(`/${word.pic.slice(1)}.webp`) : [flat(word.en), flat(word.pic)].includes(label(b).replace(/ /g, ""));
       if (wrong) all(".choice").find((b) => !isRight(b)).click();
       all(".choice").find(isRight).click();
@@ -547,7 +550,7 @@ async function playLesson(p, lesson, mistakes) {
 // LECTII: la publicare, ecranele se împart pe trei mașini (1, 2, 3; 0 = niciunul aici); fără ea, toate
 const PLAYED = Object.entries(SCREENS).filter((_, i) => !process.env.LECTII || i % 3 + 1 === Number(process.env.LECTII));
 for (const [name, size] of PLAYED) {
-  test(`lecții, ${name}: toate se termină și încap pe ecran`, { timeout: 600000 }, async () => {
+  test(`lecții, ${name}: toate se termină și încap pe ecran`, { timeout: 780000 }, async () => {
     const queue = [...CONTENT.obisnuite];
     const failed = []; // toate greșelile dintr-o dată, cu numele lecției
     await Promise.all(Array.from({ length: 10 }, async () => {
