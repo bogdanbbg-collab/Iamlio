@@ -197,6 +197,20 @@ class Voice(unittest.TestCase):
         everything = {f"{name}.mp3" for mine, _ in lectii.views().values() for name in mine}
         self.assertEqual({name for name, _ in self.items} - everything, set())
 
+    def test_clap_moves_to_the_measured_sound(self):
+        manifest = {"feminin": {"cuv-cal.mp3": "1234567890abcdef"}, "timing": {"feminin": {"cuv-cal.mp3": [[0.6, 1.2]]}}}
+        seen = lectii.view(["cuv-cal"], manifest, {"cuv-cal.mp3": ["1234567890", [0.15]]})
+        self.assertEqual(seen["timing"]["feminin"], {"cuv-cal.mp3": [[0.75, 1.2]]})
+        stale = lectii.view(["cuv-cal"], manifest, {"cuv-cal.mp3": ["alta", [0.15]]})
+        self.assertEqual(stale["timing"]["feminin"], {"cuv-cal.mp3": [[0.6, 1.2]]})
+
+    def test_every_clap_clip_has_its_onset_measured(self):
+        onsets = lectii.read(lectii.ASSETS / "audio/invata/debut.json")
+        manifest = lectii.read(lectii.ASSETS / "audio/invata/manifest.json")
+        for name, times in manifest["timing"]["feminin"].items():
+            if lectii.on_clap(name, times):
+                self.assertEqual(onsets[name][0], manifest["feminin"][name][:10], name)
+
     def test_view_keeps_versions_and_syllable_times(self):
         manifest = {"feminin": {"a.mp3": "1234567890abcdef", "b.mp3": "ffff"}, "timing": {"feminin": {"a.mp3": [0.1, 0.7]}}}
         seen = lectii.view(["a", "c"], manifest)

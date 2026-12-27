@@ -1407,6 +1407,28 @@ def adopt_line(line, mp3, timing):
     write_json_atomic(manifest_file, manifest)
 
 
+def measure_onsets(folder=None):
+    """debut.json: {fișier: [amprenta, [întârzierea sunetului în fiecare bucată]]}, măsurată o singură dată pe fișier."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    folder = folder or LESSONS_AUDIO_DIR
+    manifest, old = read_manifest(folder / "manifest.json"), read_manifest(folder / "debut.json")
+    digests = manifest.get(lectii.VOICE) or {}
+
+    def measure(name, times):
+        known = old.get(name)
+        if known and known[0] == digests[name][:10] and len(known[1]) == len(times):
+            return known
+        rate, pcm = voce.SAMPLE_RATE, voce.decode(folder / lectii.VOICE / name)
+        return [digests[name][:10], [voce.onset(pcm[2 * int(a * rate):2 * int(b * rate)]) for a, b in times]]
+
+    wanted = [(n, t) for n, t in ((manifest.get("timing") or {}).get(lectii.VOICE) or {}).items()
+              if n in digests and lectii.on_clap(n, t)]
+    with ThreadPoolExecutor(4) as pool:
+        out = dict(zip([n for n, _ in wanted], pool.map(lambda x: measure(*x), wanted)))
+    write_json_atomic(folder / "debut.json", out)
+
+
 def shared_audio():
     """Vocile care nu țin de o poveste: (nume, folder, fișiere)."""
     return [group for group in (("replicile lui Lio", LIO_AUDIO_DIR, lio_items()),
@@ -1497,6 +1519,7 @@ def cmd_audio():
         print(f"[audio] Gemini: {gemini.made} fișiere refăcute azi cu povestitorul "
               f"({gemini.budget.used}/{gemini.budget.limit} cereri folosite)"
               + (f"; oprit: {gemini.broken}" if gemini.broken else ""))
+    measure_onsets()
     lectii.write_views()  # fiecare pagină își ia doar partea ei din manifestul lecțiilor
     return 1 if failed else 0
 
