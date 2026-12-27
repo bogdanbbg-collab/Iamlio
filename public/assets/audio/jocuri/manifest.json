@@ -1,6 +1,7 @@
 {
   "feminin": {
     "meniu.mp3": "41820da08541dff4a3858e46071bba7e6f006b9f",
+    "alege-nivelul.mp3": "b15c92fcabe8310292b055bbbb8fafa87888b47c",
     "vreau-mar.mp3": "582c35b10dcf39030484de6038ac83101011b0d4",
     "vreau-banana.mp3": "6d48a9a3c51a70cfc500f28df4604a6586c53070",
     "vreau-morcov.mp3": "805bbdd8cc625ade1d209f049674454500755f12",
@@ -127,6 +128,12 @@
         [
           0.6,
           2.5
+        ]
+      ],
+      "alege-nivelul.mp3": [
+        [
+          0.6,
+          4.28
         ]
       ],
       "vreau-mar.mp3": [
@@ -848,6 +855,7 @@
   "motor": {
     "feminin": {
       "meniu.mp3": "gemini",
+      "alege-nivelul.mp3": "chirp",
       "vreau-mar.mp3": "gemini",
       "vreau-banana.mp3": "gemini",
       "vreau-morcov.mp3": "gemini",
