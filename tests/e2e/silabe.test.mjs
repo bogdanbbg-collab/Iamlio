@@ -25,6 +25,8 @@ const GAMES = json(BUILT, "assets/jocuri/silabe.json");
 const COMMON = json(BUILT, "assets/lectii/comune.json");
 const WORDS = { ...CONTENT.cuvinte, ...GAMES.cuvinte };
 
+const NOISE = '[JavaScript Error: "InvalidStateError: Navigated away from page"]';
+
 let server, browser, site;
 
 before(async () => {
@@ -50,12 +52,15 @@ async function page([width, height], { fast = 10, motion = "reduce", clips = fal
   const p = await context.newPage();
   p.problems = [];
   p.on("pageerror", (e) => p.problems.push(e.message));
-  p.on("console", (m) => { if (m.type() === "error") p.problems.push(m.text()); });
+  // Mesajul exclus e al lui Firefox însuși (fără fișier și linie), când pagina se schimbă.
+  p.on("console", (m) => { if (m.type() === "error" && m.text() !== NOISE) p.problems.push(m.text()); });
   await p.addInitScript(([k, real]) => {
     window.spoken = [];
     window.asked = [];
     const wait = window.setTimeout;
-    window.setTimeout = (f, ms, ...rest) => wait(f, (ms || 0) / k, ...rest);
+    // Rămân la timpul lor apăsarea lungă (950) și limita de descărcare (20000): altfel, pe un browser lent, orice atingere ar
+    // părea lungă și orice fișier, pierdut.
+    window.setTimeout = (f, ms, ...rest) => wait(f, ms === 950 || ms >= 20000 ? ms : (ms || 0) / k, ...rest);
     if (real) return; // sunetul adevărat
     HTMLMediaElement.prototype.play = function () {
       window.spoken.push(this.src);
@@ -273,7 +278,7 @@ test("silabe: la a doua greșeală Lio face pasul împreună cu copilul", { time
 
 test("silabe: totul se poate face doar de la tastatură", { timeout: 200000 }, async () => {
   await inParallel([...LESSONS.filter((l) => /silabe-(trei|prima|consoane)$/.test(l.id)), LEVELS[1], LEVELS[4], LEVELS[7]], 4, async (x) => {
-    const p = await page(PHONE);
+    const p = await page(PHONE, { fast: 3 }); // tastele vin pe rând: la 10x, o pauză între ele ar însemna „am terminat de bătut”
     await playAll(p, x.ecrane ? `invata/?lectie=${x.id}` : `jocuri/?joc=${x.id}`, x.ecrane || x.runde, { ritual: Boolean(x.ecrane), keyboard: true, layout: false });
     await p.context().close();
   });
@@ -1206,7 +1211,7 @@ test("bate: cine a bătut greșit cât vorbea Lio aude „Acum e rândul tău!�
   await p.waitForSelector(".laba-mare");
   await p.click(".laba-mare"); // o bătaie, în loc de două
   await p.waitForTimeout(2700);
-  for (let i = 0; i < 8 && !(await p.locator(".te-asteapta").count()); i++) {
+  for (let i = 0; i < 40 && !(await p.locator(".te-asteapta").count()); i++) {
     await p.evaluate(() => window.last.onended?.());
     await p.waitForTimeout(40);
   }

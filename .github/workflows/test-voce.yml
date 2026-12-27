@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       pregatire:
-        description: "da = generează vocile care lipsesc pe ramura aceasta (doar Chirp) și le pune la Artifacts, ca să fie ascultate înainte de publicare"
+        description: "teste = doar testele din Firefox și Safari pe ramura aceasta; da = generează vocile care lipsesc pe ramura aceasta (doar Chirp) și le pune la Artifacts, ca să fie ascultate înainte de publicare"
         required: false
         default: ""
 
@@ -18,7 +18,41 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  browsere:
+    if: inputs.pregatire == 'teste'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: "22"
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            ~/.cache/apt-browser
+            ~/.cache/ms-playwright
+          key: browser-${{ matrix.browser }}-ubuntu-24.04-${{ hashFiles('package-lock.json') }}-v1
+      - name: Instalează uneltele și browserul
+        timeout-minutes: 15
+        run: |
+          pip install -r requirements.lock
+          npm ci --ignore-scripts --no-audit --no-fund
+          scripts/instaleaza_browser.sh ${{ matrix.browser }}
+      - name: Teste în browser
+        run: |
+          python scripts/stories.py stage
+          BROWSER=${{ matrix.browser }} node --test tests/e2e/silabe.test.mjs tests/e2e/jocuri.test.mjs
+
   test:
+    if: inputs.pregatire != 'teste'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
