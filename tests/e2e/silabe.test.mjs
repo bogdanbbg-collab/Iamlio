@@ -25,7 +25,8 @@ const GAMES = json(BUILT, "assets/jocuri/silabe.json");
 const COMMON = json(BUILT, "assets/lectii/comune.json");
 const WORDS = { ...CONTENT.cuvinte, ...GAMES.cuvinte };
 
-const NOISE = '[JavaScript Error: "InvalidStateError: Navigated away from page"]';
+const AT_ONCE = NAME === "chromium" ? 6 : 3; // câte pagini deodată: celelalte browsere sunt mai lente pe mașina de test
+const NOISE = ['[JavaScript Error: "InvalidStateError: Navigated away from page"]', "Failed to load resource: WebKit encountered an internal error"];
 
 let server, browser, site;
 
@@ -52,8 +53,8 @@ async function page([width, height], { fast = 10, motion = "reduce", clips = fal
   const p = await context.newPage();
   p.problems = [];
   p.on("pageerror", (e) => p.problems.push(e.message));
-  // Mesajul exclus e al lui Firefox însuși (fără fișier și linie), când pagina se schimbă.
-  p.on("console", (m) => { if (m.type() === "error" && m.text() !== NOISE) p.problems.push(m.text()); });
+  // Mesajele excluse sunt ale browserelor de test înseși (fără fișier și linie), nu ale paginii.
+  p.on("console", (m) => { if (m.type() === "error" && !NOISE.includes(m.text())) p.problems.push(m.text()); });
   await p.addInitScript(([k, real]) => {
     window.spoken = [];
     window.asked = [];
@@ -177,6 +178,9 @@ async function answer(p, screen, how = "bine", keyboard = false) {
 // Ecranul e pregătit când jocul primește atingeri și nu vorbește nimeni.
 const watchCalm = (p) => p.evaluate(() => {
   window.liber = () => !window.Joaca.isLocked() && !window.Joaca.isTalking() && !document.querySelector("#area.is-new");
+  window.greseli = 0; // „is-wrong” stă doar o clipă pe rândul de urme
+  new MutationObserver((list) => { if (list.some((m) => m.target.matches(".urme.is-wrong"))) window.greseli++; })
+    .observe(document.querySelector("#area"), { subtree: true, attributes: true, attributeFilter: ["class"] });
 });
 
 // WebKit-ul de test cade uneori singur la schimbarea paginii („internal error”); orice altă eroare rămâne eroare.
@@ -210,13 +214,16 @@ async function playAll(p, address, screens, { ritual, how = () => "bine", keyboa
     if (layout) assert.deepEqual(await layoutProblems(p), [], at);
     const way = screen.faza === "eu" ? "bine" : how(i, screen);
     if (way !== "bine") {
+      await p.evaluate(() => { window.greseli = 0; });
       await answer(p, screen, "gresit", keyboard);
+      // la bate, greșeala se judecă abia după liniște: bătăile de dinainte ar face un singur șir cu următoarele
+      if (screen.mec === "bate") await p.waitForFunction(() => window.greseli > 0, null, { timeout: 15000 });
       if (way === "de două ori") {
-        await p.waitForTimeout(screen.mec === "bate" ? 420 : 80); // la bate, greșeala se judecă abia după liniște
+        await p.waitForTimeout(80);
         await answer(p, screen, "gresit", keyboard);
         if (screen.mec === "bate") continue; // Lio bate împreună cu copilul și trece singur mai departe
       }
-      await p.waitForTimeout(screen.mec === "bate" ? 420 : 80);
+      await p.waitForTimeout(80);
       assert.equal(await roundOf(p), round, `${at}: o greșeală nu trece mai departe`);
       if (layout) assert.deepEqual(await layoutProblems(p), [], `${at}, după greșeală`);
     }
@@ -252,7 +259,7 @@ const stars = (p, id) => p.evaluate((x) => Iamlio.starsFor(x), id);
 for (const [name, size] of Object.entries(SCREENS)) {
   test(`silabe, ${name}: toate lecțiile, recapitulările și nivelurile se termină și încap pe ecran`, { timeout: 400000 }, async () => {
     assert.equal(LEVELS.length, 9);
-    await inParallel([...LESSONS, ...LEVELS], 6, async (x) => {
+    await inParallel([...LESSONS, ...LEVELS], AT_ONCE, async (x) => {
       const p = await page(size);
       const lesson = Boolean(x.ecrane);
       await playAll(p, lesson ? `invata/?lectie=${x.id}` : `jocuri/?joc=${x.id}`, x.ecrane || x.runde, { ritual: lesson });
@@ -263,7 +270,7 @@ for (const [name, size] of Object.entries(SCREENS)) {
 }
 
 test("silabe: cu câte o greșeală pe ecran, Lio explică altfel și fiecare lecție și nivel se termină", { timeout: 400000 }, async () => {
-  await inParallel([...LESSONS, ...LEVELS], 6, async (x) => {
+  await inParallel([...LESSONS, ...LEVELS], AT_ONCE, async (x) => {
     const p = await page(PHONE);
     await playAll(p, x.ecrane ? `invata/?lectie=${x.id}` : `jocuri/?joc=${x.id}`, x.ecrane || x.runde, { ritual: Boolean(x.ecrane), how: () => "gresit" });
     assert.ok(await stars(p, x.ecrane ? `lectie-${x.id}` : x.id) >= 1, "nimeni nu pleacă fără stele");
@@ -272,7 +279,7 @@ test("silabe: cu câte o greșeală pe ecran, Lio explică altfel și fiecare le
 });
 
 test("silabe: la a doua greșeală Lio face pasul împreună cu copilul", { timeout: 400000 }, async () => {
-  await inParallel([...LESSONS, ...LEVELS], 6, async (x) => {
+  await inParallel([...LESSONS, ...LEVELS], AT_ONCE, async (x) => {
     const p = await page(PHONE);
     await playAll(p, x.ecrane ? `invata/?lectie=${x.id}` : `jocuri/?joc=${x.id}`, x.ecrane || x.runde, { ritual: Boolean(x.ecrane), how: () => "de două ori", layout: false });
     await p.context().close();

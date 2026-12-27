@@ -382,7 +382,8 @@ test("vocea: după o greșeală se repetă întrebarea; în liniște, Lio o mai 
   await open(p, "animale");
   const said = () => p.evaluate(() => window.spoken.map((s) => s.match(/([^/]+)\.mp3/)[1]));
   const [question] = await said();
-  await p.click(`.choice:not(${(await rightAnimal(p)).slice(7)})`);
+  // de la atingere încolo: pe un browser lent, Lio poate repeta întrebarea chiar înainte de ea
+  await p.evaluate((wrong) => { window.spoken.length = 1; document.querySelector(wrong).click(); }, `.choice:not(${(await rightAnimal(p)).slice(7)})`);
   await p.waitForFunction(() => window.spoken.length >= 3);
   const after = await said();
   assert.match(after[1], /^incearca-/);
