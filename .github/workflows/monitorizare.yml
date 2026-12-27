@@ -34,7 +34,7 @@ jobs:
             local home fake
             home=$(curl -s --max-time 20 -w "\n%{http_code}" "$SITE_URL/") || return 1
             fake=$(curl -s --max-time 20 -w "\n%{http_code}" "$SITE_URL/nu-exista-$RANDOM$RANDOM.json") || return 1
-            [ "${home##*$'\n'}" = "200" ] && [ "${fake##*$'\n'}" = "200" ] && ! grep -qi "iamlio\|Lio" <<< "$fake" \
+            [ "${home##*$'\n'}" = "200" ] && [ "${fake##*$'\n'}" = "200" ] \
               && ! grep -Eq "Lumea lui Lio|Lio îți citește o poveste" <<< "$home"
           }
           for wait in 30 60 90 0; do
