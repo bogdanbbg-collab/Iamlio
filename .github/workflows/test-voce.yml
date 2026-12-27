@@ -54,7 +54,12 @@ jobs:
       - name: Teste în browser
         run: |
           python scripts/stories.py stage
-          BROWSER=${{ matrix.browser }} node tests/e2e/usi.proba.mjs; SERVER=python node tests/e2e/usi.proba.mjs
+          export BROWSER=${{ matrix.browser }}
+          node tests/e2e/usi.proba.mjs
+          git fetch -q --depth 1 origin ecc700b281c2909c510c4cb2c03eeb5be55c2c94
+          git worktree add -q ../vechi ecc700b281c2909c510c4cb2c03eeb5be55c2c94
+          (cd ../vechi && python scripts/stories.py stage)
+          SITE="$PWD/../vechi/build/site" node tests/e2e/usi.proba.mjs
         env:
           DOAR: ${{ inputs.doar || '.' }}
 
