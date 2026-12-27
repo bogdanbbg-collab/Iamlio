@@ -1,0 +1,46 @@
+{
+ "lectii": [
+  {
+   "id": "romania",
+   "age": "5-6",
+   "subject": "geografie",
+   "unit": "tara-mea",
+   "title": "România",
+   "icon": "🏞️",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "@ro", "teach": "Steagul României are trei culori: albastru, galben și roșu.", "ask": "Care este steagul României?", "options": ["@ro România", "@fr Franța", "@it Italia"]},
+    {"pic": "🗺️", "teach": "România este o țară din Europa.", "ask": "Pe ce continent se află România?", "options": ["Europa", "Africa", "Asia"]},
+    {"pic": "🏙️", "teach": "Capitala României este București.", "ask": "Care este capitala României?", "options": ["București", "Brașov", "Constanța"]},
+    {"pic": "🏔️", "teach": "Munții din România se numesc Munții Carpați. Acolo trăiesc urși.", "ask": "Cum se numesc munții din România?", "options": ["Carpați", "Alpi", "Himalaya"]},
+    {"pic": "🌊", "teach": "România are ieșire la Marea Neagră.", "ask": "La ce mare mergem în România?", "options": ["Marea Neagră", "Marea Roșie", "Marea Nordului"]},
+    {"pic": "🏞️", "teach": "Dunărea este un fluviu, adică o apă curgătoare foarte mare. Ea se varsă în Marea Neagră.", "ask": "Cum se numește fluviul care se varsă în Marea Neagră?", "options": ["Dunărea", "Nilul", "Amazonul"]}
+   ],
+   "order": {
+    "ask": "Pune culorile steagului României în ordine, de la stânga la dreapta.",
+    "items": ["💙 albastru", "💛 galben", "❤️ roșu"]
+   }
+  },
+  {
+   "id": "pamant",
+   "age": "5-6",
+   "subject": "geografie",
+   "unit": "planeta",
+   "title": "Planeta Pământ",
+   "icon": "🌍",
+   "scene": "apus",
+   "facts": [
+    {"pic": "🌍", "teach": "Noi trăim pe planeta Pământ. Pământul este rotund, ca o minge.", "ask": "Cu ce seamănă Pământul?", "options": ["⚽ minge", "📦 cutie", "🍕 pizza"]},
+    {"pic": "🌍 ☀️", "teach": "Pământul se rotește în jurul Soarelui.", "ask": "În jurul cui se rotește Pământul?", "options": ["☀️ Soare", "🌙 Lună", "✈️ avion"]},
+    {"pic": "🌙 🌍", "teach": "Luna se rotește în jurul Pământului.", "ask": "Cine se rotește în jurul Pământului?", "options": ["🌙 Luna", "☀️ Soarele"]},
+    {"pic": "🌊", "teach": "Pe Pământ este mai multă apă decât uscat.", "ask": "Ce este mai mult pe Pământ?", "options": ["🌊 apă", "🏜️ uscat"]},
+    {"pic": "🐧 ❄️", "teach": "În Antarctica este foarte frig. Acolo, pe coastă, trăiesc pinguini.", "ask": "Cine trăiește în Antarctica, pe coastă?", "options": ["🐧 pinguin", "🐪 cămilă", "🐘 elefant"]},
+    {"pic": "🗺️", "teach": "Harta ne arată unde sunt locurile și cum ajungem la ele.", "ask": "Ce ne ajută să găsim drumul?", "options": ["🗺️ hartă", "🍎 măr", "🎈 balon"]}
+   ],
+   "sort": {
+    "ask": "Ce găsim unde este frig și ce găsim unde este cald?",
+    "groups": [{"name": "❄️ Frig", "items": ["🐧 pinguin", "⛄ om de zăpadă", "⛸️ patine"]}, {"name": "☀️ Cald", "items": ["🐪 cămilă", "🌵 cactus", "🌴 palmier"]}]
+   }
+  }
+ ]
+}

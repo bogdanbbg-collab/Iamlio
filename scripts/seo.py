@@ -376,13 +376,19 @@ def category_page(category, members, others, base, css_version):
 """
 
 
+# Tehnicile lui Lio, explicate părinților (public/metoda/<nume>/index.html).
+METHOD_PAGES = {"silabe": ("Bat din labe: cum înveți copilul să despartă în silabe",
+                           "tehnica lui Lio pentru silabe, pas cu pas, pe vârste, cu 2 minute de joc acasă")}
+
+
 # ---------- sitemap.xml și robots.txt ----------
 
 def write_sitemap(site, entries, by_id, base, categories=()):
     newest = max((e["lastmod"] for e in entries if e.get("lastmod")), default=None)
     rows = [url_row(f"{base}/", file_changed("public/index.html")), url_row(f"{base}/povesti/", newest),
             url_row(f"{base}/jocuri/", file_changed("public/assets/js/jocuri.js")),
-            url_row(f"{base}/invata/", file_changed("public/assets/invata.json")),
+            url_row(f"{base}/invata/", file_changed("public/assets/lectii")),
+            *[url_row(f"{base}/metoda/{name}/", file_changed(f"public/metoda/{name}/index.html")) for name in METHOD_PAGES],
             url_row(f"{base}/despre.html", file_changed("public/despre.html")),
             url_row(f"{base}/confidentialitate.html", file_changed("public/confidentialitate.html"))]
     for category, members in categories:
@@ -446,6 +452,7 @@ def write_llms(site, entries, by_id, base, categories=()):
               f"- [Biblioteca de povești]({base}/povesti/): toate poveștile, cu filtre după categorie și durată",
               f"- [Jocurile lui Lio]({base}/jocuri/): jocuri educative explicate cu voce, pentru 3–4, 5–6 și 7–8 ani",
               f"- [Învață cu Lio]({base}/invata/): lecții interactive de română, matematică, engleză, geografie și biologie, pe vârste",
+              *[f"- [{title}]({base}/metoda/{name}/): {about}" for name, (title, about) in METHOD_PAGES.items()],
               f"- [Despre Iamlio]({base}/despre.html): cum sunt făcute poveștile (reguli de calitate și siguranță)",
               f"- [Confidențialitate]({base}/confidentialitate.html): ce date se folosesc (doar totaluri, fără "
               "reclame, fără urmărire)",

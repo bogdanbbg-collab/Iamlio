@@ -1,5 +1,6 @@
 // Imaginile „oficiale” ale site-ului, făcute din Lio 3D (public/assets/img/lume/lio.webp):
 // - public/assets/img/og-image.jpg (1200×630): apare când cineva trimite un link spre iamlio.ro;
+// - public/assets/img/og-silabe.jpg: același lucru pentru pagina /metoda/silabe/;
 // - iconițele aplicației: public/assets/img/icon-180/192/512.png, icon-maskable-512.png, public/favicon.png și favicon.ico.
 // Rulare, după ce se schimbă lio.webp: node scripts/og_image.mjs (?v= din pagini se pune singur la publicare)
 import { readFileSync, writeFileSync } from "node:fs";
@@ -30,6 +31,18 @@ p { display: inline-block; margin: 26px 0 0; padding: 8px 30px; border-radius: 9
 </style></head><body><img class="pufi" src="${webp("pufi")}"><img class="lio" src="${webp("lio")}"><img class="mia" src="${webp("mia")}"><img class="hopi" src="${webp("hopi")}">
 <div><h1>Lumea lui <span>Lio</span></h1><p>Povești, jocuri și lecții pentru copii</p></div></body></html>`;
 
+const paw = '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="16.4" rx="6.2" ry="5.2"/><ellipse cx="4.2" cy="11.2" rx="2.4" ry="3.1"/>' +
+  '<ellipse cx="9" cy="5.8" rx="2.5" ry="3.4"/><ellipse cx="15" cy="5.8" rx="2.5" ry="3.4"/><ellipse cx="19.8" cy="11.2" rx="2.4" ry="3.1"/></svg>';
+const silabe = og.replace(/<\/style>[\s\S]*/, `
+.bate { left: 70px; height: 560px; bottom: 26px; }
+h1 { font-size: 104px; }
+p { font-size: 38px; }
+.urme { position: static; display: flex; justify-content: center; gap: 120px; margin-top: 26px; }
+.urme span { display: grid; justify-items: center; width: 150px; color: #fff; font-size: 74px; font-weight: 800; line-height: 1; -webkit-text-stroke: 12px ${M}; paint-order: stroke fill; }
+.urme svg { width: 104px; fill: #C9560F; filter: drop-shadow(0 0 0 #fff) drop-shadow(0 5px 5px rgba(60, 25, 0, .4)); }
+</style></head><body><img class="bate" src="${webp("lio-bate-2")}">
+<div style="top:84px"><h1>Bat din <span>labe!</span></h1><p>Cum înveți copilul silabele</p><div class="urme"><span>${paw}ca</span><span>${paw}să</span></div></div></body></html>`);
+
 // capul lui Lio pe un fundal cald, plin; k = cât din lățimea iconiței ocupă coama
 const icon = (size, k, round) => {
   const scale = size * k / 418; // în lio.webp (426×633), coama are 418 px lățime, cu centrul la (212, 180)
@@ -48,6 +61,7 @@ async function draw(html, width, height, transparent, type = "png") {
   return png;
 }
 writeFileSync(join(IMG, "og-image.jpg"), await draw(og, 1200, 630, false, "jpeg"));
+writeFileSync(join(IMG, "og-silabe.jpg"), await draw(silabe, 1200, 630, false, "jpeg"));
 for (const size of [180, 192, 512]) writeFileSync(join(IMG, `icon-${size}.png`), await draw(icon(size, .86), size, size));
 writeFileSync(join(IMG, "icon-maskable-512.png"), await draw(icon(512, .68), 512, 512));
 writeFileSync(join(ROOT, "public/favicon.png"), await draw(icon(96, 1, true), 96, 96, true));
@@ -58,4 +72,4 @@ head.writeUInt16LE(1, 2); head.writeUInt16LE(1, 4); head.writeUInt8(48, 6); head
 head.writeUInt16LE(1, 10); head.writeUInt16LE(32, 12); head.writeUInt32LE(small.length, 14); head.writeUInt32LE(22, 18);
 writeFileSync(join(ROOT, "public/favicon.ico"), Buffer.concat([head, small]));
 await browser.close();
-console.log("og-image.jpg, icon-*.png, favicon.png, favicon.ico");
+console.log("og-image.jpg, og-silabe.jpg, icon-*.png, favicon.png, favicon.ico");

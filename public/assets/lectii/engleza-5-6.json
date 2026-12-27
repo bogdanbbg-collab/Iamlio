@@ -1,0 +1,38 @@
+{
+ "lectii": [
+  {
+   "id": "en-familie",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "eu-familia",
+   "title": "Familia în engleză",
+   "icon": "👪",
+   "scene": "gradina",
+   "words": [
+    {"pic": "👩", "en": "mother", "ro": "mamă"},
+    {"pic": "👨", "en": "father", "ro": "tată"},
+    {"pic": "👶", "en": "baby", "ro": "bebeluș"},
+    {"pic": "👵", "en": "grandmother", "ro": "bunică"},
+    {"pic": "👴", "en": "grandfather", "ro": "bunic"},
+    {"pic": "👧", "en": "girl", "ro": "fată"}
+   ]
+  },
+  {
+   "id": "en-mancare",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "la-masa",
+   "title": "Mâncarea în engleză",
+   "icon": "🍎",
+   "scene": "gradina",
+   "words": [
+    {"pic": "🍎", "en": "apple", "ro": "măr"},
+    {"pic": "🍞", "en": "bread", "ro": "pâine"},
+    {"pic": "🥛", "en": "milk", "ro": "lapte"},
+    {"pic": "🥚", "en": "egg", "ro": "ou"},
+    {"pic": "🧀", "en": "cheese", "ro": "brânză"},
+    {"pic": "🍌", "en": "banana", "ro": "banană"}
+   ]
+  }
+ ]
+}

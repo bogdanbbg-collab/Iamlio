@@ -1,0 +1,46 @@
+{
+ "lectii": [
+  {
+   "id": "corp",
+   "age": "7-8",
+   "subject": "biologie",
+   "unit": "corp-interior",
+   "title": "Corpul uman",
+   "icon": "💪",
+   "scene": "apus",
+   "facts": [
+    {"pic": "❤️", "teach": "Inima este un mușchi. Ea pompează sângele prin tot corpul.", "ask": "Ce face inima?", "options": ["pompează sângele", "digeră mâncarea", "aude sunetele"]},
+    {"pic": "🫁", "teach": "Cu plămânii respirăm. Ei iau oxigen din aer.", "ask": "Cu ce respirăm?", "options": ["cu plămânii", "cu stomacul", "cu oasele"]},
+    {"pic": "🧠", "teach": "Creierul conduce corpul: gândește, simte și ține minte.", "ask": "Ce organ ne ajută să ținem minte?", "options": ["creierul", "inima", "stomacul"]},
+    {"pic": "🦴 💀", "teach": "Scheletul ne susține corpul. Un adult are cam două sute șase oase.", "ask": "Ce ne susține corpul?", "options": ["scheletul", "părul", "unghiile"]},
+    {"pic": "🍎 ➡️", "teach": "Mâncarea ajunge în stomac, unde începe să fie transformată în bucățele tot mai mici.", "ask": "Unde ajunge mâncarea după ce o înghițim?", "options": ["în stomac", "în plămâni", "în creier"]},
+    {"pic": "✋", "teach": "Pielea ne acoperă și ne apără. Este cel mai mare organ al corpului.", "ask": "Care este cel mai mare organ al corpului?", "options": ["pielea", "nasul", "inima"]}
+   ],
+   "sort": {
+    "ask": "Care sunt în interiorul corpului și care se văd din afară?",
+    "groups": [{"name": "🔍 În interior", "items": ["inimă", "plămâni", "stomac"]}, {"name": "👀 Se văd", "items": ["ochi", "urechi", "nas"]}]
+   }
+  },
+  {
+   "id": "grupe",
+   "age": "7-8",
+   "subject": "biologie",
+   "unit": "lumea-vie",
+   "title": "Lumea animalelor",
+   "icon": "🐾",
+   "scene": "padure",
+   "facts": [
+    {"pic": "🐶 🥛", "teach": "Mamiferele își hrănesc puii cu lapte. Câinele, vaca și omul sunt mamifere.", "ask": "Care animal este mamifer?", "options": ["🐶 câine", "🐔 găină", "🐟 pește"]},
+    {"pic": "🐳", "teach": "Balena trăiește în apă, dar nu este pește. Este mamifer și iese la suprafață să respire.", "ask": "Ce este balena?", "options": ["mamifer", "pește", "insectă"]},
+    {"pic": "🐦", "teach": "Păsările au pene și fac ouă. Unele, ca pinguinul, nu pot zbura.", "ask": "Ce au toate păsările?", "options": ["pene", "blană", "solzi"]},
+    {"pic": "🐟", "teach": "Peștii respiră sub apă cu ajutorul branhiilor.", "ask": "Cu ce respiră peștii?", "options": ["cu branhii", "cu pene", "cu aripi"]},
+    {"pic": "🐜", "teach": "Insectele au șase picioare. Furnica și albina sunt insecte.", "ask": "Câte picioare are o insectă?", "options": ["6", "8", "4"]},
+    {"pic": "🕷️", "teach": "Păianjenul are opt picioare, așa că nu este insectă.", "ask": "De ce nu este păianjenul o insectă?", "options": ["are 8 picioare", "este mic", "este negru"]}
+   ],
+   "sort": {
+    "ask": "Care sunt mamifere și care sunt păsări?",
+    "groups": [{"name": "🥛 Mamifere", "items": ["🐬 delfin", "🐶 câine", "🐴 cal"]}, {"name": "🐦 Păsări", "items": ["🐧 pinguin", "🦉 bufniță", "🐔 găină"]}]
+   }
+  }
+ ]
+}

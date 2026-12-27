@@ -74,8 +74,14 @@ confirmă; cercul se repetă până nu mai rămâne nimic grav. Agenții sunt î
   - `povesti/index.html` + `assets/js/library.js` — biblioteca de povești
   - `poveste.html` + `assets/js/reader.js` — cititorul cu întoarcere de pagină și voce
   - `jocuri/index.html` + `assets/js/jocuri.js` — jocurile pe vârste (3–4, 5–6, 7–8 ani); replicile în `assets/jocuri-replici.json`
-  - `invata/index.html` + `assets/js/invata.js` — lecțiile pe materii și vârste; tot conținutul e în `assets/invata.json`
+  - `invata/index.html` + `assets/js/invata.js` — lecțiile: vârsta → materia → unitățile, fiecare o potecă cu recapitulare la capăt
+    (`invata/?lectie=<id>` deschide direct o lecție, `jocuri/?joc=<id>` un joc). Conținutul: `assets/lectii/index.json`
+    (materii, unități, numele lecțiilor) și câte un fișier `<materie>-<vârstă>.json`, descărcat abia când se deschide o lecție
     (o noțiune: `teach` = explicația, `ask` = întrebarea, `options` = variantele, **prima e cea corectă**)
+  - `assets/js/tehnici.js` + `assets/css/tehnici.css` — ecranele cu tehnică (bate din labe, trenul, puntea, coșul…) și ritualul;
+    conținutul lor („ecrane”, `assets/jocuri/silabe.json`) se scrie în `planificare/pilot-silabe/continut.json` și se transformă
+    cu `python3 scripts/lectii.py` — nu se modifică de mână în `assets/`
+  - `assets/js/parinti.js` — cartonașul „Pentru părinți” și „Trimite tehnica”; `metoda/silabe/index.html` — pagina tehnicii
   - `assets/js/joaca.js` + `assets/css/joaca.css` — motorul comun al jocurilor și lecțiilor (voce, runde, stele)
   - vocile lor sunt în `assets/audio/jocuri|invata|engleza/` (generate automat); subpaginile au `<base href="../">`
   - `assets/css/lume.css` — aspectul „Lumii lui Lio”: scena de pe prima pagină, decorurile, butoanele, animațiile;
@@ -87,7 +93,7 @@ confirmă; cercul se repetă până nu mai rămâne nimic grav. Agenții sunt î
   - `assets/js/iamlio.js` — funcții comune (vocea, contorul de citiri, Lio animat)
   - `assets/css/style.css` — stilurile (responsive: telefon, tabletă, calculator)
   - `assets/img/og-image.jpg`, `assets/img/icon-*.png`, `favicon.png`, `favicon.ico` — făcute din Lio 3D (`assets/img/lume/lio.webp`) cu
-    `node scripts/og_image.mjs`
+    `node scripts/og_image.mjs` (și `og-silabe.jpg`, pentru `/metoda/silabe/`)
   - `404.html` — „Ne-am rătăcit!”, arătată de server la adrese greșite (`ErrorDocument` în `.htaccess`)
   - `assets/lio-replici.json` — ce spune Lio când e atins pe pagina principală
   - `api/citiri.php` — contorul „citită de X ori” (PHP; datele stau în `api/data/citiri.json` pe server)
@@ -103,6 +109,8 @@ confirmă; cercul se repetă până nu mai rămâne nimic grav. Agenții sunt î
 - `scripts/seo.py` — tot ce ajută la găsirea în Google și în asistenții AI (paginile statice, sitemap, llms.txt,
   datele structurate; codurile de verificare din variabilele `GOOGLE_SITE_VERIFICATION` și `BING_SITE_VERIFICATION`)
 - `scripts/canon.py` — valorile oficiale: stilul imaginilor, descrierea și vocea lui Lio, câmpurile `review`
+- `scripts/lectii.py` — conținutul lecțiilor și jocurilor pe fișiere mici și manifestele mici de voce
+  (`assets/audio/manifeste/`, generate); `--verifica` spune dacă sunt la zi
 - `sablon/story.json` — șablonul de poveste (generat din `canon.py` cu `python3 scripts/stories.py template`)
 - `scripts/pregatire.py` — repararea automată a poveștilor (`stories.py prepare`)
 - `scripts/imagini.py` — generarea automată a imaginilor lipsă, în ordine: Gemini (`GEMINI_API_KEY`), Cloudflare

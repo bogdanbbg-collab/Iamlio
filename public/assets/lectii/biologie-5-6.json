@@ -1,0 +1,46 @@
+{
+ "lectii": [
+  {
+   "id": "plante",
+   "age": "5-6",
+   "subject": "biologie",
+   "unit": "plantele",
+   "title": "Cum cresc plantele",
+   "icon": "🌱",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🫘 🌱", "teach": "Dintr-o sămânță mică iese o plantă mică. Apoi planta crește.", "ask": "Din ce crește o plantă?", "options": ["🫘 sămânță", "🔑 cheie", "⚽ minge"]},
+    {"pic": "💧 ☀️", "teach": "Plantele au nevoie de apă și de lumină ca să crească.", "ask": "De ce are nevoie planta ca să crească?", "options": ["💧 apă", "🍫 ciocolată", "🎈 balon"]},
+    {"pic": "@radacina", "teach": "Rădăcina stă în pământ și bea apă pentru plantă.", "ask": "Cine bea apa din pământ?", "options": ["rădăcina", "floarea", "frunza"]},
+    {"pic": "🌸 🍎", "teach": "Din floarea mărului se face un măr.", "ask": "Din ce se face mărul?", "options": ["🌸 floare", "🍂 frunză uscată", "🌧️ nor"]},
+    {"pic": "🐝 🌻", "teach": "Albina duce polen de la o floare la alta și ajută florile să facă fructe.", "ask": "Cine ajută florile să facă fructe?", "options": ["🐝 albina", "🐟 peștele", "🐱 pisica"]},
+    {"pic": "🌳 🌬️", "teach": "Frunzele copacilor fac oxigen. Noi avem nevoie de el ca să respirăm.", "ask": "Cine face oxigen pentru noi?", "options": ["🌳 copacii", "🚗 mașinile", "🏠 casele"]}
+   ],
+   "sort": {
+    "ask": "Ce este plantă și ce este animal?",
+    "groups": [{"name": "🌱 Plantă", "items": ["🌳 copac", "🌻 floarea-soarelui", "🌵 cactus"]}, {"name": "🐾 Animal", "items": ["🐸 broască", "🦋 fluture", "🐢 țestoasă"]}]
+   }
+  },
+  {
+   "id": "hrana",
+   "age": "5-6",
+   "subject": "biologie",
+   "unit": "animale-hrana",
+   "title": "Ce mănâncă animalele?",
+   "icon": "🥕",
+   "scene": "padure",
+   "facts": [
+    {"pic": "🐰 🌿", "teach": "Iepurele mănâncă plante. Este ierbivor.", "ask": "Ce mănâncă iepurele?", "options": ["🌿 iarbă", "🍖 carne", "🐟 pește"]},
+    {"pic": "🦁 🍖", "teach": "Leul mănâncă carne. Este carnivor.", "ask": "Cine mănâncă doar carne?", "options": ["🦁 leul", "🐰 iepurele", "🐮 vaca"]},
+    {"pic": "🐻", "teach": "Ursul mănâncă și fructe, și pește, și miere. Este omnivor.", "ask": "Cine mănâncă și plante, și carne?", "options": ["🐻 ursul", "🐰 iepurele", "🐮 vaca"]},
+    {"pic": "🐿️ 🌰", "teach": "Veverița strânge castane și nuci pentru iarnă.", "ask": "Ce strânge veverița pentru iarnă?", "options": ["🌰 castane", "🍕 pizza", "🐟 pești"]},
+    {"pic": "🦉 🌙", "teach": "Bufnița doarme ziua și vânează noaptea.", "ask": "Când vânează bufnița?", "options": ["🌙 noaptea", "☀️ ziua"]},
+    {"pic": "🐛 @crisalida 🦋", "teach": "Omida mănâncă multe frunze, apoi se învelește într-o crisalidă. Din crisalidă iese un fluture!", "ask": "În ce se transformă omida?", "options": ["🦋 fluture", "🐸 broască", "🐦 pasăre"]}
+   ],
+   "order": {
+    "ask": "Cum apare un fluture? Pune totul în ordine, începând cu oul.",
+    "items": ["🥚 ou", "🐛 omidă", "@crisalida crisalidă", "🦋 fluture"]
+   }
+  }
+ ]
+}

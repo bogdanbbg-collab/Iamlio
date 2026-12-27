@@ -1,0 +1,43 @@
+{
+ "lectii": [
+  {
+   "id": "comparam",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "numere-10",
+   "title": "Mai mare, mai mic",
+   "icon": "⚖️",
+   "scene": "apus",
+   "facts": [
+    {"pic": "5 și 3", "teach": "Cinci este mai mare decât trei.", "ask": "Care număr este cel mai mare?", "options": ["8", "6", "3"]},
+    {"pic": "1, 2, 3", "teach": "Când numărăm, numărul spus primul este mai mic. Unu este mai mic decât doi.", "ask": "Care număr este cel mai mic?", "options": ["2", "5", "9"]},
+    {"pic": "3, 4, 5", "teach": "După patru vine cinci.", "ask": "Ce număr vine după șase?", "options": ["7", "5", "8"], "askPic": "6, …"},
+    {"pic": "8, 9, 10", "teach": "Înainte de nouă stă opt.", "ask": "Ce număr stă înainte de opt?", "options": ["7", "9", "6"], "askPic": "…, 8"},
+    {"pic": "6 + 4 = 10", "teach": "Șase și patru sunt prieteni: împreună fac zece.", "ask": "Cât mai pui lângă șapte, ca să faci zece?", "options": ["3", "2", "4"], "askPic": "7 + … = 10"},
+    {"pic": "2, 4, 6, 8", "teach": "Putem sări din doi în doi: doi, patru, șase, opt.", "ask": "Sărim din doi în doi. Ce urmează după opt?", "options": ["10", "9", "12"], "askPic": "4, 6, 8, …"}
+   ],
+   "sort": {
+    "ask": "Ce numere sunt mai mici decât cinci și ce numere sunt mai mari?",
+    "groups": [{"name": "🐜 Mai mici decât 5", "items": ["1", "3", "4"]}, {"name": "🐘 Mai mari decât 5", "items": ["6", "8", "9"]}]
+   }
+  },
+  {
+   "id": "adunare",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "adun-scad",
+   "title": "Adunăm și scădem",
+   "icon": "➕",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🍎🍎 + 🍎", "teach": "Adunăm: punem la un loc. Două mere și încă un măr fac trei mere.", "ask": "Cât fac trei plus unu?", "options": ["4", "3", "5"], "askPic": "🍎🍎🍎 + 🍎"},
+    {"pic": "🍓🍓 + 🍓🍓", "teach": "Doi și cu doi fac patru.", "ask": "Cât fac trei plus trei?", "options": ["6", "5", "7"], "askPic": "🍓🍓🍓 + 🍓🍓🍓"},
+    {"pic": "🖐️ + 🖐️", "teach": "Cinci degete și încă cinci degete fac zece degete.", "ask": "Cât fac cinci plus cinci?", "options": ["10", "9", "8"], "askPic": "5 + 5"},
+    {"pic": "5 + 0 = 5", "teach": "Dacă adunăm zero, numărul rămâne la fel. Cinci plus zero fac cinci.", "ask": "Cât fac șapte plus zero?", "options": ["7", "0", "8"], "askPic": "7 + 0"},
+    {"pic": "2 + 3 = 3 + 2", "teach": "Ordinea nu contează. Doi plus trei fac cinci, iar trei plus doi fac tot cinci.", "ask": "Dacă patru plus doi fac șase, cât fac doi plus patru?", "options": ["6", "5", "8"], "askPic": "2 + 4"},
+    {"pic": "🎈🎈~🎈", "teach": "Scădem: luăm din grămadă. Aveam trei baloane, unul a zburat și au rămas două.", "ask": "Ai cinci mere și mănânci unul. Câte rămân?", "options": ["4", "5", "6"], "askPic": "🍎🍎🍎🍎~🍎"}
+   ],
+   "order": {"ask": "Pune numerele în ordine, de la cel mai mic la cel mai mare.", "items": ["2", "4", "7", "9"]}
+  }
+ ]
+}

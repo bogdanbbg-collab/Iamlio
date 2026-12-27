@@ -1,0 +1,31 @@
+{
+ "jocuri": [
+  {
+   "id": "bate",
+   "age": "3-4",
+   "title": "Bate din labe!",
+   "icon": "👏",
+   "scene": "pajiste",
+   "niveluri": 3,
+   "fisier": "silabe"
+  },
+  {
+   "id": "silabe-tren",
+   "age": "5-6",
+   "title": "Trenul silabelor",
+   "icon": "🚂",
+   "scene": "gradina",
+   "niveluri": 3,
+   "fisier": "silabe"
+  },
+  {
+   "id": "liniuta",
+   "age": "7-8",
+   "title": "Liniuța la locul ei",
+   "icon": "✏️",
+   "scene": "lac",
+   "niveluri": 3,
+   "fisier": "silabe"
+  }
+ ]
+}

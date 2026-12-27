@@ -1,0 +1,563 @@
+{
+ "materii": [
+  {"id": "romana", "name": "Română", "icon": "📖", "color": "#FFDDB8"},
+  {"id": "matematica", "name": "Matematică", "icon": "🔢", "color": "#DCE6FF"},
+  {"id": "engleza", "name": "Engleză", "icon": "💬", "color": "#FFD6DE"},
+  {"id": "geografie", "name": "Geografie", "icon": "🌍", "color": "#CFEAF7"},
+  {"id": "biologie", "name": "Natură și corp", "icon": "🌱", "color": "#D8F0D2"}
+ ],
+ "cum": "Cum se spune „{ro}” în engleză?",
+ "replici": {
+  "vesel": {
+   "meniu-invata": "Ce învățăm astăzi? Alege o lecție și hai să descoperim ceva nou!",
+   "en-asculta": "Ascultă și alege imaginea."
+  }
+ },
+ "unitati": [
+  {
+   "id": "bat-din-labe",
+   "subject": "romana",
+   "age": "3-4",
+   "name": "Bat din labe",
+   "sticker": ["🥁", "tobă"],
+   "rec": "rec-romana-3-4-3"
+  },
+  {
+   "id": "cuvinte-lume",
+   "subject": "romana",
+   "age": "3-4",
+   "name": "Cuvinte despre lumea mea",
+   "sticker": ["🧸", "ursuleț"],
+   "rec": "rec-cuvinte-lume"
+  },
+  {
+   "id": "silabe-5-6",
+   "subject": "romana",
+   "age": "5-6",
+   "name": "Silabe",
+   "sticker": ["🎪", "cort de circ"],
+   "rec": "rec-romana-5-6-1"
+  },
+  {
+   "id": "sunete",
+   "subject": "romana",
+   "age": "5-6",
+   "name": "Sunete",
+   "sticker": ["🎺", "trompetă"],
+   "rec": "rec-sunete"
+  },
+  {
+   "id": "silabe-7-8",
+   "subject": "romana",
+   "age": "7-8",
+   "name": "Silabe la școală",
+   "sticker": ["🌉", "pod"],
+   "rec": "rec-romana-7-8-1"
+  },
+  {
+   "id": "scriem-corect",
+   "subject": "romana",
+   "age": "7-8",
+   "name": "Scriem corect",
+   "sticker": ["🪄", "baghetă magică"],
+   "rec": "rec-scriem-corect"
+  },
+  {
+   "id": "comoara",
+   "subject": "romana",
+   "age": "7-8",
+   "name": "Comoara de cuvinte",
+   "sticker": ["🔑", "cheie de aur"],
+   "rec": "rec-comoara"
+  },
+  {
+   "id": "numar-cu-laba",
+   "subject": "matematica",
+   "age": "3-4",
+   "name": "Număr cu laba",
+   "sticker": ["🧩", "piesă de puzzle"],
+   "rec": "rec-numar-cu-laba"
+  },
+  {
+   "id": "forme-siruri",
+   "subject": "matematica",
+   "age": "3-4",
+   "name": "Forme și șiruri",
+   "sticker": ["🪁", "zmeu"],
+   "rec": "rec-forme-siruri"
+  },
+  {
+   "id": "numere-10",
+   "subject": "matematica",
+   "age": "5-6",
+   "name": "Numerele până la 10",
+   "sticker": ["🎲", "zar"],
+   "rec": "rec-numere-10"
+  },
+  {
+   "id": "adun-scad",
+   "subject": "matematica",
+   "age": "5-6",
+   "name": "Adun și scad",
+   "sticker": ["🍭", "acadea"],
+   "rec": "rec-adun-scad"
+  },
+  {
+   "id": "tabla-inmultirii",
+   "subject": "matematica",
+   "age": "7-8",
+   "name": "Tabla înmulțirii",
+   "sticker": ["🎠", "carusel"],
+   "rec": "rec-tabla-inmultirii"
+  },
+  {
+   "id": "ceas-calendar",
+   "subject": "matematica",
+   "age": "7-8",
+   "name": "Ceasul și calendarul",
+   "sticker": ["⏳", "clepsidră"],
+   "rec": "rec-ceas-calendar"
+  },
+  {
+   "id": "primele-cuvinte",
+   "subject": "engleza",
+   "age": "3-4",
+   "name": "Primele cuvinte",
+   "sticker": ["🦜", "papagal"],
+   "rec": "rec-primele-cuvinte"
+  },
+  {
+   "id": "eu-familia",
+   "subject": "engleza",
+   "age": "5-6",
+   "name": "Eu și familia",
+   "sticker": ["🏡", "casă cu grădină"],
+   "rec": "rec-eu-familia"
+  },
+  {
+   "id": "la-masa",
+   "subject": "engleza",
+   "age": "5-6",
+   "name": "La masă",
+   "sticker": ["🍰", "prăjitură"],
+   "rec": "rec-la-masa"
+  },
+  {
+   "id": "ma-prezint",
+   "subject": "engleza",
+   "age": "7-8",
+   "name": "Mă prezint",
+   "sticker": ["🎩", "joben"],
+   "rec": "rec-ma-prezint"
+  },
+  {
+   "id": "vremea",
+   "subject": "geografie",
+   "age": "3-4",
+   "name": "Vremea și cerul",
+   "sticker": ["⛄", "om de zăpadă"],
+   "rec": "rec-vremea"
+  },
+  {
+   "id": "locuri-lume",
+   "subject": "geografie",
+   "age": "3-4",
+   "name": "Locuri",
+   "sticker": ["🎡", "roată mare"],
+   "rec": "rec-locuri-lume"
+  },
+  {
+   "id": "tara-mea",
+   "subject": "geografie",
+   "age": "5-6",
+   "name": "Țara mea",
+   "sticker": ["🏞️", "peisaj"],
+   "rec": "rec-tara-mea"
+  },
+  {
+   "id": "planeta",
+   "subject": "geografie",
+   "age": "5-6",
+   "name": "Planeta",
+   "sticker": ["🌕", "lună plină"],
+   "rec": "rec-planeta"
+  },
+  {
+   "id": "europa",
+   "subject": "geografie",
+   "age": "7-8",
+   "name": "Europa",
+   "sticker": ["🗼", "turn"],
+   "rec": "rec-europa"
+  },
+  {
+   "id": "lumea",
+   "subject": "geografie",
+   "age": "7-8",
+   "name": "Lumea",
+   "sticker": ["🧭", "busolă"],
+   "rec": "rec-lumea"
+  },
+  {
+   "id": "corpul-meu",
+   "subject": "biologie",
+   "age": "3-4",
+   "name": "Corpul meu",
+   "sticker": ["🧤", "mănuși"],
+   "rec": "rec-corpul-meu"
+  },
+  {
+   "id": "animalele",
+   "subject": "biologie",
+   "age": "3-4",
+   "name": "Animalele",
+   "sticker": ["🐑", "oaie"],
+   "rec": "rec-animalele"
+  },
+  {
+   "id": "plantele",
+   "subject": "biologie",
+   "age": "5-6",
+   "name": "Plante",
+   "sticker": ["🌻", "floarea-soarelui"],
+   "rec": "rec-plantele"
+  },
+  {
+   "id": "animale-hrana",
+   "subject": "biologie",
+   "age": "5-6",
+   "name": "Animale",
+   "sticker": ["🦔", "arici"],
+   "rec": "rec-animale-hrana"
+  },
+  {
+   "id": "corp-interior",
+   "subject": "biologie",
+   "age": "7-8",
+   "name": "Corpul din interior",
+   "sticker": ["🦴", "os"],
+   "rec": "rec-corp-interior"
+  },
+  {
+   "id": "lumea-vie",
+   "subject": "biologie",
+   "age": "7-8",
+   "name": "Lumea vie",
+   "sticker": ["🦕", "dinozaur"],
+   "rec": "rec-lumea-vie"
+  }
+ ],
+ "lectii": [
+  {
+   "id": "silabe-doua",
+   "title": "Două bătăi: ca-să",
+   "tts": "Două bătăi… ca… să",
+   "icon": "🏠",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "bat-din-labe"
+  },
+  {
+   "id": "silabe-una",
+   "title": "O singură bătaie: urs",
+   "icon": "🐻",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "bat-din-labe"
+  },
+  {
+   "id": "silabe-trei",
+   "title": "Trei bătăi: pi-si-că",
+   "tts": "Trei bătăi… pi… si… că",
+   "icon": "🐱",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "bat-din-labe"
+  },
+  {
+   "id": "silabe-scurt-lung",
+   "title": "Cuvânt scurt, cuvânt lung",
+   "icon": "🐿️",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "bat-din-labe"
+  },
+  {
+   "id": "opuse",
+   "title": "Cuvinte opuse",
+   "icon": "🐘",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "cuvinte-lume"
+  },
+  {
+   "id": "obiecte",
+   "title": "La ce folosesc?",
+   "icon": "✏️",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "cuvinte-lume"
+  },
+  {"id": "silabe", "title": "Silabe", "icon": "👏", "age": "5-6", "subject": "romana", "unit": "silabe-5-6"},
+  {
+   "id": "silabe-lipesc",
+   "title": "Lipesc silabele",
+   "icon": "🍌",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "silabe-5-6"
+  },
+  {
+   "id": "silabe-prima",
+   "title": "Prima silabă",
+   "icon": "🚗",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "silabe-5-6"
+  },
+  {
+   "id": "silabe-ascund",
+   "title": "Ascund o silabă",
+   "icon": "🙈",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "silabe-5-6"
+  },
+  {"id": "vocale", "title": "Vocalele", "icon": "🎵", "age": "5-6", "subject": "romana", "unit": "sunete"},
+  {
+   "id": "silabe-consoane",
+   "title": "Mun-te, cas-tra-ve-te",
+   "tts": "Mun… te… cas… tra… ve… te",
+   "icon": "🥒",
+   "age": "7-8",
+   "subject": "romana",
+   "unit": "silabe-7-8"
+  },
+  {
+   "id": "silabe-impreuna",
+   "title": "Floa-re: două vocale, o bătaie",
+   "tts": "Floa… re: două vocale, o bătaie",
+   "icon": "🌸",
+   "age": "7-8",
+   "subject": "romana",
+   "unit": "silabe-7-8"
+  },
+  {
+   "id": "silabe-capcane",
+   "title": "Capcanele: ceas, pomi, copiii",
+   "icon": "⏰",
+   "age": "7-8",
+   "subject": "romana",
+   "unit": "silabe-7-8"
+  },
+  {
+   "id": "silabe-rand",
+   "title": "La capăt de rând",
+   "icon": "✏️",
+   "age": "7-8",
+   "subject": "romana",
+   "unit": "silabe-7-8"
+  },
+  {
+   "id": "corect",
+   "title": "Scriem corect",
+   "icon": "✍️",
+   "age": "7-8",
+   "subject": "romana",
+   "unit": "scriem-corect"
+  },
+  {
+   "id": "parti",
+   "title": "Substantiv, verb, adjectiv",
+   "icon": "🔎",
+   "age": "7-8",
+   "subject": "romana",
+   "unit": "comoara"
+  },
+  {
+   "id": "pana5",
+   "title": "Numărăm până la 5",
+   "icon": "🖐️",
+   "age": "3-4",
+   "subject": "matematica",
+   "unit": "numar-cu-laba"
+  },
+  {
+   "id": "forme-obiecte",
+   "title": "Forme din jur",
+   "icon": "🔺",
+   "age": "3-4",
+   "subject": "matematica",
+   "unit": "forme-siruri"
+  },
+  {
+   "id": "comparam",
+   "title": "Mai mare, mai mic",
+   "icon": "⚖️",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "numere-10"
+  },
+  {
+   "id": "adunare",
+   "title": "Adunăm și scădem",
+   "icon": "➕",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "adun-scad"
+  },
+  {
+   "id": "inmultire",
+   "title": "Înmulțirea",
+   "icon": "✖️",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "tabla-inmultirii"
+  },
+  {
+   "id": "timp",
+   "title": "Ceasul și timpul",
+   "icon": "🕒",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "ceas-calendar"
+  },
+  {
+   "id": "en-animale",
+   "title": "Animale în engleză",
+   "icon": "🐱",
+   "age": "3-4",
+   "subject": "engleza",
+   "unit": "primele-cuvinte"
+  },
+  {
+   "id": "en-culori",
+   "title": "Culori în engleză",
+   "icon": "💙",
+   "age": "3-4",
+   "subject": "engleza",
+   "unit": "primele-cuvinte"
+  },
+  {
+   "id": "en-familie",
+   "title": "Familia în engleză",
+   "icon": "👪",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "eu-familia"
+  },
+  {
+   "id": "en-mancare",
+   "title": "Mâncarea în engleză",
+   "icon": "🍎",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "la-masa"
+  },
+  {
+   "id": "en-salut",
+   "title": "Vorbim politicos",
+   "icon": "👋",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "ma-prezint"
+  },
+  {
+   "id": "en-scoala",
+   "title": "La școală, în engleză",
+   "icon": "🏫",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "ma-prezint"
+  },
+  {
+   "id": "anotimpuri",
+   "title": "Anotimpurile",
+   "icon": "🍂",
+   "age": "3-4",
+   "subject": "geografie",
+   "unit": "vremea"
+  },
+  {
+   "id": "locuri",
+   "title": "Locuri din lume",
+   "icon": "🏔️",
+   "age": "3-4",
+   "subject": "geografie",
+   "unit": "locuri-lume"
+  },
+  {"id": "romania", "title": "România", "icon": "🏞️", "age": "5-6", "subject": "geografie", "unit": "tara-mea"},
+  {
+   "id": "pamant",
+   "title": "Planeta Pământ",
+   "icon": "🌍",
+   "age": "5-6",
+   "subject": "geografie",
+   "unit": "planeta"
+  },
+  {
+   "id": "capitale",
+   "title": "Țări și capitale",
+   "icon": "🗼",
+   "age": "7-8",
+   "subject": "geografie",
+   "unit": "europa"
+  },
+  {
+   "id": "continente",
+   "title": "Continente și oceane",
+   "icon": "🌏",
+   "age": "7-8",
+   "subject": "geografie",
+   "unit": "lumea"
+  },
+  {
+   "id": "simturi",
+   "title": "Corpul meu",
+   "icon": "👀",
+   "age": "3-4",
+   "subject": "biologie",
+   "unit": "corpul-meu"
+  },
+  {
+   "id": "ferma",
+   "title": "Prietenii noștri, animalele",
+   "icon": "🐮",
+   "age": "3-4",
+   "subject": "biologie",
+   "unit": "animalele"
+  },
+  {
+   "id": "plante",
+   "title": "Cum cresc plantele",
+   "icon": "🌱",
+   "age": "5-6",
+   "subject": "biologie",
+   "unit": "plantele"
+  },
+  {
+   "id": "hrana",
+   "title": "Ce mănâncă animalele?",
+   "icon": "🥕",
+   "age": "5-6",
+   "subject": "biologie",
+   "unit": "animale-hrana"
+  },
+  {
+   "id": "corp",
+   "title": "Corpul uman",
+   "icon": "💪",
+   "age": "7-8",
+   "subject": "biologie",
+   "unit": "corp-interior"
+  },
+  {
+   "id": "grupe",
+   "title": "Lumea animalelor",
+   "icon": "🐾",
+   "age": "7-8",
+   "subject": "biologie",
+   "unit": "lumea-vie"
+  }
+ ]
+}
