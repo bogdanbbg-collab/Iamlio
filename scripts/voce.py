@@ -467,6 +467,7 @@ def duration(path):
     return Path(path).stat().st_size / 6000
 
 
+SILENT_DB = -32
 EMPTY_PART = 0.1  # sub atâtea secunde, o replică a ieșit goală (se întâmplă la cele de un cuvânt: „Patru!”)
 
 
@@ -557,8 +558,17 @@ def cut_at_pauses(pcm, count, rate=SAMPLE_RATE):
     return pieces
 
 
+def loudest(pcm, rate=SAMPLE_RATE):
+    """Nivelul celor mai tari 20 ms, în dB: o silabă rostită e peste -26, una rămasă mută (doar un pocnet) sub -39."""
+    samples, block = array.array("h", pcm), rate // 50
+    levels = [sum(v * v for v in samples[i:i + block]) / block for i in range(0, len(samples) - block + 1, block)]
+    return 10 * math.log10(max(max(levels, default=0), 1)) - 90.3
+
+
 def sounds_right(text, length, pcm):
-    """O bucată are lungimea textului ei, iar o silabă se aude dintr-o suflare („să”, nu „să-ă”)."""
+    """O bucată se aude, are lungimea textului ei, iar o silabă e dintr-o suflare („să”, nu „să-ă”)."""
+    if loudest(pcm) < SILENT_DB:
+        return False
     if letters(text) > ISOLATED_LETTERS:
         return EMPTY_PART <= length <= 0.8 + 0.12 * letters(text) + 0.4 * len(re.findall(r"[,.!?:;](?=\s)", text))
     return EMPTY_PART <= length <= 0.53 + 0.11 * letters(text) and longest_gap(pcm) < 0.09

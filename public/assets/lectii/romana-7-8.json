@@ -576,8 +576,9 @@
   "silabe-impreuna-07": {"text": "Pune-ți o dorință! Bate tu: stea!", "ton": "vesel"},
   "silabe-impreuna-07-g": {
    "text": "E și A strălucesc împreună, într-o singură silabă: stea! O bătaie.",
+   "tts": "E și A strălucesc împreună, într-o singură silabă… stea! O bătaie.",
    "ton": "calm",
-   "batai": [["stea", [[0, 0.77]]]]
+   "batai": [["stea", [[1, 0.0]]]]
   },
   "silabe-impreuna-08": {"text": "Cine se strâmbă? Bate tu: maimuță!", "ton": "vesel"},
   "silabe-impreuna-08-g": {
@@ -622,13 +623,15 @@
   "silabe-impreuna-gata": {"text": "Azi ai auzit când două vocale fac o singură bătaie!", "ton": "entuziasmat"},
   "silabe-capcane-01": {
    "text": "Văd E și A, dar aud o singură bătaie: ceas! Aici E doar îl ajută pe C să sune ca în „cireașă”.",
+   "tts": "Văd E și A, dar aud o singură bătaie… ceas! Aici E doar îl ajută pe C să sune ca în „cireașă”.",
    "ton": "vesel",
-   "batai": [["ceas", [[0, 0.4]]]]
+   "batai": [["ceas", [[1, 0.0]]]]
   },
   "silabe-capcane-02": {
    "text": "Un pom, mai mulți pomi. I de la sfârșit e doar șoptit, nu primește bătaie: pomi! O silabă.",
+   "tts": "Un pom, mai mulți pomi. I de la sfârșit e doar șoptit, nu primește bătaie… pomi! O silabă.",
    "ton": "vesel",
-   "batai": [["pomi", [[0, 0.83]]]]
+   "batai": [["pomi", [[1, 0.0]]]]
   },
   "silabe-capcane-03": {
    "text": "Un copil, doi co-pii. Dar când vin toți pe care îi știm: co-pi-ii! Trei bătăi, trei de I.",
@@ -636,11 +639,17 @@
    "ton": "vesel",
    "batai": [["copii", [[1, 0], [2, 0]]], ["copiii", [[4, 0], [5, 0], [6, 0]]]]
   },
-  "silabe-capcane-04": {"text": "Șoptim împreună sfârșitul: lupi!", "ton": "vesel", "batai": [["lupi", [[0, 0.84]]]]},
+  "silabe-capcane-04": {
+   "text": "Șoptim împreună sfârșitul: lupi!",
+   "tts": "Șoptim împreună sfârșitul… lupi!",
+   "ton": "vesel",
+   "batai": [["lupi", [[1, 0.0]]]]
+  },
   "silabe-capcane-04-g": {
    "text": "Pune mâna la gură: la I iese doar puțin aer. Nu e silabă! Lupi are o bătaie.",
+   "tts": "Pune mâna la gură: la I iese doar puțin aer. Nu e silabă!… Lupi are o bătaie.",
    "ton": "calm",
-   "batai": [["lupi", [[0, 0.76]]]]
+   "batai": [["lupi", [[1, 0.0]]]]
   },
   "silabe-capcane-05": {
    "text": "Batem împreună: che-ie!",
@@ -656,14 +665,16 @@
   "silabe-capcane-06": {"text": "Pisica se joacă cu el! Bate tu: ghem!", "ton": "vesel"},
   "silabe-capcane-06-g": {
    "text": "H nu se aude, doar îl ajută pe G. Rămâne o singură vocală, E, deci o bătaie: ghem!",
+   "tts": "H nu se aude, doar îl ajută pe G. Rămâne o singură vocală, E, deci o bătaie… ghem!",
    "ton": "calm",
-   "batai": [["ghem", [[0, 0.94]]]]
+   "batai": [["ghem", [[1, 0.0]]]]
   },
   "silabe-capcane-07": {"text": "Mormăie amândoi! Bate tu: urși!", "ton": "vesel"},
   "silabe-capcane-07-g": {
    "text": "Un urs, doi urși. Sunt mai mulți, dar bătaia e tot una: I de la sfârșit e șoptit.",
+   "tts": "Un urs, doi… urși. Sunt mai mulți, dar bătaia e tot una: I de la sfârșit e șoptit.",
    "ton": "calm",
-   "batai": [["urși", [[0, 0.15]]]]
+   "batai": [["urși", [[1, 0.0]]]]
   },
   "silabe-capcane-08": {"text": "Are pălărie roșie! Bate tu: ciupercă!", "ton": "vesel"},
   "silabe-capcane-08-g": {
@@ -753,8 +764,9 @@
   "silabe-rand-08": {"text": "Leu nu mai încape pe rând. Ce faci?", "ton": "vesel"},
   "silabe-rand-08-g": {
    "text": "Bate-l: leu, o singură dată. Ce are o silabă nu se rupe, ci trece întreg pe rândul următor.",
+   "tts": "Bate-l… leu, o singură dată. Ce are o silabă nu se rupe, ci trece întreg pe rândul următor.",
    "ton": "calm",
-   "batai": [["leu", [[0, 0.09]]]]
+   "batai": [["leu", [[1, 0.0]]]]
   },
   "silabe-rand-09": {"text": "Unde pui liniuța în ureche?", "ton": "vesel"},
   "silabe-rand-09-g": {

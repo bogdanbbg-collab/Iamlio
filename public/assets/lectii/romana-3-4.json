@@ -412,29 +412,62 @@
    "tts": "Azi ai bătut cuvinte cu două bătăi… ca… să… lu… nă!",
    "ton": "entuziasmat"
   },
-  "silabe-una-01": {"text": "Uite ce scurt: urs! Bat o dată și gata.", "ton": "vesel", "batai": [["urs", [[0, 0.38]]]]},
-  "silabe-una-02": {"text": "Pun laba pe nas. Nas! O singură bătaie.", "ton": "vesel", "batai": [["nas", [[0, 0.44]]]]},
-  "silabe-una-03": {"text": "Batem împreună, o dată: lup!", "ton": "vesel", "batai": [["lup", [[0, 0.86]]]]},
+  "silabe-una-01": {
+   "text": "Uite ce scurt: urs! Bat o dată și gata.",
+   "tts": "Uite ce scurt… urs! Bat o dată și gata.",
+   "ton": "vesel",
+   "batai": [["urs", [[1, 0.0]]]]
+  },
+  "silabe-una-02": {
+   "text": "Pun laba pe nas. Nas! O singură bătaie.",
+   "tts": "Pun laba pe nas.… Nas! O singură bătaie.",
+   "ton": "vesel",
+   "batai": [["nas", [[1, 0.0]]]]
+  },
+  "silabe-una-03": {
+   "text": "Batem împreună, o dată: lup!",
+   "tts": "Batem împreună, o dată… lup!",
+   "ton": "vesel",
+   "batai": [["lup", [[1, 0.0]]]]
+  },
   "silabe-una-03-g": {
    "text": "Lupul spune scurt: lup! Batem o dată, apoi ținem palmele lipite.",
+   "tts": "Lupul spune scurt… lup! Batem o dată, apoi ținem palmele lipite.",
    "ton": "calm",
-   "batai": [["lup", [[0, 0.3]]]]
+   "batai": [["lup", [[1, 0.0]]]]
   },
-  "silabe-una-04": {"text": "Împreună, cu poftă: măr!", "ton": "vesel", "batai": [["măr", [[0, 0.83]]]]},
-  "silabe-una-04-g": {"text": "Un măr, o mușcătură, o bătaie: măr!", "ton": "calm", "batai": [["măr", [[0, 0.89]]]]},
+  "silabe-una-04": {
+   "text": "Împreună, cu poftă: măr!",
+   "tts": "Împreună, cu poftă… măr!",
+   "ton": "vesel",
+   "batai": [["măr", [[1, 0.0]]]]
+  },
+  "silabe-una-04-g": {
+   "text": "Un măr, o mușcătură, o bătaie: măr!",
+   "tts": "Un măr, o mușcătură, o bătaie… măr!",
+   "ton": "calm",
+   "batai": [["măr", [[1, 0.0]]]]
+  },
   "silabe-una-05": {"text": "Porcul face groh! Bate tu: porc!", "ton": "vesel"},
-  "silabe-una-05-g": {"text": "Bărbia coboară o dată: porc! O bătaie ajunge.", "ton": "calm", "batai": [["porc", [[0, 0.51]]]]},
+  "silabe-una-05-g": {
+   "text": "Bărbia coboară o dată: porc! O bătaie ajunge.",
+   "tts": "Bărbia coboară o dată… porc! O bătaie ajunge.",
+   "ton": "calm",
+   "batai": [["porc", [[1, 0.0]]]]
+  },
   "silabe-una-06": {"text": "Sus pe cer e ceva pufos. Bate tu: nor!", "ton": "vesel"},
   "silabe-una-06-g": {
    "text": "Norul e moale și scurt: nor! Bate o dată, ca un fulg.",
+   "tts": "Norul e moale și scurt… nor! Bate o dată, ca un fulg.",
    "ton": "calm",
-   "batai": [["nor", [[0, 0.45]]]]
+   "batai": [["nor", [[1, 0.0]]]]
   },
   "silabe-una-07": {"text": "Vine, vine! Bate tu: tren!", "ton": "vesel"},
   "silabe-una-07-g": {
    "text": "Trenul e lung, dar cuvântul e scurt: tren! O bătaie.",
+   "tts": "Trenul e lung, dar cuvântul e scurt… tren! O bătaie.",
    "ton": "calm",
-   "batai": [["tren", [[0, 0.71]]]]
+   "batai": [["tren", [[1, 0.0]]]]
   },
   "silabe-una-08": {"text": "Atenție, rața face o glumă. Bate tu: rață!", "ton": "vesel"},
   "silabe-una-08-g": {
@@ -444,7 +477,12 @@
    "batai": [["rață", [[1, 0], [2, 0]]]]
   },
   "silabe-una-09": {"text": "Câte bătăi are cal?", "ton": "vesel"},
-  "silabe-una-09-g": {"text": "Calul bate o dată din copită: cal! Tropa, și gata.", "ton": "calm", "batai": [["cal", [[0, 0.6]]]]},
+  "silabe-una-09-g": {
+   "text": "Calul bate o dată din copită: cal! Tropa, și gata.",
+   "tts": "Calul bate o dată din copită… cal! Tropa, și gata.",
+   "ton": "calm",
+   "batai": [["cal", [[1, 0.0]]]]
+  },
   "silabe-una-10": {"text": "O bătaie sau două? Pune-le în coș!", "ton": "vesel"},
   "silabe-una-10-g": {"text": "Spune cuvântul rar și bate cu mine. De câte ori ai bătut?", "ton": "calm"},
   "silabe-una-gata": {"text": "Azi ai aflat că urs și lup au o singură bătaie!", "ton": "entuziasmat"},
@@ -539,8 +577,9 @@
   },
   "silabe-scurt-lung-02": {
    "text": "Bradul e înalt până la nori, dar cuvântul e scurt: brad!",
+   "tts": "Bradul e înalt până la nori, dar cuvântul e scurt… brad!",
    "ton": "vesel",
-   "batai": [["brad", [[0, 0.91]]]]
+   "batai": [["brad", [[1, 0.0]]]]
   },
   "silabe-scurt-lung-03": {
    "text": "Împreună, un cuvânt lung: bu-bu-ru-ză!",

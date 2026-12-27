@@ -552,11 +552,17 @@
    "ton": "calm",
    "batai": [["lebădă", [[1, 0], [2, 0], [3, 0]]]]
   },
-  "silabe-05": {"text": "Împreună! Atenție la clești: crab!", "ton": "vesel", "batai": [["crab", [[0, 0.85]]]]},
+  "silabe-05": {
+   "text": "Împreună! Atenție la clești: crab!",
+   "tts": "Împreună! Atenție la clești… crab!",
+   "ton": "vesel",
+   "batai": [["crab", [[1, 0.0]]]]
+  },
   "silabe-05-g": {
    "text": "Crabul prinde o singură dată: crab! Cuvântul se spune dintr-o mișcare, deci are o silabă.",
+   "tts": "Crabul prinde o singură dată… crab! Cuvântul se spune dintr-o mișcare, deci are o silabă.",
    "ton": "calm",
-   "batai": [["crab", [[0, 0.34]]]]
+   "batai": [["crab", [[1, 0.0]]]]
   },
   "silabe-06": {"text": "A sărit din apă! Bate tu: delfin!", "ton": "vesel"},
   "silabe-06-g": {
@@ -575,8 +581,9 @@
   "silabe-08": {"text": "Se rostogolește… Bate tu: zar!", "ton": "vesel"},
   "silabe-08-g": {
    "text": "Zarul cade o singură dată: zar! E un cuvânt mic, cu o silabă.",
+   "tts": "Zarul cade o singură dată… zar! E un cuvânt mic, cu o silabă.",
    "ton": "calm",
-   "batai": [["zar", [[0, 0.44]]]]
+   "batai": [["zar", [[1, 0.0]]]]
   },
   "silabe-09": {"text": "Are mulți dinți și zâmbește. Bate tu: crocodil!", "ton": "vesel"},
   "silabe-09-g": {
@@ -842,7 +849,7 @@
    "batai": [["salată", [[1, 0], [2, 0], [3, 0]]]]
   },
   "silabe-prima-09-d": {
-   "text": "La prima bătaie se aude sa. Sa, ca la salam!",
+   "text": "La prima bătaie se aude sa. Ca la salam!",
    "tts": "La prima bătaie se aude… sa. Ca la salam!",
    "ton": "vesel",
    "batai": [["sa", [[1, 0]]]]

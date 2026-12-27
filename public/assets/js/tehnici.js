@@ -1077,7 +1077,8 @@ window.Tehnici = (function () {
     var go = button("pill go", "Hai! ▶");
     go.addEventListener("click", function (event) { event.stopPropagation(); leave(); });
     J.area.appendChild(go);
-    J.area.addEventListener("click", skip);
+    // de la clipa următoare: atingerea pe „Continuă” care a deschis lecția nu trebuie să sară și peste ritual
+    setTimeout(function () { if (!left && J.area.contains(go)) J.area.addEventListener("click", skip); }, 0);
     var left = false;
 
     function skip() {

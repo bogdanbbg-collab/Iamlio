@@ -46,6 +46,11 @@ class Cut(unittest.TestCase):
         self.assertIsNone(voce.cut_at_pauses(b"", 1))
 
 
+    def test_a_silent_syllable_is_refused(self):
+        click = array.array("h", [150 if i % 40 < 20 else -150 for i in range(int(.3 * RATE))]).tobytes()
+        self.assertFalse(voce.sounds_right("ca…", .3, click))
+        self.assertTrue(voce.sounds_right("ca…", .3, sound(("ton", .3))))
+
     def test_a_syllable_is_one_breath(self):
         self.assertTrue(voce.sounds_right("să.", .4, sound(("ton", .4))))
         self.assertFalse(voce.sounds_right("să.", .6, sound(("ton", .25), ("liniște", .12), ("ton", .25))), "să-ă")

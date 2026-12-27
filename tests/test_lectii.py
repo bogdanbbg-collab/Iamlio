@@ -90,6 +90,12 @@ class Pilot(unittest.TestCase):
                 for syllable in screen["corect"] + (screen.get("inPlus") or []):
                     self.assertIn(syllable, GAMES["vagoane"], name)
 
+    def test_single_word_gets_its_own_moment(self):
+        voice = lectii.set_apart("Norul e moale și scurt: nor! Bate o dată.", "nor")
+        self.assertEqual(lectii.parts_of(voice), ["Norul e moale și scurt…", "nor!", "Bate o dată."])
+        self.assertEqual(lectii.single_beat(voice, "nor"), [["nor", [[1, 0]]]])
+        self.assertEqual(lectii.set_apart("Urs! Are o bătaie.", "urs"), "Urs! Are o bătaie.")
+
     def test_last_syllable_stands_alone(self):
         self.assertEqual(lectii.parts_of("Suflă rar… pa… apoi… nă. Puntea stă aici."),
                          ["Suflă rar…", "pa…", "apoi…", "nă.", "Puntea stă aici."])

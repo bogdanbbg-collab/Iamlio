@@ -1108,6 +1108,7 @@ test("reparat, adresa: „Continuă”, „Ieși” dintr-o atingere, „înapoi
     await p.waitForTimeout(150);
     await p.click(".e-palma", { force: true });
     await p.click(".final-next");
+    await p.waitForSelector(".e-ritual .go", { timeout: 3000 }); // aceeași atingere nu sare și peste ritualul de început
     await p.waitForSelector("#area:not(.is-new) button");
     assert.equal(p.url(), `${BASE}/invata/#silabe-una`);
     await p.reload();

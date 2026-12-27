@@ -52,11 +52,17 @@
    "ton": "calm",
    "batai": [["panda", [[1, 0], [2, 0]]]]
   },
-  "bate-n1-2": {"text": "Rândul meu: brad! Acum tu!", "ton": "vesel", "batai": [["brad", [[0, 0.46]]]]},
+  "bate-n1-2": {
+   "text": "Rândul meu: brad! Acum tu!",
+   "tts": "Rândul meu… brad! Acum tu!",
+   "ton": "vesel",
+   "batai": [["brad", [[1, 0.0]]]]
+  },
   "bate-n1-2-g": {
    "text": "Bradul stă drept, într-un picior: brad! O bătaie.",
+   "tts": "Bradul stă drept, într-un picior… brad! O bătaie.",
    "ton": "calm",
-   "batai": [["brad", [[0, 0.69]]]]
+   "batai": [["brad", [[1, 0.0]]]]
   },
   "bate-n1-3": {
    "text": "Rândul meu: șar-pe! Acum tu!",
@@ -103,7 +109,12 @@
    "batai": [["cocoș", [[1, 0], [2, 0]]]]
   },
   "bate-n2-2": {"text": "La mulți ani! Bate: tort!", "ton": "vesel"},
-  "bate-n2-2-g": {"text": "Suflăm o singură dată: tort! O bătaie.", "ton": "calm", "batai": [["tort", [[0, 0.61]]]]},
+  "bate-n2-2-g": {
+   "text": "Suflăm o singură dată: tort! O bătaie.",
+   "tts": "Suflăm o singură dată… tort! O bătaie.",
+   "ton": "calm",
+   "batai": [["tort", [[1, 0.0]]]]
+  },
   "bate-n2-3": {"text": "Vine ploaia! Bate: umbrelă!", "ton": "vesel"},
   "bate-n2-3-g": {
    "text": "Trei picături pe umbrelă: um-bre-lă. Pic, pic, pic!",

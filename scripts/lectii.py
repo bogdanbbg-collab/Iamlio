@@ -112,6 +112,16 @@ def single_beat(voice, word):
     return []
 
 
+def set_apart(voice, word):
+    """„Norul e scurt: nor! Bate.” → „Norul e scurt… nor! Bate.”: cuvântul pe care bate Lio e o bucată a lui, ca momentul
+    să fie cel măsurat în fișier, nu ghicit după litere."""
+    beats = single_beat(voice, word)
+    if not beats or not beats[0][1][0][1]:
+        return voice
+    match = re.search(rf"\b{word}!", voice, re.I) or re.search(rf"\b{word}\b", voice, re.I)
+    return re.sub(r"[:,]?\s+$", "", voice[:match.start()]) + "… " + voice[match.start():]
+
+
 def closing_beats(voice, syllables):
     """Încheierea unui ecran BATE („Ascund… ma… și rămâne… și… nă. Șină!”): (câte silabe de la început s-au ascuns, bătăile
     pentru ce se mai aude). „Se aude… sa.” = doar prima silabă, cu nimic ascuns."""
@@ -181,14 +191,16 @@ def convert_screen(screen, lines, used, bank):
         line = screen.get(key)
         if not line:
             continue
-        name = lines.add(screen["id"] + ("" if key == "linie" else "-g"), line, mood)
-        out[field] = name
         voice = line.get("tts") or line["text"]
         beats = beats_of(voice, words)
         word = screen.get("cuvant")
         # o singură bătaie se vede doar când o face Lio; în „singur”, cuvântul e al copilului
         if not beats and word and bank[word]["numar"] == 1 and (key != "linie" or out.get("faza") in ("eu", "impreuna")):
+            voice = set_apart(voice, word)
             beats = single_beat(voice, word)
+        name = lines.add(screen["id"] + ("" if key == "linie" else "-g"),
+                         {**line, "tts": voice} if voice != line["text"] else line, mood)
+        out[field] = name
         if beats:
             lines.all[name]["batai"] = beats
             used.update(b[0] for b in beats)
