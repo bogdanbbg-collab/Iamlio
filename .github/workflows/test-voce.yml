@@ -44,7 +44,6 @@ jobs:
           MAX_TTS_CHARS_MONTH: ${{ vars.MAX_TTS_CHARS_MONTH }}
           GEMINI_TTS_DAILY: "0"
         run: |
-          if [ -f scripts/proba_silabe.py ]; then python scripts/proba_silabe.py; exit; fi
           code=0; python scripts/stories.py audio || code=$?
           mkdir -p build/voci
           tar cf build/voci/voci.tar public/assets/audio rapoarte  # și ce s-a făcut înaintea unei erori

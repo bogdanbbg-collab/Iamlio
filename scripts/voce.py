@@ -14,6 +14,7 @@ Formatul explicit (câmpul `narration` al unei pagini) e descris în REGULI_POVE
 import array
 import asyncio
 import base64
+import html
 import json
 import math
 import os
@@ -23,7 +24,7 @@ import subprocess
 import tempfile
 import time
 import wave
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 # Vocile în care se face fiecare fișier (folderul din audio/ → vocea edge-tts a povestitorului): Lio are una singură.
@@ -355,14 +356,14 @@ class Chirp:
             time.sleep(wait)  # prea multe cereri pe minut sau o eroare temporară la Google
         raise ChirpUnavailable("Google TTS nu răspunde")
 
-    async def synthesize(self, text, params, target, markup=False):
+    async def synthesize(self, text, params, target, ssml=False):
         if self.broken:
             raise ChirpUnavailable(self.broken)
         spoken = text.lstrip("—– ").strip() or text
         try:
             self.budget.take(len(spoken))
             body = {
-                "input": {"markup" if markup else "text": spoken},
+                "input": {"ssml" if ssml else "text": spoken},
                 "voice": {"languageCode": CHIRP_LANGUAGE, "name": f"{CHIRP_LANGUAGE}-Chirp3-HD-{params.voice}"},
                 # sunet necomprimat (WAV): comprimat o singură dată, la final; MP3 decodat și recomprimat
                 # se auzea ca un „gâjâit” de stație radio la capătul frazelor
@@ -371,7 +372,7 @@ class Chirp:
             }
             data = await asyncio.to_thread(self._call, body)
         except ChirpUnavailable as exc:
-            if not (markup and "HTTP 400" in str(exc)):  # un text cu pauze refuzat nu înseamnă că vocea nu merge
+            if not (ssml and "HTTP 400" in str(exc)):  # un text cu pauze refuzat nu înseamnă că vocea nu merge
                 self.broken = str(exc)
             raise
         audio = base64.b64decode(data.get("audioContent") or "")
@@ -496,6 +497,8 @@ TOGETHER_LETTERS = 40  # o bucată mai lungă se spune separat, ca de obicei
 ISOLATED_LETTERS = 6  # o bucată atât de scurtă nu se cere singură
 MIN_CUT = 0.3  # secunde: o pauză între două bucăți
 CARRIER = "Ascultă!"
+BREAK = '<break time="900ms"/>'
+TOGETHER_RATES = (0, -8, 6, -14, 3, -4, -20)  # procente din viteză
 
 
 def letters(text):
@@ -516,15 +519,24 @@ def together_runs(segments):
     return runs
 
 
+def voiced_blocks(samples, rate):
+    """Sutimile de secundă în care se aude ceva."""
+    block = rate // 100
+    levels = [math.sqrt(sum(v * v for v in samples[i:i + block]) / block) for i in range(0, len(samples) - block + 1, block)]
+    floor = max(60.0, max(levels, default=0) * 0.02)
+    return [i for i, level in enumerate(levels) if level > floor]
+
+
+def longest_gap(pcm, rate=SAMPLE_RATE):
+    voiced = voiced_blocks(array.array("h", pcm), rate)
+    return max((b - a - 1 for a, b in zip(voiced, voiced[1:])), default=0) / 100
+
+
 def cut_at_pauses(pcm, count, rate=SAMPLE_RATE):
     """Taie sunetul (s16le, mono) în exact count bucăți, la cele mai lungi pauze; None dacă nu e sigur unde."""
     samples = array.array("h", pcm[:len(pcm) // 2 * 2])
     block = rate // 100
-    levels = [math.sqrt(sum(v * v for v in samples[i:i + block]) / block) for i in range(0, len(samples) - block + 1, block)]
-    if not levels:
-        return None
-    floor = max(60.0, max(levels) * 0.02)
-    voiced = [i for i, level in enumerate(levels) if level > floor]
+    voiced = voiced_blocks(samples, rate)
     if not voiced:
         return None
     gaps = sorted(((b - a - 1, a, b) for a, b in zip(voiced, voiced[1:]) if b - a > 5), reverse=True)
@@ -545,16 +557,23 @@ def cut_at_pauses(pcm, count, rate=SAMPLE_RATE):
     return pieces
 
 
+def sounds_right(text, length, pcm):
+    """O bucată are lungimea textului ei, iar o silabă se aude dintr-o suflare („să”, nu „să-ă”)."""
+    if letters(text) > ISOLATED_LETTERS:
+        return EMPTY_PART <= length <= 0.9 + 0.2 * letters(text)
+    return EMPTY_PART <= length <= 0.45 + 0.14 * letters(text) and longest_gap(pcm) < 0.09
+
+
 async def speak_together(segments, voice_key, characters, chirp, part, trim=True):
     """Bucățile unei replici spuse rar, dintr-o singură cerere Chirp; None dacă nu se pot tăia sigur."""
     params = segment_params(segments[0], voice_key, characters, "chirp")
     texts = [s.text.lstrip("—– ").replace("…", "").strip() for s in segments]
-    dotted = [t if t[-1:] in ".!?," else t + "." for t in texts]
-    for number, (words, pause) in enumerate([(texts, "[pause long]"), (dotted, "[pause long]"),
-                                             (dotted, "[pause long] [pause long]"), (texts, "... [pause long]")]):
+    # etichetele [pause] nu merg în română, dar <break> din SSML da; viteza puțin schimbată = altă încercare
+    spoken = "<speak>" + BREAK.join(html.escape(text, quote=False) for text in texts) + "</speak>"
+    for number, change in enumerate(TOGETHER_RATES):
         source = part.with_name(f"{part.stem}-impreuna-{number}.wav")
         try:
-            await chirp.synthesize(f" {pause} ".join(words), params, source, markup=True)
+            await chirp.synthesize(spoken, replace(params, rate=params.rate + change), source, ssml=True)
         except ChirpUnavailable as exc:
             if chirp.broken:
                 raise
@@ -575,7 +594,7 @@ async def speak_together(segments, voice_key, characters, chirp, part, trim=True
             await asyncio.to_thread(trim_silence, piece, trimmed)
             files.append(trimmed)
         lengths = [await asyncio.to_thread(duration, f) for f in files]
-        if all(EMPTY_PART <= length <= 0.9 + 0.2 * letters(s.text) for length, s in zip(lengths, segments)):
+        if all(sounds_right(s.text, length, pcm) for s, length, pcm in zip(segments, lengths, pieces)):
             return files
     print(f"    bucățile „{' | '.join(texts)}” nu s-au putut tăia sigur")
     return None

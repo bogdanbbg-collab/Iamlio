@@ -3,6 +3,7 @@
 import array
 import asyncio
 import math
+import re
 import shutil
 import sys
 import tempfile
@@ -45,6 +46,12 @@ class Cut(unittest.TestCase):
         self.assertIsNone(voce.cut_at_pauses(b"", 1))
 
 
+    def test_a_syllable_is_one_breath(self):
+        self.assertTrue(voce.sounds_right("să.", .4, sound(("ton", .4))))
+        self.assertFalse(voce.sounds_right("să.", .6, sound(("ton", .25), ("liniște", .12), ("ton", .25))), "să-ă")
+        self.assertFalse(voce.sounds_right("să.", 1.2, sound(("ton", 1.2))), "prea lungă")
+
+
 class Runs(unittest.TestCase):
     def seg(self, text, mood="calm", speaker="Lio"):
         return voce.Segment(text, mood, speaker)
@@ -64,9 +71,9 @@ class FakeChirp:
     def __init__(self, drop=0):
         self.asked, self.drop = [], drop
 
-    async def synthesize(self, text, params, target, markup=False):
-        self.asked.append((text, markup))
-        words = text.split("[pause long]")
+    async def synthesize(self, text, params, target, ssml=False):
+        self.asked.append((text, ssml))
+        words = re.sub("</?speak>", "", text).split(voce.BREAK)
         plan = []
         for word in words[:len(words) - 1 if len(self.asked) <= self.drop else None]:
             plan += [("ton", .3), ("liniște", .9)]
@@ -87,7 +94,7 @@ class Render(unittest.TestCase):
         chirp = FakeChirp()
         timings = self.render(chirp, "Ca…", "să.", "Casă!")
         self.assertEqual(len(timings), 3)
-        self.assertEqual(chirp.asked, [("Ca [pause long] să. [pause long] Casă!", True)])
+        self.assertEqual(chirp.asked, [("<speak>" + voce.BREAK.join(["Ca", "să.", "Casă!"]) + "</speak>", True)])
 
     def test_asks_again_when_a_syllable_is_missing(self):
         chirp = FakeChirp(drop=1)
@@ -97,7 +104,7 @@ class Render(unittest.TestCase):
     def test_single_syllable_gets_a_carrier(self):
         chirp = FakeChirp()
         self.assertEqual(len(self.render(chirp, "nă!")), 1)
-        self.assertEqual(chirp.asked, [(voce.CARRIER + " [pause long] nă!", True)])
+        self.assertEqual(chirp.asked, [("<speak>" + voce.CARRIER + voce.BREAK + "nă!</speak>", True)])
 
 
 if __name__ == "__main__":
