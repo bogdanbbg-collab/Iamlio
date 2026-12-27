@@ -560,8 +560,8 @@ def cut_at_pauses(pcm, count, rate=SAMPLE_RATE):
 def sounds_right(text, length, pcm):
     """O bucată are lungimea textului ei, iar o silabă se aude dintr-o suflare („să”, nu „să-ă”)."""
     if letters(text) > ISOLATED_LETTERS:
-        return EMPTY_PART <= length <= 0.6 + 0.11 * letters(text) + 0.4 * len(re.findall(r"[,.!?:;](?=\s)", text))
-    return EMPTY_PART <= length <= 0.3 + 0.12 * letters(text) and longest_gap(pcm) < 0.09
+        return EMPTY_PART <= length <= 0.8 + 0.12 * letters(text) + 0.4 * len(re.findall(r"[,.!?:;](?=\s)", text))
+    return EMPTY_PART <= length <= 0.53 + 0.11 * letters(text) and longest_gap(pcm) < 0.09
 
 
 async def speak_together(segments, voice_key, characters, chirp, part, trim=True):
