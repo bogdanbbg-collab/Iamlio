@@ -2,81 +2,81 @@
   "lio-si-podul-care-manca-silabe": {
     "personaje": {
       "Tina": {
-        "descriere": "a small baby goat with fluffy snow-white fur, two tiny beige horns, long floppy ears, little grey hooves and a red ribbon with a small golden bell at her neck, standing on two legs"
+        "descriere": "a small baby goat with fluffy white fur, two tiny beige horns, long floppy ears, grey hooves and a red ribbon with a golden bell, on two legs"
       },
       "Scârț": {
-        "descriere": "a friendly living wooden footbridge like a giant caterpillar: one big round honey-brown wooden head, two big sleepy green eyes, green moss eyebrows, a broad rounded wooden nose, a soft toothless smile, and a long flat body of honey-brown planks tied with rope"
+        "descriere": "a friendly living wooden footbridge like a giant caterpillar: big round honey-brown wooden head, sleepy green eyes, green moss eyebrows, broad wooden nose, soft toothless smile, long flat body of planks tied with rope"
       },
       "Mama Capră": {
         "descriere": "a tall kind mother goat with snow-white fur, two curved beige horns, floppy ears and a sky-blue apron, standing on two legs"
       }
     },
     "coperta": {
-      "imagePrompt": "Setting: a green grassy bank with daisies beside a wide river made of soft fluffy white clouds flowing between two green meadows, golden late-afternoon light. Action: in the center Lio claps his two paws together and laughs; on his left stands Tina; right behind them the big smiling wooden head of Scârț, his plank body rolled up into one big neat spiral behind his head, like a wooden snail shell. Emotions: joyful, magical, inviting. Important details: clapping paws, the friendly wooden face, the river of clouds. Camera: wide cinematic cover shot, full bodies visible.",
+      "imagePrompt": "A grassy bank with daisies beside a river of fluffy white clouds, golden light. in the center Lio claps his two paws together and laughs; on his left stands Tina; right behind them the big smiling wooden head of Scârț, his plank body rolled up in a neat spiral behind his head, like a snail shell.. wide cinematic cover shot, full bodies visible.",
       "variante": 2
     },
     "01": {
-      "imagePrompt": "Setting: a sunny green hill full of white daisies, late afternoon. Action: Lio stands on the left and smells a single white daisy with his eyes closed; Tina stands on the right with puffed cheeks, chewing a bunch of daisies, one white petal stuck on her nose. Emotions: peaceful and funny. Important details: daisies in the grass, the petal on the goat's nose. Camera: medium shot, full bodies visible.",
+      "imagePrompt": "A sunny green hill full of white daisies, late afternoon. Lio stands on the left and smells a single white daisy with his eyes closed; Tina stands on the right with puffed cheeks, chewing a bunch of daisies, one white petal stuck on her nose. peaceful and funny. daisies in the grass, the petal on the goat's nose. medium shot, full bodies visible.",
       "variante": 2
     },
     "02": {
-      "imagePrompt": "Setting: a green grassy bank with daisies beside a wide river made of soft fluffy white clouds flowing between two green meadows, golden late-afternoon light. Action: on the right, Scârț rests on the grass with his plank body rolled up into one big neat spiral behind his head, like a wooden snail shell, his eyes closed; on the left, Lio and Tina stand side by side and look at him with open mouths. Emotions: surprised and curious. Important details: the big wooden spiral, the river of fluffy clouds behind them. Camera: wide shot, full bodies visible.",
+      "imagePrompt": "A grassy bank with daisies beside a river of fluffy white clouds, golden light. on the right, Scârț rests on the grass his plank body rolled up in a neat spiral behind his head, like a snail shell, his eyes closed; on the left, Lio and Tina stand side by side and look at him with open mouths. surprised and curious. the big wooden spiral, the river of fluffy clouds behind them. wide shot, full bodies visible.",
       "variante": 2
     },
     "03": {
-      "imagePrompt": "Setting: a green grassy bank with daisies beside a wide river made of soft fluffy white clouds flowing between two green meadows, golden late-afternoon light. Action: Scârț, his plank body rolled up into one big neat spiral behind his head, like a wooden snail shell, looks down with sad big green eyes; Lio stands in front of him, looks up and gently pats his wooden cheek with one paw. Emotions: the bridge is hungry and a little sad, the lion cub is caring. Important details: the big wooden face close to the small lion cub. Camera: medium shot from the side.",
+      "imagePrompt": "A grassy bank with daisies beside a river of fluffy white clouds, golden light. Scârț, his plank body rolled up in a neat spiral behind his head, like a snail shell, looks down with sad big green eyes; Lio stands in front of him, looks up and gently pats his wooden cheek with one paw. the bridge is hungry and a little sad, the lion cub is caring. the big wooden face close to the small lion cub. medium shot from the side.",
       "variante": 2
     },
     "04": {
-      "imagePrompt": "Setting: a green grassy bank with daisies beside a wide river made of soft fluffy white clouds flowing between two green meadows, golden late-afternoon light. Action: Scârț, his plank body rolled up into one big neat spiral behind his head, like a wooden snail shell, has round puffed-out cheeks and very wide surprised eyes, in the middle of a big hiccup; Lio stands in front of him with both paws raised and an open mouth, just after shouting. Emotions: comic surprise. Important details: puffed wooden cheeks, a few planks of the spiral bouncing. Camera: medium shot, slightly low angle.",
+      "imagePrompt": "A grassy bank with daisies beside a river of fluffy white clouds, golden light. Scârț, his plank body rolled up in a neat spiral behind his head, like a snail shell, has round puffed-out cheeks and very wide surprised eyes, in the middle of a big hiccup; Lio stands in front of him with both paws raised and an open mouth, just after shouting. comic surprise. puffed wooden cheeks, a few planks of the spiral bouncing. medium shot, slightly low angle.",
       "variante": 2
     },
     "05": {
-      "imagePrompt": "Setting: a sunny meadow with one big soft golden haystack, late afternoon. Action: Lio sits in the middle of the soft haystack, his upper body sticking out, with a funny messy crown of golden straw on his head; Tina stands beside the haystack and laughs with a hoof on her belly. Emotions: very funny, cheerful. Important details: straw on the lion cub's head, the golden haystack. Camera: medium shot.",
+      "imagePrompt": "A sunny meadow with one big soft golden haystack, late afternoon. Lio sits in the middle of the soft haystack, his upper body sticking out, with a funny messy crown of golden straw on his head; Tina stands beside the haystack and laughs with a hoof on her belly. very funny, cheerful. straw on the lion cub's head, the golden haystack. medium shot.",
       "variante": 2
     },
     "06": {
-      "imagePrompt": "Setting: a green grassy bank with daisies beside a wide river made of soft fluffy white clouds flowing between two green meadows, golden late-afternoon light. Action: Tina lies on her back in the soft grass on the left with her four hooves in the air, looking amazed; on the right Scârț, his plank body rolled up into one big neat spiral behind his head, like a wooden snail shell, has just sneezed, his eyes squeezed shut and his mouth open, green leaves flying through the air. Emotions: comic and harmless. Important details: flying green leaves, hooves in the air. Camera: medium wide shot.",
+      "imagePrompt": "A grassy bank with daisies beside a river of fluffy white clouds, golden light. Tina lies on her back in the soft grass on the left with her four hooves in the air, looking amazed; on the right Scârț, his plank body rolled up in a neat spiral behind his head, like a snail shell, has just sneezed, his eyes squeezed shut and his mouth open, green leaves flying through the air. comic and harmless. flying green leaves, hooves in the air. medium wide shot.",
       "variante": 2
     },
     "07": {
-      "imagePrompt": "Setting: a green grassy meadow with daisies, soft fluffy white clouds behind, golden late-afternoon light. Action: Lio sits on the grass alone, one paw flat under his chin, his mouth a little open, his eyes bright with a new idea. Emotions: thoughtful, then delighted. Important details: the paw touching the chin. Camera: close-up, front view.",
+      "imagePrompt": "A green grassy meadow with daisies, soft fluffy white clouds behind, golden late-afternoon light. Lio sits on the grass alone, one paw flat under his chin, his mouth a little open, his eyes bright with a new idea. thoughtful, then delighted. the paw touching the chin. close-up, front view.",
       "variante": 2
     },
     "08": {
-      "imagePrompt": "Setting: a green grassy bank with daisies beside a wide river made of soft fluffy white clouds flowing between two green meadows, golden late-afternoon light. Action: Lio stands in the center and claps his two front paws together in front of his chest; beside him Scârț licks his lips happily, the first two wooden planks of his body stretched out over the white clouds. Emotions: proud and joyful. Important details: the two clapping paws, two flat planks above the clouds. Camera: medium shot, full bodies visible.",
+      "imagePrompt": "A grassy bank with daisies beside a river of fluffy white clouds, golden light. Lio stands in the center and claps his two front paws together in front of his chest; beside him Scârț licks his lips happily, the first two wooden planks of his body stretched out over the white clouds. proud and joyful. the two clapping paws, two flat planks above the clouds. medium shot, full bodies visible.",
       "variante": 2
     },
     "09": {
-      "imagePrompt": "Setting: a green grassy bank with daisies beside a wide river made of soft fluffy white clouds flowing between two green meadows, golden late-afternoon light. Action: Lio and Tina stand side by side in front and clap, he with his paws, she with her hooves; behind them Scârț smiles with full round cheeks, his plank body stretching out over the white clouds. Emotions: playful, joyful. Important details: clapping paws and hooves, the happy full wooden cheeks. Camera: medium wide shot, front view, full bodies visible.",
+      "imagePrompt": "A grassy bank with daisies beside a river of fluffy white clouds, golden light. Lio and Tina stand side by side in front and clap, he with his paws, she with her hooves; behind them Scârț smiles with full round cheeks, his plank body stretching out over the white clouds. playful, joyful. clapping paws and hooves, the happy full wooden cheeks. medium wide shot, front view, full bodies visible.",
       "variante": 2
     },
     "10": {
-      "imagePrompt": "Setting: a wide river made of soft fluffy white clouds flowing between two green meadows, a big orange sun low above a green hill, warm sunset light. Action: Lio and Tina stand on the flat plank body of Scârț, stretched out above the clouds like a wooden walkway; at the front end his big wooden head yawns with a wide open mouth and half-closed eyes; the green far bank is close in front of him, a strip of white clouds in between. Emotions: gentle suspense. Important details: the sunset, the yawning wooden head, the strip of clouds before the bank. Camera: wide side view.",
+      "imagePrompt": "a river of fluffy white clouds between green meadows, a big orange sun low above a green hill, warm sunset light. Lio and Tina stand on the flat plank body of Scârț, stretched out above the clouds like a wooden walkway; at the front end his big wooden head yawns with a wide open mouth and half-closed eyes; the green far bank is close in front of him, a strip of white clouds in between. gentle suspense. wide side view.",
       "variante": 2
     },
     "11": {
-      "imagePrompt": "Setting: a wide river made of soft fluffy white clouds flowing between two green meadows, orange sunset sky. Action: the big wooden head of Scârț burps with a round open mouth and bright red cheeks, blowing a hole in the fluffy clouds; Lio stands on the planks beside the head and laughs, holding his belly. Emotions: very funny, a little embarrassed. Important details: round open mouth, red wooden cheeks, clouds puffing away. Camera: medium shot from the side.",
+      "imagePrompt": "a river of fluffy white clouds between green meadows, orange sunset sky. the big wooden head of Scârț burps with a round open mouth and bright red cheeks, blowing a hole in the fluffy clouds; Lio stands on the planks beside the head and laughs, holding his belly. very funny, a little embarrassed. round open mouth, red wooden cheeks, clouds puffing away. medium shot from the side.",
       "variante": 2
     },
     "12": {
-      "imagePrompt": "Setting: a flat wooden walkway of thick honey-brown planks above soft white clouds, the last orange slice of the sun behind a green hill. Action: Lio stands on the wooden planks, bends his head and looks down at the planks under his feet with a big discovering smile; Tina stands next to him and looks at him hopefully. Emotions: suspense turning into joy. Important details: the wooden planks under their feet, the small orange slice of sun. Camera: medium shot, slightly high angle, full bodies visible.",
+      "imagePrompt": "A flat wooden walkway of thick honey-brown planks above soft white clouds, the last orange slice of the sun behind a green hill. Lio stands on the wooden planks, bends his head and looks down at the planks under his feet with a big discovering smile; Tina stands next to him and looks at him hopefully. suspense turning into joy. the wooden planks under their feet, the small orange slice of sun. medium shot, slightly high angle, full bodies visible.",
       "variante": 2
     },
     "13": {
-      "imagePrompt": "Setting: a wide river made of soft fluffy white clouds flowing between two green meadows, glowing pink and gold sunset sky. Action: close view of the big wooden head of Scârț with wide shining green eyes and a tender happy smile; Lio stands on the planks right beside his cheek and holds his two paws pressed together after one clap, smiling at him. Emotions: deeply touched, warm. Important details: shining green eyes, paws pressed together. Camera: close-up of the two faces.",
+      "imagePrompt": "a river of fluffy white clouds between green meadows, glowing pink and gold sunset sky. close view of the big wooden head of Scârț with wide shining green eyes and a tender happy smile; Lio stands on the planks right beside his cheek and holds his two paws pressed together after one clap, smiling at him. deeply touched, warm. shining green eyes, paws pressed together. close-up of the two faces.",
       "variante": 2
     },
     "14": {
-      "imagePrompt": "Setting: a green meadow in front of a small cozy white cottage with a round door and warm lit windows, pink dusk sky. Action: Mama Capră kneels in the grass in the center and hugs Lio on her left side and Tina on her right side. Emotions: relieved, happy, loving. Important details: the open arms, the warm lit cottage. Camera: medium shot, full bodies visible.",
+      "imagePrompt": "A green meadow in front of a small cozy white cottage with a round door and warm lit windows, pink dusk sky. Mama Capră kneels in the grass in the center and hugs Lio on her left side and Tina on her right side. relieved, happy, loving. the open arms, the warm lit cottage. medium shot, full bodies visible.",
       "variante": 2
     },
     "15": {
-      "imagePrompt": "Setting: a green grassy bank with daisies at dusk, small warm lanterns on the grass, fluffy white clouds behind. Action: Lio and Tina sit on a red checkered blanket with a plate of rolled pancakes between them; behind them the big wooden head of Scârț rests his chin on the grass and smiles with closed happy eyes. Emotions: cozy, content, cheerful. Important details: the plate of pancakes, the warm lanterns. Camera: medium wide shot, front view.",
+      "imagePrompt": "A green grassy bank with daisies at dusk, small warm lanterns on the grass, fluffy white clouds behind. Lio and Tina sit on a red checkered blanket with a plate of rolled pancakes between them; behind them the big wooden head of Scârț rests his chin on the grass and smiles with closed happy eyes. cozy, content, cheerful. the plate of pancakes, the warm lanterns. medium wide shot, front view.",
       "variante": 2
     },
     "16": {
-      "imagePrompt": "Setting: a cozy little bedroom at night with warm lamp light, a big round open window, outside a moonlit meadow and silvery clouds. Action: Lio lies in a small wooden bed under a soft blue blanket, sleepy, his two paws together on the blanket; through the big round window behind the bed the big wooden head of Scârț is seen asleep on the grass, eyes closed, smiling. Emotions: sleepy, safe, peaceful. Important details: the round window, the moonlight, the sleeping wooden face. Camera: medium wide shot.",
+      "imagePrompt": "A cozy little bedroom at night with warm lamp light, a big round open window, outside a moonlit meadow and silvery clouds. Lio lies in a small wooden bed under a soft blue blanket, sleepy, his two paws together on the blanket; through the big round window behind the bed the big wooden head of Scârț is seen asleep on the grass, eyes closed, smiling. sleepy, safe, peaceful. the round window, the moonlight, the sleeping wooden face. medium wide shot.",
       "variante": 2
     }
   },
