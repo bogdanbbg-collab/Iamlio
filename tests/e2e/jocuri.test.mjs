@@ -504,6 +504,8 @@ async function playLesson(p, lesson, mistakes) {
     await p.waitForSelector("#area .final-actions, #area:not(.is-new):not(:has(.is-right)) button:not(:disabled):not(.is-old)");
     if (await p.locator(".final-actions").count()) break;
     assert.deepEqual(await layoutProblems(p), [], `${lesson.id}, ecranul ${steps + 1}`);
+    // CAPTURI_LECTII=<folder>: fiecare ecran al fiecărei lecții, pentru cine le privește înainte de publicare
+    if (process.env.CAPTURI_LECTII) await p.screenshot({ path: join(process.env.CAPTURI_LECTII, `${lesson.id}-${String(steps + 1).padStart(2, "0")}.jpg`), type: "jpeg", quality: 80 });
     await p.evaluate(({ content, wrong }) => {
       const all = (s) => [...document.querySelectorAll(`#area ${s}`)];
       const ask = document.querySelector("#ask").textContent;
@@ -528,7 +530,7 @@ async function playLesson(p, lesson, mistakes) {
       const fact = (content.facts || []).find((f) => f.ask === ask && same(f)); // aceeași întrebare poate veni de două ori, cu alte variante
       const word = (content.words || []).find((w) => ask.includes(`„${w.en}”`) || ask.includes(`„${w.ro}”`));
       const right = fact ? flat(fact.options[0]) : null;
-      const isRight = (b) => fact ? label(b).replace(/ /g, "") === right : [flat(word.en), flat(word.pic)].includes(label(b).replace(/ /g, ""));
+      const isRight = (b) => fact ? label(b).replace(/ /g, "") === right : word.pic[0] === "@" && !label(b) ? b.innerHTML.includes(`/${word.pic.slice(1)}.webp`) : [flat(word.en), flat(word.pic)].includes(label(b).replace(/ /g, ""));
       if (wrong) all(".choice").find((b) => !isRight(b)).click();
       all(".choice").find(isRight).click();
     }, { content: lesson, wrong: mistakes && steps === 3 });
