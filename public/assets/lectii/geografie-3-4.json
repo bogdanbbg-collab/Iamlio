@@ -1,0 +1,46 @@
+{
+ "lectii": [
+  {
+   "id": "anotimpuri",
+   "age": "3-4",
+   "subject": "geografie",
+   "unit": "vremea",
+   "title": "Anotimpurile",
+   "icon": "🍂",
+   "scene": "lac",
+   "facts": [
+    {"pic": "⛄", "teach": "Iarna este frig și ninge.", "ask": "Când ninge?", "options": ["⛄ iarna", "🏖️ vara", "🌸 primăvara"], "scene": "iarna"},
+    {"pic": "🌸", "teach": "Primăvara înfloresc florile.", "ask": "Când înfloresc florile?", "options": ["🌸 primăvara", "⛄ iarna", "🍂 toamna"], "scene": "pajiste"},
+    {"pic": "🏖️", "teach": "Vara este cald și mergem la mare.", "ask": "Când este cel mai cald?", "options": ["🏖️ vara", "⛄ iarna", "🍂 toamna"], "scene": "lac"},
+    {"pic": "🍂", "teach": "Toamna cad frunzele din copaci.", "ask": "Când cad frunzele?", "options": ["🍂 toamna", "🌸 primăvara", "🏖️ vara"], "scene": "toamna"},
+    {"pic": "🌧️", "teach": "Ploaia cade din nori.", "ask": "De unde cade ploaia?", "options": ["☁️ din nori", "🌳 din copac", "🏠 din casă"]},
+    {"pic": "🌈", "teach": "Curcubeul apare când plouă și strălucește și soarele.", "ask": "Ce apare pe cer după ploaie, când iese soarele?", "options": ["🌈 curcubeu", "⛄ om de zăpadă", "🍂 frunze"]}
+   ],
+   "sort": {
+    "ask": "Ce purtăm vara și ce purtăm iarna?",
+    "groups": [{"name": "☀️ Vara", "items": ["👕 tricou", "👒 pălărie", "👙 costum de baie"]}, {"name": "❄️ Iarna", "items": ["🧣 fular", "🧤 mănuși", "🧥 palton"]}]
+   }
+  },
+  {
+   "id": "locuri",
+   "age": "3-4",
+   "subject": "geografie",
+   "unit": "locuri-lume",
+   "title": "Locuri din lume",
+   "icon": "🏔️",
+   "scene": "lac",
+   "facts": [
+    {"pic": "🏔️", "teach": "Muntele este foarte înalt. Sus, pe vârf, poate fi zăpadă.", "ask": "Ce este foarte înalt?", "options": ["🏔️ munte", "🏖️ plajă", "🌻 floare"]},
+    {"pic": "🌊", "teach": "Marea este întinsă și albastră, iar apa ei este sărată.", "ask": "Unde sunt valuri?", "options": ["🌊 la mare", "🌳 în pădure", "🏔️ pe munte"]},
+    {"pic": "🌳🌳🌳", "teach": "În pădure cresc mulți copaci.", "ask": "Unde cresc mulți copaci?", "options": ["🌳 în pădure", "🌊 la mare", "🏜️ în deșert"]},
+    {"pic": "🏙️", "teach": "În oraș sunt multe clădiri și mașini.", "ask": "Unde sunt multe clădiri?", "options": ["🏙️ în oraș", "🌳 în pădure", "🌊 la mare"]},
+    {"pic": "🏜️", "teach": "În deșert este mult nisip și plouă foarte rar.", "ask": "Unde plouă foarte rar?", "options": ["🏜️ în deșert", "🌳 în pădure", "🌊 la mare"]},
+    {"pic": "🚜", "teach": "La țară, tractorul lucrează pe câmp.", "ask": "Cine lucrează pe câmp?", "options": ["🚜 tractor", "🚢 vapor", "🚀 rachetă"]}
+   ],
+   "sort": {
+    "ask": "Ce găsim la mare și ce găsim la munte?",
+    "groups": [{"name": "🌊 La mare", "items": ["🐚 scoică", "🐬 delfin", "🚢 vapor"]}, {"name": "🏔️ La munte", "items": ["🐻 urs", "🌲 brad", "🎿 schiuri"]}]
+   }
+  }
+ ]
+}

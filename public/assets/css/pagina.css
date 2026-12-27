@@ -85,3 +85,26 @@ footer { width: fit-content; max-width: calc(100% - 24px); margin: 0 auto 16px; 
 .card h2 a { color: var(--orange); text-decoration: none; }
 .card p { margin: 0 0 6px; font-size: 1rem; }
 .listen { font-weight: 800; }
+
+/* Pagina unei tehnici (metoda/silabe/) */
+.metoda h3 { margin: 14px 0 0; font-size: 1.15rem; color: var(--teal-dark); }
+.metoda p { margin: 0 0 8px; }
+.metoda-sus { display: grid; grid-template-columns: 1fr 1.7fr; align-items: center; gap: 20px; }
+.metoda-lio { position: relative; aspect-ratio: 511 / 700; }
+.metoda-lio img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* aceeași mișcare ca în lecții: ca – să, pauză; schimb direct între cele două poziții */
+.metoda-lio .lio-1 { animation: lio-1 3.2s step-end infinite; }
+.metoda-lio .lio-2 { opacity: 0; animation: lio-2 3.2s step-end infinite; }
+@keyframes lio-1 { 0% { opacity: 1; } 20% { opacity: 0; } 29% { opacity: 1; } 42% { opacity: 0; } 70% { opacity: 1; } }
+@keyframes lio-2 { 0% { opacity: 0; } 20% { opacity: 1; } 29% { opacity: 0; } 42% { opacity: 1; } 70% { opacity: 0; } }
+.metoda-versuri { margin: 12px 0; padding: 12px 18px; border-radius: 18px; background: #FFEBC2; font-size: clamp(1.2rem, 4.6vw, 1.6rem); font-weight: 800; line-height: 1.3; }
+.pasi { margin: 0 0 12px; padding-left: 1.4em; }
+.pasi li { margin-bottom: 8px; }
+.metoda .read { min-height: 52px; border: 0; font-family: inherit; cursor: pointer; }
+.metoda-stare { font-weight: 700; }
+.metoda-stare:empty, .metoda-trimite:has([hidden]) { display: none; }
+.metoda-legaturi { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.more .metoda-legaturi a { gap: 12px; min-height: 64px; padding: 8px 14px; border-radius: 18px; background: linear-gradient(#fff, #FFF1DA); box-shadow: inset 0 2px 0 #fff, 0 4px 0 #E2CBA0; color: var(--ink); line-height: 1.2; text-decoration: none; }
+.metoda-legaturi strong { display: block; }
+@media (max-width: 520px) { .metoda-sus { grid-template-columns: 1fr; text-align: center; } .metoda-lio { width: 48%; margin: 0 auto; } }
+@media (prefers-reduced-motion: reduce) { .metoda-lio .lio-1 { animation: none; opacity: 0; } .metoda-lio .lio-2 { animation: none; opacity: 1; } }

@@ -1,0 +1,67 @@
+{
+ "sursa": "pilot-silabe",
+ "ritual": {
+  "inceput": {
+   "versuri": ["Labe sus, urechi ciulite:", "lucruri noi, nebănuite!"],
+   "linie": "ritual-inceput",
+   "scurt": "ritual-inceput-scurt",
+   "versuriScurt": ["Labe sus, urechi ciulite!"]
+  },
+  "sfarsit": {
+   "versuri": ["Laba mea și palma ta:", "azi am învățat ceva!"],
+   "linie": "ritual-sfarsit",
+   "scurt": "ritual-sfarsit-scurt",
+   "versuriScurt": ["Laba mea și palma ta!"]
+  }
+ },
+ "tehnica": {
+  "id": "bat-din-labe",
+  "versuri": ["Bat din palme, bat din labe,", "fac din vorbe mici silabe!"],
+  "linie": "tehnica-linie",
+  "scurt": "tehnica-scurt",
+  "invitatie": "tehnica-invitatie",
+  "barbie": "tehnica-barbie"
+ },
+ "instructiuni": {
+  "bate": "fa-bate",
+  "alege": "fa-alege",
+  "cos": "fa-cos",
+  "perechi": "fa-perechi",
+  "punte": "fa-punte",
+  "punte-rand": "fa-punte-rand",
+  "tren": "fa-tren"
+ },
+ "treceri": {"impreuna": "acum-impreuna", "singur": "acum-singur", "provocare": "acum-provocare"},
+ "laTacere": ["tacere-1", "tacere-2"],
+ "aDouaGreseala": ["ajutor-1", "ajutor-2"],
+ "laude": ["lauda-1", "lauda-2", "lauda-3", "lauda-4"],
+ "laudePentru": {"lauda-1": ["bate"], "lauda-4": ["bate", "tren", "punte"]},
+ "replici": {
+  "ritual-inceput": {"text": "Labe sus, urechi ciulite: lucruri noi, nebănuite!", "ton": "entuziasmat"},
+  "ritual-inceput-scurt": {"text": "Labe sus, urechi ciulite!", "ton": "entuziasmat"},
+  "ritual-sfarsit": {"text": "Laba mea și palma ta: azi am învățat ceva!", "ton": "entuziasmat"},
+  "ritual-sfarsit-scurt": {"text": "Laba mea și palma ta!", "ton": "entuziasmat"},
+  "tehnica-linie": {"text": "Bat din palme, bat din labe, fac din vorbe mici silabe!", "ton": "entuziasmat"},
+  "tehnica-scurt": {"text": "Bat din palme, bat din labe!", "ton": "entuziasmat"},
+  "tehnica-invitatie": {"text": "Bate din palme sau atinge laba. Cum îți place!", "ton": "vesel"},
+  "tehnica-barbie": {"text": "Pune mâna sub bărbie. Coboară la fiecare silabă!", "ton": "vesel"},
+  "fa-bate": {"text": "Atinge laba mare, câte o dată la fiecare bătaie.", "ton": "vesel"},
+  "fa-alege": {"text": "Atinge imaginea potrivită.", "ton": "vesel"},
+  "fa-cos": {"text": "Atinge coșul în care se potrivește.", "ton": "vesel"},
+  "fa-perechi": {"text": "Atinge o imagine, apoi perechea ei.", "ton": "vesel"},
+  "fa-punte": {"text": "Atinge locul dintre litere unde cade puntea.", "ton": "vesel"},
+  "fa-punte-rand": {"text": "Atinge locul unde pui liniuța la capăt de rând.", "ton": "vesel"},
+  "fa-tren": {"text": "Atinge vagoanele în ordine. Fiecare își spune silaba.", "ton": "vesel"},
+  "acum-impreuna": {"text": "Acum împreună!", "ton": "entuziasmat"},
+  "acum-singur": {"text": "Acum e rândul tău!", "ton": "entuziasmat"},
+  "acum-provocare": {"text": "Și acum, proba lui Lio!", "ton": "entuziasmat"},
+  "tacere-1": {"text": "Laba te așteaptă! O atingi?", "ton": "calm"},
+  "tacere-2": {"text": "Vrei să mai auzi o dată? Atinge-l pe Lio.", "ton": "calm"},
+  "ajutor-1": {"text": "Hai să batem împreună, rar.", "ton": "calm"},
+  "ajutor-2": {"text": "Ascultă-mă pe mine o dată, apoi încerci iar.", "ton": "calm"},
+  "lauda-1": {"text": "Da! Am auzit fiecare bătaie!", "ton": "entuziasmat"},
+  "lauda-2": {"text": "Exact! Ce urechi bune ai!", "ton": "entuziasmat"},
+  "lauda-3": {"text": "Așa da! Lăbuța sus!", "ton": "entuziasmat"},
+  "lauda-4": {"text": "Ai prins toate silabele!", "ton": "entuziasmat"}
+ }
+}

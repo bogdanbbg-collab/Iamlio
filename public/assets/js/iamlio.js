@@ -168,26 +168,102 @@ window.Iamlio = (function () {
   var STARS_KEY = "iamlio-stele";
   var STICKERS = [[3, "🎈", "balon"], [6, "🐞", "buburuză"], [10, "🌈", "curcubeu"], [15, "🐬", "delfin"], [20, "🚂", "trenuleț"],
     [26, "🦋", "fluture"], [32, "🎨", "paletă de pictor"], [39, "🐼", "panda"], [46, "🎸", "chitară"], [54, "🐙", "caracatiță"],
-    [62, "🏰", "castel"], [71, "🦄", "unicorn"], [80, "🚀", "rachetă"], [90, "🌍", "Pământul"], [100, "👑", "coroană"], [112, "🏆", "cupă"]]
+    [62, "🏰", "castel"], [71, "🦄", "unicorn"], [80, "🚀", "rachetă"], [90, "🌍", "Pământul"], [100, "👑", "coroană"], [112, "🏆", "cupă"],
+    [126, "🎻", "vioară"], [142, "🐳", "balenă"], [160, "🎢", "carusel de munte"], [180, "🦚", "păun"], [202, "🛸", "farfurie zburătoare"],
+    [226, "🐉", "dragon"], [252, "🌠", "stea căzătoare"], [280, "🦁", "Lio"]]
     .map(function (s) { return { stars: s[0], emoji: s[1], name: s[2] }; });
 
   function readStars() {
     try {
-      var all = JSON.parse(readSetting(STARS_KEY, "{}"));
-      return all && typeof all === "object" && !Array.isArray(all) ? all : {};
-    } catch (e) {
-      return {};
-    }
+      var all = JSON.parse(readSetting(STARS_KEY, "null"));
+      if (all && typeof all === "object" && !Array.isArray(all)) return all;
+    } catch (e) { /* stricat: stelele se iau din progres, unde sunt scrise încă o dată */ }
+    var kept = storedProgress().a;
+    var out = {};
+    Object.keys(kept).forEach(function (id) { if (cleanEntry(kept[id]).s) out[id] = cleanEntry(kept[id]).s; });
+    return out;
+  }
+
+  // ---------- progresul (doar pe dispozitiv; nimic nu se trimite nicăieri) ----------
+  // „iamlio-stele” rămâne cum era: { id: stele }. Pe lângă ea, „iamlio-progres”:
+  //   { "v": 1, "a": { "<id>": { "s": stele 1–3, "n": nivelul (la jocurile pe niveluri), "p": prima dată, "u": ultima dată } } }
+  // cu datele „AAAA-LL-ZZ” (ziua de pe dispozitiv). Cine avea stele dinainte are doar „s”.
+  // Regula de unire a două dispozitive (când vor fi conturi), aceeași și în mergeProgress: pentru fiecare id, cele mai
+  // multe stele, cel mai mare nivel, cea mai veche primă dată, cea mai nouă ultimă dată. Unirea nu poate pierde nimic și
+  // dă același rezultat în orice ordine și de oricâte ori. O versiune mai nouă decât cea știută nu se rescrie.
+  var PROGRESS_KEY = "iamlio-progres";
+  var PROGRESS_VERSION = 1;
+
+  function cleanEntry(x) {
+    var out = { s: Math.max(0, Math.min(3, Math.floor(Number(x && x.s)) || 0)) };
+    if (x && x.n > 0) out.n = Math.floor(x.n);
+    ["p", "u"].forEach(function (k) { if (x && /^\d{4}-\d\d-\d\d$/.test(x[k])) out[k] = x[k]; });
+    return out;
+  }
+
+  function storedProgress() {
+    try {
+      var data = JSON.parse(readSetting(PROGRESS_KEY, "null"));
+      if (data && typeof data === "object" && data.a && typeof data.a === "object") return data;
+    } catch (e) { /* stricat: se reface din stele */ }
+    return { v: PROGRESS_VERSION, a: {} };
+  }
+
+  // Tot progresul, cu tot cu stelele strânse înainte să existe acest format.
+  function progress() {
+    var stars = readStars();
+    var old = {};
+    Object.keys(stars).forEach(function (id) { old[id] = { s: Number(stars[id]) || 0 }; });
+    return mergeProgress(storedProgress(), { v: PROGRESS_VERSION, a: old });
+  }
+
+  function mergeProgress(one, two) {
+    var a = (one && one.a) || {}, b = (two && two.a) || {};
+    var out = { v: Math.max(PROGRESS_VERSION, (one && one.v) || 0, (two && two.v) || 0), a: {} };
+    Object.keys(a).concat(Object.keys(b)).sort().forEach(function (id) {
+      if (out.a[id]) return;
+      var x = cleanEntry(a[id]), y = cleanEntry(b[id]);
+      var both = { s: Math.max(x.s, y.s) };
+      if (x.n || y.n) both.n = Math.max(x.n || 0, y.n || 0);
+      if (x.p || y.p) both.p = [x.p, y.p].filter(Boolean).sort()[0];
+      if (x.u || y.u) both.u = [x.u, y.u].filter(Boolean).sort().pop();
+      out.a[id] = both;
+    });
+    return out;
+  }
+
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+
+  function noteProgress(id, stars, level) {
+    if (storedProgress().v > PROGRESS_VERSION) return;
+    var entry = { s: stars, p: today(), u: today() };
+    if (level) entry.n = level;
+    var one = { v: PROGRESS_VERSION, a: {} };
+    one.a[id] = entry;
+    writeSetting(PROGRESS_KEY, JSON.stringify(mergeProgress(progress(), one)));
+  }
+
+  // Ziua în care a fost terminată prima dată; "" dacă a fost înainte să se țină datele.
+  function firstDay(id) { return cleanEntry(storedProgress().a[id]).p || ""; }
+
+  // O unitate e terminată când fiecare lecție a ei și recapitularea au cel puțin o stea. unit: { lessons: [id], rec }
+  function unitDone(unit) {
+    return unit.lessons.length > 0 && unit.lessons.concat(unit.rec).every(function (id) { return starsFor("lectie-" + id) > 0; });
   }
 
   function starsFor(id) { return Math.max(0, Math.min(3, Number(readStars()[id]) || 0)); }
 
   // Se păstrează cel mai bun rezultat: repetarea nu poate decât să ajute.
-  function saveStars(id, count) {
+  function saveStars(id, count, level) {
     var all = readStars();
-    if (count <= starsFor(id)) return;
-    all[id] = count;
-    writeSetting(STARS_KEY, JSON.stringify(all));
+    if (count > starsFor(id)) {
+      all[id] = count;
+      writeSetting(STARS_KEY, JSON.stringify(all)); // întâi stelele: dacă spațiul e pe terminate, ele contează
+    }
+    noteProgress(id, count, level);
   }
 
   function totalStars() {
@@ -286,6 +362,11 @@ window.Iamlio = (function () {
     STICKERS: STICKERS,
     starsFor: starsFor,
     saveStars: saveStars,
-    totalStars: totalStars
+    totalStars: totalStars,
+    progress: progress,
+    mergeProgress: mergeProgress,
+    today: today,
+    firstDay: firstDay,
+    unitDone: unitDone
   };
 })();

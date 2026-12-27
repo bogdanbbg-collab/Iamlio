@@ -1,4 +1,61 @@
 {
+  "lio-si-podul-care-manca-silabe": {
+    "personaje": {
+      "Tina": {
+        "descriere": "a small baby goat with fluffy white fur, two tiny beige horns, long floppy ears, grey hooves and a red ribbon with a golden bell, on two legs"
+      },
+      "Scârț": {
+        "descriere": "a cute toy-like wooden caterpillar bridge: a smooth ball-shaped head of pale honey wood, two huge round bright green eyes, a small button nose, a sweet smile, one green leaf sprout on top, no ears, no arms, and a long flat body of six pale yellow planks joined by white rope"
+      },
+      "Mama Capră": {
+        "descriere": "a tall kind mother goat with snow-white fur, two curved beige horns, floppy ears and a sky-blue apron, standing on two legs"
+      }
+    },
+    "coperta": {
+      "imagePrompt": "A grassy bank with daisies beside a river of fluffy white clouds, golden light. In the center Lio claps his two paws together and laughs, Tina on his left. On the right Scârț smiles at the viewer, his flat plank body curled up in a round spiral like a cinnamon roll. Wide cover shot, full bodies visible.",
+      "variante": 3
+    },
+    "03": {
+      "imagePrompt": "A grassy bank with daisies beside a river of fluffy white clouds, golden light. Scârț, his flat plank body curled up in a round spiral like a cinnamon roll, looks down sadly; Lio stands in front of him, looks up and gently pats his wooden cheek with one paw. Medium side view.",
+      "variante": 2
+    },
+    "04": {
+      "imagePrompt": "A grassy bank with daisies beside a river of fluffy white clouds, golden light. Scârț, his flat plank body curled up in a round spiral like a cinnamon roll, has puffed-out cheeks and very wide surprised eyes, in the middle of a big hiccup; Lio stands in front of him, both paws raised, mouth open after shouting. Medium shot.",
+      "variante": 2
+    },
+    "06": {
+      "imagePrompt": "A grassy bank with daisies beside a river of fluffy white clouds, golden light. On the left Tina lies on her back in the grass, hooves in the air, amazed. On the right Scârț, his flat plank body curled up in a round spiral like a cinnamon roll, sneezes with eyes squeezed shut, green leaves flying. Medium wide shot.",
+      "variante": 2
+    },
+    "08": {
+      "imagePrompt": "A grassy bank with daisies beside a river of fluffy white clouds, golden light. Lio stands in the center and claps his two front paws together, laughing. On the right Scârț smiles happily; two flat planks of his body are stretched out over the white clouds. Medium shot, full bodies visible.",
+      "variante": 3
+    },
+    "09": {
+      "imagePrompt": "A grassy bank with daisies beside a river of fluffy white clouds, golden light. Lio and Tina stand side by side in front and clap, he with his paws, she with her hooves. Behind them Scârț smiles with full round cheeks, his long plank body stretched out over the white clouds. Medium wide front view.",
+      "variante": 2
+    },
+    "10": {
+      "imagePrompt": "A river of fluffy white clouds between green meadows, big orange setting sun. Scârț is stretched out flat above the clouds like a long wooden footbridge; Lio and Tina walk on his planks. His round head at the right end yawns with a wide open mouth, eyes half closed; the green bank is near, clouds in between. Wide side view.",
+      "variante": 3
+    },
+    "11": {
+      "imagePrompt": "A river of fluffy white clouds between green meadows, orange sunset sky. The big head of Scârț burps with a round open mouth and bright red cheeks, blowing the fluffy clouds away; Lio stands on the planks beside him and laughs, holding his belly. Medium side view.",
+      "variante": 2
+    },
+    "13": {
+      "imagePrompt": "A river of fluffy white clouds between green meadows, pink and gold sunset sky. Close view of the big head of Scârț with shining wide eyes and a tender happy smile; Lio stands on the planks beside his cheek, two paws pressed together, smiling at him. Close-up of the two faces.",
+      "variante": 3
+    },
+    "15": {
+      "imagePrompt": "A grassy bank with daisies at dusk, warm lanterns on the grass, fluffy clouds behind. Lio and Tina sit on a red checkered blanket with a plate of rolled pancakes between them; behind them the big round head of Scârț rests on the grass and smiles with closed eyes. Medium wide front view.",
+      "variante": 2
+    },
+    "16": {
+      "imagePrompt": "A cozy bright little bedroom at night, warm lamp light, a big round window. Lio lies in a small wooden bed under a soft blue blanket, sleepy, paws together. Through the round window the big round head of Scârț sleeps on the moonlit grass, smiling. Medium wide shot.",
+      "variante": 3
+    }
+  },
   "aricel-si-visul-de-a-zbura": {
     "personaje": {
       "Aricel": {

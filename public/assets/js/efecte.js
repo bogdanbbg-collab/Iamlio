@@ -102,6 +102,8 @@ window.Efecte = (function () {
     open: function () { air(0.4, 0.4, 300, 2600); run([392, 523, 659, 784], 0.06, 0.14); },
     day: function () { run([392, 494, 587, 784, 988], 0.09, 0.14); },
     night: function () { run([784, 659, 523, 392], 0.16, 0.12); },
+    clap: function () { air(0.05, 0.5, 1900, 1100); air(0.1, 0.26, 900, 520); }, // o bătaie din labe, moale
+    couple: function () { tone(150, 0, 0.26, 0.09, 90); note(784, 0.02, 0.05); },
     flip: function () { air(0.13, 0.5, 900, 3200); },
     rain: function () { for (var i = 0; i < 9; i++) note(1200 + Math.random() * 1400, i * 0.07 + Math.random() * 0.04, 0.05); },
     train: function () {
@@ -167,10 +169,23 @@ window.Efecte = (function () {
     pen.closePath();
   }
 
+  // Fața lui Lio rămâne liberă: nimic nu se desenează peste ea.
+  function keepFaces() {
+    pen.beginPath();
+    pen.rect(0, 0, innerWidth, innerHeight);
+    document.querySelectorAll(".game-lio, .final-lio img").forEach(function (node) {
+      var r = node.getBoundingClientRect();
+      if (r.width) pen.ellipse(r.left + r.width / 2, r.top + r.height * 0.3, r.width * 0.42, r.height * 0.32, 0, 0, 7);
+    });
+    pen.clip("evenodd");
+  }
+
   function draw(now) {
     var step = Math.min(0.04, (now - last) / 1000);
     last = now;
     pen.clearRect(0, 0, innerWidth, innerHeight);
+    pen.save();
+    keepFaces();
     bits = bits.filter(function (b) { return (b.age += step) < b.life && b.y < innerHeight + 40; });
     bits.forEach(function (b) {
       if (b.age < 0) return;
@@ -198,6 +213,7 @@ window.Efecte = (function () {
       }
       pen.restore();
     });
+    pen.restore();
     if (bits.length) requestAnimationFrame(draw);
     else canvas.remove();
   }
@@ -271,11 +287,11 @@ window.Efecte = (function () {
     add(list);
   }
 
-  // orice atingere lasă câteva scântei, iar butoanele din meniuri sună
+  // orice atingere din meniuri lasă câteva scântei (în joc, ar părea bucurie și la un răspuns greșit), iar butoanele din meniuri sună
   var touched = null;
   document.addEventListener("pointerdown", function (event) {
     touched = { x: event.clientX, y: event.clientY };
-    if (event.target.closest && event.target.closest("a, button, .scena")) burst(touched.x, touched.y, 6, 130);
+    if (event.target.closest && event.target.closest("a, button, .scena") && !event.target.closest("#area")) burst(touched.x, touched.y, 6, 130);
   }, { passive: true });
   document.addEventListener("click", function (event) {
     var node = event.target.closest && event.target.closest("a, button");

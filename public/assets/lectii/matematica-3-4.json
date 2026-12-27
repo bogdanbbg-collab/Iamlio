@@ -1,0 +1,43 @@
+{
+ "lectii": [
+  {
+   "id": "pana5",
+   "age": "3-4",
+   "subject": "matematica",
+   "unit": "numar-cu-laba",
+   "title": "Numărăm până la 5",
+   "icon": "🖐️",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🍎", "teach": "Un măr. Este unul singur!", "ask": "Unde este un singur măr?", "options": ["🍎 unu", "🍎🍎 două", "🍎🍎🍎 trei"]},
+    {"pic": "🍎🍎", "teach": "Unu, doi. Sunt două mere!", "ask": "Unde sunt două mere?", "options": ["🍎🍎 două", "🍎 unu", "🍎🍎🍎 trei"]},
+    {"pic": "🐟🐟🐟", "teach": "Unu, doi, trei. Sunt trei pești!", "ask": "Unde sunt trei pești?", "options": ["🐟🐟🐟 trei", "🐟 unu", "🐟🐟 doi"]},
+    {"pic": "🎈🎈🎈🎈", "teach": "Unu, doi, trei, patru. Sunt patru baloane!", "ask": "Unde sunt patru baloane?", "options": ["🎈🎈🎈🎈 patru", "🎈🎈 două", "🎈 unu"]},
+    {"pic": "⭐⭐⭐⭐⭐", "teach": "Unu, doi, trei, patru, cinci. Sunt cinci stele!", "ask": "Unde sunt cinci stele?", "options": ["⭐⭐⭐⭐⭐ cinci", "⭐⭐ două", "⭐⭐⭐ trei"]},
+    {"pic": "🐥🐥🐥🐥 | 🐥", "teach": "Patru pui sunt mai mulți decât un pui.", "ask": "Unde sunt mai mulți pui?", "options": ["🐥🐥🐥🐥 patru", "🐥 unu"]}
+   ],
+   "order": {"ask": "Pune-le în ordine, de la cele mai puține la cele mai multe.", "items": ["🍓", "🍓🍓", "🍓🍓🍓", "🍓🍓🍓🍓"]}
+  },
+  {
+   "id": "forme-obiecte",
+   "age": "3-4",
+   "subject": "matematica",
+   "unit": "forme-siruri",
+   "title": "Forme din jur",
+   "icon": "🔺",
+   "scene": "lac",
+   "facts": [
+    {"pic": "⚽", "teach": "Mingea este rotundă.", "ask": "Ce este rotund?", "options": ["⚽ minge", "🎁 cadou", "📖 carte"]},
+    {"pic": "🎁", "teach": "Cadoul seamănă cu un pătrat. Are colțuri.", "ask": "Ce are colțuri?", "options": ["🎁 cadou", "⚽ minge", "🍪 biscuite"]},
+    {"pic": "🍕", "teach": "Felia de pizza seamănă cu un triunghi.", "ask": "Ce seamănă cu un triunghi?", "options": ["🍕 pizza", "⚽ minge", "🎁 cadou"]},
+    {"pic": "⭐", "teach": "Steaua are cinci colțuri.", "ask": "Unde este steaua?", "options": ["⭐ stea", "🌙 lună", "☀️ soare"]},
+    {"pic": "🌙", "teach": "Luna poate semăna cu o corniță.", "ask": "Ce seamănă cu o corniță?", "options": ["🌙 lună", "⭐ stea", "🍕 pizza"]},
+    {"pic": "🍩", "teach": "Gogoașa este rotundă și are o gaură la mijloc.", "ask": "Ce are o gaură la mijloc?", "options": ["🍩 gogoașă", "🍕 pizza", "🍪 biscuite"]}
+   ],
+   "sort": {
+    "ask": "Ce este rotund și ce are colțuri?",
+    "groups": [{"name": "⚽ Rotund", "items": ["🍪 biscuite", "🍊 portocală", "🍩 gogoașă"]}, {"name": "🎁 Cu colțuri", "items": ["📖 carte", "📦 cutie", "🚪 ușă"]}]
+   }
+  }
+ ]
+}

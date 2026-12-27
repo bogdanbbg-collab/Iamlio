@@ -1,0 +1,46 @@
+{
+ "lectii": [
+  {
+   "id": "simturi",
+   "age": "3-4",
+   "subject": "biologie",
+   "unit": "corpul-meu",
+   "title": "Corpul meu",
+   "icon": "👀",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "👀", "teach": "Cu ochii vedem.", "ask": "Cu ce vedem?", "options": ["👀 ochi", "👂 ureche", "👃 nas"]},
+    {"pic": "👂", "teach": "Cu urechile auzim.", "ask": "Cu ce auzim?", "options": ["👂 ureche", "👅 limbă", "👀 ochi"]},
+    {"pic": "👃", "teach": "Cu nasul mirosim florile.", "ask": "Cu ce mirosim?", "options": ["👃 nas", "👂 ureche", "✋ mână"]},
+    {"pic": "👅", "teach": "Cu limba simțim gustul mâncării.", "ask": "Cu ce simțim gustul?", "options": ["👅 limbă", "👀 ochi", "👂 ureche"]},
+    {"pic": "✋", "teach": "Cu mâinile pipăim și ținem lucrurile.", "ask": "Cu ce ținem mingea?", "options": ["✋ mână", "👃 nas", "👂 ureche"]},
+    {"pic": "✋ 🧼 💧", "teach": "Ne spălăm pe mâini cu apă și săpun înainte de masă.", "ask": "Când ne spălăm pe mâini?", "options": ["🍴 înainte de masă", "🌙 când dormim"]}
+   ],
+   "sort": {
+    "ask": "Unele părți ale corpului sunt două, altele sunt doar una. Pune-le la locul lor!",
+    "groups": [{"name": "🟢🟢 Două", "items": ["👀 ochi", "👂 urechi", "✋ mâini"]}, {"name": "🟢 Una", "items": ["👃 nas", "👅 limbă", "❤️ inimă"]}]
+   }
+  },
+  {
+   "id": "ferma",
+   "age": "3-4",
+   "subject": "biologie",
+   "unit": "animalele",
+   "title": "Prietenii noștri, animalele",
+   "icon": "🐮",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🐮 🥛", "teach": "Vaca ne dă lapte.", "ask": "Cine ne dă lapte?", "options": ["🐮 vaca", "🐔 găina", "🐝 albina"]},
+    {"pic": "🐔 🥚", "teach": "Găina face ouă.", "ask": "Cine face ouă?", "options": ["🐔 găina", "🐮 vaca", "🐑 oaia"]},
+    {"pic": "🐝 🍯", "teach": "Albina face miere.", "ask": "Cine face miere?", "options": ["🐝 albina", "🐔 găina", "🐸 broasca"]},
+    {"pic": "🐑 🧶", "teach": "Oaia ne dă lână, iar din lână facem căciuli.", "ask": "Cine ne dă lână?", "options": ["🐑 oaia", "🐟 peștele", "🐝 albina"]},
+    {"pic": "🐟", "teach": "Peștele trăiește în apă și înoată.", "ask": "Cine trăiește în apă?", "options": ["🐟 peștele", "🐱 pisica", "🐔 găina"]},
+    {"pic": "🐦", "teach": "Pasărea are aripi și zboară.", "ask": "Cine zboară pe cer?", "options": ["🐦 pasărea", "🐮 vaca", "🐟 peștele"]}
+   ],
+   "sort": {
+    "ask": "Cine trăiește în apă și cine trăiește pe uscat?",
+    "groups": [{"name": "🌊 În apă", "items": ["🐟 pește", "🐳 balenă", "🐙 caracatiță"]}, {"name": "🌳 Pe uscat", "items": ["🐴 cal", "🐘 elefant", "🐰 iepure"]}]
+   }
+  }
+ ]
+}

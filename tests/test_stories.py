@@ -1398,7 +1398,7 @@ class VoiceTests(unittest.TestCase):
                 self.broken = "HTTP 403"
                 raise voce.ChirpUnavailable(self.broken)
 
-        async def fake_edge(segments, key, characters, target, synth=None, engine="edge"):
+        async def fake_edge(segments, key, characters, target, synth=None, engine="edge", **_):
             if engine == "chirp":
                 await synth("x", None, target)
             tone(target)

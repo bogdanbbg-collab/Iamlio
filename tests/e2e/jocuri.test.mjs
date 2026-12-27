@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { readContent } from "./continut.mjs";
 
 const require = createRequire(import.meta.url);
 const engine = require("playwright")[process.env.BROWSER || "chromium"];
@@ -174,7 +175,7 @@ test("jocuri: mâncarea se poate trage cu degetul până la Lio, iar vocea se au
   const audio = [];
   p.on("response", (r) => { if (r.url().includes("/audio/jocuri/") && r.url().includes(".mp3")) audio.push(r.status()); });
   await p.goto(`${BASE}/jocuri/`);
-  await p.click(".tile >> nth=0");
+  await p.click('.tile[data-game="hraneste"]');
   await p.waitForSelector("#area:not(.is-new) .food");
   const lio = await p.locator("#game-lio").boundingBox();
   for (let i = 0; i < 2 && !(await stepsOf(p)); i++) {
@@ -234,7 +235,7 @@ test("jocuri: vârsta aleasă se ține minte, iar de pe prima pagină se ajunge 
   await p.waitForSelector(".tile");
   await p.click('.age[data-age="7-8"]');
   await p.reload();
-  assert.deepEqual(await p.$$eval(".tile", (t) => t.map((x) => x.dataset.game)), ["cuvinte", "socoteste", "urmeaza"]);
+  assert.deepEqual(await p.$$eval(".tile", (t) => t.map((x) => x.dataset.game)), ["liniuta", "cuvinte", "socoteste", "urmeaza"]);
 });
 
 test("jocuri: accesibilitate (axe, WCAG 2.1 AA)", async () => {
@@ -443,7 +444,7 @@ test("ce urmează: se văd destule piese ca șirul să aibă un singur răspuns"
 test("cuvintele legate cu cratimă rămân pe același rând, iar textul nu se schimbă", async () => {
   const p = await page(SCREENS["telefon mic"]);
   await openAt(p, "adunare", 0, "invata");
-  const lines = JSON.parse(await (await p.request.get(`${BASE}/assets/invata.json`)).text());
+  const lines = CONTENT;
   const texts = JSON.stringify(lines).match(/"(teach|ask)":"[^"]*[a-zăâîșț]-[a-zăâîșț][^"]*"/gi).map((x) => JSON.parse(`{${x}}`)).map((x) => x.teach || x.ask);
   assert.ok(texts.length > 5);
   for (const text of texts) {
@@ -492,7 +493,7 @@ test("culori și forme: nicio piesă nu stă chiar sub locul ei", async () => {
 
 // ---------- lecțiile ----------
 
-const CONTENT = JSON.parse(readFileSync(join(BUILT, "assets/invata.json"), "utf-8"));
+const CONTENT = readContent(BUILT); // lecțiile cu silabe (cele cu „ecrane”) sunt jucate în silabe.test.mjs
 
 // Parcurge o lecție întreagă; `mistakes`: greșește o dată la prima întrebare. Întoarce câte ecrane au fost.
 async function playLesson(p, lesson, mistakes) {
@@ -541,7 +542,7 @@ async function playLesson(p, lesson, mistakes) {
 
 for (const [name, size] of Object.entries(SCREENS)) {
   test(`lecții, ${name}: toate se termină și încap pe ecran`, { timeout: 180000 }, async () => {
-    const queue = [...CONTENT.lectii];
+    const queue = [...CONTENT.obisnuite];
     await Promise.all(Array.from({ length: 10 }, async () => {
       for (let lesson = queue.shift(); lesson; lesson = queue.shift()) {
         const p = await page(size);
@@ -562,11 +563,12 @@ test("lecții: ce a greșit copilul se explică din nou și se mai întreabă o 
 
 test("lecții: conținut complet pentru fiecare materie și vârstă, cu voce pentru toate replicile", () => {
   for (const subject of CONTENT.materii) for (const age of ["3-4", "5-6", "7-8"]) {
-    assert.equal(CONTENT.lectii.filter((l) => l.subject === subject.id && l.age === age).length, 2, `${subject.id} ${age}`);
+    assert.ok(CONTENT.lectii.filter((l) => l.subject === subject.id && l.age === age).length >= 2, `${subject.id} ${age}`);
   }
+  assert.equal(CONTENT.obisnuite.length, 29, "nicio lecție veche nu s-a pierdut la împărțirea pe fișiere");
   const audio = (folder, id) => existsSync(join(BUILT, "assets/audio", folder, "feminin", `${id}.mp3`));
   const missing = [];
-  for (const l of CONTENT.lectii) {
+  for (const l of CONTENT.obisnuite) {
     assert.equal((l.facts || l.words).length, 6, l.id);
     for (const f of l.facts || []) assert.equal(new Set(f.options).size, f.options.length, `${l.id}: ${f.ask}`);
     if (l.sort) assert.equal(new Set(l.sort.groups.flatMap((g) => g.items)).size, 6, l.id);
@@ -610,8 +612,8 @@ test("iconițe: fiecare emoji din jocuri și lecții are imaginea lui 3D, iar li
   const list = [...code.match(/var CODES = \(([\s\S]*?)\)\.split/)[1].matchAll(/"([^"]*)"/g)].map((m) => m[1]).join("").split(" ");
   const files = readdirSync(join(BUILT, "assets/img/iconite")).filter((f) => f.endsWith(".webp")).map((f) => f.slice(0, -5));
   assert.deepEqual([...list].sort(), files.sort());
-  const used = ["assets/invata.json", "assets/js/jocuri.js", "assets/js/iamlio.js"].flatMap((f) =>
-    readFileSync(join(BUILT, f), "utf-8").match(/[\u{1F000}-\u{1FAFF}\u2600-\u26FF\u2702-\u27BF\u2B50](?:\uFE0F|\u200D\p{Extended_Pictographic}\uFE0F?)*/gu));
+  const used = ["assets/lectii", "assets/jocuri"].flatMap((d) => readdirSync(join(BUILT, d)).map((f) => `${d}/${f}`)).concat(["assets/js/jocuri.js", "assets/js/invata.js", "assets/js/tehnici.js", "assets/js/iamlio.js"]).flatMap((f) =>
+    readFileSync(join(BUILT, f), "utf-8").match(/[\u{1F000}-\u{1FAFF}\u2600-\u26FF\u2702-\u27BF\u2B50](?:\uFE0F|\u200D\p{Extended_Pictographic}\uFE0F?)*/gu) || []);
   const code3d = (e) => [...e.replace(/\uFE0F/g, "")].map((c) => c.codePointAt(0).toString(16)).join("-");
   assert.deepEqual([...new Set(used)].filter((e) => !/[★☆♥♡✕]/.test(e) && !list.includes(code3d(e))), []);
 });

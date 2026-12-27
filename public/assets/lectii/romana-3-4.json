@@ -1,0 +1,647 @@
+{
+ "lectii": [
+  {
+   "id": "silabe-doua",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "bat-din-labe",
+   "title": "Două bătăi: ca-să",
+   "icon": "🏠",
+   "scene": "pajiste",
+   "sursa": "pilot-silabe",
+   "ecrane": [
+    {"id": "silabe-doua-01", "mec": "bate", "faza": "eu", "cuvant": "casă", "imagine": "🏠", "corect": 2, "linie": "silabe-doua-01"},
+    {"id": "silabe-doua-02", "mec": "bate", "faza": "eu", "cuvant": "rață", "imagine": "🦆", "corect": 2, "linie": "silabe-doua-02"},
+    {"id": "silabe-doua-03", "mec": "bate", "faza": "impreuna", "cuvant": "vacă", "imagine": "🐮", "corect": 2, "gresite": [1, 3], "linie": "silabe-doua-03", "greseala": "silabe-doua-03-g"},
+    {"id": "silabe-doua-04", "mec": "bate", "faza": "impreuna", "cuvant": "pește", "imagine": "🐟", "corect": 2, "gresite": [1, 3], "linie": "silabe-doua-04", "greseala": "silabe-doua-04-g"},
+    {"id": "silabe-doua-05", "mec": "bate", "faza": "singur", "cuvant": "tobă", "imagine": "🥁", "corect": 2, "gresite": [1, 3], "linie": "silabe-doua-05", "greseala": "silabe-doua-05-g"},
+    {"id": "silabe-doua-06", "mec": "bate", "faza": "singur", "cuvant": "pară", "imagine": "🍐", "corect": 2, "gresite": [1, 3], "linie": "silabe-doua-06", "greseala": "silabe-doua-06-g"},
+    {"id": "silabe-doua-07", "mec": "bate", "faza": "singur", "cuvant": "lună", "imagine": "🌙", "corect": 2, "gresite": [1, 3], "linie": "silabe-doua-07", "greseala": "silabe-doua-07-g"},
+    {"id": "silabe-doua-08", "mec": "bate", "faza": "singur", "cuvant": "balon", "imagine": "🎈", "corect": 2, "gresite": [1, 3], "linie": "silabe-doua-08", "greseala": "silabe-doua-08-g"},
+    {"id": "silabe-doua-09", "mec": "alege", "faza": "singur", "cuvant": "vulpe", "imagine": "🦊", "variante": "urme", "corect": 2, "gresite": [1, 3], "linie": "silabe-doua-09", "greseala": "silabe-doua-09-g"},
+    {"id": "silabe-doua-10", "mec": "alege", "faza": "provocare", "variante": "imagini", "corect": "tigru", "gresite": ["zebră", "panda"], "linie": "silabe-doua-10", "greseala": "silabe-doua-10-g"}
+   ],
+   "laFinal": "silabe-doua-gata"
+  },
+  {
+   "id": "silabe-una",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "bat-din-labe",
+   "title": "O singură bătaie: urs",
+   "icon": "🐻",
+   "scene": "padure",
+   "sursa": "pilot-silabe",
+   "ecrane": [
+    {"id": "silabe-una-01", "mec": "bate", "faza": "eu", "cuvant": "urs", "imagine": "🐻", "corect": 1, "linie": "silabe-una-01"},
+    {"id": "silabe-una-02", "mec": "bate", "faza": "eu", "cuvant": "nas", "imagine": "👃", "corect": 1, "linie": "silabe-una-02"},
+    {"id": "silabe-una-03", "mec": "bate", "faza": "impreuna", "cuvant": "lup", "imagine": "🐺", "corect": 1, "gresite": [2], "linie": "silabe-una-03", "greseala": "silabe-una-03-g"},
+    {"id": "silabe-una-04", "mec": "bate", "faza": "impreuna", "cuvant": "măr", "imagine": "🍎", "corect": 1, "gresite": [2], "linie": "silabe-una-04", "greseala": "silabe-una-04-g"},
+    {"id": "silabe-una-05", "mec": "bate", "faza": "singur", "cuvant": "porc", "imagine": "🐷", "corect": 1, "gresite": [2], "linie": "silabe-una-05", "greseala": "silabe-una-05-g"},
+    {"id": "silabe-una-06", "mec": "bate", "faza": "singur", "cuvant": "nor", "imagine": "☁️", "corect": 1, "gresite": [2], "linie": "silabe-una-06", "greseala": "silabe-una-06-g"},
+    {"id": "silabe-una-07", "mec": "bate", "faza": "singur", "cuvant": "tren", "imagine": "🚂", "corect": 1, "gresite": [2], "linie": "silabe-una-07", "greseala": "silabe-una-07-g"},
+    {"id": "silabe-una-08", "mec": "bate", "faza": "singur", "cuvant": "rață", "imagine": "🦆", "corect": 2, "gresite": [1, 3], "linie": "silabe-una-08", "greseala": "silabe-una-08-g"},
+    {"id": "silabe-una-09", "mec": "alege", "faza": "singur", "cuvant": "cal", "imagine": "🐴", "variante": "urme", "corect": 1, "gresite": [2, 3], "linie": "silabe-una-09", "greseala": "silabe-una-09-g"},
+    {"id": "silabe-una-10", "mec": "cos", "faza": "provocare", "corect": [{"nume": "🐾", "cuvinte": ["melc", "brad", "tort"]}, {"nume": "🐾🐾", "cuvinte": ["panda", "cocoș", "zebră"]}], "linie": "silabe-una-10", "greseala": "silabe-una-10-g"}
+   ],
+   "laFinal": "silabe-una-gata"
+  },
+  {
+   "id": "silabe-trei",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "bat-din-labe",
+   "title": "Trei bătăi: pi-si-că",
+   "icon": "🐱",
+   "scene": "gradina",
+   "sursa": "pilot-silabe",
+   "ecrane": [
+    {"id": "silabe-trei-01", "mec": "bate", "faza": "eu", "cuvant": "pisică", "imagine": "🐱", "corect": 3, "linie": "silabe-trei-01"},
+    {"id": "silabe-trei-02", "mec": "bate", "faza": "eu", "cuvant": "banană", "imagine": "🍌", "corect": 3, "linie": "silabe-trei-02"},
+    {"id": "silabe-trei-03", "mec": "bate", "faza": "impreuna", "cuvant": "mașină", "imagine": "🚗", "corect": 3, "gresite": [2, 4], "linie": "silabe-trei-03", "greseala": "silabe-trei-03-g"},
+    {"id": "silabe-trei-04", "mec": "bate", "faza": "impreuna", "cuvant": "elefant", "imagine": "🐘", "corect": 3, "gresite": [2, 4], "linie": "silabe-trei-04", "greseala": "silabe-trei-04-g"},
+    {"id": "silabe-trei-05", "mec": "bate", "faza": "singur", "cuvant": "căpșună", "imagine": "🍓", "corect": 3, "gresite": [2, 4], "linie": "silabe-trei-05", "greseala": "silabe-trei-05-g"},
+    {"id": "silabe-trei-06", "mec": "bate", "faza": "singur", "cuvant": "furnică", "imagine": "🐜", "corect": 3, "gresite": [2, 4], "linie": "silabe-trei-06", "greseala": "silabe-trei-06-g"},
+    {"id": "silabe-trei-07", "mec": "bate", "faza": "singur", "cuvant": "fluture", "imagine": "🦋", "corect": 3, "gresite": [2, 4], "linie": "silabe-trei-07", "greseala": "silabe-trei-07-g"},
+    {"id": "silabe-trei-08", "mec": "bate", "faza": "singur", "cuvant": "papagal", "imagine": "🦜", "corect": 3, "gresite": [2, 4], "linie": "silabe-trei-08", "greseala": "silabe-trei-08-g"},
+    {"id": "silabe-trei-09", "mec": "perechi", "faza": "singur", "corect": [["urs", 1], ["lună", 2], ["ananas", 3]], "linie": "silabe-trei-09", "greseala": "silabe-trei-09-g"},
+    {"id": "silabe-trei-10", "mec": "alege", "faza": "provocare", "variante": "imagini", "corect": "balenă", "gresite": ["banană", "pește"], "linie": "silabe-trei-10", "greseala": "silabe-trei-10-g"}
+   ],
+   "laFinal": "silabe-trei-gata"
+  },
+  {
+   "id": "silabe-scurt-lung",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "bat-din-labe",
+   "title": "Cuvânt scurt, cuvânt lung",
+   "icon": "🐿️",
+   "scene": "toamna",
+   "sursa": "pilot-silabe",
+   "ecrane": [
+    {"id": "silabe-scurt-lung-01", "mec": "bate", "faza": "eu", "cuvant": "veveriță", "imagine": "🐿️", "corect": 4, "linie": "silabe-scurt-lung-01"},
+    {"id": "silabe-scurt-lung-02", "mec": "bate", "faza": "eu", "cuvant": "brad", "imagine": "🌲", "corect": 1, "linie": "silabe-scurt-lung-02"},
+    {"id": "silabe-scurt-lung-03", "mec": "bate", "faza": "impreuna", "cuvant": "buburuză", "imagine": "🐞", "corect": 4, "gresite": [3, 5], "linie": "silabe-scurt-lung-03", "greseala": "silabe-scurt-lung-03-g"},
+    {"id": "silabe-scurt-lung-04", "mec": "alege", "faza": "impreuna", "variante": "imagini", "corect": "albină", "gresite": ["urs"], "linie": "silabe-scurt-lung-04", "greseala": "silabe-scurt-lung-04-g"},
+    {"id": "silabe-scurt-lung-05", "mec": "alege", "faza": "singur", "variante": "imagini", "corect": "furnică", "gresite": ["cal"], "linie": "silabe-scurt-lung-05", "greseala": "silabe-scurt-lung-05-g"},
+    {"id": "silabe-scurt-lung-06", "mec": "alege", "faza": "singur", "variante": "imagini", "corect": "melc", "gresite": ["umbrelă"], "linie": "silabe-scurt-lung-06", "greseala": "silabe-scurt-lung-06-g"},
+    {"id": "silabe-scurt-lung-07", "mec": "bate", "faza": "singur", "cuvant": "hipopotam", "imagine": "🦛", "corect": 4, "gresite": [3, 5], "linie": "silabe-scurt-lung-07", "greseala": "silabe-scurt-lung-07-g"},
+    {"id": "silabe-scurt-lung-08", "mec": "alege", "faza": "singur", "variante": "imagini", "corect": "morcov", "gresite": ["pat"], "linie": "silabe-scurt-lung-08", "greseala": "silabe-scurt-lung-08-g"},
+    {"id": "silabe-scurt-lung-09", "mec": "bate", "faza": "singur", "cuvant": "caracatiță", "imagine": "🐙", "corect": 5, "gresite": [4, 6], "linie": "silabe-scurt-lung-09", "greseala": "silabe-scurt-lung-09-g"},
+    {"id": "silabe-scurt-lung-10", "mec": "alege", "faza": "provocare", "variante": "imagini", "corect": "bufniță", "gresite": ["măr", "vacă"], "linie": "silabe-scurt-lung-10", "greseala": "silabe-scurt-lung-10-g"}
+   ],
+   "laFinal": "silabe-scurt-lung-gata"
+  },
+  {
+   "id": "opuse",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "cuvinte-lume",
+   "title": "Cuvinte opuse",
+   "icon": "🐘",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🐘 🐜", "teach": "Elefantul este mare. Furnica este mică.", "ask": "Cine este mare?", "options": ["🐘 elefant", "🐜 furnică", "🐞 buburuză"]},
+    {"pic": "☀️ 🌙", "teach": "Ziua este lumină. Noaptea este întuneric.", "ask": "Când este întuneric?", "options": ["🌙 noaptea", "☀️ ziua"]},
+    {"pic": "🍵 ⛄", "teach": "Ceaiul este cald. Omul de zăpadă este rece.", "ask": "Ce este rece?", "options": ["⛄ om de zăpadă", "🍵 ceai"]},
+    {"pic": "🐢 🐰", "teach": "Țestoasa merge încet. Iepurele fuge repede.", "ask": "Cine fuge repede?", "options": ["🐰 iepure", "🐢 țestoasă", "🐌 melc"]},
+    {"pic": "😀 😢", "teach": "Copilul vesel râde. Copilul trist plânge.", "ask": "Cine este trist?", "options": ["😢 copilul trist", "😀 copilul vesel"]},
+    {"pic": "🐳 🐟", "teach": "Balena este grea. Peștișorul este ușor.", "ask": "Cine este ușor?", "options": ["🐟 peștișor", "🐳 balenă", "🐘 elefant"]}
+   ],
+   "sort": {
+    "ask": "Ce este mare și ce este mic?",
+    "groups": [{"name": "🐘 Mare", "items": ["🐳 balenă", "🏠 casă", "🚌 autobuz"]}, {"name": "🐜 Mic", "items": ["🐞 buburuză", "🐝 albină", "🍒 cireșe"]}]
+   }
+  },
+  {
+   "id": "obiecte",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "cuvinte-lume",
+   "title": "La ce folosesc?",
+   "icon": "✏️",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "☂️", "teach": "Umbrela ne apără de ploaie.", "ask": "Ce luăm când plouă?", "options": ["☂️ umbrelă", "⚽ minge", "🔑 cheie"]},
+    {"pic": "🔑", "teach": "Cheia descuie ușa.", "ask": "Cu ce descuiem ușa?", "options": ["🔑 cheie", "✏️ creion", "🎈 balon"]},
+    {"pic": "✏️", "teach": "Cu creionul desenăm.", "ask": "Cu ce desenăm?", "options": ["✏️ creion", "☂️ umbrelă", "🍎 măr"]},
+    {"pic": "⏰", "teach": "Ceasul ne arată cât este ora.", "ask": "Ce ne arată ora?", "options": ["⏰ ceas", "📖 carte", "⚽ minge"]},
+    {"pic": "📖", "teach": "În carte găsim povești.", "ask": "Unde găsim povești?", "options": ["📖 în carte", "⏰ în ceas", "🔑 în cheie"]},
+    {"pic": "🎒", "teach": "În ghiozdan punem caietele.", "ask": "În ce punem caietele?", "options": ["🎒 ghiozdan", "☂️ umbrelă", "⏰ ceas"]}
+   ],
+   "sort": {
+    "ask": "Ce mâncăm și cu ce ne jucăm?",
+    "groups": [{"name": "🍴 Mâncăm", "items": ["🍎 măr", "🍞 pâine", "🧀 brânză"]}, {"name": "🎲 Ne jucăm", "items": ["⚽ minge", "🎈 balon", "🚂 trenuleț"]}]
+   }
+  }
+ ],
+ "recapitulari": [
+  {
+   "id": "rec-romana-3-4-3",
+   "unit": "bat-din-labe",
+   "ecrane": ["silabe-doua-05", "silabe-una-05", "silabe-trei-06", "silabe-scurt-lung-05", "silabe-una-10"]
+  }
+ ],
+ "parinti": {
+  "bat-din-labe": {
+   "titlu": "Ce am învățat azi de la Lio",
+   "silabe": "Să bat din palme o dată pentru fiecare bucățică de cuvânt.",
+   "acasa": "La masă, spuneți numele fiecăruia și bateți-l din palme: ma-ma, ta-ta. Cine are cel mai lung nume?",
+   "dacaGreseste": "Bateți împreună, rar, apoi spuneți cuvântul întreg. Fără „nu e bine”.",
+   "pregatit": "E pregătit pentru mai mult când bate singur, corect, 8 din 10 cuvinte noi de una, două sau trei bătăi.",
+   "deStiut": "La 3 ani e firesc să bată de mai multe ori sau să râdă în loc să bată. Două minute sunt destule.",
+   "cuvinte": ["ca-să", "urs", "pi-si-că", "ve-ve-ri-ță"]
+  }
+ },
+ "cuvinte": {
+  "urs": {"silabe": ["urs"], "imagine": "🐻", "intreg": ["cuv-urs", "Urs!"]},
+  "măr": {"silabe": ["măr"], "imagine": "🍎", "intreg": ["cuv-maxr", "Măr!"]},
+  "tren": {"silabe": ["tren"], "imagine": "🚂", "intreg": ["cuv-tren", "Tren!"]},
+  "porc": {"silabe": ["porc"], "imagine": "🐷", "intreg": ["cuv-porc", "Porc!"]},
+  "nor": {"silabe": ["nor"], "imagine": "☁️", "intreg": ["cuv-nor", "Nor!"]},
+  "lup": {"silabe": ["lup"], "imagine": "🐺", "intreg": ["cuv-lup", "Lup!"]},
+  "nas": {"silabe": ["nas"], "imagine": "👃", "intreg": ["cuv-nas", "Nas!"]},
+  "brad": {"silabe": ["brad"], "imagine": "🌲", "intreg": ["cuv-brad", "Brad!"]},
+  "cal": {"silabe": ["cal"], "imagine": "🐴", "intreg": ["cuv-cal", "Cal!"]},
+  "tort": {"silabe": ["tort"], "imagine": "🎂", "intreg": ["cuv-tort", "Tort!"]},
+  "melc": {"silabe": ["melc"], "imagine": "🐌", "intreg": ["cuv-melc", "Melc!"]},
+  "pat": {"silabe": ["pat"], "imagine": "🛏️", "intreg": ["cuv-pat", "Pat!"]},
+  "casă": {"silabe": ["ca", "să"], "imagine": "🏠", "intreg": ["cuv-casax", "Casă!"], "rar": ["sil-casax", "Ca… să."]},
+  "lună": {"silabe": ["lu", "nă"], "imagine": "🌙", "intreg": ["cuv-lunax", "Lună!"], "rar": ["sil-lunax", "Lu… nă."]},
+  "pară": {"silabe": ["pa", "ră"], "imagine": "🍐", "intreg": ["cuv-parax", "Pară!"], "rar": ["sil-parax", "Pa… ră."]},
+  "tobă": {"silabe": ["to", "bă"], "imagine": "🥁", "intreg": ["cuv-tobax", "Tobă!"], "rar": ["sil-tobax", "To… bă."]},
+  "vacă": {"silabe": ["va", "că"], "imagine": "🐮", "intreg": ["cuv-vacax", "Vacă!"], "rar": ["sil-vacax", "Va… că."]},
+  "zebră": {
+   "silabe": ["ze", "bră"],
+   "imagine": "🦓",
+   "intreg": ["cuv-zebrax", "Zebră!"],
+   "rar": ["sil-zebrax", "Ze… bră."]
+  },
+  "tigru": {
+   "silabe": ["ti", "gru"],
+   "imagine": "🐯",
+   "intreg": ["cuv-tigru", "Tigru!"],
+   "rar": ["sil-tigru", "Ti… gru."]
+  },
+  "panda": {
+   "silabe": ["pan", "da"],
+   "imagine": "🐼",
+   "intreg": ["cuv-panda", "Panda!"],
+   "rar": ["sil-panda", "Pan… da."]
+  },
+  "vulpe": {
+   "silabe": ["vul", "pe"],
+   "imagine": "🦊",
+   "intreg": ["cuv-vulpe", "Vulpe!"],
+   "rar": ["sil-vulpe", "Vul… pe."]
+  },
+  "pește": {
+   "silabe": ["peș", "te"],
+   "imagine": "🐟",
+   "intreg": ["cuv-pesxte", "Pește!"],
+   "rar": ["sil-pesxte", "Peș… te."]
+  },
+  "rață": {"silabe": ["ra", "ță"], "imagine": "🦆", "intreg": ["cuv-ratxax", "Rață!"], "rar": ["sil-ratxax", "Ra… ță."]},
+  "morcov": {
+   "silabe": ["mor", "cov"],
+   "imagine": "🥕",
+   "intreg": ["cuv-morcov", "Morcov!"],
+   "rar": ["sil-morcov", "Mor… cov."]
+  },
+  "balon": {
+   "silabe": ["ba", "lon"],
+   "imagine": "🎈",
+   "intreg": ["cuv-balon", "Balon!"],
+   "rar": ["sil-balon", "Ba… lon."]
+  },
+  "cocoș": {
+   "silabe": ["co", "coș"],
+   "imagine": "🐓",
+   "intreg": ["cuv-cocosx", "Cocoș!"],
+   "rar": ["sil-cocosx", "Co… coș."]
+  },
+  "pisică": {
+   "silabe": ["pi", "si", "că"],
+   "imagine": "🐱",
+   "intreg": ["cuv-pisicax", "Pisică!"],
+   "rar": ["sil-pisicax", "Pi… si… că."]
+  },
+  "banană": {
+   "silabe": ["ba", "na", "nă"],
+   "imagine": "🍌",
+   "intreg": ["cuv-bananax", "Banană!"],
+   "rar": ["sil-bananax", "Ba… na… nă."]
+  },
+  "mașină": {
+   "silabe": ["ma", "și", "nă"],
+   "imagine": "🚗",
+   "intreg": ["cuv-masxinax", "Mașină!"],
+   "rar": ["sil-masxinax", "Ma… și… nă."]
+  },
+  "căpșună": {
+   "silabe": ["căp", "șu", "nă"],
+   "imagine": "🍓",
+   "intreg": ["cuv-caxpsxunax", "Căpșună!"],
+   "rar": ["sil-caxpsxunax", "Căp… șu… nă."]
+  },
+  "ananas": {
+   "silabe": ["a", "na", "nas"],
+   "imagine": "🍍",
+   "intreg": ["cuv-ananas", "Ananas!"],
+   "rar": ["sil-ananas", "A… na… nas."]
+  },
+  "elefant": {
+   "silabe": ["e", "le", "fant"],
+   "imagine": "🐘",
+   "intreg": ["cuv-elefant", "Elefant!"],
+   "rar": ["sil-elefant", "E… le… fant."]
+  },
+  "balenă": {
+   "silabe": ["ba", "le", "nă"],
+   "imagine": "🐳",
+   "intreg": ["cuv-balenax", "Balenă!"],
+   "rar": ["sil-balenax", "Ba… le… nă."]
+  },
+  "furnică": {
+   "silabe": ["fur", "ni", "că"],
+   "imagine": "🐜",
+   "intreg": ["cuv-furnicax", "Furnică!"],
+   "rar": ["sil-furnicax", "Fur… ni… că."]
+  },
+  "albină": {
+   "silabe": ["al", "bi", "nă"],
+   "imagine": "🐝",
+   "intreg": ["cuv-albinax", "Albină!"],
+   "rar": ["sil-albinax", "Al… bi… nă."]
+  },
+  "fluture": {
+   "silabe": ["flu", "tu", "re"],
+   "imagine": "🦋",
+   "intreg": ["cuv-fluture", "Fluture!"],
+   "rar": ["sil-fluture", "Flu… tu… re."]
+  },
+  "bufniță": {
+   "silabe": ["buf", "ni", "ță"],
+   "imagine": "🦉",
+   "intreg": ["cuv-bufnitxax", "Bufniță!"],
+   "rar": ["sil-bufnitxax", "Buf… ni… ță."]
+  },
+  "papagal": {
+   "silabe": ["pa", "pa", "gal"],
+   "imagine": "🦜",
+   "intreg": ["cuv-papagal", "Papagal!"],
+   "rar": ["sil-papagal", "Pa… pa… gal."]
+  },
+  "umbrelă": {
+   "silabe": ["um", "bre", "lă"],
+   "imagine": "☂️",
+   "intreg": ["cuv-umbrelax", "Umbrelă!"],
+   "rar": ["sil-umbrelax", "Um… bre… lă."]
+  },
+  "veveriță": {
+   "silabe": ["ve", "ve", "ri", "ță"],
+   "imagine": "🐿️",
+   "intreg": ["cuv-veveritxax", "Veveriță!"],
+   "rar": ["sil-veveritxax", "Ve… ve… ri… ță."]
+  },
+  "buburuză": {
+   "silabe": ["bu", "bu", "ru", "ză"],
+   "imagine": "🐞",
+   "intreg": ["cuv-buburuzax", "Buburuză!"],
+   "rar": ["sil-buburuzax", "Bu… bu… ru… ză."]
+  },
+  "hipopotam": {
+   "silabe": ["hi", "po", "po", "tam"],
+   "imagine": "🦛",
+   "intreg": ["cuv-hipopotam", "Hipopotam!"],
+   "rar": ["sil-hipopotam", "Hi… po… po… tam."]
+  },
+  "caracatiță": {
+   "silabe": ["ca", "ra", "ca", "ti", "ță"],
+   "imagine": "🐙",
+   "intreg": ["cuv-caracatitxax", "Caracatiță!"],
+   "rar": ["sil-caracatitxax", "Ca… ra… ca… ti… ță."]
+  }
+ },
+ "replici": {
+  "silabe-doua-01": {
+   "text": "Bat din labe și spun: ca-să. Casă! Două bătăi!",
+   "tts": "Bat din labe și spun… ca… să. Casă! Două bătăi!",
+   "ton": "vesel",
+   "batai": [["casă", [[1, 0], [2, 0]]]]
+  },
+  "silabe-doua-02": {
+   "text": "Rața bate din aripi: ra-ță. Rață! Mac!",
+   "tts": "Rața bate din aripi… ra… ță. Rață! Mac!",
+   "ton": "vesel",
+   "batai": [["rață", [[1, 0], [2, 0]]]]
+  },
+  "silabe-doua-03": {
+   "text": "Acum batem împreună: va-că!",
+   "tts": "Acum batem împreună… va… că!",
+   "ton": "vesel",
+   "batai": [["vacă", [[1, 0], [2, 0]]]]
+  },
+  "silabe-doua-03-g": {
+   "text": "Hai la vaca noastră, fără grabă: va-că. Două bătăi.",
+   "tts": "Hai la vaca noastră, fără grabă… va… că. Două bătăi.",
+   "ton": "calm",
+   "batai": [["vacă", [[1, 0], [2, 0]]]]
+  },
+  "silabe-doua-04": {
+   "text": "Bate cu mine, cât înoată peștele: peș-te!",
+   "tts": "Bate cu mine, cât înoată peștele… peș… te!",
+   "ton": "vesel",
+   "batai": [["pește", [[1, 0], [2, 0]]]]
+  },
+  "silabe-doua-04-g": {
+   "text": "Peștele dă din coadă de două ori: peș-te.",
+   "tts": "Peștele dă din coadă de două ori… peș… te.",
+   "ton": "calm",
+   "batai": [["pește", [[1, 0], [2, 0]]]]
+  },
+  "silabe-doua-05": {"text": "Lio tace. Bate tu: tobă!", "ton": "vesel"},
+  "silabe-doua-05-g": {
+   "text": "Pune mâna sub bărbie și spune: to-bă. Coboară de două ori.",
+   "tts": "Pune mâna sub bărbie și spune… to… bă. Coboară de două ori.",
+   "ton": "calm",
+   "batai": [["tobă", [[1, 0], [2, 0]]]]
+  },
+  "silabe-doua-06": {"text": "Mmm, ce dulce! Bate tu: pară!", "ton": "vesel"},
+  "silabe-doua-06-g": {
+   "text": "Mușcăm para de două ori: pa-ră. Ham, ham!",
+   "tts": "Mușcăm para de două ori… pa… ră. Ham, ham!",
+   "ton": "calm",
+   "batai": [["pară", [[1, 0], [2, 0]]]]
+  },
+  "silabe-doua-07": {"text": "Încet, că doarme luna. Bate tu: lună!", "ton": "vesel"},
+  "silabe-doua-07-g": {
+   "text": "Batem pe vârfuri, ca noaptea: lu-nă. Două bătăi moi.",
+   "tts": "Batem pe vârfuri, ca noaptea… lu… nă. Două bătăi moi.",
+   "ton": "calm",
+   "batai": [["lună", [[1, 0], [2, 0]]]]
+  },
+  "silabe-doua-08": {"text": "Să nu-l spargi! Bate tu: balon!", "ton": "vesel"},
+  "silabe-doua-08-g": {
+   "text": "Suflăm în balon de două ori: ba-lon. Gata, e mare!",
+   "tts": "Suflăm în balon de două ori… ba… lon. Gata, e mare!",
+   "ton": "calm",
+   "batai": [["balon", [[1, 0], [2, 0]]]]
+  },
+  "silabe-doua-09": {"text": "Câte bătăi are vulpe?", "ton": "vesel"},
+  "silabe-doua-09-g": {
+   "text": "Vulpea face doi pași: vul-pe. Câte un pas la fiecare bătaie.",
+   "tts": "Vulpea face doi pași… vul… pe. Câte un pas la fiecare bătaie.",
+   "ton": "calm",
+   "batai": [["vulpe", [[1, 0], [2, 0]]]]
+  },
+  "silabe-doua-10": {
+   "text": "Eu bat rar. Pe cine am strigat? Ti-gru!",
+   "tts": "Eu bat rar. Pe cine am strigat? Ti… gru!",
+   "ton": "vesel",
+   "batai": [["tigru", [[1, 0], [2, 0]]]]
+  },
+  "silabe-doua-10-g": {
+   "text": "Lipim cele două bucăți: ti-gru. Tigru! Face rrr!",
+   "tts": "Lipim cele două bucăți… ti… gru. Tigru! Face rrr!",
+   "ton": "calm",
+   "batai": [["tigru", [[1, 0], [2, 0]]]]
+  },
+  "silabe-doua-gata": {
+   "text": "Azi ai bătut cuvinte cu două bătăi: ca-să, lu-nă!",
+   "tts": "Azi ai bătut cuvinte cu două bătăi… ca… să… lu… nă!",
+   "ton": "entuziasmat"
+  },
+  "silabe-una-01": {
+   "text": "Uite ce scurt: urs! Bat o dată și gata.",
+   "tts": "Uite ce scurt… urs! Bat o dată și gata.",
+   "ton": "vesel",
+   "batai": [["urs", [[1, 0.0]]]]
+  },
+  "silabe-una-02": {
+   "text": "Pun laba pe nas. Nas! O singură bătaie.",
+   "tts": "Pun laba pe nas.… Nas! O singură bătaie.",
+   "ton": "vesel",
+   "batai": [["nas", [[1, 0.0]]]]
+  },
+  "silabe-una-03": {
+   "text": "Batem împreună, o dată: lup!",
+   "tts": "Batem împreună, o dată… lup!",
+   "ton": "vesel",
+   "batai": [["lup", [[1, 0.0]]]]
+  },
+  "silabe-una-03-g": {
+   "text": "Lupul spune scurt: lup! Batem o dată, apoi ținem palmele lipite.",
+   "tts": "Lupul spune scurt… lup! Batem o dată, apoi ținem palmele lipite.",
+   "ton": "calm",
+   "batai": [["lup", [[1, 0.0]]]]
+  },
+  "silabe-una-04": {
+   "text": "Împreună, cu poftă: măr!",
+   "tts": "Împreună, cu poftă… măr!",
+   "ton": "vesel",
+   "batai": [["măr", [[1, 0.0]]]]
+  },
+  "silabe-una-04-g": {
+   "text": "Un măr, o mușcătură, o bătaie: măr!",
+   "tts": "Un măr, o mușcătură, o bătaie… măr!",
+   "ton": "calm",
+   "batai": [["măr", [[1, 0.0]]]]
+  },
+  "silabe-una-05": {"text": "Porcul face groh! Bate tu: porc!", "ton": "vesel"},
+  "silabe-una-05-g": {
+   "text": "Bărbia coboară o dată: porc! O bătaie ajunge.",
+   "tts": "Bărbia coboară o dată… porc! O bătaie ajunge.",
+   "ton": "calm",
+   "batai": [["porc", [[1, 0.0]]]]
+  },
+  "silabe-una-06": {"text": "Sus pe cer e ceva pufos. Bate tu: nor!", "ton": "vesel"},
+  "silabe-una-06-g": {
+   "text": "Norul e moale și scurt: nor! Bate o dată, ca un fulg.",
+   "tts": "Norul e moale și scurt… nor! Bate o dată, ca un fulg.",
+   "ton": "calm",
+   "batai": [["nor", [[1, 0.0]]]]
+  },
+  "silabe-una-07": {"text": "Vine, vine! Bate tu: tren!", "ton": "vesel"},
+  "silabe-una-07-g": {
+   "text": "Trenul e lung, dar cuvântul e scurt: tren! O bătaie.",
+   "tts": "Trenul e lung, dar cuvântul e scurt… tren! O bătaie.",
+   "ton": "calm",
+   "batai": [["tren", [[1, 0.0]]]]
+  },
+  "silabe-una-08": {"text": "Atenție, rața face o glumă. Bate tu: rață!", "ton": "vesel"},
+  "silabe-una-08-g": {
+   "text": "Rața vrea două bătăi: ra-ță. Nu se lasă cu una!",
+   "tts": "Rața vrea două bătăi… ra… ță. Nu se lasă cu una!",
+   "ton": "calm",
+   "batai": [["rață", [[1, 0], [2, 0]]]]
+  },
+  "silabe-una-09": {"text": "Câte bătăi are cal?", "ton": "vesel"},
+  "silabe-una-09-g": {
+   "text": "Calul bate o dată din copită: cal! Tropa, și gata.",
+   "tts": "Calul bate o dată din copită… cal! Tropa, și gata.",
+   "ton": "calm",
+   "batai": [["cal", [[1, 0.0]]]]
+  },
+  "silabe-una-10": {"text": "O bătaie sau două? Pune-le în coș!", "ton": "vesel"},
+  "silabe-una-10-g": {"text": "Spune cuvântul rar și bate cu mine. De câte ori ai bătut?", "ton": "calm"},
+  "silabe-una-gata": {"text": "Azi ai aflat că urs și lup au o singură bătaie!", "ton": "entuziasmat"},
+  "silabe-trei-01": {
+   "text": "Pisica merge tiptil: pi-si-că. Pisică! Trei bătăi!",
+   "tts": "Pisica merge tiptil… pi… si… că. Pisică! Trei bătăi!",
+   "ton": "vesel",
+   "batai": [["pisică", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-trei-02": {
+   "text": "Decojesc de trei ori: ba-na-nă. Banană!",
+   "tts": "Decojesc de trei ori… ba… na… nă. Banană!",
+   "ton": "vesel",
+   "batai": [["banană", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-trei-03": {
+   "text": "Batem împreună și pornim: ma-și-nă!",
+   "tts": "Batem împreună și pornim… ma… și… nă!",
+   "ton": "vesel",
+   "batai": [["mașină", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-trei-03-g": {
+   "text": "Mașina face trei bip-uri: ma-și-nă. Bip, bip, bip!",
+   "tts": "Mașina face trei bip-uri… ma… și… nă. Bip, bip, bip!",
+   "ton": "calm",
+   "batai": [["mașină", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-trei-04": {
+   "text": "Pași grei, împreună: e-le-fant!",
+   "tts": "Pași grei, împreună… e… le… fant!",
+   "ton": "vesel",
+   "batai": [["elefant", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-trei-04-g": {
+   "text": "Elefantul începe cu o bătaie mică: e-le-fant. Să n-o pierdem!",
+   "tts": "Elefantul începe cu o bătaie mică… e… le… fant. Să n-o pierdem!",
+   "ton": "calm",
+   "batai": [["elefant", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-trei-05": {"text": "Miroase dulce! Bate tu: căpșună!", "ton": "vesel"},
+  "silabe-trei-05-g": {
+   "text": "Trei căpșuni, trei bătăi: căp-șu-nă. Una pentru Lio!",
+   "tts": "Trei căpșuni, trei bătăi… căp… șu… nă. Una pentru Lio!",
+   "ton": "calm",
+   "batai": [["căpșună", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-trei-06": {"text": "Mică, mică! Bate tu: furnică!", "ton": "vesel"},
+  "silabe-trei-06-g": {
+   "text": "Furnica nu sare niciun pas: fur-ni-că. Trei pași.",
+   "tts": "Furnica nu sare niciun pas… fur… ni… că. Trei pași.",
+   "ton": "calm",
+   "batai": [["furnică", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-trei-07": {"text": "A zburat pe floare. Bate tu: fluture!", "ton": "vesel"},
+  "silabe-trei-07-g": {
+   "text": "Dă din aripi de trei ori: flu-tu-re. Și zboară!",
+   "tts": "Dă din aripi de trei ori… flu… tu… re. Și zboară!",
+   "ton": "calm",
+   "batai": [["fluture", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-trei-08": {"text": "El repetă tot! Bate tu: papagal!", "ton": "vesel"},
+  "silabe-trei-08-g": {
+   "text": "Papagalul spune pa de două ori: pa-pa-gal. Bate-le pe amândouă!",
+   "tts": "Papagalul spune… pa… de două ori… pa… pa… gal. Bate-le pe amândouă!",
+   "ton": "calm",
+   "batai": [["papagal", [[3, 0], [4, 0], [5, 0]]]]
+  },
+  "silabe-trei-09": {"text": "Câte bătăi are fiecare? Fă perechi!", "ton": "vesel"},
+  "silabe-trei-09-g": {"text": "Atinge imaginea, ascultă și bate. Apoi numără urmele de labă.", "ton": "calm"},
+  "silabe-trei-10": {
+   "text": "Eu bat rar. Cine înoată? Ba-le-nă!",
+   "tts": "Eu bat rar. Cine înoată? Ba… le… nă!",
+   "ton": "vesel",
+   "batai": [["balenă", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-trei-10-g": {
+   "text": "Ascultă mijlocul: ba-le-nă. Balena stropește pe toată lumea!",
+   "tts": "Ascultă mijlocul… ba… le… nă. Balena stropește pe toată lumea!",
+   "ton": "calm",
+   "batai": [["balenă", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-trei-gata": {
+   "text": "Azi ai bătut cuvinte cu trei bătăi: pi-si-că!",
+   "tts": "Azi ai bătut cuvinte cu trei bătăi… pi… si… că!",
+   "ton": "entuziasmat"
+  },
+  "silabe-scurt-lung-01": {
+   "text": "Ve-ve-ri-ță. Patru bătăi! Ce cuvânt lung!",
+   "tts": "Ve… ve… ri… ță. Patru bătăi! Ce cuvânt lung!",
+   "ton": "vesel",
+   "batai": [["veveriță", [[0, 0], [1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-scurt-lung-02": {
+   "text": "Bradul e înalt până la nori, dar cuvântul e scurt: brad!",
+   "tts": "Bradul e înalt până la nori, dar cuvântul e scurt… brad!",
+   "ton": "vesel",
+   "batai": [["brad", [[1, 0.0]]]]
+  },
+  "silabe-scurt-lung-03": {
+   "text": "Împreună, un cuvânt lung: bu-bu-ru-ză!",
+   "tts": "Împreună, un cuvânt lung… bu… bu… ru… ză!",
+   "ton": "vesel",
+   "batai": [["buburuză", [[1, 0], [2, 0], [3, 0], [4, 0]]]]
+  },
+  "silabe-scurt-lung-03-g": {
+   "text": "Merge pe patru petale, câte o bătaie: bu-bu-ru-ză. Patru!",
+   "tts": "Merge pe patru petale, câte o bătaie… bu… bu… ru… ză. Patru!",
+   "ton": "calm",
+   "batai": [["buburuză", [[1, 0], [2, 0], [3, 0], [4, 0]]]]
+  },
+  "silabe-scurt-lung-04": {"text": "Care cuvânt e mai lung: urs sau albină?", "ton": "vesel"},
+  "silabe-scurt-lung-04-g": {
+   "text": "Ursul e mare, dar are o bătaie. Al-bi-nă are trei!",
+   "tts": "Ursul e mare, dar are o bătaie. Al… bi… nă… are trei!",
+   "ton": "calm",
+   "batai": [["albină", [[1, 0], [2, 0], [3, 0]]]]
+  },
+  "silabe-scurt-lung-05": {"text": "Care cuvânt e mai lung: cal sau furnică?", "ton": "vesel"},
+  "silabe-scurt-lung-05-g": {
+   "text": "Nu ne uităm cât e de mare! Batem: cal. Apoi: fur-ni-că.",
+   "tts": "Nu ne uităm cât e de mare! Batem: cal. Apoi… fur… ni… că.",
+   "ton": "calm",
+   "batai": [["furnică", [[2, 0], [3, 0], [4, 0]]]]
+  },
+  "silabe-scurt-lung-06": {"text": "Care cuvânt e mai scurt: melc sau umbrelă?", "ton": "vesel"},
+  "silabe-scurt-lung-06-g": {
+   "text": "Um-bre-lă are trei bătăi. Melc are una. Scurt înseamnă puține bătăi.",
+   "tts": "Um… bre… lă… are trei bătăi. Melc are una. Scurt înseamnă puține bătăi.",
+   "ton": "calm",
+   "batai": [["umbrelă", [[0, 0], [1, 0], [2, 0]]]]
+  },
+  "silabe-scurt-lung-07": {"text": "Cască o gură mare! Bate tu: hipopotam!", "ton": "vesel"},
+  "silabe-scurt-lung-07-g": {
+   "text": "O luăm ușor, bucată cu bucată: hi-po-po-tam. Patru bătăi.",
+   "tts": "O luăm ușor, bucată cu bucată… hi… po… po… tam. Patru bătăi.",
+   "ton": "calm",
+   "batai": [["hipopotam", [[1, 0], [2, 0], [3, 0], [4, 0]]]]
+  },
+  "silabe-scurt-lung-08": {"text": "Care cuvânt e mai lung: pat sau morcov?", "ton": "vesel"},
+  "silabe-scurt-lung-08-g": {
+   "text": "În pat te întinzi, dar cuvântul e scurt: pat! Mor-cov are două.",
+   "tts": "În pat te întinzi, dar cuvântul e scurt: pat! Mor… cov… are două.",
+   "ton": "calm",
+   "batai": [["morcov", [[1, 0], [2, 0]]]]
+  },
+  "silabe-scurt-lung-09": {"text": "Cel mai lung! Bate tu: caracatiță!", "ton": "vesel"},
+  "silabe-scurt-lung-09-g": {
+   "text": "Numără cu degetele de la o mână: ca-ra-ca-ti-ță. Cinci!",
+   "tts": "Numără cu degetele de la o mână… ca… ra… ca… ti… ță. Cinci!",
+   "ton": "calm",
+   "batai": [["caracatiță", [[1, 0], [2, 0], [3, 0], [4, 0], [5, 0]]]]
+  },
+  "silabe-scurt-lung-10": {"text": "Cel mai lung cuvânt: măr, vacă sau bufniță?", "ton": "vesel"},
+  "silabe-scurt-lung-10-g": {
+   "text": "Batem pe rând: măr, una. Va-că, două. Buf-ni-ță, trei!",
+   "tts": "Batem pe rând: măr, una. Va… că… două. Buf… ni… ță… trei!",
+   "ton": "calm",
+   "batai": [["vacă", [[1, 0], [2, 0]]], ["bufniță", [[4, 0], [5, 0], [6, 0]]]]
+  },
+  "silabe-scurt-lung-gata": {"text": "Azi ai aflat care cuvânt e scurt și care e lung!", "ton": "entuziasmat"}
+ }
+}
