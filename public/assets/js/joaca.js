@@ -298,7 +298,8 @@ window.Joaca = (function () {
 
   function unlock(event) {
     if ((event.type === "keydown" && event.key === "Tab") || Efecte.isMuted()) return;
-    if (event.target.closest && event.target.closest(".sound-btn")) return; // tocmai oprește sunetul
+    // .sound-btn tocmai oprește sunetul; o legătură schimbă pagina, iar un sunet abia cerut ține Firefox în „se încarcă” pe cea nouă
+    if (event.target.closest && event.target.closest(".sound-btn, a[href]")) return;
     if (heard) {
       TOUCHES.forEach(function (type) { document.removeEventListener(type, unlock, true); });
       return;
