@@ -55,9 +55,11 @@ jobs:
         run: |
           python scripts/stories.py stage
           export BROWSER=${{ matrix.browser }}
-          node tests/e2e/usi.proba.mjs
           python tests/e2e/variante.py
-          for v in fara-abort fetch-simplu fara-css fara-tehnici; do SITE="build/$v" node tests/e2e/usi.proba.mjs; done
+          git fetch -q --depth 1 origin ecc700b281c2909c510c4cb2c03eeb5be55c2c94
+          git worktree add -q ../vechi ecc700b281c2909c510c4cb2c03eeb5be55c2c94
+          (cd ../vechi && python scripts/stories.py stage)
+          for v in ../vechi/build/site build/copie-fara-mp3 build/site build/copie ../vechi/build/site build/site; do SITE="$v" node tests/e2e/usi.proba.mjs; done
         env:
           DOAR: ${{ inputs.doar || '.' }}
 
