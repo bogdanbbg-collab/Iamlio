@@ -942,6 +942,20 @@ test("reparat, Safari: prima atingere pe un buton deblochează vocea pentru ce v
   assert.deepEqual(p.problems, []);
 });
 
+test("reparat, Firefox: o legătură care schimbă pagina nu pornește niciun sunet, alt buton da", async () => {
+  const p = await page(PHONE);
+  await go(p, `${BASE}/`);
+  await p.evaluate(() => {
+    window.cerute = [];
+    HTMLMediaElement.prototype.play = function () { window.cerute.push(this.src); return Promise.resolve(); };
+    addEventListener("click", (e) => { if (e.target.closest("a[href]")) e.preventDefault(); }); // pagina rămâne pe loc
+  });
+  await p.click(".door-jocuri");
+  assert.deepEqual(await p.evaluate(() => window.cerute), []);
+  await p.evaluate(() => document.body.click());
+  assert.equal(await p.evaluate(() => window.cerute.length), 1);
+});
+
 test("reparat, Safari: „Ieși”, apoi „Continuă”, și vocea se aude", async () => {
   const p = await page(PHONE, { fast: 2 });
   await likeSafari(p);
