@@ -51,8 +51,16 @@ window.Parinti = (function () {
       p.appendChild(document.createTextNode(text));
       page.appendChild(p);
     }
-    page.appendChild(el("p", "parinti-ce", card.silabe));
-    part("Cuvintele de azi:", card.cuvinte.join(", ") + ".");
+    if (card.cuvinte.length) {
+      var today = el("p", "parinti-ce", "Cuvintele de azi: ");
+      card.cuvinte.forEach(function (word, i) {
+        if (i) today.appendChild(document.createTextNode(", "));
+        today.appendChild(el("span", "legat", word + (i === card.cuvinte.length - 1 ? "." : "")));
+      });
+      page.appendChild(today);
+    }
+    page.appendChild(el("h3", "", "În unitatea aceasta"));
+    page.appendChild(el("p", "", card.silabe));
     page.appendChild(el("h3", "", "Acasă, 2 minute"));
     page.appendChild(el("p", "", card.acasa));
     part("Dacă greșește:", card.dacaGreseste);

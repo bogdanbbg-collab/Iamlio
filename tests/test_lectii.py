@@ -108,6 +108,51 @@ class Pilot(unittest.TestCase):
             self.assertTrue(all(card[k] for k in ("titlu", "silabe", "acasa", "dacaGreseste", "pregatit", "deStiut", "cuvinte")))
 
 
+class Closing(unittest.TestCase):
+    """Încheierea unui ecran („dupa”): clipul lui, bătăile lui și ce se ascunde."""
+
+    def test_every_closing_line_has_a_clip_and_beats(self):
+        wanted = [s["id"] for x in SOURCE["lectii"] for s in x["ecrane"] if s.get("dupa")]
+        self.assertTrue(wanted)
+        by_id = {s.get("id"): s for s in SCREENS}
+        lines = {name: line for data in FILES for name, line in data.get("replici", {}).items()}
+        voices = lectii.voice_lines()
+        for name in wanted:
+            clip = by_id[name]["incheiere"]
+            self.assertEqual(clip, name + "-d")
+            self.assertIn(clip, voices)
+            self.assertTrue(lines[clip]["batai"], name)
+
+    def test_beats_of_what_is_left(self):
+        self.assertEqual(lectii.closing_beats("Ascund… ma… și rămâne… și… nă. Șină!", ["ma", "și", "nă"]), (1, [["șină", [[3, 0], [4, 0]]]]))
+        self.assertEqual(lectii.closing_beats("Ascund… pan… și rămâne… da. Panda spune da!", ["pan", "da"]), (1, [["da", [[3, 0]]]]))
+        self.assertEqual(lectii.closing_beats("La prima bătaie se aude… sa. Ca la salam!", ["sa", "la", "tă"]), (0, [["sa", [[1, 0]]]]))
+        self.assertEqual(lectii.closing_beats("Bravo!", ["ma", "și", "nă"]), (0, []))
+
+    def test_praise_knows_where_it_fits(self):
+        common = lectii.read(lectii.LESSONS_DIR / "comune.json")
+        for mechanic in lectii.MECHANICS.values():
+            self.assertTrue([x for x in common["laude"] if mechanic in common["laudePentru"].get(x, [mechanic])], mechanic)
+
+
+class Versions(unittest.TestCase):
+    def test_index_knows_the_version_written_in_each_file(self):
+        import shutil
+        with tempfile.TemporaryDirectory() as folder:
+            assets = Path(folder) / "assets"
+            for name in ("lectii", "jocuri", "audio/manifeste"):
+                shutil.copytree(lectii.ASSETS / name, assets / name)
+            lectii.write_versions(assets)
+            for index in ("lectii/index.json", "jocuri/index.json"):
+                versions = lectii.read(assets / index)["versiuni"]
+                for path in [*(assets / "lectii").glob("*-?-?.json"), assets / "lectii/comune.json", assets / "jocuri/silabe.json"]:
+                    self.assertEqual(versions[path.relative_to(Path(folder)).as_posix()], lectii.read(path)["versiune"])
+                self.assertIn("assets/audio/manifeste/comune.json", versions)
+
+    def test_only_a_rebuilt_lesson_is_offered_again(self):
+        self.assertEqual([x["id"] for x in INDEX["lectii"] if x.get("refacuta")], ["silabe"])
+
+
 class Voice(unittest.TestCase):
     def setUp(self):
         self.items = stories.lesson_items()

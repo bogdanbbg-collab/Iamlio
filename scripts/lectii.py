@@ -108,6 +108,27 @@ def single_beat(voice, word):
     return []
 
 
+def closing_beats(voice, syllables):
+    """Încheierea unui ecran BATE („Ascund… ma… și rămâne… și… nă. Șină!”): (câte silabe de la început s-au ascuns, bătăile
+    pentru ce se mai aude). „Se aude… sa.” = doar prima silabă, cu nimic ascuns."""
+    parts = parts_of(voice)
+
+    def at(left):
+        for i in range(1, len(parts) - len(left) + 1):
+            if all(re.match(rf"{s}\b", parts[i + k].lower()) for k, s in enumerate(left)):
+                yield i
+
+    for hidden in range(1, len(syllables)):
+        left = syllables[hidden:]
+        for i in at(left):
+            if re.search(r"rămâne…$", parts[i - 1]):
+                return hidden, [["".join(left), [[i + k, 0] for k in range(len(left))]]]
+    for i in at(syllables[:1]):
+        if parts[i - 1].endswith("aude…"):
+            return 0, [[syllables[0], [[i, 0]]]]
+    return 0, []
+
+
 def spoken_title(title):
     """„Două bătăi: ca-să” → „Două bătăi… ca… să”: silabele se spun rar, iar cratima nu se citește."""
     out = re.sub(rf"[:,]?\s*({WORD}(?:-{WORD})+)", lambda m: "… " + m[1].replace("-", "… "), title).lstrip("… ")
@@ -169,6 +190,20 @@ def convert_screen(screen, lines, used, bank):
             used.update(b[0] for b in beats)
     if screen.get("cuvant"):
         used.add(screen["cuvant"])
+    if screen.get("dupa"):  # ce spune Lio după reușită, înainte de ecranul următor
+        name = lines.add(screen["id"] + "-d", screen["dupa"], "vesel")
+        out["incheiere"] = name
+        hidden, beats = closing_beats(screen["dupa"].get("tts") or screen["dupa"]["text"], bank[screen["cuvant"]]["silabe"])
+        if hidden:
+            out["acopera"] = hidden
+        if beats:
+            lines.all[name]["batai"] = beats
+    if out["mec"] == "alege" and out.get("variante") == "imagini" and not out.get("imagine"):
+        # „Ce începe la fel ca ba-lon?”: cuvântul cu care se compară se și vede
+        like = re.search(r"la fel ca ([\w-]+)", screen["linie"]["text"])
+        word = like and like[1].replace("-", "")
+        if word in bank:
+            out["imagine"] = bank[word]["iconita"]
     if out["mec"] == "alege" and out.get("variante") == "imagini":
         used.update([screen["corect"], *screen["gresite"]])
     if out["mec"] == "cos":
@@ -217,7 +252,8 @@ def convert_pilot(pilot):
     common = Lines()
     ritual = {k: {"versuri": pilot["ritual"][k]["versuri"],
                   "linie": common.add(f"ritual-{k}", pilot["ritual"][k]["linie"], "entuziasmat"),
-                  "scurt": common.add(f"ritual-{k}-scurt", pilot["ritual"][k]["scurt"], "entuziasmat")}
+                  "scurt": common.add(f"ritual-{k}-scurt", pilot["ritual"][k]["scurt"], "entuziasmat"),
+                  "versuriScurt": pilot["ritual"][k]["scurt"].get("versuri") or [pilot["ritual"][k]["scurt"]["text"]]}
               for k in ("inceput", "sfarsit")}
     technique = pilot["tehnica"]
     shared = {
@@ -232,6 +268,8 @@ def convert_pilot(pilot):
         "laTacere": [common.add(f"tacere-{i}", v, "calm") for i, v in enumerate(pilot["laTacere"], 1)],
         "aDouaGreseala": [common.add(f"ajutor-{i}", v, "calm") for i, v in enumerate(pilot["aDouaGreseala"], 1)],
         "laude": [common.add(f"lauda-{i}", v, "entuziasmat") for i, v in enumerate(pilot["laude"], 1)],
+        # lauda care vorbește despre bătăi se aude doar unde s-au bătut: {lauda: mecanicile ei}; fără listă, merge oriunde
+        "laudePentru": {f"lauda-{i}": [MECHANICS[m] for m in v["pentru"]] for i, v in enumerate(pilot["laude"], 1) if v.get("pentru")},
         "replici": common.all}
 
     lines, used, wagons = Lines(), set(), set()

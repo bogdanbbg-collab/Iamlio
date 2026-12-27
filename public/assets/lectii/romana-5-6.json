@@ -67,11 +67,11 @@
     {"id": "silabe-prima-02", "mec": "bate", "faza": "eu", "cuvant": "capră", "imagine": "🐐", "corect": 2, "linie": "silabe-prima-02"},
     {"id": "silabe-prima-03", "mec": "bate", "faza": "impreuna", "cuvant": "pană", "imagine": "🪶", "corect": 2, "gresite": [1, 3], "linie": "silabe-prima-03", "greseala": "silabe-prima-03-g"},
     {"id": "silabe-prima-04", "mec": "bate", "faza": "impreuna", "cuvant": "burete", "imagine": "🧽", "corect": 3, "gresite": [2, 4], "linie": "silabe-prima-04", "greseala": "silabe-prima-04-g"},
-    {"id": "silabe-prima-05", "mec": "alege", "faza": "singur", "variante": "imagini", "corect": "balenă", "gresite": ["tobă", "mașină"], "linie": "silabe-prima-05", "greseala": "silabe-prima-05-g"},
-    {"id": "silabe-prima-06", "mec": "alege", "faza": "singur", "variante": "imagini", "corect": "cartof", "gresite": ["tigru", "mână"], "linie": "silabe-prima-06", "greseala": "silabe-prima-06-g"},
-    {"id": "silabe-prima-07", "mec": "alege", "faza": "singur", "variante": "imagini", "corect": "busolă", "gresite": ["pisică", "valiză"], "linie": "silabe-prima-07", "greseala": "silabe-prima-07-g"},
-    {"id": "silabe-prima-08", "mec": "alege", "faza": "singur", "variante": "imagini", "corect": "picătură", "gresite": ["pară", "pepene"], "linie": "silabe-prima-08", "greseala": "silabe-prima-08-g"},
-    {"id": "silabe-prima-09", "mec": "bate", "faza": "singur", "cuvant": "salată", "imagine": "🥗", "corect": 3, "gresite": [2, 4], "linie": "silabe-prima-09", "greseala": "silabe-prima-09-g"},
+    {"id": "silabe-prima-05", "mec": "alege", "faza": "singur", "variante": "imagini", "corect": "balenă", "gresite": ["tobă", "mașină"], "linie": "silabe-prima-05", "greseala": "silabe-prima-05-g", "imagine": "🎈"},
+    {"id": "silabe-prima-06", "mec": "alege", "faza": "singur", "variante": "imagini", "corect": "cartof", "gresite": ["tigru", "mână"], "linie": "silabe-prima-06", "greseala": "silabe-prima-06-g", "imagine": "📖"},
+    {"id": "silabe-prima-07", "mec": "alege", "faza": "singur", "variante": "imagini", "corect": "busolă", "gresite": ["pisică", "valiză"], "linie": "silabe-prima-07", "greseala": "silabe-prima-07-g", "imagine": "👴"},
+    {"id": "silabe-prima-08", "mec": "alege", "faza": "singur", "variante": "imagini", "corect": "picătură", "gresite": ["pară", "pepene"], "linie": "silabe-prima-08", "greseala": "silabe-prima-08-g", "imagine": "🐱"},
+    {"id": "silabe-prima-09", "mec": "bate", "faza": "singur", "cuvant": "salată", "imagine": "🥗", "corect": 3, "gresite": [2, 4], "linie": "silabe-prima-09", "greseala": "silabe-prima-09-g", "incheiere": "silabe-prima-09-d"},
     {"id": "silabe-prima-10", "mec": "perechi", "faza": "singur", "corect": [["casă", "capră"], ["vacă", "valiză"], ["bunică", "burete"]], "linie": "silabe-prima-10", "greseala": "silabe-prima-10-g"},
     {"id": "silabe-prima-11", "mec": "perechi", "faza": "singur", "corect": [["castel", "castor"], ["carte", "cartof"], ["porumb", "porumbel"]], "linie": "silabe-prima-11", "greseala": "silabe-prima-11-g"},
     {"id": "silabe-prima-12", "mec": "bate", "faza": "singur", "cuvant": "covrig", "imagine": "🥨", "corect": 2, "gresite": [1, 3], "linie": "silabe-prima-12", "greseala": "silabe-prima-12-g"},
@@ -91,16 +91,16 @@
    "ecrane": [
     {"id": "silabe-ascund-01", "mec": "bate", "faza": "eu", "cuvant": "lingură", "imagine": "🥄", "dupa": "😋", "corect": 3, "linie": "silabe-ascund-01"},
     {"id": "silabe-ascund-02", "mec": "bate", "faza": "eu", "cuvant": "cocoș", "imagine": "🐓", "dupa": "🧺", "corect": 2, "linie": "silabe-ascund-02"},
-    {"id": "silabe-ascund-03", "mec": "bate", "faza": "impreuna", "cuvant": "mașină", "imagine": "🚗", "dupa": "🚂", "corect": 3, "gresite": [2, 4], "linie": "silabe-ascund-03", "greseala": "silabe-ascund-03-g"},
-    {"id": "silabe-ascund-04", "mec": "bate", "faza": "impreuna", "cuvant": "panda", "imagine": "🐼", "corect": 2, "gresite": [1, 3], "linie": "silabe-ascund-04", "greseala": "silabe-ascund-04-g"},
+    {"id": "silabe-ascund-03", "mec": "bate", "faza": "impreuna", "cuvant": "mașină", "imagine": "🚗", "dupa": "🚂", "corect": 3, "gresite": [2, 4], "linie": "silabe-ascund-03", "greseala": "silabe-ascund-03-g", "incheiere": "silabe-ascund-03-d", "acopera": 1},
+    {"id": "silabe-ascund-04", "mec": "bate", "faza": "impreuna", "cuvant": "panda", "imagine": "🐼", "corect": 2, "gresite": [1, 3], "linie": "silabe-ascund-04", "greseala": "silabe-ascund-04-g", "incheiere": "silabe-ascund-04-d", "acopera": 1},
     {"id": "silabe-ascund-05", "mec": "alege", "faza": "singur", "cuvant": "alună", "imagine": "🥜", "ascunde": [0], "variante": "imagini", "corect": "lună", "gresite": ["alună", "lup"], "linie": "silabe-ascund-05", "greseala": "silabe-ascund-05-g"},
     {"id": "silabe-ascund-06", "mec": "alege", "faza": "singur", "cuvant": "pepene", "imagine": "🍉", "ascunde": [0], "variante": "imagini", "corect": "pene", "gresite": ["pepene", "pană"], "linie": "silabe-ascund-06", "greseala": "silabe-ascund-06-g"},
     {"id": "silabe-ascund-07", "mec": "alege", "faza": "singur", "cuvant": "ananas", "imagine": "🍍", "ascunde": [0, 1], "variante": "imagini", "corect": "nas", "gresite": ["ananas", "os"], "linie": "silabe-ascund-07", "greseala": "silabe-ascund-07-g"},
-    {"id": "silabe-ascund-08", "mec": "bate", "faza": "singur", "cuvant": "umbrelă", "imagine": "☂️", "ascunde": [0], "corect": 2, "gresite": [1, 3], "linie": "silabe-ascund-08", "greseala": "silabe-ascund-08-g"},
+    {"id": "silabe-ascund-08", "mec": "bate", "faza": "singur", "cuvant": "umbrelă", "imagine": "☂️", "ascunde": [0], "corect": 2, "gresite": [1, 3], "linie": "silabe-ascund-08", "greseala": "silabe-ascund-08-g", "incheiere": "silabe-ascund-08-d", "acopera": 1},
     {"id": "silabe-ascund-09", "mec": "alege", "faza": "singur", "cuvant": "crocodil", "ascunde": [0], "variante": "imagini", "corect": "crocodil", "gresite": ["delfin", "papagal"], "linie": "silabe-ascund-09", "greseala": "silabe-ascund-09-g"},
     {"id": "silabe-ascund-10", "mec": "alege", "faza": "singur", "cuvant": "buburuză", "ascunde": [0, 1], "variante": "imagini", "corect": "buburuză", "gresite": ["balenă", "furnică"], "linie": "silabe-ascund-10", "greseala": "silabe-ascund-10-g"},
     {"id": "silabe-ascund-11", "mec": "alege", "faza": "singur", "cuvant": "trandafir", "ascunde": [2], "variante": "imagini", "corect": "trandafir", "gresite": ["tractor", "trompetă"], "linie": "silabe-ascund-11", "greseala": "silabe-ascund-11-g"},
-    {"id": "silabe-ascund-12", "mec": "bate", "faza": "singur", "cuvant": "castravete", "imagine": "🥒", "ascunde": [0], "corect": 3, "gresite": [2, 4], "linie": "silabe-ascund-12", "greseala": "silabe-ascund-12-g"},
+    {"id": "silabe-ascund-12", "mec": "bate", "faza": "singur", "cuvant": "castravete", "imagine": "🥒", "ascunde": [0], "corect": 3, "gresite": [2, 4], "linie": "silabe-ascund-12", "greseala": "silabe-ascund-12-g", "incheiere": "silabe-ascund-12-d", "acopera": 1},
     {"id": "silabe-ascund-13", "mec": "alege", "faza": "provocare", "cuvant": "acasă", "imagine": "🏡", "ascunde": [0], "variante": "imagini", "corect": "casă", "gresite": ["capră", "castel"], "linie": "silabe-ascund-13", "greseala": "silabe-ascund-13-g"}
    ],
    "laFinal": "silabe-ascund-gata"
@@ -841,6 +841,12 @@
    "ton": "calm",
    "batai": [["salată", [[1, 0], [2, 0], [3, 0]]]]
   },
+  "silabe-prima-09-d": {
+   "text": "La prima bătaie se aude sa. Sa, ca la salam!",
+   "tts": "La prima bătaie se aude… sa. Ca la salam!",
+   "ton": "vesel",
+   "batai": [["sa", [[1, 0]]]]
+  },
   "silabe-prima-10": {"text": "Găsește imaginile care încep la fel!", "ton": "vesel"},
   "silabe-prima-10-g": {
    "text": "Atinge o imagine, ascultă prima silabă și păstreaz-o în ureche. Apoi caut-o la celelalte.",
@@ -891,6 +897,12 @@
    "ton": "calm",
    "batai": [["mașină", [[1, 0], [2, 0], [3, 0]]], ["șină", [[7, 0], [8, 0]]]]
   },
+  "silabe-ascund-03-d": {
+   "text": "Ascund ma… și rămâne și-nă. Șină!",
+   "tts": "Ascund… ma… și rămâne… și… nă. Șină!",
+   "ton": "vesel",
+   "batai": [["șină", [[3, 0], [4, 0]]]]
+  },
   "silabe-ascund-04": {
    "text": "Împreună: pan-da! Apoi ascundem pan.",
    "tts": "Împreună… pan… da! Apoi ascundem… pan.",
@@ -902,6 +914,12 @@
    "tts": "Două bătăi… pan… da. Ascundem… pan… și rămâne… da. Panda spune da!",
    "ton": "calm",
    "batai": [["panda", [[1, 0], [2, 0]]]]
+  },
+  "silabe-ascund-04-d": {
+   "text": "Ascund pan… și rămâne da. Panda spune da!",
+   "tts": "Ascund… pan… și rămâne… da. Panda spune da!",
+   "ton": "vesel",
+   "batai": [["da", [[3, 0]]]]
   },
   "silabe-ascund-05": {
    "text": "Ascund a. Ce rămâne din a-lu-nă?",
@@ -948,6 +966,12 @@
    "tts": "Um… s-a ascuns de ploaie, pe el nu-l batem. Rămâne… bre… lă… două bătăi.",
    "ton": "calm"
   },
+  "silabe-ascund-08-d": {
+   "text": "Fără um rămâne bre-lă. Ce nume caraghios!",
+   "tts": "Fără… um… rămâne… bre… lă. Ce nume caraghios!",
+   "ton": "vesel",
+   "batai": [["brelă", [[3, 0], [4, 0]]]]
+  },
   "silabe-ascund-09": {
    "text": "Am mâncat începutul: co-dil! Cine e?",
    "tts": "Am mâncat începutul… co… dil! Cine e?",
@@ -990,6 +1014,12 @@
    "text": "Am ronțăit doar cas. Au rămas tra, ve și te: trei bătăi.",
    "tts": "Am ronțăit doar… cas. Au rămas… tra… ve… și… te… trei bătăi.",
    "ton": "calm"
+  },
+  "silabe-ascund-12-d": {
+   "text": "Fără cas rămâne tra-ve-te. L-am ronțăit!",
+   "tts": "Fără… cas… rămâne… tra… ve… te. L-am ronțăit!",
+   "ton": "vesel",
+   "batai": [["travete", [[3, 0], [4, 0], [5, 0]]]]
   },
   "silabe-ascund-13": {
    "text": "Ascund a. Ce rămâne din a-ca-să?",

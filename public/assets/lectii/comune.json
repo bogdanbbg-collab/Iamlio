@@ -4,12 +4,14 @@
   "inceput": {
    "versuri": ["Labe sus, urechi ciulite:", "lucruri noi, nebănuite!"],
    "linie": "ritual-inceput",
-   "scurt": "ritual-inceput-scurt"
+   "scurt": "ritual-inceput-scurt",
+   "versuriScurt": ["Labe sus, urechi ciulite!"]
   },
   "sfarsit": {
    "versuri": ["Laba mea și palma ta:", "azi am învățat ceva!"],
    "linie": "ritual-sfarsit",
-   "scurt": "ritual-sfarsit-scurt"
+   "scurt": "ritual-sfarsit-scurt",
+   "versuriScurt": ["Laba mea și palma ta!"]
   }
  },
  "tehnica": {
@@ -33,6 +35,7 @@
  "laTacere": ["tacere-1", "tacere-2"],
  "aDouaGreseala": ["ajutor-1", "ajutor-2"],
  "laude": ["lauda-1", "lauda-2", "lauda-3", "lauda-4"],
+ "laudePentru": {"lauda-1": ["bate"], "lauda-4": ["bate", "tren", "punte"]},
  "replici": {
   "ritual-inceput": {"text": "Labe sus, urechi ciulite: lucruri noi, nebănuite!", "ton": "entuziasmat"},
   "ritual-inceput-scurt": {"text": "Labe sus, urechi ciulite!", "ton": "entuziasmat"},

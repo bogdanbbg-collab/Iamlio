@@ -428,7 +428,12 @@
     var next = nextAfter(id);
     if (next) activity.next = { id: next, title: "Continuă" };
     var card = content.parinti && content.parinti[unit.id];
-    if (card) activity.ending = function (area) { Parinti.button(area, card); };
+    var screens = lesson ? lesson.ecrane : by(content.recapitulari || [], id) && screensOf(content, by(content.recapitulari, id));
+    if (card) {
+      activity.ending = function (area) { // tehnica e a unității, cuvintele sunt ale lecției jucate acum
+        Parinti.button(area, Object.assign({}, card, { cuvinte: screens ? Tehnici.wordsOf(screens, 6) : [] }));
+      };
+    }
     return activity;
   }
 
@@ -563,6 +568,7 @@
     trouble: "Lecția nu a ajuns până la Lio. Verifică internetul și mai încearcă o dată.",
     menuTrouble: "Lecțiile nu au ajuns până la Lio. Verifică internetul și mai încearcă o dată.",
     fetch: fetchFor,
+    resume: true, // o lecție părăsită la mijloc se reia în aceeași zi de unde a rămas
     arrive: function (id) { // legătura directă: și meniul se deschide la materia și vârsta lecției
       var unit = unitOf(id);
       if (!unit) return;

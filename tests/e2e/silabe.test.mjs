@@ -1069,3 +1069,201 @@ test("reparat, trenul: nici culoarea, nici locul nu dau răspunsul", async () =>
   assert.equal(orders.size, 2);
   assert.ok(colors.size > 1, [...colors].join());
 });
+
+// ---------- ce a găsit testerul lecțiilor ----------
+
+test("reparat, adresa: „Continuă”, „Ieși” dintr-o atingere, „înapoi” și reîncărcarea, din meniu și din legătura directă", async () => {
+  for (const direct of [false, true]) {
+    const p = await page(PHONE);
+    const atEnd = { id: "silabe-doua", round: CONTENT.pilot.find((l) => l.id === "silabe-doua").ecrane.length + 1, mistakes: 0 };
+    await p.goto(`${BASE}/invata/`);
+    await p.evaluate((x) => sessionStorage.setItem("iamlio-in-joc", JSON.stringify(x)), atEnd);
+    if (direct) await p.goto(`${BASE}/invata/?lectie=silabe-doua`);
+    else await p.click("[data-lesson=silabe-doua]");
+    await p.waitForSelector(".e-palma");
+    await p.waitForTimeout(150);
+    await p.click(".e-palma", { force: true });
+    await p.click(".final-next");
+    await p.waitForSelector("#area.mec-ritual:not(.is-new)");
+    assert.equal(p.url(), `${BASE}/invata/#silabe-una`);
+    await p.reload();
+    await p.waitForSelector("#area.mec-ritual");
+    await p.click(".exit-btn");
+    await p.waitForSelector("#traseu .lesson", { state: "visible", timeout: 3000 });
+    assert.equal(new URL(p.url()).pathname, "/invata/");
+    assert.equal(await p.locator("#game").isVisible(), false);
+    await p.click(".continua");
+    await p.waitForSelector("#area.mec-ritual");
+    await p.goBack();
+    await p.waitForSelector("#traseu .lesson", { state: "visible", timeout: 3000 });
+    assert.equal(new URL(p.url()).pathname, "/invata/");
+    assert.deepEqual(p.problems, []);
+    await p.context().close();
+  }
+});
+
+const roundAt = (id) => { for (const l of CONTENT.pilot) for (const [i, s] of l.ecrane.entries()) if (s.id === id) return [l.id, i + 1, s]; };
+
+test("ascund o silabă: după reușită, Lio o acoperă, bate restul și spune ce a rămas", async () => {
+  for (const id of ["silabe-ascund-03", "silabe-ascund-08", "silabe-ascund-12", "silabe-prima-09"]) {
+    const p = await page(PHONE, { fast: 2 });
+    const [lesson, round, s] = roundAt(id);
+    await openAt(p, "invata", lesson, round);
+    await p.waitForFunction(() => window.liber(), null, { timeout: 30000 });
+    await p.evaluate(() => {
+      window.seen = { asks: [], prints: [] };
+      const look = () => { seen.asks.push(document.querySelector("#ask").textContent); seen.prints.push(document.querySelectorAll(".urma").length + "/" + document.querySelectorAll(".maimuta").length); };
+      new MutationObserver(look).observe(document.querySelector("#game"), { childList: true, subtree: true });
+    });
+    for (let i = 0; i < s.corect; i++) await p.click(".laba-mare");
+    await p.waitForFunction((n) => JSON.parse(sessionStorage.getItem("iamlio-in-joc")).round > n, round, { timeout: 30000 });
+    const seen = await p.evaluate(() => window.seen);
+    assert.ok(seen.asks.includes(CONTENT.replici[s.incheiere].text), id);
+    if (id === "silabe-ascund-03") assert.ok(seen.prints.includes("3/1") && seen.prints.includes("2/0"), seen.prints.join());
+    assert.deepEqual(p.problems, []);
+    await p.context().close();
+  }
+});
+
+test("cartonașul pentru părinți: cuvintele sunt ale lecției jucate și nu se rup, iar ✕ rămâne la vedere", async () => {
+  const p = await page(SCREENS["telefon mic"]);
+  const lesson = CONTENT.pilot.find((l) => l.id === "silabe-lipesc");
+  await openAt(p, "invata", lesson.id, lesson.ecrane.length + 1);
+  await p.click(".e-palma", { force: true });
+  await p.click(".buton-parinti", { timeout: 15000 });
+  const shown = await p.$$eval(".parinti-ce .legat", (n) => n.map((x) => [x.textContent.replace(/[.,]/g, "").replace(/-/g, ""), x.getClientRects().length]));
+  const own = new Set(lesson.ecrane.flatMap((s) => [s.cuvant, s.corect].flat(3)).map(String));
+  assert.ok(shown.length > 2 && shown.length <= 6 && shown.every(([w, lines]) => own.has(w) && lines === 1), JSON.stringify(shown));
+  assert.match(await p.textContent(".pentru-parinti"), /În unitatea aceasta/);
+  await p.evaluate(() => { document.querySelector(".pentru-parinti").scrollTop = 9999; });
+  const x = await p.locator(".parinti-inchide").boundingBox();
+  assert.ok(x.y >= 0 && x.y + x.height <= SCREENS["telefon mic"][1], JSON.stringify(x));
+  await p.click(".parinti-inchide");
+  assert.equal(await p.locator(".pentru-parinti").count(), 0);
+});
+
+test("alege și perechi: Lio numește pe rând imaginile, iar o atingere îl oprește", async () => {
+  for (const id of ["silabe-11", "silabe-prima-10", "silabe-capcane-13"]) {
+    const p = await page(PHONE, { fast: 1 });
+    await withVoices(p);
+    const [lesson, round, s] = roundAt(id);
+    await openAt(p, "invata", lesson, round);
+    const names = s.mec === "alege" ? [s.corect, ...s.gresite] : s.corect.flat();
+    const clips = names.map((w) => WORDS[w].intreg[0]);
+    await p.waitForFunction((list) => list.every((c) => window.spoken.some((x) => x.includes(`/${c}.mp3`))), clips, { timeout: 15000 });
+    await p.waitForFunction((l) => window.spoken.at(-1).includes(l) || window.spoken.some((x) => x.includes(`/${l}.mp3`)), s.linie);
+    const order = await p.evaluate(() => window.spoken);
+    assert.ok(order.findIndex((x) => x.includes(`/${s.linie}.mp3`)) > Math.max(...clips.map((c) => order.findIndex((x) => x.includes(`/${c}.mp3`)))), "întrebarea vine după nume");
+    await p.context().close();
+  }
+  const p = await page(PHONE, { fast: 1 });
+  await withVoices(p);
+  const [lesson, round, s] = roundAt("silabe-11");
+  await openAt(p, "invata", lesson, round);
+  await p.waitForSelector(".choice.e-numita");
+  await p.click(`#area button[aria-label="${s.corect}"]`);
+  await p.waitForFunction((n) => JSON.parse(sessionStorage.getItem("iamlio-in-joc")).round > n, round, { timeout: 8000 });
+});
+
+test("alege: cuvântul cu care se compară se și vede", async () => {
+  const p = await page(PHONE);
+  const [lesson, round] = roundAt("silabe-prima-05");
+  await openAt(p, "invata", lesson, round);
+  assert.equal(await p.locator("#area .bate-sus .imagine").count(), 1);
+});
+
+test("bate: cine a bătut greșit cât vorbea Lio aude „Acum e rândul tău!”, iar laba îl cheamă", async () => {
+  const p = await page(PHONE, { fast: 1 });
+  await withVoices(p);
+  await p.addInitScript(() => { HTMLMediaElement.prototype.play = function () { window.last = this; window.spoken.push(this.src); return Promise.resolve(); }; });
+  const at = place("silabe-doua", "bate", "singur");
+  await openAt(p, "invata", "silabe-doua", at);
+  await p.waitForSelector(".laba-mare");
+  await p.click(".laba-mare"); // o bătaie, în loc de două
+  await p.waitForTimeout(2700);
+  for (let i = 0; i < 8 && !(await p.locator(".te-asteapta").count()); i++) {
+    await p.evaluate(() => window.last.onended?.());
+    await p.waitForTimeout(40);
+  }
+  assert.equal(await p.locator(".laba-mare.te-asteapta").count(), 1);
+  assert.match(await p.evaluate(() => window.spoken.at(-1)), new RegExp(COMMON.treceri.singur));
+  assert.equal(await p.evaluate(() => JSON.parse(sessionStorage.getItem("iamlio-in-joc")).mistakes), 0);
+});
+
+test("fără sunet: instrucțiunea se citește lângă întrebare", async () => {
+  const p = await page(PHONE);
+  await p.addInitScript(() => localStorage.setItem("iamlio-sunete", "0"));
+  const at = CONTENT.pilot[0].ecrane.findIndex((s) => s.mec === "bate" && s.faza !== "eu") + 1;
+  await openAt(p, "invata", CONTENT.pilot[0].id, at);
+  await p.waitForFunction((t) => document.querySelector("#ask").textContent.includes(t), COMMON.replici[COMMON.instructiuni.bate].text, { timeout: 10000 });
+  assert.deepEqual(await layoutProblems(p), []);
+});
+
+test("lauda se potrivește cu ce a făcut copilul", async () => {
+  const p = await page(PHONE, { fast: 20 });
+  const only = COMMON.laudePentru;
+  assert.ok(Object.keys(only).length);
+  const [section, id, round, s] = firstWith("cos");
+  const banned = Object.keys(only).filter((x) => !only[x].includes("cos")).map((x) => COMMON.replici[x].text);
+  await p.addInitScript(() => { Math.random = () => 0; });
+  await openAt(p, section, id, round);
+  await p.evaluate(() => { window.said = []; new MutationObserver(() => window.said.push(document.querySelector("#ask").textContent)).observe(document.querySelector("#ask"), { childList: true }); });
+  await answer(p, s);
+  await p.waitForFunction((n) => JSON.parse(sessionStorage.getItem("iamlio-in-joc")).round > n, round, { timeout: 15000 });
+  assert.deepEqual((await p.evaluate(() => window.said)).filter((x) => banned.includes(x)), []);
+});
+
+test("confetti: nimic peste fața lui Lio și nicio scânteie la un răspuns greșit", async () => {
+  const p = await page(PHONE, { fast: 1, motion: "no-preference" });
+  const [section, id, round, s] = firstWith("alege");
+  await openAt(p, section, id, round);
+  await p.waitForTimeout(300);
+  await p.click(`#area button[aria-label="${typeof s.gresite[0] === "number" ? (s.gresite[0] === 1 ? "o urmă de labă" : s.gresite[0] + " urme de labă") : s.gresite[0]}"]`);
+  await p.waitForTimeout(60);
+  assert.equal(await p.locator("canvas.fx").count(), 0);
+  const painted = await p.evaluate(async () => {
+    Efecte.confetti();
+    const lio = document.querySelector(".game-lio").getBoundingClientRect();
+    let face = 0, elsewhere = 0;
+    for (let i = 0; i < 25; i++) {
+      Efecte.burst(lio.left + lio.width / 2, lio.top + lio.height * 0.3, 20, 200);
+      await new Promise((r) => setTimeout(r, 40));
+      const c = document.querySelector("canvas.fx"), k = c.width / innerWidth, pen = c.getContext("2d");
+      const sum = (x, y, w, h) => pen.getImageData(x * k, y * k, w * k, h * k).data.reduce((a, b) => a + b, 0);
+      face += sum(lio.left + lio.width * 0.35, lio.top + lio.height * 0.15, lio.width * 0.3, lio.height * 0.3);
+      elsewhere += sum(0, 0, innerWidth, innerHeight);
+    }
+    return [face, elsewhere > 0];
+  });
+  assert.deepEqual(painted, [0, true]);
+});
+
+test("reluarea: ieșit la mijloc, copilul continuă în aceeași zi de unde a rămas sau de la capăt", async () => {
+  const p = await page(PHONE);
+  await openAt(p, "invata", "silabe-doua", 3);
+  assert.equal(await p.locator("#restart").isVisible(), false);
+  await p.click(".exit-btn");
+  await p.click("[data-lesson=silabe-doua]");
+  await p.waitForSelector("#area.mec-bate:not(.is-new)");
+  assert.equal(await roundOf(p), 3);
+  assert.equal(await p.locator("#restart").isVisible(), true);
+  await watchCalm(p);
+  assert.deepEqual(await layoutProblems(p), []);
+  await p.click("#restart");
+  await p.waitForSelector("#area.mec-ritual");
+  assert.equal(await roundOf(p), 0);
+  await p.click(".exit-btn");
+  await p.evaluate(() => localStorage.setItem("iamlio-reluare", JSON.stringify({ "silabe-doua": { day: "2020-01-01", round: 3, mistakes: 0 } })));
+  await p.click("[data-lesson=silabe-doua]");
+  await p.waitForSelector("#area.mec-ritual"); // altă zi: de la început
+  assert.deepEqual(p.problems, []);
+});
+
+test("bara de sus: titlul încape pe un rând la orice lecție, pe tabletă", async () => {
+  const p = await page(SCREENS["tabletă"]);
+  for (const id of ["silabe-capcane", "silabe-impreuna", "silabe-scurt-lung"]) {
+    await openAt(p, "invata", id, 1);
+    const box = await p.$eval("#game-title", (n) => [n.getBoundingClientRect().height / parseFloat(getComputedStyle(n).fontSize), n.scrollWidth <= n.clientWidth + 1]);
+    assert.ok(box[0] < 1.6 && box[1], `${id}: ${box}`);
+  }
+});

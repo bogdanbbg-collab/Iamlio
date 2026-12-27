@@ -31,6 +31,12 @@ După orice schimbare: `python3 planificare/pilot-silabe/verifica.py` (trebuie `
 **La greșeală, la fel peste tot:** prima dată se aude `laGreseala` (altă explicație decât întrebarea) și copilul reia. A doua oară se aude una din `aDouaGreseala`, Lio face pasul împreună cu copilul, răspunsul bun e marcat și se merge mai departe. Nimeni nu rămâne blocat.
 **La reușită:** `sil-…` (dacă există), `cuv-…`, apoi o laudă. Replica `linie` nu dă răspunsul.
 
+**Încheierea (`dupa`, `{text, tts}`):** la unele ecrane BATE se aude după reușită, înainte de ecranul următor (fișierul `<id>-d`).
+„Ascund… X… și rămâne… Y” sau „Fără… X… rămâne… Y”: maimuța acoperă silabele ascunse, iar Lio bate ce urmează după „rămâne…”, deci
+ce rămâne trebuie să fie chiar sfârșitul cuvântului. „Se aude… sa.” bate prima silabă. Fără tiparul acesta, replica doar se spune.
+**Laudele (`laude[].pentru`):** mecanicile la care se potrivește lauda; fără câmp, merge oriunde.
+**`ritual.….scurt.versuri`:** ce se scrie pe ecran la varianta scurtă; fără el, se scrie `text`.
+
 | Mecanica | `corect` | `gresite` | De știut |
 |---|---|---|---|
 | BATE | numărul de bătăi | numere vecine; orice alt număr e greșit | Se judecă după circa 1,5 s fără atingeri (2,5 s la 3–4 ani). `ascunde`: silabele de care se face abstracție; `corect` e deja calculat fără ele |
@@ -40,7 +46,7 @@ După orice schimbare: `python3 planificare/pilot-silabe/verifica.py` (trebuie `
 | PUNTE | după a câta literă cade puntea | celelalte locuri | `mod: silabe` cere toate punțile; `mod: rand` cere una, cu instrucțiunea `PUNTE-rand`. `incap` = câte semne mai au loc pe rând, cu liniuță cu tot |
 | TREN | silabele în ordine | altă ordine | `vagoaneInPlus` rămâne în gară. Fiecare vagon își spune silaba la atingere: la 5–6 ani nu trebuie citit |
 
-Stelele, amestecarea variantelor și reluarea după reîncărcare: ca în `joaca.js`. La ALEGE cu imagini, un pas ușor de adăugat: apăsarea lungă spune cuvântul.
+Stelele, amestecarea variantelor și reluarea după reîncărcare: ca în `joaca.js`. La ALEGE cu imagini și la PERECHI (3–6 ani), Lio numește întâi imaginile pe rând; la ALEGE, apăsarea lungă spune cuvântul. „… la fel ca ba-lon?” arată și imaginea cuvântului comparat.
 
 ## Vocea
 

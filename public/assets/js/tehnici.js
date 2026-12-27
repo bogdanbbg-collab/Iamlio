@@ -155,7 +155,15 @@ window.Tehnici = (function () {
     }
 
     reset(slots);
-    return { node: node, reset: reset, light: light, good: function () { node.classList.add("is-bune"); }, count: function () { return lit; } };
+    // Maimuța alunecă peste primele n urme: silabele ascunse nu se mai bat.
+    function hide(n) {
+      for (var i = 0; i < n && node.children[i]; i++) {
+        node.children[i].classList.add("e-acoperita");
+        node.children[i].appendChild(el("span", "maimuta", "🙈"));
+      }
+    }
+
+    return { node: node, cover: hide, reset: reset, light: light, good: function () { node.classList.add("is-bune"); }, count: function () { return lit; } };
   }
 
   // ---------- Lio spune și bate ----------
@@ -248,12 +256,30 @@ window.Tehnici = (function () {
     }
     var kind = screen.mec === "punte" && screen.mod === "rand" ? "punte-rand" : screen.mec;
     var met = before.some(function (s) { return s.faza !== "eu" && s.mec === screen.mec && s.mod === screen.mod; });
-    if (screen.faza !== "eu" && !met && common.instructiuni[kind]) post.push(common.instructiuni[kind]);
-    return { pre: pre, post: post };
+    var how = screen.faza !== "eu" && common.instructiuni[kind];
+    if (how && !met) post.push(how);
+    return { pre: pre, post: post, how: how };
+  }
+
+  // Replici spuse una după alta; ce nu se poate auzi se scrie în balon.
+  function tell(ids, done) {
+    if (!ids.length) { done(); return; }
+    if (J.silent(ids[0])) J.write(J.textOf(ids[0]));
+    J.say(ids[0], function () { tell(ids.slice(1), done); });
+  }
+
+  // Lio spune pe rând cum se numește fiecare imagine, iar ea se luminează: copilul nu trebuie să ghicească ce vede.
+  // Se poate răspunde și înainte: orice atingere îl oprește. list: [[cuvântul, cartonașul]]
+  function nameAll(list, done) {
+    if (!list.length) { done(); return; }
+    var word = words[list[0][0]].intreg[0];
+    J.replay(list[0][1], "e-numita");
+    if (J.silent(word)) J.write(J.textOf(word));
+    J.say(word, function () { nameAll(list.slice(1), done); });
   }
 
   // Lio pune întrebarea: trecerea, replica (cu bătăile ei), instrucțiunea. Atins, Lio spune din nou doar replica.
-  // o: { word, beat, start(), ready() }
+  // o: { word, beat, start(), ready(), names: imaginile de numit înainte de întrebare }
   function asks(screen, o) {
     var extra = around(screen);
 
@@ -262,10 +288,21 @@ window.Tehnici = (function () {
       if (o.start) o.start(first);
 
       function line() {
+        J.write(J.textOf(screen.linie));
         sayClap(screen.linie, { word: o.word, beat: o.beat, done: function () {
-          if (first && extra.post.length) J.say(extra.post, end);
-          else end();
+          if (!first || !extra.post.length) {
+            written();
+            end();
+            return;
+          }
+          written();
+          J.say(extra.post, end);
         } });
+      }
+
+      // Fără sunet, ce e de făcut se citește, lângă întrebare.
+      function written() {
+        if (extra.how && J.silent(extra.how)) J.write(J.textOf(screen.linie) + " " + J.textOf(extra.how));
       }
 
       function end() {
@@ -274,8 +311,11 @@ window.Tehnici = (function () {
         J.rest();
       }
 
-      if (first && extra.pre.length) J.say(extra.pre, line);
-      else line();
+      if (!first) line();
+      else tell(extra.pre, function () {
+        if (o.names) nameAll(o.names, line);
+        else line();
+      });
     }
 
     J.show(function () { run(false); }, J.textOf(screen.linie));
@@ -283,7 +323,7 @@ window.Tehnici = (function () {
       var bate = screen.mec === "bate";
       var hint = n === 1 ? (bate ? common.laTacere[0] : null) :
         bate && spec.age !== "3-4" ? common.tehnica.barbie : common.laTacere[1];
-      if (hint) J.say(hint, function () { run(false); });
+      if (hint) tell([hint], function () { run(false); });
       else run(false);
     };
     run(true);
@@ -310,12 +350,16 @@ window.Tehnici = (function () {
     } });
   }
 
-  function praise() { return J.pick(common.laude); }
+  // „Am auzit fiecare bătaie!” se potrivește doar unde s-a bătut.
+  function praise(screen) {
+    var only = common.laudePentru || {};
+    return J.pick(common.laude.filter(function (id) { return !only[id] || only[id].indexOf(screen.mec) !== -1; }));
+  }
 
   // E bine: pocnetul vine pe loc, apoi cuvântul rar și întreg, iar bucuria la sfârșit.
-  function win(show) {
+  function win(screen, show) {
     J.notes("pop");
-    J.won(praise(), show);
+    J.won(praise(screen), show);
   }
 
   function face(emoji) {
@@ -337,6 +381,13 @@ window.Tehnici = (function () {
 
   function pawsLabel(n) { return n === 1 ? "o urmă de labă" : n + " urme de labă"; }
 
+  // Silabele ascunse: câte o maimuță care își acoperă ochii, peste începutul (sau sfârșitul) imaginii.
+  function cover(count, end) {
+    var node = el("span", "ascunse" + (end ? " la-sfarsit" : ""), new Array(count + 1).join("🙈"));
+    node.setAttribute("aria-hidden", "true");
+    return node;
+  }
+
   // ---------- BATE: copilul bate laba mare, câte o dată la fiecare silabă ----------
 
   function bate(screen) {
@@ -345,11 +396,7 @@ window.Tehnici = (function () {
     var row = pawRow(known ? screen.corect : 0);
     var top = el("div", "bate-sus");
     top.appendChild(image);
-    if (screen.ascunde) { // cât s-a ascuns din cuvânt se vede; cât a rămas trebuie auzit
-      var cover = el("span", "ascunse", screen.ascunde.map(function () { return "🙈"; }).join(""));
-      cover.setAttribute("aria-hidden", "true");
-      top.appendChild(cover);
-    }
+    if (screen.ascunde) top.appendChild(cover(screen.ascunde.length)); // cât s-a ascuns se vede; cât a rămas trebuie auzit
     J.area.appendChild(top);
     J.area.appendChild(row.node);
 
@@ -380,6 +427,7 @@ window.Tehnici = (function () {
     var speaking = true;  // Lio vorbește: se poate bate cu el, dar se judecă după ce termină
     var taps = 0;
     var ended = true;     // șirul de bătăi s-a încheiat; următoarea atingere începe altul
+    var early = false;    // a bătut altceva cât vorbea Lio: poate voia să răspundă
     var last = 0;         // câte bătăi a avut șirul încheiat cât vorbea Lio
     var tries = 0;
     var helping = false;
@@ -392,6 +440,7 @@ window.Tehnici = (function () {
 
     function tap() {
       press();
+      paw.classList.remove("te-asteapta");
       Efecte.sound("clap");
       if (helping || J.isLocked()) return;
       if (ended) {
@@ -407,12 +456,40 @@ window.Tehnici = (function () {
       timer = setTimeout(function () { if (mine === J.screenNow()) judge(); }, QUIET[spec.age] || 1500);
     }
 
+    // Răspunsul, arătat de Lio: cuvântul rar și întreg, apoi, dacă are, încheierea: o silabă se ascunde și se bate restul.
+    function demonstrate(done) {
+      function end() {
+        row.good();
+        if (screen.dupa) change(image, screen.dupa);
+        done();
+      }
+
+      function closing() {
+        J.write(J.textOf(screen.incheiere));
+        if (screen.acopera && !screen.ascunde) {
+          top.appendChild(cover(screen.acopera));
+          row.cover(screen.acopera);
+        }
+        sayClap(screen.incheiere, {
+          word: function (word, n) { row.reset(n); },
+          beat: function (i, n) { row.light(); if (i === n - 1) change(image, screen.dupa); },
+          done: function () { lio.open(); end(); }
+        });
+      }
+
+      if (screen.incheiere && screen.ascunde) closing();
+      else sayWord(screen.cuvant, row, screen.ascunde, screen.incheiere ? closing : end);
+    }
+
     function judge() {
       if (ended || J.isLocked()) return;
       ended = true;
       if (!speaking) verdict(taps);
       else if (taps === screen.corect) last = taps;
-      else blank(); // doar s-a jucat cât vorbea Lio
+      else { // nu e o greșeală, poate doar s-a jucat; când termină, Lio îi spune că e rândul lui
+        early = true;
+        blank();
+      }
     }
 
     // Urmele de pe ecran sunt ale lui Lio doar când copilul nu bate și nu are un șir bun care așteaptă să fie socotit:
@@ -425,13 +502,9 @@ window.Tehnici = (function () {
     function verdict(count) {
       last = 0;
       if (count === screen.corect) {
-        win(function (ready) {
+        win(screen, function (ready) {
           paw.disabled = true;
-          sayWord(screen.cuvant, row, screen.ascunde, function () {
-            row.good();
-            if (screen.dupa) change(image, screen.dupa);
-            ready();
-          });
+          demonstrate(ready);
         });
         return;
       }
@@ -452,10 +525,7 @@ window.Tehnici = (function () {
         J.write(J.textOf(common.aDouaGreseala[0]));
         J.say(common.aDouaGreseala[0], function () {
           paw.classList.add("bate-cu-mine");
-          sayWord(screen.cuvant, row, screen.ascunde, function () {
-            row.good();
-            J.later(700, J.pass);
-          });
+          demonstrate(function () { J.later(700, J.pass); });
         });
       });
     }
@@ -467,7 +537,12 @@ window.Tehnici = (function () {
       else if (ended) {
         last = 0;
         blank();
+        if (early) {
+          paw.classList.add("te-asteapta");
+          tell([common.treceri.singur], function () { J.write(J.textOf(screen.linie)); J.rest(); });
+        }
       }
+      early = false;
     }
 
     paw.addEventListener("click", tap);
@@ -496,7 +571,7 @@ window.Tehnici = (function () {
     if (screen.imagine) {
       var top = el("div", "bate-sus");
       top.appendChild(picture(screen.imagine, kind === "imagini" ? "" : "e-mare"));
-      if (screen.ascunde) top.appendChild(el("span", "ascunse", screen.ascunde.map(function () { return "🙈"; }).join("")));
+      if (screen.ascunde) top.appendChild(cover(screen.ascunde.length, screen.ascunde[0] > 0));
       top.setAttribute("aria-hidden", "true");
       J.area.appendChild(top);
     }
@@ -517,7 +592,7 @@ window.Tehnici = (function () {
       };
     }), "answers " + (kind === "text" ? "answers-caiet" : "answers-pictures") + (kind === "urme" ? " answers-urme" : ""),
     function () {
-      win(function (ready) { sayWord(target, null, null, ready); });
+      win(screen, function (ready) { sayWord(target, null, null, ready); });
     }, function (node, missed) {
       J.miss(node);
       if (missed === 1) {
@@ -532,7 +607,7 @@ window.Tehnici = (function () {
     if (kind === "imagini") { // apăsarea lungă spune cum se numește imaginea
       Array.prototype.forEach.call(box.children, function (node, i) { longPress(node, function () { J.say(words[list[i]].intreg[0]); }); });
     }
-    asks(screen, {});
+    asks(screen, { names: kind === "imagini" ? list.map(function (x, i) { return [x, box.children[i]]; }) : null });
   }
 
   function longPress(node, action) {
@@ -564,7 +639,7 @@ window.Tehnici = (function () {
       face: function (word) { return face(words[word].imagine); },
       label: function (word) { return word; },
       inside: function (word) { return words[word].imagine; },
-      praise: praise,
+      praise: function () { return praise(screen); },
       onRight: answered,
       onShow: function (word) {
         if (asked) J.say(words[word].intreg[0]);
@@ -657,7 +732,7 @@ window.Tehnici = (function () {
           if (count) sayWord(word.value, null, null, function () { J.write(J.textOf(screen.linie)); J.rest(); });
           else speak(card);
         } else {
-          win(function (ready) {
+          win(screen, function (ready) {
             if (count) sayWord(word.value, null, null, ready);
             else speak(card, ready);
           });
@@ -686,7 +761,8 @@ window.Tehnici = (function () {
     }
 
     J.area.appendChild(box);
-    asks(screen, {});
+    asks(screen, { names: spec.age === "7-8" ? null : cards.filter(function (c) { return typeof c.value === "string"; })
+      .map(function (c) { return [c.value, c.node]; }) });
   }
 
   // ---------- PUNTE: liniuța dintre silabe ----------
@@ -814,7 +890,7 @@ window.Tehnici = (function () {
         J.rest();
         return;
       }
-      win(function (ready) {
+      win(screen, function (ready) {
         finish(screen.corect);
         J.later(500, function () { sayWord(word, null, null, ready); });
       });
@@ -946,7 +1022,7 @@ window.Tehnici = (function () {
         speak(c);
         return;
       }
-      win(function (ready) {
+      win(screen, function (ready) {
         J.stop();
         ghost.into(node, function () {
           couple();
@@ -997,7 +1073,7 @@ window.Tehnici = (function () {
     var start = common.ritual.inceput;
     var how = full ? "linie" : "scurt";
     J.area.classList.add("e-ritual");
-    var text = verses(full ? start.versuri : start.versuri.slice(0, 1));
+    var text = verses(full ? start.versuri : start.versuriScurt);
     var go = button("pill go", "Hai! ▶");
     go.addEventListener("click", function (event) { event.stopPropagation(); leave(); });
     J.area.appendChild(go);
@@ -1026,7 +1102,7 @@ window.Tehnici = (function () {
     function technique() {
       if (!spec.versuri) { end(); return; }
       text.textContent = "";
-      (full ? common.tehnica.versuri : common.tehnica.versuri.slice(0, 1)).forEach(function (v) { text.appendChild(el("span", "", v)); });
+      (full ? common.tehnica.versuri : [J.textOf(common.tehnica.scurt)]).forEach(function (v) { text.appendChild(el("span", "", v)); });
       J.replay(text, "e-noua");
       J.say(common.tehnica[how], full ? function () {
         lio.open();
@@ -1050,7 +1126,7 @@ window.Tehnici = (function () {
     var full = Iamlio.readSetting(FULL_ONCE + "-gata", "") !== Iamlio.today();
     var part = common.ritual.sfarsit;
     J.area.classList.add("e-ritual", "e-incheiere");
-    verses(full ? part.versuri : part.versuri.slice(0, 1));
+    verses(full ? part.versuri : part.versuriScurt);
     var hand = button("laba-mare e-palma", undefined, "Bate palma cu Lio");
     hand.innerHTML = '<span class="laba-umbra"></span><span class="laba-corp">' + J.PAW + "</span>";
     J.area.appendChild(hand);
@@ -1143,5 +1219,17 @@ window.Tehnici = (function () {
     return o;
   }
 
-  return { load: load, knows: knows, add: add, activity: activity, LIO: LIO };
+  // Cuvintele din ecranele unei lecții, despărțite („ca-să”), pentru cartonașul părinților.
+  function wordsOf(screens, most) {
+    var found = [];
+    screens.forEach(function (s) {
+      [].concat(s.cuvant || [], s.mec === "cos" ? s.corect.map(function (g) { return g.cuvinte; }) : s.mec === "bate" ? [] : s.corect).forEach(function add(x) {
+        if (Array.isArray(x)) x.forEach(add);
+        else if (words[x] && found.indexOf(x) === -1) found.push(x);
+      });
+    });
+    return found.slice(0, most).map(function (w) { return words[w].silabe.join("-"); });
+  }
+
+  return { load: load, wordsOf: wordsOf, knows: knows, add: add, activity: activity, LIO: LIO };
 })();
