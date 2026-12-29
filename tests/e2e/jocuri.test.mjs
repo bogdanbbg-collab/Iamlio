@@ -100,6 +100,14 @@ const layoutProblems = (p) => p.evaluate(() => {
     }
     boxes.push([name, r, e]);
   }
+  // la ordonat, textul stă întreg în locul lui, și nici nu atinge chenarul (locurile au de la început măsura celui mai lung)
+  for (const text of document.querySelectorAll("#area .order-slot .opt")) {
+    const t = text.getBoundingClientRect();
+    const r = text.closest(".order-slot").getBoundingClientRect();
+    if (t.left < r.left + 4 || t.right > r.right - 4 || t.top < r.top + 1 || t.bottom > r.bottom - 1 || text.scrollWidth > text.clientWidth + 1) {
+      found.push(`nu încape în locul lui: ${text.textContent} ${Math.round(t.width)} în ${Math.round(r.width)}`);
+    }
+  }
   // căsuțele unui cuvânt și un șir se citesc pe un singur rând
   for (const row of document.querySelectorAll("#area .slots, #area .sequence")) {
     const middles = [...row.children].map((e) => { const r = e.getBoundingClientRect(); return (r.top + r.bottom) / 2; });
@@ -1897,7 +1905,7 @@ async function openScreen(p, id, n) {
   await p.evaluate(([lessonId, round, order]) => sessionStorage.setItem("iamlio-in-joc", JSON.stringify({ id: lessonId, round, mistakes: 0, more: { order, again: [] } })),
     [id, 2 * count + n - 1, [all.slice(0, half), all.slice(half)]]);
   await open(p, id, "invata");
-  return lesson.practica[n - 1];
+  return lesson.practica?.[n - 1];
 }
 
 const pawn = (p) => p.getAttribute(".lab-pion", "data-loc");
@@ -2385,7 +2393,7 @@ const clips = (p) => p.evaluate(() => window.spoken.map((s) => s.match(/([^/]+)\
 // Replicile noi primesc voce abia la publicare; aici, redarea e oricum înlocuită, deci ajunge ca manifestul să le știe.
 const withVoices = (p, id) => p.route(/manifeste\/romana-3-4\.json/, async (route) => {
   const json = await (await route.fetch()).json();
-  for (let n = 1; n <= 5; n++) for (const name of [`${id}-${n}`, `${id}-${n}-q`, `${id}-p${n}`]) json.invata.feminin[`${name}.mp3`] ||= "0000000000";
+  for (let n = 1; n <= 5; n++) for (const name of [`${id}-${n}`, `${id}-${n}-q`, `${id}-p${n}`, `${id}-p${n}-d`]) json.invata.feminin[`${name}.mp3`] ||= "0000000000";
   await route.fulfill({ json });
 });
 
@@ -2396,7 +2404,7 @@ test("ascultă: sunetul vine după replică, se aude din nou oricând și după 
   await p.waitForFunction(() => window.spoken.length >= 2);
   assert.deepEqual((await clips(p)).slice(-2), ["sunete-casa-p1", "sunet-usa"]);
   assert.equal((await p.textContent(".difuzor")).trim(), "🔊", "difuzorul nu arată răspunsul");
-  assert.doesNotMatch(await p.textContent("#ask"), /ușă|bătaie/, "nici balonul");
+  assert.doesNotMatch(await p.textContent("#ask"), /ușă|bătaia/, "nici balonul");
   for (const press of [() => p.click(".difuzor"), async () => { await p.focus(".difuzor"); await p.keyboard.press("Enter"); }]) {
     await p.evaluate(() => { window.spoken.length = 0; });
     await press();
@@ -2412,14 +2420,15 @@ test("ascultă: sunetul vine după replică, se aude din nou oricând și după 
   await p.waitForFunction(() => window.spoken.length === 3);
   assert.deepEqual((await clips(p)).slice(1), ["sunete-casa-p1", "sunet-usa"]);
   const before = await barOf(p);
-  await p.focus('.choice:has-text("bătaie")');
+  await p.focus('.choice:has-text("bătaia")');
   await p.keyboard.press("Space");
+  assert.equal(await p.textContent("#ask"), "Da, cineva bate la ușă!", "după răspuns, Lio spune ce a fost");
   await stepAfter(p, before);
   // explicația: întâi Lio, apoi sunetul, cu butonul lui
   await openScreen(p, "sunete-casa", -7);
   await p.waitForFunction(() => window.spoken.some((s) => s.includes("/sunete/")));
   await p.evaluate(() => { window.spoken.length = 0; });
-  await p.click(".e-sunet");
+  await p.click(".sunet-iar");
   assert.match((await clips(p))[0], /^sunet-/);
   assert.deepEqual(p.problems, []);
   await p.context().close();
@@ -2430,7 +2439,7 @@ test("ascultă: cu sunetul oprit, difuzorul arată lucrul (și pe loc, când se 
   await openScreen(p, "sunete-casa", 1);
   await p.click(".sound-btn");
   assert.equal((await p.textContent(".difuzor")).trim(), "🚪");
-  assert.match(await p.getAttribute(".difuzor", "aria-label"), /bătaie în ușă/);
+  assert.match(await p.getAttribute(".difuzor", "aria-label"), /bătaia în ușă/);
   await p.click(".sound-btn");
   assert.equal((await p.textContent(".difuzor")).trim(), "🔊");
   await p.click(".sound-btn");
@@ -2447,6 +2456,84 @@ test("ascultă: cu sunetul oprit, difuzorul arată lucrul (și pe loc, când se 
   await openAt(p, "en-sunete", 14, "invata");
   assert.equal(await p.textContent(".difuzor"), "🍟", "la un cuvânt englezesc, imaginea lui");
   assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("ascultă: dacă sunetul nu vine de pe internet, difuzorul arată lucrul, ca la sunet oprit; când vine, e iar difuzor", async () => {
+  const p = await page(SCREENS.telefon, false);
+  let offline = true;
+  await p.route(/sunet-usa\.mp3/, (route) => offline ? route.abort() : route.continue());
+  await openScreen(p, "sunete-casa", 1);
+  await p.click(".difuzor"); // fără să aștepte replica
+  await p.waitForFunction(() => document.querySelector(".difuzor").textContent.trim() === "🚪");
+  assert.match(await p.getAttribute(".difuzor", "aria-label"), /bătaia în ușă/);
+  assert.equal(await p.locator("#area .choice:disabled").count(), 0);
+  offline = false;
+  await p.click(".difuzor");
+  await p.waitForFunction(() => document.querySelector(".difuzor").textContent.trim() === "🔊");
+  await p.waitForSelector(".difuzor.e-suna");
+  await p.context().close();
+});
+
+test("ascultă: la explicație, butonul sunetului dispare cu sunetul oprit și se întoarce cu el", async () => {
+  const p = await page(SCREENS["telefon mic"]);
+  await openScreen(p, "sunete-casa", -7);
+  assert.ok(await p.isVisible(".sunet-iar"));
+  await p.click(".sound-btn");
+  assert.ok(!await p.isVisible(".sunet-iar"));
+  await p.click(".sound-btn");
+  assert.ok(await p.isVisible(".sunet-iar"));
+  await p.context().close();
+});
+
+test("engleză: la „Sh, ch, th” Lio spune ce au în comun cuvintele, iar la sortare spune fiecare cuvânt", async () => {
+  const p = await page(SCREENS.telefon);
+  const lesson = CONTENT.lectii.find((l) => l.id === "en-sunete");
+  await openScreen(p, "en-sunete", -11);
+  const word = (await p.textContent(".word")).trim();
+  const entry = lesson.words.find((w) => w.en === word);
+  assert.equal(await p.textContent(".word .grup"), entry.grup);
+  await p.waitForFunction((nota) => document.querySelector("#ask").textContent === nota, entry.nota);
+  await openScreen(p, "en-sunete", 5);
+  assert.equal(await p.textContent("#ask"), lesson.sort.scris);
+  for (let i = 0; i < 5; i++) {
+    const item = (await p.textContent(".piece-big .opt-text")).trim();
+    await p.waitForFunction((clip) => window.spoken.at(-1)?.includes(clip), `/en-${item}.mp3`);
+    const side = lesson.sort.groups.findIndex((g) => g.items.some((x) => x.endsWith(` ${item}`)));
+    await p.locator(".bin").nth(side).click();
+    if (i < 4) await p.waitForFunction((old) => { const now = document.querySelector(".piece-big:not(.is-gone) .opt-text"); return now && now.textContent.trim() !== old; }, item);
+  }
+  await p.waitForSelector(".final-actions");
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("ordonare: locurile nu se mută și nu își schimbă mărimea cât se umplu, nici cu cele mai lungi cuvinte", async () => {
+  for (const size of [[320, 568], [360, 640], [568, 320], [768, 1024], [1280, 800]]) {
+    const p = await page(size);
+    for (const id of ["en-zile", "en-luni", "en-numere-20", "spal-dinti", "en-clasa", "copacul"]) {
+      const lesson = CONTENT.lectii.find((l) => l.id === id);
+      await openScreen(p, id, (lesson.practica || []).length + 1);
+      await settled(p);
+      const boxes = () => p.$$eval(".order-slot", (all) => all.map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round); }));
+      const before = await boxes();
+      assert.deepEqual(await layoutProblems(p), [], `${id} ${size}`);
+      for (const item of lesson.order.items.slice(0, -1)) {
+        await p.evaluate((x) => [...document.querySelectorAll(".order-item")].find((b) => b.dataset.item === x).click(), item);
+        assert.deepEqual(await boxes(), before, `${id} ${size}, după ${item}`);
+      }
+      await settled(p);
+      assert.deepEqual(await layoutProblems(p), [], `${id} ${size}, plin`);
+    }
+    await p.context().close();
+  }
+});
+
+test("lauda: cuvântul englezesc și lauda au punct între ele", async () => {
+  const p = await page(SCREENS.telefon);
+  await openScreen(p, "en-sunete", 1);
+  await p.locator(".choice", { hasText: /^ship$/ }).click();
+  assert.match(await p.textContent("#ask"), /^ship\. \p{Lu}.*!$/u);
   await p.context().close();
 });
 
@@ -2518,7 +2605,7 @@ test("sunete: fiecare fișier se aude, nu e distorsionat și diferă clar de cel
     const told = `${name}: ${JSON.stringify(s)}`;
     assert.ok(s.seconds > 1.5 && s.seconds < 5.5, told);
     assert.ok(s.start > 0.4 && s.start < 0.75, `joaca.js sare peste primele 0,4 secunde; ${told}`);
-    assert.ok(s.top > 0.08 && s.phone > 0.012, `prea încet; ${told}`);
+    assert.ok(s.top > 0.1 && s.phone > 0.03, `prea încet; ${told}`);
     assert.ok(s.peak < 0.985 && !s.clipped && s.dc < 0.005, `distorsionat; ${told}`);
   }
   const names = Object.keys(heard);
@@ -2549,7 +2636,7 @@ test("engleză: variantele care sunt doar imagini au nume pentru cititoarele de 
 test("mecanici: ecranul de acum rămâne după reîncărcare, iar accesibilitatea e bună (axe)", async () => {
   const p = await page(SCREENS.telefon);
   for (const [id, n] of [["litere-1", 2], ["ceas-fix", 1], ["ceas-fix", 3], ["en-ora", 1],
-    ["tare-incet", 2], ["astept-randul", 1], ["furios-respir", 1], ["respir-leu", 1], ["zece-degete", 1], ["bani-1", 3], ["bani-rest", 4], ["impart", 2], ["en-sunete", 2], ["en-zile", 1], ["citesc-doua", 3],
+    ["tare-incet", 2], ["astept-randul", 1], ["furios-respir", 1], ["respir-leu", 1], ["zece-degete", 1], ["bani-1", 3], ["bani-rest", 4], ["impart", 2], ["en-sunete", 2], ["en-sunete", 4], ["citesc-doua", 3],
     ["spal-dinti", 2], ["semne-rutiere", 1], ["greu-usor", 1], ["doi-cate-doi", 1], ["tabla-2", 2], ["semne", 1]]) {
     await openScreen(p, id, n);
     const before = [await barOf(p), await p.textContent("#ask")];

@@ -190,11 +190,11 @@
     {"pic": "⏰", "sunet": "ceas", "teach": "Tic-tac, tic-tac! Ceasul merge și noaptea, când dormim.", "ask": "Șoricelul stă și ascultă. Ce aude el?", "options": ["⏰ ceasul", "🔔 soneria", "🌧️ ploaia"]}
    ],
    "practica": [
-    {"mec": "asculta", "sunet": "usa", "variante": ["🚪 bătaie în ușă", "🐦 pasărea", "🌧️ ploaia"], "say": "Acum vine un sunet nou! Ce se aude?"},
-    {"mec": "asculta", "sunet": "pasare", "variante": ["🐦 pasărea", "🚂 trenul", "🥁 toba"], "say": "Liniște, ca doi șoricei! Ce auzi acum?"},
-    {"mec": "asculta", "sunet": "tren", "variante": ["🚂 trenul", "🚪 bătaie în ușă", "🐦 pasărea"], "say": "Se aude ceva de departe. Ce crezi că este?"},
-    {"mec": "asculta", "sunet": "toba", "variante": ["🥁 toba", "🔔 soneria", "🚂 trenul"], "say": "Asta îi place lui Lio! Ce se aude?"},
-    {"mec": "asculta", "sunet": "sirena", "variante": ["🚒 sirena", "🥁 toba", "🔔 soneria"], "say": "Ultimul sunet e tare. Ce este?"}
+    {"mec": "asculta", "sunet": "usa", "variante": ["🚪 bătaia în ușă", "🐦 pasărea", "🌧️ ploaia"], "say": "Acum vine un sunet nou! Ce se aude?", "gata": "Da, cineva bate la ușă!"},
+    {"mec": "asculta", "sunet": "pasare", "variante": ["🐦 pasărea", "🚂 trenul", "🥁 toba"], "say": "Liniște, ca doi șoricei! Ce auzi acum?", "gata": "Da, e pasărea! Ce frumos cântă!"},
+    {"mec": "asculta", "sunet": "tren", "variante": ["🚂 trenul", "🚪 bătaia în ușă", "🐦 pasărea"], "say": "Se aude ceva de departe. Ce crezi că este?", "gata": "Da, e trenul!"},
+    {"mec": "asculta", "sunet": "toba", "variante": ["🥁 toba", "🔔 soneria", "🚂 trenul"], "say": "Asta îi place lui Lio! Ce se aude?", "gata": "Da, e toba!"},
+    {"mec": "asculta", "sunet": "sirena", "variante": ["🚒 sirena", "🥁 toba", "🔔 soneria"], "say": "Ultimul sunet e tare. Ce este?", "gata": "Da, e mașina de pompieri!"}
    ]
   },
   {

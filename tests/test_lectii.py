@@ -301,10 +301,10 @@ class Practice(unittest.TestCase):
     def test_mistakes_are_found_in_real_sounds(self):
         import sunete
         import verifica_lectii
-        rain = {"mec": "asculta", "sunet": "ploaie", "variante": ["🌧️ ploaia", "🥁 toba"]}
+        rain = {"mec": "asculta", "sunet": "ploaie", "variante": ["🌧️ ploaia", "🥁 toba"], "gata": "Da, e ploaia!"}
         word = {"mec": "asculta", "en": "ship", "variante": ["ship", "chip"]}
         for good, bad in ((rain, [{"sunet": "vulcan"}, {"variante": ["🥁 toba", "🌧️ ploaia"]}, {"variante": ["🌧️ ploaia"]}, {"variante": ["🌧️ ploaia", "toba"]},
-                                  {"variante": ["🌧️ ploaia", "🚂 trenul"]}, {"en": "rain"}]),
+                                  {"variante": ["🌧️ ploaia", "🚂 trenul"]}, {"en": "rain"}, {"gata": None}, {"gata": "Da"}]),
                           (word, [{"variante": ["chip", "ship"]}, {"variante": ["ship", "ship"]}, {"en": None}])):
             self.assertEqual(list(verifica_lectii.check_listening(good)), [], good)
             for change in bad:
@@ -318,12 +318,28 @@ class Practice(unittest.TestCase):
             self.assertEqual(known[f"{name}.mp3"], hashlib.sha1(data).hexdigest(), "rulează python3 scripts/sunete.py")
             self.assertEqual(view[f"{name}.mp3"], known[f"{name}.mp3"][:10], "rulează python3 scripts/lectii.py")
 
+    def test_real_sounds_are_equally_loud(self):
+        import sunete
+        for name in sunete.SOUNDS:
+            sound = sunete.render(name)
+            self.assertAlmostEqual(sunete.loudness(sound), sunete.LOUD, delta=1.2, msg=name)
+            self.assertLessEqual(max(map(abs, sound)), sunete.PEAK, name)
+
+    def test_words_sorted_by_sound_were_taught_and_have_a_voice(self):
+        import verifica_lectii
+        lesson = LESSONS["en-sunete"]
+        view = lectii.read(lectii.VIEWS_DIR / "engleza-7-8.json")["engleza"][lectii.VOICE]
+        for word in lectii.sorted_words(lesson):
+            self.assertIn(f"en-{word}.mp3", view)
+        groups = [{**lesson["sort"]["groups"][0], "items": ["🐟 fish", "🐚 shell"]}, lesson["sort"]["groups"][1]]
+        self.assertTrue(verifica_lectii.check({**lesson, "sort": {**lesson["sort"], "groups": groups}}, verifica_lectii.icon_codes()))
+
     def test_an_english_sentence_is_written_with_a_capital(self):
         import verifica_lectii
         lesson = LESSONS["en-prezint"]
         icons = verifica_lectii.icon_codes()
         self.assertEqual(verifica_lectii.check(lesson, icons), [])
-        for wrong in ({"scris": "how are you?"}, {"scris": "Who are you?"}):
+        for wrong in ({"scris": "how are you?"}, {"scris": "Who are you?"}, {"nota": "fără punct"}, {"grup": "sh"}):
             self.assertTrue(verifica_lectii.check({**lesson, "words": [{**lesson["words"][0], **wrong}, *lesson["words"][1:]]}, icons), wrong)
 
     def test_the_drawn_notes_are_the_ones_checked(self):

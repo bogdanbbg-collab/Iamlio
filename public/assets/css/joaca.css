@@ -420,6 +420,7 @@ body.is-playing { overflow: hidden; }
 .flag { display: inline-block; width: 1.5em; height: 1em; border-radius: .08em; box-shadow: 0 0 0 2px rgba(43, 45, 66, .28); font-size: clamp(3.4rem, 14vh, 7rem); }
 .joaca .go { min-height: clamp(60px, 9vh, 84px); padding: 0 1.5em; font-size: clamp(1.35rem, 2.8vh, 1.9rem); color: #fff; }
 .word { padding: 0 30px; border: 0; border-radius: 22px; background: #fff; font-size: clamp(2.2rem, min(11vw, 11vh), 4.4rem); font-weight: 800; line-height: 1.6; cursor: pointer; box-shadow: 0 5px 0 rgba(43, 45, 66, .14); }
+.word .grup { color: #B4420A; text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .12em; }
 .word { max-width: 100%; padding-block: .17em; line-height: 1.26; text-wrap: balance; } /* o expresie lungă trece pe rândul următor */
 .word::after { content: ""; display: inline-block; width: .62em; height: .62em; margin-left: .2em; border-radius: 50%; vertical-align: -.06em; background: #C9560F url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23fff' d='M4 9.5v5h3.5l5 4v-13l-5 4z'/%3E%3Cpath d='M15.5 9a4 4 0 0 1 0 6M18.3 6.5a7.5 7.5 0 0 1 0 11'/%3E%3C/svg%3E") center / 66% no-repeat; }
 
@@ -474,6 +475,11 @@ body.is-playing { overflow: hidden; }
 .order-item:has(.opt-text:only-child) { min-height: clamp(48px, 9.6vh, 96px); } /* propoziții, una sub alta */
 .order-slot { border: 3px dashed #8B86A6; background: rgba(255, 255, 255, .5); font-size: 1.3rem; font-weight: 700; }
 .order-slot.is-full { border: 3px solid var(--teal); background: #fff; }
+.order-slot > *, .order-loc > * { grid-area: 1 / 1; } /* ce vine în loc stă peste măsura lui, nevăzută */
+.order-loc { display: grid; place-items: center; visibility: hidden; }
+.order-done.e-cuvinte { --w: min(92vw, 640px); display: grid; grid-template-columns: repeat(3, auto); gap: 8px; }
+.e-cuvinte .order-slot { min-width: 0; min-height: clamp(38px, 8vh, 84px); padding: 4px; }
+.order-done.e-cuvinte .opt-text:only-child { font-size: min(1.9rem, 4.6vh + .2rem, (var(--w) - 58px) / 3 / var(--lung) / .6); }
 .order-item { border: 0; background: #fff; cursor: pointer; box-shadow: 0 5px 0 rgba(43, 45, 66, .14); }
 .order-item .opt-icon, .order-slot .opt-icon { font-size: clamp(1.7rem, min(10vw, 6.4vh), 4rem); }
 .order-item .is-many, .order-slot .is-many { font-size: clamp(1.15rem, min(7vw, 4.6vh), 2.6rem); }
@@ -597,8 +603,9 @@ body.is-playing { overflow: hidden; }
   .zeci ~ .choices .choice { width: 21vh; min-width: 60px; }
   .lesson-picture { font-size: clamp(1rem, min(66vw / var(--em, 2), 20vh), 5rem); }
   .lesson-picture.is-teaching { font-size: clamp(1rem, min(66vw / var(--em, 2), 30vh), 8rem); }
-  .lesson-picture.is-teaching:has(+ .word) { font-size: clamp(1rem, min(66vw / var(--em, 2), 21vh), 6rem); }
+  .lesson-picture.is-teaching:has(+ .word, + .sunet-iar:not([hidden])) { font-size: clamp(1rem, min(66vw / var(--em, 2), 21vh), 6rem); }
   .word { font-size: min(11vh, 5vw, 3rem); }
+  .order-done.e-cuvinte { --w: min(64vw, 560px); gap: 6px; }
   .joaca .go { min-height: 54px; }
   .order-item .opt-icon:not(.is-many), .order-slot .opt-icon:not(.is-many) { font-size: 13vh; }
   .lesson-picture.is-groups { font-size: clamp(1rem, min(66vw / var(--em, 8), 17vh), 5rem); }
@@ -616,6 +623,9 @@ body.is-playing { overflow: hidden; }
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 640px) {
   .ask { font-size: .94rem; line-height: 1.2; }
   .joaca .final-btn { padding: 0 14px; font-size: 1.1rem; }
+}
+@media (orientation: landscape) and (max-height: 340px) {
+  .order-slot .opt-icon + .opt-text { display: none; } /* în loc rămâne imaginea; numele s-a citit pe bucata atinsă */
 }
 /* ecran foarte scund: se poate derula, nu se taie nimic */
 @media (max-height: 300px) {
