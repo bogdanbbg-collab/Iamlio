@@ -266,8 +266,8 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
 .bancnota { display: block; width: 100%; height: auto; }
 .bancnota rect { stroke-width: 3.5; }
 .bancnota text { fill: var(--ink); font-family: var(--font); font-weight: 800; }
-.bancnota-cat { font-size: 36px; }
-.bancnota-lei { font-size: 17px; text-anchor: end; }
+.bancnota-cat { font-size: 35px; }
+.bancnota-lei { font-size: 23px; text-anchor: end; }
 .bani-poza { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: .1em; }
 .lesson-picture .bani-poza { flex-wrap: nowrap; }
 .lesson-picture .bancnota { width: 1.6em; }

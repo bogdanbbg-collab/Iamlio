@@ -1625,13 +1625,13 @@ window.Mecanici = (function () {
     var box = svg("rect", { x: 2, y: 2, width: 92, height: 56, rx: 11 }, node);
     box.style.fill = NOTES[value][0];
     box.style.stroke = NOTES[value][1];
-    var paw = svg("g", { transform: "translate(66 7) scale(.95)" }, node);
+    var paw = svg("g", { transform: "translate(69 6) scale(.86)" }, node);
     paw.style.fill = NOTES[value][1];
     [[12, 16.4, 6.2, 5.2], [4.2, 11.2, 2.4, 3.1], [9, 5.8, 2.5, 3.4], [15, 5.8, 2.5, 3.4], [19.8, 11.2, 2.4, 3.1]].forEach(function (e) {
       svg("ellipse", { cx: e[0], cy: e[1], rx: e[2], ry: e[3] }, paw);
     });
-    svg("text", { x: 9, y: 42, "class": "bancnota-cat" }, node).textContent = value;
-    svg("text", { x: 87, y: 50, "class": "bancnota-lei" }, node).textContent = value === 1 ? " leu" : " lei";
+    svg("text", { x: 8, y: 35, "class": "bancnota-cat" }, node).textContent = value;
+    svg("text", { x: 88, y: 53, "class": "bancnota-lei" }, node).textContent = value === 1 ? " leu" : " lei";
     return node;
   }
 
