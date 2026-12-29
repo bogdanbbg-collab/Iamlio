@@ -272,6 +272,13 @@
       0.07
     ]
   ],
+  "bani-1-1-q.mp3": [
+    "c88c8c95e1",
+    [
+      0.09,
+      0.06
+    ]
+  ],
   "romania-2-q.mp3": [
     "debd9b1d7d",
     [
@@ -585,6 +592,20 @@
     [
       0.24,
       0.04
+    ]
+  ],
+  "stanga-dreapta-harta-4-q.mp3": [
+    "38c5395eb7",
+    [
+      0.05,
+      0.16
+    ]
+  ],
+  "stanga-dreapta-harta-5-q.mp3": [
+    "1bad430574",
+    [
+      0.19,
+      0.08
     ]
   ],
   "semne-harta-1-q.mp3": [
@@ -1217,6 +1238,48 @@
       0.04
     ]
   ],
+  "respir-leu-1-q.mp3": [
+    "a55d29e0f9",
+    [
+      0.05,
+      0.05
+    ]
+  ],
+  "respir-leu-2-q.mp3": [
+    "6a2e41022a",
+    [
+      0.05,
+      0.12
+    ]
+  ],
+  "respir-leu-3-q.mp3": [
+    "c49ecabb3d",
+    [
+      0.05,
+      0.07
+    ]
+  ],
+  "respir-leu-4-q.mp3": [
+    "2db6193e53",
+    [
+      0.3,
+      0.03
+    ]
+  ],
+  "respir-leu-5-q.mp3": [
+    "ed150d2bd1",
+    [
+      0.09,
+      0.14
+    ]
+  ],
+  "respir-leu-6-q.mp3": [
+    "b6b8233b4c",
+    [
+      0.05,
+      0.17
+    ]
+  ],
   "spun-ce-simt-1-q.mp3": [
     "22055a99c3",
     [
@@ -1292,6 +1355,48 @@
     [
       0.05,
       0.04
+    ]
+  ],
+  "stanga-dreapta-1-q.mp3": [
+    "0bd00afb44",
+    [
+      0.3,
+      0.28
+    ]
+  ],
+  "stanga-dreapta-2-q.mp3": [
+    "d44ef6f655",
+    [
+      0.3,
+      0.07
+    ]
+  ],
+  "stanga-dreapta-3-q.mp3": [
+    "d4267c2a18",
+    [
+      0.19,
+      0.27
+    ]
+  ],
+  "stanga-dreapta-4-q.mp3": [
+    "676ac8c618",
+    [
+      0.1,
+      0.05
+    ]
+  ],
+  "stanga-dreapta-5-q.mp3": [
+    "aa2710782c",
+    [
+      0.07,
+      0.04
+    ]
+  ],
+  "stanga-dreapta-6-q.mp3": [
+    "60fb74c078",
+    [
+      0.12,
+      0.09
     ]
   ],
   "maini-20-1-q.mp3": [
