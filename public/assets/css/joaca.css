@@ -652,6 +652,8 @@ body.is-playing { overflow: hidden; }
   .choices.cu-4 .choice { width: min(38vh, (100vw - 230px) / 4); }
   .lesson-picture.is-teaching { font-size: clamp(1rem, min((100vw - 236px) / var(--em, 2), 30vh), 8rem); }
   .game:not(.tehnici, :has(.dif-joc)) > .game-ask .game-lio { min-height: 49px; } /* 44 px lățime */
+  .game:not(.tehnici, :has(.dif-joc)) > .game-ask { gap: 8px; }
+  .ask.ask-long { padding: 6px 8px; }
   .cu-umbra .lesson-picture { font-size: 80px; }
   .area.cu-umbra .lesson-picture + .cu-3 { gap: 8px; }
   .area.cu-umbra .lesson-picture + .cu-3 .choice { width: 72px; min-width: 0; }
