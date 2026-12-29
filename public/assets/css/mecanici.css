@@ -80,6 +80,11 @@
   .ceas-butoane { display: grid; grid-template-columns: auto auto; }
   .ceas-butoane .ceas-gata { grid-area: 2 / 1 / 3 / 3; }
 }
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 640px) {
+  .ceas-joc { gap: 10px; }
+  .ceas-cadran { height: min(100%, 36vw); }
+  .joaca .ceas-gata { padding: 0 .8em; font-size: 1.2rem; }
+}
 
 /* ---------- SCENĂ ---------- */
 .mec-scena { flex: 1; align-self: stretch; min-height: 0; display: grid; place-items: center; margin-top: 16px; }
@@ -528,3 +533,19 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
 .cantar-lucru { position: absolute; left: 0; right: 0; bottom: 14%; font-size: calc(var(--lat) * .25); line-height: 1; text-align: center; }
 .cantar-lucru.e-mic { font-size: calc(var(--lat) * .15); }
 .cantar-lucru .ico { display: block; width: 1em; height: 1em; margin: 0 auto; }
+/* telefon mic, culcat (568 × 320): pătratele și degetele rămân de cel puțin 44 px */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 640px) {
+  .mec-labirint:not(.cu-comenzi) { display: grid; grid-template: minmax(34px, 1fr) auto minmax(0, 1fr) / minmax(0, 1fr) auto; gap: 6px; padding: 4px 4px 4px 0; }
+  .mec-labirint:not(.cu-comenzi) .lab-loc { grid-area: 1 / 1 / 4 / 2; place-self: stretch; }
+  .mec-labirint:not(.cu-comenzi) .lab-comenzi { grid-area: 2 / 2 / 3 / 3; }
+  .mec-labirint:not(.cu-comenzi) .lab-cuvant { grid-area: 1 / 2; align-self: end; flex-direction: row; }
+  .mec-labirint:not(.cu-comenzi) .lab-butoane { gap: 4px; }
+  .mec-labirint:not(.cu-comenzi) .lab-buton { width: 44px; height: 50px; border-radius: 16px; }
+  /* degetele: balonul stă sus, pe toată lățimea, cu „Gata!” lângă el, iar mâinile au tot rândul de jos */
+  .game:has(.degete-atinse) { grid-template: auto auto minmax(0, 1fr) / 1fr; position: relative; }
+  .game:has(.degete-atinse) > .game-ask { flex-direction: row; height: 84px; padding: 4px 150px 4px 0; }
+  .game:has(.degete-atinse) > .game-ask .game-lio { flex: 0 0 62px; }
+  .game:has(.degete-atinse) .ask { max-width: 290px; }
+  .game:has(.degete-atinse) .ask::before { left: -11px; top: 50%; margin: -10px 0 0; border: 10px solid transparent; border-right: 12px solid #fff; border-left: 0; }
+  .degete-joc:has(.degete-atinse) .mec-jos { position: absolute; top: 78px; right: 14px; width: 136px; height: 88px; flex-direction: column; flex-wrap: nowrap; }
+}

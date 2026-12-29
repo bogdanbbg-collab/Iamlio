@@ -630,6 +630,29 @@ body.is-playing { overflow: hidden; }
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 640px) {
   .ask { font-size: .94rem; line-height: 1.2; }
   .joaca .final-btn { padding: 0 14px; font-size: 1.1rem; }
+  /* jocul are 100vw - 190px: rândurile de patru, literele, cărțile și piesele se strâng ca să încapă */
+  .choices.cu-4 .choice { width: min(38vh, (100vw - 230px) / 4); }
+  .cu-umbra .lesson-picture { font-size: 80px; }
+  .area.cu-umbra .lesson-picture + .cu-3 { gap: 8px; }
+  .area.cu-umbra .lesson-picture + .cu-3 .choice { width: 72px; min-width: 0; }
+  .cutii-podea { --buc: min(23vh, 9.4vw); gap: 4px 8px; padding: 4px 8px; }
+  .cutii-rand { --lat: min(16.5vw, 46vh); gap: 8px; }
+  .cutii-rand.cu-3 { --lat: 72px; }
+  .letters { gap: 3px; }
+  .letter { width: max(44px, min(15vh, (100vw - 194px) / var(--n, 6) - 4px)); }
+  .letters:has(.letter:nth-child(9)) { flex-wrap: wrap; gap: 6px 8px; } /* nouă litere: două rânduri, cu imaginea mai mică */
+  .area:has(.letter:nth-child(9)) .lesson-picture { padding: 4px 12px; font-size: 52px; }
+  .cards { gap: 8px; }
+  .cards-6 .card { width: min(28vh, (100vw - 234px) / 6); min-width: 0; }
+  .puzzle { gap: 12px; }
+  .puzzle.are-3 { --bucata: 56px; }
+  /* modelul stă deasupra tablei, iar bucățile au toată înălțimea */
+  .puzzle.cu-model.are-3 { --bucata: 67px; grid-template: auto auto / auto auto; gap: 8px 12px; }
+  .cu-model.are-3 .puzzle-model { grid-area: 1 / 1; }
+  .cu-model.are-3 .puzzle-tabla { grid-area: 2 / 1; }
+  .cu-model.are-3 .puzzle-piese { grid-area: 1 / 2 / 3 / 3; max-width: calc(2 * var(--bucata) + 8px); gap: 4px 6px; }
+  .cu-model.are-3 .puzzle-piesa { box-shadow: 0 0 0 2px #fff; }
+  .cu-model.are-3 .puzzle-piesa.is-selected { box-shadow: 0 0 0 4px var(--gold); }
 }
 /* ecran foarte scund: se poate derula, nu se taie nimic */
 @media (max-height: 300px) {
