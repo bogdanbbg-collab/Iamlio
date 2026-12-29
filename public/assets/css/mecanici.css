@@ -122,6 +122,8 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
   .lab-comenzi { padding: 0 6px 0 0; }
   .cu-comenzi .lab-butoane { display: grid; grid-template-columns: repeat(3, auto); gap: 8px; }
   .cu-comenzi .lab-sir { flex-wrap: wrap; width: 172px; }
+}
+
 /* ---------- comune: RITM, SUFLĂ, DEGETE, PIAȚA, TAIE ---------- */
 .ritm-joc, .sufla-joc, .degete-joc, .piata-joc, .taie-joc { flex: 1; align-self: stretch; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 10px; padding-top: 14px; }
 .mec-emoji { line-height: 1.1; }
