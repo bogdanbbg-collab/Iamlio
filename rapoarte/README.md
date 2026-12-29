@@ -2,7 +2,7 @@
 
 Generate automat la fiecare publicare. Un AI care a adăugat sau a modificat o poveste citește raportul ei și corectează tot ce scrie la „De corectat”, până când raportul spune „publicată”.
 
-Ultima verificare: 2026-12-29 06:11 UTC
+Ultima verificare: 2026-12-29 09:15 UTC
 
 | Poveste | Stare | De corectat | Reparate automat |
 | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Ultima verificare: 2026-12-29 06:11 UTC
 | [Lio și omul de zăpadă](lio-si-omul-de-zapada.md) | ✅ publicată | 0 | 0 |
 | [Lio și pensula toamnei](lio-si-pensula-toamnei.md) | ✅ publicată | 0 | 0 |
 | [Lio și periuța curajoasă](lio-si-periuta-curajoasa.md) | ✅ publicată | 0 | 0 |
-| [Lio și podul care mânca silabe](lio-si-podul-care-manca-silabe.md) | ✅ publicată | 0 | 1 |
+| [Lio și podul care mânca silabe](lio-si-podul-care-manca-silabe.md) | ✅ publicată | 0 | 0 |
 | [Lio și steluța căzătoare](lio-si-steluta-cazatoare.md) | ✅ publicată | 0 | 0 |
 | [Lio și Tobi la semafor](lio-si-tobi-la-semafor.md) | ✅ publicată | 0 | 0 |
 | [Lio și trenulețul cuvintelor](lio-si-trenuletul-cuvintelor.md) | ✅ publicată | 0 | 0 |

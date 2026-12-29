@@ -1,14 +1,8 @@
 # Lio și podul care mânca silabe
 
-**Stare: ✅ PUBLICATĂ** · verificată la 2026-12-29 06:11 UTC
+**Stare: ✅ PUBLICATĂ** · verificată la 2026-12-29 09:15 UTC
 
 Poveste: `public/stories/lio-si-podul-care-manca-silabe/story.json`
-
-## Reparat automat
-
-Aceste lucruri au fost corectate automat în `story.json` (preia versiunea din repository înainte de a modifica din nou povestea):
-
-- prompturile de imagine au primit stilul oficial și descrierile complete ale personajelor
 
 ## Avertismente (merită verificate, dar nu blochează publicarea)
 

@@ -2,38 +2,26 @@
   "replici": {
     "41fa9b339f968d301a608e31f0ce006907b5fcf2": {
       "fisier": "acasa/feminin/bravo-03.mp3",
-      "incercari": 2,
-      "zi": "2026-12-28",
-      "motiv": "se aude „Ura! Exact așa a fost.”"
+      "incercari": 3,
+      "zi": "2026-12-29",
+      "motiv": "se aude „Ura! Exact așa a fost. Bate”"
     },
     "f1571241bfd2cc3035a8d1b0f5fc9ea8127a0ac9": {
       "fisier": "jocuri/feminin/bravo-1.mp3",
-      "incercari": 2,
-      "zi": "2026-12-28",
-      "motiv": "se aude „Bate palma.”"
-    },
-    "05f3f759cf37194743723b6f50de72159ab2e50f": {
-      "fisier": "jocuri/feminin/bravo-2.mp3",
-      "incercari": 2,
-      "zi": "2026-12-28",
-      "motiv": "se aude „Bravo.”"
-    },
-    "fa5e3b99daeb04a3c299b90561020085a1a6e3ca": {
-      "fisier": "jocuri/feminin/bravo-3.mp3",
-      "incercari": 2,
-      "zi": "2026-12-28",
-      "motiv": "se aude „Da, corect.”"
+      "incercari": 3,
+      "zi": "2026-12-29",
+      "motiv": "se aude „palma. Bravo.”"
     },
     "ad6bb052b411e75f1ff09c32dd73f1415e94a85b": {
       "fisier": "jocuri/feminin/bravo-4.mp3",
-      "incercari": 2,
-      "zi": "2026-12-28",
-      "motiv": "se aude „Super. Exact”"
+      "incercari": 3,
+      "zi": "2026-12-29",
+      "motiv": "se aude „Exact”"
     },
     "afaa832e7455f27e753545edbaf4afeef2bc9315": {
       "fisier": "jocuri/feminin/bravo-5.mp3",
-      "incercari": 2,
-      "zi": "2026-12-28",
+      "incercari": 3,
+      "zi": "2026-12-29",
       "motiv": "se aude „așa. Foarte bine.”"
     },
     "053526ee5f7ada2576c1011986f84429f7dbb04c": {
@@ -66,44 +54,38 @@
       "zi": "2026-12-26",
       "motiv": "se aude „oac. Da, albina face bzzz.”"
     },
-    "a6096389c57f5af8fa8428689857944a657d6ae2": {
-      "fisier": "acasa/feminin/incearca-01.mp3",
-      "incercari": 2,
-      "zi": "2026-12-28",
-      "motiv": "se aude „Aproape. Mai încearcă o dată.”"
-    },
     "fc935214897bcb2c3ee3ec2fc572f6b5a4fc7cf0": {
       "fisier": "acasa/feminin/incearca-03.mp3",
-      "incercari": 2,
-      "zi": "2026-12-28",
+      "incercari": 3,
+      "zi": "2026-12-29",
       "motiv": "se aude „Oh, nu chiar. Mai încearcă. Știu că poți.”"
     },
     "5cc727705a4c14727528bfca4bc422354a6553d1": {
       "fisier": "acasa/feminin/replica-01.mp3",
-      "incercari": 1,
-      "zi": "2026-12-26",
-      "motiv": "se aude „Bună! Eu sunt Leo.”"
+      "incercari": 2,
+      "zi": "2026-12-29",
+      "motiv": "se aude „Bună! Eu sunt Leo. Hai să citim o poveste”"
     },
     "0b1a7e91dd1348e0ae18616a8def7fb48ee14cc4": {
       "fisier": "acasa/feminin/replica-02.mp3",
-      "incercari": 1,
-      "zi": "2026-12-26",
-      "motiv": "se aude „Hai să citim o poveste împreună. Mă gâdili. Alege o poveste și ți-o citesc eu.”"
+      "incercari": 2,
+      "zi": "2026-12-29",
+      "motiv": "se aude „împreună. Mă gâdilă. Alege o poveste și ți-o citesc eu.”"
     },
     "2802cb448e0d8ce229fe42991b2f4c6d772b27b9": {
       "fisier": "acasa/feminin/replica-05.mp3",
-      "incercari": 1,
-      "zi": "2026-12-26",
+      "incercari": 2,
+      "zi": "2026-12-29",
       "motiv": "se aude „Nu te speria, așa râd eu. Hai la o poveste.”"
     },
     "a4a33e9e6c6510137c721a10728e0c8fd9b1acbd": {
       "fisier": "jocuri/feminin/cine-albina.mp3",
-      "incercari": 1,
-      "zi": "2026-12-26",
+      "incercari": 2,
+      "zi": "2026-12-29",
       "motiv": "se aude „Cine face bzzz?”"
     }
   },
   "respinse": {
-    "2026-12-28": 2
+    "2026-12-29": 2
   }
 }

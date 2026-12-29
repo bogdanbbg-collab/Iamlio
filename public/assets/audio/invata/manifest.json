@@ -961,7 +961,7 @@
     "saptamana-6-q.mp3": "4e6bc248c367b690e3d4efd9d0772af0dc52852c",
     "saptamana-final.mp3": "b289d295544cad78899d19627404c37a0c965cf6",
     "bani-1-1.mp3": "77d1dcf682244a09d22183658bc844dc789ec2f1",
-    "bani-1-1-q.mp3": "c88c8c95e10131aca3dbda4b200af0f2c9185ec0",
+    "bani-1-1-q.mp3": "b7f2612216de50919a1689923ba096bdf2a30c4b",
     "bani-1-2.mp3": "93c80c6566455eb9eab9241e45f6dc4d8ec4c37a",
     "bani-1-2-q.mp3": "d3dcf557dcac3806bd0fbdc12f38861d534d335e",
     "bani-1-3.mp3": "7d0af0e4018f5b461b6b4df6d2df067349d37111",
@@ -2754,7 +2754,7 @@
     "furios-respir-4.mp3": "201987ac46af3310580c85092cd183e0055d85b0",
     "furios-respir-4-q.mp3": "e0cd9a8378b89727ae2f1f13df9307e7b8a00eb1",
     "furios-respir-p1.mp3": "208458dedb68111160f263ad72282a7fb005f11a",
-    "furios-respir-p2.mp3": "f51489c1fbcf8f62eee067d7a8ed714a9f692b25",
+    "furios-respir-p2.mp3": "35d70ed1b3deee54bb8b69302e2a0de0497090a5",
     "mi-e-frica-1.mp3": "858628b9d10b0f9e1bc140f43a0b1d671362a915",
     "mi-e-frica-1-q.mp3": "73159724b4ab5f078b7ca65f947daebf808c72d3",
     "mi-e-frica-2.mp3": "1a83ddeae6b748e911508615020c1d9656ec9d34",
@@ -2776,14 +2776,14 @@
     "impart-1.mp3": "609c7ef2859dcde3e8cb00d30c826657d460f9c9",
     "impart-1-q.mp3": "c472dd2839d5f09871c0c2a9d831e77e4e118a24",
     "impart-2.mp3": "1b5b57c8190f9a9a86fadc307e8ffcc646bee2ca",
-    "impart-2-q.mp3": "66295b6f04e7f151dc48f42099b2fa762c14fee6",
+    "impart-2-q.mp3": "3beb3d126bf7d7fb79c398d967a5a6b7fb2ef40c",
     "impart-3.mp3": "2c1e7ab15f678a631f1ef2e1406444befea8e8d3",
     "impart-3-q.mp3": "6b85710b5c7f156a7e1be485e220f902c0457783",
     "impart-4.mp3": "2150fe2528dd7e281ca41dd21c43e427123f5ec9",
     "impart-4-q.mp3": "6cdcc91274ec05595e11f3b6cc9cc8eb532f7fcb",
     "impart-p1.mp3": "20e92483acfa9301fa17badfd93ba6be92e90e31",
     "impart-p2.mp3": "d7bb89034443725c6de00ed33f945f90407b7b76",
-    "impart-p3.mp3": "3b0d5fae830e25881b02dab825d048b641d5dba4",
+    "impart-p3.mp3": "493d12b3feddacf28a8df2c28c7358099a8c4eb2",
     "astept-randul-1.mp3": "5ffb5a5144ec9e634550909b155508b54bc9f472",
     "astept-randul-1-q.mp3": "55ad627fcbba6ba890f8eefdfad9e8aa262f208b",
     "astept-randul-2.mp3": "29d177ded0c169d82a1abd2d55ae3c272419a99c",
@@ -2862,7 +2862,7 @@
     "respir-leu-4.mp3": "06a2092b5a915813f35533803beea3f7abf62877",
     "respir-leu-4-q.mp3": "2db6193e53c0b125ef921e82300105fa771f77f2",
     "respir-leu-5.mp3": "f0c6caaea5a12da9924f08e6c7ba780f7bda3464",
-    "respir-leu-5-q.mp3": "ed150d2bd1f06bb85226605aa40a754c849096c5",
+    "respir-leu-5-q.mp3": "899502ef1f037b9849687808896f169aef2eb7df",
     "respir-leu-6.mp3": "1d02aa01b009de9e0719a13c3ddc78734613bbc1",
     "respir-leu-6-q.mp3": "b6b8233b4c6b40c463fbcad306665dfe38c002b5",
     "respir-leu-p1.mp3": "dea3dd18420c669e25bdfb2ab04bc36d539d340c",
@@ -9905,11 +9905,7 @@
       "bani-1-1-q.mp3": [
         [
           0.6,
-          2.98
-        ],
-        [
-          3.28,
-          5.11
+          2.36
         ]
       ],
       "bani-1-2.mp3": [
@@ -21195,7 +21191,7 @@
       "furios-respir-p2.mp3": [
         [
           0.6,
-          4.78
+          3.18
         ]
       ],
       "mi-e-frica-1.mp3": [
@@ -21327,7 +21323,7 @@
       "impart-2-q.mp3": [
         [
           0.6,
-          6.51
+          4.37
         ]
       ],
       "impart-3.mp3": [
@@ -21369,7 +21365,7 @@
       "impart-p3.mp3": [
         [
           0.6,
-          6.09
+          6.07
         ]
       ],
       "astept-randul-1.mp3": [
@@ -21879,11 +21875,11 @@
       "respir-leu-5-q.mp3": [
         [
           0.6,
-          3.47
+          3.86
         ],
         [
-          3.77,
-          8.43
+          4.16,
+          8.7
         ]
       ],
       "respir-leu-6.mp3": [
