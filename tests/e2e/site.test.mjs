@@ -669,6 +669,39 @@ test("evidențiere: replica citită se colorează sincron cu vocea", { skip: !VO
   assert.equal(await p.locator(".seg.is-spoken").count(), 0);
 });
 
+test("telefon culcat foarte mic: coperta încape și după ce vine contorul, iar pe final întrebarea și fețele stau întregi în carte", async () => {
+  for (const [width, height] of [[568, 320], [667, 375]]) {
+    const p = await page({ viewport: { width, height } });
+    let give;
+    const later = new Promise((ok) => { give = ok; }); // contorul vine după ce textul copertei și-a găsit mărimea
+    await p.route("**/api/citiri.php*", async (route) => { await later; await route.fulfill({ json: { citiri: { [STORY.id]: 1234 }, numarat: true } }); });
+    await p.goto(`${BASE}/poveste.html?id=${STORY.id}`);
+    await p.waitForSelector(".cover-hint");
+    await p.evaluate(() => document.fonts.ready);
+    await p.waitForTimeout(300);
+    give();
+    await p.waitForFunction(() => document.querySelector(".cover-reads").textContent);
+    const out = (inside, box) => p.evaluate(([what, frame]) => {
+      const b = document.querySelector(frame).getBoundingClientRect();
+      return [...document.querySelectorAll(what)].map((n) => [n.textContent.trim() || n.getAttribute("aria-label"), n.getBoundingClientRect()])
+        .filter(([, r]) => r.width && (r.left < b.left + 2 || r.right > b.right - 2 || r.top < b.top - 1 || r.bottom > b.bottom - 1)).map(([name]) => name);
+    }, [inside, box]);
+    assert.deepEqual(await out(".cover-text > *, .cover-hint .hint", ".cover-text"), [], `coperta la ${width}x${height}`);
+    for (let i = 1; i < SHEETS; i++) {
+      await p.keyboard.press("ArrowRight");
+      await settle(p, i === SHEETS - 1 ? "Sfârșit" : `Pagina ${i}`);
+    }
+    const end = ".is-current .sheet-end";
+    assert.deepEqual(await out(`${end} > *, ${end} button, ${end} a`, end), [], `finalul la ${width}x${height}`);
+    const touching = await p.evaluate((sheet) => {
+      const all = [...document.querySelectorAll(`${sheet} button, ${sheet} a`)].map((n) => [n.textContent.trim() || n.getAttribute("aria-label"), n.getBoundingClientRect()]).filter(([, r]) => r.width);
+      return all.flatMap(([a, r], i) => all.slice(i + 1).filter(([, o]) => Math.min(r.right, o.right) - Math.max(r.left, o.left) > 0 && Math.min(r.bottom, o.bottom) - Math.max(r.top, o.top) > 0).map(([b]) => `${a} / ${b}`));
+    }, end);
+    assert.deepEqual(touching, [], "butoanele nu se ating");
+    assert.deepEqual(p.errors, []);
+  }
+});
+
 test("aplicație: manifest și pictograme pentru „Adaugă pe ecranul principal”", async () => {
   const manifest = await (await fetch(`${BASE}/manifest.webmanifest`)).json();
   assert.equal(manifest.short_name, "Iamlio");
