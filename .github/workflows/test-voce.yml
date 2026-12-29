@@ -54,7 +54,7 @@ jobs:
       - name: Teste în browser
         run: |
           python scripts/stories.py stage
-          node --test --test-name-pattern="$NUME" tests/e2e/silabe.test.mjs tests/e2e/jocuri.test.mjs
+          node --test --test-concurrency=1 --test-name-pattern="$NUME" tests/e2e/silabe.test.mjs tests/e2e/jocuri.test.mjs
         env:
           BROWSER: ${{ matrix.browser }}
           NUME: ${{ inputs.doar || '.' }}

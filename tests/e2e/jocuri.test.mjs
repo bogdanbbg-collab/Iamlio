@@ -657,7 +657,20 @@ test("lecții: ce a greșit copilul se explică din nou și se mai întreabă o 
 // Deschide direct al n-lea ecran „practica” al unei lecții, ca după o reîncărcare a paginii.
 async function openPractice(p, id, n) {
   await openAt(p, id, 12 + n - 1, "invata");
+  await settled(p);
 }
+
+// Ecranul s-a așezat: fonturile au venit, animația de intrare s-a terminat și panoul nu se mai mută (altfel locurile măsurate nu mai sunt sub deget).
+const settled = (p) => p.evaluate(async () => {
+  await document.fonts.ready;
+  const place = () => { const r = document.querySelector("#area > *").getBoundingClientRect(); return [r.x, r.y, r.width, r.height].join(); };
+  for (let same = 0, last = ""; same < 5;) {
+    await new Promise(requestAnimationFrame);
+    const now = place();
+    same = now === last ? same + 1 : 0;
+    last = now;
+  }
+});
 
 const barOf = (p) => p.getAttribute("#progress", "aria-label");
 
@@ -1284,8 +1297,14 @@ test("ritm: pauza trece singură, numerele se aud, iar la rând copilul nu poate
   assert.deepEqual((await p.evaluate(() => window.spoken)).filter((s) => s.includes("numar-")).map((s) => s.match(/(numar-\d+)/)[1]), [1, 2, 3, 4, 5].map((n) => `numar-${n}`));
   await openPractice(p, "astept-randul", 3); // Pufi bate de cinci ori
   const before = await barOf(p);
-  await p.evaluate(() => { for (let i = 0; i < 9; i++) document.querySelector(".ritm-toba").click(); });
-  assert.equal(await count(p, ".is-done"), 0, "încă nu e rândul copilului");
+  const [was, is] = await p.evaluate(() => { // numărate pe loc: între timp, prietenul bate mai departe
+    const done = () => document.querySelectorAll("#area .is-done").length;
+    const first = done();
+    for (let i = 0; i < 9; i++) document.querySelector(".ritm-toba").click();
+    return [first, done()];
+  });
+  assert.equal(is, was, "încă nu e rândul copilului");
+  assert.ok(was < 5, "prietenul mai are de bătut");
   await p.waitForFunction(() => document.querySelectorAll(".e-asteptat.is-done").length === 5 && !document.querySelector(".e-asteapta"));
   assert.equal(await barOf(p), before, "bătaia copilului se așteaptă oricât");
   await noReproach(p);
