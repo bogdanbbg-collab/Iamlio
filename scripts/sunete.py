@@ -22,8 +22,8 @@ FOLDER = Path(__file__).resolve().parent.parent / "public" / "assets" / "audio" 
 KEY = "feminin"  # același folder ca al vocilor: joaca.js le găsește la fel
 RATE = 44100
 LEAD = 0.45      # joaca.js sare peste primele 0,4 secunde ale oricărui fișier
-LOUD = 0.17      # cât de tare se aud momentele tari (media pătratică), cam cât vocea lui Lio
-LOUDER = {"toba": 1.55, "usa": 1.5, "sonerie": 1.35, "ploaie": 1.1, "tren": 1.25, "sirena": 0.8}  # joasele și sunetele scurte se aud slab la telefon
+LOUD = -18.0     # cât de tare se aude fiecare (LUFS, ITU-R BS.1770): aproape cât vocea lui Lio
+PEAK = 0.85      # niciun vârf mai sus: bătăile scurte se rotunjesc, ca să se poată auzi la fel de tare ca restul
 
 # Sunete pe care un copil le-ar putea încurca: bătăi scurte, respectiv trâmbițe
 ALIKE = [{"usa", "toba", "ceas"}, {"claxon", "sirena", "tren"}, {"ploaie", "tren"}]
@@ -86,17 +86,22 @@ def tone(seconds, pitch, harmonics):
 # ---------- sunetele ----------
 
 def ploaie(rng):
-    out = silence(3.4)
-    hiss = biquad(biquad(noise(3.4, rng), "highpass", 900), "lowpass", 6500)
-    add(out, 0, [x * (0.85 + 0.15 * math.sin(i / RATE * 2.3)) for i, x in enumerate(hiss)], 0.22)
-    for _ in range(260):  # stropi mărunți
-        f = rng.uniform(2200, 6000)
-        add(out, rng.uniform(0, 3.3), struck(0.02, [(f, 1, 0.004)]), rng.uniform(0.05, 0.3))
-    for _ in range(26):   # picături mari, care fac „pic”: tonul urcă, ca o bulă
-        f, up = rng.uniform(700, 1500), rng.uniform(8, 16)
-        drop = tone(0.07, lambda t: f * (1 + up * t), [1])
-        add(out, rng.uniform(0, 3.2), [x * math.exp(-i / RATE / 0.016) for i, x in enumerate(shape(drop, 0.001, 0.01))], rng.uniform(0.35, 0.8))
-    return shape(out, 0.25, 0.5)
+    out = silence(4.4)
+    hiss = biquad(biquad(noise(4.4, rng), "highpass", 500), "lowpass", 2600)
+    add(out, 0, [x * (0.85 + 0.15 * math.sin(i / RATE * 2.3)) for i, x in enumerate(hiss)], 0.13)  # fondul moale, de departe
+    for _ in range(110):  # stropi mărunți, printre ele
+        f = rng.uniform(1500, 3600)
+        add(out, rng.uniform(0, 4.2), struck(0.04, [(f, 1, 0.008)]), rng.uniform(0.08, 0.3))
+    at = 0.12
+    while at < 4.1:  # picături rare, care se aud una câte una: „pic” (tonul urcă, ca o bulă), pe pervaz
+        f, up, v = rng.uniform(750, 1700), rng.uniform(7, 13), rng.uniform(0.55, 1)
+        drop = tone(0.11, lambda t: f * (1 + up * t), [1, 0.18])
+        add(out, at, [x * math.exp(-i / RATE / 0.028) for i, x in enumerate(shape(drop, 0.001, 0.01))], v)
+        add(out, at, struck(0.03, [(f * 3.1, 1, 0.004)]), 0.35 * v)
+        at += rng.choice((0.09, 0.14, 0.19, 0.27))
+    thunder = biquad(biquad(noise(2.6, rng), "lowpass", 420), "highpass", 90)  # un tunet, de departe
+    add(out, 1.3, [x * (0.6 + 0.4 * math.sin(i / RATE * 17 + 2 * math.sin(i / RATE * 5))) for i, x in enumerate(shape(thunder, 0.5, 1.9))], 1.5)
+    return shape(out, 0.05, 0.4)
 
 
 def sonerie(rng):
@@ -118,29 +123,34 @@ def claxon(rng):
 def ceas(rng):
     out = silence(3.3)
     for n in range(6):
-        f, v = ((3100, 1), (2150, 0.85))[n % 2]  # tic, apoi tac
-        tick = struck(0.09, [(f, 1, 0.011), (f * 1.62, 0.4, 0.007), (f * 0.37, 0.7, 0.02)], 0.0004)
-        add(out, 0.5 * n, tick, v)
-        add(out, 0.5 * n + 0.028, tick, 0.28 * v)
+        f, v = ((2300, 1), (1650, 0.9))[n % 2]  # tic, apoi tac: carcasa de lemn răsună puțin
+        add(out, 0.5 * n, struck(0.14, [(f, 1, 0.022), (f * 1.62, 0.45, 0.012), (f * 0.42, 0.7, 0.03)], 0.0004), v)
+        add(out, 0.5 * n + 0.03, struck(0.1, [(f * 1.1, 1, 0.014)], 0.0004), 0.3 * v)
     return out
 
 
 def usa(rng):
-    out = silence(2.5)
-    for at, v in ((0, 0.9), (0.23, 0.95), (0.46, 1), (1.35, 0.9), (1.58, 0.95), (1.81, 1)):
-        k = rng.uniform(0.97, 1.03)
-        add(out, at, struck(0.2, [(185 * k, 0.6, 0.035), (330 * k, 0.8, 0.03), (560 * k, 1, 0.024), (890 * k, 0.8, 0.015), (1450 * k, 0.5, 0.008)]), v)
-        add(out, at, [x * math.exp(-i / RATE / 0.005) for i, x in enumerate(biquad(noise(0.04, rng), "lowpass", 2600))], v)
+    out = silence(2.7)
+    for at, v in ((0, 0.95), (0.19, 1), (0.38, 1), (1.4, 0.95), (1.59, 1), (1.78, 1)):  # cioc-cioc-cioc … cioc-cioc-cioc
+        k = rng.uniform(0.98, 1.02)
+        # lemn: sec, scurt, fără ton care să rămână; miezul lui e la 500–1500 Hz
+        add(out, at, struck(0.12, [(240 * k, 0.5, 0.02), (530 * k, 1, 0.017), (790 * k, 1, 0.014), (1180 * k, 0.8, 0.01), (1730 * k, 0.5, 0.006)], 0.0005), v)
+        add(out, at, [x * math.exp(-i / RATE / 0.003) for i, x in enumerate(biquad(noise(0.03, rng), "lowpass", 3200))], 0.9 * v)
     return out
 
 
 def toba(rng):
-    out = silence(3.3)
-    for at, v in ((0, 1), (0.6, 1), (1.2, 0.8), (1.5, 0.8), (1.8, 1), (2.4, 1)):
-        skin = tone(0.8, lambda t: 130 + 90 * math.exp(-t / 0.05), [0.8, 0.7, 0.45, 0.3, 0.2, 0.12])
-        add(out, at, [x * math.exp(-i / RATE / 0.2) for i, x in enumerate(shape(skin, 0.002, 0.05))], v)
-        add(out, at, struck(0.4, [(330, 0.5, 0.13), (520, 0.6, 0.11), (690, 0.5, 0.09), (905, 0.35, 0.06)]), v)
-        add(out, at, [x * math.exp(-i / RATE / 0.018) for i, x in enumerate(biquad(noise(0.1, rng), "bandpass", 1500))], 1.5 * v)
+    out = silence(3.6)
+
+    def hit(at, v):  # toba mică din fanfară: pielea are ton, iar corzile de dedesubt zbârnâie după fiecare bătaie
+        skin = tone(0.5, lambda t: 235 + 60 * math.exp(-t / 0.03), [0.9, 0.8, 0.6, 0.35, 0.2])
+        add(out, at, [x * math.exp(-i / RATE / 0.13) for i, x in enumerate(shape(skin, 0.001, 0.05))], 0.7 * v)
+        rattle = biquad(biquad(noise(0.34, rng), "highpass", 900), "lowpass", 6000)
+        add(out, at, [x * math.exp(-i / RATE / 0.075) for i, x in enumerate(shape(rattle, 0.001, 0.05))], 0.95 * v)
+
+    for bar in (0, 1.6):  # bum, bum, ra-ta-ta-ta bum
+        for at, v in ((0, 1), (0.4, 1), (0.8, 0.7), (0.9, 0.7), (1.0, 0.75), (1.1, 0.8), (1.2, 1)):
+            hit(bar + at, v)
     return out
 
 
@@ -157,8 +167,8 @@ def tren(rng):
             add(out, at, shape(tone(length, lambda t: f * (1 - 0.05 * math.exp(-t / 0.04)), [1, 0.3, 0.12]), 0.04, 0.09), 0.26)
         add(out, at, shape(biquad(noise(length, rng), "bandpass", 2400), 0.03, 0.1), 0.18)
     for n in range(10):  # ciuf, ciuf, ciuf, ciuf
-        puff = [x * math.exp(-i / RATE / 0.06) for i, x in enumerate(shape(biquad(noise(0.24, rng), "bandpass", 850, 0.6), 0.012, 0.05))]
-        add(out, 1.45 + 0.235 * n, puff, 1.5 if n % 4 == 0 else 1)
+        puff = [x * math.exp(-i / RATE / 0.06) for i, x in enumerate(shape(biquad(noise(0.24, rng), "bandpass", 900, 0.6), 0.012, 0.05))]
+        add(out, 1.45 + 0.235 * n, puff, 3.4 if n % 4 == 0 else 2.4)
     return out
 
 
@@ -183,17 +193,40 @@ SOUNDS = {f.__name__: f for f in (ploaie, sonerie, claxon, ceas, usa, toba, sire
 
 # ---------- fișierele ----------
 
-def level(sound):
-    """Media pătratică a momentelor tari: un tic-tac are multă tăcere între bătăi, dar tot trebuie auzit."""
-    step = RATE // 50
-    windows = sorted(math.sqrt(sum(x * x for x in sound[i:i + step]) / step) for i in range(0, len(sound) - step, step))
-    return windows[int(len(windows) * 0.95)]
+def loudness(sound):
+    """Tăria în LUFS (ITU-R BS.1770): filtrul „K”, ferestre de 0,4 s, fără tăcerile dintre bătăi."""
+    w = 2 * math.pi * 1500 / RATE  # raftul de sus al filtrului: +4 dB peste 1500 Hz
+    gain, alpha, c = 10 ** (4 / 40), math.sin(w) / math.sqrt(2), math.cos(w)
+    root = 2 * math.sqrt(gain) * alpha
+    b0, b1, b2 = gain * (gain + 1 + (gain - 1) * c + root), -2 * gain * (gain - 1 + (gain + 1) * c), gain * (gain + 1 + (gain - 1) * c - root)
+    a0, a1, a2 = gain + 1 - (gain - 1) * c + root, 2 * (gain - 1 - (gain + 1) * c), gain + 1 - (gain - 1) * c - root
+    x1 = x2 = y1 = y2 = 0.0
+    heard = []
+    for x in biquad(sound, "highpass", 38, 0.5):
+        y = (b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2) / a0
+        x2, x1, y2, y1 = x1, x, y1, y
+        heard.append(y)
+    size = int(0.4 * RATE)
+    blocks = [sum(x * x for x in heard[i:i + size]) / size for i in range(0, len(heard) - size, size // 4)]
+
+    def lufs(values):
+        return -0.691 + 10 * math.log10(max(1e-12, sum(values) / max(1, len(values))))
+    loud = [p for p in blocks if lufs([p]) > -70]
+    return lufs([p for p in loud if lufs([p]) > lufs(loud) - 10])
+
+
+def soften(x):
+    """Sub 0,5 nimic nu se schimbă; peste, vârfurile se rotunjesc spre PEAK."""
+    return x if abs(x) <= 0.5 else math.copysign(0.5 + (PEAK - 0.5) * math.tanh((abs(x) - 0.5) / (PEAK - 0.5)), x)
 
 
 def render(name):
     sound = SOUNDS[name](random.Random(name))
-    gain = min(LOUD * LOUDER.get(name, 1) / level(sound), 0.8 / max(abs(x) for x in sound))
-    return silence(LEAD) + [x * gain for x in sound] + silence(0.15)
+    gain = 0.5 / max(abs(x) for x in sound)
+    for _ in range(5):  # rotunjirea mai ia din tărie: se reia de câteva ori
+        out = [soften(x * gain) for x in sound]
+        gain *= 10 ** (min(6, LOUD - loudness(out)) / 20)
+    return silence(LEAD) + out + silence(0.15)
 
 
 def main():
@@ -204,7 +237,7 @@ def main():
         target = folder / f"sunet-{name}.mp3"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(RATE), "-ac", "1", "-i", "-", "-c:a", "libmp3lame",
                         "-b:a", "64k", "-map_metadata", "-1", "-fflags", "+bitexact", str(target)], input=data, check=True)
-        print(f"{target.name}: {len(sound) / RATE:.1f} s, vârf {max(abs(x) for x in sound):.2f}, momentele tari {level(sound):.3f}")
+        print(f"{target.name}: {len(sound) / RATE:.1f} s, vârf {max(abs(x) for x in sound):.2f}, {loudness(sound):.1f} LUFS")
     files = {p.name: hashlib.sha1(p.read_bytes()).hexdigest() for p in sorted(folder.glob("*.mp3"))}
     (FOLDER / "manifest.json").write_text(json.dumps({KEY: files}, indent=1) + "\n", encoding="utf-8")
 

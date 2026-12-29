@@ -624,7 +624,9 @@
     "propozitie-ordine-5-q.mp3": "e78223644f034ab384768cda7183f42006e3e366",
     "propozitie-ordine-6.mp3": "d702009dda4446f22953b073250d9398d21565c3",
     "propozitie-ordine-6-q.mp3": "0418b49011c7ca8d69b843186ededc0225cfb0f8",
-    "propozitie-ordine-final.mp3": "bb679f7e2944629463585715cd2f4c2e94d12762",
+    "propozitie-ordine-p1.mp3": "bb679f7e2944629463585715cd2f4c2e94d12762",
+    "propozitie-ordine-p2.mp3": "1f6553ed689292c5844d94be4df23116055fb883",
+    "propozitie-ordine-p3.mp3": "f75c5c2baa70bf62b94283df3c6717a004c01ce0",
     "semne-1.mp3": "61358c422d2b947d3972fec2258970f80c8383c6",
     "semne-1-q.mp3": "169f2f449d4d1ad4f1fa019351421ff78f6b042c",
     "semne-2.mp3": "14c79ae93740c93090e91c6668d503fe884e681d",
@@ -637,6 +639,9 @@
     "semne-5-q.mp3": "e5108a29cd8b6dcca26806a4160d45f1db8194e1",
     "semne-6.mp3": "f0443ca7fa9191ad147891627efdad134bf99796",
     "semne-6-q.mp3": "1c66a7090147c721c3b45c2ea0b8a720f9d7a6da",
+    "semne-p1.mp3": "d8d3c724056e1698cbddc7e6445ecc7d9a170c7b",
+    "semne-p2.mp3": "b361d55d8082ed0fb19728dbad93ddc4daaccf34",
+    "semne-p3.mp3": "ae6078a857da524548c48424c396ba55ed8d72bd",
     "semne-final.mp3": "e5c0598f58120926170c7aa736f208d629ce7941",
     "citesc-raspund-1.mp3": "fcda13f581d616b9c9ebc2e802a336e4cd698692",
     "citesc-raspund-1-q.mp3": "3ff3f91b99bd04164c6c5e79cec41d625de3403d",
@@ -739,6 +744,9 @@
     "greu-usor-3-q.mp3": "0ade22fd477999882f1e6766e2c7d1f3c7959667",
     "greu-usor-4.mp3": "eaec9b472e723d53df747cbd0ddffe3883dcd783",
     "greu-usor-4-q.mp3": "4ed82ee0475b6977cbed2124bf0f58a3b21110e7",
+    "greu-usor-p1.mp3": "0535a3fe9dcc8f6b7254e9e03533a7b601d257a9",
+    "greu-usor-p2.mp3": "0f985e6af428f182da0cdedf2c3818899b2c09ba",
+    "greu-usor-p3.mp3": "b5713a50a0915ed85217b5c06178c0718efb01cb",
     "greu-usor-final.mp3": "9850504e9070913b43b3a2583ea523d7e5fcec4e",
     "forme-obiecte-1.mp3": "e7390e12c3dfa08a237af60e89d41e060f2e6e43",
     "forme-obiecte-1-q.mp3": "8b814fde40421a897339a2d720b667f3315feca3",
@@ -1032,6 +1040,9 @@
     "doi-cate-doi-5-q.mp3": "30e23f6cf805e76cd84d444cdfa87a4d8e40acc6",
     "doi-cate-doi-6.mp3": "3b26503c5e24483fd61c9e7e5291dd681939f4bc",
     "doi-cate-doi-6-q.mp3": "dead8e2e8704069f3cfdfd7f1ef1bdbc9ca135fc",
+    "doi-cate-doi-p1.mp3": "6c307da2521f7cd573b71b8d234efdcaca262208",
+    "doi-cate-doi-p2.mp3": "54c501757c8abcd78d18284f3424eebd62d52e8f",
+    "doi-cate-doi-p3.mp3": "0e4d0eb09f4a57b5097743464118b349cdf0d109",
     "doi-cate-doi-final.mp3": "8c6605fcb684d00d01d4f65554b7fd6c3cd56bc1",
     "trec-de-10-1.mp3": "7b42a789dc55dff63939d3bb4bb5a06727b57f89",
     "trec-de-10-1-q.mp3": "ef72bdb1605ca2e23879c9fde63d70c54808de98",
@@ -1204,6 +1215,8 @@
     "tabla-2-5-q.mp3": "6142a36aa21794431a0dbf040556c9d7702ac01a",
     "tabla-2-6.mp3": "b4c496ac3ca9b88b8eb5ee38fbae3d523e897ec0",
     "tabla-2-6-q.mp3": "b972b62607f0d90e8795a436aad9f7a4d76df3f0",
+    "tabla-2-p1.mp3": "4db786993bf37b6c31b02be349faa38bc0a4b4d1",
+    "tabla-2-p2.mp3": "2f68d74a303ca8dbd8c68ca5a12ce75cd0ce0835",
     "tabla-2-final.mp3": "1959f59b596ef180e74bd361de4050c25bddce18",
     "tabla-5-10-1.mp3": "4592d99f6fb6ae8b55344cd3baebe3c17d22c171",
     "tabla-5-10-1-q.mp3": "3081f26f94885b5e73f70f89e1adc946fbd31dd5",
@@ -1217,6 +1230,9 @@
     "tabla-5-10-5-q.mp3": "80c7cb758a8062429b9ac5c5e94308d5391b6ae6",
     "tabla-5-10-6.mp3": "cf7477bb317206928fdf83b4d3d773b457f8ba89",
     "tabla-5-10-6-q.mp3": "d7834c36c8c49e4af119765f5968ec27f30bc201",
+    "tabla-5-10-p1.mp3": "b71fa187fb8e16c5be34b5302881a510cd53be21",
+    "tabla-5-10-p2.mp3": "e8a76d79f6809ba7387d0d34b563bb576e2bba01",
+    "tabla-5-10-p3.mp3": "78bb1e84022c2937a4c29111cd9d1f98c319fd9b",
     "tabla-5-10-final.mp3": "3d29b560d328b547f88306eed0d5edaf5e5df60a",
     "tabla-3-4-1.mp3": "7bd0daec5d4693cc42f9beca03d75c56b3c6edd4",
     "tabla-3-4-1-q.mp3": "b0387fefebf98dcfb55152648df16e500001e0d1",
@@ -1230,6 +1246,9 @@
     "tabla-3-4-5-q.mp3": "a56ee10c5c4decedcc913cbc89dd88158feff046",
     "tabla-3-4-6.mp3": "1400a5ce02f13954d8ef42440db98859546563a1",
     "tabla-3-4-6-q.mp3": "20d850aad5290b464ad2346ff932d919f5bed156",
+    "tabla-3-4-p1.mp3": "27fa6062569958a32d8fa8f12344fc7a098493f3",
+    "tabla-3-4-p2.mp3": "590e4e171c9f0e039f421db33eac1270bc15da55",
+    "tabla-3-4-p3.mp3": "d37e909ff48be5b963cd374df4a59e3d2eec9792",
     "tabla-3-4-final.mp3": "a7b2add5df17e3ee724848b25b6713f3eb9a4683",
     "tabla-6-7-1.mp3": "ce910d9b7681174f11047ce611042cc1dc7f0332",
     "tabla-6-7-1-q.mp3": "81ce1cd61baf161a8afd21ebfcdec2b5f400a604",
@@ -2992,6 +3011,19 @@
     "spal-maini-4.mp3": "cc9becb2a634d1eb21bf8482e8874bfeb6881ea7",
     "spal-maini-4-q.mp3": "ce14190cff8245e55dcfbd0b926b2acaaabf8891",
     "spal-maini-final.mp3": "875a4d0dc74f51036f28bdc432048e09239a3d3d",
+    "spal-dinti-1.mp3": "a3225040582540276d4dd35313142ccaf223eb92",
+    "spal-dinti-1-q.mp3": "c470c5ceef42d07cc816df15cc47d0e0b0632762",
+    "spal-dinti-2.mp3": "ea4ee8cda3b66a823d511137279e3099e604504b",
+    "spal-dinti-2-q.mp3": "d336ae98dd6bf95d16642b4528ccac5403d5419c",
+    "spal-dinti-3.mp3": "64c782f2643750b9afd512ebf87b5c2fd1fe90f0",
+    "spal-dinti-3-q.mp3": "1da958292d9cd645ec9c6cd50efeed12f4505c83",
+    "spal-dinti-4.mp3": "a3b4b48477dfd20fee9cfe3c5f6262aab981bb38",
+    "spal-dinti-4-q.mp3": "856781fe4fad19da1be808d29ba3bea7045ac282",
+    "spal-dinti-p1.mp3": "6b673e78cb269a46c776eb64c3567bb6b01fb19d",
+    "spal-dinti-p2.mp3": "416a6f55826a6b74de406727fcd9a72a9e7a6b40",
+    "spal-dinti-p3.mp3": "86cc46aff3f62e7419c723889deb308bde2a4f1a",
+    "spal-dinti-p4.mp3": "4e1f397e5e2168da65957385f1c72955ceeade34",
+    "spal-dinti-final.mp3": "331589ea470dd983cd94c458c2a554b3deb2f7aa",
     "la-culcare-1.mp3": "ff16d4af2c61f3d4b20b4809322cb57e643dad22",
     "la-culcare-1-q.mp3": "19d24e0b39319dcde7dcb749fad228622251a662",
     "la-culcare-2.mp3": "e9cfe3bbca55a79d39ae6420b25f92df6eed835b",
@@ -3150,6 +3182,20 @@
     "prieten-nou-6.mp3": "e4c677ee6112038761c6275bab65fecf6e360537",
     "prieten-nou-6-q.mp3": "1219df1a95694f372ad6e6b9cecc449661f9d7b8",
     "prieten-nou-final.mp3": "84a2b4d46ebd1781a1e6cf4eeea4cd8c48442d14",
+    "semne-rutiere-1.mp3": "54b7bd618f167572717619e7c919ae3cde426c27",
+    "semne-rutiere-1-q.mp3": "e986dbc46692a05e72a295bd685d498e7aaa9422",
+    "semne-rutiere-2.mp3": "a136a2f67f4de22b8b3da4cbabc430c273257f98",
+    "semne-rutiere-2-q.mp3": "2767db0ce7019c870bc805426364dff4b0d6f71b",
+    "semne-rutiere-3.mp3": "b611f39f06a7b053975ee1a0f2955061e381b10b",
+    "semne-rutiere-3-q.mp3": "2da9390de71d66588e97d8004d7200ee27b51020",
+    "semne-rutiere-4.mp3": "a22efe73851e2fc7f4597c511d59262092a49466",
+    "semne-rutiere-4-q.mp3": "2bf92858f13d54e4e22e6ad98de340266364b8e7",
+    "semne-rutiere-5.mp3": "784011276148b3a4449cfe091b651758b45374ee",
+    "semne-rutiere-5-q.mp3": "34ee47d42809d9b6d62296d72963d8c2b2331ad1",
+    "semne-rutiere-6.mp3": "b0fc6cb78376b5a519c4089e2ccff728d514d8fa",
+    "semne-rutiere-6-q.mp3": "bd974b69fad4283f6ebe604cd57a47a7fc4ca20c",
+    "semne-rutiere-p1.mp3": "a3bb623091b17844dd548b836e70316073c34b27",
+    "semne-rutiere-p2.mp3": "8774118e410d0e5e768001d86a8031fba134262a",
     "meniu-invata.mp3": "7aca19722142c4e09a97e4e02fbb049841e39b30",
     "en-asculta.mp3": "46cb90981fadcbe0e8d840201dd34222e1f75968",
     "acum-alege.mp3": "348bde2b82a8674ef2991ad0fb9c330442bb9b85",
@@ -3433,6 +3479,7 @@
     "nume-imi-cer-iertare.mp3": "b1f4a6fe1dc57fe8ab2b89c7caba8afc82be6bcd",
     "nume-strang-jucarii.mp3": "5be10ed242e8b338b90f81d736ac171ee0d372ca",
     "nume-spal-maini.mp3": "351f265234529d735306a558230f120dc2881e78",
+    "nume-spal-dinti.mp3": "7c444f07fc545ecccda890e7fc2615e90b3d619f",
     "nume-la-culcare.mp3": "31f309c3213b1d2b2a5d4acdea9a6f0161c91863",
     "nume-emotii-fata.mp3": "91133fef736bb134bdcfb158a75f5a1b826b4ff3",
     "nume-respir-leu.mp3": "6a3bcfee249d1cc27ce8f67952a9a5687064ca62",
@@ -3445,6 +3492,7 @@
     "nume-cearta.mp3": "312405c83c656041f4ea97ca6df5c214ec944821",
     "nume-gresesc.mp3": "fef82f1f4ee810e060e0abe30f4e44fc24cb15cf",
     "nume-prieten-nou.mp3": "d0ab4980c3eb1fb1bda4239b7c6c936b1f5edb17",
+    "nume-semne-rutiere.mp3": "35e3579244371661740fe8025913921bcee1b329",
     "nume-recapitulare.mp3": "c37b5d3d58fd1329e7be7fd6abae82b11e117051",
     "ritual-inceput.mp3": "1266913bb0883c5dbc8d9c183ed6c8b38c9967e2",
     "ritual-inceput-scurt.mp3": "07aa1bf9dd53cf21ea109e603bc2cb7fc33253b1",
@@ -4330,6 +4378,11 @@
     "cuvinte-n3-10.mp3": "54bc65409662781c358d2f8fa31b5d9fc7e6807e",
     "cuvinte-n3-11.mp3": "1822709ff7ace227a81a9a18b2d99f24db8075fc",
     "cuvinte-n3-12.mp3": "9dfac474cb9795a1d6c613471062e525408ff7c3",
+    "dif-3.mp3": "885bce208d17ed2c7f0983a384007c92321f654b",
+    "dif-5.mp3": "e089d549d6587999350a21bc3861b81fd1ab651e",
+    "dif-7.mp3": "2ffea113c9b0c3da30d002f0e3a5ca8a6021a891",
+    "dif-indiciu.mp3": "16442e3609eb5792b009ad48b11deaf898c42874",
+    "nume-diferente.mp3": "5c1bf95df56e67872730f4ce6d25220d83170071",
     "nume-drumulet.mp3": "723aab9956471c493bd7975c831a3fc3332b2c29",
     "drumulet-n1-1.mp3": "52f6ff6396f7ee7735b2b984645242e3627e0f51",
     "drumulet-n1-2.mp3": "a1a270ecb850704a4f72397aac73a1e2d7000eb3",
@@ -8572,10 +8625,22 @@
           2.7
         ]
       ],
-      "propozitie-ordine-final.mp3": [
+      "propozitie-ordine-p1.mp3": [
         [
           0.6,
-          5.13
+          4.26
+        ]
+      ],
+      "propozitie-ordine-p2.mp3": [
+        [
+          0.6,
+          4.23
+        ]
+      ],
+      "propozitie-ordine-p3.mp3": [
+        [
+          0.6,
+          5.58
         ]
       ],
       "semne-1.mp3": [
@@ -8648,6 +8713,24 @@
         [
           0.6,
           3.56
+        ]
+      ],
+      "semne-p1.mp3": [
+        [
+          0.6,
+          5.21
+        ]
+      ],
+      "semne-p2.mp3": [
+        [
+          0.6,
+          5.42
+        ]
+      ],
+      "semne-p3.mp3": [
+        [
+          0.6,
+          4.42
         ]
       ],
       "semne-final.mp3": [
@@ -9260,6 +9343,24 @@
         [
           0.6,
           5.01
+        ]
+      ],
+      "greu-usor-p1.mp3": [
+        [
+          0.6,
+          4.67
+        ]
+      ],
+      "greu-usor-p2.mp3": [
+        [
+          0.6,
+          5.1
+        ]
+      ],
+      "greu-usor-p3.mp3": [
+        [
+          0.6,
+          5.27
         ]
       ],
       "greu-usor-final.mp3": [
@@ -11032,6 +11133,24 @@
           2.8
         ]
       ],
+      "doi-cate-doi-p1.mp3": [
+        [
+          0.6,
+          3.63
+        ]
+      ],
+      "doi-cate-doi-p2.mp3": [
+        [
+          0.6,
+          4.06
+        ]
+      ],
+      "doi-cate-doi-p3.mp3": [
+        [
+          0.6,
+          5.18
+        ]
+      ],
       "doi-cate-doi-final.mp3": [
         [
           0.6,
@@ -12120,6 +12239,18 @@
           5.45
         ]
       ],
+      "tabla-2-p1.mp3": [
+        [
+          0.6,
+          5.2
+        ]
+      ],
+      "tabla-2-p2.mp3": [
+        [
+          0.6,
+          5.64
+        ]
+      ],
       "tabla-2-final.mp3": [
         [
           0.6,
@@ -12198,6 +12329,24 @@
           5.41
         ]
       ],
+      "tabla-5-10-p1.mp3": [
+        [
+          0.6,
+          4.24
+        ]
+      ],
+      "tabla-5-10-p2.mp3": [
+        [
+          0.6,
+          4.11
+        ]
+      ],
+      "tabla-5-10-p3.mp3": [
+        [
+          0.6,
+          5.58
+        ]
+      ],
       "tabla-5-10-final.mp3": [
         [
           0.6,
@@ -12274,6 +12423,24 @@
         [
           0.6,
           6.52
+        ]
+      ],
+      "tabla-3-4-p1.mp3": [
+        [
+          0.6,
+          3.92
+        ]
+      ],
+      "tabla-3-4-p2.mp3": [
+        [
+          0.6,
+          3.77
+        ]
+      ],
+      "tabla-3-4-p3.mp3": [
+        [
+          0.6,
+          5.86
         ]
       ],
       "tabla-3-4-final.mp3": [
@@ -23376,6 +23543,84 @@
           3.54
         ]
       ],
+      "spal-dinti-1.mp3": [
+        [
+          0.6,
+          4.71
+        ]
+      ],
+      "spal-dinti-1-q.mp3": [
+        [
+          0.6,
+          5.7
+        ]
+      ],
+      "spal-dinti-2.mp3": [
+        [
+          0.6,
+          4.63
+        ]
+      ],
+      "spal-dinti-2-q.mp3": [
+        [
+          0.6,
+          2.93
+        ]
+      ],
+      "spal-dinti-3.mp3": [
+        [
+          0.6,
+          4.25
+        ]
+      ],
+      "spal-dinti-3-q.mp3": [
+        [
+          0.6,
+          4.7
+        ]
+      ],
+      "spal-dinti-4.mp3": [
+        [
+          0.6,
+          4.46
+        ]
+      ],
+      "spal-dinti-4-q.mp3": [
+        [
+          0.6,
+          4.68
+        ]
+      ],
+      "spal-dinti-p1.mp3": [
+        [
+          0.6,
+          6.58
+        ]
+      ],
+      "spal-dinti-p2.mp3": [
+        [
+          0.6,
+          5.51
+        ]
+      ],
+      "spal-dinti-p3.mp3": [
+        [
+          0.6,
+          4.55
+        ]
+      ],
+      "spal-dinti-p4.mp3": [
+        [
+          0.6,
+          5.7
+        ]
+      ],
+      "spal-dinti-final.mp3": [
+        [
+          0.6,
+          4.8
+        ]
+      ],
       "la-culcare-1.mp3": [
         [
           0.6,
@@ -24482,6 +24727,90 @@
         [
           0.6,
           6.75
+        ]
+      ],
+      "semne-rutiere-1.mp3": [
+        [
+          0.6,
+          8.46
+        ]
+      ],
+      "semne-rutiere-1-q.mp3": [
+        [
+          0.6,
+          5.17
+        ]
+      ],
+      "semne-rutiere-2.mp3": [
+        [
+          0.6,
+          7.54
+        ]
+      ],
+      "semne-rutiere-2-q.mp3": [
+        [
+          0.6,
+          3.47
+        ]
+      ],
+      "semne-rutiere-3.mp3": [
+        [
+          0.6,
+          5.97
+        ]
+      ],
+      "semne-rutiere-3-q.mp3": [
+        [
+          0.6,
+          7.29
+        ]
+      ],
+      "semne-rutiere-4.mp3": [
+        [
+          0.6,
+          8.56
+        ]
+      ],
+      "semne-rutiere-4-q.mp3": [
+        [
+          0.6,
+          3.6
+        ]
+      ],
+      "semne-rutiere-5.mp3": [
+        [
+          0.6,
+          5.95
+        ]
+      ],
+      "semne-rutiere-5-q.mp3": [
+        [
+          0.6,
+          5.53
+        ]
+      ],
+      "semne-rutiere-6.mp3": [
+        [
+          0.6,
+          7.18
+        ]
+      ],
+      "semne-rutiere-6-q.mp3": [
+        [
+          0.6,
+          5.63
+        ]
+      ],
+      "semne-rutiere-p1.mp3": [
+        [
+          0.6,
+          5.31
+        ]
+      ],
+      "semne-rutiere-p2.mp3": [
+        [
+          0.6,
+          6.69
         ]
       ],
       "meniu-invata.mp3": [
@@ -26230,6 +26559,12 @@
           1.86
         ]
       ],
+      "nume-spal-dinti.mp3": [
+        [
+          0.6,
+          2.14
+        ]
+      ],
       "nume-la-culcare.mp3": [
         [
           0.6,
@@ -26300,6 +26635,12 @@
         [
           0.6,
           1.6
+        ]
+      ],
+      "nume-semne-rutiere.mp3": [
+        [
+          0.6,
+          2.3
         ]
       ],
       "nume-recapitulare.mp3": [
@@ -36048,6 +36389,36 @@
           5.22
         ]
       ],
+      "dif-3.mp3": [
+        [
+          0.6,
+          4.04
+        ]
+      ],
+      "dif-5.mp3": [
+        [
+          0.6,
+          2.68
+        ]
+      ],
+      "dif-7.mp3": [
+        [
+          0.6,
+          2.69
+        ]
+      ],
+      "dif-indiciu.mp3": [
+        [
+          0.6,
+          4.26
+        ]
+      ],
+      "nume-diferente.mp3": [
+        [
+          0.6,
+          2.23
+        ]
+      ],
       "nume-drumulet.mp3": [
         [
           0.6,
@@ -39118,7 +39489,9 @@
       "propozitie-ordine-5-q.mp3": "chirp",
       "propozitie-ordine-6.mp3": "chirp",
       "propozitie-ordine-6-q.mp3": "chirp",
-      "propozitie-ordine-final.mp3": "chirp",
+      "propozitie-ordine-p1.mp3": "chirp",
+      "propozitie-ordine-p2.mp3": "chirp",
+      "propozitie-ordine-p3.mp3": "chirp",
       "semne-1.mp3": "chirp",
       "semne-1-q.mp3": "chirp",
       "semne-2.mp3": "chirp",
@@ -39131,6 +39504,9 @@
       "semne-5-q.mp3": "chirp",
       "semne-6.mp3": "chirp",
       "semne-6-q.mp3": "chirp",
+      "semne-p1.mp3": "chirp",
+      "semne-p2.mp3": "chirp",
+      "semne-p3.mp3": "chirp",
       "semne-final.mp3": "chirp",
       "citesc-raspund-1.mp3": "chirp",
       "citesc-raspund-1-q.mp3": "chirp",
@@ -39233,6 +39609,9 @@
       "greu-usor-3-q.mp3": "chirp",
       "greu-usor-4.mp3": "chirp",
       "greu-usor-4-q.mp3": "chirp",
+      "greu-usor-p1.mp3": "chirp",
+      "greu-usor-p2.mp3": "chirp",
+      "greu-usor-p3.mp3": "chirp",
       "greu-usor-final.mp3": "chirp",
       "forme-obiecte-1.mp3": "chirp",
       "forme-obiecte-1-q.mp3": "chirp",
@@ -39526,6 +39905,9 @@
       "doi-cate-doi-5-q.mp3": "chirp",
       "doi-cate-doi-6.mp3": "chirp",
       "doi-cate-doi-6-q.mp3": "chirp",
+      "doi-cate-doi-p1.mp3": "chirp",
+      "doi-cate-doi-p2.mp3": "chirp",
+      "doi-cate-doi-p3.mp3": "chirp",
       "doi-cate-doi-final.mp3": "chirp",
       "trec-de-10-1.mp3": "chirp",
       "trec-de-10-1-q.mp3": "chirp",
@@ -39698,6 +40080,8 @@
       "tabla-2-5-q.mp3": "chirp",
       "tabla-2-6.mp3": "chirp",
       "tabla-2-6-q.mp3": "chirp",
+      "tabla-2-p1.mp3": "chirp",
+      "tabla-2-p2.mp3": "chirp",
       "tabla-2-final.mp3": "chirp",
       "tabla-5-10-1.mp3": "chirp",
       "tabla-5-10-1-q.mp3": "chirp",
@@ -39711,6 +40095,9 @@
       "tabla-5-10-5-q.mp3": "chirp",
       "tabla-5-10-6.mp3": "chirp",
       "tabla-5-10-6-q.mp3": "chirp",
+      "tabla-5-10-p1.mp3": "chirp",
+      "tabla-5-10-p2.mp3": "chirp",
+      "tabla-5-10-p3.mp3": "chirp",
       "tabla-5-10-final.mp3": "chirp",
       "tabla-3-4-1.mp3": "chirp",
       "tabla-3-4-1-q.mp3": "chirp",
@@ -39724,6 +40111,9 @@
       "tabla-3-4-5-q.mp3": "chirp",
       "tabla-3-4-6.mp3": "chirp",
       "tabla-3-4-6-q.mp3": "chirp",
+      "tabla-3-4-p1.mp3": "chirp",
+      "tabla-3-4-p2.mp3": "chirp",
+      "tabla-3-4-p3.mp3": "chirp",
       "tabla-3-4-final.mp3": "chirp",
       "tabla-6-7-1.mp3": "chirp",
       "tabla-6-7-1-q.mp3": "chirp",
@@ -41486,6 +41876,19 @@
       "spal-maini-4.mp3": "chirp",
       "spal-maini-4-q.mp3": "chirp",
       "spal-maini-final.mp3": "chirp",
+      "spal-dinti-1.mp3": "chirp",
+      "spal-dinti-1-q.mp3": "chirp",
+      "spal-dinti-2.mp3": "chirp",
+      "spal-dinti-2-q.mp3": "chirp",
+      "spal-dinti-3.mp3": "chirp",
+      "spal-dinti-3-q.mp3": "chirp",
+      "spal-dinti-4.mp3": "chirp",
+      "spal-dinti-4-q.mp3": "chirp",
+      "spal-dinti-p1.mp3": "chirp",
+      "spal-dinti-p2.mp3": "chirp",
+      "spal-dinti-p3.mp3": "chirp",
+      "spal-dinti-p4.mp3": "chirp",
+      "spal-dinti-final.mp3": "chirp",
       "la-culcare-1.mp3": "chirp",
       "la-culcare-1-q.mp3": "chirp",
       "la-culcare-2.mp3": "chirp",
@@ -41644,6 +42047,20 @@
       "prieten-nou-6.mp3": "chirp",
       "prieten-nou-6-q.mp3": "chirp",
       "prieten-nou-final.mp3": "chirp",
+      "semne-rutiere-1.mp3": "chirp",
+      "semne-rutiere-1-q.mp3": "chirp",
+      "semne-rutiere-2.mp3": "chirp",
+      "semne-rutiere-2-q.mp3": "chirp",
+      "semne-rutiere-3.mp3": "chirp",
+      "semne-rutiere-3-q.mp3": "chirp",
+      "semne-rutiere-4.mp3": "chirp",
+      "semne-rutiere-4-q.mp3": "chirp",
+      "semne-rutiere-5.mp3": "chirp",
+      "semne-rutiere-5-q.mp3": "chirp",
+      "semne-rutiere-6.mp3": "chirp",
+      "semne-rutiere-6-q.mp3": "chirp",
+      "semne-rutiere-p1.mp3": "chirp",
+      "semne-rutiere-p2.mp3": "chirp",
       "meniu-invata.mp3": "chirp",
       "en-asculta.mp3": "chirp",
       "acum-alege.mp3": "chirp",
@@ -41927,6 +42344,7 @@
       "nume-imi-cer-iertare.mp3": "chirp",
       "nume-strang-jucarii.mp3": "chirp",
       "nume-spal-maini.mp3": "chirp",
+      "nume-spal-dinti.mp3": "chirp",
       "nume-la-culcare.mp3": "chirp",
       "nume-emotii-fata.mp3": "chirp",
       "nume-respir-leu.mp3": "chirp",
@@ -41939,6 +42357,7 @@
       "nume-cearta.mp3": "chirp",
       "nume-gresesc.mp3": "chirp",
       "nume-prieten-nou.mp3": "chirp",
+      "nume-semne-rutiere.mp3": "chirp",
       "nume-recapitulare.mp3": "chirp",
       "ritual-inceput.mp3": "chirp",
       "ritual-inceput-scurt.mp3": "chirp",
@@ -42824,6 +43243,11 @@
       "cuvinte-n3-10.mp3": "chirp",
       "cuvinte-n3-11.mp3": "chirp",
       "cuvinte-n3-12.mp3": "chirp",
+      "dif-3.mp3": "chirp",
+      "dif-5.mp3": "chirp",
+      "dif-7.mp3": "chirp",
+      "dif-indiciu.mp3": "chirp",
+      "nume-diferente.mp3": "chirp",
       "nume-drumulet.mp3": "chirp",
       "drumulet-n1-1.mp3": "chirp",
       "drumulet-n1-2.mp3": "chirp",

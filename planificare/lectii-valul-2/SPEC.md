@@ -15,6 +15,9 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
 - `words` (engleză): `{pic, en, ro}`; 4 sau 6 la 3–4 ani, 6 în rest. La 3–6 ani copilul aude cuvântul și alege imaginea dintre celelalte `pic` ale
   lecției, deci **imaginile trebuie să nu se poată confunda**. `en` are doar litere, spații și apostrof. Un cuvânt folosit în două lecții are
   aceeași traducere peste tot. `scris` (opțional) = cum se vede pe ecran, când diferă doar prin literă mare sau semne: `en` „how are you”, `scris` „How are you?”; vocea spune tot `en`.
+  Tot opțional: `grup` = literele care se citesc împreună („sh”), colorate pe buton, și `nota` = ce e de băgat de seamă la cuvânt (cel mult 60 de semne, fără
+  sunete izolate: „Primele două litere sună ca la ciocolată.”), spusă după el. `sort` cu `rostit: true` = Lio spune fiecare cuvânt de sortat (cuvinte
+  predate în vreo lecție), iar `scris` = ce se vede în balon, când `ask` e altfel pentru voce. Singura lecție cu șapte cuvinte e `en-zile`.
 - `sort`: `{"ask", "groups":[{"name":"🌊 În apă","items":[…3]}, {…3}]}`. `order`: `{"ask","items":[…3–6 în ordinea corectă]}`.
 - `practica` (opțional, în locul lui `sort`/`order` sau înaintea lor): 2–5 ecrane cu mecanică, `{"mec", "say", …}`, jucate după întrebări. `say`
   (cel mult 95 de semne) primește voce ca `<lecție>-p<n>`. Mecanicile sunt în `public/assets/js/mecanici.js` (cum se adaugă una: comentariul
@@ -54,13 +57,12 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
     ales, ["?", "!"]; fără el, semnul vine singur la final. `altele` = alte ordini la fel de corecte. `pic` = imaginea de sus. Replica nu spune propoziția.
   - `citeste`: copilul citește singur, iar vocea confirmă abia după. `vagoane` = 2–4 litere sau silabe (cel mult 3 litere), deja în ordine: le leagă
     de tren (tras sau atins), citește, apoi alege dintre `variante` (2–3, prima e cea bună) ce scrie. Se văd doar imaginile („👃 nas”: numele e
-    pentru cititoarele de ecran); două imagini („🐮🌿 …”) = o propoziție; la 7–8 ani, variantele pot fi scrise. Fără `variante`, apasă „Am citit!”.
+    pentru cititoarele de ecran); două imagini („🐮🌿 …”) = o propoziție; la 7–8 ani, variantele pot fi scrise. Fără `variante`, apasă „Am citit!”. `pic` (fără `vagoane`) = despre cine e propoziția.
     Fără `vagoane`, repetă cu voce tare propoziția din `say`, apasă „Am spus!” și alege: fără microfon și fără „greșit” la vorbit.
     `gata` (obligatoriu aici) = ce se aude la reușită, în locul laudei (`<lecție>-p<n>-d`); spune cuvântul de pe tren, iar `say` nu îl spune.
   - `asculta`: difuzorul mare și `variante` (2–4, prima e cea bună). `sunet` = un sunet adevărat făcut de `scripts/sunete.py` (ploaie, sonerie, claxon,
     ceas, usa, toba, sirena, tren, pasare), cu variante „🌧️ ploaia”; cele din `ALIKE` nu stau împreună. Sau `en` = un cuvânt din `words`, cu variante
-    scrise (perechi care se încurcă: ship, chip). Se ascultă oricând din nou; cu sunetul oprit, difuzorul arată lucrul. `say` nu spune ce se va auzi.
-    `pic` (fără `vagoane`) = despre cine e propoziția.
+    scrise (perechi care se încurcă: ship, chip). Se ascultă oricând din nou; cu sunetul oprit, difuzorul arată lucrul. `say` nu spune ce se va auzi. `gata` = ce a fost („Da, e trenul!”), obligatoriu la `sunet`.
 - `gata` merge la orice ecran din `practica` și la orice noțiune (`<lecție>-<n>-d`): ce se aude după răspunsul bun, în locul laudei și al explicației.
   Se pune unde întrebarea e despre alt cuvânt decât explicația; la `citit` e obligatoriu și spune cuvântul. `citit: true` la o noțiune de 5–6 ani: variantele scrise nu se rostesc, copilul le citește singur.
 - `sunet` poate sta și într-o noțiune din `facts`: se aude după explicație și la întrebare (în loc de `askPic`).

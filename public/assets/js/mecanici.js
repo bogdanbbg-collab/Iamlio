@@ -2357,14 +2357,27 @@ window.Mecanici = (function () {
   // voce (joaca.js), deci nu se suprapun niciodată; difuzorul îl spune din nou, oricând și oricât.
 
   var hush = null; // al difuzorului de pe ecran
-  Efecte.onMute(function () { if (hush) hush(); });
+  function refresh() { if (hush) hush(); }
+  Efecte.onMute(refresh);
+  J.onHearing(refresh);
 
-  // Difuzorul de ascultat. Cu sunetul oprit (sau fără fișierul lui), arată chiar lucrul, ca la „Memorie cu sunete”: se caută cu ochii.
+  function unheard(clip) { return Efecte.isMuted() || (J.silent(clip.id) && !J.isBlocked()); }
+
+  // La explicație: imaginea se vede deja, deci butonul sunetului e doar un buton; fără sunet, nu are ce căuta pe ecran.
+  function replayer(clip) {
+    var node = J.area.appendChild(button("sunet-iar", undefined, "Ascultă din nou: " + clip.name));
+    node.appendChild(el("span", "opt-icon", "🔊"));
+    hush = function () { node.hidden = unheard(clip); };
+    hush();
+    node.addEventListener("click", function () { if (!J.isLocked()) J.say(clip.id); });
+  }
+
+  // Difuzorul de ascultat. Cu sunetul oprit (sau dacă fișierul lui nu vine), arată chiar lucrul, ca la „Memorie cu sunete”: se caută cu ochii.
   function speaker(clip) {
     var box = el("div", "lesson-picture difuzor-loc");
     var node = box.appendChild(button("difuzor"));
     hush = function () {
-      var quiet = Efecte.isMuted() || (J.silent(clip.id) && !J.isBlocked());
+      var quiet = unheard(clip);
       node.textContent = "";
       node.appendChild(quiet ? Imagini.face(clip.pic) : el("span", "opt-icon", "🔊"));
       var made = quiet && Imagini.parse(clip.pic).made; // două palme sunt mai late decât un cerc
@@ -2384,5 +2397,5 @@ window.Mecanici = (function () {
     if (o.en) box.setAttribute("lang", "en");
   });
 
-  return { add: add, speaker: speaker, knows: knows, play: play, run: run, clock: function (time) { return face(time).node; }, money: moneyPicture, hands: handsPicture, SIGNS: SIGNS, ROADS: ROADS };
+  return { add: add, speaker: speaker, replayer: replayer, knows: knows, play: play, run: run, clock: function (time) { return face(time).node; }, money: moneyPicture, hands: handsPicture, SIGNS: SIGNS, ROADS: ROADS };
 })();

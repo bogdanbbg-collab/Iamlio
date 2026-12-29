@@ -74,6 +74,8 @@ window.Joaca = (function () {
   var ending = null;   // încheie replica de acum și lasă jocul să meargă mai departe
   var onReturn = null; // replica cerută cât pagina era ascunsă: se aude la întoarcere
   var blocked = false; // browserul (Safari) nu dă voie sunetului până la prima atingere
+  var broken = {};     // id → true: fișierul lui nu s-a putut descărca (până când se aude totuși)
+  var hearing = [];    // de chemat când se schimbă ce se poate auzi (difuzorul din mecanici.js)
   var heard = false;   // s-a auzit deja ceva: elementul audio nu mai trebuie „deblocat”
 
   // id: ce se aude acum. La un sunet adevărat (ploaia, soneria) Lio ascultă și el, iar difuzorul de pe ecran se mișcă.
@@ -118,10 +120,16 @@ window.Joaca = (function () {
     return "speechSynthesis" in window && speechSynthesis.getVoices().some(function (v) { return /^ro/i.test(v.lang); });
   }
 
-  // Replica nu se poate auzi acum: sunetul e oprit sau blocat, ori nu are nici fișier, nici o voce a browserului.
+  function reach(id, failed) {
+    if (!!broken[id] === failed) return;
+    broken[id] = failed;
+    hearing.forEach(function (tell) { tell(); });
+  }
+
+  // Replica nu se poate auzi acum: sunetul e oprit sau blocat, fișierul nu a venit, ori nu are nici fișier, nici o voce a browserului.
   function silent(id) {
     var files = (manifests[folders[id]] || {})[Iamlio.getVoice()];
-    return Efecte.isMuted() || blocked || !((files && files[id + ".mp3"]) || romanianVoice());
+    return Efecte.isMuted() || blocked || !!broken[id] || !((files && files[id + ".mp3"]) || romanianVoice());
   }
 
   // Bucățile rostite separat („Bat din labe… | ca… | să.”), la fel ca în scripts/lectii.py (parts_of).
@@ -284,12 +292,17 @@ window.Joaca = (function () {
     player.src = "assets/audio/" + folders[id] + "/" + voice + "/" + file + "?v=" + version.slice(0, 10) + "#t=0.4";
     player.onplaying = function () {
       if (mine !== speech) return;
+      reach(id, false);
       talking(true, id);
       if (isFinite(player.duration)) giveUpAfter((player.duration - player.currentTime) * 1000 + 2000);
       if (cues && cues.length) follow(moments());
     };
     player.onended = finish;
-    player.onerror = function () { if (mine === speech) silently(900); };
+    player.onerror = function () {
+      if (mine !== speech) return;
+      reach(id, true);
+      silently(900);
+    };
     current = me;
     start();
   }
@@ -515,7 +528,10 @@ window.Joaca = (function () {
     if (atLio) Efecte.burstAt($("game-lio"), 24, 340);
     else Efecte.celebrate();
     replay($("game-lio"), "is-happy");
-    write([].concat(line).map(textOf).join(" "));
+    // „fish. Bravo!”: fiecare replică își are semnul ei de la sfârșit
+    write([].concat(line).map(textOf).filter(Boolean).map(function (text, i, all) {
+      return all.length > 1 && !/[.!?…:]["”]?$/.test(text) ? text + "." : text;
+    }).join(" "));
     say(line, function () { if (mine === run) next(); });
   }
 
@@ -1285,7 +1301,7 @@ window.Joaca = (function () {
   return {
     HINT_AFTER: HINT_AFTER, SOUND: SOUND, area: area,
     el: el, button: button, random: random, pick: pick, shuffle: shuffle, withOthers: withOthers, numbersNear: numbersNear,
-    addLines: addLines, textOf: textOf, partsOf: partsOf, partTime: partTime, json: json, once: once, voices: voices, versioned: versioned, refresh: refresh, say: say, silent: silent, stop: stopVoice, greeted: greeted, write: write, fill: fill, notes: notes, greet: greet,
+    addLines: addLines, textOf: textOf, partsOf: partsOf, partTime: partTime, json: json, once: once, voices: voices, versioned: versioned, refresh: refresh, say: say, silent: silent, onHearing: function (tell) { hearing.push(tell); }, stop: stopVoice, greeted: greeted, write: write, fill: fill, notes: notes, greet: greet,
     ask: ask, show: show, praise: praise, won: won, wrong: wrong, miss: miss, pass: pass, award: award, advance: advance, later: later,
     isLocked: function () { return locked; }, isBlocked: function () { return blocked; }, isTalking: function () { return !!ending; }, isPlaying: function () { return !!game; },
     lock: function (on) { locked = on; }, rest: waitForChild, screenNow: function () { return run; }, swap: swap, redraw: drawMenu, currentAge: currentAge, PAW: PAW, image: image, replay: replay,

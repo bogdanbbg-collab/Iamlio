@@ -463,10 +463,12 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
 .difuzor:active { transform: translateY(3px); }
 .difuzor.e-suna { animation: difuzor-suna .7s ease-in-out infinite; }
 @keyframes difuzor-suna { 50% { box-shadow: 0 6px 0 rgba(43, 45, 66, .16), 0 0 0 12px rgba(255, 196, 46, .6); } }
-.word.e-sunet { min-width: 56px; min-height: 48px; padding: .2em .5em; line-height: 1; }
-.word.e-sunet::after { width: .9em; height: .9em; margin: 0; }
+.sunet-iar { flex: none; display: grid; place-items: center; width: clamp(72px, 12vh, 112px); height: clamp(72px, 12vh, 112px); padding: 0; border: 4px solid var(--teal); border-radius: 50%; background: #fff; font-size: clamp(42px, 7.4vh, 68px); line-height: 1; cursor: pointer; box-shadow: 0 5px 0 rgba(43, 45, 66, .14); }
+.sunet-iar .opt-icon { font-size: 1em; }
+.sunet-iar[hidden] { display: none; }
 @media (orientation: landscape) and (max-height: 520px) {
   .difuzor { min-width: 72px; min-height: 72px; }
+  .sunet-iar { width: 56px; height: 56px; font-size: 34px; }
   .difuzor-loc { padding-block: 4px 8px; }
   .difuzor-loc:not(:has(.e-lat)) { font-size: min(16vh, 4rem); }
   .difuzor-loc + .answers-pictures { --lat: min((76vw - 88px) / 3, 40vh); }

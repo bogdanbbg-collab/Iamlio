@@ -329,6 +329,9 @@ def check_listening(s):
         yield from check_sound(s["sunet"], options)
     elif options[0] != s["en"]:
         yield "prima variantă e chiar cuvântul care se aude"
+    if "sunet" in s or "gata" in s:
+        if not re.search(r"[.!?]$", s.get("gata", "")) or len(s["gata"]) > 95:
+            yield "`gata`: ce a fost sunetul („Da, e trenul!”), cel mult 95 de semne"
 
 
 SOUND_ICONS = {"ploaie": "🌧️", "sonerie": "🔔", "claxon": "🚗", "ceas": "⏰", "usa": "🚪", "toba": "🥁", "sirena": "🚒", "tren": "🚂", "pasare": "🐦"}
@@ -388,7 +391,8 @@ def check(lesson, icons):
     if bool(lesson.get("words")) == bool(lesson.get("facts")):
         fail("trebuie `facts` sau `words`, nu amândouă")
     if len(entries) not in ((4, 6) if age == "3-4" else (6,)):
-        fail(f"{len(entries)} noțiuni (6; la 3–4 ani și 4)")
+        if lesson["id"] != "en-zile" or len(entries) != 7:  # săptămâna are șapte zile
+            fail(f"{len(entries)} noțiuni (6; la 3–4 ani și 4)")
     if lesson.get("scene") not in SCENES or any(e.get("scene", "pajiste") not in SCENES for e in entries):
         fail("scenă necunoscută")
     if len(lesson["title"]) > 32:
@@ -408,6 +412,10 @@ def check(lesson, icons):
                 fail(f"{n}: `scris` e „{e['en']}”, dar cu literă mare sau cu semnele de punctuație")
             if e["ro"][0].isupper() and not shown[0].isupper():
                 fail(f"{n}: „{shown}” e o propoziție, deci se scrie cu literă mare (`scris`)")
+            if "nota" in e and (not re.search(r"[.!?]$", e["nota"]) or len(e["nota"]) > 60):
+                fail(f"{n}: `nota` are cel mult 60 de semne și se termină cu punct, ! sau ?")
+            if "grup" in e and shown.count(e["grup"]) != 1:
+                fail(f"{n}: `grup` = literele care se citesc împreună, o singură dată în „{shown}”")
             continue
         if "sunet" in e:
             out.extend(f"{n}: {x}" for x in check_sound(e["sunet"], e["options"]))
@@ -455,6 +463,11 @@ def check(lesson, icons):
             fail("sort: același lucru de două ori")
         if any(len(label(g["name"])) > 18 for g in groups):
             fail("sort: numele coșului are cel mult 18 semne")
+        for word in lectii.sorted_words(lesson):
+            if word not in {w["en"] for x in lectii.all_lessons()["lectii"] for w in x.get("words") or []}:
+                fail(f"sort: „{word}” nu e un cuvânt predat, deci nu are voce")
+        if len(lesson["sort"].get("scris", "")) > 60:
+            fail("sort: `scris` (ce se vede în balon) are cel mult 60 de semne")
     if lesson.get("order"):
         items = lesson["order"]["items"]
         pictures += items
