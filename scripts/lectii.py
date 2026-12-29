@@ -471,7 +471,8 @@ def lesson_names(lesson):
     for word in lesson.get("words") or []:
         names.append("cum-" + slug(word["en"]))
         english.append("en-" + slug(word["en"]))
-    names += [f"{lesson['id']}-p{n}" for n in range(1, len(lesson.get("practica") or []) + 1)]
+    for n, screen in enumerate(lesson.get("practica") or [], 1):
+        names += [f"{lesson['id']}-p{n}"] + ([f"{lesson['id']}-p{n}-d"] if screen.get("gata") else [])
     if lesson.get("sort") or lesson.get("order"):
         names.append(lesson["id"] + "-final")
     return names, english

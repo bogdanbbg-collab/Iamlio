@@ -1055,7 +1055,15 @@ async function playLesson(p, lesson, mistakes) {
     if (await p.locator(".final-actions").count()) break;
     assert.deepEqual(await layoutProblems(p), [], `${lesson.id}, ecranul ${steps + 1}`);
     // CAPTURI_LECTII=<folder>: fiecare ecran al fiecărei lecții, pentru cine le privește înainte de publicare
-    if (process.env.CAPTURI_LECTII) await p.screenshot({ path: join(process.env.CAPTURI_LECTII, `${lesson.id}-${String(steps + 1).padStart(2, "0")}.jpg`), type: "jpeg", quality: 80 });
+    const shot = async (part) => process.env.CAPTURI_LECTII && p.screenshot({ path: join(process.env.CAPTURI_LECTII, `${lesson.id}-${String(steps + 1).padStart(2, "0")}${part}.jpg`), type: "jpeg", quality: 80 });
+    await shot("");
+    if (await p.locator(".citeste-joc").count()) { // ecranul are două părți: vagoanele sau „Am spus!”, apoi variantele
+      for (const b of await p.locator(".tren-vagon, .citeste-gata").all()) await b.click();
+      await p.waitForSelector(".choice, .citeste-gata");
+      await settled(p);
+      assert.deepEqual(await layoutProblems(p), [], `${lesson.id}, ecranul ${steps + 1}, după citit`);
+      await shot("b");
+    }
     await p.evaluate(async ({ content, wrong, solver }) => {
       const way = new Function(`return ${solver}`)();
       const all = (s) => [...document.querySelectorAll(`#area ${s}`)];
@@ -1111,6 +1119,7 @@ async function playLesson(p, lesson, mistakes) {
         for (const n of screen.lipsa === undefined ? all(".salt-piatra").map((b) => Number(b.dataset.n)).filter((n) => n > screen.de && !((n - screen.de) % screen.pas)) : []) document.querySelector(`#area [data-n="${n}"]`).click();
         return all(".salt-varianta").find((b) => b.textContent === String(screen.lipsa))?.click();
       }
+      if (screen?.mec === "citeste") return (all(".choice").find((b) => screen.variante[0].endsWith(b.getAttribute("aria-label") ?? label(b))) || all(".citeste-gata")[0]).click();
       if (screen?.mec === "tren") {
         for (const w of [...screen.fraza.slice(0, -1).split(" "), ...(screen.finaluri ? [screen.fraza.slice(-1)] : [])]) all(".tren-vagon:not(:disabled)").find((b) => b.dataset.cuvant === w).click();
         return;
@@ -2172,7 +2181,7 @@ test("taie: pe linie cu degetul sau dintr-o atingere; nimeni nu primește două 
 test("mecanici: ecranul de acum rămâne după reîncărcare, iar accesibilitatea e bună (axe)", async () => {
   const p = await page(SCREENS.telefon);
   for (const [id, n] of [["litere-1", 2], ["ceas-fix", 1], ["ceas-fix", 3], ["en-ora", 1],
-    ["tare-incet", 2], ["astept-randul", 1], ["furios-respir", 1], ["respir-leu", 1], ["zece-degete", 1], ["bani-1", 3], ["bani-rest", 4], ["impart", 2]]) {
+    ["tare-incet", 2], ["astept-randul", 1], ["furios-respir", 1], ["respir-leu", 1], ["zece-degete", 1], ["bani-1", 3], ["bani-rest", 4], ["impart", 2], ["citesc-doua", 3]]) {
     await openPractice(p, id, n);
     const before = [await barOf(p), await p.textContent("#ask")];
     await p.reload();
@@ -2184,6 +2193,66 @@ test("mecanici: ecranul de acum rămâne după reîncărcare, iar accesibilitate
       .map((v) => `${v.id}: ${v.nodes[0].target}`));
     assert.deepEqual(bad, [], id);
   }
+  await p.context().close();
+});
+
+test("citește: vagonul se trage sau se atinge la rând, vocea spune cuvântul abia după răspuns, iar greșeala nu îl dă de gol", async () => {
+  for (const size of [SCREENS["telefon mic"], [568, 320], [844, 390], SCREENS["tabletă"]]) {
+    const p = await page(size);
+    await openPractice(p, "citesc-trei", 2); // R-A-C
+    const said = () => p.evaluate(() => document.querySelector("#ask").textContent);
+    const linked = () => p.locator(".citeste-tren .is-full").count();
+    const before = await barOf(p);
+    assert.deepEqual(await layoutProblems(p), []);
+    await p.locator(".tren-vagon").nth(2).click(); // nu e la rând: nu se leagă și nu e o greșeală
+    assert.equal(await linked(), 0);
+    assert.equal(await p.locator(".is-wrong").count(), 0);
+    const [from, to] = await p.evaluate(() => [".tren-vagon", ".citeste-tren"].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }));
+    await drag(p, [from, [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2], to]);
+    assert.equal(await linked(), 1);
+    await p.locator(".tren-vagon").nth(1).click();
+    assert.equal(await p.locator(".choice").count(), 0, "variantele vin după ce trenul e întreg");
+    await p.locator(".tren-vagon").nth(2).click();
+    await p.waitForSelector(".choice");
+    await settled(p);
+    assert.deepEqual(await layoutProblems(p), []);
+    assert.equal(await p.getAttribute(".citeste-tren", "aria-label"), "Trenul: RAC");
+    assert.equal(await p.textContent("#area .choices").then((t) => /[a-z]/i.test(t)), false, "numele imaginilor nu se văd");
+    await p.locator('.choice[aria-label="rață"]').click();
+    assert.doesNotMatch(await said(), /rac/i);
+    assert.equal(await barOf(p), before);
+    await p.locator('.choice[aria-label="rac"]').click();
+    await p.waitForFunction(() => /^Rac!/.test(document.querySelector("#ask").textContent));
+    await stepAfter(p, before);
+    assert.deepEqual(p.problems, []);
+    await p.context().close();
+  }
+});
+
+test("citește: numai din tastatură, iar la repetat propoziția vin întâi „Am spus!”, apoi imaginile", async () => {
+  const p = await page(SCREENS.telefon);
+  await openPractice(p, "citesc-doua", 1); // A-M, fără variante
+  let before = await barOf(p);
+  await p.locator(".tren-vagon").first().focus();
+  await p.keyboard.press("Enter");
+  await p.keyboard.press("Space"); // focusul a trecut singur pe vagonul următor
+  await p.waitForSelector(".citeste-gata:focus");
+  await p.keyboard.press("Enter");
+  await stepAfter(p, before);
+  await openPractice(p, "raspund-propozitie", 1);
+  before = await barOf(p);
+  assert.equal(await p.locator(".choice").count(), 0);
+  await p.focus(".citeste-gata");
+  await p.keyboard.press("Enter");
+  await p.waitForSelector(".choice:focus");
+  await settled(p);
+  assert.deepEqual(await layoutProblems(p), []);
+  await p.addScriptTag({ path: AXE });
+  assert.deepEqual(await p.evaluate(async () => (await window.axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] } })).violations.map((v) => v.id)), []);
+  await p.focus('.choice[aria-label="vaca mănâncă iarbă"]');
+  await p.keyboard.press("Enter");
+  await stepAfter(p, before);
+  assert.deepEqual(p.problems, []);
   await p.context().close();
 });
 
@@ -2206,7 +2275,7 @@ test("lecții: conținut complet pentru fiecare materie și vârstă, cu voce pe
     }
     (l.facts || []).forEach((_, i) => { for (const id of [`${l.id}-${i + 1}`, `${l.id}-${i + 1}-q`]) if (!audio("invata", id)) missing.push(id); });
     (l.words || []).forEach((w) => { const id = w.en.toLowerCase().replace(/'/g, "").replace(/ /g, "-"); if (!audio("engleza", `en-${id}`)) missing.push(`en-${id}`); if (!audio("invata", `cum-${id}`)) missing.push(`cum-${id}`); });
-    (l.practica || []).forEach((_, i) => { if (!audio("invata", `${l.id}-p${i + 1}`)) missing.push(`${l.id}-p${i + 1}`); });
+    (l.practica || []).forEach((s, i) => { for (const id of [`${l.id}-p${i + 1}`, ...(s.gata ? [`${l.id}-p${i + 1}-d`] : [])]) if (!audio("invata", id)) missing.push(id); });
     if ((l.sort || l.order) && !audio("invata", `${l.id}-final`)) missing.push(`${l.id}-final`);
   }
   // Replicile noi primesc voce la publicare: acolo (NORMAL=true) nu are voie să lipsească nimic. În verificarea de dinainte

@@ -281,11 +281,34 @@ def check_train(s):
         yield "replica spune chiar propoziția"
 
 
+def check_read(s):
+    wagons, options, done = s.get("vagoane", []), s.get("variante", []), s.get("gata", "")
+    if "vagoane" in s and (not 2 <= len(wagons) <= 4 or any(not re.fullmatch(r"[A-Za-zĂÂÎȘȚăâîșț]{1,3}", w) for w in wagons)):
+        yield "`vagoane`: 2–4 litere sau silabe de cel mult 3 litere, în ordinea citirii"
+    if not wagons and not options:
+        yield "are nevoie de `vagoane`, de `variante` sau de amândouă"
+    if options:
+        pictures = [bool(EMOJI.match(o)) for o in options]
+        if not 2 <= len(options) <= 3 or len(set(options)) != len(options) or len(set(pictures)) > 1:
+            yield "`variante`: 2–3, diferite, toate cu imagine sau toate scrise (prima e cea bună)"
+        elif pictures[0] and any(not label(o) or len(EMOJI.findall(o)) > 2 for o in options):
+            yield "o variantă cu imagine are una sau două imagini și numele ei, pentru cititoarele de ecran"
+        elif any(len(o) > 28 for o in options) and not pictures[0]:
+            yield "o variantă scrisă are cel mult 28 de semne"
+    if not re.search(r"[.!?]$", done) or len(done) > 95:
+        yield "`gata`: ce se aude după ce a citit, cel mult 95 de semne"
+    word = "".join(wagons).lower()
+    if word and re.search(rf"\b{word}\b", s.get("say", "").lower()):
+        yield f"replica spune „{word}” înainte să îl citească copilul"
+    if word and not re.search(rf"\b{word}\b", done.lower()):
+        yield f"`gata` nu spune ce scrie pe tren („{word}”)"
+
+
 FRIENDS = {"lio", "mia", "pufi", "hopi"}
 LEI = {1, 5, 10, 20, 50, 100}  # bancnotele desenate de mecanici.js; toate există (BNR, emisiunea 2026)
 PRACTICE = {"urma": check_trace, "ceas": check_clock, "scena": check_scene, "labirint": check_maze,
             "ritm": check_rhythm, "sufla": check_breath, "degete": check_fingers, "piata": check_market, "taie": check_cut,
-            "salturi": check_jumps, "tren": check_train}
+            "salturi": check_jumps, "tren": check_train, "citeste": check_read}
 
 
 def made(text):
@@ -354,6 +377,8 @@ def check(lesson, icons):
             fail(f"{n}: o variantă prea lungă pentru buton")
         if age == "3-4" and not all(EMOJI.search(o) or "@" in o for o in e["options"]):
             fail(f"{n}: la 3–4 ani fiecare variantă are imagine")
+        if "citit" in e and (e["citit"] is not True or age != "5-6" or any(EMOJI.search(o) or "@" in o for o in e["options"])):
+            fail(f"{n}: `citit`: true = variante scrise pe care, la 5–6 ani, copilul le citește singur")
         right = label(e["options"][0]).lower()
         if len(right) > 3 and re.search(rf"\b{re.escape(right)}\b", e["ask"].lower()):
             fail(f"{n}: întrebarea conține răspunsul")
@@ -384,6 +409,10 @@ def check(lesson, icons):
     if lesson.get("practica"):
         pictures += [s["pic"] for s in lesson["practica"] if "pic" in s] + [m[0] for s in lesson["practica"] for m in s.get("marfa", [])]
         out.extend(check_practice(lesson))
+        reading = [o for s in lesson["practica"] if s.get("mec") == "citeste" for o in s.get("variante", [])]
+        pictures += reading
+        if age != "7-8" and not all(EMOJI.match(o) for o in reading):
+            fail("practica: sub 7 ani, variantele de la „citeste” au imagine")
         pictures += [sign for s in lesson["practica"] for sign in s.get("semne", {}).values()]
     elif not final and not lesson.get("words"):
         fail("lipsește provocarea de la final (practica, sort sau order)")

@@ -395,6 +395,28 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
 .tren-sir.e-gata { animation: tren-pleaca .8s ease; }
 @keyframes tren-pleaca { 50% { transform: translateX(-14px); } }
 
+/* ---------- CITEȘTE ---------- */
+.citeste-joc { --litera: clamp(1.9rem, min(80vw / (var(--n, 5) + 2.4), 7.5vh), 4.2rem); display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 14px; flex: 1; width: 100%; max-width: 860px; }
+.citeste-joc .tren-sir { flex-wrap: nowrap; border-radius: 24px; }
+.citeste-joc .tren-sir.is-near .tren-loc:not(.is-full) { background: #FFE9A8; }
+.citeste-joc .tren-gara { gap: 14px clamp(14px, 6vw, 44px); }
+.citeste-joc .tren-loco img { height: calc(var(--litera) * 2.5); }
+.citeste-joc .tren-loc, .citeste-joc .tren-vagon { min-width: max(48px, calc(var(--litera) * 1.35)); height: max(56px, calc(var(--litera) * 1.7)); }
+.citeste-joc .tren-loc:not(.is-full) { height: max(47px, calc(var(--litera) * 1.7 - 9px)); }
+.citeste-joc .tren-cuvant { padding: 0 .28em; }
+.citeste-tren .tren-loc { transition: margin .4s ease; }
+.citeste-tren.e-legat { --litera: clamp(2.3rem, min(78vw / (var(--n) + .6), 9vh), 5rem); gap: 0; } /* vagoanele lipite și mai mari: literele se citesc legat */
+.citeste-tren.e-legat .tren-loc { min-width: 0; }
+.citeste-tren.e-legat .tren-cuvant { padding: 0 .1em; border-radius: 0; }
+.citeste-tren.e-legat .tren-loc:nth-child(2) .tren-cuvant { padding-left: .3em; border-radius: 12px 0 0 12px; }
+.citeste-tren.e-legat .tren-loc:last-child .tren-cuvant { padding-right: .3em; border-radius: 0 12px 12px 0; }
+.citeste-apoi { display: flex; align-items: center; justify-content: center; width: 100%; }
+.joaca .citeste-gata { display: inline-flex; align-items: center; gap: .4em; min-height: clamp(64px, 12vh, 104px); padding: 0 1.2em; color: #fff; font-size: clamp(1.4rem, 3.4vh, 2.2rem); }
+.citeste-gata > span:first-child { font-size: 1.7em; line-height: 1; }
+.citeste-tren ~ .citeste-apoi .answers-pictures { --lat: min(29vw, 25vh, 250px); flex-wrap: nowrap; }
+.citeste-apoi:first-child .answers-pictures { --lat: min(43vw, 26vh, 280px); }
+.answers .e-doua .opt-icon:last-child { font-size: calc(var(--lat) * .4); white-space: nowrap; }
+
 @media (orientation: landscape) and (max-height: 520px) {
   .salturi { --col: 8; --mare: min((76vw - 40px) / var(--col), 17vh); row-gap: calc(var(--mare) * .5); }
   .salt-sir { --mare: min((74vw - 30px) / var(--n) - 8px, 22vh); }
@@ -403,6 +425,10 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
   .tren-sir, .tren-gara { gap: 5px 8px; }
   .tren-loco img { height: calc(var(--litera) * 3.4); }
   .area:has(> .tren-joc) .lesson-picture { font-size: 15vh; }
+  .citeste-joc { --litera: clamp(1.7rem, 10vh, 3rem); gap: 6px; }
+  .citeste-tren.e-legat { --litera: clamp(1.9rem, 12vh, 3.4rem); }
+  .citeste-tren ~ .citeste-apoi .answers-pictures { --lat: min((76vw - 88px) / 3, 34vh); }
+  .citeste-apoi:first-child .answers-pictures { --lat: min((76vw - 88px) / 3, 48vh); flex-wrap: nowrap; }
 }
 
 @media (prefers-reduced-motion: reduce) {

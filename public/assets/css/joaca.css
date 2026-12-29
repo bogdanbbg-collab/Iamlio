@@ -532,7 +532,7 @@ body.is-playing { overflow: hidden; }
 .confetti i { position: absolute; top: -20px; width: 12px; height: 18px; border-radius: 3px; animation: fall 2.4s linear both; }
 @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
 
-@media (max-width: 480px) {
+@media (max-width: 480px), (orientation: landscape) and (max-width: 640px) and (max-height: 520px) {
   /* pe telefon titlul nu încape lângă „Ieși” și pași: rămâne doar pentru cititoarele de ecran */
   .game-bar { justify-content: space-between; }
   .game-bar h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -606,6 +606,11 @@ body.is-playing { overflow: hidden; }
   .final-stars { --stea: min(13vw, 20vh); }
   .final-sticker { font-size: 20vh; }
   .joaca .final-btn { min-height: 52px; }
+}
+/* telefon mic, culcat (568 × 320): balonul de cinci rânduri și „Continuă” încap întregi */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 640px) {
+  .ask { font-size: .94rem; line-height: 1.2; }
+  .joaca .final-btn { padding: 0 14px; font-size: 1.1rem; }
 }
 /* ecran foarte scund: se poate derula, nu se taie nimic */
 @media (max-height: 300px) {

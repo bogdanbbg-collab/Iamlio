@@ -1,6 +1,6 @@
 /* Mecanicile: ecranele în care copilul face, nu doar alege. Aceleași în lecții („practica” din assets/lectii/<materie>-<vârstă>.json)
    și în jocuri (rundele din assets/jocuri/<joc>.json). Aici stau „urma” (scrie cu degetul), „ceas” (mută acele), „scena” (atinge locul cerut
-   într-o imagine mare), „labirint” (Lio merge pe un drum), „ritm”, „sufla”, „degete”, „piata”, „taie”, „salturi” și „tren”.
+   într-o imagine mare), „labirint” (Lio merge pe un drum), „ritm”, „sufla”, „degete”, „piata”, „taie”, „salturi”, „tren” și „citeste”.
    O mecanică nouă: Mecanici.add("nume", function (o, tools, done) { … }) desenează în Joaca.area și cheamă done() la
    reușită. o = ecranul, tools = { options, picture, id, praise… } din run; o funcție pusă în
    tools.heard e chemată după ce Lio a spus replica, iar tools.again pe loc, când copilul îl atinge ca s-o repete. O încercare greșită: Joaca.wrong(nod). Rundele jocurilor, coșurile și
@@ -2161,6 +2161,115 @@ window.Mecanici = (function () {
     });
     if (o.pic) tools.picture(o.pic);
     J.area.appendChild(game);
+  });
+
+  // ---------- CITEȘTE: copilul leagă vagoanele și citește singur; vocea confirmă abia la sfârșit ----------
+  // { vagoane: ["N", "A", "S"] = litere sau silabe, în ordine (fără ele, copilul repetă ce a spus Lio),
+  //   variante: ["👃 nas", …] = apoi alege ce a citit, prima e cea bună; se văd doar imaginile, numele e pentru cititoarele de ecran.
+  //   Fără variante, spune singur când e gata. gata: ce se aude după aceea (e lauda ecranului, din invata.js și jocuri.js) }
+
+  add("citeste", function (o, tools, done) {
+    var parts = o.vagoane || [];
+    var game = el("div", "citeste-joc");
+    var after = el("div", "citeste-apoi"); // gara cu vagoane, apoi butonul sau variantele: același loc de pe ecran
+    var track = null;
+    var nodes = [];
+    var at = 0;
+    if (parts.length) {
+      track = game.appendChild(el("div", "tren-sir citeste-tren"));
+      track.style.setProperty("--n", parts.join("").length + parts.length);
+      track.dataset.mic = 1;
+      track.appendChild(el("div", "tren-loco")).appendChild(J.image("tren-loco"));
+      parts.forEach(function () { track.appendChild(el("div", "tren-loc")); });
+      name();
+    }
+    game.appendChild(after);
+    J.area.appendChild(game);
+
+    function name() { // cititorul de ecran află ce e deja legat; întreg, trenul e chiar cuvântul
+      track.setAttribute("role", "img");
+      track.setAttribute("aria-label", at ? "Trenul: " + parts.slice(0, at).join("") : "Trenul, încă fără vagoane");
+    }
+
+    function wagon(i) {
+      var body = el("span", "tren-cuvant", parts[i]);
+      body.style.backgroundColor = WAGONS[i % WAGONS.length];
+      return body;
+    }
+
+    // Vagoanele stau deja în ordine: aici se citește, nu se ghicește. Altul decât cel la rând doar îl arată pe acela.
+    function couple(i, ghost) {
+      if (J.isLocked() || i !== at) {
+        if (ghost) ghost.back();
+        if (i > at) J.replay(nodes[at], "e-puls");
+        return;
+      }
+      var node = nodes[i];
+      var focused = document.activeElement === node;
+      ghost = ghost || J.lift(node);
+      node.disabled = true;
+      node.classList.add("is-gone");
+      var place = track.children[i + 1];
+      place.classList.add("is-full");
+      var put = place.appendChild(wagon(i));
+      at++;
+      name();
+      Efecte.sound("couple");
+      if (at < parts.length) {
+        if (focused) nodes[at].focus({ preventScroll: true });
+        ghost.into(put);
+        return;
+      }
+      ghost.into(put, function () {
+        track.classList.add("e-legat");
+        after.textContent = "";
+        if (o.variante) choose();
+        else tell("Am citit!");
+        if (focused) after.querySelector("button").focus({ preventScroll: true });
+      });
+    }
+
+    function tell(text) {
+      var node = button("pill citeste-gata");
+      node.appendChild(el("span", "", "👄")).setAttribute("aria-hidden", "true");
+      node.appendChild(el("span", "", text));
+      node.addEventListener("click", function () {
+        if (J.isLocked()) return;
+        if (track || !o.variante) {
+          done();
+          return;
+        }
+        var focused = document.activeElement === node;
+        after.textContent = "";
+        choose();
+        if (focused) after.querySelector("button").focus({ preventScroll: true });
+      });
+      after.appendChild(node);
+    }
+
+    function choose() {
+      var pictures = Imagini.parse(o.variante[0]).icon;
+      var box = J.choices(J.shuffle(o.variante).map(function (text) {
+        var parsed = Imagini.parse(text);
+        var node = Imagini.face(pictures ? parsed.icon : text);
+        if (Array.from(parsed.icon || "").filter(function (c) { return c !== "\uFE0F"; }).length > 1) node.classList.add("e-doua");
+        return { node: node, label: pictures ? parsed.text : undefined, right: text === o.variante[0] };
+      }), "answers " + (pictures ? "answers-pictures" : "answers-long"), function () { done(); });
+      after.appendChild(box);
+      J.say("acum-alege");
+    }
+
+    if (!parts.length) {
+      tell("Am spus!");
+      return;
+    }
+    var yard = after.appendChild(el("div", "tren-gara"));
+    nodes = parts.map(function (part, i) {
+      var node = yard.appendChild(button("tren-vagon", undefined, "vagonul " + part));
+      node.appendChild(wagon(i));
+      J.draggable(node, function () { return [track]; }, function (place, ghost) { couple(i, ghost); }, function () { couple(i); });
+      return node;
+    });
   });
 
   return { add: add, knows: knows, play: play, run: run, clock: function (time) { return face(time).node; }, money: moneyPicture, hands: handsPicture, SIGNS: SIGNS, ROADS: ROADS };

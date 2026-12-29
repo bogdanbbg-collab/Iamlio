@@ -171,6 +171,28 @@ class Practice(unittest.TestCase):
             for n, screen in enumerate(lesson["practica"], 1):
                 self.assertEqual([s.text for s in items[f"{name}-p{n}.mp3"]], [screen["say"]])
                 self.assertIn(f"{name}-p{n}", view)
+                if screen.get("gata"):
+                    self.assertEqual([s.text for s in items[f"{name}-p{n}-d.mp3"]], [screen["gata"]])
+                    self.assertIn(f"{name}-p{n}-d", view)
+
+    def test_words_the_child_reads_alone_are_not_spoken_first(self):
+        items = dict(stories.lesson_items())
+        alone = [(name, n, f) for name, lesson in LESSONS.items() for n, f in enumerate(lesson.get("facts") or [], 1) if f.get("citit")]
+        self.assertGreater(len(alone), 10)
+        for name, n, fact in alone:
+            self.assertEqual([s.text for s in items[f"{name}-{n}-q.mp3"]], [fact["ask"]])
+
+    def test_mistakes_are_found_in_reading(self):
+        import verifica_lectii
+        read = {"mec": "citeste", "vagoane": ["N", "A", "S"], "variante": ["👃 nas", "☁️ nor"], "say": "Citește!", "gata": "Nas! Bravo."}
+        repeat = {"mec": "citeste", "variante": ["🐮🌿 vaca paște", "🐴🌿 calul paște"], "say": "Vaca paște!", "gata": "Vaca paște."}
+        written = {**read, "variante": ["pe față", "pe picior"]}
+        for good, bad in ((read, [{"vagoane": ["N"]}, {"vagoane": ["N", "asta"]}, {"say": "Citește nas!"}, {"gata": "Bravo!"}, {"gata": ""},
+                                  {"variante": ["👃 nas"]}, {"variante": ["👃 nas", "nor"]}, {"variante": ["👃", "☁️ nor"]}]),
+                          (repeat, [{"variante": []}, {"gata": "fără punct"}]), (written, [{"variante": ["pe față", "x" * 29]}])):
+            self.assertEqual(list(verifica_lectii.check_read(good)), [], good)
+            for change in bad:
+                self.assertTrue(list(verifica_lectii.check_read({**good, **change})), change)
 
     def test_every_mechanic_of_the_page_is_checked(self):
         import verifica_lectii

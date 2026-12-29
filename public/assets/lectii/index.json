@@ -11,7 +11,8 @@
  "replici": {
   "vesel": {
    "meniu-invata": "Ce învățăm astăzi? Alege o lecție și hai să descoperim ceva nou!",
-   "en-asculta": "Ascultă și alege imaginea."
+   "en-asculta": "Ascultă și alege imaginea.",
+   "acum-alege": "Acum alege ce se potrivește!"
   }
  },
  "unitati": [
@@ -70,6 +71,14 @@
    "name": "Literele mari",
    "sticker": ["✏️", "creion"],
    "rec": "rec-literele-mari"
+  },
+  {
+   "id": "citesc-cuvant",
+   "subject": "romana",
+   "age": "5-6",
+   "name": "Citesc primul cuvânt",
+   "sticker": ["🚃", "vagon"],
+   "rec": "rec-citesc-cuvant"
   },
   {
    "id": "povestesc-bine",
@@ -652,6 +661,14 @@
    "unit": "povestesc"
   },
   {
+   "id": "raspund-propozitie",
+   "title": "Spun mai mult",
+   "icon": "💬",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "povestesc"
+  },
+  {
    "id": "silabe",
    "title": "Silabe",
    "icon": "👏",
@@ -763,6 +780,39 @@
    "unit": "literele-mari"
   },
   {
+   "id": "citesc-doua",
+   "title": "Două sunete se iau de mână",
+   "icon": "🤝",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "citesc-cuvant"
+  },
+  {
+   "id": "citesc-silabe",
+   "title": "Ma, me, mi",
+   "icon": "🎶",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "citesc-cuvant"
+  },
+  {
+   "id": "citesc-trei",
+   "title": "Primele cuvinte: nas, rac, lup",
+   "icon": "🐺",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "citesc-cuvant"
+  },
+  {
+   "id": "citesc-mama",
+   "title": "MA-MA, LU-NĂ",
+   "tts": "Mama, lună",
+   "icon": "🌙",
+   "age": "5-6",
+   "subject": "romana",
+   "unit": "citesc-cuvant"
+  },
+  {
    "id": "unul-multe",
    "title": "Unul și mai multe",
    "icon": "🍎",
@@ -833,6 +883,14 @@
    "title": "b sau d?",
    "tts": "Litera b sau litera d?",
    "icon": "🥖",
+   "age": "7-8",
+   "subject": "romana",
+   "unit": "litere-incurca"
+  },
+  {
+   "id": "b-d-cuvinte",
+   "title": "Citesc cu b și d",
+   "icon": "🫘",
    "age": "7-8",
    "subject": "romana",
    "unit": "litere-incurca"

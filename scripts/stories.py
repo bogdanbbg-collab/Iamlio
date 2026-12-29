@@ -1304,7 +1304,7 @@ def games_items():
 
 def lesson_items():
     """Ce spune Lio în lecții (/invata/), cu aceleași nume ca în assets/js/invata.js: <lecție>-<n> (explicația),
-    <lecție>-<n>-q (întrebarea), <lecție>-p<n> (ecranele „practica”), <lecție>-final (provocarea) și cum-<cuvânt englezesc> (ce înseamnă, în română);
+    <lecție>-<n>-q (întrebarea), <lecție>-p<n> (ecranele „practica”) și <lecție>-p<n>-d (ce se aude după ele), <lecție>-final (provocarea) și cum-<cuvânt englezesc> (ce înseamnă, în română);
     apoi replicile lecțiilor și jocurilor cu tehnică (scripts/lectii.py)."""
     data = lectii.all_lessons()
     items = []
@@ -1318,7 +1318,8 @@ def lesson_items():
             add(f"{lesson['id']}-{n}", "vesel", fact["teach"])
             # la 5–6 ani, variantele scrise (fără imagine) se și citesc, în ordine alfabetică, ca să nu dea răspunsul
             options = sorted(fact["options"])
-            words = lesson["age"] == "5-6" and all(len(o) > 1 and o[0].isalpha() for o in options)
+            # (nu și la `citit`: acolo copilul le citește singur)
+            words = lesson["age"] == "5-6" and not fact.get("citit") and all(len(o) > 1 and o[0].isalpha() for o in options)
             add(f"{lesson['id']}-{n}-q", "mirat", fact["ask"], *([options_sentence([{"text": o} for o in options])] if words else []))
         for word in lesson.get("words") or []:
             name = f"cum-{lectii.slug(word['en'])}"
@@ -1327,6 +1328,8 @@ def lesson_items():
                 add(name, "vesel", data["cum"].replace("{ro}", word["ro"]))
         for n, screen in enumerate(lesson.get("practica") or [], start=1):
             add(f"{lesson['id']}-p{n}", "vesel", screen["say"])
+            if screen.get("gata"):
+                add(f"{lesson['id']}-p{n}-d", "entuziasmat", screen["gata"])
         final = lesson.get("sort") or lesson.get("order")
         if final:
             add(f"{lesson['id']}-final", "vesel", final["ask"])

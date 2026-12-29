@@ -49,6 +49,12 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
     sărit, iar acela lipsește și se alege din trei; aici `pas` poate fi și negativ (înapoi).
   - `tren`: `fraza` = o propoziție de 3–6 cuvinte, ale cărei vagoane se pun în ordine. `finaluri` = semnul de la sfârșit e și el un vagon: ["."] sau, de
     ales, ["?", "!"]; fără el, semnul vine singur la final. `altele` = alte ordini la fel de corecte. `pic` = imaginea de sus. Replica nu spune propoziția.
+  - `citeste`: copilul citește singur, iar vocea confirmă abia după. `vagoane` = 2–4 litere sau silabe (cel mult 3 litere), deja în ordine: le leagă
+    de tren (tras sau atins), citește, apoi alege dintre `variante` (2–3, prima e cea bună) ce scrie. Se văd doar imaginile („👃 nas”: numele e
+    pentru cititoarele de ecran); două imagini („🐮🌿 …”) = o propoziție; la 7–8 ani, variantele pot fi scrise. Fără `variante`, apasă „Am citit!”.
+    Fără `vagoane`, repetă cu voce tare propoziția din `say`, apasă „Am spus!” și alege: fără microfon și fără „greșit” la vorbit.
+    `gata` (obligatoriu aici) = ce se aude la reușită, în locul laudei (`<lecție>-p<n>-d`); spune cuvântul de pe tren, iar `say` nu îl spune.
+- `gata` merge la orice ecran din `practica`. `citit: true` la o noțiune de 5–6 ani: variantele scrise nu se rostesc, copilul le citește singur.
 - `"@bani 5 1 1"` (cel mult 4 bancnote, desenate de noi) și `"@degete 7"` (două palme; `"@degete 7 ascunse"`: cele culcate stau sub o păturică) pot sta și ele oriunde stă o imagine.
 - Un ceas cu ace poate sta oriunde stă o imagine: `"@ceas 3:30"` în `pic`, `askPic` sau `options`.
 - `scene`: apus, gradina, iarna, lac, padure, toamna, pajiste.

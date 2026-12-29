@@ -120,7 +120,9 @@
     return function () {
       var id = lesson.id + "-p" + (n + 1);
       J.scene(lesson.scene);
-      Mecanici.run(screen, screen.en ? { id: id, say: [id, "en-" + slug(screen.en)], text: screen.say + " „" + screen.en + "”" } : { id: id });
+      var o = screen.en ? { id: id, say: [id, "en-" + slug(screen.en)], text: screen.say + " „" + screen.en + "”" } : { id: id };
+      if (screen.gata) o.praise = function () { return id + "-d"; }; // ce se aude după reușită, în locul laudei
+      Mecanici.run(screen, o);
     };
   }
 
@@ -200,7 +202,10 @@
         english["en-" + slug(w.en)] = w.en;
         lines["cum-" + slug(w.en)] = index.cum.replace("{ro}", w.ro);
       });
-      (l.practica || []).forEach(function (s, i) { lines[l.id + "-p" + (i + 1)] = s.say; });
+      (l.practica || []).forEach(function (s, i) {
+        lines[l.id + "-p" + (i + 1)] = s.say;
+        if (s.gata) lines[l.id + "-p" + (i + 1) + "-d"] = s.gata;
+      });
       if (l.sort || l.order) lines[l.id + "-final"] = (l.sort || l.order).ask;
     });
     J.addLines("invata", lines, voices.invata);
