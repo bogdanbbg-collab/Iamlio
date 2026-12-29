@@ -194,11 +194,12 @@ PRACTICE = {"urma": check_trace, "ceas": check_clock, "scena": check_scene, "lab
 
 
 def made(text):
-    """Imaginile desenate de mecanici.js: un ceas, bancnote („@bani 5 1”), două palme („@degete 7”)."""
+    """Imaginile desenate de cod: un ceas, bancnote („@bani 5 1”), două palme („@degete 7”), o formă („@forma stea galben mic”)."""
     if text.startswith("@bani "):
         values = text[6:].split(" ")
         return len(values) <= 4 and all(v.isdigit() and int(v) in LEI for v in values)
-    return bool(CLOCK.fullmatch(text) or re.fullmatch(r"@degete (\d|10)", text))
+    return bool(CLOCK.fullmatch(text) or re.fullmatch(r"@degete (\d|10)", text)
+                or re.fullmatch(r"@forma (cerc|patrat|triunghi|stea|inima)( rosu| galben| albastru| verde| mov)?( mic| mijlociu)?", text))
 
 
 def icon_codes():

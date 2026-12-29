@@ -631,7 +631,10 @@ window.Joaca = (function () {
       area.classList.add("are-urmator");
     }
     var again = button("pill final-btn" + (game.next ? " final-mic" : ""), "Încă o dată");
-    again.addEventListener("click", function () { open(game.again || game.id); });
+    again.addEventListener("click", function () {
+      if (game.again) swap(game.again); // nivelul rămâne în adresă: o reîncărcare nu duce la alegerea nivelurilor
+      else open(game.id);
+    });
     var other = button("pill pill-alt final-btn" + (game.next ? " final-mic" : ""), config.other);
     other.addEventListener("click", goToMenu);
     actions.appendChild(again);

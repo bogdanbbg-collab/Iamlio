@@ -1,0 +1,103 @@
+{
+ "jocuri": [
+  {
+   "id": "hraneste",
+   "age": "3-4",
+   "title": "Hrănește-l pe Lio",
+   "icon": "🍎",
+   "scene": "gradina",
+   "color": "#FFD9CF",
+   "vechi": true,
+   "niveluri": [
+    {
+     "titlu": "Două bunătăți",
+     "runde": [
+      {
+       "cate": 5,
+       "din": [
+        {"mec": "hraneste", "say": "vreau-mar", "vrea": ["mar"], "cate": 2},
+        {"mec": "hraneste", "say": "vreau-banana", "vrea": ["banana"], "cate": 2},
+        {"mec": "hraneste", "say": "vreau-morcov", "vrea": ["morcov"], "cate": 2},
+        {"mec": "hraneste", "say": "vreau-capsuna", "vrea": ["capsuna"], "cate": 2},
+        {"mec": "hraneste", "say": "vreau-struguri", "vrea": ["struguri"], "cate": 2},
+        {"mec": "hraneste", "say": "vreau-pepene", "vrea": ["pepene"], "cate": 2},
+        {"mec": "hraneste", "say": "vreau-paine", "vrea": ["paine"], "cate": 2},
+        {"mec": "hraneste", "say": "vreau-branza", "vrea": ["branza"], "cate": 2},
+        {"mec": "hraneste", "say": "vreau-para", "vrea": ["para"], "cate": 2},
+        {"mec": "hraneste", "say": "vreau-rosie", "vrea": ["rosie"], "cate": 2},
+        {"mec": "hraneste", "say": "vreau-inghetata", "vrea": ["inghetata"], "cate": 2},
+        {"mec": "hraneste", "say": "vreau-biscuite", "vrea": ["biscuite"], "cate": 2}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Mai multe bunătăți",
+     "runde": [
+      {
+       "cate": 2,
+       "din": [
+        {"mec": "hraneste", "say": "vreau-mar", "vrea": ["mar"], "cate": 3},
+        {"mec": "hraneste", "say": "vreau-morcov", "vrea": ["morcov"], "cate": 3},
+        {"mec": "hraneste", "say": "vreau-paine", "vrea": ["paine"], "cate": 3},
+        {"mec": "hraneste", "say": "vreau-struguri", "vrea": ["struguri"], "cate": 3},
+        {"mec": "hraneste", "say": "vreau-inghetata", "vrea": ["inghetata"], "cate": 3}
+       ]
+      },
+      {
+       "cate": 3,
+       "din": [
+        {"mec": "hraneste", "say": "vreau-banana", "vrea": ["banana"], "cate": 4},
+        {"mec": "hraneste", "say": "vreau-capsuna", "vrea": ["capsuna"], "cate": 4},
+        {"mec": "hraneste", "say": "vreau-pepene", "vrea": ["pepene"], "cate": 4},
+        {"mec": "hraneste", "say": "vreau-branza", "vrea": ["branza"], "cate": 4},
+        {"mec": "hraneste", "say": "vreau-para", "vrea": ["para"], "cate": 4},
+        {"mec": "hraneste", "say": "vreau-rosie", "vrea": ["rosie"], "cate": 4},
+        {"mec": "hraneste", "say": "vreau-biscuite", "vrea": ["biscuite"], "cate": 4}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Două la rând",
+     "runde": [
+      {
+       "cate": 5,
+       "din": [
+        {"mec": "hraneste", "say": "Mi-e foame! Vreau un măr și o banană.", "vrea": ["mar", "banana"], "cate": 4, "apoi": "hraneste-apoi"},
+        {"mec": "hraneste", "say": "Mi-e foame! Vreau un morcov și o pară.", "vrea": ["morcov", "para"], "cate": 4, "apoi": "hraneste-apoi"},
+        {"mec": "hraneste", "say": "Mi-e foame! Vreau o pâine și o bucată de brânză.", "vrea": ["paine", "branza"], "cate": 4, "apoi": "hraneste-apoi"},
+        {"mec": "hraneste", "say": "Mi-e foame! Vreau o căpșună și o înghețată.", "vrea": ["capsuna", "inghetata"], "cate": 4, "apoi": "hraneste-apoi"},
+        {"mec": "hraneste", "say": "Mi-e foame! Vreau niște struguri și un biscuit.", "vrea": ["struguri", "biscuite"], "cate": 4, "apoi": "hraneste-apoi"},
+        {"mec": "hraneste", "say": "Mi-e foame! Vreau o roșie și o bucată de brânză.", "vrea": ["rosie", "branza"], "cate": 4, "apoi": "hraneste-apoi"},
+        {"mec": "hraneste", "say": "Mi-e foame! Vreau o felie de pepene și o pară.", "vrea": ["pepene", "para"], "cate": 4, "apoi": "hraneste-apoi"},
+        {"mec": "hraneste", "say": "Mi-e foame! Vreau o banană și un morcov.", "vrea": ["banana", "morcov"], "cate": 4, "apoi": "hraneste-apoi"},
+        {"mec": "hraneste", "say": "Mi-e foame! Vreau niște struguri și un măr.", "vrea": ["struguri", "mar"], "cate": 4, "apoi": "hraneste-apoi"},
+        {"mec": "hraneste", "say": "Mi-e foame! Vreau o pâine și o roșie.", "vrea": ["paine", "rosie"], "cate": 4, "apoi": "hraneste-apoi"}
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "lucruri": {
+  "mar": ["🍎", "măr"],
+  "banana": ["🍌", "banană"],
+  "morcov": ["🥕", "morcov"],
+  "capsuna": ["🍓", "căpșună"],
+  "struguri": ["🍇", "struguri"],
+  "pepene": ["🍉", "pepene"],
+  "paine": ["🍞", "pâine"],
+  "branza": ["🧀", "brânză"],
+  "para": ["🍐", "pară"],
+  "rosie": ["🍅", "roșie"],
+  "inghetata": ["🍦", "înghețată"],
+  "biscuite": ["🍪", "biscuit"]
+ },
+ "seamana": [["mar", "rosie", "capsuna"]],
+ "laude": ["bun-1", "bun-2", "bun-3"],
+ "replici": {
+  "hraneste-apoi": "Mmm, ce bun! Mai vreau ceva. Ții minte ce?"
+ }
+}

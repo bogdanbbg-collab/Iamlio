@@ -1,0 +1,191 @@
+{
+ "jocuri": [
+  {
+   "id": "numara",
+   "age": "5-6",
+   "title": "Numără cu Lio",
+   "icon": "🐞",
+   "scene": "toamna",
+   "color": "#FFD6DE",
+   "vechi": true,
+   "niveluri": [
+    {
+     "titlu": "Până la șase",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "numara", "say": "numara", "ce": "buburuza", "cate": 2},
+        {"mec": "numara", "say": "numara", "ce": "peste", "cate": 3},
+        {"mec": "numara", "say": "numara", "ce": "stea", "cate": 2},
+        {"mec": "numara", "say": "numara", "ce": "floare", "cate": 3},
+        {"mec": "numara", "say": "numara", "ce": "fluture", "cate": 2},
+        {"mec": "numara", "say": "numara", "ce": "pui", "cate": 3},
+        {"mec": "numara", "say": "numara", "ce": "capsuna", "cate": 2}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "numara", "say": "numara", "ce": "buburuza", "cate": 3},
+        {"mec": "numara", "say": "numara", "ce": "peste", "cate": 4},
+        {"mec": "numara", "say": "numara", "ce": "stea", "cate": 3},
+        {"mec": "numara", "say": "numara", "ce": "floare", "cate": 4},
+        {"mec": "numara", "say": "numara", "ce": "fluture", "cate": 3},
+        {"mec": "numara", "say": "numara", "ce": "pui", "cate": 4},
+        {"mec": "numara", "say": "numara", "ce": "capsuna", "cate": 3}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "numara", "say": "numara", "ce": "buburuza", "cate": 4},
+        {"mec": "numara", "say": "numara", "ce": "peste", "cate": 5},
+        {"mec": "numara", "say": "numara", "ce": "stea", "cate": 4},
+        {"mec": "numara", "say": "numara", "ce": "floare", "cate": 5},
+        {"mec": "numara", "say": "numara", "ce": "fluture", "cate": 4},
+        {"mec": "numara", "say": "numara", "ce": "pui", "cate": 5},
+        {"mec": "numara", "say": "numara", "ce": "capsuna", "cate": 4}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "numara", "say": "numara", "ce": "buburuza", "cate": 5},
+        {"mec": "numara", "say": "numara", "ce": "peste", "cate": 6},
+        {"mec": "numara", "say": "numara", "ce": "stea", "cate": 5},
+        {"mec": "numara", "say": "numara", "ce": "floare", "cate": 6},
+        {"mec": "numara", "say": "numara", "ce": "fluture", "cate": 5},
+        {"mec": "numara", "say": "numara", "ce": "pui", "cate": 6},
+        {"mec": "numara", "say": "numara", "ce": "capsuna", "cate": 5}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "numara", "say": "numara", "ce": "buburuza", "cate": 6},
+        {"mec": "numara", "say": "numara", "ce": "peste", "cate": 2},
+        {"mec": "numara", "say": "numara", "ce": "stea", "cate": 6},
+        {"mec": "numara", "say": "numara", "ce": "floare", "cate": 2},
+        {"mec": "numara", "say": "numara", "ce": "fluture", "cate": 6},
+        {"mec": "numara", "say": "numara", "ce": "pui", "cate": 2},
+        {"mec": "numara", "say": "numara", "ce": "capsuna", "cate": 6}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Până la zece, amestecate",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "numara", "say": "numai-buburuza", "ce": "buburuza", "cate": 4, "printre": ["peste", 3]},
+        {"mec": "numara", "say": "numai-peste", "ce": "peste", "cate": 4, "printre": ["stea", 3]},
+        {"mec": "numara", "say": "numai-fluture", "ce": "fluture", "cate": 4, "printre": ["pui", 3]}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "numara", "say": "numai-stea", "ce": "stea", "cate": 5, "printre": ["peste", 4]},
+        {"mec": "numara", "say": "numai-pui", "ce": "pui", "cate": 6, "printre": ["buburuza", 3]},
+        {"mec": "numara", "say": "numai-capsuna", "ce": "capsuna", "cate": 6, "printre": ["floare", 3]}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "numara", "say": "numai-floare", "ce": "floare", "cate": 7, "printre": ["fluture", 3]},
+        {"mec": "numara", "say": "numai-peste", "ce": "peste", "cate": 7, "printre": ["capsuna", 3]},
+        {"mec": "numara", "say": "numai-buburuza", "ce": "buburuza", "cate": 7, "printre": ["pui", 3]}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "numara", "say": "numai-fluture", "ce": "fluture", "cate": 8, "printre": ["stea", 3]},
+        {"mec": "numara", "say": "numai-capsuna", "ce": "capsuna", "cate": 9, "printre": ["peste", 2]},
+        {"mec": "numara", "say": "numai-stea", "ce": "stea", "cate": 8, "printre": ["buburuza", 3]}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "numara", "say": "numai-pui", "ce": "pui", "cate": 10, "printre": ["peste", 2]},
+        {"mec": "numara", "say": "numai-peste", "ce": "peste", "cate": 10, "printre": ["floare", 2]},
+        {"mec": "numara", "say": "numai-floare", "ce": "floare", "cate": 9, "printre": ["buburuza", 3]}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Până la douăzeci, cu zecea",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "numara", "say": "numara-zeci", "ce": "buburuza", "cate": 11, "zeci": 1, "min": 10, "max": 20},
+        {"mec": "numara", "say": "numara-zeci", "ce": "stea", "cate": 12, "zeci": 1, "min": 10, "max": 20},
+        {"mec": "numara", "say": "numara-zeci", "ce": "pui", "cate": 12, "zeci": 1, "min": 10, "max": 20}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "numara", "say": "numara-zeci", "ce": "peste", "cate": 13, "zeci": 1, "min": 10, "max": 20},
+        {"mec": "numara", "say": "numara-zeci", "ce": "floare", "cate": 14, "zeci": 1, "min": 10, "max": 20},
+        {"mec": "numara", "say": "numara-zeci", "ce": "capsuna", "cate": 14, "zeci": 1, "min": 10, "max": 20}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "numara", "say": "numara-zeci", "ce": "fluture", "cate": 15, "zeci": 1, "min": 10, "max": 20},
+        {"mec": "numara", "say": "numara-zeci", "ce": "stea", "cate": 16, "zeci": 1, "min": 10, "max": 20},
+        {"mec": "numara", "say": "numara-zeci", "ce": "pui", "cate": 15, "zeci": 1, "min": 10, "max": 20}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "numara", "say": "numara-zeci", "ce": "buburuza", "cate": 17, "zeci": 1, "min": 10, "max": 20},
+        {"mec": "numara", "say": "numara-zeci", "ce": "capsuna", "cate": 18, "zeci": 1, "min": 10, "max": 20},
+        {"mec": "numara", "say": "numara-zeci", "ce": "peste", "cate": 19, "zeci": 1, "min": 10, "max": 20}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "numara", "say": "numara-doua-cutii", "ce": "stea", "cate": 20, "zeci": 2, "min": 10, "max": 20},
+        {"mec": "numara", "say": "numara-doua-cutii", "ce": "peste", "cate": 20, "zeci": 2, "min": 10, "max": 20},
+        {"mec": "numara", "say": "numara-doua-cutii", "ce": "buburuza", "cate": 20, "zeci": 2, "min": 10, "max": 20}
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "lucruri": {
+  "buburuza": ["🐞", "buburuză"],
+  "peste": ["🐟", "pește"],
+  "stea": ["⭐", "stea"],
+  "floare": ["🌻", "floare"],
+  "fluture": ["🦋", "fluture"],
+  "pui": ["🐥", "pui"],
+  "capsuna": ["🍓", "căpșună"]
+ },
+ "seamana": [["buburuza", "capsuna"], ["stea", "floare", "pui"]],
+ "replici": {
+  "numai-buburuza": "Numără doar buburuzele! Câte sunt?",
+  "numai-peste": "Numără doar peștii! Câți sunt?",
+  "numai-stea": "Numără doar stelele! Câte sunt?",
+  "numai-floare": "Numără doar florile! Câte sunt?",
+  "numai-fluture": "Numără doar fluturii! Câți sunt?",
+  "numai-pui": "Numără doar puii! Câți sunt?",
+  "numai-capsuna": "Numără doar căpșunile! Câte sunt?",
+  "numara-zeci": "Cutia plină are zece. Atinge-o, numără mai departe și alege numărul!",
+  "numara-doua-cutii": "Două cutii pline, cu câte zece! Câte sunt în total?"
+ }
+}

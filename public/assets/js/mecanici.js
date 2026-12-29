@@ -1,9 +1,10 @@
-/* Mecanicile din lecțiile obișnuite: ecranele „practica” dintr-o lecție (assets/lectii/<materie>-<vârstă>.json), în care
-   copilul face, nu doar alege. Aici stau „urma” (scrie cu degetul), „ceas” (mută acele), „scena” (atinge locul cerut
+/* Mecanicile: ecranele în care copilul face, nu doar alege. Aceleași în lecții („practica” din assets/lectii/<materie>-<vârstă>.json)
+   și în jocuri (rundele din assets/jocuri/<joc>.json). Aici stau „urma” (scrie cu degetul), „ceas” (mută acele), „scena” (atinge locul cerut
    într-o imagine mare), „labirint” (Lio merge pe un drum), „ritm”, „sufla”, „degete”, „piata” și „taie”.
    O mecanică nouă: Mecanici.add("nume", function (o, tools, done) { … }) desenează în Joaca.area și cheamă done() la
-   reușită. o = ecranul din lecție, tools = { options, picture, id } din invata.js; o funcție pusă în
-   tools.heard e chemată după ce Lio a spus replica. O încercare greșită: Joaca.wrong(nod).
+   reușită. o = ecranul, tools = { options, picture, id, praise… } din run; o funcție pusă în
+   tools.heard e chemată după ce Lio a spus replica. O încercare greșită: Joaca.wrong(nod). Rundele jocurilor, coșurile și
+   ordonarea sunt înregistrate la fel, în runde.js.
    Bara, stelele, vocea, reluarea și „Ieși” sunt ale motorului (joaca.js). Fiecare mecanică merge și numai din atingeri,
    și de la tastatură. Câmpurile fiecăreia sunt verificate în scripts/verifica_lectii.py. */
 window.Mecanici = (function () {
@@ -22,6 +23,20 @@ window.Mecanici = (function () {
   }
 
   function play(screen, tools, done) { known[screen.mec](screen, tools, done); }
+
+  // Lio spune replica, iar mecanica își desenează ecranul. o: { id: replica (și ce repetă Lio), say: tot ce se aude (altfel, id),
+  // text: ce scrie în balon (altfel, textul replicii), quiet: replica doar se arată, praise(): lauda, words, alike: vezi runde.js }
+  // done(animate, line): vezi Joaca.won; fără line, lauda.
+  function run(screen, o) {
+    var tools = { id: o.id, options: Imagini.options, picture: Imagini.picture, praise: o.praise || J.praise, words: o.words || {}, alike: o.alike || [] };
+    function heard() {
+      if (tools.heard) tools.heard();
+      J.rest();
+    }
+    if (o.quiet) J.show(o.id);
+    else J.ask(o.say || o.id, o.text, heard);
+    play(screen, tools, function (animate, line) { J.won(line || tools.praise(), animate); });
+  }
 
   function svg(tag, attributes, parent) {
     var node = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -1655,5 +1670,5 @@ window.Mecanici = (function () {
     draw();
   });
 
-  return { add: add, knows: knows, play: play, clock: function (time) { return face(time).node; }, money: moneyPicture, hands: handsPicture, SIGNS: SIGNS };
+  return { add: add, knows: knows, play: play, run: run, clock: function (time) { return face(time).node; }, money: moneyPicture, hands: handsPicture, SIGNS: SIGNS };
 })();

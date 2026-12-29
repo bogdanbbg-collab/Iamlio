@@ -1,0 +1,103 @@
+{
+ "jocuri": [
+  {
+   "id": "cuvinte",
+   "age": "7-8",
+   "title": "Scrie cuvântul",
+   "icon": "✏️",
+   "scene": "iarna",
+   "color": "#E6DAFA",
+   "vechi": true,
+   "niveluri": [
+    {
+     "titlu": "Cuvinte scurte",
+     "runde": [
+      {
+       "cate": 2,
+       "din": [
+        {"mec": "cuvant", "say": "scrie-urs", "cuvant": "URS", "pic": "🐻"},
+        {"mec": "cuvant", "say": "scrie-mar", "cuvant": "MĂR", "pic": "🍎"},
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul leu!", "cuvant": "LEU", "pic": "🦁"},
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul lup!", "cuvant": "LUP", "pic": "🐺"},
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul nas!", "cuvant": "NAS", "pic": "👃"}
+       ]
+      },
+      {
+       "cate": 3,
+       "din": [
+        {"mec": "cuvant", "say": "scrie-tren", "cuvant": "TREN", "pic": "🚂"},
+        {"mec": "cuvant", "say": "scrie-casa", "cuvant": "CASĂ", "pic": "🏠"},
+        {"mec": "cuvant", "say": "scrie-luna", "cuvant": "LUNĂ", "pic": "🌙"},
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul pară!", "cuvant": "PARĂ", "pic": "🍐"},
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul rață!", "cuvant": "RAȚĂ", "pic": "🦆"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Cuvinte mai lungi",
+     "runde": [
+      {
+       "cate": 2,
+       "din": [
+        {"mec": "cuvant", "say": "scrie-soare", "cuvant": "SOARE", "pic": "☀️"},
+        {"mec": "cuvant", "say": "scrie-peste", "cuvant": "PEȘTE", "pic": "🐟"},
+        {"mec": "cuvant", "say": "scrie-sarpe", "cuvant": "ȘARPE", "pic": "🐍"},
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul tigru!", "cuvant": "TIGRU", "pic": "🐯"}
+       ]
+      },
+      {
+       "cate": 2,
+       "din": [
+        {"mec": "cuvant", "say": "scrie-floare", "cuvant": "FLOARE", "pic": "🌸"},
+        {"mec": "cuvant", "say": "scrie-pisica", "cuvant": "PISICĂ", "pic": "🐱"},
+        {"mec": "cuvant", "say": "scrie-iepure", "cuvant": "IEPURE", "pic": "🐰"},
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul banană!", "cuvant": "BANANĂ", "pic": "🍌"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "cuvant", "say": "scrie-broasca", "cuvant": "BROASCĂ", "pic": "🐸"},
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul elefant!", "cuvant": "ELEFANT", "pic": "🐘"},
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul fluture!", "cuvant": "FLUTURE", "pic": "🦋"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Litere în plus și capcane",
+     "runde": [
+      {
+       "cate": 2,
+       "din": [
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul cerb! Ai și litere în plus.", "cuvant": "CERB", "pic": "🦌", "inPlus": ["H", "S"]},
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul ceapă! Ai și litere în plus.", "cuvant": "CEAPĂ", "pic": "🧅", "inPlus": ["H", "S"]},
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul cheie! Ai și litere în plus.", "cuvant": "CHEIE", "pic": "🔑", "inPlus": ["G", "A"]},
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul cireșe! Ai și litere în plus.", "cuvant": "CIREȘE", "pic": "🍒", "inPlus": ["H", "S"]},
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul ureche! Ai și litere în plus.", "cuvant": "URECHE", "pic": "👂", "inPlus": ["G", "I"]}
+       ]
+      },
+      {
+       "cate": 2,
+       "din": [
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul porumb! Ai și litere în plus.", "cuvant": "PORUMB", "pic": "🌽", "inPlus": ["N", "A"]},
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul umbrelă! Ai și litere în plus.", "cuvant": "UMBRELĂ", "pic": "☂️", "inPlus": ["N"]},
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul trompetă! Ai și litere în plus.", "cuvant": "TROMPETĂ", "pic": "🎺", "inPlus": ["N"]}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul rachetă! Ai și litere în plus.", "cuvant": "RACHETĂ", "pic": "🚀", "inPlus": ["G", "I"]},
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul chitară! Ai și litere în plus.", "cuvant": "CHITARĂ", "pic": "🎸", "inPlus": ["G"]},
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul ciupercă! Ai și litere în plus.", "cuvant": "CIUPERCĂ", "pic": "🍄", "inPlus": ["H"]},
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul porumbel! Ai și litere în plus.", "cuvant": "PORUMBEL", "pic": "🕊️", "inPlus": ["N"]}
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

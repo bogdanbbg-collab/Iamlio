@@ -1109,7 +1109,7 @@ test("reparat, jocurile pe niveluri: cartonașul din meniu are 1-2-3, nu stele",
   await p.waitForSelector("[data-game=bate]");
   assert.deepEqual(await p.$$eval("[data-game=bate] .nivele-mici > span", (n) => n.map((x) => [x.textContent, x.className])), [["1", ""], ["2", "e-facut"], ["3", ""]]);
   assert.equal(await p.locator("[data-game=bate] .stars").count(), 0);
-  assert.equal(await p.locator("[data-game=animale] .stars").count(), 1);
+  assert.equal(await p.locator("[data-game=animale] .nivele-mici > span").count(), 3, "la fel și jocurile mai vechi");
 });
 
 test("reparat, trenul: nici culoarea, nici locul nu dau răspunsul", async () => {

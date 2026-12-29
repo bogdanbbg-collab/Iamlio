@@ -722,17 +722,17 @@ Materie nouă: emoții, igienă, siguranță, bune maniere. 14 lecții.
 
 ## 4. Jocurile
 
-Azi: 9 jocuri × 5 runde = **45 de runde**. Ținta: 30 de jocuri × 3 niveluri × 5 runde = **450 de runde**, adică exact de zece ori mai mult. Nivelul următor se deschide după două stele; copilul poate alege oricând un nivel mai ușor. Id-urile celor 9 jocuri rămân (✅).
+Au câte trei niveluri: cele 9 jocuri dintâi (✅), `toba` și cele trei cu silabe. Cum se adaugă un joc: `jocuri/SPEC.md`. La început: 9 jocuri × 5 runde = **45 de runde**. Ținta: 30 de jocuri × 3 niveluri × 5 runde = **450 de runde**, adică exact de zece ori mai mult. Toate nivelurile sunt deschise; copilul alege oricând. Id-urile celor 9 jocuri rămân (✅).
 
 ### Jocuri, 3–4 ani
 
 | Id | Joc | Nivelul 1 | Nivelul 2 | Nivelul 3 | Mecanica | Stare | Efort | Lot | Tehnica |
 |---|---|---|---|---|---|---|---|---|---|
-| `hraneste` ✅ | Hrănește-l pe Lio | 2 alimente | 3–4 alimente | două la rând: „un măr și o pară” | HRĂNEȘTE | gata; se adaugă niveluri | mic | 4 |  |
-| `animale` ✅ | Cine face așa? | 2 animale | 4 animale, și din pădure | numai sunetul, fără nume | ASCULTĂ | aproape gata; trebuie sunete reale | mic | 4 |  |
-| `forme` ✅ | Culori și forme | 2 forme | 4 forme și mărimi | regulă dublă: cercul roșu | LOCUL | gata; se adaugă niveluri | mic | 4 |  |
+| `hraneste` ✅ | Hrănește-l pe Lio | 2 alimente | 3–4 alimente | două la rând: „un măr și o pară” | HRĂNEȘTE | gata | mic | 4 |  |
+| `animale` ✅ | Cine face așa? | 2 animale | 4 animale, și din pădure | ghicitori: „Toarce când o mângâi. Cine e?” (în loc de „numai sunetul”: nu avem sunete reale) | ALEGE | gata | mic | 4 |  |
+| `forme` ✅ | Culori și forme | 2 forme | 4 forme și mărimi | regulă dublă: cercul roșu | LOCUL | gata | mic | 4 |  |
 | `bate` | Bate din labe! | Lio bate, copilul repetă | copilul bate singur | două cuvinte: care e mai lung? | BATE | de făcut (pilot) | mediu | 1 | Bat din labe |
-| `toba` | Toba lui Lio | repetă 2 bătăi | 3–4 bătăi, tare și încet | ritm cu pauză | RITM | de făcut | mic | 2 |  |
+| `toba` ✅ | Toba lui Lio | repetă 2 bătăi | 3–4 bătăi, tare și încet | ritm cu pauză | RITM | gata | mic | 2 |  |
 | `umbre` | A cui e umbra? | 3 umbre foarte diferite | 4 umbre | umbre apropiate (câine, vulpe, lup) | LOCUL | piesele există; umbra se face din imagine | mic | 4 |  |
 | `ascunselea` | Unde s-a ascuns Mia? | „în” și „pe” | „sub”, „lângă”, „în spatele” | două indicii | SCENĂ | de făcut | mediu | 4 |  |
 | `curatenie` | Strânge jucăriile | 2 cutii | 3 cutii | se schimbă regula: culoare, apoi fel | COȘ | gata; de extins la 3 coșuri | mic | 4 |  |
@@ -743,9 +743,9 @@ Azi: 9 jocuri × 5 runde = **45 de runde**. Ținta: 30 de jocuri × 3 niveluri �
 
 | Id | Joc | Nivelul 1 | Nivelul 2 | Nivelul 3 | Mecanica | Stare | Efort | Lot | Tehnica |
 |---|---|---|---|---|---|---|---|---|---|
-| `litere` ✅ | Prima literă | 3 litere foarte diferite | 4 litere | litera de la sfârșit | ALEGE | gata; se adaugă niveluri | mic | 3 | Urechea de leu |
-| `numara` ✅ | Numără cu Lio | până la 6 | până la 10, amestecate | până la 20, grupate câte zece | NUMĂRĂ | gata; se adaugă niveluri | mic | 3 | O labă, un număr |
-| `perechi` ✅ | Găsește perechile | 2–3 perechi | 4–6 perechi | imagine cu prima literă | PERECHI | gata; se adaugă niveluri | mic | 3 |  |
+| `litere` ✅ | Prima literă | 3 litere foarte diferite | 4 litere | litera de la sfârșit | ALEGE | gata | mic | 3 | Urechea de leu |
+| `numara` ✅ | Numără cu Lio | până la 6 | până la 10, amestecate | până la 20, grupate câte zece | NUMĂRĂ | gata | mic | 3 | O labă, un număr |
+| `perechi` ✅ | Găsește perechile | 2–3 perechi | 4–6 perechi | imagine cu prima literă | PERECHI | gata | mic | 3 |  |
 | `silabe-tren` | Trenul silabelor | lipește 2 silabe | 3 silabe, vagoane amestecate | un vagon în plus | BATE, TREN | de făcut (pilot) | mediu | 1 | Bat din labe |
 | `ureche` | Memorie cu sunete | perechi de sunete | cuvinte care rimează | cuvinte cu același prim sunet | ASCULTĂ, PERECHI | de făcut | mic | 3 | Urechea de leu |
 | `labirint` | Labirintul lui Pufi | drum scurt | fundături | adună literele numelui LIO pe drum | LABIRINT | de făcut | mediu | 3 |  |
@@ -758,9 +758,9 @@ Azi: 9 jocuri × 5 runde = **45 de runde**. Ținta: 30 de jocuri × 3 niveluri �
 
 | Id | Joc | Nivelul 1 | Nivelul 2 | Nivelul 3 | Mecanica | Stare | Efort | Lot | Tehnica |
 |---|---|---|---|---|---|---|---|---|---|
-| `cuvinte` ✅ | Scrie cuvântul | 3–4 litere | 5–7 litere | litere în plus; ce/chi, mp/mb | LITERE | gata; se adaugă niveluri | mic | 5 | Puntea și mama M |
-| `socoteste` ✅ | Socotește | până la 10–20 | până la 100 | înmulțiri | ALEGE | gata; se adaugă niveluri | mic | 5 | Salturile |
-| `urmeaza` ✅ | Ce urmează? | imagini | numere din 2 în 2, din 5 în 5 | două reguli deodată | ȘIR | gata; se adaugă niveluri | mic | 5 |  |
+| `cuvinte` ✅ | Scrie cuvântul | 3–4 litere | 5–7 litere | litere în plus; ce/chi, mp/mb | LITERE | gata | mic | 5 | Puntea și mama M |
+| `socoteste` ✅ | Socotește | până la 10–20 | până la 100 | înmulțiri | ALEGE | gata | mic | 5 | Salturile |
+| `urmeaza` ✅ | Ce urmează? | imagini | numere din 2 în 2, din 5 în 5 | două reguli deodată | ȘIR | gata | mic | 5 |  |
 | `liniuta` | Liniuța la locul ei | cuvinte de 2 silabe | consoane alăturate | capcane: oa, ea, capăt de rând | PUNTE | de făcut (pilot) | mic | 1 | Bat din labe |
 | `burta-turta` | Burtă sau turtă? | doar b și d, mari | în cuvinte | în propoziții scurte | URMĂ, COȘ | după URMĂ, rămân piesele | mic | 2 | Burtă și turtă |
 | `ceasornicar` | Ceasornicarul | ora fixă | jumătate și sfert | „peste 20 de minute e…” | CEAS | de făcut | mediu | 5 | Brațele-ceas |

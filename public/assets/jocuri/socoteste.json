@@ -1,0 +1,191 @@
+{
+ "jocuri": [
+  {
+   "id": "socoteste",
+   "age": "7-8",
+   "title": "Socotește",
+   "icon": "➕",
+   "scene": "apus",
+   "color": "#FFDDB8",
+   "vechi": true,
+   "niveluri": [
+    {
+     "titlu": "Până la 20",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "socoteste", "say": "socoteste", "calcul": "3 + 4"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "5 + 2"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "4 + 5"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "6 + 3"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "2 + 6"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "7 + 3"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "socoteste", "say": "socoteste", "calcul": "9 - 4"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "7 - 3"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "10 - 6"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "8 - 5"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "6 - 2"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "10 - 3"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "socoteste", "say": "socoteste", "calcul": "8 + 5"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "9 + 6"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "7 + 4"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "6 + 8"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "9 + 3"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "7 + 9"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "socoteste", "say": "socoteste", "calcul": "15 - 4"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "18 - 6"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "13 - 5"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "16 - 9"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "14 - 6"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "12 - 7"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "socoteste", "say": "socoteste", "calcul": "10 + 8"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "9 + 9"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "20 - 5"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "17 - 8"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "8 + 7"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "20 - 11"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Până la 100",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "socoteste", "say": "socoteste", "calcul": "30 + 40"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "20 + 50"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "60 + 30"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "50 + 40"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "40 + 20"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "socoteste", "say": "socoteste", "calcul": "80 - 30"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "70 - 40"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "90 - 60"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "100 - 70"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "60 - 20"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "socoteste", "say": "socoteste", "calcul": "34 + 5"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "52 + 7"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "63 + 4"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "71 + 8"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "45 + 3"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "socoteste", "say": "socoteste", "calcul": "48 - 6"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "57 - 5"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "79 - 4"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "36 - 3"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "88 - 7"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "socoteste", "say": "socoteste", "calcul": "27 + 8"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "46 + 7"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "25 + 36"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "43 - 8"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "62 - 25"},
+        {"mec": "socoteste", "say": "socoteste", "calcul": "54 + 28"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Înmulțiri",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "2 x 4"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "2 x 7"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "2 x 9"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "3 x 10"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "6 x 10"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "2 x 8"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "3 x 5"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "4 x 5"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "6 x 5"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "7 x 5"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "8 x 5"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "3 x 4"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "3 x 6"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "3 x 7"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "4 x 3"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "3 x 9"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "4 x 6"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "4 x 7"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "4 x 8"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "5 x 4"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "4 x 9"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "6 x 7"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "7 x 8"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "6 x 9"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "8 x 6"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "7 x 9"},
+        {"mec": "socoteste", "say": "socoteste-inmultiri", "calcul": "9 x 8"}
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "replici": {
+  "socoteste-inmultiri": "Cât face? Înmulțește și alege răspunsul."
+ }
+}

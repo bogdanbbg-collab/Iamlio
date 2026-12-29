@@ -1,0 +1,162 @@
+{
+ "jocuri": [
+  {
+   "id": "perechi",
+   "age": "5-6",
+   "title": "Găsește perechile",
+   "icon": "🦋",
+   "scene": "lac",
+   "color": "#D3F1EC",
+   "vechi": true,
+   "niveluri": [
+    {
+     "titlu": "Două și trei perechi",
+     "runde": [
+      {
+       "mec": "perechi",
+       "say": "perechi",
+       "din": ["leu", "elefant", "broasca", "fluture", "testoasa", "caracatita", "bufnita", "balena", "buburuza", "vulpe", "iepure", "floare"],
+       "cate": 2
+      },
+      {
+       "mec": "perechi",
+       "say": "perechi",
+       "din": ["leu", "elefant", "broasca", "fluture", "testoasa", "caracatita", "bufnita", "balena", "buburuza", "vulpe", "iepure", "floare"],
+       "cate": 2
+      },
+      {
+       "mec": "perechi",
+       "say": "perechi",
+       "din": ["leu", "elefant", "broasca", "fluture", "testoasa", "caracatita", "bufnita", "balena", "buburuza", "vulpe", "iepure", "floare"],
+       "cate": 3
+      },
+      {
+       "mec": "perechi",
+       "say": "perechi",
+       "din": ["leu", "elefant", "broasca", "fluture", "testoasa", "caracatita", "bufnita", "balena", "buburuza", "vulpe", "iepure", "floare"],
+       "cate": 3
+      },
+      {
+       "mec": "perechi",
+       "say": "perechi",
+       "din": ["leu", "elefant", "broasca", "fluture", "testoasa", "caracatita", "bufnita", "balena", "buburuza", "vulpe", "iepure", "floare"],
+       "cate": 3
+      }
+     ]
+    },
+    {
+     "titlu": "Patru, cinci și șase perechi",
+     "runde": [
+      {
+       "mec": "perechi",
+       "say": "perechi",
+       "din": ["leu", "elefant", "broasca", "fluture", "testoasa", "caracatita", "bufnita", "balena", "buburuza", "vulpe", "iepure", "floare"],
+       "cate": 4
+      },
+      {
+       "mec": "perechi",
+       "say": "perechi",
+       "din": ["leu", "elefant", "broasca", "fluture", "testoasa", "caracatita", "bufnita", "balena", "buburuza", "vulpe", "iepure", "floare"],
+       "cate": 4
+      },
+      {
+       "mec": "perechi",
+       "say": "perechi",
+       "din": ["leu", "elefant", "broasca", "fluture", "testoasa", "caracatita", "bufnita", "balena", "buburuza", "vulpe", "iepure", "floare"],
+       "cate": 5
+      },
+      {
+       "mec": "perechi",
+       "say": "perechi",
+       "din": ["leu", "elefant", "broasca", "fluture", "testoasa", "caracatita", "bufnita", "balena", "buburuza", "vulpe", "iepure", "floare"],
+       "cate": 5
+      },
+      {
+       "mec": "perechi",
+       "say": "perechi",
+       "din": ["leu", "elefant", "broasca", "fluture", "testoasa", "caracatita", "bufnita", "balena", "buburuza", "vulpe", "iepure", "floare"],
+       "cate": 6
+      }
+     ]
+    },
+    {
+     "titlu": "Imaginea și litera ei",
+     "runde": [
+      {
+       "mec": "perechi",
+       "say": "perechi-litere",
+       "din": ["leu", "elefant", "vulpe", "soare", "avion", "mar", "tren", "casa", "rata", "zebra", "oaie"],
+       "cate": 2,
+       "litere": true
+      },
+      {
+       "mec": "perechi",
+       "say": "perechi-litere",
+       "din": ["leu", "elefant", "vulpe", "soare", "avion", "mar", "tren", "casa", "rata", "zebra", "oaie"],
+       "cate": 3,
+       "litere": true
+      },
+      {
+       "mec": "perechi",
+       "say": "perechi-litere",
+       "din": ["leu", "elefant", "vulpe", "soare", "avion", "mar", "tren", "casa", "rata", "zebra", "oaie"],
+       "cate": 3,
+       "litere": true
+      },
+      {
+       "mec": "perechi",
+       "say": "perechi-litere",
+       "din": ["leu", "elefant", "vulpe", "soare", "avion", "mar", "tren", "casa", "rata", "zebra", "oaie"],
+       "cate": 4,
+       "litere": true
+      },
+      {
+       "mec": "perechi",
+       "say": "perechi-litere",
+       "din": ["leu", "elefant", "vulpe", "soare", "avion", "mar", "tren", "casa", "rata", "zebra", "oaie"],
+       "cate": 4,
+       "litere": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "lucruri": {
+  "leu": ["🦁", "leu", "perechi-leu"],
+  "elefant": ["🐘", "elefant", "perechi-elefant"],
+  "broasca": ["🐸", "broască"],
+  "fluture": ["🦋", "fluture"],
+  "testoasa": ["🐢", "țestoasă"],
+  "caracatita": ["🐙", "caracatiță"],
+  "bufnita": ["🦉", "bufniță"],
+  "balena": ["🐳", "balenă"],
+  "buburuza": ["🐞", "buburuză"],
+  "vulpe": ["🦊", "vulpe", "perechi-vulpe"],
+  "iepure": ["🐰", "iepure"],
+  "floare": ["🌻", "floare"],
+  "soare": ["☀️", "soare", "perechi-soare"],
+  "avion": ["✈️", "avion", "perechi-avion"],
+  "mar": ["🍎", "măr", "perechi-mar"],
+  "tren": ["🚂", "tren", "perechi-tren"],
+  "casa": ["🏠", "casă", "perechi-casa"],
+  "rata": ["🦆", "rață", "perechi-rata"],
+  "zebra": ["🦓", "zebră", "perechi-zebra"],
+  "oaie": ["🐑", "oaie", "perechi-oaie"]
+ },
+ "seamana": [["leu", "vulpe"], ["broasca", "testoasa"], ["buburuza", "mar"], ["oaie", "zebra"]],
+ "replici": {
+  "perechi-litere": "Găsește imaginea și litera cu care începe!",
+  "perechi-leu": "Leu!",
+  "perechi-elefant": "Elefant!",
+  "perechi-vulpe": "Vulpe!",
+  "perechi-soare": "Soare!",
+  "perechi-avion": "Avion!",
+  "perechi-mar": "Măr!",
+  "perechi-tren": "Tren!",
+  "perechi-casa": "Casă!",
+  "perechi-rata": "Rață!",
+  "perechi-zebra": "Zebră!",
+  "perechi-oaie": "Oaie!"
+ }
+}

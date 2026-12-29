@@ -4,7 +4,9 @@
 public/assets/lectii/index.json          meniul: materiile și unitățile (scrise de mână), lista lecțiilor (generată)
 public/assets/lectii/<materie>-<vârstă>.json   lecțiile unei materii la o vârstă; se încarcă doar când se deschide una
 public/assets/lectii/comune.json         replicile comune ale lecțiilor cu tehnică: ritual, instrucțiuni, laude (generat)
-public/assets/jocuri/index.json, silabe.json   jocurile pe niveluri (generate)
+public/assets/jocuri/<joc>.json          un joc pe niveluri, scris de mână (planificare/jocuri/SPEC.md); se încarcă doar când se deschide
+public/assets/jocuri/index.json          meniul jocurilor (generat din fișierele lor; ordinea din el se păstrează)
+public/assets/jocuri/silabe.json         jocurile pilotului de silabe (generat)
 public/assets/audio/manifeste/<nume>.json      ce voci folosește fiecare fișier de mai sus (generat din manifestele
                                                din audio/invata și audio/engleza, care rămân ale robotului de voce)
 
@@ -311,6 +313,55 @@ def convert_pilot(pilot):
 
 # ---------- fișierele generate ----------
 
+TINTS = {"bate": "#FFE0B0", "silabe-tren": "#FFD3C4", "liniuta": "#CDE4FF"}  # jocurile pilotului; celelalte își au culoarea în fișier
+
+
+def game_files():
+    """Jocurile scrise de mână, câte unul în fiecare fișier: tot ce nu e meniul sau fișierul pilotului."""
+    return [p for p in sorted(GAMES_DIR.glob("*.json")) if p.stem not in ("index", "silabe")]
+
+
+def games_index(pilot_tiles):
+    """Meniul: ordinea de până acum se păstrează (se poate muta de mână), iar jocurile noi vin la coadă."""
+    tiles = {t["id"]: {**t, "color": TINTS[t["id"]], "tehnica": True} for t in pilot_tiles}
+    for path in game_files():
+        for game in read(path)["jocuri"]:
+            tiles[game["id"]] = {**{k: game[k] for k in ("id", "age", "title", "icon", "scene")}, "niveluri": len(game["niveluri"]),
+                                 "fisier": path.stem, "color": game["color"], **({"vechi": True} if game.get("vechi") else {})}
+    before = [t["id"] for t in read(GAMES_DIR / "index.json", {"jocuri": []})["jocuri"] if t["id"] in tiles]
+    return {"jocuri": [tiles[i] for i in before + [i for i in tiles if i not in before]]}
+
+
+def rounds_of(level):
+    """Toate rundele unui nivel, în ordinea numerelor lor; un loc cu `din` are mai multe, din care se aleg câteva (jocuri.js)."""
+    return [r for slot in level["runde"] for r in (slot["din"] if "din" in slot and "mec" not in slot else [slot])]
+
+
+SPOKEN = {"say": "", "apoi": "-a", "gata": "-d"}
+KEY = re.compile(r"[a-z0-9-]+")
+
+
+def game_lines(content):
+    """Replicile unui joc scris de mână: {nume: {text, tts?, ton}}, cu aceleași nume ca în assets/js/jocuri.js (linesOf): cele din
+    `replici`, numele jocului și textele scrise direct în runde („toba-n2-3”). Un nume („numara”) trimite la o replică."""
+    lines = {}
+
+    def add(name, line):
+        line = {"text": line} if isinstance(line, str) else line
+        lines[name] = {"ton": "vesel", **line}
+
+    for name, line in content.get("replici", {}).items():
+        add(name, line)
+    for game in content["jocuri"]:
+        add(f"nume-{game['id']}", {"text": game["title"], "tts": game["tts"]} if game.get("tts") else game["title"] + ("" if game["title"][-1] in "?!" else "!"))
+        for n, level in enumerate(game["niveluri"], 1):
+            for i, item in enumerate(rounds_of(level), 1):
+                for field, end in SPOKEN.items():
+                    if item.get(field) and not KEY.fullmatch(item[field]):
+                        add(f"{game['id']}-n{n}-{i}{end}", item[field])
+    return lines
+
+
 def title_line(lesson):
     # `tts`: cum spune vocea română un titlu englezesc („My toys” → „Jucăriile mele, în engleză”)
     # doar la lecțiile cu silabe cratima desparte silabe; „s-a sau sa?” se citește întreg
@@ -351,7 +402,7 @@ def build():
     index["lectii"] = lessons
     out[LESSONS_DIR / "index.json"] = index
     out[LESSONS_DIR / "comune.json"] = {"sursa": SOURCE, **shared}
-    out[GAMES_DIR / "index.json"] = tiles
+    out[GAMES_DIR / "index.json"] = games_index(tiles["jocuri"])
     out[GAMES_DIR / "silabe.json"] = game_file
     return out
 
@@ -392,10 +443,12 @@ def sound_lines(content):
 
 
 def technique_files():
-    return [LESSONS_DIR / "comune.json", *subject_files(), GAMES_DIR / "silabe.json"]
+    return [LESSONS_DIR / "comune.json", *subject_files(), GAMES_DIR / "silabe.json", *game_files()]
 
 
 def file_lines(content):
+    if "jocuri" in content and content.get("sursa") != SOURCE:
+        content = {"replici": game_lines(content)}
     return {**{name: (x.get("tts") or x["text"], x["ton"]) for name, x in content.get("replici", {}).items() if "text" in x},
             **sound_lines(content)}
 
@@ -429,7 +482,7 @@ def views():
     index = read(LESSONS_DIR / "index.json", {"replici": {}})
     out = {"meniu": (list(menu_lines()) + [name for lines in index["replici"].values() for name in lines], []),
            "comune": (list(file_lines(read(LESSONS_DIR / "comune.json"))), []),
-           "joc-silabe": (list(file_lines(read(GAMES_DIR / "silabe.json"))), [])}
+           **{f"joc-{p.stem}": (list(file_lines(read(p))), []) for p in [GAMES_DIR / "silabe.json", *game_files()]}}
     for path in subject_files():
         content = read(path)
         names, english = list(file_lines(content)), []

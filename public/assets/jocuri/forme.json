@@ -1,0 +1,188 @@
+{
+ "jocuri": [
+  {
+   "id": "forme",
+   "age": "3-4",
+   "title": "Culori și forme",
+   "icon": "🔷",
+   "scene": "iarna",
+   "color": "#DCE6FF",
+   "vechi": true,
+   "niveluri": [
+    {
+     "titlu": "Două sau trei forme",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "loc", "say": "forme", "piese": ["cerc", "patrat"], "casa": "umbra"},
+        {"mec": "loc", "say": "forme", "piese": ["stea", "triunghi"], "casa": "umbra"},
+        {"mec": "loc", "say": "forme", "piese": ["inima", "cerc"], "casa": "umbra"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "loc", "say": "culori", "piese": ["rosu", "albastru"], "casa": "cos"},
+        {"mec": "loc", "say": "culori", "piese": ["galben", "mov"], "casa": "cos"},
+        {"mec": "loc", "say": "culori", "piese": ["verde", "galben"], "casa": "cos"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "loc", "say": "forme", "piese": ["cerc", "triunghi", "stea"], "casa": "umbra"},
+        {"mec": "loc", "say": "forme", "piese": ["patrat", "inima", "triunghi"], "casa": "umbra"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "loc", "say": "culori", "piese": ["rosu", "galben", "albastru"], "casa": "cos"},
+        {"mec": "loc", "say": "culori", "piese": ["verde", "mov", "galben"], "casa": "cos"},
+        {"mec": "loc", "say": "culori", "piese": ["rosu", "mov", "galben"], "casa": "cos"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "loc", "say": "forme", "piese": ["stea", "inima", "patrat"], "casa": "umbra"},
+        {"mec": "loc", "say": "forme", "piese": ["cerc", "inima", "triunghi"], "casa": "umbra"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Patru forme, mari și mici",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "loc", "say": "forme", "piese": ["cerc", "patrat", "triunghi", "stea"], "casa": "umbra"},
+        {"mec": "loc", "say": "forme", "piese": ["cerc", "patrat", "triunghi", "inima"], "casa": "umbra"},
+        {"mec": "loc", "say": "forme", "piese": ["cerc", "patrat", "stea", "inima"], "casa": "umbra"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "loc", "say": "forme-marimi", "piese": ["cerc-mare", "cerc-mic", "stea-mare", "stea-mic"], "casa": "umbra"},
+        {"mec": "loc", "say": "forme-marimi", "piese": ["patrat-mare", "patrat-mic", "inima-mare", "inima-mic"], "casa": "umbra"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "loc", "say": "forme-marimi", "piese": ["triunghi-mare", "triunghi-mijlociu", "triunghi-mic"], "casa": "umbra"},
+        {"mec": "loc", "say": "forme-marimi", "piese": ["stea-mare", "stea-mijlociu", "stea-mic"], "casa": "umbra"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "loc", "say": "forme", "piese": ["cerc", "triunghi", "stea", "inima"], "casa": "umbra"},
+        {"mec": "loc", "say": "forme", "piese": ["patrat", "triunghi", "stea", "inima"], "casa": "umbra"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "loc", "say": "forme-marimi", "piese": ["inima-mare", "inima-mic", "stea-mare", "stea-mic"], "casa": "umbra"},
+        {"mec": "loc", "say": "forme-marimi", "piese": ["cerc-mare", "cerc-mic", "patrat-mare", "patrat-mic"], "casa": "umbra"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Formă și culoare deodată",
+     "runde": [
+      {
+       "cate": 5,
+       "din": [
+        {"mec": "alege", "say": "Găsește cercul roșu!", "buna": "cerc-rosu", "rele": ["cerc-albastru", "patrat-rosu", "patrat-albastru"], "cate": 4},
+        {"mec": "alege", "say": "Găsește pătratul galben!", "buna": "patrat-galben", "rele": ["patrat-rosu", "triunghi-galben", "triunghi-rosu"], "cate": 4},
+        {"mec": "alege", "say": "Găsește steaua albastră!", "buna": "stea-albastru", "rele": ["stea-galben", "inima-albastru", "inima-galben"], "cate": 4},
+        {"mec": "alege", "say": "Găsește inima roșie!", "buna": "inima-rosu", "rele": ["inima-albastru", "stea-rosu", "stea-albastru"], "cate": 4},
+        {"mec": "alege", "say": "Găsește triunghiul verde!", "buna": "triunghi-verde", "rele": ["triunghi-galben", "cerc-verde", "cerc-galben"], "cate": 4},
+        {"mec": "alege", "say": "Găsește cercul albastru!", "buna": "cerc-albastru", "rele": ["cerc-rosu", "stea-albastru", "stea-rosu"], "cate": 4},
+        {"mec": "alege", "say": "Găsește pătratul mov!", "buna": "patrat-mov", "rele": ["patrat-galben", "cerc-mov", "cerc-galben"], "cate": 4},
+        {"mec": "alege", "say": "Găsește steaua galbenă!", "buna": "stea-galben", "rele": ["stea-mov", "triunghi-galben", "triunghi-mov"], "cate": 4},
+        {"mec": "alege", "say": "Găsește inima mov!", "buna": "inima-mov", "rele": ["inima-verde", "patrat-mov", "patrat-verde"], "cate": 4},
+        {
+         "mec": "alege",
+         "say": "Găsește triunghiul galben!",
+         "buna": "triunghi-galben",
+         "rele": ["triunghi-albastru", "inima-galben", "inima-albastru"],
+         "cate": 4
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "lucruri": {
+  "cerc": ["@forma cerc", "cerc", "cerc"],
+  "patrat": ["@forma patrat", "pătrat", "patrat"],
+  "triunghi": ["@forma triunghi", "triunghi", "triunghi"],
+  "stea": ["@forma stea", "stea", "stea"],
+  "inima": ["@forma inima", "inimă", "inima"],
+  "rosu": ["@forma cerc rosu", "roșu", "rosu"],
+  "galben": ["@forma cerc galben", "galben", "galben"],
+  "albastru": ["@forma cerc albastru", "albastru", "albastru"],
+  "verde": ["@forma cerc verde", "verde", "verde"],
+  "mov": ["@forma cerc mov", "mov", "mov"],
+  "cerc-mare": ["@forma cerc rosu", "cerc mare", "forme-cerc-mare"],
+  "cerc-mic": ["@forma cerc rosu mic", "cerc mic", "forme-cerc-mic"],
+  "stea-mare": ["@forma stea galben", "stea mare", "forme-stea-mare"],
+  "stea-mic": ["@forma stea galben mic", "stea mică", "forme-stea-mic"],
+  "patrat-mare": ["@forma patrat albastru", "pătrat mare", "forme-patrat-mare"],
+  "patrat-mic": ["@forma patrat albastru mic", "pătrat mic", "forme-patrat-mic"],
+  "inima-mare": ["@forma inima rosu", "inimă mare", "forme-inima-mare"],
+  "inima-mic": ["@forma inima rosu mic", "inimă mică", "forme-inima-mic"],
+  "triunghi-mare": ["@forma triunghi verde", "triunghi mare", "forme-triunghi-mare"],
+  "triunghi-mijlociu": ["@forma triunghi verde mijlociu", "triunghi mijlociu", "forme-triunghi-mijlociu"],
+  "triunghi-mic": ["@forma triunghi verde mic", "triunghi mic", "forme-triunghi-mic"],
+  "stea-mijlociu": ["@forma stea galben mijlociu", "stea mijlocie", "forme-stea-mijlociu"],
+  "cerc-rosu": ["@forma cerc rosu", "cerc roșu"],
+  "cerc-albastru": ["@forma cerc albastru", "cerc albastru"],
+  "patrat-rosu": ["@forma patrat rosu", "pătrat roșu"],
+  "patrat-albastru": ["@forma patrat albastru", "pătrat albastru"],
+  "patrat-galben": ["@forma patrat galben", "pătrat galben"],
+  "triunghi-galben": ["@forma triunghi galben", "triunghi galben"],
+  "triunghi-rosu": ["@forma triunghi rosu", "triunghi roșu"],
+  "stea-albastru": ["@forma stea albastru", "stea albastră"],
+  "stea-galben": ["@forma stea galben", "stea galbenă"],
+  "inima-albastru": ["@forma inima albastru", "inimă albastră"],
+  "inima-galben": ["@forma inima galben", "inimă galbenă"],
+  "inima-rosu": ["@forma inima rosu", "inimă roșie"],
+  "stea-rosu": ["@forma stea rosu", "stea roșie"],
+  "triunghi-verde": ["@forma triunghi verde", "triunghi verde"],
+  "cerc-verde": ["@forma cerc verde", "cerc verde"],
+  "cerc-galben": ["@forma cerc galben", "cerc galben"],
+  "patrat-mov": ["@forma patrat mov", "pătrat mov"],
+  "cerc-mov": ["@forma cerc mov", "cerc mov"],
+  "stea-mov": ["@forma stea mov", "stea mov"],
+  "triunghi-mov": ["@forma triunghi mov", "triunghi mov"],
+  "inima-mov": ["@forma inima mov", "inimă mov"],
+  "inima-verde": ["@forma inima verde", "inimă verde"],
+  "patrat-verde": ["@forma patrat verde", "pătrat verde"],
+  "triunghi-albastru": ["@forma triunghi albastru", "triunghi albastru"]
+ },
+ "replici": {
+  "forme-marimi": "Pune fiecare formă la locul ei. Unele sunt mari, altele sunt mici!",
+  "forme-cerc-mare": "Cerc mare!",
+  "forme-cerc-mic": "Cerc mic!",
+  "forme-stea-mare": "Stea mare!",
+  "forme-stea-mic": "Stea mică!",
+  "forme-patrat-mare": "Pătrat mare!",
+  "forme-patrat-mic": "Pătrat mic!",
+  "forme-inima-mare": "Inimă mare!",
+  "forme-inima-mic": "Inimă mică!",
+  "forme-triunghi-mare": "Triunghi mare!",
+  "forme-triunghi-mijlociu": "Triunghi mijlociu!",
+  "forme-triunghi-mic": "Triunghi mic!",
+  "forme-stea-mijlociu": "Stea mijlocie!"
+ }
+}

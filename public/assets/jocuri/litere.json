@@ -1,0 +1,273 @@
+{
+ "jocuri": [
+  {
+   "id": "litere",
+   "age": "5-6",
+   "title": "Prima literă",
+   "icon": "🔤",
+   "scene": "padure",
+   "color": "#FFE7A8",
+   "vechi": true,
+   "niveluri": [
+    {
+     "titlu": "Trei litere",
+     "runde": [
+      {
+       "cate": 5,
+       "din": [
+        {"mec": "alege", "say": "litera-avion", "pic": "✈️", "buna": "A", "rele": ["S", "T", "B", "L"], "cate": 3, "gata": "incepe-avion"},
+        {"mec": "alege", "say": "litera-balon", "pic": "🎈", "buna": "B", "rele": ["A", "S", "T", "U"], "cate": 3, "gata": "incepe-balon"},
+        {"mec": "alege", "say": "litera-casa", "pic": "🏠", "buna": "C", "rele": ["A", "T", "M", "L"], "cate": 3, "gata": "incepe-casa"},
+        {"mec": "alege", "say": "litera-dovleac", "pic": "🎃", "buna": "D", "rele": ["S", "A", "M", "F"], "cate": 3, "gata": "incepe-dovleac"},
+        {"mec": "alege", "say": "litera-elefant", "pic": "🐘", "buna": "E", "rele": ["S", "M", "T", "U"], "cate": 3, "gata": "incepe-elefant"},
+        {"mec": "alege", "say": "litera-floare", "pic": "🌸", "buna": "F", "rele": ["A", "S", "M", "U"], "cate": 3, "gata": "incepe-floare"},
+        {"mec": "alege", "say": "litera-luna", "pic": "🌙", "buna": "L", "rele": ["A", "S", "M", "B"], "cate": 3, "gata": "incepe-luna"},
+        {"mec": "alege", "say": "litera-mar", "pic": "🍎", "buna": "M", "rele": ["A", "S", "T", "L"], "cate": 3, "gata": "incepe-mar"},
+        {"mec": "alege", "say": "litera-pisica", "pic": "🐱", "buna": "P", "rele": ["A", "S", "L", "M"], "cate": 3, "gata": "incepe-pisica"},
+        {"mec": "alege", "say": "litera-soare", "pic": "☀️", "buna": "S", "rele": ["A", "T", "L", "M"], "cate": 3, "gata": "incepe-soare"},
+        {"mec": "alege", "say": "litera-tren", "pic": "🚂", "buna": "T", "rele": ["A", "S", "M", "B"], "cate": 3, "gata": "incepe-tren"},
+        {"mec": "alege", "say": "litera-urs", "pic": "🐻", "buna": "U", "rele": ["A", "S", "T", "M"], "cate": 3, "gata": "incepe-urs"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Patru litere",
+     "runde": [
+      {
+       "cate": 5,
+       "din": [
+        {
+         "mec": "alege",
+         "say": "Cu ce literă începe cuvântul rață?",
+         "pic": "🦆",
+         "buna": "R",
+         "rele": ["P", "L", "B", "T"],
+         "cate": 4,
+         "gata": "Da! Rață începe cu R!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă începe cuvântul zebră?",
+         "pic": "🦓",
+         "buna": "Z",
+         "rele": ["S", "N", "B", "E"],
+         "cate": 4,
+         "gata": "Da! Zebră începe cu Z!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă începe cuvântul vulpe?",
+         "pic": "🦊",
+         "buna": "V",
+         "rele": ["F", "U", "A", "L"],
+         "cate": 4,
+         "gata": "Da! Vulpe începe cu V!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă începe cuvântul iepure?",
+         "pic": "🐰",
+         "buna": "I",
+         "rele": ["E", "L", "P", "U"],
+         "cate": 4,
+         "gata": "Da! Iepure începe cu I!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă începe cuvântul nas?",
+         "pic": "👃",
+         "buna": "N",
+         "rele": ["M", "S", "A", "Z"],
+         "cate": 4,
+         "gata": "Da! Nas începe cu N!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă începe cuvântul oaie?",
+         "pic": "🐑",
+         "buna": "O",
+         "rele": ["A", "C", "U", "I"],
+         "cate": 4,
+         "gata": "Da! Oaie începe cu O!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă începe cuvântul tigru?",
+         "pic": "🐯",
+         "buna": "T",
+         "rele": ["D", "G", "I", "R"],
+         "cate": 4,
+         "gata": "Da! Tigru începe cu T!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă începe cuvântul pește?",
+         "pic": "🐟",
+         "buna": "P",
+         "rele": ["B", "E", "T", "R"],
+         "cate": 4,
+         "gata": "Da! Pește începe cu P!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă începe cuvântul delfin?",
+         "pic": "🐬",
+         "buna": "D",
+         "rele": ["T", "B", "L", "O"],
+         "cate": 4,
+         "gata": "Da! Delfin începe cu D!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă începe cuvântul găină?",
+         "pic": "🐔",
+         "buna": "G",
+         "rele": ["C", "A", "N", "I"],
+         "cate": 4,
+         "gata": "Da! Găină începe cu G!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă începe cuvântul broască?",
+         "pic": "🐸",
+         "buna": "B",
+         "rele": ["P", "D", "R", "C"],
+         "cate": 4,
+         "gata": "Da! Broască începe cu B!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă începe cuvântul morcov?",
+         "pic": "🥕",
+         "buna": "M",
+         "rele": ["N", "C", "O", "R"],
+         "cate": 4,
+         "gata": "Da! Morcov începe cu M!"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Ultima literă",
+     "runde": [
+      {
+       "cate": 5,
+       "din": [
+        {
+         "mec": "alege",
+         "say": "Cu ce literă se termină cuvântul tren?",
+         "pic": "🚂",
+         "buna": "N",
+         "rele": ["T", "M", "R", "E"],
+         "cate": 4,
+         "gata": "Da! Tren se termină cu N!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă se termină cuvântul urs?",
+         "pic": "🐻",
+         "buna": "S",
+         "rele": ["U", "R", "Z", "C"],
+         "cate": 4,
+         "gata": "Da! Urs se termină cu S!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă se termină cuvântul măr?",
+         "pic": "🍎",
+         "buna": "R",
+         "rele": ["M", "L", "P", "A"],
+         "cate": 4,
+         "gata": "Da! Măr se termină cu R!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă se termină cuvântul cal?",
+         "pic": "🐴",
+         "buna": "L",
+         "rele": ["C", "A", "R", "M"],
+         "cate": 4,
+         "gata": "Da! Cal se termină cu L!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă se termină cuvântul cactus?",
+         "pic": "🌵",
+         "buna": "S",
+         "rele": ["C", "T", "U", "Z"],
+         "cate": 4,
+         "gata": "Da! Cactus se termină cu S!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă se termină cuvântul avion?",
+         "pic": "✈️",
+         "buna": "N",
+         "rele": ["A", "M", "V", "O"],
+         "cate": 4,
+         "gata": "Da! Avion se termină cu N!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă se termină cuvântul elefant?",
+         "pic": "🐘",
+         "buna": "T",
+         "rele": ["E", "N", "D", "F"],
+         "cate": 4,
+         "gata": "Da! Elefant se termină cu T!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă se termină cuvântul dovleac?",
+         "pic": "🎃",
+         "buna": "C",
+         "rele": ["D", "A", "G", "L"],
+         "cate": 4,
+         "gata": "Da! Dovleac se termină cu C!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă se termină cuvântul soare?",
+         "pic": "☀️",
+         "buna": "E",
+         "rele": ["S", "A", "I", "R"],
+         "cate": 4,
+         "gata": "Da! Soare se termină cu E!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă se termină cuvântul lup?",
+         "pic": "🐺",
+         "buna": "P",
+         "rele": ["L", "B", "U", "R"],
+         "cate": 4,
+         "gata": "Da! Lup se termină cu P!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă se termină cuvântul castor?",
+         "pic": "🦫",
+         "buna": "R",
+         "rele": ["C", "S", "T", "O"],
+         "cate": 4,
+         "gata": "Da! Castor se termină cu R!"
+        },
+        {
+         "mec": "alege",
+         "say": "Cu ce literă se termină cuvântul balon?",
+         "pic": "🎈",
+         "buna": "N",
+         "rele": ["B", "M", "L", "O"],
+         "cate": 4,
+         "gata": "Da! Balon se termină cu N!"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

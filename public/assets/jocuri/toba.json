@@ -1,0 +1,62 @@
+{
+ "jocuri": [
+  {
+   "id": "toba",
+   "age": "3-4",
+   "title": "Toba lui Lio",
+   "icon": "🥁",
+   "scene": "apus",
+   "color": "#FFE0B8",
+   "niveluri": [
+    {
+     "titlu": "Două bătăi",
+     "runde": [
+      {"mec": "ritm", "say": "Bat toba de două ori. Ascultă, apoi bate și tu!", "ritm": "TT"},
+      {"mec": "ritm", "say": "Acum din palme, tot de două ori. Rândul tău!", "ritm": "TT", "pic": "👏"},
+      {"mec": "ritm", "say": "Broscuța sare de două ori. Ajut-o și tu!", "ritm": "TT", "pic": "🐸"},
+      {"mec": "ritm", "say": "Și iepurașul sare de două ori. Fă-l să sară!", "ritm": "TT", "pic": "🐰"},
+      {"mec": "ritm", "say": "Bate toba de două ori. Numărăm împreună!", "ritm": "TT", "numar": true}
+     ]
+    },
+    {
+     "titlu": "Tare și încet",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "ritm", "say": "Tare, tare, încet. Ascultă, apoi bate la fel!", "ritm": "TTt"},
+        {"mec": "ritm", "say": "Încet, încet, tare. Ascultă, apoi bate la fel!", "ritm": "ttT"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "ritm", "say": "Tare, încet, tare. Ascultă, apoi bate la fel!", "ritm": "TtT"},
+        {"mec": "ritm", "say": "Încet, tare, încet. Ascultă, apoi bate la fel!", "ritm": "tTt"}
+       ]
+      },
+      {"mec": "ritm", "say": "Tare, încet, tare, încet. Ascultă, apoi bate la fel!", "ritm": "TtTt"},
+      {"mec": "ritm", "say": "Întâi două tari, apoi două încete. Bate la fel!", "ritm": "TTtt"},
+      {"mec": "ritm", "say": "Trei bătăi încete și una tare. Bate la fel!", "ritm": "tttT"}
+     ]
+    },
+    {
+     "titlu": "Cu pauză",
+     "runde": [
+      {"mec": "ritm", "say": "O bătaie, o pauză, încă o bătaie. Bate la fel!", "ritm": "T-T"},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "ritm", "say": "Două bătăi, o pauză, apoi una. Bate la fel!", "ritm": "TT-T"},
+        {"mec": "ritm", "say": "O bătaie, o pauză, apoi două. Bate la fel!", "ritm": "T-TT"}
+       ]
+      },
+      {"mec": "ritm", "say": "Bate, pauză, bate, pauză, bate. Acum tu!", "ritm": "T-T-T"},
+      {"mec": "ritm", "say": "Două bătăi, o pauză, încă două. Bate la fel!", "ritm": "TT-TT"},
+      {"mec": "ritm", "say": "Tare și încet, o pauză, apoi iar tare și încet!", "ritm": "Tt-Tt"}
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -7,7 +7,52 @@
    "icon": "👏",
    "scene": "pajiste",
    "niveluri": 3,
-   "fisier": "silabe"
+   "fisier": "silabe",
+   "color": "#FFE0B0",
+   "tehnica": true
+  },
+  {
+   "id": "hraneste",
+   "age": "3-4",
+   "title": "Hrănește-l pe Lio",
+   "icon": "🍎",
+   "scene": "gradina",
+   "niveluri": 3,
+   "fisier": "hraneste",
+   "color": "#FFD9CF",
+   "vechi": true
+  },
+  {
+   "id": "animale",
+   "age": "3-4",
+   "title": "Cine face așa?",
+   "icon": "🐮",
+   "scene": "pajiste",
+   "niveluri": 3,
+   "fisier": "animale",
+   "color": "#D8F0D2",
+   "vechi": true
+  },
+  {
+   "id": "forme",
+   "age": "3-4",
+   "title": "Culori și forme",
+   "icon": "🔷",
+   "scene": "iarna",
+   "niveluri": 3,
+   "fisier": "forme",
+   "color": "#DCE6FF",
+   "vechi": true
+  },
+  {
+   "id": "toba",
+   "age": "3-4",
+   "title": "Toba lui Lio",
+   "icon": "🥁",
+   "scene": "apus",
+   "niveluri": 3,
+   "fisier": "toba",
+   "color": "#FFE0B8"
   },
   {
    "id": "silabe-tren",
@@ -16,7 +61,42 @@
    "icon": "🚂",
    "scene": "gradina",
    "niveluri": 3,
-   "fisier": "silabe"
+   "fisier": "silabe",
+   "color": "#FFD3C4",
+   "tehnica": true
+  },
+  {
+   "id": "litere",
+   "age": "5-6",
+   "title": "Prima literă",
+   "icon": "🔤",
+   "scene": "padure",
+   "niveluri": 3,
+   "fisier": "litere",
+   "color": "#FFE7A8",
+   "vechi": true
+  },
+  {
+   "id": "numara",
+   "age": "5-6",
+   "title": "Numără cu Lio",
+   "icon": "🐞",
+   "scene": "toamna",
+   "niveluri": 3,
+   "fisier": "numara",
+   "color": "#FFD6DE",
+   "vechi": true
+  },
+  {
+   "id": "perechi",
+   "age": "5-6",
+   "title": "Găsește perechile",
+   "icon": "🦋",
+   "scene": "lac",
+   "niveluri": 3,
+   "fisier": "perechi",
+   "color": "#D3F1EC",
+   "vechi": true
   },
   {
    "id": "liniuta",
@@ -25,7 +105,42 @@
    "icon": "🌉",
    "scene": "lac",
    "niveluri": 3,
-   "fisier": "silabe"
+   "fisier": "silabe",
+   "color": "#CDE4FF",
+   "tehnica": true
+  },
+  {
+   "id": "cuvinte",
+   "age": "7-8",
+   "title": "Scrie cuvântul",
+   "icon": "✏️",
+   "scene": "iarna",
+   "niveluri": 3,
+   "fisier": "cuvinte",
+   "color": "#E6DAFA",
+   "vechi": true
+  },
+  {
+   "id": "socoteste",
+   "age": "7-8",
+   "title": "Socotește",
+   "icon": "➕",
+   "scene": "apus",
+   "niveluri": 3,
+   "fisier": "socoteste",
+   "color": "#FFDDB8",
+   "vechi": true
+  },
+  {
+   "id": "urmeaza",
+   "age": "7-8",
+   "title": "Ce urmează?",
+   "icon": "🧩",
+   "scene": "lac",
+   "niveluri": 3,
+   "fisier": "urmeaza",
+   "color": "#CFEAF7",
+   "vechi": true
   }
  ]
 }

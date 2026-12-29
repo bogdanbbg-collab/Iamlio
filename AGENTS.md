@@ -73,7 +73,10 @@ confirmă; cercul se repetă până nu mai rămâne nimic grav. Agenții sunt î
   - `index.html` + `assets/js/acasa.js` — prima pagină, „Lumea lui Lio”: ușile către povești, jocuri și lecții, albumul
   - `povesti/index.html` + `assets/js/library.js` — biblioteca de povești
   - `poveste.html` + `assets/js/reader.js` — cititorul cu întoarcere de pagină și voce
-  - `jocuri/index.html` + `assets/js/jocuri.js` — jocurile pe vârste (3–4, 5–6, 7–8 ani); replicile în `assets/jocuri-replici.json`
+  - `jocuri/index.html` + `assets/js/jocuri.js` — jocurile pe vârste (3–4, 5–6, 7–8 ani), fiecare cu trei niveluri; un joc e doar un fișier,
+    `assets/jocuri/<joc>.json` (cum se adaugă unul: `planificare/jocuri/SPEC.md`); replicile comune sunt în `assets/jocuri-replici.json`
+  - `assets/js/runde.js` — felurile de runde ale jocurilor (hrănește, alege, locul, numără, perechi, cuvânt…) și provocările lecțiilor;
+    `assets/js/imagini.js` — imaginile scrise ca text (emoji, `@ceas 3:30`, `@forma cerc rosu`)
   - `invata/index.html` + `assets/js/invata.js` — lecțiile: vârsta → materia → unitățile, fiecare o potecă cu recapitulare la capăt
     (`invata/?lectie=<id>` deschide direct o lecție, `jocuri/?joc=<id>` un joc). Conținutul: `assets/lectii/index.json`
     (materii, unități, numele lecțiilor) și câte un fișier `<materie>-<vârstă>.json`, descărcat abia când se deschide o lecție
@@ -113,6 +116,7 @@ confirmă; cercul se repetă până nu mai rămâne nimic grav. Agenții sunt î
 - `scripts/canon.py` — valorile oficiale: stilul imaginilor, descrierea și vocea lui Lio, câmpurile `review`
 - `scripts/lectii.py` — conținutul lecțiilor și jocurilor pe fișiere mici și manifestele mici de voce
   (`assets/audio/manifeste/`, generate); `--verifica` spune dacă sunt la zi
+- `scripts/verifica_jocuri.py`, `scripts/verifica_lectii.py` — regulile jocurilor și ale lecțiilor (rulate și de teste)
 - `sablon/story.json` — șablonul de poveste (generat din `canon.py` cu `python3 scripts/stories.py template`)
 - `scripts/pregatire.py` — repararea automată a poveștilor (`stories.py prepare`)
 - `scripts/imagini.py` — generarea automată a imaginilor lipsă, în ordine: Gemini (`GEMINI_API_KEY`), Cloudflare

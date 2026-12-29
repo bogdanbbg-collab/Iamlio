@@ -1,0 +1,185 @@
+{
+ "jocuri": [
+  {
+   "id": "urmeaza",
+   "age": "7-8",
+   "title": "Ce urmează?",
+   "icon": "🧩",
+   "scene": "lac",
+   "color": "#CFEAF7",
+   "vechi": true,
+   "niveluri": [
+    {
+     "titlu": "Șiruri de imagini",
+     "runde": [
+      {"mec": "sir", "say": "urmeaza", "model": "ABABAB", "din": ["mar", "banana", "stea", "luna", "pisica", "caine", "floare", "balon"]},
+      {"mec": "sir", "say": "urmeaza", "model": "AABAAB", "din": ["mar", "banana", "stea", "luna", "pisica", "caine", "floare", "balon"]},
+      {"mec": "sir", "say": "urmeaza", "model": "ABCABC", "din": ["mar", "banana", "stea", "luna", "pisica", "caine", "floare", "balon"]},
+      {"mec": "sir", "say": "urmeaza", "model": "ABBABB", "din": ["mar", "banana", "stea", "luna", "pisica", "caine", "floare", "balon"]},
+      {"mec": "sir", "say": "urmeaza", "model": "ABCABC", "din": ["mar", "banana", "stea", "luna", "pisica", "caine", "floare", "balon"]}
+     ]
+    },
+    {
+     "titlu": "Șiruri de numere",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "sir", "say": "urmeaza", "sir": ["2", "4", "6", "8"], "buna": "10", "rele": ["11", "12"]},
+        {"mec": "sir", "say": "urmeaza", "sir": ["4", "6", "8", "10"], "buna": "12", "rele": ["13", "14"]},
+        {"mec": "sir", "say": "urmeaza", "sir": ["6", "8", "10", "12"], "buna": "14", "rele": ["15", "16"]}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "sir", "say": "urmeaza", "sir": ["3", "5", "7", "9"], "buna": "11", "rele": ["12", "13"]},
+        {"mec": "sir", "say": "urmeaza", "sir": ["5", "7", "9", "11"], "buna": "13", "rele": ["14", "15"]},
+        {"mec": "sir", "say": "urmeaza", "sir": ["7", "9", "11", "13"], "buna": "15", "rele": ["16", "17"]},
+        {"mec": "sir", "say": "urmeaza", "sir": ["1", "3", "5", "7"], "buna": "9", "rele": ["10", "11"]}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "sir", "say": "urmeaza", "sir": ["5", "10", "15", "20"], "buna": "25", "rele": ["26", "30"]},
+        {"mec": "sir", "say": "urmeaza", "sir": ["10", "15", "20", "25"], "buna": "30", "rele": ["31", "35"]},
+        {"mec": "sir", "say": "urmeaza", "sir": ["15", "20", "25", "30"], "buna": "35", "rele": ["36", "40"]},
+        {"mec": "sir", "say": "urmeaza", "sir": ["25", "30", "35", "40"], "buna": "45", "rele": ["46", "50"]}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "sir", "say": "urmeaza", "sir": ["10", "20", "30", "40"], "buna": "50", "rele": ["51", "60"]},
+        {"mec": "sir", "say": "urmeaza", "sir": ["20", "30", "40", "50"], "buna": "60", "rele": ["61", "70"]},
+        {"mec": "sir", "say": "urmeaza", "sir": ["30", "40", "50", "60"], "buna": "70", "rele": ["71", "80"]}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "sir", "say": "urmeaza", "sir": ["20", "18", "16", "14"], "buna": "12", "rele": ["11", "13"]},
+        {"mec": "sir", "say": "urmeaza", "sir": ["30", "25", "20", "15"], "buna": "10", "rele": ["9", "14"]},
+        {"mec": "sir", "say": "urmeaza", "sir": ["18", "16", "14", "12"], "buna": "10", "rele": ["9", "11"]},
+        {"mec": "sir", "say": "urmeaza", "sir": ["50", "45", "40", "35"], "buna": "30", "rele": ["29", "34"]}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Două reguli deodată",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {
+         "mec": "sir",
+         "say": "urmeaza-doua-reguli",
+         "sir": ["cerc-rosu", "patrat-rosu", "cerc-albastru", "patrat-albastru", "cerc-rosu", "patrat-rosu"],
+         "buna": "cerc-albastru",
+         "rele": ["cerc-rosu", "patrat-albastru", "patrat-rosu"]
+        },
+        {
+         "mec": "sir",
+         "say": "urmeaza-doua-reguli",
+         "sir": ["stea-galben", "inima-galben", "stea-mov", "inima-mov", "stea-galben", "inima-galben"],
+         "buna": "stea-mov",
+         "rele": ["stea-galben", "inima-mov", "inima-galben"]
+        },
+        {
+         "mec": "sir",
+         "say": "urmeaza-doua-reguli",
+         "sir": ["triunghi-albastru", "cerc-albastru", "triunghi-rosu", "cerc-rosu", "triunghi-albastru", "cerc-albastru"],
+         "buna": "triunghi-rosu",
+         "rele": ["triunghi-albastru", "cerc-rosu", "cerc-albastru"]
+        }
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {
+         "mec": "sir",
+         "say": "urmeaza-doua-reguli",
+         "sir": ["cerc-rosu", "patrat-albastru", "triunghi-rosu", "cerc-albastru", "patrat-rosu", "triunghi-albastru"],
+         "buna": "cerc-rosu",
+         "rele": ["cerc-albastru", "patrat-rosu", "patrat-albastru"]
+        },
+        {
+         "mec": "sir",
+         "say": "urmeaza-doua-reguli",
+         "sir": ["stea-galben", "inima-albastru", "cerc-galben", "stea-albastru", "inima-galben", "cerc-albastru"],
+         "buna": "stea-galben",
+         "rele": ["stea-albastru", "inima-galben", "inima-albastru"]
+        },
+        {
+         "mec": "sir",
+         "say": "urmeaza-doua-reguli",
+         "sir": ["patrat-mov", "stea-galben", "triunghi-mov", "patrat-galben", "stea-mov", "triunghi-galben"],
+         "buna": "patrat-mov",
+         "rele": ["patrat-galben", "stea-mov", "stea-galben"]
+        }
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "sir", "say": "urmeaza-doua-reguli", "sir": ["A1", "B2", "C3", "D4"], "buna": "E5", "rele": ["E4", "D5"]},
+        {"mec": "sir", "say": "urmeaza-doua-reguli", "sir": ["A2", "B4", "C6", "D8"], "buna": "E10", "rele": ["E9", "D10"]},
+        {"mec": "sir", "say": "urmeaza-doua-reguli", "sir": ["A10", "B9", "C8", "D7"], "buna": "E6", "rele": ["E7", "D6"]}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "sir", "say": "urmeaza-doua-reguli", "sir": ["1", "10", "2", "20", "3"], "buna": "30", "rele": ["4", "40"]},
+        {"mec": "sir", "say": "urmeaza-doua-reguli", "sir": ["2", "20", "4", "40", "6"], "buna": "60", "rele": ["8", "50"]},
+        {"mec": "sir", "say": "urmeaza-doua-reguli", "sir": ["10", "1", "20", "2", "30"], "buna": "3", "rele": ["40", "4"]}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "sir", "say": "urmeaza-doua-reguli", "sir": ["A5", "B10", "C15", "D20"], "buna": "E25", "rele": ["E21", "D25"]},
+        {"mec": "sir", "say": "urmeaza-doua-reguli", "sir": ["A20", "B18", "C16", "D14"], "buna": "E12", "rele": ["E13", "D12"]},
+        {"mec": "sir", "say": "urmeaza-doua-reguli", "sir": ["A3", "B6", "C9", "D12"], "buna": "E15", "rele": ["E13", "D15"]}
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "lucruri": {
+  "mar": ["🍎", "măr"],
+  "banana": ["🍌", "banană"],
+  "stea": ["⭐", "stea"],
+  "luna": ["🌙", "lună"],
+  "pisica": ["🐱", "pisică"],
+  "caine": ["🐶", "câine"],
+  "floare": ["🌸", "floare"],
+  "balon": ["🎈", "balon"],
+  "cerc-rosu": ["@forma cerc rosu", "cerc roșu"],
+  "patrat-rosu": ["@forma patrat rosu", "pătrat roșu"],
+  "cerc-albastru": ["@forma cerc albastru", "cerc albastru"],
+  "patrat-albastru": ["@forma patrat albastru", "pătrat albastru"],
+  "stea-galben": ["@forma stea galben", "stea galbenă"],
+  "inima-galben": ["@forma inima galben", "inimă galbenă"],
+  "stea-mov": ["@forma stea mov", "stea mov"],
+  "inima-mov": ["@forma inima mov", "inimă mov"],
+  "triunghi-albastru": ["@forma triunghi albastru", "triunghi albastru"],
+  "triunghi-rosu": ["@forma triunghi rosu", "triunghi roșu"],
+  "inima-albastru": ["@forma inima albastru", "inimă albastră"],
+  "cerc-galben": ["@forma cerc galben", "cerc galben"],
+  "stea-albastru": ["@forma stea albastru", "stea albastră"],
+  "patrat-mov": ["@forma patrat mov", "pătrat mov"],
+  "triunghi-mov": ["@forma triunghi mov", "triunghi mov"],
+  "patrat-galben": ["@forma patrat galben", "pătrat galben"],
+  "triunghi-galben": ["@forma triunghi galben", "triunghi galben"]
+ },
+ "seamana": [["mar", "balon"], ["banana", "stea", "luna"]],
+ "replici": {
+  "urmeaza-doua-reguli": "Aici sunt două reguli deodată! Ce urmează?"
+ }
+}

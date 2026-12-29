@@ -1,0 +1,237 @@
+{
+ "jocuri": [
+  {
+   "id": "animale",
+   "age": "3-4",
+   "title": "Cine face așa?",
+   "icon": "🐮",
+   "scene": "pajiste",
+   "color": "#D8F0D2",
+   "vechi": true,
+   "niveluri": [
+    {
+     "titlu": "Două animale",
+     "runde": [
+      {
+       "cate": 5,
+       "din": [
+        {
+         "mec": "alege",
+         "say": "cine-vaca",
+         "buna": "vaca",
+         "cate": 2,
+         "gata": "face-vaca",
+         "rele": ["caine", "pisica", "oaie", "rata", "cocos", "porc", "broasca", "albina", "bufnita"]
+        },
+        {
+         "mec": "alege",
+         "say": "cine-caine",
+         "buna": "caine",
+         "cate": 2,
+         "gata": "face-caine",
+         "rele": ["vaca", "pisica", "oaie", "rata", "cocos", "porc", "broasca", "albina", "bufnita"]
+        },
+        {
+         "mec": "alege",
+         "say": "cine-pisica",
+         "buna": "pisica",
+         "cate": 2,
+         "gata": "face-pisica",
+         "rele": ["vaca", "caine", "oaie", "rata", "cocos", "porc", "broasca", "albina", "bufnita"]
+        },
+        {
+         "mec": "alege",
+         "say": "cine-oaie",
+         "buna": "oaie",
+         "cate": 2,
+         "gata": "face-oaie",
+         "rele": ["vaca", "caine", "pisica", "rata", "cocos", "porc", "broasca", "albina", "bufnita"]
+        },
+        {
+         "mec": "alege",
+         "say": "cine-rata",
+         "buna": "rata",
+         "cate": 2,
+         "gata": "face-rata",
+         "rele": ["vaca", "caine", "pisica", "oaie", "cocos", "porc", "broasca", "albina", "bufnita"]
+        },
+        {
+         "mec": "alege",
+         "say": "cine-cocos",
+         "buna": "cocos",
+         "cate": 2,
+         "gata": "face-cocos",
+         "rele": ["vaca", "caine", "pisica", "oaie", "rata", "porc", "broasca", "albina", "bufnita"]
+        },
+        {
+         "mec": "alege",
+         "say": "cine-porc",
+         "buna": "porc",
+         "cate": 2,
+         "gata": "face-porc",
+         "rele": ["vaca", "caine", "pisica", "oaie", "rata", "cocos", "broasca", "albina", "bufnita"]
+        },
+        {
+         "mec": "alege",
+         "say": "cine-broasca",
+         "buna": "broasca",
+         "cate": 2,
+         "gata": "face-broasca",
+         "rele": ["vaca", "caine", "pisica", "oaie", "rata", "cocos", "porc", "albina", "bufnita"]
+        },
+        {
+         "mec": "alege",
+         "say": "cine-albina",
+         "buna": "albina",
+         "cate": 2,
+         "gata": "face-albina",
+         "rele": ["vaca", "caine", "pisica", "oaie", "rata", "cocos", "porc", "broasca", "bufnita"]
+        },
+        {
+         "mec": "alege",
+         "say": "cine-bufnita",
+         "buna": "bufnita",
+         "cate": 2,
+         "gata": "face-bufnita",
+         "rele": ["vaca", "caine", "pisica", "oaie", "rata", "cocos", "porc", "broasca", "albina"]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Patru animale, și din pădure",
+     "runde": [
+      {
+       "cate": 5,
+       "din": [
+        {"mec": "alege", "say": "Cine face auuu?", "buna": "lup", "cate": 4, "gata": "Da! Lupul face auuu!"},
+        {"mec": "alege", "say": "Cine face mor, mor?", "buna": "urs", "cate": 4, "gata": "Da! Ursul face mor, mor!"},
+        {"mec": "alege", "say": "Cine face nihaha?", "buna": "cal", "cate": 4, "gata": "Da! Calul face nihaha!"},
+        {"mec": "alege", "say": "Cine face sss?", "buna": "sarpe", "cate": 4, "gata": "Da! Șarpele face sss!"},
+        {"mec": "alege", "say": "Cine face cotcodac?", "buna": "gaina", "cate": 4, "gata": "Da! Găina face cotcodac!"},
+        {"mec": "alege", "say": "Cine face chiț, chiț?", "buna": "soarece", "cate": 4, "gata": "Da! Șoarecele face chiț, chiț!"},
+        {"mec": "alege", "say": "Cine face piu, piu?", "buna": "pui", "cate": 4, "gata": "Da! Puiul face piu, piu!"},
+        {"mec": "alege", "say": "Cine face cri, cri?", "buna": "greier", "cate": 4, "gata": "Da! Greierul face cri, cri!"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Ghicește cine e",
+     "runde": [
+      {
+       "cate": 5,
+       "din": [
+        {
+         "mec": "alege",
+         "say": "Adună nectar din flori și face miere. Cine e?",
+         "buna": "albina",
+         "cate": 4,
+         "gata": "Da! Albina face miere!",
+         "rele": ["vaca", "broasca", "pisica"]
+        },
+        {
+         "mec": "alege",
+         "say": "Doarme ziua și zboară noaptea, prin pădure. Cine e?",
+         "buna": "bufnita",
+         "cate": 4,
+         "gata": "Da! E bufnița!",
+         "rele": ["cocos", "oaie", "porc"]
+        },
+        {
+         "mec": "alege",
+         "say": "Sare în baltă și prinde muște cu limba. Cine e?",
+         "buna": "broasca",
+         "cate": 4,
+         "gata": "Da! E broasca!",
+         "rele": ["oaie", "cal", "gaina"]
+        },
+        {
+         "mec": "alege",
+         "say": "Are lâna moale și creață. Cine e?",
+         "buna": "oaie",
+         "cate": 4,
+         "gata": "Da! Oaia are lână!",
+         "rele": ["porc", "rata", "sarpe"]
+        },
+        {
+         "mec": "alege",
+         "say": "Își poartă căsuța în spate și merge încet. Cine e?",
+         "buna": "melc",
+         "cate": 4,
+         "gata": "Da! E melcul!",
+         "rele": ["iepure", "cal", "albina"]
+        },
+        {
+         "mec": "alege",
+         "say": "Toarce când o mângâi. Cine e?",
+         "buna": "pisica",
+         "cate": 4,
+         "gata": "Da! Pisica toarce!",
+         "rele": ["vaca", "rata", "broasca"]
+        },
+        {
+         "mec": "alege",
+         "say": "Păzește casa și dă din coadă când te vede. Cine e?",
+         "buna": "caine",
+         "cate": 4,
+         "gata": "Da! E câinele!",
+         "rele": ["gaina", "broasca", "soarece"]
+        },
+        {
+         "mec": "alege",
+         "say": "Paște iarbă și ne dă lapte. Cine e?",
+         "buna": "vaca",
+         "cate": 4,
+         "gata": "Da! Vaca ne dă lapte!",
+         "rele": ["caine", "cocos", "albina"]
+        },
+        {
+         "mec": "alege",
+         "say": "Ne trezește dimineața, când răsare soarele. Cine e?",
+         "buna": "cocos",
+         "cate": 4,
+         "gata": "Da! E cocoșul!",
+         "rele": ["porc", "melc", "soarece"]
+        },
+        {
+         "mec": "alege",
+         "say": "E mare, cu urechi late și cu trompă lungă. Cine e?",
+         "buna": "elefant",
+         "cate": 4,
+         "gata": "Da! E elefantul!",
+         "rele": ["soarece", "pisica", "urs"]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "lucruri": {
+  "vaca": ["🐮", "vacă"],
+  "caine": ["🐶", "câine"],
+  "pisica": ["🐱", "pisică"],
+  "oaie": ["🐑", "oaie"],
+  "rata": ["🦆", "rață"],
+  "cocos": ["🐓", "cocoș"],
+  "porc": ["🐷", "porc"],
+  "broasca": ["🐸", "broască"],
+  "albina": ["🐝", "albină"],
+  "bufnita": ["🦉", "bufniță"],
+  "lup": ["🐺", "lup"],
+  "urs": ["🐻", "urs"],
+  "cal": ["🐴", "cal"],
+  "sarpe": ["🐍", "șarpe"],
+  "gaina": ["🐔", "găină"],
+  "soarece": ["🐭", "șoarece"],
+  "pui": ["🐥", "pui"],
+  "greier": ["🦗", "greier"],
+  "melc": ["🐌", "melc"],
+  "elefant": ["🐘", "elefant"],
+  "iepure": ["🐰", "iepure"]
+ },
+ "seamana": [["rata", "cocos", "gaina", "pui"], ["caine", "lup", "urs"], ["cal", "vaca"], ["melc", "sarpe"], ["soarece", "iepure"], ["albina", "greier"]]
+}
