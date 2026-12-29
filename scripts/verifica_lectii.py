@@ -79,7 +79,68 @@ def check_clock(s):
         yield "de la `start` la `ora` trebuie să fie 1–6 pași înainte"
 
 
-PRACTICE = {"urma": check_trace, "ceas": check_clock}
+def spots():
+    """Scenele din mecanici.js și locurile lor: {"camera": {"pe-pat", …}, …}."""
+    text = (lectii.ASSETS / "js" / "mecanici.js").read_text(encoding="utf-8").split("var SCENES = {")[1].split("\n  };")[0]
+    scenes = re.findall(r'^    "?([a-z-]+)"?: \{ w: (.*?)^    \} \}', text, re.M | re.S)
+    return {name: set(re.findall(r'^      "([a-z-]+)": \[', body, re.M)) for name, body in scenes}
+
+
+def check_scene(s):
+    if s.get("loc") not in spots().get(s.get("scena"), ()):
+        yield f"locul „{s.get('loc')}” nu e în scena „{s.get('scena')}” (vezi SCENES din mecanici.js)"
+
+
+ROAD = re.compile(r"[.ST\d]")
+WAYS = {"sus": (0, -1), "dreapta": (1, 0), "jos": (0, 1), "stanga": (-1, 0)}
+
+
+def shortest(rows, way, turning):
+    """Câte comenzi are cel mai scurt drum de la S la T, fără capetele greșite (cifrele); None dacă nu se poate ajunge."""
+    ways = list(WAYS.values())
+    start = next((x, y) for y, row in enumerate(rows) for x, c in enumerate(row) if c == "S")
+    now, seen, count = {(*start, list(WAYS).index(way))}, set(), 0
+    while now:
+        if any(rows[y][x] == "T" for x, y, _ in now):
+            return count
+        seen |= now
+        after = set()
+        for x, y, w in now:
+            turned = {(w + 3) % 4, (w + 1) % 4} if turning else set()
+            after |= {(x, y, t) for t in turned}
+            for t in ({w} if turning else range(4)):
+                to = (x + ways[t][0], y + ways[t][1])
+                if 0 <= to[0] < len(rows[0]) and 0 <= to[1] < len(rows) and rows[to[1]][to[0]] in ".ST":
+                    after.add((*to, t))
+        now, count = after - seen, count + 1
+    return None
+
+
+def check_maze(s):
+    rows, signs_ = s.get("harta") or [""], s.get("semne") or {}
+    if not 3 <= len(rows) <= 5 or not 3 <= len(rows[0]) <= 5 or len({len(row) for row in rows}) > 1:
+        yield "harta are 3–5 rânduri egale, de 3–5 pătrate"
+        return
+    text = "".join(rows)
+    if text.count("S") != 1 or text.count("T") != 1 or not re.fullmatch(r"[.#A-Z\d]+", text):
+        yield "harta are o singură plecare (S), o singură sosire (T) și doar semnele . # A–Z 0–9"
+        return
+    if set(re.sub(r"[.#S]", "", text)) != set(signs_):
+        yield "fiecare literă și cifră de pe hartă (în afară de S) are imaginea ei în `semne`, și nimic în plus"
+    if s.get("cum") not in ("pasi", "intoarceri", "comenzi") or s.get("spre", "sus") not in WAYS or s.get("cine", "lio") not in ("lio", "masina"):
+        yield "`cum` = pasi, intoarceri sau comenzi; `spre` = sus, dreapta, jos, stanga; `cine` = lio sau masina"
+        return
+    way = shortest(rows, s.get("spre", "sus"), s["cum"] != "pasi")
+    if way is None:
+        yield "nu există drum de la S la T"
+    elif s["cum"] == "comenzi" and not way <= s.get("locuri", 0) <= 8:
+        yield f"`locuri` trebuie să fie între {way} (drumul cel mai scurt) și 8"
+    same = [c for c in signs_ if c.isdigit() and signs_[c] == signs_.get("T")]
+    if same and not re.search(r"stâng|drea?pt", s.get("say", "")) and "en" not in s:
+        yield "capetele de drum arată la fel, deci replica trebuie să spună încotro"
+
+
+PRACTICE = {"urma": check_trace, "ceas": check_clock, "scena": check_scene, "labirint": check_maze}
 
 
 def icon_codes():
@@ -168,6 +229,7 @@ def check(lesson, icons):
         fail("provocarea are întrebarea prea lungă")
     if lesson.get("practica"):
         out.extend(check_practice(lesson))
+        pictures += [sign for s in lesson["practica"] for sign in s.get("semne", {}).values()]
     elif not final and not lesson.get("words"):
         fail("lipsește provocarea de la final (practica, sort sau order)")
     for text in pictures:

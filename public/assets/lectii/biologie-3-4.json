@@ -22,6 +22,28 @@
    }
   },
   {
+   "id": "parti-corp",
+   "age": "3-4",
+   "subject": "biologie",
+   "unit": "corpul-meu",
+   "title": "Cap, umeri, genunchi",
+   "icon": "🧒",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "@partecap", "teach": "Capul e sus de tot. Pe el punem căciula.", "ask": "Ce mișcăm când spunem „da” fără cuvinte?", "options": ["@partecap capul", "@parteburta burta", "@partegenunchi genunchii"]},
+    {"pic": "@parteumeri", "teach": "Umerii țin bretelele ghiozdanului. Ridică-i și tu!", "ask": "Ce ridicăm când vrem să arătăm „nu știu”?", "options": ["@parteumeri umerii", "@partegenunchi genunchii", "@parteburta burta"]},
+    {"pic": "@partegenunchi", "teach": "Genunchii se îndoaie când ne ghemuim.", "ask": "Pe ce ne sprijinim când mergem de-a bușilea?", "options": ["@partegenunchi pe genunchi", "@partecap pe cap", "@parteumeri pe umeri"]},
+    {"pic": "@parteburta", "teach": "Mâncarea ajunge în burtă. Uneori, burta face „ghiorț”!", "ask": "Ce ne ghiorăie când ne e foame?", "options": ["@parteburta burta", "@parteumeri umerii", "@partecap capul"]}
+   ],
+   "practica": [
+    {"mec": "scena", "scena": "copil", "loc": "genunchi", "say": "Unde e genunchiul? Atinge-l!"},
+    {"mec": "scena", "scena": "copil", "loc": "umar", "say": "Acum atinge umărul."},
+    {"mec": "scena", "scena": "copil", "loc": "mana", "say": "Bate palma! Atinge mâna."},
+    {"mec": "scena", "scena": "lio", "loc": "burta", "say": "Gâdilă-l pe Lio! Atinge-i burta."},
+    {"mec": "scena", "scena": "lio", "loc": "coada", "say": "Lio are ceva ce tu nu ai. Atinge-i coada!"}
+   ]
+  },
+  {
    "id": "fata-mea",
    "age": "3-4",
    "subject": "biologie",

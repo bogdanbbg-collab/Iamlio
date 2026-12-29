@@ -182,6 +182,27 @@
     "ask": "Cine merge pe pământ și cine zboară prin aer?",
     "groups": [{"name": "🛤️ Pe pământ", "items": ["🚌 autobuz", "🛴 trotinetă", "🚑 ambulanță"]}, {"name": "☁️ Prin aer", "items": ["🚁 elicopter", "🪂 parașută", "✈️ avion"]}]
    }
+  },
+  {
+   "id": "gradinita-parc",
+   "age": "3-4",
+   "subject": "geografie",
+   "unit": "locuri-lume",
+   "title": "Drumul până la parc",
+   "icon": "🎠",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "@drumharta", "teach": "Harta e un desen mic al drumului, văzut de sus.", "ask": "Lio nu știe pe unde e parcul. Pe ce se uită?", "options": ["🗺️ pe hartă", "⚽ pe minge", "🎂 pe tort"]},
+    {"pic": "@gradinita @parc", "teach": "Drumul începe la grădiniță și se termină la parc.", "ask": "Joaca din parc s-a terminat. Unde se întoarce Lio?", "options": ["@gradinita la grădiniță", "🌊 la mare", "🏔️ la munte"]},
+    {"pic": "👵 🧒", "teach": "Mergem la parc de mână cu un om mare.", "ask": "Cine îl ține pe Lio de mână până la parc?", "options": ["👵 bunica", "🐌 melcul", "🦆 rața"]},
+    {"pic": "🪨", "teach": "Un bolovan stă în drum! Ne întoarcem și mergem pe altă parte.", "ask": "Drumul se înfundă. Ce caută Lio?", "options": ["@drumharta alt drum", "🍪 un biscuit", "🎈 un balon"]}
+   ],
+   "practica": [
+    {"mec": "labirint", "cum": "pasi", "harta": ["A#T", "S..", "###"], "spre": "sus", "semne": {"A": "@gradinita", "T": "@parc"}, "say": "Du-l pe Lio la parc. Apasă pe săgeți sau pe drum!"},
+    {"mec": "labirint", "cum": "pasi", "harta": ["##T#", "#..#", "#.##", "#SA#"], "spre": "sus", "semne": {"A": "@gradinita", "T": "@parc"}, "say": "Acum drumul face un cot. Hai la parc!"},
+    {"mec": "labirint", "cum": "pasi", "harta": ["T..#", "##.#", "#...", "AS##"], "spre": "sus", "semne": {"A": "@gradinita", "T": "@parc"}, "say": "Un drum se înfundă! Care te duce la parc?"},
+    {"mec": "labirint", "cum": "pasi", "harta": ["..SA", ".###", "...T", "####"], "spre": "sus", "semne": {"A": "@parc", "T": "@gradinita"}, "say": "Gata joaca! Du-l pe Lio înapoi la grădiniță."}
+   ]
   }
  ]
 }

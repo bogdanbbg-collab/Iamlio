@@ -512,6 +512,14 @@
    "rec": "rec-emotiile-mele"
   },
   {
+   "id": "strada",
+   "subject": "viata",
+   "age": "5-6",
+   "name": "Strada",
+   "sticker": ["🥾", "gheată de drumeție"],
+   "rec": "rec-strada"
+  },
+  {
    "id": "ma-descurc",
    "subject": "viata",
    "age": "5-6",
@@ -583,6 +591,14 @@
    "id": "actiuni",
    "title": "Ce face Lio?",
    "icon": "🏃",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "cuvinte-lume"
+  },
+  {
+   "id": "unde-e",
+   "title": "Unde s-a ascuns Lio?",
+   "icon": "🙈",
    "age": "3-4",
    "subject": "romana",
    "unit": "cuvinte-lume"
@@ -1556,6 +1572,15 @@
    "unit": "eu-familia"
   },
   {
+   "id": "en-corp-2",
+   "title": "Head, shoulders…",
+   "tts": "Cap, umeri, genunchi, în engleză",
+   "icon": "🧒",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "eu-familia"
+  },
+  {
    "id": "en-culori-2",
    "title": "A red apple",
    "tts": "Un măr roșu, în engleză",
@@ -1649,6 +1674,15 @@
    "title": "My house",
    "tts": "Casa mea, în engleză",
    "icon": "🏠",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "in-casa-en"
+  },
+  {
+   "id": "en-unde",
+   "title": "In, on, under",
+   "tts": "În, pe și sub, în engleză",
+   "icon": "🧸",
    "age": "5-6",
    "subject": "engleza",
    "unit": "in-casa-en"
@@ -1778,6 +1812,15 @@
    "unit": "vorbesc-en"
   },
   {
+   "id": "en-directii",
+   "title": "Left and right",
+   "tts": "La stânga și la dreapta, în engleză",
+   "icon": "🚗",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "vorbesc-en"
+  },
+  {
    "id": "en-citesc",
    "title": "Cat, dog, sun",
    "tts": "Citesc cuvinte scurte în engleză",
@@ -1884,6 +1927,14 @@
    "subject": "geografie",
    "unit": "locuri-lume"
   },
+  {
+   "id": "gradinita-parc",
+   "title": "Drumul până la parc",
+   "icon": "🎠",
+   "age": "3-4",
+   "subject": "geografie",
+   "unit": "locuri-lume"
+  },
   {"id": "romania", "title": "România", "icon": "🏞️", "age": "5-6", "subject": "geografie", "unit": "tara-mea"},
   {
    "id": "vecinii",
@@ -1953,6 +2004,14 @@
    "id": "harta-camera",
    "title": "Harta camerei",
    "icon": "🗺️",
+   "age": "5-6",
+   "subject": "geografie",
+   "unit": "ma-orientez"
+  },
+  {
+   "id": "stanga-dreapta-harta",
+   "title": "La stânga, la dreapta",
+   "icon": "🧭",
    "age": "5-6",
    "subject": "geografie",
    "unit": "ma-orientez"
@@ -2037,6 +2096,14 @@
    "subject": "geografie",
    "unit": "europa"
   },
+  {
+   "id": "europa",
+   "title": "Harta Europei",
+   "icon": "🗺️",
+   "age": "7-8",
+   "subject": "geografie",
+   "unit": "europa"
+  },
   {"id": "steaguri", "title": "Steaguri", "icon": "🎌", "age": "7-8", "subject": "geografie", "unit": "europa"},
   {
    "id": "continente",
@@ -2114,6 +2181,14 @@
    "id": "simturi",
    "title": "Corpul meu",
    "icon": "👀",
+   "age": "3-4",
+   "subject": "biologie",
+   "unit": "corpul-meu"
+  },
+  {
+   "id": "parti-corp",
+   "title": "Cap, umeri, genunchi",
+   "icon": "🧒",
    "age": "3-4",
    "subject": "biologie",
    "unit": "corpul-meu"
@@ -2551,6 +2626,14 @@
    "age": "5-6",
    "subject": "viata",
    "unit": "emotiile-mele"
+  },
+  {
+   "id": "stanga-dreapta",
+   "title": "Stânga și dreapta",
+   "icon": "🖐️",
+   "age": "5-6",
+   "subject": "viata",
+   "unit": "strada"
   },
   {
    "id": "maini-20",

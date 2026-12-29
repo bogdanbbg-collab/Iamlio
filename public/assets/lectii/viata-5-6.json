@@ -64,6 +64,30 @@
    }
   },
   {
+   "id": "stanga-dreapta",
+   "age": "5-6",
+   "subject": "viata",
+   "unit": "strada",
+   "title": "Stânga și dreapta",
+   "icon": "🖐️",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "❤️", "teach": "Pune palma pe inimă. Bătaia se simte mai bine în partea stângă.", "ask": "Lio își caută inima cu palma. În ce parte a pieptului o simte mai bine?", "options": ["în stânga", "în dreapta"]},
+    {"pic": "👋", "teach": "Cealaltă parte e dreapta. Lio salută cu laba dreaptă: salutare!", "ask": "Ții palma stângă pe inimă. Cu ce mână poți să saluți?", "options": ["cu dreapta", "cu stânga"]},
+    {"pic": "@liospate", "teach": "Când stai în spatele lui Lio, stânga lui e în aceeași parte cu stânga ta.", "ask": "Stai în spatele lui Lio, iar el ridică laba dreaptă. În ce parte o vezi?", "options": ["în dreapta", "în stânga"]},
+    {"pic": "@lio", "teach": "Când Lio stă cu fața la tine, stânga lui e în dreapta ta. Ce încurcătură!", "ask": "Lio stă cu fața la tine și ridică laba dreaptă. În ce parte o vezi?", "options": ["în stânga mea", "în dreapta mea"]},
+    {"pic": "@sageataintoarcere", "teach": "Stânga ta vine cu tine. Când te întorci, se întoarce și ea!", "ask": "Ușa e în stânga ta. Te întorci cu spatele. Unde e ușa acum?", "options": ["în dreapta mea", "în stânga mea"]},
+    {"pic": "👟", "teach": "Fiecare pantof are piciorul lui: stângul pe stângul, dreptul pe dreptul.", "ask": "Lio și-a încurcat pantofii: dreptul e pe piciorul stâng. Unde e stângul?", "options": ["pe piciorul drept", "pe piciorul stâng"]}
+   ],
+   "practica": [
+    {"mec": "scena", "scena": "lio-spate", "loc": "laba-stanga", "say": "Stai în spatele lui Lio. Atinge laba lui stângă!"},
+    {"mec": "scena", "scena": "lio-fata", "loc": "laba-stanga", "say": "Lio s-a întors cu fața la tine. Atinge tot laba lui stângă!"},
+    {"mec": "scena", "scena": "lio-fata", "loc": "ureche-dreapta", "say": "Lio te privește. Unde e urechea lui dreaptă?"},
+    {"mec": "labirint", "cum": "intoarceri", "harta": ["T.1", "#.#", "#S#"], "spre": "sus", "semne": {"T": "🎁", "1": "🎁"}, "say": "Lio merge înainte. La răscruce, o ia la stânga lui. Condu-l tu!"},
+    {"mec": "labirint", "cum": "intoarceri", "harta": ["#S#", "#.#", "1.T"], "spre": "jos", "semne": {"T": "🎁", "1": "🎁"}, "say": "Acum Lio vine spre tine. La răscruce, o ia tot la stânga lui!"}
+   ]
+  },
+  {
    "id": "maini-20",
    "age": "5-6",
    "subject": "viata",

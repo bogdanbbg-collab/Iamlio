@@ -154,6 +154,28 @@
    }
   },
   {
+   "id": "unde-e",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "cuvinte-lume",
+   "title": "Unde s-a ascuns Lio?",
+   "icon": "🙈",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "@liopufi", "teach": "Lio s-a urcat pe masă. Norișorul Pufi stă sub masă.", "ask": "Începe ploaia! Unde se adăpostește Lio?", "options": ["@liosubmasa sub masă", "@liopemasa pe masă", "@liolangamasa lângă masă"], "askPic": "🌧️"},
+    {"pic": "@lioincutie", "teach": "Lio a intrat în cutie. Bau!", "ask": "Cutia e trenulețul lui Lio. Unde se urcă el?", "options": ["@lioincutie în cutie", "@liolangacutie lângă cutie", "@liosubcutie sub cutie"], "askPic": "🚂"},
+    {"pic": "@liolangacopac", "teach": "Lio stă lângă copac. Îl vedem tot, din cap până-n picioare.", "ask": "Facem o poză cu tot copacul și cu tot Lio. Unde stă el?", "options": ["@liolangacopac lângă copac", "@liospatecopac în spatele copacului"]},
+    {"pic": "@liospatecopac", "teach": "Lio s-a ascuns în spatele copacului. Vezi lăbuța?", "ask": "Jucăm de-a v-ați ascunselea. Unde se ascunde bine Lio?", "options": ["@liospatefotoliu în spatele fotoliului", "@liopefotoliu pe fotoliu", "@liolangafotoliu lângă fotoliu"]}
+   ],
+   "practica": [
+    {"mec": "scena", "scena": "camera", "loc": "sub-pat", "say": "Lio vrea să se ascundă sub pat. Atinge locul!"},
+    {"mec": "scena", "scena": "camera", "loc": "in-cutie", "say": "Acum se ascunde în cutie. Unde atingi?"},
+    {"mec": "scena", "scena": "camera", "loc": "spate-fotoliu", "say": "Lio se strecoară în spatele fotoliului. Arată-i locul!"},
+    {"mec": "scena", "scena": "camera", "loc": "langa-cutie", "say": "Lio nu mai intră în cutie. Stă lângă cutie. Unde?"},
+    {"mec": "scena", "scena": "camera", "loc": "pe-pat", "say": "Gata joaca! Lio se urcă pe pat."}
+   ]
+  },
+  {
    "id": "rime-1",
    "age": "3-4",
    "subject": "romana",

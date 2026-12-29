@@ -211,6 +211,29 @@
    }
   },
   {
+   "id": "stanga-dreapta-harta",
+   "age": "5-6",
+   "subject": "geografie",
+   "unit": "ma-orientez",
+   "title": "La stânga, la dreapta",
+   "icon": "🧭",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "@liosus", "teach": "Pe hartă îl vezi pe Lio de sus. Uită-te întâi încotro îi stă botul!", "ask": "Lio merge în susul hărții. Ce are în stânga lui?", "options": ["🏠 casa", "🌳 copacul", "🎪 circul"], "askPic": "@rascrucesus"},
+    {"pic": "@rascrucejos", "teach": "Când Lio coboară pe hartă, spre tine, dreapta lui e în stânga ta.", "ask": "Lio coboară pe hartă. Ce are în stânga lui?", "options": ["🌳 copacul", "🏠 casa", "🎪 circul"], "askPic": "@rascrucejos"},
+    {"pic": "@sageatainainte", "teach": "Înainte înseamnă încotro te uiți. Nu e mereu în susul hărții!", "ask": "Lio merge drept înainte. La ce ajunge?", "options": ["🎪 la circ", "🏠 la casă", "🌳 la copac"], "askPic": "@rascrucedreapta"},
+    {"pic": "@sageatastanga", "teach": "Ca s-o iei la stânga, te întorci spre stânga ta, apoi mergi înainte.", "ask": "Lio stă cu fața la casă și se întoarce de două ori la dreapta. Cum stă acum?", "options": ["cu spatele la casă", "cu fața la casă", "cu casa în stânga"]},
+    {"pic": "@sageataintoarcere", "teach": "La întoarcere, drumul e pe dos: unde ai luat-o la stânga, acum o iei la dreapta.", "ask": "Spre bunica, Lio a luat-o o dată la dreapta. La întoarcere, cum o ia?", "options": ["la stânga", "la dreapta", "drept înainte"]},
+    {"pic": "🗼", "teach": "Un reper e ceva ușor de văzut, care stă pe loc și ne arată drumul: un turn, un pod.", "ask": "Îi explici lui Lio drumul. Ce reper alegi?", "options": ["🏰 castelul", "☁️ norul", "🐈 pisica"]}
+   ],
+   "practica": [
+    {"mec": "labirint", "cum": "intoarceri", "harta": ["#.T", "#.#", "#S#"], "spre": "sus", "semne": {"T": "🎪"}, "say": "Du-l pe Lio la circ. Săgețile îndoite îl întorc pe loc."},
+    {"mec": "labirint", "cum": "intoarceri", "harta": ["T.1", "#.#", "#S#"], "spre": "sus", "semne": {"T": "🏠", "1": "🎪"}, "say": "Lio vrea acasă. Cum o ia la răscruce?"},
+    {"mec": "labirint", "cum": "intoarceri", "harta": ["#S##", "#.##", "1..T"], "spre": "jos", "semne": {"T": "🎪", "1": "🏠"}, "say": "Lio coboară spre tine și vrea la circ. Gândește-te la stânga și la dreapta lui!"},
+    {"mec": "labirint", "cum": "intoarceri", "harta": ["S..##", "##.##", "##...", "####.", "####T"], "spre": "dreapta", "semne": {"T": "🏰"}, "say": "Drum cu trei cotituri! La fiecare, uită-te încotro îi stă botul lui Lio."}
+   ]
+  },
+  {
    "id": "semne-harta",
    "age": "5-6",
    "subject": "geografie",

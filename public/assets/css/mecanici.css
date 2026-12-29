@@ -1,4 +1,4 @@
-/* Mecanicile din lecțiile obișnuite (mecanici.js): urma scrisă cu degetul și ceasul cu ace. Se încarcă după tehnici.css. */
+/* Mecanicile din lecțiile obișnuite (mecanici.js): urma scrisă cu degetul, ceasul cu ace, scena și labirintul. Se încarcă după tehnici.css. */
 
 /* ---------- URMĂ ---------- */
 .mec-urma { position: relative; flex: 1; align-self: stretch; min-height: 0; margin-top: 16px; touch-action: none; cursor: crosshair; }
@@ -53,4 +53,71 @@
   .ceas-cadran { flex: none; height: min(100%, 44vw); }
   .ceas-butoane { display: grid; grid-template-columns: auto auto; }
   .ceas-butoane .ceas-gata { grid-area: 2 / 1 / 3 / 3; }
+}
+
+/* ---------- SCENĂ ---------- */
+.mec-scena { flex: 1; align-self: stretch; min-height: 0; display: grid; place-items: center; margin-top: 16px; }
+.scena-tabla { position: relative; border-radius: 26px; background: rgba(255, 255, 255, .7); box-shadow: 0 10px 26px rgba(60, 40, 0, .16); }
+.scena-strat { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+.scena-strat.e-fata { z-index: 2; pointer-events: none; }
+.scena-cine { position: absolute; z-index: 3; pointer-events: none; animation: scena-apare .45s cubic-bezier(.3, 1.6, .6, 1); }
+.scena-cine.e-ascuns { z-index: 1; }
+@keyframes scena-apare { from { opacity: 0; transform: translateY(12%) scale(.7); } }
+/* locul de atins: un cerc punctat, cu un punct în mijloc, care se vede și pe hartă, și pe tricou */
+.scena-loc { position: absolute; z-index: 4; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; touch-action: manipulation; }
+.scena-loc::before { content: ""; position: absolute; inset: 14%; border: 3px dashed #fff; border-radius: 50%; background: radial-gradient(circle, #fff 0 17%, rgba(43, 45, 66, .3) 19%); box-shadow: 0 0 0 2px rgba(43, 45, 66, .42); }
+.scena-loc:active::before { transform: scale(.92); }
+.scena-loc.is-hint { background: rgba(255, 196, 46, .45); }
+.scena-tabla.e-gata .scena-loc { visibility: hidden; }
+.scena-nume { position: absolute; top: 4%; left: 50%; z-index: 5; padding: .15em .7em; border-radius: 99px; background: #1B7F3B; color: #fff; font-size: clamp(1.1rem, 3.4vh, 1.7rem); font-weight: 800; white-space: nowrap; transform: translateX(-50%); }
+.scena-nume.e-sus { transform: translate(-50%, -100%); }
+
+/* ---------- LABIRINT ---------- */
+.mec-labirint { flex: 1; align-self: stretch; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 16px; }
+.lab-loc { flex: 1; align-self: stretch; min-height: 0; min-width: 0; display: grid; place-items: center; }
+.lab-tabla { position: relative; display: grid; grid-template-columns: repeat(var(--lab-n), 1fr); grid-auto-rows: 1fr; overflow: hidden; border-radius: 22px; background: linear-gradient(#9BE07C, #57B65C); box-shadow: 0 0 0 5px #fff, 0 10px 26px rgba(60, 40, 0, .22); }
+.lab-patrat { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; padding: 0; border: 0; background: none; }
+.lab-patrat.e-drum { background: #FBE9C6; box-shadow: inset 0 0 0 1px #EBD3A4; }
+button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulation; }
+.joaca button.lab-patrat:focus-visible { outline-offset: -5px; }
+.lab-patrat.e-tinta { background: #FFF6B8; box-shadow: inset 0 0 0 4px #FFC42E; }
+.lab-semn { display: grid; place-items: center; width: 100%; height: 100%; line-height: 1; }
+.lab-patrat.is-hint { z-index: 1; border-radius: 12px; }
+.lab-pion { position: absolute; z-index: 2; pointer-events: none; transition: left .35s ease, top .35s ease; }
+.lab-pion img { display: block; width: 100%; height: 100%; padding: 4%; object-fit: contain; filter: drop-shadow(0 3px 3px rgba(60, 40, 0, .35)); }
+.lab-intors { position: relative; width: 100%; height: 100%; transition: transform .35s ease; }
+.lab-intors i { position: absolute; top: 40%; width: 21%; height: 21%; border: 3px solid #fff; border-radius: 50%; visibility: hidden; }
+.lab-intors .lab-stanga { left: 0; background: #0F766B; }
+.lab-intors .lab-dreapta { right: 0; background: #C2480A; }
+.cu-semne .lab-intors i { visibility: visible; }
+.lab-comenzi { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-bottom: 6px; }
+.lab-butoane { display: flex; justify-content: center; gap: clamp(6px, 2vw, 20px); }
+.lab-buton { flex: 0 0 auto; width: clamp(64px, 12vh, 108px); height: clamp(60px, 11vh, 100px); padding: 0; border: 0; border-radius: 24px; background: #fff; cursor: pointer; touch-action: manipulation; box-shadow: 0 5px 0 rgba(43, 45, 66, .14); }
+.lab-buton:active { transform: translateY(3px); }
+.lab-buton svg, .lab-sir svg { display: block; width: 74%; height: 74%; margin: auto; fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.joaca .cu-semne .lab-stanga { color: #0F766B; }
+.joaca .cu-semne .lab-dreapta { color: #C2480A; }
+.lab-butoane.cu-pasi { display: grid; grid-template-columns: repeat(3, auto); gap: 8px; }
+.cu-pasi .lab-sus { grid-area: 1 / 2; }
+.cu-pasi .lab-stanga { grid-area: 2 / 1; }
+.cu-pasi .lab-jos { grid-area: 2 / 2; }
+.cu-pasi .lab-dreapta { grid-area: 2 / 3; }
+.cu-pasi .lab-buton { width: clamp(60px, 11vh, 100px); height: clamp(54px, 9.5vh, 92px); }
+.joaca .cu-pasi .lab-buton { color: var(--ink); }
+.cu-comenzi .lab-buton { width: clamp(48px, min(11vh, 15.5vw), 96px); height: clamp(56px, 10vh, 92px); border-radius: 20px; }
+.joaca .lab-porneste { background: #1B7F3B; color: #fff; }
+.lab-porneste path { fill: currentColor; }
+.lab-sir { display: flex; justify-content: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.lab-sir li { position: relative; display: grid; place-items: center; width: clamp(30px, min(6.6vh, 9.6vw), 60px); height: clamp(30px, min(6.6vh, 9.6vw), 60px); border: 3px dashed #8B86A6; border-radius: 12px; background: rgba(255, 255, 255, .55); }
+.lab-sir .e-plin { border-style: solid; border-color: #fff; background: #fff; }
+.lab-sir .e-acum { box-shadow: 0 0 0 4px var(--gold); }
+.lab-sir .e-gresit { border-color: #C2413B; }
+.lab-spune { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .mec-scena { margin-top: 0; }
+  .mec-labirint { flex-direction: row; gap: 14px; padding: 6px 6px 6px 0; }
+  .lab-comenzi { padding: 0 6px 0 0; }
+  .cu-comenzi .lab-butoane { display: grid; grid-template-columns: repeat(3, auto); gap: 8px; }
+  .cu-comenzi .lab-sir { flex-wrap: wrap; width: 172px; }
 }

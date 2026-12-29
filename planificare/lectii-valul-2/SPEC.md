@@ -22,6 +22,12 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
   - `urma`: `semn` = o literă sau o cifră de scris cu degetul (ori două, una lângă alta). Trăsăturile sunt în `SIGNS`.
   - `ceas`, de potrivit: `ora` „3:30”, `start` „2:45” (cu 1–6 pași înainte), `pas` 5 sau 15; `en` = un cuvânt din `words`, auzit după replică.
   - `ceas`, de citit: `ora` și `variante` (prima e cea bună).
+  - `scena`: `scena` = imaginea mare, `loc` = locul de atins (amândouă din `SCENES`); `en` ca la ceas. Scenele: camera, odaie, copil, copil-en,
+    lio, lio-fata, lio-spate, europa. Desenele lor: `scripts/desene_scene.mjs`.
+  - `labirint`: `harta` = 3–5 rânduri de semne („.” drum, „#” copac, S plecarea, T sosirea, cifre = capete de drum greșite, alte litere mari =
+    clădiri), `semne` = imaginea fiecărei litere și cifre, `spre` = încotro privește la început, `cine` = lio sau masina. `cum`: `pasi` (săgeți sau
+    atins pătratul vecin), `intoarceri` (la stânga, înainte, la dreapta, din perspectiva lui Lio), `comenzi` (întâi șirul, apoi pornește; `locuri`).
+    Dacă sosirea și un capăt greșit au aceeași imagine, replica (sau `en`) spune încotro.
 - Un ceas cu ace poate sta oriunde stă o imagine: `"@ceas 3:30"` în `pic`, `askPic` sau `options`.
 - `scene`: apus, gradina, iarna, lac, padure, toamna, pajiste.
 - Imagini: numai emoji cu iconiță 3D în site (`verifica_lectii.py` le știe), pătrate/cercuri colorate, text și cifre în `pic`/`askPic`, steaguri `@ro @fr @it @de
@@ -43,8 +49,8 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
 
 ## Ce nu se face acum
 
-- Lecțiile a căror esență e o mecanică încă neconstruită: PIAȚA, TREN, BATE, SUFLĂ, STRADA, LABIRINT, RITM, SALTURI, DEGETE, TAIE.
+- Lecțiile a căror esență e o mecanică încă neconstruită: PIAȚA, TREN, BATE, SUFLĂ, STRADA, RITM, SALTURI, DEGETE, TAIE.
 - Lecțiile sensibile, care trebuie citite întâi de un specialist: `corpul-meu`, `ma-pierd`, `sun-112`, `foc-cutremur`, `ecrane`; iar `nu-ating`, `masina`, `bicicleta` sunt scrise în `asteapta-specialist.json`.
-- Cele la care curriculumul cere SCENĂ, LOCUL, ASCULTĂ, PERECHI sau NUMĂRĂ se fac **numai dacă** ies bune și cinstite cu piesele de acum.
+- Cele la care curriculumul cere LOCUL, ASCULTĂ, PERECHI sau NUMĂRĂ se fac **numai dacă** ies bune și cinstite cu piesele de acum.
 
 Verificare: `python3 scripts/verifica_lectii.py <materie>` trebuie să afișeze `[OK]`.

@@ -54,6 +54,30 @@
    ]
   },
   {
+   "id": "en-corp-2",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "eu-familia",
+   "title": "Head, shoulders…",
+   "tts": "Cap, umeri, genunchi, în engleză",
+   "icon": "🧒",
+   "scene": "gradina",
+   "words": [
+    {"pic": "@partecap", "en": "head", "ro": "cap"},
+    {"pic": "@parteumeri", "en": "shoulders", "ro": "umeri"},
+    {"pic": "@partegenunchi", "en": "knees", "ro": "genunchi"},
+    {"pic": "@partedegete", "en": "toes", "ro": "degetele de la picioare"},
+    {"pic": "@partebrate", "en": "arms", "ro": "brațe"},
+    {"pic": "@parteburta", "en": "tummy", "ro": "burtică"}
+   ],
+   "practica": [
+    {"mec": "scena", "scena": "copil-en", "loc": "umeri", "en": "shoulders", "say": "Ascultă și atinge pe desen:"},
+    {"mec": "scena", "scena": "copil-en", "loc": "genunchi", "en": "knees", "say": "Acum atinge:"},
+    {"mec": "scena", "scena": "copil-en", "loc": "degete", "en": "toes", "say": "Mai jos, mai jos! Atinge:"},
+    {"mec": "scena", "scena": "copil-en", "loc": "burtica", "en": "tummy", "say": "Gâdilici! Atinge:"}
+   ]
+  },
+  {
    "id": "en-culori-2",
    "age": "5-6",
    "subject": "engleza",
@@ -249,6 +273,31 @@
     {"pic": "🛁", "en": "bathroom", "ro": "baie"},
     {"pic": "🛋️", "en": "living room", "ro": "sufragerie"},
     {"pic": "🌻", "en": "garden", "ro": "grădină"}
+   ]
+  },
+  {
+   "id": "en-unde",
+   "age": "5-6",
+   "subject": "engleza",
+   "unit": "in-casa-en",
+   "title": "In, on, under",
+   "tts": "În, pe și sub, în engleză",
+   "icon": "🧸",
+   "scene": "apus",
+   "words": [
+    {"pic": "@ursulincutie", "en": "in the box", "ro": "în cutie"},
+    {"pic": "@ursulpemasa", "en": "on the table", "ro": "pe masă"},
+    {"pic": "@ursulsubmasa", "en": "under the table", "ro": "sub masă"},
+    {"pic": "@ursulingeanta", "en": "in the bag", "ro": "în geantă"},
+    {"pic": "@ursulpepat", "en": "on the bed", "ro": "pe pat"},
+    {"pic": "@ursulsubpat", "en": "under the bed", "ro": "sub pat"}
+   ],
+   "practica": [
+    {"mec": "scena", "scena": "odaie", "loc": "pe-pat", "en": "on the bed", "say": "Pune ursulețul unde auzi:"},
+    {"mec": "scena", "scena": "odaie", "loc": "in-cutie", "en": "in the box", "say": "Acum pune-l:"},
+    {"mec": "scena", "scena": "odaie", "loc": "sub-masa", "en": "under the table", "say": "Ursulețul se ascunde:"},
+    {"mec": "scena", "scena": "odaie", "loc": "pe-masa", "en": "on the table", "say": "Vine ceaiul! Așază ursulețul:"},
+    {"mec": "scena", "scena": "odaie", "loc": "sub-pat", "en": "under the bed", "say": "Ultima ascunzătoare:"}
    ]
   },
   {
