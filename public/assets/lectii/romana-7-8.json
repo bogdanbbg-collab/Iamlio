@@ -137,19 +137,19 @@
    "icon": "🫘",
    "scene": "padure",
    "facts": [
-    {"pic": "bob", "teach": "Cuvântul bob are o burtă la început și una la sfârșit. Amândouă stau în fața liniei!", "ask": "Covrigul e bun. Unde scrie bun?", "options": ["bun", "dun", "pun"], "askPic": "🥨"},
-    {"pic": "dop", "teach": "Dop începe cu turta în spate. Citește-l fără grabă: dop, nu bop!", "ask": "Digul oprește apa. Unde scrie dig?", "options": ["dig", "big", "bid"], "askPic": "🌊"},
-    {"pic": "🌳 dud", "teach": "Dud are două turte duse în spate. E copacul cu dude dulci, care îți colorează limba!", "ask": "Lio a primit un dar. Unde scrie dar?", "options": ["dar", "bar", "rad"], "askPic": "🎁"},
-    {"pic": "bun", "teach": "Bun începe cu b. Dacă te îndoiești, pune palma pe burtă: burta e în față!", "ask": "Care cuvânt începe cu b și se termină cu d?", "options": ["bord", "drob", "dud"]},
-    {"pic": "🌉 pod", "teach": "În pod, litera d e ultima. Oriunde ar sta în cuvânt, turta rămâne în spate, la stânga.", "ask": "Cum se scrie numele acestei forme?", "options": ["cub", "cud", "buc"], "askPic": "🧊"},
-    {"pic": "bun prieten", "teach": "După ce citești, întreabă-te: are sens? Un bun prieten, da. Un dun prieten, nu!", "ask": "Care propoziție are sens?", "options": ["Dan bea apă", "Ban dea apă"]}
+    {"pic": "bob", "teach": "Cuvântul bob are o burtă la început și una la sfârșit. Amândouă stau în fața liniei!", "ask": "Covrigul e bun. Unde scrie bun?", "options": ["bun", "dun", "pun"], "askPic": "🥨", "gata": "Bun! Burta lui b stă în față."},
+    {"pic": "dop", "teach": "Dop începe cu turta în spate. Citește-l fără grabă: dop, nu bop!", "ask": "Lio face duș. Unde scrie duș?", "options": ["duș", "buș", "șud"], "askPic": "🚿", "gata": "Duș! Turta lui d stă în spate."},
+    {"pic": "🌳 dud", "teach": "Dud are două turte duse în spate. E copacul cu dude dulci, care îți colorează limba!", "ask": "Lio a primit un dar. Unde scrie dar?", "options": ["dar", "bar", "rad"], "askPic": "🎁", "gata": "Dar! Începe cu d, cu turta în spate."},
+    {"pic": "bun", "teach": "Bun începe cu b. Dacă te îndoiești, pune palma pe burtă: burta e în față!", "ask": "Care cuvânt începe cu b și se termină cu d?", "options": ["bord", "drob", "dud"], "gata": "Bord! Burta la început, turta la sfârșit."},
+    {"pic": "🌉 pod", "teach": "În pod, litera d e ultima. Oriunde ar sta în cuvânt, turta rămâne în spate, la stânga.", "ask": "Cum se scrie numele acestei forme?", "options": ["cub", "cud", "buc"], "askPic": "@cubalbastru", "gata": "Cub! La sfârșit stă b, cu burta în față."},
+    {"pic": "bun prieten", "teach": "După ce citești, întreabă-te: are sens? Un bun prieten, da. Un dun prieten, nu!", "ask": "Care propoziție are sens?", "options": ["Dan bea apă.", "Ban dea apă."], "gata": "Dan bea apă. Acum are sens!"}
    ],
    "practica": [
     {"mec": "citeste", "vagoane": ["b", "o", "b"], "variante": ["o sămânță de fasole", "o haină de iarnă", "un pește de râu"], "say": "Leagă vagoanele și citește cuvântul. Ce înseamnă?", "gata": "Bob! Un bob de fasole, cu burta în față."},
     {"mec": "citeste", "vagoane": ["d", "o", "p"], "variante": ["închide o sticlă", "luminează camera", "ține de cald"], "say": "Uită-te la prima literă, apoi citește. La ce folosește?", "gata": "Dop! Turta la început, în spate."},
     {"mec": "citeste", "vagoane": ["d", "u", "d"], "variante": ["un copac", "o pasăre", "o jucărie"], "say": "Două litere sunt la fel. Citește și alege ce este!", "gata": "Dud! Doi de d și niciun b."},
     {"mec": "citeste", "vagoane": ["b", "u", "n"], "variante": ["opusul lui rău", "opusul lui mic", "opusul lui cald"], "say": "Unde stă burta? Citește și alege ce înseamnă.", "gata": "Bun! Bun de tot, cu burta în față."},
-    {"mec": "citeste", "vagoane": ["d", "o", "i"], "variante": ["un număr", "niște animale", "o culoare"], "say": "Capcană! Cu o altă primă literă ar fi niște vite. Ce scrie?", "gata": "Doi! Cu b ar fi fost boi."}
+    {"mec": "citeste", "vagoane": ["d", "o", "i"], "variante": ["un număr", "niște animale", "o culoare"], "say": "Capcană! Dacă schimbi prima literă, iese un cuvânt cu coarne. Ce scrie aici?", "gata": "Doi! Cu b ar fi fost boi."}
    ],
    "order": {"ask": "Se împodobește de Crăciun. Scrie-i numele, literă cu literă!", "items": ["b", "r", "a", "d"]}
   },

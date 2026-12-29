@@ -182,6 +182,8 @@ class Practice(unittest.TestCase):
         self.assertGreater(len(alone), 10)
         for name, n, fact in alone:
             self.assertEqual([s.text for s in items[f"{name}-{n}-q.mp3"]], [fact["ask"]])
+            self.assertEqual([s.text for s in items[f"{name}-{n}-d.mp3"]], [fact["gata"]])
+            self.assertIn(f"{name}-{n}-d", lectii.views()["romana-5-6"][0])
 
     def test_mistakes_are_found_in_reading(self):
         import verifica_lectii

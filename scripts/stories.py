@@ -1304,7 +1304,7 @@ def games_items():
 
 def lesson_items():
     """Ce spune Lio în lecții (/invata/), cu aceleași nume ca în assets/js/invata.js: <lecție>-<n> (explicația),
-    <lecție>-<n>-q (întrebarea), <lecție>-p<n> (ecranele „practica”) și <lecție>-p<n>-d (ce se aude după ele), <lecție>-final (provocarea) și cum-<cuvânt englezesc> (ce înseamnă, în română);
+    <lecție>-<n>-q (întrebarea), <lecție>-<n>-d (ce se aude după răspuns), <lecție>-p<n> (ecranele „practica”) și <lecție>-p<n>-d (ce se aude după ele), <lecție>-final (provocarea) și cum-<cuvânt englezesc> (ce înseamnă, în română);
     apoi replicile lecțiilor și jocurilor cu tehnică (scripts/lectii.py)."""
     data = lectii.all_lessons()
     items = []
@@ -1321,6 +1321,8 @@ def lesson_items():
             # (nu și la `citit`: acolo copilul le citește singur)
             words = lesson["age"] == "5-6" and not fact.get("citit") and all(len(o) > 1 and o[0].isalpha() for o in options)
             add(f"{lesson['id']}-{n}-q", "mirat", fact["ask"], *([options_sentence([{"text": o} for o in options])] if words else []))
+            if fact.get("gata"):
+                add(f"{lesson['id']}-{n}-d", "entuziasmat", fact["gata"])
         for word in lesson.get("words") or []:
             name = f"cum-{lectii.slug(word['en'])}"
             if name not in meanings:  # același cuvânt în două lecții = o singură înregistrare

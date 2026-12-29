@@ -433,6 +433,10 @@ def check(lesson, icons):
         if "citit" in e and (e["citit"] is not True or age != "5-6" or any(EMOJI.search(o) or "@" in o for o in e["options"])):
             fail(f"{n}: `citit`: true = variante scrise pe care, la 5–6 ani, copilul le citește singur")
         right = label(e["options"][0]).lower()
+        if "gata" in e and (not re.search(r"[.!?]$", e["gata"]) or len(e["gata"]) > 95):
+            fail(f"{n}: `gata`: ce se aude după răspuns, cel mult 95 de semne")
+        if e.get("citit") and not re.search(rf"\b{re.escape(right)}\b", e.get("gata", "").lower()):
+            fail(f"{n}: la `citit`, `gata` spune cuvântul citit („{right}”)")
         if len(right) > 3 and re.search(rf"\b{re.escape(right)}\b", e["ask"].lower()):
             fail(f"{n}: întrebarea conține răspunsul")
     if lesson.get("words"):

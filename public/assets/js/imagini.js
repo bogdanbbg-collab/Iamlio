@@ -147,7 +147,7 @@ window.Imagini = (function () {
       }
       node.appendChild(icon);
     }
-    if (parts.text) node.appendChild(el("span", "opt-text" + (parts.text.length < 4 ? " is-short" : "") + (/^\d+$/.test(parts.text) ? " e-numar" : ""), parts.text));
+    if (parts.text) node.appendChild(el("span", "opt-text" + (parts.text.length < 4 ? " is-short" : "") + (parts.text.length === 1 ? " e-una" : "") + (/^\d+$/.test(parts.text) ? " e-numar" : ""), parts.text));
     return node;
   }
 
