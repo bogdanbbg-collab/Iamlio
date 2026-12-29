@@ -83,6 +83,27 @@
     "ask": "Cum poate începe o prietenie? Pune pașii în ordine, de la salut la joacă.",
     "items": ["👋 salut și zâmbesc", "💬 îmi spun numele", "👂 aflu ce îi place", "⚽ ne jucăm împreună"]
    }
+  },
+  {
+   "id": "semne-rutiere",
+   "age": "7-8",
+   "subject": "viata",
+   "unit": "mai-independent",
+   "title": "Semne pentru pietoni",
+   "icon": "🚶",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "@semntrecere", "teach": "Pătrat albastru, iar în el un om care merge pe dungi. Aici este o trecere pentru pietoni.", "ask": "Lio și tata văd acest indicator. Ce au găsit?", "options": ["locul de traversare", "un loc de parcare", "un teren de joacă"], "askPic": "@semntrecere"},
+    {"pic": "@semndrum", "teach": "Cerc albastru, cu un om mare și un copil de mână. Drumul acesta este al pietonilor.", "ask": "Pentru cine este aleea cu acest indicator?", "options": ["pentru cei care merg pe jos", "pentru mașini", "pentru motociclete"], "askPic": "@semndrum"},
+    {"pic": "@semnsubteran", "teach": "Omul acesta coboară niște trepte: aici începe un pasaj pe sub stradă.", "ask": "Lio și bunica merg după acest indicator. Unde ajung?", "options": ["sub stradă", "pe un pod înalt", "în mijlocul străzii"], "askPic": "@semnsubteran"},
+    {"pic": "@semncopii", "teach": "Triunghiul cu margine roșie spune: atenție! Acesta îi anunță pe șoferi că prin apropiere sunt copii.", "ask": "Unde e cel mai folositor acest indicator?", "options": ["lângă o școală", "pe vârful unui munte", "pe o plajă pustie"], "askPic": "@semncopii"},
+    {"pic": "@semninterzis", "teach": "Cerc cu margine roșie și un om în mijloc. Pe aici, pietonii nu au voie.", "ask": "Lio merge pe jos cu tata și văd acest indicator. Ce fac?", "options": ["aleg alt drum", "merg mai repede", "merg în șir"], "askPic": "@semninterzis"},
+    {"pic": "🦁 👨", "teach": "Indicatoarele ne dau vești, dar nu opresc mașinile. Pe stradă mergi mereu cu un adult.", "ask": "Lio știe acum toate cele cinci indicatoare. Cum merge pe stradă?", "options": ["tot cu un adult", "singur, că le știe", "cu ochii pe telefon"], "askPic": "🦁"}
+   ],
+   "practica": [
+    {"mec": "perechi", "say": "Ochi de far! Potrivește fiecare indicator cu ce înseamnă.", "intelesuri": [["@semntrecere", "trecere pentru pietoni", "pătrat albastru: un om pe dungi albe și negre"], ["@semndrum", "drum pentru pietoni", "cerc albastru: un om mare și un copil"], ["@semncopii", "atenție, copii!", "triunghi cu margine roșie: doi elevi aleargă"]]},
+    {"mec": "perechi", "say": "Încă trei! Uită-te bine la formă, la culoare și la desen.", "intelesuri": [["@semnsubteran", "pasaj pe sub stradă", "dreptunghi albastru: un om coboară niște trepte"], ["@semninterzis", "pietonii nu au voie", "cerc cu margine roșie: un om în mijloc"], ["@semntrecere", "trecere pentru pietoni", "pătrat albastru: un om pe dungi albe și negre"]]}
+   ]
   }
  ]
 }

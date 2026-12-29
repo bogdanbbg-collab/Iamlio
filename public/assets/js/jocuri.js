@@ -127,13 +127,15 @@
   function ordinary(g, id, rounds, file) {
     return { id: id, nameId: g.id, title: g.title, color: g.color, scene: g.scene, rounds: rounds.length,
       prepare: function () { // imaginile sunt gata înainte de runda lor
-        Iconite.preload(JSON.stringify([rounds, file.lucruri]));
+        var scenes = rounds.map(function (r) { return r.tablou && file.tablouri[r.tablou]; });
+        Iconite.preload(JSON.stringify([rounds, file.lucruri, scenes]));
+        scenes.forEach(function (scene) { if (scene) new Image().src = Iamlio.versioned("assets/img/lume/" + scene.fundal + ".webp"); });
         rounds.forEach(function (r) { if (r.poza) new Image().src = Imagini.story(r.poza); });
       },
       play: function (n) {
         var r = rounds[n];
         J.area.classList.add("joc-" + r.mec, "de-" + g.age);
-        Mecanici.run(Object.assign({}, r, { say: J.textOf(r.say) }), { id: r.say, words: file.lucruri, alike: file.seamana,
+        Mecanici.run(Object.assign({}, r, { say: J.textOf(r.say) }), { id: r.say, words: file.lucruri, alike: file.seamana, scenes: file.tablouri,
           quiet: r.mec === "perechi" && n > 0 && rounds[n - 1].say === r.say, // la cartonașe, regula se spune o dată
           praise: function () { return r.gata || (file.laude ? J.pick(file.laude) : J.praise()); } });
       } };

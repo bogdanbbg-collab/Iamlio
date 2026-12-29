@@ -29,6 +29,16 @@
 .drum-lat .urma-umplut path { stroke-width: 28; }
 .e-drum .urma-drum path { stroke: #F3DDB0; }
 .e-drum .urma-linie { stroke: #A97848; }
+/* indicatorul și ce înseamnă el, pe cartonașe întoarse cu fața */
+.cu-inteles .card-face { justify-content: center; height: 100%; padding: 4px; }
+.cu-inteles small { font-size: clamp(.84rem, min(4vw, 2.9vh), 1.35rem); line-height: 1.12; text-wrap: balance; }
+.cu-inteles .ico { width: 82%; height: 82%; margin: 0; background-size: contain; background-position: center; }
+/* gura cu cele patru colțuri: drumul se vede peste dinți, iar periuța lasă spumă */
+.e-gura .urma-drum path { stroke: rgba(47, 125, 225, .38); }
+.e-gura .urma-umplut path { stroke: #fff !important; opacity: .55; }
+.e-gura .urma-linie { stroke: #1B51A8; }
+.urma-bula { fill: #fff; stroke: #8FBCE6; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; transition: transform .25s ease-out; }
+.e-ascunsa { transform: scale(0); }
 .urma-drum { transition: opacity .3s; }
 .e-ascuns .urma-drum { opacity: 0; }
 
@@ -256,8 +266,8 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
 .bancnota { display: block; width: 100%; height: auto; }
 .bancnota rect { stroke-width: 3.5; }
 .bancnota text { fill: var(--ink); font-family: var(--font); font-weight: 800; }
-.bancnota-cat { font-size: 36px; }
-.bancnota-lei { font-size: 17px; text-anchor: end; }
+.bancnota-cat { font-size: 35px; }
+.bancnota-lei { font-size: 23px; text-anchor: end; }
 .bani-poza { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: .1em; }
 .lesson-picture .bani-poza { flex-wrap: nowrap; }
 .lesson-picture .bancnota { width: 1.6em; }
@@ -452,3 +462,60 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
   .difuzor-loc:not(:has(.e-lat)) { font-size: min(16vh, 4rem); }
   .difuzor-loc + .answers-pictures { --lat: min((76vw - 88px) / 3, 40vh); }
 }
+
+/* ---------- DIFERENȚE ---------- */
+.dif-joc { position: relative; flex: 1; align-self: stretch; min-height: 0; display: grid; justify-content: center; align-content: center; justify-items: center; gap: 7px 12px; margin-top: 12px; }
+.dif-poza { position: relative; display: block; width: var(--lat); aspect-ratio: 3 / 2; padding: 0; border: 0; border-radius: 18px; background: #DDEBD8; cursor: pointer; touch-action: manipulation; box-shadow: 0 0 0 3px #fff, 0 8px 18px rgba(60, 40, 0, .2); -webkit-tap-highlight-color: transparent; }
+.dif-tablou, .dif-semne { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.dif-fundal { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dif-lucru, .dif-umbra, .dif-semne span, .dif-lupa { position: absolute; }
+.dif-umbra { border-radius: 50%; background: radial-gradient(closest-side, rgba(30, 22, 10, .5), rgba(30, 22, 10, .28) 55%, transparent); }
+.dif-gasit { border: 4px solid #1B7F3B; border-radius: 50%; box-shadow: 0 0 0 3px #fff, inset 0 0 0 2px #fff; animation: scena-apare .35s cubic-bezier(.3, 1.6, .6, 1); }
+.dif-nimic { border: 3px solid #fff; border-radius: 50%; background: rgba(43, 45, 66, .35); animation: dif-trece .9s ease forwards; }
+@keyframes dif-trece { 60% { opacity: 1; } to { opacity: 0; } }
+.dif-indiciu { border-radius: 50%; box-shadow: 0 0 0 4px #FFC93C, 0 0 16px 8px rgba(255, 214, 80, .9), inset 0 0 18px 6px rgba(255, 226, 120, .85); animation: dif-cheama 1.3s ease-in-out infinite; }
+@keyframes dif-cheama { 50% { opacity: .45; } }
+.dif-lupa { display: none; border: 4px solid var(--night); border-radius: 50%; box-shadow: 0 0 0 3px #fff, inset 0 0 0 2px #fff; pointer-events: none; }
+.dif-poza:focus-visible .dif-lupa { display: block; }
+.dif-cate { display: flex; gap: 8px; }
+.dif-cate span { width: 22px; height: 22px; border: 3px solid #6B6390; border-radius: 50%; background: #fff; }
+.dif-cate .is-on { border-color: #0B5B54; background: #148075; }
+.dif-joc.e-alaturi { grid-template-columns: auto auto; }
+.e-alaturi .dif-cate { grid-area: 2 / 1 / 3 / 3; }
+@media (orientation: portrait) and (max-height: 700px) { /* pozele au nevoie de loc: Lio și balonul se strâng */
+  .game:has(.dif-joc) .game-lio { width: 62px; }
+  .game:has(.dif-joc) .ask { padding: 8px 16px; font-size: 1.06rem; }
+  .game:has(.dif-joc) .ask::after { bottom: -13px; }
+  .dif-joc { margin-top: 4px; gap: 5px; }
+  .dif-cate span { width: 18px; height: 18px; }
+}
+@media (orientation: landscape) and (max-height: 520px) { /* telefon culcat: Lio, cerința și bulinele pe un rând, pozele pe toată lățimea */
+  .game:has(.dif-joc) { grid-template: auto auto 1fr / 1fr; }
+  .game:has(.dif-joc) .game-ask { flex-direction: row; justify-content: flex-start; max-width: none; min-height: 54px; padding: 2px 214px 2px 0; }
+  .game:has(.dif-joc) .game-lio { width: 46px; }
+  .game:has(.dif-joc) .game-ask .ask { flex: 0 1 auto; padding: 5px 16px; line-height: 1.15; }
+  .game:has(.dif-joc) .ask::before { left: -11px; top: 50%; margin: -10px 0 0; border: 10px solid transparent; border-right: 12px solid #fff; border-left: 0; }
+  .game:has(.dif-joc) .ask::after { bottom: calc(50% - 19px); right: -44px; }
+  .dif-joc { margin-top: 0; }
+  .dif-joc .dif-cate { grid-area: auto; position: absolute; right: 4px; bottom: calc(100% + 18px); gap: 6px; }
+  .dif-cate span { width: 18px; height: 18px; }
+}
+
+/* ---------- CÂNTAR: --inclin de la -1 (coboară stânga) la 1 (coboară dreapta) ---------- */
+.cantar-joc { flex: 1; align-self: stretch; min-height: 0; display: grid; place-items: center; container-type: size; }
+.cantar { --lat: min(96cqw, 118cqh, 620px); --inclin: 0; position: relative; width: var(--lat); height: calc(var(--lat) * .8); }
+.cantar > span { position: absolute; }
+.cantar-picior { left: 50%; top: 12%; bottom: 5%; width: calc(var(--lat) * .036); margin-left: calc(var(--lat) * -.018); border-radius: 99px; background: linear-gradient(90deg, #C98F3C, #FFE08A 45%, #B9782A); }
+.cantar-talpa { left: 34%; right: 34%; bottom: 0; height: 8%; border-radius: 99px 99px 12px 12px; background: linear-gradient(#FFD56B, #B9782A); box-shadow: 0 6px 10px rgba(60, 40, 0, .28); }
+.cantar-brat { left: 20%; right: 20%; top: 12%; height: calc(var(--lat) * .034); border-radius: 99px; background: linear-gradient(#FFE08A, #C98F3C); transform: rotate(calc(var(--inclin) * 15deg)); }
+.cantar-cui { left: 50%; top: 13.2%; width: calc(var(--lat) * .085); height: calc(var(--lat) * .085); margin: calc(var(--lat) * -.035) 0 0 calc(var(--lat) * -.0425); border: calc(var(--lat) * .012) solid #fff; border-radius: 50%; background: #E2621B; box-shadow: 0 2px 5px rgba(60, 40, 0, .35); }
+.cantar-taler { position: absolute; top: 14%; width: 40%; height: 58%; padding: 0; border: 0; border-radius: 26px; background: none; cursor: pointer; transform: translateY(calc(var(--inclin) * var(--sens) * var(--lat) * .0777)); }
+.cantar-taler.e-stanga { left: 0; --sens: -1; }
+.cantar-taler.e-dreapta { right: 0; --sens: 1; }
+.cantar-brat, .cantar-taler { transition: transform .9s cubic-bezier(.4, 1.5, .5, 1); }
+.cantar-taler svg { position: absolute; left: 0; top: 0; width: 100%; height: 88%; }
+.cantar-taler path { fill: none; stroke: #7A4A25; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.cantar-farfurie { position: absolute; left: 0; right: 0; bottom: 0; height: 17%; border-radius: 12px 12px 99px 99px; background: linear-gradient(#FFE9A8, #D9992F); box-shadow: 0 5px 8px rgba(60, 40, 0, .25); }
+.cantar-lucru { position: absolute; left: 0; right: 0; bottom: 14%; font-size: calc(var(--lat) * .25); line-height: 1; text-align: center; }
+.cantar-lucru.e-mic { font-size: calc(var(--lat) * .15); }
+.cantar-lucru .ico { display: block; width: 1em; height: 1em; margin: 0 auto; }

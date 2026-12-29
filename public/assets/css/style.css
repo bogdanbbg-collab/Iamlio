@@ -874,7 +874,7 @@ body.reader {
   .page-num { left: calc(100% * var(--art-row)); }
   .sheet-end {
     display: grid;
-    grid-template-columns: 26cqw minmax(0, 32em);
+    grid-template-columns: max(26cqw, 162px) minmax(0, 32em);
     grid-template-rows: 1fr auto auto auto auto 1fr;
     justify-content: center;
     align-content: stretch;
@@ -894,8 +894,10 @@ body.reader {
 }
 /* cele mai mici telefoane culcate: finalul se strânge ca să încapă butoanele */
 @container book (min-aspect-ratio: 5/4) and (max-height: 280px) {
-  .sheet-end { gap: .3em 4cqw; padding: 4px 3cqw; }
+  .sheet-end { grid-template-columns: max(26cqw, 146px) minmax(0, 32em); gap: .3em 12px; padding: 4px 8px 4px 12px; }
+  .sheet-end .feedback-row { gap: 6px; }
   .sheet-end > .end-actions { gap: 6px; }
+  .sheet-end .pill { padding-inline: 14px; }
 }
 
 .reader-controls {
@@ -1179,6 +1181,10 @@ body.reader {
   color: var(--ink);
 }
 .lio-bubble-face { width: 48px; height: 48px; flex: 0 0 auto; border-radius: 50%; background: var(--gold); }
+@container book (min-aspect-ratio: 5/4) and (max-height: 280px) { /* telefonul cel mai scund: coperta încape întreagă, cu loc sub „Dă pagina” */
+  .lio-bubble { gap: 8px; padding: 6px 8px; }
+  .lio-bubble-face { width: 38px; height: 38px; }
+}
 .end-outro { margin: 0; max-width: 34em; color: var(--ink-soft); font-size: .92em; line-height: 1.3; }
 .pill-quiz { background: #8E6CD9; box-shadow: 0 4px 0 #6C4FB8; }
 .pill-night { background: #2E3A6E; box-shadow: 0 4px 0 #1C2550; }

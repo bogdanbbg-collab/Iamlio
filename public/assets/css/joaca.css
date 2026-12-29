@@ -461,6 +461,9 @@ body.is-playing { overflow: hidden; }
 .baskets { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; max-width: 720px; }
 .bin { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: min(24vh, 190px); padding: 10px 6px; border: 4px dashed #8B86A6; border-radius: 26px; background: rgba(255, 255, 255, .75); cursor: pointer; }
 .bin-name { font-size: clamp(1.1rem, 4.6vw, 1.6rem); font-weight: 800; line-height: 1.1; }
+/* iconițele albe (dintele, laptele, găina) au nevoie de un contur ca să se vadă pe coșul alb */
+.bin .ico { filter: drop-shadow(0 0 1px rgba(92, 60, 20, .95)) drop-shadow(0 1px 1.5px rgba(92, 60, 20, .45)); }
+.bin-name .ico { width: 1.4em; height: 1.4em; }
 .bin-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 10px; font-size: clamp(1.2rem, min(5.6vw, 4.6vh), 2.2rem); font-weight: 700; line-height: 1.2; }
 .order-done, .order-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 760px; }
 @media (orientation: portrait) and (max-width: 480px) {

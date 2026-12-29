@@ -116,6 +116,16 @@ const only = (name) => map(Object.keys(COUNTRIES).map((n) => n === name ? "" : c
 
 // ---------- ce se desenează: nume → [lățime, înălțime, viewBox, conținut] ----------
 
+// Camera de joacă din „Găsește diferențele”, goală (600 x 400): raftul are scândura la y = 150, comoda la y = 252, podeaua de la y = 270.
+const playroom = `<rect width="600" height="400" ${f("wall")}/><g fill="#F6CF8E" opacity=".35">${[45, 135, 225, 315, 405, 495, 585].map((x) => `<rect x="${x - 14}" width="28" height="262"/>`).join("")}</g>
+  <path d="M0 268h600v132H0Z" ${f("floor")}/><rect y="256" width="600" height="14" fill="#fff" opacity=".9"/><g stroke="#C48D55" stroke-width="2.500" opacity=".45"><path d="M0 302h600M0 344h600M110 270v32M390 270v32M240 302v42M520 302v42M70 344v56M350 344v56"/></g>
+  <rect x="232" y="26" width="136" height="136" rx="14" fill="#fff"/><rect x="243" y="37" width="114" height="114" rx="7" ${f("sea")}/><path d="M243 122q30-22 58-6t56-8v36q0 7-7 7H250q-7 0-7-7Z" ${f("leaf")}/><path d="M300 37v114M243 90h114" stroke="#fff" stroke-width="7"/>
+  <path d="M214 20h172" ${s("dark", 7)}/><path d="M218 22h34q2 92-26 142-8 4-14 0 10-70 6-142ZM382 22h-34q-2 92 26 142 8 4 14 0-10-70-6-142Z" ${f("teal")}/>
+  <path d="M430 158v22h12zM566 158v22h-12z" ${f("dark")}/><rect x="408" y="150" width="180" height="11" rx="5" ${f("wood")}/><rect x="412" y="151" width="172" height="3" rx="1.500" fill="#fff" opacity=".4"/>
+  <ellipse cx="104" cy="332" rx="102" ry="9" fill="#5A3410" opacity=".22"/><rect x="16" y="316" width="16" height="16" ${f("dark")}/><rect x="172" y="316" width="16" height="16" ${f("dark")}/><rect x="10" y="258" width="184" height="62" rx="8" ${f("wood")}/><rect x="2" y="250" width="200" height="13" rx="6" ${f("wood")}/><rect x="7" y="252" width="190" height="3" rx="1.500" fill="#fff" opacity=".4"/>
+  <rect x="22" y="270" width="74" height="40" rx="6" fill="#fff" opacity=".28"/><rect x="108" y="270" width="74" height="40" rx="6" fill="#fff" opacity=".28"/><circle cx="59" cy="290" r="5" ${f("dark")}/><circle cx="145" cy="290" r="5" ${f("dark")}/>
+  <ellipse cx="372" cy="352" rx="196" ry="40" ${f("purple")}/><ellipse cx="372" cy="350" rx="176" ry="33" fill="#fff" opacity=".35"/><ellipse cx="372" cy="350" rx="140" ry="25" ${f("purple")} opacity=".75"/>`;
+
 const SCENES = {
   "scena-camera": room(window_ + all("back", bed, BOX1, chair)), "scena-camera-fata": all("front", chair, bed, BOX1),
   "scena-odaie": room(window_ + frame_ + all("back", bed, table, BOX2, BAG)), "scena-odaie-fata": all("front", bed, table, BOX2, BAG),
@@ -178,6 +188,46 @@ small("gradinita", "0 0 256 256", kindergarten);
 small("drumharta", "0 0 256 256", `<rect x="4" y="4" width="248" height="248" rx="34" ${f("leaf")}/><path d="M52 214v-72h84V62h70" fill="none" stroke="#FBE9C6" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/><path d="M52 206v-64h84V62h62" fill="none" stroke="#D2560F" stroke-width="7" stroke-dasharray="2 15" stroke-linecap="round"/>${image("iconite/1f333", 206, 86, 78)}${image("iconite/1f333", 200, 220, 64)}<g transform="translate(8 158) scale(.36)">${kindergarten}</g>${image("iconite/1f333", 58, 104, 60)}`);
 for (const name of Object.keys(COUNTRIES)) small(`harta${name}`, "0 -40 600 600", only(name));
 
+// Indicatoarele pentru pietoni, după „Ghidul de educație rutieră” pentru primar (Ministerul Educației și Ministerul Afacerilor Interne, fișa de la
+// pagina 37): formele, culorile și siluetele lor nu se „înfrumusețează”, ca să fie recunoscute pe stradă. BLUE și RED: culorile indicatoarelor.
+const BLUE = "#0B4EA2", RED = "#DA2128", line = (d, w, c) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+// omul care merge: 100 de unități înălțime, tălpile la y = 0; k = cât se mărește (negativ pe x = privește spre stânga)
+const walker = (x, y, k, c, flip = 1) => `<g transform="translate(${x} ${y}) scale(${k * flip} ${k})"><circle cx="1" cy="-91" r="9.500" fill="${c}"/><path d="M-11 -76q12-6 23 0l3 32q-14 5-28 0Z" fill="${c}"/>
+  ${line("M-9 -73 -20 -54 -25 -44", 8, c)}${line("M10 -73 21 -58 21 -45", 8, c)}${line("M-6 -44 -12 -24 -22 -5", 11, c)}${line("M6 -44 12 -24 20 -5", 11, c)}</g>`;
+small("semntrecere", "0 0 256 256", `<rect x="6" y="6" width="244" height="244" rx="22" fill="#fff" stroke="#C9CEDA" stroke-width="3"/><rect x="15" y="15" width="226" height="226" rx="15" fill="${BLUE}"/><path d="M128 36 230 212H26Z" fill="#fff"/>
+  <path d="M62 170h20l-16 36H42ZM94 170h18l-7 36H80ZM121 170h16l4 36h-24ZM146 170h18l14 36h-25ZM174 170h20l20 36h-24Z" fill="#17181C"/><g stroke="#fff" stroke-width="5" paint-order="stroke">${walker(128, 202, 1.32, "#fff").replace(/stroke-width="(8|11)"/g, (_, w) => `stroke-width="${+w + 5}"`)}</g>${walker(128, 202, 1.32, "#17181C")}`);
+small("semndrum", "0 0 256 256", `<circle cx="128" cy="128" r="122" fill="#fff" stroke="#C9CEDA" stroke-width="3"/><circle cx="128" cy="128" r="114" fill="${BLUE}"/>${walker(108, 212, 1.6, "#fff")}
+  <g><circle cx="178" cy="124" r="10" fill="#fff"/><path d="M168 138q10-5 20 0l7 36h-33Z" fill="#fff"/>${line("M168 142 150 146", 7, "#fff")}${line("M188 142 198 156 196 164", 7, "#fff")}${line("M172 174 162 206", 9, "#fff")}${line("M184 174 194 206", 9, "#fff")}</g>`);
+small("semnsubteran", "0 0 256 256", `<rect x="42" y="6" width="172" height="244" rx="20" fill="#fff" stroke="#C9CEDA" stroke-width="3"/><rect x="50" y="14" width="156" height="228" rx="14" fill="${BLUE}"/><rect x="64" y="30" width="128" height="128" fill="#fff"/>
+  <path d="M74 145h36v-8h34v-8h38" fill="none" stroke="#17181C" stroke-width="7"/><g transform="rotate(-7 128 128)">${walker(125, 128, 0.88, "#17181C", -1)}</g>`);
+small("semncopii", "0 0 256 256", `<path d="M128 24 236 214H20Z" fill="${RED}" stroke="${RED}" stroke-width="28" stroke-linejoin="round"/><path d="M128 50 212 200H44Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+  <g transform="translate(21 26) scale(.835)"><path d="M66 193h126" stroke="#17181C" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#17181C"><circle cx="137" cy="88" r="11"/><path d="M134 102q15-5 22 7l11 34-26 9q-9-26-15-40Z"/><path d="M169 132l17-7 7 15-17 8Z"/><circle cx="92" cy="115" r="10"/><path d="M99 108l17-4-6 9 8 5-17 2Z"/><path d="M87 127q9-4 14 2l14 30q-16 8-35 5Z"/></g>
+  ${line("M134 108 125 128 114 136 101 133", 7, "#17181C")}${line("M157 112 169 125 170 134", 7, "#17181C")}${line("M147 148 139 165 144 186 135 188", 10, "#17181C")}${line("M157 146 168 160 187 158 190 170", 9, "#17181C")}
+  ${line("M88 131 76 145 73 153", 6, "#17181C")}${line("M88 163 85 176 86 187 78 189", 8, "#17181C")}${line("M103 161 114 170 124 165", 7, "#17181C")}</g>`);
+small("semninterzis", "0 0 256 256", `<circle cx="128" cy="128" r="122" fill="#fff" stroke="#C9CEDA" stroke-width="3"/><circle cx="128" cy="128" r="100" fill="#fff" stroke="${RED}" stroke-width="30"/>${walker(128, 194, 1.36, "#17181C")}`);
+
+// „Mă spăl pe dinți”: periuța, chiuveta și gura mare (220 x 190), peste care mecanica „urma” pune drumurile din cele patru colțuri
+const brush = (paste) => `<g transform="rotate(-38 128 128)"><rect x="-16" y="118" width="190" height="24" rx="12" ${f("teal")}/><rect x="-2" y="122" width="96" height="6" rx="3" fill="#fff" opacity=".45"/><rect x="164" y="116" width="86" height="27" rx="12" ${f("teal")}/>
+  <g fill="#fff" stroke="#C4D3E6" stroke-width="2">${[0, 1, 2, 3, 4].map((i) => `<rect x="${171 + i * 14.4}" y="80" width="12.500" height="38" rx="4"/>`).join("")}</g><g fill="#6DBBFF">${[1, 3].map((i) => `<rect x="${171 + i * 14.4}" y="80" width="12.500" height="16" rx="4"/>`).join("")}</g>${paste}</g>`;
+small("periuta", "0 0 256 256", brush(""));
+small("periutapasta", "0 0 256 256", brush(`<circle cx="206" cy="68" r="16" ${f("green")}/><path d="M197 63q3-7 10-7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>`));
+small("bobmazare", "0 0 256 256", `<ellipse cx="128" cy="172" rx="44" ry="8" fill="#5A3410" opacity=".2"/><circle cx="128" cy="134" r="38" ${f("green")}/><path d="M108 124q6-16 22-18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>`);
+const bubbles = (list) => list.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#A9CBEB" stroke-width="2"/><circle cx="${x - r * 0.3}" cy="${y - r * 0.35}" r="${r * 0.22}" fill="#D6EBFB"/>`).join("");
+small("chiuveta", "0 0 256 256", `<path d="M106 176h44l8 66H98Z" ${f("snow")} stroke="#B9C9DB" stroke-width="3"/><path d="M118 104V66q0-30 32-30 28 0 28 26" fill="none" stroke="#8A97AB" stroke-width="17" stroke-linecap="round"/><path d="M118 104V66q0-30 32-30 28 0 28 26" fill="none" stroke="#DDE6F0" stroke-width="7" stroke-linecap="round"/>
+  <path d="M22 122h212q-4 66-70 66H92q-66 0-70-66Z" ${f("snow")} stroke="#B9C9DB" stroke-width="3"/><ellipse cx="128" cy="122" rx="106" ry="24" fill="#EAF3FB" stroke="#B9C9DB" stroke-width="3"/><ellipse cx="128" cy="125" rx="84" ry="15" ${f("sea")}/>${bubbles([[92, 122, 14], [116, 116, 17], [142, 121, 15], [164, 124, 11], [128, 128, 12], [104, 130, 9]])}`);
+small("paharperiuta", "0 0 256 256", `<ellipse cx="128" cy="238" rx="66" ry="9" fill="#5A3410" opacity=".2"/><g transform="translate(52 26) rotate(-38 118 150) scale(.68)">${brush("")}</g><path d="M72 118h112l-12 112q-1 8-10 8H94q-9 0-10-8Z" fill="#8FCBF0" fill-opacity=".72" stroke="#5FA6D6" stroke-width="4"/><path d="M90 136l7 80" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/>`);
+small("liospala", "0 0 256 256", `<clipPath id="rotund"><circle cx="128" cy="128" r="124"/></clipPath><g clip-path="url(#rotund)">${image("lume/lio-cap", 128, 256, 256)}<g transform="translate(292 228) rotate(176) scale(.56)">${brush("").replace("rotate(-38 128 128)", "")}</g></g>${bubbles([[136, 192, 12], [120, 202, 9], [140, 210, 9], [156, 214, 8]])}`);
+const ARCH = (a, dy, rx, ry) => { const t = a * Math.PI / 180; return [110 + rx * Math.cos(t), 95 + dy + ry * Math.sin(t)]; };
+const teeth = [0, 1].map((low) => [12, 31, 49, 66, 82, 98, 114, 131, 149, 168].map((a) => { // dinții din spate sunt mai lați și mai scunzi
+  const angle = low ? a : 180 + a, [x, y] = ARCH(angle, low ? 8 : -8, 74, 58), w = Math.abs(a - 90) > 50 ? 25 : 22;
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${angle + 90})"><rect x="${-w / 2}" y="-15" width="${w}" height="30" rx="8.500" fill="#FFFEF8" stroke="#D9D3C4" stroke-width="1.500"/></g>`;
+}).join("")).join("");
+DRAWINGS.gura = ["0 0 220 190", `<rect x="4" y="3" width="212" height="184" rx="84" ${f("red")}/><rect x="14" y="13" width="192" height="164" rx="74" fill="#F58A93"/><rect x="34" y="34" width="152" height="122" rx="56" fill="#7C1F33"/><path d="M66 134q44-46 88 0-6 22-44 22t-44-22Z" fill="#F0717F"/><path d="M110 118v26" stroke="#D85567" stroke-width="3" stroke-linecap="round"/>${teeth}`, 660, 570];
+
+small("barcuta", "0 0 256 256", `<ellipse cx="128" cy="232" rx="112" ry="11" fill="#1D5C7A" opacity=".3"/><path d="M122 18h9v160h-9Z" ${f("dark")}/><path d="M138 26q74 70 78 138h-78Z" ${f("snow")}/><path d="M138 104h60q14 30 18 60h-78Z" ${f("red")}/><path d="M114 52q-52 56-66 112h66Z" ${f("cream")}/>
+  <path d="M18 176h220q-10 56-58 56H76q-48 0-58-56Z" ${f("wood")}/><path d="M18 176h220l-5 17H23Z" fill="#fff" opacity=".35"/><path d="M131 18l38 12-38 12Z" ${f("yellow")}/><path d="M22 234q14-8 28 0t28 0 28 0 28 0 28 0 28 0 28 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/>`);
+
 const chosen = process.argv.slice(3); // după folder, câteva nume: doar acele desene
 const browser = await chromium.launch();
 const page = await browser.newPage();
@@ -201,6 +251,7 @@ for (const [name, light, base, dark] of [["rosu", "#FF9A94", "#E5383B", "#A81E2C
     <path d="M52 112 102 138V198L52 172Z" fill="#fff" opacity=".28"/><path d="M204 112 154 138V198L204 172Z" fill="#fff" opacity=".18"/>`);
 }
 for (const [name, body] of Object.entries(SCENES)) await draw(name, 1200, 1040, "0 0 600 520", body);
+await draw("scena-joaca", 1200, 800, "0 0 600 400", playroom);
 for (const [name, body] of Object.entries(FIGURES)) await draw(name, 1000, 1000, "0 0 560 560", body);
-for (const [name, [view, body]] of Object.entries(DRAWINGS)) await draw(name, 256, 256, view, body);
+for (const [name, [view, body, width = 256, height = 256]] of Object.entries(DRAWINGS)) await draw(name, width, height, view, body);
 await browser.close();

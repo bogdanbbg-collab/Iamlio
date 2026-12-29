@@ -321,6 +321,11 @@
     {"pic": "1, 3, 5", "teach": "Dacă pornești de la unu, sari așa: unu, trei, cinci.", "ask": "Sărim tot din doi în doi. Ce număr lipsește?", "options": ["7", "6", "8"], "askPic": "3, 5, …, 9"},
     {"pic": "🐱 | 🐱 | 🐱", "teach": "O pisică are două urechi. Trei pisici: două, patru, șase urechi!", "ask": "Câte urechi au cinci iepurași?", "options": ["10", "5", "7"], "askPic": "🐰 | 🐰 | 🐰 | 🐰 | 🐰"}
    ],
+   "practica": [
+    {"mec": "salturi", "say": "Sari cu Lio din doi în doi, până la floare!", "de": 0, "pas": 2, "pana": 10, "semn": "🌻"},
+    {"mec": "salturi", "say": "Acum pornește de la unu, tot din doi în doi!", "de": 1, "pas": 2, "pana": 11, "semn": "🍓"},
+    {"mec": "salturi", "say": "Lio sare înapoi, din doi în doi. Ce număr lipsește?", "de": 20, "pas": -2, "pana": 12, "lipsa": 16}
+   ],
    "order": {
     "ask": "Ajut-o pe broscuță să sară din doi în doi, de la zece mai departe.",
     "items": ["10", "12", "14", "16", "18"]

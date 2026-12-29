@@ -1488,7 +1488,9 @@
     readsEl.textContent = label;
     readsEl.hidden = false;
     var cover = book.querySelector(".cover-reads");
-    if (cover) cover.textContent = label;
+    if (!cover) return;
+    cover.textContent = label;
+    fitSheet(cover.closest(".sheet")); // rândul nou nu are voie să împingă „Dă pagina” afară din carte
   }
 
   if (!/^[a-z0-9-]+$/.test(storyId)) {

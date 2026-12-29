@@ -1,0 +1,497 @@
+{
+ "jocuri": [
+  {
+   "id": "diferente",
+   "age": "5-6",
+   "title": "Găsește diferențele",
+   "icon": "🔍",
+   "scene": "toamna",
+   "color": "#FFDDB0",
+   "niveluri": [
+    {
+     "titlu": "3 diferențe mari",
+     "runde": [
+      {
+       "cate": 5,
+       "din": [
+        {
+         "mec": "diferente",
+         "say": "dif-3",
+         "tablou": "gradina",
+         "cate": 3,
+         "altfel": {"balon": {"culoare": 220}, "mia": false, "cos": false, "floare": false, "fluture": false, "minge": {"pic": "🏀", "nume": "minge de baschet"}}
+        },
+        {
+         "mec": "diferente",
+         "say": "dif-3",
+         "tablou": "iarna",
+         "cate": 3,
+         "altfel": {"brad": false, "om": false, "sanie": false, "mia": false, "iepure": false}
+        },
+        {
+         "mec": "diferente",
+         "say": "dif-3",
+         "tablou": "lac",
+         "cate": 3,
+         "altfel": {"soare": false, "pufi": false, "barca": false, "hopi": false, "lebada": false}
+        },
+        {
+         "mec": "diferente",
+         "say": "dif-3",
+         "tablou": "padure",
+         "cate": 3,
+         "altfel": {"caprioara": false, "hopi": false, "bufnita": false, "veverita": false, "cos": false}
+        },
+        {
+         "mec": "diferente",
+         "say": "dif-3",
+         "tablou": "toamna",
+         "cate": 3,
+         "altfel": {"zmeu": false, "dovleac": false, "pasare": false, "lio": false, "veverita": false, "arici": false}
+        },
+        {
+         "mec": "diferente",
+         "say": "dif-3",
+         "tablou": "petrecere",
+         "cate": 3,
+         "altfel": {"soare": false, "pufi": false, "balon": false, "tort": false, "hopi": false}
+        },
+        {
+         "mec": "diferente",
+         "say": "dif-3",
+         "tablou": "apus",
+         "cate": 3,
+         "altfel": {"avion": false, "cort": false, "rucsac": false, "urs": false, "chitara": false}
+        },
+        {
+         "mec": "diferente",
+         "say": "dif-3",
+         "tablou": "camera",
+         "cate": 3,
+         "altfel": {"urs": false, "mia": false, "tren": false, "planta": false, "minge": false, "ceas": false}
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "5 diferențe",
+     "runde": [
+      {
+       "cate": 5,
+       "din": [
+        {
+         "mec": "diferente",
+         "say": "dif-5",
+         "tablou": "gradina",
+         "cate": 5,
+         "altfel": {
+          "balon": false,
+          "floare": {"pic": "🌹", "nume": "trandafir"},
+          "fluture": {"culoare": 200},
+          "cos": false,
+          "minge": {"pic": "🎁", "nume": "cadou"},
+          "pepene": {"pic": "🍎", "nume": "măr"},
+          "mia": {"intors": true},
+          "pasare": false
+         }
+        },
+        {
+         "mec": "diferente",
+         "say": "dif-5",
+         "tablou": "iarna",
+         "cate": 5,
+         "altfel": {
+          "brad": {"pic": "🌲", "nume": "brad"},
+          "om": {"h": 94},
+          "sanie": {"culoare": 200},
+          "iepure": {"pic": "🐕", "nume": "cățel"},
+          "fulg": false,
+          "mia": {"intors": true},
+          "cadou": false,
+          "fulgulet": false
+         }
+        },
+        {
+         "mec": "diferente",
+         "say": "dif-5",
+         "tablou": "lac",
+         "cate": 5,
+         "altfel": {
+          "soare": {"pic": "🌙", "nume": "lună"},
+          "barca": {"culoare": 140},
+          "rata": false,
+          "nuferi": false,
+          "testoasa": {"pic": "🐌", "nume": "melc"},
+          "fluture": false,
+          "lebada": {"intors": true},
+          "hopi": {"intors": true}
+         }
+        },
+        {
+         "mec": "diferente",
+         "say": "dif-5",
+         "tablou": "padure",
+         "cate": 5,
+         "altfel": {
+          "caprioara": {"intors": true},
+          "fluture": false,
+          "bufnita": {"pic": "🐦", "nume": "pasăre"},
+          "arici": false,
+          "cos": {"pic": "🎒", "nume": "rucsac"},
+          "veverita": {"pic": "🐇", "nume": "iepure"},
+          "albina": false,
+          "ciuperca": false
+         }
+        },
+        {
+         "mec": "diferente",
+         "say": "dif-5",
+         "tablou": "toamna",
+         "cate": 5,
+         "altfel": {
+          "zmeu": {"culoare": 200},
+          "frunza": false,
+          "pasare": {"pic": "🦉", "nume": "bufniță"},
+          "veverita": {"pic": "🐇", "nume": "iepure"},
+          "arici": {"pic": "🐢", "nume": "țestoasă"},
+          "dovleac": {"h": 58},
+          "castana": false,
+          "frunze": false
+         }
+        },
+        {
+         "mec": "diferente",
+         "say": "dif-5",
+         "tablou": "petrecere",
+         "cate": 5,
+         "altfel": {
+          "soare": {"pic": "🌤️", "nume": "soare cu nor"},
+          "balon": {"culoare": 120},
+          "balonas": false,
+          "tort": {"pic": "🍉", "nume": "pepene"},
+          "cadou": false,
+          "hopi": {"intors": true},
+          "floare": false
+         }
+        },
+        {
+         "mec": "diferente",
+         "say": "dif-5",
+         "tablou": "apus",
+         "cate": 5,
+         "altfel": {
+          "avion": {"pic": "🚁", "nume": "elicopter"},
+          "copac": false,
+          "brad": {"pic": "🌳", "nume": "copac"},
+          "cort": {"culoare": 140},
+          "rucsac": {"pic": "🧺", "nume": "coș"},
+          "urs": false,
+          "stea": false,
+          "chitara": {"pic": "🎻", "nume": "vioară"}
+         }
+        },
+        {
+         "mec": "diferente",
+         "say": "dif-5",
+         "tablou": "camera",
+         "cate": 5,
+         "altfel": {
+          "racheta": {"pic": "✈️", "nume": "avion"},
+          "urs": {"pic": "🪀", "nume": "yo-yo"},
+          "planta": {"pic": "🌵", "nume": "cactus"},
+          "carti": false,
+          "ceas": false,
+          "tren": {"pic": "🚜", "nume": "tractor"},
+          "toba": false,
+          "minge": {"pic": "🏀", "nume": "minge de baschet"}
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "7 diferențe mici",
+     "runde": [
+      {
+       "cate": 5,
+       "din": [
+        {
+         "mec": "diferente",
+         "say": "dif-7",
+         "tablou": "gradina",
+         "cate": 7,
+         "altfel": {
+          "fluture": {"pic": "🐝", "nume": "albină"},
+          "pasare": {"culoare": 200},
+          "balon": {"h": 66},
+          "floare": {"pic": "🌼", "nume": "floare"},
+          "lio": {"pic": "@lio-arata", "nume": "Lio arată cu laba", "lat": 0.71},
+          "cos": {"h": 62},
+          "pepene": {"pic": "🍕", "nume": "pizza"},
+          "minge": {"pic": "🏀", "nume": "minge de baschet"}
+         }
+        },
+        {
+         "mec": "diferente",
+         "say": "dif-7",
+         "tablou": "iarna",
+         "cate": 7,
+         "altfel": {
+          "fulg": {"pic": "⭐", "nume": "stea"},
+          "fulgulet": {"h": 62},
+          "brad": {"h": 98},
+          "mia": {"h": 108},
+          "sanie": {"intors": true},
+          "cadou": {"culoare": 140},
+          "patine": {"pic": "🧤", "nume": "mănuși"},
+          "iepure": {"intors": true}
+         }
+        },
+        {
+         "mec": "diferente",
+         "say": "dif-7",
+         "tablou": "lac",
+         "cate": 7,
+         "altfel": {
+          "fluture": {"culoare": 200},
+          "lebada": {"h": 46},
+          "rata": {"intors": true},
+          "barca": {"intors": true},
+          "nuferi": {"culoare": 140},
+          "testoasa": false,
+          "pufi": {"h": 52},
+          "soare": {"h": 52}
+         }
+        },
+        {
+         "mec": "diferente",
+         "say": "dif-7",
+         "tablou": "padure",
+         "cate": 7,
+         "altfel": {
+          "albina": {"pic": "🐞", "nume": "buburuză"},
+          "fluture": {"culoare": 200},
+          "bufnita": {"h": 46},
+          "arici": {"intors": true},
+          "caprioara": {"h": 82},
+          "cos": {"h": 56},
+          "ciuperca": {"culoare": 220},
+          "veverita": {"intors": true}
+         }
+        },
+        {
+         "mec": "diferente",
+         "say": "dif-7",
+         "tablou": "toamna",
+         "cate": 7,
+         "altfel": {
+          "zmeu": {"intors": true},
+          "frunza": {"culoare": 120},
+          "frunze": {"pic": "🍁", "nume": "frunză"},
+          "pasare": {"intors": true},
+          "veverita": {"h": 52},
+          "arici": {"intors": true},
+          "dovleac": {"pic": "🍎", "nume": "măr", "h": 70},
+          "castana": {"pic": "🍄", "nume": "ciupercă"}
+         }
+        },
+        {
+         "mec": "diferente",
+         "say": "dif-7",
+         "tablou": "petrecere",
+         "cate": 7,
+         "altfel": {
+          "soare": {"h": 50},
+          "balon": {"h": 62},
+          "balonas": {"culoare": 120},
+          "floare": {"pic": "🌻", "nume": "floarea-soarelui"},
+          "cadou": {"culoare": 140},
+          "suc": false,
+          "toba": false,
+          "pufi": {"h": 62}
+         }
+        },
+        {
+         "mec": "diferente",
+         "say": "dif-7",
+         "tablou": "apus",
+         "cate": 7,
+         "altfel": {
+          "avion": {"intors": true},
+          "stea": {"h": 64},
+          "steluta": false,
+          "brad": {"h": 90},
+          "rucsac": {"culoare": 200},
+          "chitara": {"culoare": 200},
+          "urs": {"h": 60},
+          "copac": {"pic": "🌳", "nume": "copac"},
+          "lanterna": false
+         }
+        },
+        {
+         "mec": "diferente",
+         "say": "dif-7",
+         "tablou": "camera",
+         "cate": 7,
+         "altfel": {
+          "ceas": {"x": 166},
+          "carti": {"culoare": 120},
+          "planta": {"h": 46},
+          "racheta": {"culoare": 200},
+          "urs": {"h": 56},
+          "cubulet": {"pic": "@cubalbastru", "nume": "cub albastru"},
+          "tren": {"intors": true},
+          "toba": {"pic": "🎺", "nume": "trompetă"},
+          "minge": false
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "tablouri": {
+  "gradina": {
+   "fundal": "fundal-gradina",
+   "lucruri": {
+    "fluture": {"pic": "🦋", "nume": "fluture", "x": 80, "y": 150, "h": 62, "sus": true},
+    "pasare": {"pic": "🐦", "nume": "pasăre", "x": 410, "y": 92, "h": 52, "sus": true},
+    "balon": {"pic": "🎈", "nume": "balon", "x": 205, "y": 196, "h": 96, "sus": true},
+    "floare": {"pic": "🌻", "nume": "floarea-soarelui", "x": 552, "y": 298, "h": 98},
+    "melc": {"pic": "🐌", "nume": "melc", "x": 145, "y": 302, "h": 50},
+    "ciuperca": {"pic": "🍄", "nume": "ciupercă", "x": 38, "y": 330, "h": 58},
+    "lio": {"pic": "@lio", "nume": "Lio", "x": 318, "y": 378, "h": 176, "lat": 0.67},
+    "mia": {"pic": "@mia", "nume": "Mia", "x": 438, "y": 372, "h": 126, "lat": 0.82},
+    "cos": {"pic": "🧺", "nume": "coș", "x": 202, "y": 384, "h": 88},
+    "pepene": {"pic": "🍉", "nume": "pepene", "x": 97, "y": 394, "h": 62},
+    "minge": {"pic": "⚽", "nume": "minge", "x": 546, "y": 394, "h": 68}
+   }
+  },
+  "iarna": {
+   "fundal": "fundal-iarna",
+   "lucruri": {
+    "fulg": {"pic": "❄️", "nume": "fulg de zăpadă", "x": 330, "y": 72, "h": 48, "sus": true},
+    "fulgulet": {"pic": "❄️", "nume": "fulg de zăpadă", "x": 70, "y": 96, "h": 36, "sus": true},
+    "brad": {"pic": "🎄", "nume": "brad împodobit", "x": 548, "y": 298, "h": 130},
+    "veverita": {"pic": "🐿️", "nume": "veveriță", "x": 306, "y": 290, "h": 56},
+    "mia": {"pic": "@mia", "nume": "Mia", "x": 92, "y": 378, "h": 136, "lat": 0.82},
+    "om": {"pic": "⛄", "nume": "om de zăpadă", "x": 412, "y": 312, "h": 124},
+    "sanie": {"pic": "🛷", "nume": "sanie", "x": 236, "y": 376, "h": 92},
+    "cadou": {"pic": "🎁", "nume": "cadou", "x": 342, "y": 394, "h": 58},
+    "patine": {"pic": "⛸️", "nume": "patine", "x": 445, "y": 396, "h": 50},
+    "iepure": {"pic": "🐇", "nume": "iepure", "x": 549, "y": 394, "h": 78}
+   }
+  },
+  "lac": {
+   "fundal": "fundal-lac",
+   "lucruri": {
+    "soare": {"pic": "☀️", "nume": "soare", "x": 548, "y": 100, "h": 78, "sus": true},
+    "pufi": {"pic": "@pufi", "nume": "Pufi", "x": 84, "y": 180, "h": 74, "lat": 1.36, "sus": true},
+    "fluture": {"pic": "🦋", "nume": "fluture", "x": 268, "y": 160, "h": 50, "sus": true},
+    "lebada": {"pic": "🦢", "nume": "lebădă", "x": 460, "y": 274, "h": 70},
+    "barca": {"pic": "@barcuta", "nume": "barcă cu pânze", "x": 300, "y": 292, "h": 100},
+    "rata": {"pic": "🦆", "nume": "rață", "x": 146, "y": 273, "h": 54},
+    "nufar": {"pic": "🪷", "nume": "nufăr", "x": 222, "y": 346, "h": 50},
+    "nuferi": {"pic": "🪷", "nume": "nufăr", "x": 562, "y": 334, "h": 56},
+    "hopi": {"pic": "@hopi", "nume": "Hopi", "x": 98, "y": 394, "h": 92, "lat": 1.48},
+    "testoasa": {"pic": "🐢", "nume": "țestoasă", "x": 262, "y": 398, "h": 62},
+    "lio": {"pic": "@lio-arata", "nume": "Lio", "x": 384, "y": 396, "h": 136, "lat": 0.71},
+    "piatra": {"pic": "🪨", "nume": "piatră", "x": 512, "y": 398, "h": 54}
+   }
+  },
+  "padure": {
+   "fundal": "fundal-padure",
+   "lucruri": {
+    "albina": {"pic": "🐝", "nume": "albină", "x": 300, "y": 128, "h": 46, "sus": true},
+    "fluture": {"pic": "🦋", "nume": "fluture", "x": 176, "y": 176, "h": 54, "sus": true},
+    "caprioara": {"pic": "🦌", "nume": "căprioară", "x": 324, "y": 298, "h": 104},
+    "bustean": {"pic": "🪵", "nume": "buștean", "x": 498, "y": 326, "h": 76},
+    "bufnita": {"pic": "🦉", "nume": "bufniță", "x": 498, "y": 262, "h": 66, "sus": true},
+    "arici": {"pic": "🦔", "nume": "arici", "x": 193, "y": 338, "h": 66},
+    "hopi": {"pic": "@hopi", "nume": "Hopi", "x": 96, "y": 390, "h": 104, "lat": 1.48},
+    "melc": {"pic": "🐌", "nume": "melc", "x": 408, "y": 336, "h": 48},
+    "cos": {"pic": "🧺", "nume": "coș", "x": 297, "y": 392, "h": 80},
+    "ciuperca": {"pic": "🍄", "nume": "ciupercă", "x": 401, "y": 394, "h": 58},
+    "veverita": {"pic": "🐿️", "nume": "veveriță", "x": 546, "y": 394, "h": 86}
+   }
+  },
+  "toamna": {
+   "fundal": "fundal-toamna",
+   "lucruri": {
+    "zmeu": {"pic": "🪁", "nume": "zmeu", "x": 112, "y": 170, "h": 100, "sus": true},
+    "frunza": {"pic": "🍁", "nume": "frunză", "x": 420, "y": 146, "h": 52, "sus": true},
+    "frunze": {"pic": "🍂", "nume": "frunze", "x": 262, "y": 108, "h": 52, "sus": true},
+    "bustean": {"pic": "🪵", "nume": "buștean", "x": 520, "y": 322, "h": 84},
+    "pasare": {"pic": "🐦", "nume": "pasăre", "x": 520, "y": 252, "h": 54, "sus": true},
+    "veverita": {"pic": "🐿️", "nume": "veveriță", "x": 58, "y": 334, "h": 76},
+    "ciuperca": {"pic": "🍄", "nume": "ciupercă", "x": 396, "y": 316, "h": 52},
+    "lio": {"pic": "@lio-rade", "nume": "Lio", "x": 300, "y": 386, "h": 156, "lat": 0.805},
+    "arici": {"pic": "🦔", "nume": "arici", "x": 164, "y": 392, "h": 74},
+    "dovleac": {"pic": "🎃", "nume": "dovleac", "x": 430, "y": 394, "h": 88},
+    "castana": {"pic": "🌰", "nume": "castană", "x": 546, "y": 396, "h": 48}
+   }
+  },
+  "petrecere": {
+   "fundal": "pajiste-scena",
+   "lucruri": {
+    "soare": {"pic": "☀️", "nume": "soare", "x": 60, "y": 92, "h": 74, "sus": true},
+    "pufi": {"pic": "@pufi", "nume": "Pufi", "x": 512, "y": 104, "h": 86, "lat": 1.36, "sus": true},
+    "balon": {"pic": "🎈", "nume": "balon", "x": 186, "y": 170, "h": 90, "sus": true},
+    "balonas": {"pic": "🎈", "nume": "balon", "x": 402, "y": 186, "h": 90, "sus": true, "culoare": 220},
+    "floare": {"pic": "🌷", "nume": "lalea", "x": 40, "y": 300, "h": 60},
+    "cadou": {"pic": "🎁", "nume": "cadou", "x": 556, "y": 282, "h": 60},
+    "masa": {"pic": "@masa", "nume": "masă", "x": 300, "y": 384, "h": 176},
+    "tort": {"pic": "🎂", "nume": "tort", "x": 276, "y": 268, "h": 70, "sus": true},
+    "suc": {"pic": "🥤", "nume": "pahar cu suc", "x": 346, "y": 268, "h": 50, "sus": true},
+    "lio": {"pic": "@lio", "nume": "Lio", "x": 140, "y": 388, "h": 172, "lat": 0.67},
+    "hopi": {"pic": "@hopi", "nume": "Hopi", "x": 470, "y": 398, "h": 88, "lat": 1.48},
+    "toba": {"pic": "🥁", "nume": "tobă", "x": 246, "y": 398, "h": 54}
+   }
+  },
+  "apus": {
+   "fundal": "fundal-apus",
+   "lucruri": {
+    "avion": {"pic": "✈️", "nume": "avion", "x": 524, "y": 96, "h": 66, "sus": true},
+    "stea": {"pic": "⭐", "nume": "stea", "x": 306, "y": 64, "h": 40, "sus": true},
+    "steluta": {"pic": "⭐", "nume": "stea", "x": 70, "y": 90, "h": 34, "sus": true},
+    "brad": {"pic": "🌲", "nume": "brad", "x": 556, "y": 272, "h": 120},
+    "copac": {"pic": "🌲", "nume": "brad", "x": 36, "y": 262, "h": 96},
+    "cort": {"pic": "⛺", "nume": "cort", "x": 392, "y": 300, "h": 146},
+    "carte": {"pic": "📕", "nume": "carte", "x": 238, "y": 300, "h": 48},
+    "lio": {"pic": "@lio", "nume": "Lio", "x": 222, "y": 388, "h": 166, "lat": 0.67},
+    "rucsac": {"pic": "🎒", "nume": "rucsac", "x": 110, "y": 384, "h": 82},
+    "chitara": {"pic": "🎸", "nume": "chitară", "x": 320, "y": 396, "h": 86},
+    "urs": {"pic": "🧸", "nume": "ursuleț", "x": 526, "y": 392, "h": 86},
+    "lanterna": {"pic": "🔦", "nume": "lanternă", "x": 422, "y": 396, "h": 48}
+   }
+  },
+  "camera": {
+   "fundal": "scena-joaca",
+   "lucruri": {
+    "ceas": {"pic": "🕒", "nume": "ceas", "x": 120, "y": 110, "h": 64, "sus": true},
+    "carti": {"pic": "📚", "nume": "cărți", "x": 440, "y": 152, "h": 58, "sus": true},
+    "cana": {"pic": "☕", "nume": "cană", "x": 500, "y": 152, "h": 38, "sus": true},
+    "planta": {"pic": "🪴", "nume": "plantă", "x": 554, "y": 152, "h": 66, "sus": true},
+    "racheta": {"pic": "🚀", "nume": "rachetă", "x": 48, "y": 254, "h": 68, "sus": true},
+    "urs": {"pic": "🧸", "nume": "ursuleț", "x": 150, "y": 254, "h": 76, "sus": true},
+    "mia": {"pic": "@mia", "nume": "Mia", "x": 296, "y": 364, "h": 140, "lat": 0.82},
+    "cub": {"pic": "@cubrosu", "nume": "cub", "x": 398, "y": 344, "h": 52},
+    "cubulet": {"pic": "@cubgalben", "nume": "cub", "x": 398, "y": 298, "h": 40, "sus": true},
+    "tren": {"pic": "🚂", "nume": "trenuleț", "x": 500, "y": 366, "h": 76},
+    "toba": {"pic": "🥁", "nume": "tobă", "x": 222, "y": 394, "h": 62},
+    "minge": {"pic": "⚽", "nume": "minge", "x": 96, "y": 394, "h": 64},
+    "masina": {"pic": "🚗", "nume": "mașinuță", "x": 424, "y": 398, "h": 58}
+   }
+  }
+ },
+ "replici": {
+  "dif-3": "Ce nu e la fel? Atinge trei diferențe!",
+  "dif-5": "Găsește cinci diferențe!",
+  "dif-7": "Caută șapte diferențe mici!",
+  "dif-indiciu": "Uită-te bine unde strălucește! Ce e altfel?"
+ }
+}

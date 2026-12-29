@@ -48,7 +48,7 @@ def check_practice(lesson):
     if not 2 <= len(screens) <= 5:
         yield f"practica: {len(screens)} ecrane (2–5)"
     for n, s in enumerate(screens, 1):
-        check = PRACTICE.get(s.get("mec"))
+        check = {**PRACTICE, **BORROWED}.get(s.get("mec"))
         if not check:
             yield f"practica {n}: mecanică necunoscută „{s.get('mec')}”"
             continue
@@ -70,8 +70,8 @@ def check_trace(s):
     if s.get("ajutor") not in (None, "punct", "memorie"):
         yield "`ajutor` e punct sau memorie; fără el, se văd săgeata și punctele"
     if "drum" in s:
-        if s["drum"] not in roads() or "semn" in s or "ajutor" in s or not s.get("cine") or not s.get("spre"):
-            yield "un drum: `drum` din ROADS (mecanici.js), `cine` merge și `spre` ce, fără `semn` și `ajutor`"
+        if s["drum"] not in roads() or "semn" in s or "ajutor" in s or not s.get("cine") or bool(s.get("spre")) == s["drum"].startswith("colt"):
+            yield "un drum: `drum` din ROADS (mecanici.js), `cine` merge și `spre` ce (la colțurile gurii, fără `spre`), fără `semn` și `ajutor`"
         return
     if not 1 <= len(s.get("semn", "")) <= 2 or set(s["semn"]) - signs():
         yield f"„{s.get('semn')}” nu se poate scrie cu degetul (unul sau două semne din mecanici.js)"
@@ -334,7 +334,23 @@ def check_listening(s):
 SOUND_ICONS = {"ploaie": "🌧️", "sonerie": "🔔", "claxon": "🚗", "ceas": "⏰", "usa": "🚪", "toba": "🥁", "sirena": "🚒", "tren": "🚂", "pasare": "🐦"}
 FRIENDS = {"lio", "mia", "pufi", "hopi"}
 LEI = {1, 5, 10, 20, 50, 100}  # bancnotele desenate de mecanici.js; toate există (BNR, emisiunea 2026)
-PRACTICE = {"urma": check_trace, "ceas": check_clock, "scena": check_scene, "labirint": check_maze,
+def check_pairs(s):
+    pairs = s.get("intelesuri", [])
+    if not 2 <= len(pairs) <= 3 or any(len(p) != 3 or not all(p) for p in pairs):
+        yield "`intelesuri`: 2 sau 3 perechi [imaginea, ce înseamnă, ce se vede în ea]"
+        return
+    if any(len({p[i] for p in pairs}) != len(pairs) for i in range(3)) or any(len(p[1]) > 24 or p[1].lower() in p[2].lower() for p in pairs):
+        yield "fiecare imagine are înțelesul ei, de cel mult 24 de semne, iar descrierea ei nu îl spune"
+
+
+def check_scale(s):
+    if any(len(s.get(k, [])) != 2 or not all(s[k]) for k in ("greu", "usor")) or s["greu"] == s["usor"]:
+        yield "`greu` și `usor` = [imaginea (cu „_” în față: desenată mai mică), numele articulat]"
+
+
+# felurile de runde ale jocurilor (runde.js) folosite și ca ecran de lecție; în jocuri au regulile lor, în verifica_jocuri.py
+BORROWED = {"perechi": check_pairs}
+PRACTICE = {"cantar": check_scale, "urma": check_trace, "ceas": check_clock, "scena": check_scene, "labirint": check_maze,
             "ritm": check_rhythm, "sufla": check_breath, "degete": check_fingers, "piata": check_market, "taie": check_cut,
             "salturi": check_jumps, "tren": check_train, "citeste": check_read, "asculta": check_listening}
 
@@ -445,6 +461,8 @@ def check(lesson, icons):
         fail("provocarea are întrebarea prea lungă")
     if lesson.get("practica"):
         pictures += [s["pic"] for s in lesson["practica"] if "pic" in s] + [x for s in lesson["practica"] if "sunet" in s for x in s["variante"]] + [m[0] for s in lesson["practica"] for m in s.get("marfa", [])]
+        pictures += [s[k][0] for s in lesson["practica"] if s["mec"] == "cantar" for k in ("greu", "usor")]
+        pictures += [p[0] for s in lesson["practica"] for p in s.get("intelesuri", [])] + [s[k] for s in lesson["practica"] for k in ("cine", "spre") if s["mec"] == "urma" and k in s]
         out.extend(check_practice(lesson))
         reading = [o for s in lesson["practica"] if s.get("mec") == "citeste" for o in s.get("variante", [])]
         pictures += reading

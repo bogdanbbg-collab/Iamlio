@@ -25,10 +25,10 @@ window.Mecanici = (function () {
   function play(screen, tools, done) { known[screen.mec](screen, tools, done); }
 
   // Lio spune replica, iar mecanica își desenează ecranul. o: { id: replica (și ce repetă Lio), say: tot ce se aude (altfel, id),
-  // text: ce scrie în balon (altfel, textul replicii), quiet: replica doar se arată, praise(): lauda, choose: ce se aude când variantele apar abia la urmă (citeste), words, alike: vezi runde.js, clip: ce se ascultă la „asculta” }
+  // text: ce scrie în balon (altfel, textul replicii), quiet: replica doar se arată, praise(): lauda, choose: ce se aude când variantele apar abia la urmă (citeste), words, alike, scenes: vezi runde.js, clip: ce se ascultă la „asculta” }
   // done(animate, line): vezi Joaca.won; fără line, lauda.
   function run(screen, o) {
-    var tools = { id: o.id, options: Imagini.options, picture: Imagini.picture, praise: o.praise || J.praise, choose: o.choose, words: o.words || {}, alike: o.alike || [], clip: o.clip };
+    var tools = { id: o.id, options: Imagini.options, picture: Imagini.picture, praise: o.praise || J.praise, choose: o.choose, words: o.words || {}, alike: o.alike || [], clip: o.clip, scenes: o.scenes || {} };
     function heard() {
       if (tools.heard) tools.heard();
       J.rest();
@@ -101,8 +101,14 @@ window.Mecanici = (function () {
     "bucla": "M0 110C70 110 125 90 125 45C125 -10 45 -10 45 45C45 90 100 110 170 110",
     "valuri": "M50 0C-5 14 -5 28 50 42C105 56 105 70 50 84C-5 98 -5 112 50 126C105 140 105 154 50 168",
     "spirala": "M150 75A75 75 0 0 0 0 75A59 59 0 0 0 118 75A43 43 0 0 0 32 75A27 27 0 0 0 86 75",
-    "desfasurata": "M64 75A27 27 0 0 1 118 75A43 43 0 0 1 32 75A59 59 0 0 1 150 75A75 75 0 0 1 0 75"
+    "desfasurata": "M64 75A27 27 0 0 1 118 75A43 43 0 0 1 32 75A59 59 0 0 1 150 75A75 75 0 0 1 0 75",
+    // cele patru colțuri ale gurii, pe dinții din @gura (220 x 190): un ocol întreg, de sus-stânga la jos-stânga
+    "coltunu": "M36 81C40 51 70 29 107 29",
+    "coltdoi": "M113 29C150 29 180 51 184 81",
+    "colttrei": "M184 109C180 139 150 161 113 161",
+    "coltpatru": "M107 161C70 161 40 139 36 109"
   };
+  var CORNERS = ["coltunu", "coltdoi", "colttrei", "coltpatru"]; // în locul foii, gura: pe unde a trecut periuța rămâne spumă
 
   var STEP = 2;    // la câte unități se măsoară drumul
   var AHEAD = 28;  // cât poate sări degetul înainte pe drum, dintr-o mișcare
@@ -137,6 +143,8 @@ window.Mecanici = (function () {
     var strokes = []; // { path, fill, points, length, dots, color }
     var box = el("div", "mec-urma");
     var board = svg("svg", { "aria-hidden": "true" }, box);
+    var mouth = CORNERS.indexOf(o.drum) + 1; // al câtelea colț; 0 = alt drum
+    if (mouth) svg("image", { width: 220, height: 190, href: Iamlio.versioned("assets/img/lume/gura.webp") }, board);
     var layers = ["drum", "umplut", "semne", "calator"].map(function (name) { return svg("g", { "class": "urma-" + name }, board); });
     var next = button("urma-punct"); // peste punctul numerotat care urmează: pentru atingere, tastatură și cititoare de ecran
     box.appendChild(next);
@@ -162,7 +170,20 @@ window.Mecanici = (function () {
     });
     var MARGIN = o.drum ? 26 : 17;
     var view = [frame[0] - MARGIN, frame[1] - MARGIN, frame[2] - frame[0] + 2 * MARGIN, frame[3] - frame[1] + 2 * MARGIN];
+    if (mouth) view = [-6, -4, 232, 198];
     board.setAttribute("viewBox", view.join(" "));
+
+    // Spuma de pe un colț, bulă lângă bulă; la colțul de acum, fiecare apare când trece periuța pe acolo.
+    var foam = [];
+    CORNERS.slice(0, mouth).forEach(function (corner, n) {
+      var path = svg("path", { d: ROADS[corner], "class": "e-ascunsa" }, layers[1]);
+      for (var i = 0; i <= 13; i++) {
+        var p = path.getPointAtLength(path.getTotalLength() * i / 13);
+        var bubble = svg("circle", { cx: p.x + [-4, 5, 0, 6][i % 4], cy: p.y + [4, -5, 6, 1][i % 4], r: [6, 8, 5, 7][i % 4], "class": "urma-bula" }, layers[1]);
+        if (n === mouth - 1) foam.push(bubble);
+      }
+      path.remove();
+    });
 
     var now = 0;     // trăsătura de acum
     var at = 0;      // până unde a ajuns pe ea (câte puncte măsurate)
@@ -190,12 +211,17 @@ window.Mecanici = (function () {
 
     if (o.drum) {
       box.classList.add("e-drum", "drum-" + (o.lat ? "lat" : "ingust"));
-      target = figure(o.spre, 40);
-      stand(target, strokes[0].points[strokes[0].points.length - 1]);
-      traveller = figure(o.cine, 36);
+      if (mouth) box.classList.add("e-gura");
+      if (o.spre) {
+        target = figure(o.spre, 40);
+        stand(target, strokes[0].points[strokes[0].points.length - 1]);
+      }
+      traveller = figure(o.cine, mouth ? 58 : 36);
     } else if (o.ajutor) box.classList.add("cu-" + o.ajutor);
 
     function stroke() { return strokes[now]; }
+
+    function walk(p) { stand(traveller, p, mouth ? -12 : 0, mouth ? 12 : 0); } // la periuță, perii stau pe dinți
 
     // Următorul punct numerotat al trăsăturii: cel verde, apoi cele dinaintea degetului.
     function dot() {
@@ -222,6 +248,7 @@ window.Mecanici = (function () {
     function fill(s, part) {
       s.fill.style.strokeDasharray = part >= 1 ? "none" : s.length * part + " " + (s.length + 9);
       s.fill.style.visibility = part > 0 ? "visible" : "hidden";
+      foam.forEach(function (bubble, i) { bubble.classList.toggle("e-ascunsa", i / foam.length >= part); });
     }
 
     // Drumul de acum: linia punctată, săgeata din față, punctele numerotate și punctul verde, unde e degetul.
@@ -232,13 +259,13 @@ window.Mecanici = (function () {
       var points = s.points;
       var help = helped();
       box.classList.toggle("e-ascuns", o.ajutor === "memorie" && !help && !peek && (started || now > 0));
-      if (traveller) stand(traveller, points[at]);
+      if (traveller) walk(points[at]);
       if (help) svg("polyline", { "class": "urma-linie", points: points.slice(at).map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ") }, layers[2]);
       var goal = dot();
       // se văd doar următoarele trei puncte (unde linia se întoarce peste ea, celelalte ar încurca), cel verde deasupra
       for (var n = Math.min(goal + 2, s.dots.length - 1); n >= goal; n--) {
         var p = points[s.dots[n]];
-        if (n ? !help || traveller && n === s.dots.length - 1 : traveller) continue; // la capăt e chiar ce caută, la plecare, chiar cine merge
+        if (n ? !help || target && n === s.dots.length - 1 : traveller) continue; // la capăt e chiar ce caută, la plecare, chiar cine merge
         svg("circle", { cx: p.x, cy: p.y, r: traveller ? 5 : 7.5, "class": n ? (n === goal ? "e-urmatorul" : "") : "e-start" }, layers[2]);
         if (help && !traveller) svg("text", { x: p.x, y: p.y, dy: ".35em" }, layers[2]).textContent = n + 1; // la drumuri, nimic de citit
       }
@@ -270,8 +297,10 @@ window.Mecanici = (function () {
           box.classList.remove("e-ascuns");
           if (traveller) { // au ajuns unul lângă altul
             var last = strokes[now - 1].points;
-            stand(traveller, last[last.length - 1], -13, -5);
-            stand(target, last[last.length - 1], 13, 5);
+            if (target) {
+              stand(traveller, last[last.length - 1], -13, -5);
+              stand(target, last[last.length - 1], 13, 5);
+            } else walk(last[last.length - 1]);
           }
           layers[2].textContent = "";
           next.remove();
@@ -1596,13 +1625,13 @@ window.Mecanici = (function () {
     var box = svg("rect", { x: 2, y: 2, width: 92, height: 56, rx: 11 }, node);
     box.style.fill = NOTES[value][0];
     box.style.stroke = NOTES[value][1];
-    var paw = svg("g", { transform: "translate(66 7) scale(.95)" }, node);
+    var paw = svg("g", { transform: "translate(69 6) scale(.86)" }, node);
     paw.style.fill = NOTES[value][1];
     [[12, 16.4, 6.2, 5.2], [4.2, 11.2, 2.4, 3.1], [9, 5.8, 2.5, 3.4], [15, 5.8, 2.5, 3.4], [19.8, 11.2, 2.4, 3.1]].forEach(function (e) {
       svg("ellipse", { cx: e[0], cy: e[1], rx: e[2], ry: e[3] }, paw);
     });
-    svg("text", { x: 9, y: 42, "class": "bancnota-cat" }, node).textContent = value;
-    svg("text", { x: 87, y: 50, "class": "bancnota-lei" }, node).textContent = value === 1 ? " leu" : " lei";
+    svg("text", { x: 8, y: 35, "class": "bancnota-cat" }, node).textContent = value;
+    svg("text", { x: 88, y: 53, "class": "bancnota-lei" }, node).textContent = value === 1 ? " leu" : " lei";
     return node;
   }
 
@@ -2063,6 +2092,53 @@ window.Mecanici = (function () {
     });
     J.area.appendChild(game);
   }
+
+  // ---------- CÂNTAR: balanța; copilul ghicește ce coboară ----------
+  // { greu: ["_🔑", "cheia"], usor: ["🎈", "balonul"] }: imaginea (cu „_”, desenată mai mică) și numele ei. Partea fiecăruia e la întâmplare.
+
+  add("cantar", function (o, tools, done) {
+    var sides = J.shuffle(["greu", "usor"]);
+    var mistakes = 0;
+    var game = el("div", "cantar-joc");
+    var scale = game.appendChild(el("div", "cantar"));
+    ["cantar-picior", "cantar-talpa", "cantar-brat", "cantar-cui"].forEach(function (name) { scale.appendChild(el("span", name)); });
+    var tell = el("p", "lab-spune");
+    tell.setAttribute("aria-live", "polite");
+    var pans = sides.map(function (side, i) {
+      var thing = o[side], small = thing[0][0] === "_";
+      var pan = button("cantar-taler e-" + (i ? "dreapta" : "stanga"), undefined, thing[1]);
+      var strings = svg("svg", { viewBox: "0 0 100 40", preserveAspectRatio: "none", "aria-hidden": "true" }, pan);
+      svg("path", { d: "M50 0L6 40M50 0L94 40" }, strings);
+      pan.appendChild(el("span", "cantar-lucru" + (small ? " e-mic" : ""), small ? thing[0].slice(1) : thing[0]));
+      pan.appendChild(el("span", "cantar-farfurie"));
+      pan.addEventListener("click", function () { guess(side, pan); });
+      scale.appendChild(pan);
+      return pan;
+    });
+    var way = sides[0] === "greu" ? -1 : 1; // încotro se înclină: spre ce e mai greu
+
+    function tilt(share) { scale.style.setProperty("--inclin", way * share); }
+
+    function guess(side, pan) {
+      if (J.isLocked()) return;
+      var heavy = pans[sides.indexOf("greu")];
+      if (side === "greu") {
+        pans.forEach(function (p) { p.disabled = true; p.classList.remove("is-hint", "is-wrong"); });
+        tilt(1);
+        tell.textContent = "Coboară " + o.greu[1] + ".";
+        J.notes("tap");
+        done(function (next) { J.later(900, next); }); // întâi se vede cum coboară
+        return;
+      }
+      mistakes++;
+      tilt(0.3); // balanța se clatină puțin spre partea cea bună și revine
+      J.later(700, function () { if (!pans[0].disabled) tilt(0); }); // dacă între timp a ghicit, rămâne înclinată
+      J.wrong(pan);
+      if (mistakes >= J.HINT_AFTER) heavy.classList.add("is-hint");
+    }
+    game.appendChild(tell);
+    J.area.appendChild(game);
+  });
 
   // ---------- TREN: o propoziție din vagoane-cuvinte ----------
   // { fraza: „Mia are o minge roșie.”, finaluri: ["?", "!"] = și semnul de la sfârșit se alege (fără ele, vine singur, odată cu ultimul cuvânt),

@@ -168,6 +168,74 @@ def check_puzzle(r, game, text):
     if not 2 <= columns <= 3 or not 1 <= rows <= 3 or rows > columns:
         yield "`coloane` e 2 sau 3, iar `randuri` de la 1 la 3, cel mult câte coloane: 2, 3, 4, 6 sau 9 piese"
 
+FINGER = 102  # în unitățile tabloului (600 x 400): cât are cel puțin locul unei diferențe, ca pe cel mai mic telefon să fie de 44 px
+THING = {"pic", "nume", "x", "y", "h", "lat", "sus", "intors", "culoare", "rotit"}
+
+
+def picture_path(pic):
+    return DRAWINGS / f"{pic[1:]}.webp" if pic.startswith("@") else ICONS / f"{code(pic)}.webp"
+
+
+def check_thing(x, icons):
+    from PIL import Image
+
+    if set(x) - THING or not {"pic", "nume", "x", "y", "h"} <= set(x):
+        yield f"„{x.get('nume')}”: câmpurile sunt pic, nume, x, y, h și, la nevoie, lat, sus, intors, culoare, rotit"
+        return
+    wrong = list(missing(x["pic"], icons))
+    if wrong or not picture_path(x["pic"]).exists():
+        yield from wrong or [f"imaginea „{x['pic']}” nu există"]
+        return
+    with Image.open(picture_path(x["pic"])) as image:
+        ratio = image.width / image.height
+    if abs(ratio - x.get("lat", 1)) > 0.05:
+        yield f"„{x['nume']}”: `lat` trebuie să fie {ratio:.2f}, cât imaginea"
+    half = x["h"] * x.get("lat", 1) / 2
+    if x["x"] - half < -30 or x["x"] + half > 630 or x["y"] - x["h"] < 0 or x["y"] > 400 or x["h"] < 34:
+        yield f"„{x['nume']}” iese din tablou (600 x 400) sau e mai mic de 34"
+
+
+def spot(before, after):
+    """Locul de atins al unei diferențe: tot ce ocupă lucrul în cele două poze, cel puțin cât un deget."""
+    boxes = [(x["x"] - x["h"] * x.get("lat", 1) / 2, x["y"] - x["h"], x["x"] + x["h"] * x.get("lat", 1) / 2, x["y"]) for x in (before, after or before)]
+    left, top = max(0, min(b[0] for b in boxes)), max(0, min(b[1] for b in boxes))
+    right, bottom = min(600, max(b[2] for b in boxes)), min(400, max(b[3] for b in boxes))
+    x, y, w, h = (left + right) / 2, (top + bottom) / 2, max(FINGER, right - left) / 2, max(FINGER, bottom - top) / 2
+    return x - w, y - h, x + w, y + h
+
+
+def check_differences(r, game, text):
+    icons, scene, changes = icon_codes(), game.get("tablouri", {}).get(r.get("tablou")), r.get("altfel", {})
+    if not scene or not (DRAWINGS / f"{scene.get('fundal')}.webp").exists():
+        yield f"tabloul „{r.get('tablou')}” sau fundalul lui nu există"
+        return
+    things = scene["lucruri"]
+    for x in things.values():
+        yield from check_thing(x, icons)
+    if not 3 <= r.get("cate", 0) <= 7 or len(changes) < r["cate"] + 1 or unknown(changes, {"lucruri": things}):
+        yield "`cate` e între 3 și 7, iar `altfel` schimbă lucruri din tablou, cel puțin una în plus: jocul e altul de fiecare dată"
+        return
+    spots = {}
+    for key, change in changes.items():
+        after = {**things[key], **change} if change else None
+        if change is not False and (not change or after == things[key]):
+            yield f"„{key}” nu se schimbă"
+            continue
+        if after:
+            yield from check_thing(after, icons)
+            if not change.keys() - {"h"} and abs(after["h"] - things[key]["h"]) < 14:
+                yield f"„{key}”: mărimea se schimbă prea puțin ca să se vadă"
+            if "pic" in change and change["pic"] != things[key]["pic"] and "nume" not in change:
+                yield f"„{key}” are altă imagine, deci și alt `nume`"
+        spots[key] = spot(things[key], after)
+    names = list(spots)
+    for i, one in enumerate(names):
+        for two in names[i + 1:]:
+            a, b = spots[one], spots[two]
+            if min(a[2], b[2]) - max(a[0], b[0]) > 0 and min(a[3], b[3]) - max(a[1], b[1]) > 0:
+                yield f"diferențele „{one}” și „{two}” sunt prea apropiate ca să se atingă sigur"
+
+
 def check_count(r, game, text):
     others = r.get("printre", ["", 0])
     ids = [r.get("ce"), *([others[0]] if others[0] else [])]
@@ -311,7 +379,7 @@ def check_order(r, game, text):
 
 
 # Rundele din runde.js; cele din mecanici.js se verifică la fel ca în lecții (verifica_lectii.py).
-KINDS = {"hraneste": check_feed, "alege": check_choose, "loc": check_place, "cutii": check_boxes, "puzzle": check_puzzle, "numara": check_count, "perechi": check_pairs,
+KINDS = {"hraneste": check_feed, "alege": check_choose, "loc": check_place, "cutii": check_boxes, "puzzle": check_puzzle, "diferente": check_differences, "numara": check_count, "perechi": check_pairs,
          "cuvant": check_word, "socoteste": check_sum, "sir": check_row, "cos": check_sort, "ordine": check_order}
 
 

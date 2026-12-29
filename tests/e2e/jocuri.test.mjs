@@ -84,7 +84,7 @@ async function openFresh(p, game) {
 const layoutProblems = (p) => p.evaluate(() => {
   const found = [];
   const boxes = [];
-  for (const e of document.querySelectorAll("#game button, #area .sum, #area .sum-ajutor:not(:empty), #area .sequence, #area .slots, #area .lesson-picture, #area .order-done, #area .mec-urma, #area .ceas-cadran, #area .scena-tabla, #area .lab-tabla, #area .lab-sir, #area .lab-cuvant, #area .piata-pusculita, #area .ritm-semne, #area .ritm-prieten, #area .sufla-text, #area .sufla-desen, #area .degete-mana, #area .piata-marfa, #area .piata-tejghea, #area .taie-masa, #area .mec-jos p:not(:empty), #area .opt, #area .puzzle-tabla, #area .salt-sir, #area .tren-sir, #ask, #game-title")) {
+  for (const e of document.querySelectorAll("#game button, #area .sum, #area .sum-ajutor:not(:empty), #area .sequence, #area .slots, #area .lesson-picture, #area .order-done, #area .mec-urma, #area .ceas-cadran, #area .scena-tabla, #area .lab-tabla, #area .lab-sir, #area .lab-cuvant, #area .piata-pusculita, #area .ritm-semne, #area .ritm-prieten, #area .sufla-text, #area .sufla-desen, #area .degete-mana, #area .piata-marfa, #area .piata-tejghea, #area .taie-masa, #area .mec-jos p:not(:empty), #area .opt, #area .puzzle-tabla, #area .dif-cate, #area .salt-sir, #area .tren-sir, #ask, #game-title")) {
     const r = e.getBoundingClientRect();
     if (!r.width || getComputedStyle(e).visibility === "hidden") continue;
     const name = `${e.className || e.id} ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}`;
@@ -117,7 +117,8 @@ const roundNow = (p, id) => p.evaluate(() => JSON.parse(sessionStorage.getItem("
 
 // Un „copil” care încearcă pe rând tot ce se poate atinge, până câștigă runda.
 async function playRound(p, id) {
-  await p.evaluate(async ({ r, solver, words }) => {
+  await p.evaluate(async ({ r, solver, words, scenes, spotter }) => {
+    const differenceSpots = new Function(`return ${spotter}`)();
     const all = (s) => [...document.querySelectorAll(`#area ${s}`)];
     const steps = () => document.querySelectorAll("#progress .is-on").length;
     const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -206,6 +207,12 @@ async function playRound(p, id) {
     } else if (r.mec === "taie") {
       while (all(".taie-turta").length) all(".taie-turta")[0].click();
       for (let i = 0; i < r.parti; i++) all(".taie-prieten")[i % r.prieteni.length].click();
+    } else if (r.mec === "diferente") {
+      const spots = differenceSpots(r, scenes[r.tablou]);
+      const board = all(".dif-poza")[1].getBoundingClientRect();
+      for (const [x, y] of Object.values(spots)) if (!done()) {
+        all(".dif-poza")[1].dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1, clientX: board.left + x * board.width / 600, clientY: board.top + y * board.height / 400 }));
+      }
     } else if (r.mec === "cos") { // cât zboară un lucru spre coș, nu e nimic de luat
       const seen = () => document.querySelector(".piece-big:not(.is-gone)")?.textContent.replace(/\s/g, "");
       for (let left = r.groups.flatMap((g) => g.items).length; left; left--) {
@@ -218,7 +225,20 @@ async function playRound(p, id) {
       for (const choice of all(".choice")) if (!done()) choice.click();
     }
     all("button").forEach((b) => b.classList.add("is-old")); // și bancnotele de pe tejghea sunt ale acestei runde
-  }, { r: await roundNow(p, id), solver: mazeWay.toString(), words: FILES[id.replace(/-\d$/, "")].lucruri || {} });
+  }, { r: await roundNow(p, id), solver: mazeWay.toString(), words: FILES[id.replace(/-\d$/, "")].lucruri || {}, scenes: FILES[id.replace(/-\d$/, "")].tablouri || {}, spotter: differenceSpots.toString() });
+}
+
+// Locurile diferențelor: { lucru: [mijlocul x, y, lățimea, înălțimea] }, în unitățile tabloului (600 x 400).
+function differenceSpots(r, scene) {
+  return Object.fromEntries(Object.entries(r.altfel).map(([id, change]) => {
+    const boxes = [scene.lucruri[id], ...(change ? [{ ...scene.lucruri[id], ...change }] : [])].map((x) => {
+      const half = x.h * (x.lat || 1) / 2;
+      return [x.x - half, x.y - x.h, x.x + half, x.y];
+    });
+    const left = Math.max(0, Math.min(...boxes.map((b) => b[0]))), top = Math.max(0, Math.min(...boxes.map((b) => b[1])));
+    const right = Math.min(600, Math.max(...boxes.map((b) => b[2]))), bottom = Math.min(400, Math.max(...boxes.map((b) => b[3])));
+    return [id, [(left + right) / 2, (top + bottom) / 2, right - left, bottom - top]];
+  }));
 }
 
 // Un nivel întreg, de la prima rundă la stele.
@@ -240,7 +260,8 @@ async function playLevel(p, id, { sound = true } = {}) {
 
 for (const [name, size] of Object.entries(SCREENS)) {
   test(`jocuri, ${name}: fiecare nivel se termină și încape pe ecran`, { timeout: 600000 }, async () => {
-    await inTurn(TILES, async (g) => {
+    // DOAR=id,id: numai jocurile la care se lucrează (la publicare nu e pusă niciodată)
+    await inTurn(TILES.filter((g) => !process.env.DOAR || process.env.DOAR.split(",").includes(g.id)), async (g) => {
       for (let level = 1; level <= 3; level++) {
         const p = await page(size);
         await open(p, `${g.id}-${level}`);
@@ -296,7 +317,13 @@ test("jocuri: fiecare replică folosită are text; ce era înregistrat are și v
   const shared = new Set(Object.values(moods).flatMap((lines) => Object.keys(lines)));
   const code = ["jocuri.js", "runde.js", "mecanici.js"].map((f) => readFileSync(join(BUILT, "assets/js", f), "utf-8")).join("\n");
   const used = [...Array.from({ length: 20 }, (_, i) => `numar-${i + 1}`), ...[...code.matchAll(/\bJ\.(?:ask|show|say)\("([a-z-]+)"\)/g)].map((m) => m[1])];
-  assert.deepEqual(used.filter((id) => !shared.has(id)), [], "în cod");
+  // replica unui singur fel de rundă stă în fișierul fiecărui joc care are asemenea runde
+  const own = { "dif-indiciu": "diferente" };
+  assert.deepEqual(used.filter((id) => !shared.has(id) && !own[id]), [], "în cod");
+  for (const [id, mec] of Object.entries(own)) {
+    const games = TILES.filter((g) => FILES[g.id].jocuri[0].niveluri.flatMap(roundsOf).some((r) => (r.mec || g.id) === mec));
+    assert.ok(games.length && games.every((g) => FILES[g.id].replici?.[id]), id);
+  }
   for (const id of shared) assert.ok(existsSync(join(BUILT, `assets/audio/jocuri/feminin/${id}.mp3`)), id);
   for (const g of TILES) {
     const file = FILES[g.id];
@@ -328,6 +355,107 @@ test("jocuri: mâncarea se poate trage cu degetul până la Lio, iar vocea se au
   assert.deepEqual(p.problems, []);
   await p.goBack();
   await p.waitForSelector("#menu:not([hidden])");
+});
+
+// Deschide un tablou anume din „Găsește diferențele”, cu toate diferențele lui deodată (sau cu `count` dintre ele).
+async function openDifferences(size, level, r, count) {
+  const p = await page(size);
+  const content = structuredClone(FILES.diferente);
+  content.jocuri[0].niveluri[level].runde = [{ cate: 5, din: Array(5).fill({ ...r, cate: count || Object.keys(r.altfel).length }) }];
+  await p.route("**/assets/jocuri/diferente.json*", (route) => route.fulfill({ json: content }));
+  await openFresh(p, `diferente-${level + 1}`);
+  await p.waitForFunction(() => [...document.querySelectorAll(".dif-tablou img")].every((i) => i.complete && i.naturalWidth));
+  return p;
+}
+
+test("diferențe: pe cel mai mic telefon, fiecare se vede, are loc de 44 px, iar în rest pozele sunt la fel", { timeout: 300000 }, async () => {
+  const levels = FILES.diferente.jocuri[0].niveluri;
+  const wrong = [];
+  await inTurn(levels.flatMap((level, n) => roundsOf(level).map((r) => [n, r])), async ([n, r]) => {
+    for (const size of [SCREENS["telefon mic"], [568, 320]]) {
+      const where = `${r.tablou}, nivelul ${n + 1}, ${size}`;
+      const p = await openDifferences(size, n, r);
+      const width = await p.$eval(".dif-poza", (b) => b.clientWidth);
+      const spots = Object.entries(differenceSpots(r, FILES.diferente.tablouri[r.tablou])).map(([id, [x, y, w, h]]) => {
+        const least = 44 * 600 / width; // în unități: cât e un deget
+        return { id, x, y, w: Math.max(w, least) / 2, h: Math.max(h, least) / 2, shadow: Math.max(h / 2, least / 2) + 12 };
+      });
+      spots.forEach((a, i) => spots.slice(i + 1).forEach((b) => {
+        if (Math.abs(a.x - b.x) < a.w + b.w - 1 && Math.abs(a.y - b.y) < a.h + b.h - 1) wrong.push(`${where}: ${a.id} și ${b.id} se ating`);
+      }));
+      const shots = [];
+      for (const i of [0, 1]) shots.push((await p.locator(".dif-tablou").nth(i).screenshot()).toString("base64"));
+      const { seen, stray } = await p.evaluate(async ({ shots, spots }) => {
+        const [a, b] = await Promise.all(shots.map(async (data) => {
+          const image = new Image();
+          image.src = `data:image/png;base64,${data}`;
+          await image.decode();
+          const canvas = document.createElement("canvas");
+          canvas.width = 300;
+          canvas.height = 200; // cât poza de pe un telefon mic
+          const pen = canvas.getContext("2d");
+          pen.drawImage(image, 0, 0, 300, 200);
+          return pen.getImageData(0, 0, 300, 200).data;
+        }));
+        const seen = Object.fromEntries(spots.map((s) => [s.id, 0]));
+        let stray = 0;
+        for (let y = 5; y < 195; y++) for (let x = 5; x < 295; x++) { // marginea rotunjită nu contează
+          const at = 4 * (y * 300 + x);
+          if (Math.max(...[0, 1, 2].map((k) => Math.abs(a[at + k] - b[at + k]))) < 48) continue;
+          const spot = spots.find((s) => Math.abs(2 * x - s.x) <= s.w + 6 && Math.abs(2 * y - s.y) <= s.shadow);
+          if (spot) seen[spot.id]++;
+          else stray++;
+        }
+        return { seen, stray };
+      }, { shots, spots });
+      if (stray > 5) wrong.push(`${where}: ${stray} pixeli diferiți în afara diferențelor`);
+      for (const [id, pixels] of Object.entries(seen)) if (pixels < 90) wrong.push(`${where}: „${id}” abia se vede (${pixels} pixeli)`);
+      await p.context().close();
+    }
+  });
+  assert.deepEqual(wrong, []);
+});
+
+test("diferențe: atinsul greșit nu costă nimic, ajutorul vine blând, iar locul găsit se marchează în amândouă pozele", async () => {
+  const [level, r] = [1, roundsOf(FILES.diferente.jocuri[0].niveluri[1])[0]];
+  const p = await openDifferences(SCREENS.telefon, level, r);
+  const tap = (i, [x, y]) => p.locator(".dif-poza").nth(i).boundingBox().then((b) => p.mouse.click(b.x + x * b.width / 600, b.y + y * b.height / 400));
+  const spots = Object.values(differenceSpots(r, FILES.diferente.tablouri[r.tablou]));
+  await tap(0, [320, 30]);
+  assert.equal(await p.locator(".dif-indiciu").count(), 0);
+  await tap(1, [320, 30]);
+  assert.equal(await p.locator(".dif-indiciu").count(), 2, "după două căutări, locul strălucește în amândouă pozele");
+  assert.equal(await p.evaluate(() => JSON.parse(sessionStorage.getItem("iamlio-in-joc")).mistakes), 0);
+  await tap(0, spots[0]);
+  await tap(1, spots[0]); // găsită deja: nu se numără din nou
+  await tap(1, spots[1]);
+  assert.equal(await p.locator(".dif-gasit").count(), 4);
+  assert.equal(await p.locator(".dif-cate .is-on").count(), 2);
+  assert.equal(await p.locator(".dif-indiciu").count(), 0);
+  await p.click("#game-lio");
+  assert.equal(await p.locator(".dif-indiciu").count(), 2, "copilul îl întreabă pe Lio");
+  await p.context().close();
+});
+
+test("diferențe: din tastatură, cu lupa mutată din săgeți; pozele nu trădează unde sunt", async () => {
+  const [level, r] = [0, roundsOf(FILES.diferente.jocuri[0].niveluri[0])[0]];
+  const p = await openDifferences(SCREENS.calculator, level, r);
+  assert.equal(await p.locator("#area button").count(), 2);
+  await p.locator(".dif-poza").first().focus();
+  let at = [300, 200];
+  for (const [x, y] of Object.values(differenceSpots(r, FILES.diferente.tablouri[r.tablou]))) {
+    for (const [axis, goal, back, on] of [[0, x, "ArrowLeft", "ArrowRight"], [1, y, "ArrowUp", "ArrowDown"]]) {
+      while (Math.abs(goal - at[axis]) > 25) {
+        await p.keyboard.press(goal < at[axis] ? back : on);
+        at[axis] = Math.max(25, Math.min([575, 375][axis], at[axis] + (goal < at[axis] ? -50 : 50)));
+      }
+    }
+    assert.match(await p.textContent(".dif-joc .lab-spune"), /^Sub lupă: /);
+    await p.keyboard.press("Enter");
+  }
+  await p.waitForFunction(() => document.querySelectorAll("#progress .is-on").length === 1);
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
 });
 
 test("jocuri: în mână se ia doar obiectul, fără cartonaș; lăsat în altă parte, se întoarce lin acasă", async () => {
@@ -1124,6 +1252,11 @@ async function playLesson(p, lesson, mistakes) {
         for (const w of [...screen.fraza.slice(0, -1).split(" "), ...(screen.finaluri ? [screen.fraza.slice(-1)] : [])]) all(".tren-vagon:not(:disabled)").find((b) => b.dataset.cuvant === w).click();
         return;
       }
+      if (screen?.mec === "cantar") return all(".cantar-taler").find((b) => b.getAttribute("aria-label") === screen.greu[1]).click();
+      if (screen?.mec === "perechi") { // indicatorul, apoi înțelesul lui
+        const card = (name) => all(".card").find((b) => b.getAttribute("aria-label") === name);
+        return screen.intelesuri.forEach(([, meaning, look]) => { card(look).click(); card(meaning).click(); });
+      }
       if (screen?.mec === "taie") {
         while (all(".taie-turta").length) all(".taie-turta")[0].click();
         for (let i = 0; i < screen.parti; i++) all(".taie-prieten")[i % screen.prieteni.length].click();
@@ -1681,6 +1814,74 @@ test("ceas: după o atingere pe cadran, acul mare vine acolo; în engleză se au
   assert.equal(screens, 13);
   await openPractice(p, "en-ora", 1);
   assert.match(await p.textContent("#ask"), /„three o'clock”$/);
+  await p.context().close();
+});
+
+test("dinții: periuța lasă spumă pe unde trece, colțurile curate rămân cu spumă, iar cele patru fac ocolul gurii", async () => {
+  const lesson = CONTENT.lectii.find((l) => l.id === "spal-dinti");
+  assert.deepEqual(lesson.practica.map((s) => s.drum), ["coltunu", "coltdoi", "colttrei", "coltpatru"]);
+  for (const size of [[320, 568], [568, 320]]) for (const [n, screen] of lesson.practica.entries()) {
+    const p = await alone(size, screen);
+    const foam = () => p.locator(".urma-bula:not(.e-ascunsa)").count();
+    assert.equal(await foam(), n * 14, "colțurile dinainte au spumă, cel de acum nu");
+    const way = await pathOf(p, 0, 4);
+    await drag(p, way.slice(0, 30));
+    const half = await foam();
+    assert.ok(half > n * 14 + 3 && half < n * 14 + 12, `pe la jumătate: ${half}`);
+    await drag(p, way.slice(28));
+    assert.ok(await won(p), `${size} ${screen.drum}`);
+    assert.equal(await foam(), n * 14 + 14);
+    assert.equal(await p.locator(".mec-urma text").count(), 0, "nimic de citit");
+    assert.deepEqual(p.problems, []);
+    await p.context().close();
+  }
+});
+
+test("balanța: greșeala o clatină și, la a doua, arată partea bună; ce e mai greu coboară și rămâne jos, tot pe ecran", async () => {
+  for (const [size, keys] of [[[320, 568], false], [[568, 320], true]]) for (const screen of CONTENT.lectii.find((l) => l.id === "greu-usor").practica) {
+    const p = await alone(size, screen);
+    const pan = (name) => p.locator(`.cantar-taler[aria-label="${name}"]`);
+    const heavy = pan(screen.greu[1]), light = pan(screen.usor[1]);
+    const low = async (what) => { const b = await what.boundingBox(); return b.y + b.height; };
+    assert.ok(Math.abs(await low(heavy) - await low(light)) < 1, "la început stă dreaptă");
+    await light.click();
+    assert.equal(await p.locator(".cantar .is-hint").count(), 0);
+    await light.click();
+    assert.equal(await p.locator(".cantar .is-hint").getAttribute("aria-label"), screen.greu[1]);
+    assert.equal(await won(p), false);
+    if (keys) { await heavy.focus(); await p.keyboard.press("Enter"); } else await heavy.click();
+    await p.waitForTimeout(1200);
+    assert.ok(await won(p));
+    assert.ok(await low(heavy) > await low(light) + 20, "ce e greu a coborât");
+    assert.deepEqual(await layoutProblems(p), []);
+    assert.match(await p.textContent(".cantar-joc .lab-spune"), new RegExp(screen.greu[1]));
+    assert.deepEqual(p.problems, []);
+    await p.context().close();
+  }
+});
+
+test("indicatoarele: perechea greșită nu costă nimic, la a doua cea bună strălucește; merge și din tastatură, iar numele nu dă răspunsul", async () => {
+  const screen = CONTENT.lectii.find((l) => l.id === "semne-rutiere").practica[0];
+  const p = await alone(SCREENS["telefon mic"], screen);
+  const card = (name) => p.locator(`.card[aria-label="${name}"]`);
+  const [first, second] = screen.intelesuri;
+  assert.equal(await p.locator(".card .card-face .ico").count(), 3, "trei indicatoare desenate");
+  assert.equal((await card(first[2]).textContent()).trim(), "", "sub indicator nu scrie ce înseamnă");
+  for (let i = 0; i < 2; i++) {
+    await card(first[2]).click();
+    await card(second[1]).click();
+    await p.waitForFunction(() => !document.querySelector(".card.is-open"));
+  }
+  assert.equal(await won(p), false);
+  await card(first[2]).click();
+  assert.equal(await p.locator(".card.is-hint").getAttribute("aria-label"), first[1]);
+  await card(first[1]).click();
+  for (const [, meaning, look] of screen.intelesuri.slice(1)) for (const name of [look, meaning]) {
+    await card(name).focus();
+    await p.keyboard.press("Enter");
+  }
+  assert.ok(await won(p));
+  assert.deepEqual(p.problems, []);
   await p.context().close();
 });
 
@@ -2348,8 +2549,9 @@ test("engleză: variantele care sunt doar imagini au nume pentru cititoarele de 
 test("mecanici: ecranul de acum rămâne după reîncărcare, iar accesibilitatea e bună (axe)", async () => {
   const p = await page(SCREENS.telefon);
   for (const [id, n] of [["litere-1", 2], ["ceas-fix", 1], ["ceas-fix", 3], ["en-ora", 1],
-    ["tare-incet", 2], ["astept-randul", 1], ["furios-respir", 1], ["respir-leu", 1], ["zece-degete", 1], ["bani-1", 3], ["bani-rest", 4], ["impart", 2], ["en-sunete", 2], ["en-zile", 1], ["citesc-doua", 3]]) {
-    await openPractice(p, id, n);
+    ["tare-incet", 2], ["astept-randul", 1], ["furios-respir", 1], ["respir-leu", 1], ["zece-degete", 1], ["bani-1", 3], ["bani-rest", 4], ["impart", 2], ["en-sunete", 2], ["en-zile", 1], ["citesc-doua", 3],
+    ["spal-dinti", 2], ["semne-rutiere", 1], ["greu-usor", 1], ["doi-cate-doi", 1], ["tabla-2", 2], ["semne", 1]]) {
+    await openScreen(p, id, n);
     const before = [await barOf(p), await p.textContent("#ask")];
     await p.reload();
     await p.waitForSelector("#area:not(.is-new) button");
