@@ -1159,8 +1159,10 @@ window.Mecanici = (function () {
 
   // o.ritm: T = tare, t = încet, - = pauză, . = bate prietenul (o.prieten), iar copilul își așteaptă rândul.
   // o.numar: Lio numără bătăile (la ritmul cu puncte, pe cele așteptate). o.pic: ce se atinge în loc de tobă.
+  // o.tacere: pauza se ține cu adevărat; o bătaie venită prea devreme doar o luminează și o ia de la capăt.
   // Nicio atingere nu e greșită: nu se măsoară cât de repede vine, iar toba nepotrivită doar o luminează pe cealaltă.
   var BEAT = 620;  // o bătaie din demonstrație
+  var HUSH = 450;  // cât se ține o pauză, cu o.tacere
   var WAIT = 1050; // o bătaie așteptată: cât să se audă și numărul
 
   add("ritm", function (o, tools, done) {
@@ -1173,6 +1175,7 @@ window.Mecanici = (function () {
     var started = !waits;
     var over = false;
     var shown = false;
+    var hush = 0;         // tăcerea de acum; crește când copilul bate în timpul ei
     var show = 0;         // demonstrația de acum; crește când e întreruptă
 
     var game = el("div", "ritm-joc" + (waits ? " cu-prieten" : ""));
@@ -1252,6 +1255,7 @@ window.Mecanici = (function () {
 
     // Pauzele trec singure; punctele le bate prietenul, pe rând.
     function turn() {
+      if (o.tacere && beats[at] === "-") { rest(); return; }
       while (beats[at] === "-") marks[at++].classList.add("is-done");
       var theirs = beats[at] === ".";
       game.classList.toggle("e-asteapta", theirs);
@@ -1260,6 +1264,18 @@ window.Mecanici = (function () {
         J.notes("tobaincet");
         J.replay(friend, "e-bate");
         hit();
+        turn();
+      });
+    }
+
+    function rest() {
+      var mine = ++hush;
+      game.classList.add("e-asteapta");
+      J.replay(marks[at], "e-puls");
+      J.later(HUSH, function () {
+        if (mine !== hush) return;
+        marks[at++].classList.add("is-done");
+        game.classList.remove("e-asteapta");
         turn();
       });
     }
@@ -1281,6 +1297,7 @@ window.Mecanici = (function () {
         J.replay(marks[at], "e-puls");
         return;
       }
+      if (beats[at] === "-") { rest(); return; }
       sound(k);
       J.replay(drums[k], "e-bate");
       if (k !== beats[at]) {

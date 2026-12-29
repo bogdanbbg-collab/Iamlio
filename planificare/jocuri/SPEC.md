@@ -31,7 +31,7 @@ Id-ul, titlul și nivelurile sunt în `../CURRICULUM.md` §4; id-ul e definitiv 
 | `mec` | Câmpuri |
 |---|---|
 | `hraneste` | `vrea`: unul sau două lucruri, `cate`: câte se văd; la două, `apoi` = ce spune Lio între ele |
-| `alege` | `buna`, `cate`, `rele` (fără ea, celelalte lucruri), `pic` = imaginea de sus. Variantele: lucruri sau texte scurte (cele de peste 3 semne se așază unul sub altul) |
+| `alege` | `buna`, `cate`, `rele` (fără ea, celelalte lucruri), `pic` = imaginea de sus. Variantele: lucruri sau texte scurte (cele de peste 3 semne se așază unul sub altul). `scrie`: textul de pe ecran, când replica ar da răspunsul |
 | `loc` | `piese`: 2–4 lucruri, `casa`: `umbra` sau `cos` (coșul de culoarea piesei) |
 | `numara` | `ce`, `cate`, `printre`: [alt lucru, câte], `zeci`: câte cutii pline, `min`, `max` |
 | `perechi` | `din`, `cate` perechi (2–6), `litere: true` = imaginea cu prima ei literă |

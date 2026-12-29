@@ -82,17 +82,17 @@
        "cate": 2,
        "din": [
         {"mec": "cuvant", "say": "Hai să scriem cuvântul porumb! Ai și litere în plus.", "cuvant": "PORUMB", "pic": "🌽", "inPlus": ["N", "A"]},
-        {"mec": "cuvant", "say": "Hai să scriem cuvântul umbrelă! Ai și litere în plus.", "cuvant": "UMBRELĂ", "pic": "☂️", "inPlus": ["N"]},
-        {"mec": "cuvant", "say": "Hai să scriem cuvântul trompetă! Ai și litere în plus.", "cuvant": "TROMPETĂ", "pic": "🎺", "inPlus": ["N"]}
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul umbrelă! Ai și o literă în plus.", "cuvant": "UMBRELĂ", "pic": "☂️", "inPlus": ["N"]},
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul trompetă! Ai și o literă în plus.", "cuvant": "TROMPETĂ", "pic": "🎺", "inPlus": ["N"]}
        ]
       },
       {
        "cate": 1,
        "din": [
         {"mec": "cuvant", "say": "Hai să scriem cuvântul rachetă! Ai și litere în plus.", "cuvant": "RACHETĂ", "pic": "🚀", "inPlus": ["G", "I"]},
-        {"mec": "cuvant", "say": "Hai să scriem cuvântul chitară! Ai și litere în plus.", "cuvant": "CHITARĂ", "pic": "🎸", "inPlus": ["G"]},
-        {"mec": "cuvant", "say": "Hai să scriem cuvântul ciupercă! Ai și litere în plus.", "cuvant": "CIUPERCĂ", "pic": "🍄", "inPlus": ["H"]},
-        {"mec": "cuvant", "say": "Hai să scriem cuvântul bomboană! Ai și litere în plus.", "cuvant": "BOMBOANĂ", "pic": "🍬", "inPlus": ["R"]}
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul chitară! Ai și o literă în plus.", "cuvant": "CHITARĂ", "pic": "🎸", "inPlus": ["G"]},
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul ciupercă! Ai și o literă în plus.", "cuvant": "CIUPERCĂ", "pic": "🍄", "inPlus": ["H"]},
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul bomboană! Ai și o literă în plus.", "cuvant": "BOMBOANĂ", "pic": "🍬", "inPlus": ["R"]}
        ]
       }
      ]

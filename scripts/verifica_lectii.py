@@ -193,6 +193,8 @@ def check_rhythm(s):
         yield f"ritmul „{beats}”: cel mult 10 bătăi T (tare), t (încet), . (așteaptă), cu câte o pauză -; ultima e a copilului"
     if ("." in beats) != (s.get("prieten") in {f"@{x}" for x in FRIENDS}):
         yield "`prieten` (@lio, @mia, @pufi, @hopi) merge împreună cu bătăile „.”"
+    if s.get("tacere") and ("-" not in beats or "." in beats):
+        yield "`tacere` merge doar la un ritm cu pauze, fără prieten"
     if s.get("numar") and "-" in beats:
         yield "când se numără, ritmul nu are pauze"
 

@@ -16,11 +16,11 @@
        "cate": 1,
        "din": [
         {"mec": "numara", "say": "numara", "ce": "buburuza", "cate": 2},
-        {"mec": "numara", "say": "numara", "ce": "peste", "cate": 3},
+        {"mec": "numara", "say": "numara-i", "ce": "peste", "cate": 3},
         {"mec": "numara", "say": "numara", "ce": "stea", "cate": 2},
         {"mec": "numara", "say": "numara", "ce": "floare", "cate": 3},
-        {"mec": "numara", "say": "numara", "ce": "fluture", "cate": 2},
-        {"mec": "numara", "say": "numara", "ce": "pui", "cate": 3},
+        {"mec": "numara", "say": "numara-i", "ce": "fluture", "cate": 2},
+        {"mec": "numara", "say": "numara-i", "ce": "pui", "cate": 3},
         {"mec": "numara", "say": "numara", "ce": "capsuna", "cate": 2}
        ]
       },
@@ -28,11 +28,11 @@
        "cate": 1,
        "din": [
         {"mec": "numara", "say": "numara", "ce": "buburuza", "cate": 3},
-        {"mec": "numara", "say": "numara", "ce": "peste", "cate": 4},
+        {"mec": "numara", "say": "numara-i", "ce": "peste", "cate": 4},
         {"mec": "numara", "say": "numara", "ce": "stea", "cate": 3},
         {"mec": "numara", "say": "numara", "ce": "floare", "cate": 4},
-        {"mec": "numara", "say": "numara", "ce": "fluture", "cate": 3},
-        {"mec": "numara", "say": "numara", "ce": "pui", "cate": 4},
+        {"mec": "numara", "say": "numara-i", "ce": "fluture", "cate": 3},
+        {"mec": "numara", "say": "numara-i", "ce": "pui", "cate": 4},
         {"mec": "numara", "say": "numara", "ce": "capsuna", "cate": 3}
        ]
       },
@@ -40,11 +40,11 @@
        "cate": 1,
        "din": [
         {"mec": "numara", "say": "numara", "ce": "buburuza", "cate": 4},
-        {"mec": "numara", "say": "numara", "ce": "peste", "cate": 5},
+        {"mec": "numara", "say": "numara-i", "ce": "peste", "cate": 5},
         {"mec": "numara", "say": "numara", "ce": "stea", "cate": 4},
         {"mec": "numara", "say": "numara", "ce": "floare", "cate": 5},
-        {"mec": "numara", "say": "numara", "ce": "fluture", "cate": 4},
-        {"mec": "numara", "say": "numara", "ce": "pui", "cate": 5},
+        {"mec": "numara", "say": "numara-i", "ce": "fluture", "cate": 4},
+        {"mec": "numara", "say": "numara-i", "ce": "pui", "cate": 5},
         {"mec": "numara", "say": "numara", "ce": "capsuna", "cate": 4}
        ]
       },
@@ -52,11 +52,11 @@
        "cate": 1,
        "din": [
         {"mec": "numara", "say": "numara", "ce": "buburuza", "cate": 5},
-        {"mec": "numara", "say": "numara", "ce": "peste", "cate": 6},
+        {"mec": "numara", "say": "numara-i", "ce": "peste", "cate": 6},
         {"mec": "numara", "say": "numara", "ce": "stea", "cate": 5},
         {"mec": "numara", "say": "numara", "ce": "floare", "cate": 6},
-        {"mec": "numara", "say": "numara", "ce": "fluture", "cate": 5},
-        {"mec": "numara", "say": "numara", "ce": "pui", "cate": 6},
+        {"mec": "numara", "say": "numara-i", "ce": "fluture", "cate": 5},
+        {"mec": "numara", "say": "numara-i", "ce": "pui", "cate": 6},
         {"mec": "numara", "say": "numara", "ce": "capsuna", "cate": 5}
        ]
       },
@@ -64,11 +64,8 @@
        "cate": 1,
        "din": [
         {"mec": "numara", "say": "numara", "ce": "buburuza", "cate": 6},
-        {"mec": "numara", "say": "numara", "ce": "peste", "cate": 2},
         {"mec": "numara", "say": "numara", "ce": "stea", "cate": 6},
-        {"mec": "numara", "say": "numara", "ce": "floare", "cate": 2},
-        {"mec": "numara", "say": "numara", "ce": "fluture", "cate": 6},
-        {"mec": "numara", "say": "numara", "ce": "pui", "cate": 2},
+        {"mec": "numara", "say": "numara-i", "ce": "fluture", "cate": 6},
         {"mec": "numara", "say": "numara", "ce": "capsuna", "cate": 6}
        ]
       }
@@ -158,7 +155,7 @@
        "cate": 1,
        "din": [
         {"mec": "numara", "say": "numara-doua-cutii", "ce": "stea", "cate": 20, "zeci": 2, "min": 10, "max": 20},
-        {"mec": "numara", "say": "numara-doua-cutii", "ce": "peste", "cate": 20, "zeci": 2, "min": 10, "max": 20},
+        {"mec": "numara", "say": "numara-doua-cutii", "ce": "floare", "cate": 20, "zeci": 2, "min": 10, "max": 20},
         {"mec": "numara", "say": "numara-doua-cutii", "ce": "buburuza", "cate": 20, "zeci": 2, "min": 10, "max": 20}
        ]
       }
@@ -178,6 +175,7 @@
  },
  "seamana": [["buburuza", "capsuna"], ["stea", "floare", "pui"]],
  "replici": {
+  "numara-i": "Câți sunt? Atinge-i și numără, apoi alege numărul.",
   "numai-buburuza": "Numără doar buburuzele! Câte sunt?",
   "numai-peste": "Numără doar peștii! Câți sunt?",
   "numai-stea": "Numără doar stelele! Câte sunt?",

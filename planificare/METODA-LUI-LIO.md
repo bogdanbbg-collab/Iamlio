@@ -58,7 +58,7 @@ La fiecare: **gestul**, **versurile**, **pe ecran**, **atenție** (ce trebuie s�
   > primul sunet îl prind eu!
 - **Pe ecran:** urechea lui Lio crește când copilul o atinge și se aude primul sunet, apoi cuvântul. Copilul alege ce mai începe la fel.
 - **Atenție:** **sunetul** se aude, **litera** se scrie. Spunem „mmm”, nu „me”. Începem cu sunete care se pot lungi (m, s, l, n, r, f, ș, vocalele); p, t, c, b, d vin mai târziu. La început evităm „ceas”, „ghem” și „iepure”, unde sunetul și litera nu se potrivesc simplu.
-- **Se întoarce în:** „Prima literă”, „Memorie cu sunete”, povestea „Lio și trenulețul cuvintelor”.
+- **Se întoarce în:** „Literele lui Lio”, „Memorie cu sunete”, povestea „Lio și trenulețul cuvintelor”.
 
 ### 3. Cânt vocala (5–6 ani)
 

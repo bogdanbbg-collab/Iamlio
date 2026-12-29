@@ -73,8 +73,8 @@
       {
        "cate": 1,
        "din": [
-        {"mec": "loc", "say": "forme-marimi", "piese": ["triunghi-mare", "triunghi-mijlociu", "triunghi-mic"], "casa": "umbra"},
-        {"mec": "loc", "say": "forme-marimi", "piese": ["stea-mare", "stea-mijlociu", "stea-mic"], "casa": "umbra"}
+        {"mec": "loc", "say": "forme-trei-marimi", "piese": ["triunghi-mare", "triunghi-mijlociu", "triunghi-mic"], "casa": "umbra"},
+        {"mec": "loc", "say": "forme-trei-marimi", "piese": ["stea-mare", "stea-mijlociu", "stea-mic"], "casa": "umbra"}
        ]
       },
       {
@@ -172,6 +172,7 @@
  },
  "replici": {
   "forme-marimi": "Pune fiecare formă la locul ei. Unele sunt mari, altele sunt mici!",
+  "forme-trei-marimi": "Pune fiecare formă la locul ei: una mare, una mijlocie și una mică!",
   "forme-cerc-mare": "Cerc mare!",
   "forme-cerc-mic": "Cerc mic!",
   "forme-stea-mare": "Stea mare!",

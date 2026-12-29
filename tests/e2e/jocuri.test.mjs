@@ -153,7 +153,10 @@ async function playRound(p, id) {
       for (const c of new Function(`return ${solver}`)()(r)) document.querySelector(`#area [data-comanda="${c}"]`).click();
       document.querySelector("#area .lab-porneste")?.click();
     } else if (r.mec === "ritm") {
-      for (const beat of r.ritm.replace(/-/g, "")) all(".ritm-toba")[beat === "t" && all(".ritm-toba").length > 1 ? 1 : 0].click();
+      for (const beat of r.ritm.replace(/-/g, "")) { // pauza se ține
+        while (all(".e-asteapta").length) await wait(30);
+        all(".ritm-toba")[beat === "t" && all(".ritm-toba").length > 1 ? 1 : 0].click();
+      }
     } else if (r.mec === "degete") {
       const up = () => all('.deget-buton[aria-pressed="true"]').length;
       while (up() < r.tinta) all('.deget-buton[aria-pressed="false"]')[0].click();
@@ -582,7 +585,10 @@ test("jocuri: și numai din tastatură: mâncarea, formele, perechile, cuvântul
   await press(p.locator(".choice", { hasText: String(cate) }));
   await won();
   await openFresh(p, "toba-3");
-  for (const _ of (await roundNow(p, "toba-3")).ritm.replace(/-/g, "")) await press(p.locator(".ritm-toba").first());
+  for (const beat of (await roundNow(p, "toba-3")).ritm.replace(/-/g, "")) {
+    await p.waitForFunction(() => !document.querySelector("#area .e-asteapta"));
+    await press(p.locator(".ritm-toba").nth(beat === "t" ? 1 : 0));
+  }
   await won();
   assert.deepEqual(p.problems, []);
   await p.context().close();
@@ -1698,6 +1704,32 @@ test("ritm: pauza trece singură, numerele se aud, iar la rând copilul nu poate
   await p.click(".ritm-toba");
   await stepAfter(p, before);
   assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("toba cu pauză: atingerile grăbite nu câștigă, pauza doar se luminează; după tăcere, jocul merge mai departe", async () => {
+  const p = await page(SCREENS["telefon mic"]);
+  await openFresh(p, "toba-3");
+  const { ritm } = await roundNow(p, "toba-3"); // „T-T”
+  assert.equal(ritm, "T-T");
+  await p.evaluate(() => { for (let i = 0; i < 12; i++) document.querySelector("#area .ritm-toba").click(); });
+  assert.equal(await count(p, ".ritm-semn.is-done"), 1, "în pauză nu se numără nicio bătaie");
+  await p.waitForSelector(".e-pauza.is-done");
+  assert.equal(await count(p, ".ritm-semn.is-done"), 2);
+  assert.equal(await count(p, ".is-hint"), 0, "nu e o greșeală");
+  await p.click(".ritm-toba");
+  await p.waitForFunction(() => document.querySelectorAll("#progress .is-on").length === 1);
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("literele lui Lio: cuvântul se aude, dar nu se poate copia de pe ecran", async () => {
+  for (const game of ["litere", "litere-2", "litere-3"]) {
+    for (const r of contentOf(game).runde.flatMap((x) => x.din || [x])) assert.match(r.scrie, /^Cu ce literă (începe|se termină)\?$/);
+  }
+  const p = await page(SCREENS.telefon);
+  await openFresh(p, "litere");
+  assert.equal(await p.textContent("#ask"), "Cu ce literă începe?");
   await p.context().close();
 });
 

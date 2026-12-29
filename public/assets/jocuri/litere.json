@@ -3,7 +3,7 @@
   {
    "id": "litere",
    "age": "5-6",
-   "title": "Prima literă",
+   "title": "Literele lui Lio",
    "icon": "🔤",
    "scene": "padure",
    "color": "#FFE7A8",
@@ -15,18 +15,18 @@
       {
        "cate": 5,
        "din": [
-        {"mec": "alege", "say": "litera-avion", "pic": "✈️", "buna": "A", "rele": ["S", "T", "B", "L"], "cate": 3, "gata": "incepe-avion"},
-        {"mec": "alege", "say": "litera-balon", "pic": "🎈", "buna": "B", "rele": ["A", "S", "T", "U"], "cate": 3, "gata": "incepe-balon"},
-        {"mec": "alege", "say": "litera-casa", "pic": "🏠", "buna": "C", "rele": ["A", "T", "M", "L"], "cate": 3, "gata": "incepe-casa"},
-        {"mec": "alege", "say": "litera-dovleac", "pic": "🎃", "buna": "D", "rele": ["S", "A", "M", "F"], "cate": 3, "gata": "incepe-dovleac"},
-        {"mec": "alege", "say": "litera-elefant", "pic": "🐘", "buna": "E", "rele": ["S", "M", "T", "U"], "cate": 3, "gata": "incepe-elefant"},
-        {"mec": "alege", "say": "litera-floare", "pic": "🌸", "buna": "F", "rele": ["A", "S", "M", "U"], "cate": 3, "gata": "incepe-floare"},
-        {"mec": "alege", "say": "litera-luna", "pic": "🌙", "buna": "L", "rele": ["A", "S", "M", "B"], "cate": 3, "gata": "incepe-luna"},
-        {"mec": "alege", "say": "litera-mar", "pic": "🍎", "buna": "M", "rele": ["A", "S", "T", "L"], "cate": 3, "gata": "incepe-mar"},
-        {"mec": "alege", "say": "litera-pisica", "pic": "🐱", "buna": "P", "rele": ["A", "S", "L", "M"], "cate": 3, "gata": "incepe-pisica"},
-        {"mec": "alege", "say": "litera-soare", "pic": "☀️", "buna": "S", "rele": ["A", "T", "L", "M"], "cate": 3, "gata": "incepe-soare"},
-        {"mec": "alege", "say": "litera-tren", "pic": "🚂", "buna": "T", "rele": ["A", "S", "M", "B"], "cate": 3, "gata": "incepe-tren"},
-        {"mec": "alege", "say": "litera-urs", "pic": "🐻", "buna": "U", "rele": ["A", "S", "T", "M"], "cate": 3, "gata": "incepe-urs"}
+        {"mec": "alege", "say": "litera-avion", "scrie": "Cu ce literă începe?", "pic": "✈️", "buna": "A", "rele": ["S", "T", "B", "L"], "cate": 3, "gata": "incepe-avion"},
+        {"mec": "alege", "say": "litera-balon", "scrie": "Cu ce literă începe?", "pic": "🎈", "buna": "B", "rele": ["A", "S", "T", "U"], "cate": 3, "gata": "incepe-balon"},
+        {"mec": "alege", "say": "litera-casa", "scrie": "Cu ce literă începe?", "pic": "🏠", "buna": "C", "rele": ["A", "T", "M", "L"], "cate": 3, "gata": "incepe-casa"},
+        {"mec": "alege", "say": "litera-dovleac", "scrie": "Cu ce literă începe?", "pic": "🎃", "buna": "D", "rele": ["S", "A", "M", "F"], "cate": 3, "gata": "incepe-dovleac"},
+        {"mec": "alege", "say": "litera-elefant", "scrie": "Cu ce literă începe?", "pic": "🐘", "buna": "E", "rele": ["S", "M", "T", "U"], "cate": 3, "gata": "incepe-elefant"},
+        {"mec": "alege", "say": "litera-floare", "scrie": "Cu ce literă începe?", "pic": "🌸", "buna": "F", "rele": ["A", "S", "M", "U"], "cate": 3, "gata": "incepe-floare"},
+        {"mec": "alege", "say": "litera-luna", "scrie": "Cu ce literă începe?", "pic": "🌙", "buna": "L", "rele": ["A", "S", "M", "B"], "cate": 3, "gata": "incepe-luna"},
+        {"mec": "alege", "say": "litera-mar", "scrie": "Cu ce literă începe?", "pic": "🍎", "buna": "M", "rele": ["A", "S", "T", "L"], "cate": 3, "gata": "incepe-mar"},
+        {"mec": "alege", "say": "litera-pisica", "scrie": "Cu ce literă începe?", "pic": "🐱", "buna": "P", "rele": ["A", "S", "L", "M"], "cate": 3, "gata": "incepe-pisica"},
+        {"mec": "alege", "say": "litera-soare", "scrie": "Cu ce literă începe?", "pic": "☀️", "buna": "S", "rele": ["A", "T", "L", "M"], "cate": 3, "gata": "incepe-soare"},
+        {"mec": "alege", "say": "litera-tren", "scrie": "Cu ce literă începe?", "pic": "🚂", "buna": "T", "rele": ["A", "S", "M", "B"], "cate": 3, "gata": "incepe-tren"},
+        {"mec": "alege", "say": "litera-urs", "scrie": "Cu ce literă începe?", "pic": "🐻", "buna": "U", "rele": ["A", "S", "T", "M"], "cate": 3, "gata": "incepe-urs"}
        ]
       }
      ]
@@ -40,6 +40,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă începe cuvântul rață?",
+         "scrie": "Cu ce literă începe?",
          "pic": "🦆",
          "buna": "R",
          "rele": ["P", "L", "B", "T"],
@@ -49,6 +50,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă începe cuvântul zebră?",
+         "scrie": "Cu ce literă începe?",
          "pic": "🦓",
          "buna": "Z",
          "rele": ["S", "N", "B", "E"],
@@ -58,6 +60,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă începe cuvântul vulpe?",
+         "scrie": "Cu ce literă începe?",
          "pic": "🦊",
          "buna": "V",
          "rele": ["F", "U", "A", "L"],
@@ -67,6 +70,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă începe cuvântul iepure?",
+         "scrie": "Cu ce literă începe?",
          "pic": "🐰",
          "buna": "I",
          "rele": ["E", "L", "P", "U"],
@@ -76,6 +80,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă începe cuvântul nas?",
+         "scrie": "Cu ce literă începe?",
          "pic": "👃",
          "buna": "N",
          "rele": ["M", "S", "A", "Z"],
@@ -85,6 +90,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă începe cuvântul oaie?",
+         "scrie": "Cu ce literă începe?",
          "pic": "🐑",
          "buna": "O",
          "rele": ["A", "C", "U", "I"],
@@ -94,6 +100,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă începe cuvântul tigru?",
+         "scrie": "Cu ce literă începe?",
          "pic": "🐯",
          "buna": "T",
          "rele": ["D", "G", "I", "R"],
@@ -103,6 +110,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă începe cuvântul pește?",
+         "scrie": "Cu ce literă începe?",
          "pic": "🐟",
          "buna": "P",
          "rele": ["B", "E", "T", "R"],
@@ -112,6 +120,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă începe cuvântul delfin?",
+         "scrie": "Cu ce literă începe?",
          "pic": "🐬",
          "buna": "D",
          "rele": ["T", "B", "L", "O"],
@@ -121,6 +130,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă începe cuvântul găină?",
+         "scrie": "Cu ce literă începe?",
          "pic": "🐔",
          "buna": "G",
          "rele": ["C", "A", "N", "I"],
@@ -130,6 +140,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă începe cuvântul broască?",
+         "scrie": "Cu ce literă începe?",
          "pic": "🐸",
          "buna": "B",
          "rele": ["P", "D", "R", "C"],
@@ -139,6 +150,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă începe cuvântul morcov?",
+         "scrie": "Cu ce literă începe?",
          "pic": "🥕",
          "buna": "M",
          "rele": ["N", "C", "O", "R"],
@@ -158,6 +170,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă se termină cuvântul tren?",
+         "scrie": "Cu ce literă se termină?",
          "pic": "🚂",
          "buna": "N",
          "rele": ["T", "M", "R", "E"],
@@ -167,6 +180,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă se termină cuvântul urs?",
+         "scrie": "Cu ce literă se termină?",
          "pic": "🐻",
          "buna": "S",
          "rele": ["U", "R", "Z", "C"],
@@ -176,6 +190,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă se termină cuvântul măr?",
+         "scrie": "Cu ce literă se termină?",
          "pic": "🍎",
          "buna": "R",
          "rele": ["M", "L", "P", "A"],
@@ -185,6 +200,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă se termină cuvântul cal?",
+         "scrie": "Cu ce literă se termină?",
          "pic": "🐴",
          "buna": "L",
          "rele": ["C", "A", "R", "M"],
@@ -194,6 +210,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă se termină cuvântul cactus?",
+         "scrie": "Cu ce literă se termină?",
          "pic": "🌵",
          "buna": "S",
          "rele": ["C", "T", "U", "Z"],
@@ -203,6 +220,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă se termină cuvântul avion?",
+         "scrie": "Cu ce literă se termină?",
          "pic": "✈️",
          "buna": "N",
          "rele": ["A", "M", "V", "O"],
@@ -212,6 +230,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă se termină cuvântul elefant?",
+         "scrie": "Cu ce literă se termină?",
          "pic": "🐘",
          "buna": "T",
          "rele": ["E", "N", "D", "F"],
@@ -221,6 +240,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă se termină cuvântul dovleac?",
+         "scrie": "Cu ce literă se termină?",
          "pic": "🎃",
          "buna": "C",
          "rele": ["D", "A", "G", "L"],
@@ -230,6 +250,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă se termină cuvântul soare?",
+         "scrie": "Cu ce literă se termină?",
          "pic": "☀️",
          "buna": "E",
          "rele": ["S", "A", "I", "R"],
@@ -239,6 +260,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă se termină cuvântul lup?",
+         "scrie": "Cu ce literă se termină?",
          "pic": "🐺",
          "buna": "P",
          "rele": ["L", "B", "U", "R"],
@@ -248,6 +270,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă se termină cuvântul castor?",
+         "scrie": "Cu ce literă se termină?",
          "pic": "🦫",
          "buna": "R",
          "rele": ["C", "S", "T", "O"],
@@ -257,6 +280,7 @@
         {
          "mec": "alege",
          "say": "Cu ce literă se termină cuvântul balon?",
+         "scrie": "Cu ce literă se termină?",
          "pic": "🎈",
          "buna": "N",
          "rele": ["B", "M", "L", "O"],

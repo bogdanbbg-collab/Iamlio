@@ -743,7 +743,7 @@ Au câte trei niveluri: cele 9 jocuri dintâi (✅), `toba`, cele trei cu silabe
 
 | Id | Joc | Nivelul 1 | Nivelul 2 | Nivelul 3 | Mecanica | Stare | Efort | Lot | Tehnica |
 |---|---|---|---|---|---|---|---|---|---|
-| `litere` ✅ | Prima literă | 3 litere foarte diferite | 4 litere | litera de la sfârșit | ALEGE | gata | mic | 3 | Urechea de leu |
+| `litere` ✅ | Literele lui Lio | 3 litere foarte diferite | 4 litere | litera de la sfârșit | ALEGE | gata | mic | 3 | Urechea de leu |
 | `numara` ✅ | Numără cu Lio | până la 6 | până la 10, amestecate | până la 20, grupate câte zece | NUMĂRĂ | gata | mic | 3 | O labă, un număr |
 | `perechi` ✅ | Găsește perechile | 2–3 perechi | 4–6 perechi | imagine cu prima literă | PERECHI | gata | mic | 3 |  |
 | `silabe-tren` | Trenul silabelor | lipește 2 silabe | 3 silabe, vagoane amestecate | un vagon în plus | BATE, TREN | de făcut (pilot) | mediu | 1 | Bat din labe |

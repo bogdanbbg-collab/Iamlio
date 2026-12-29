@@ -272,7 +272,7 @@ body.is-playing { overflow: hidden; }
   box-shadow: 0 5px 0 var(--teal-dark);
 }
 .cards-2 .card, .cards-3 .card { width: min(28vw, 20vh, 170px); }
-.cards-5 .card { width: min((100vw - 64px) / 5, 17vh, 150px); font-size: clamp(2rem, min(10vw, 10vh), 5.4rem); }
+.cards-5 .card { width: min((92vw - 32px) / 5, 17vh, 150px); font-size: clamp(2rem, min(10vw, 10vh), 5.4rem); }
 .card-face { visibility: hidden; font-weight: 800; }
 .card.is-open { background: #fff; box-shadow: 0 5px 0 rgba(43, 45, 66, .14); animation: flip .25s ease; }
 .card.is-open .card-face { visibility: visible; }

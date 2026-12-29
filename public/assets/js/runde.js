@@ -114,6 +114,7 @@
 
   add("alege", function (o, tools, done) {
     if (o.pic) pictureOf(tools, o.pic);
+    if (o.scrie) J.show(tools.id, o.scrie); // cuvântul se aude, dar nu se poate copia de pe ecran
     var chosen = company(tools, [o.buna], o.rele, o.cate);
     if (chosen.every(function (id) { return isText(id, tools) && id.length > 3; })) { // cuvinte și adunări: unul sub altul
       tools.options(chosen, o.buna, function () { done(); });
@@ -361,7 +362,7 @@
     var letters = o.cuvant.split("");
     var at = 0;
     var mistakes = 0;
-    J.show(tools.id, "Ce vezi în imagine? Scrie cuvântul!" + (o.inPlus ? " Ai și litere în plus." : "")); // textul nu dă răspunsul
+    J.show(tools.id, "Ce vezi în imagine? Scrie cuvântul!" + (!o.inPlus ? "" : o.inPlus.length > 1 ? " Ai și litere în plus." : " Ai și o literă în plus.")); // textul nu dă răspunsul
     pictureOf(tools, o.pic, o.cuvant.toLowerCase());
     var slots = el("div", "slots");
     slots.style.setProperty("--n", letters.length); // căsuțele încap mereu pe un singur rând

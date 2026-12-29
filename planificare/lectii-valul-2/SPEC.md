@@ -34,7 +34,7 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
     `aduna`: „LIO” = 2–5 litere diferite, de strâns în ordine; pe hartă sunt scrise mic (l, i, o), iar sosirea se deschide după ultima.
     `plan` (la `comenzi`): un șir gata scris, care nu ajunge la sosire: copilul îl pornește, vede unde se oprește și îl repară.
     Dacă sosirea și un capăt greșit au aceeași imagine, replica (sau `en`) spune încotro.
-  - `ritm`: `ritm` = 1–10 bătăi: `T` tare, `t` încet, `-` pauză, `.` bate prietenul din `prieten` („@mia”), iar copilul așteaptă. `numar`: true =
+  - `ritm`: `ritm` = 1–10 bătăi: `T` tare, `t` încet, `-` pauză, `.` bate prietenul din `prieten` („@mia”), iar copilul așteaptă. `tacere: true` = pauza trebuie ținută (altfel trece singură). `numar`: true =
     Lio numără; `pic` = ce se atinge în loc de tobă. Nu se măsoară viteza și nimic nu e greșit; `say` spune ce face copilul.
   - `sufla`: `forma` „floare” sau „nor”. Trei respirații, fără microfon și fără ținut respirația; „Mai departe” merge oricând. Nu promite că trece supărarea.
   - `degete`: `tinta` = câte degete să fie sus, `start` = câte sunt la început (diferit de `tinta`).
