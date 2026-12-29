@@ -723,7 +723,7 @@ test("urmă: litera se scrie cu un deget tremurat, ridicat la mijloc și pus la 
 });
 
 test("urmă: fiecare semn din lecții se poate scrie dintr-o mișcare iute pe fiecare trăsătură, și două câte două", async () => {
-  await Promise.all(["telefon mic", "calculator"].map(async (size) => {
+  for (const size of ["telefon mic", "calculator"]) { // pe rând: în Firefox, paginile au un singur mouse și își iau una alteia trasul
     for (const lesson of CONTENT.obisnuite) for (const [i, screen] of (lesson.practica || []).entries()) {
       if (screen.mec !== "urma") continue;
       const p = await page(SCREENS[size]); // pagină nouă: după zeci de deschideri la rând, WebKit-ul de test cade
@@ -742,7 +742,7 @@ test("urmă: fiecare semn din lecții se poate scrie dintr-o mișcare iute pe fi
       assert.deepEqual(p.problems, []);
       await p.context().close();
     }
-  }));
+  }
 });
 
 test("urmă: mâzgăleala nu scrie litera, oricât de deasă, dar un deget care tremură mult o termină", async () => {
