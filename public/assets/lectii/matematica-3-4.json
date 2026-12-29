@@ -137,6 +137,11 @@
     {"pic": "🎈 | _🥔", "teach": "Balonul e mare, dar ușor. Cartoful e mic, dar mai greu!", "ask": "Ce face coșul cel mai greu?", "options": ["🍍 ananas", "🍒 cireșe", "🥐 corn"]},
     {"pic": "⚖️", "teach": "Pe balanță, ce e mai greu coboară.", "ask": "Le punem pe balanță. Care coboară?", "options": ["📚 cărți", "🎀 fundă", "✉️ plic"]}
    ],
+   "practica": [
+    {"mec": "cantar", "say": "Ce coboară pe balanță? Atinge ce crezi că e mai greu!", "greu": ["🍉", "pepenele"], "usor": ["_🍓", "căpșuna"]},
+    {"mec": "cantar", "say": "Balonul e mare, iar cheia e mică. Ce coboară?", "greu": ["_🔑", "cheia"], "usor": ["🎈", "balonul"]},
+    {"mec": "cantar", "say": "Broscuța țestoasă sau buburuza? Ghicește cine coboară!", "greu": ["🐢", "broasca țestoasă"], "usor": ["_🐞", "buburuza"]}
+   ],
    "sort": {
     "ask": "Ce este greu și ce este ușor?",
     "groups": [{"name": "🪨 Greu", "items": ["🚂 tren", "🐄 vacă", "🚪 ușă"]}, {"name": "🎈 Ușor", "items": ["🦋 fluture", "🌼 floare", "🪁 zmeu"]}]

@@ -292,7 +292,12 @@ def check_pairs(s):
         yield "fiecare imagine are înțelesul ei, de cel mult 24 de semne, iar descrierea ei nu îl spune"
 
 
-PRACTICE = {"perechi": check_pairs, "urma": check_trace, "ceas": check_clock, "scena": check_scene, "labirint": check_maze,
+def check_scale(s):
+    if any(len(s.get(k, [])) != 2 or not all(s[k]) for k in ("greu", "usor")) or s["greu"] == s["usor"]:
+        yield "`greu` și `usor` = [imaginea (cu „_” în față: desenată mai mică), numele articulat]"
+
+
+PRACTICE = {"cantar": check_scale, "perechi": check_pairs, "urma": check_trace, "ceas": check_clock, "scena": check_scene, "labirint": check_maze,
             "ritm": check_rhythm, "sufla": check_breath, "degete": check_fingers, "piata": check_market, "taie": check_cut,
             "salturi": check_jumps, "tren": check_train}
 
@@ -392,6 +397,7 @@ def check(lesson, icons):
         fail("provocarea are întrebarea prea lungă")
     if lesson.get("practica"):
         pictures += [s["pic"] for s in lesson["practica"] if "pic" in s] + [m[0] for s in lesson["practica"] for m in s.get("marfa", [])]
+        pictures += [s[k][0] for s in lesson["practica"] if s["mec"] == "cantar" for k in ("greu", "usor")]
         pictures += [p[0] for s in lesson["practica"] for p in s.get("intelesuri", [])] + [s[k] for s in lesson["practica"] for k in ("cine", "spre") if s["mec"] == "urma" and k in s]
         out.extend(check_practice(lesson))
         pictures += [sign for s in lesson["practica"] for sign in s.get("semne", {}).values()]

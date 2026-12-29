@@ -1237,6 +1237,7 @@ async function playLesson(p, lesson, mistakes) {
         for (const w of [...screen.fraza.slice(0, -1).split(" "), ...(screen.finaluri ? [screen.fraza.slice(-1)] : [])]) all(".tren-vagon:not(:disabled)").find((b) => b.dataset.cuvant === w).click();
         return;
       }
+      if (screen?.mec === "cantar") return all(".cantar-taler").find((b) => b.getAttribute("aria-label") === screen.greu[1]).click();
       if (screen?.mec === "perechi") { // indicatorul, apoi înțelesul lui
         const card = (name) => all(".card").find((b) => b.getAttribute("aria-label") === name);
         return screen.intelesuri.forEach(([, meaning, look]) => { card(look).click(); card(meaning).click(); });
@@ -1816,6 +1817,29 @@ test("dinții: periuța lasă spumă pe unde trece, colțurile curate rămân cu
     assert.ok(await won(p), `${size} ${screen.drum}`);
     assert.equal(await foam(), n * 14 + 14);
     assert.equal(await p.locator(".mec-urma text").count(), 0, "nimic de citit");
+    assert.deepEqual(p.problems, []);
+    await p.context().close();
+  }
+});
+
+test("balanța: greșeala o clatină și, la a doua, arată partea bună; ce e mai greu coboară și rămâne jos, tot pe ecran", async () => {
+  for (const [size, keys] of [[[320, 568], false], [[568, 320], true]]) for (const screen of CONTENT.lectii.find((l) => l.id === "greu-usor").practica) {
+    const p = await alone(size, screen);
+    const pan = (name) => p.locator(`.cantar-taler[aria-label="${name}"]`);
+    const heavy = pan(screen.greu[1]), light = pan(screen.usor[1]);
+    const low = async (what) => { const b = await what.boundingBox(); return b.y + b.height; };
+    assert.ok(Math.abs(await low(heavy) - await low(light)) < 1, "la început stă dreaptă");
+    await light.click();
+    assert.equal(await p.locator(".cantar .is-hint").count(), 0);
+    await light.click();
+    assert.equal(await p.locator(".cantar .is-hint").getAttribute("aria-label"), screen.greu[1]);
+    assert.equal(await won(p), false);
+    if (keys) { await heavy.focus(); await p.keyboard.press("Enter"); } else await heavy.click();
+    await p.waitForTimeout(1200);
+    assert.ok(await won(p));
+    assert.ok(await low(heavy) > await low(light) + 20, "ce e greu a coborât");
+    assert.deepEqual(await layoutProblems(p), []);
+    assert.match(await p.textContent(".cantar-joc .lab-spune"), new RegExp(screen.greu[1]));
     assert.deepEqual(p.problems, []);
     await p.context().close();
   }

@@ -25,6 +25,7 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
     În loc de `semn`, un drum: `drum` (drept, cade, coboara, urca, pod, vale, cotit, ocol, val, valuri, bucla, spirala, desfasurata; vezi `ROADS`), `cine`
     merge pe el și `spre` ce; `lat`: true = drum mai lat; `intors`: true = iconița privește spre stânga și se întoarce.
     Colțurile gurii (`coltunu`, `coltdoi`, `colttrei`, `coltpatru`, fără `spre`) se desenează peste gura mare, iar pe unde a trecut periuța rămâne spumă.
+  - `cantar`: balanța; `greu` și `usor` = [imaginea, numele articulat]; „_” în fața imaginii = desenată mai mică. Diferența de greutate e una pe care o știe orice copil.
   - `perechi`: `intelesuri` = 2 sau 3 perechi [imaginea, ce înseamnă, ce se vede în ea (pentru cititorul de ecran, fără răspuns)], pe cartonașe cu fața în sus.
   - `ceas`, de potrivit: `ora` „3:30”, `start` „3:00” (cu cel mult 30 de minute înainte), `pas` 5 sau 15; `en` = un cuvânt din `words`, auzit după replică.
   - `ceas`, de citit: `ora` și `variante` (prima e cea bună). `ceas`, de găsit: `ceasuri` = 2–4 ore scrise ca 3:30 (prima e cea cerută), fiecare pe ceasul ei.

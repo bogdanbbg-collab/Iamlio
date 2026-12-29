@@ -456,3 +456,22 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
   .dif-joc .dif-cate { grid-area: auto; position: absolute; right: 4px; bottom: calc(100% + 18px); gap: 6px; }
   .dif-cate span { width: 18px; height: 18px; }
 }
+
+/* ---------- CÂNTAR: --inclin de la -1 (coboară stânga) la 1 (coboară dreapta) ---------- */
+.cantar-joc { flex: 1; align-self: stretch; min-height: 0; display: grid; place-items: center; container-type: size; }
+.cantar { --lat: min(96cqw, 118cqh, 620px); --inclin: 0; position: relative; width: var(--lat); height: calc(var(--lat) * .8); }
+.cantar > span { position: absolute; }
+.cantar-picior { left: 50%; top: 12%; bottom: 5%; width: calc(var(--lat) * .036); margin-left: calc(var(--lat) * -.018); border-radius: 99px; background: linear-gradient(90deg, #C98F3C, #FFE08A 45%, #B9782A); }
+.cantar-talpa { left: 34%; right: 34%; bottom: 0; height: 8%; border-radius: 99px 99px 12px 12px; background: linear-gradient(#FFD56B, #B9782A); box-shadow: 0 6px 10px rgba(60, 40, 0, .28); }
+.cantar-brat { left: 20%; right: 20%; top: 12%; height: calc(var(--lat) * .034); border-radius: 99px; background: linear-gradient(#FFE08A, #C98F3C); transform: rotate(calc(var(--inclin) * 15deg)); }
+.cantar-cui { left: 50%; top: 13.2%; width: calc(var(--lat) * .085); height: calc(var(--lat) * .085); margin: calc(var(--lat) * -.035) 0 0 calc(var(--lat) * -.0425); border: calc(var(--lat) * .012) solid #fff; border-radius: 50%; background: #E2621B; box-shadow: 0 2px 5px rgba(60, 40, 0, .35); }
+.cantar-taler { position: absolute; top: 14%; width: 40%; height: 58%; padding: 0; border: 0; border-radius: 26px; background: none; cursor: pointer; transform: translateY(calc(var(--inclin) * var(--sens) * var(--lat) * .0777)); }
+.cantar-taler.e-stanga { left: 0; --sens: -1; }
+.cantar-taler.e-dreapta { right: 0; --sens: 1; }
+.cantar-brat, .cantar-taler { transition: transform .9s cubic-bezier(.4, 1.5, .5, 1); }
+.cantar-taler svg { position: absolute; left: 0; top: 0; width: 100%; height: 88%; }
+.cantar-taler path { fill: none; stroke: #7A4A25; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.cantar-farfurie { position: absolute; left: 0; right: 0; bottom: 0; height: 17%; border-radius: 12px 12px 99px 99px; background: linear-gradient(#FFE9A8, #D9992F); box-shadow: 0 5px 8px rgba(60, 40, 0, .25); }
+.cantar-lucru { position: absolute; left: 0; right: 0; bottom: 14%; font-size: calc(var(--lat) * .25); line-height: 1; text-align: center; }
+.cantar-lucru.e-mic { font-size: calc(var(--lat) * .15); }
+.cantar-lucru .ico { display: block; width: 1em; height: 1em; margin: 0 auto; }

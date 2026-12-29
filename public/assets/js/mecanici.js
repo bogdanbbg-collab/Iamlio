@@ -2093,6 +2093,53 @@ window.Mecanici = (function () {
     J.area.appendChild(game);
   }
 
+  // ---------- CÂNTAR: balanța; copilul ghicește ce coboară ----------
+  // { greu: ["_🔑", "cheia"], usor: ["🎈", "balonul"] }: imaginea (cu „_”, desenată mai mică) și numele ei. Partea fiecăruia e la întâmplare.
+
+  add("cantar", function (o, tools, done) {
+    var sides = J.shuffle(["greu", "usor"]);
+    var mistakes = 0;
+    var game = el("div", "cantar-joc");
+    var scale = game.appendChild(el("div", "cantar"));
+    ["cantar-picior", "cantar-talpa", "cantar-brat", "cantar-cui"].forEach(function (name) { scale.appendChild(el("span", name)); });
+    var tell = el("p", "lab-spune");
+    tell.setAttribute("aria-live", "polite");
+    var pans = sides.map(function (side, i) {
+      var thing = o[side], small = thing[0][0] === "_";
+      var pan = button("cantar-taler e-" + (i ? "dreapta" : "stanga"), undefined, thing[1]);
+      var strings = svg("svg", { viewBox: "0 0 100 40", preserveAspectRatio: "none", "aria-hidden": "true" }, pan);
+      svg("path", { d: "M50 0L6 40M50 0L94 40" }, strings);
+      pan.appendChild(el("span", "cantar-lucru" + (small ? " e-mic" : ""), small ? thing[0].slice(1) : thing[0]));
+      pan.appendChild(el("span", "cantar-farfurie"));
+      pan.addEventListener("click", function () { guess(side, pan); });
+      scale.appendChild(pan);
+      return pan;
+    });
+    var way = sides[0] === "greu" ? -1 : 1; // încotro se înclină: spre ce e mai greu
+
+    function tilt(share) { scale.style.setProperty("--inclin", way * share); }
+
+    function guess(side, pan) {
+      if (J.isLocked()) return;
+      var heavy = pans[sides.indexOf("greu")];
+      if (side === "greu") {
+        pans.forEach(function (p) { p.disabled = true; p.classList.remove("is-hint", "is-wrong"); });
+        tilt(1);
+        tell.textContent = "Coboară " + o.greu[1] + ".";
+        J.notes("tap");
+        done(function (next) { J.later(900, next); }); // întâi se vede cum coboară
+        return;
+      }
+      mistakes++;
+      tilt(0.3); // balanța se clatină puțin spre partea cea bună și revine
+      J.later(700, function () { if (!pans[0].disabled) tilt(0); }); // dacă între timp a ghicit, rămâne înclinată
+      J.wrong(pan);
+      if (mistakes >= J.HINT_AFTER) heavy.classList.add("is-hint");
+    }
+    game.appendChild(tell);
+    J.area.appendChild(game);
+  });
+
   // ---------- TREN: o propoziție din vagoane-cuvinte ----------
   // { fraza: „Mia are o minge roșie.”, finaluri: ["?", "!"] = și semnul de la sfârșit se alege (fără ele, vine singur, odată cu ultimul cuvânt),
   //   altele: alte ordini la fel de corecte, pic }
