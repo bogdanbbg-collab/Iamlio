@@ -244,8 +244,8 @@
    "icon": "🍚",
    "scene": "lac",
    "facts": [
-    {"pic": "🚁 E", "teach": "Litera E are un stâlp și trei brațe, ca un pieptene. Elicopter începe cu E!", "ask": "Cu ce literă începe cuvântul excursie?", "options": ["E", "O", "U"], "askPic": "🎒"},
-    {"pic": "👂 U", "teach": "Litera U e adâncă, ca o cană. Ureche începe cu sunetul uuu!", "ask": "Cu ce literă începe cuvântul umbrelă?", "options": ["U", "O", "E"], "askPic": "☂️"},
+    {"pic": "🚁 E", "teach": "Litera E are un stâlp și trei brațe, ca un pieptene. Elicopter începe cu E!", "ask": "Cu ce literă începe cuvântul elefant?", "options": ["E", "O", "U"], "askPic": "🐘"},
+    {"pic": "👂 U", "teach": "Litera U e adâncă și rotunjită jos, exact cum e o cană. Ureche începe cu sunetul uuu!", "ask": "Cu ce literă începe cuvântul umbrelă?", "options": ["U", "O", "E"], "askPic": "☂️"},
     {"pic": "🦈 R", "teach": "Litera R are burtică sus și un picior întins. Rechin începe cu un rrr de motoraș!", "ask": "Care cuvânt începe cu litera R?", "options": ["🦝 raton", "🐙 caracatiță", "🦭 focă"]},
     {"pic": "🦴 O", "teach": "Litera O e rotundă ca o roată. Os începe cu litera O!", "ask": "Cu ce literă începe cuvântul orez?", "options": ["O", "U", "E"], "askPic": "🍚"},
     {"pic": "🎤 E U O", "teach": "Literele E, U și O sunt vocale: le cânți cu gura deschisă. Litera R mârâie, nu cântă.", "ask": "Care dintre aceste litere nu este vocală?", "options": ["R", "E", "O"]},
@@ -296,7 +296,7 @@
     {"pic": "🍊 P", "teach": "Litera P are un stâlp și o burtică sus de tot. Portocală începe cu litera P!", "ask": "Care cuvânt începe cu litera P?", "options": ["🍕 pizza", "🥨 covrig", "🧅 ceapă"]},
     {"pic": "🐉 D", "teach": "Litera D are o burtă mare, cât tot stâlpul. Dragon începe cu litera D!", "ask": "Cu ce literă începe cuvântul dovleac?", "options": ["D", "P", "Î"], "askPic": "🎃"},
     {"pic": "🍓 Ă", "teach": "Litera Ă e un A cu căciuliță rotundă. O auzi la sfârșitul cuvântului căpșună.", "ask": "Cu ce literă se termină cuvântul girafă?", "options": ["Ă", "A", "Î"], "askPic": "🦒"},
-    {"pic": "🧊 Î", "teach": "Litera Î e un I cu acoperiș ascuțit. Îngheț începe cu litera Î!", "ask": "Cu ce literă începe cuvântul întuneric?", "options": ["Î", "I", "Ă"], "askPic": "🌃"},
+    {"pic": "🍦 Î", "teach": "Litera Î e un I cu acoperiș ascuțit. Înghețată începe cu litera Î!", "ask": "Cu ce literă începe cuvântul întuneric?", "options": ["Î", "I", "Ă"], "askPic": "🌃"},
     {"pic": "A Ă", "teach": "Fără căciuliță, litera Ă redevine A. Un semn mic schimbă tot sunetul!", "ask": "Care literă poartă o căciuliță rotundă?", "options": ["Ă", "Î", "P"]},
     {"pic": "💧 APĂ", "teach": "Trei litere știute fac un cuvânt nou. A, P și Ă scriu apă. Poți citi deja!", "ask": "Ce literă lipsește din cuvântul PAT?", "options": ["P", "D", "Î"], "askPic": "🛏️ _AT"}
    ],

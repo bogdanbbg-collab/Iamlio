@@ -120,10 +120,10 @@
     {"pic": "@ceas 12:00", "en": "twelve o'clock", "ro": "ora douăsprezece"}
    ],
    "practica": [
-    {"mec": "ceas", "en": "three o'clock", "ora": "3:00", "start": "2:15", "pas": 15, "say": "Ascultă ora în engleză și pune ceasul la ea:"},
+    {"mec": "ceas", "en": "three o'clock", "ora": "3:00", "start": "2:30", "pas": 15, "say": "Ascultă ora în engleză și pune ceasul la ea:"},
     {"mec": "ceas", "ora": "5:00", "variante": ["five o'clock", "twelve o'clock", "ten o'clock"], "say": "Citește ceasul. Cum spui ora asta în engleză?"},
-    {"mec": "ceas", "en": "eight o'clock", "ora": "8:00", "start": "7:15", "pas": 15, "say": "Încă o oră în engleză. Mută acul mare:"},
-    {"mec": "ceas", "en": "one o'clock", "ora": "1:00", "start": "12:15", "pas": 15, "say": "Și ultima! Ce oră auzi acum?"}
+    {"mec": "ceas", "en": "eight o'clock", "ora": "8:00", "start": "7:30", "pas": 15, "say": "Încă o oră în engleză. Mută acul mare:"},
+    {"mec": "ceas", "en": "one o'clock", "ora": "1:00", "start": "12:30", "pas": 15, "say": "Și ultima! Pune ceasul la ora pe care o auzi:"}
    ]
   },
   {

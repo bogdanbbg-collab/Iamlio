@@ -75,8 +75,8 @@ def check_clock(s):
         yield "are nevoie de `pas` (5 sau 15) și de `start`"
         return
     way = (minutes(s["ora"]) - minutes(s["start"])) % 720
-    if way % s["pas"] or minutes(s["ora"]) % s["pas"] or not 0 < way // s["pas"] <= 6:
-        yield "de la `start` la `ora` trebuie să fie 1–6 pași înainte"
+    if way % s["pas"] or minutes(s["ora"]) % s["pas"] or not 0 < way <= 30:
+        yield "de la `start` la `ora` sunt cel mult 30 de minute, înainte: așa, o atingere pe minutul bun duce chiar la ora cerută"
 
 
 def spots():
