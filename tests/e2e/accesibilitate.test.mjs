@@ -1,6 +1,6 @@
 // Verificarea automată a accesibilității (axe-core, regulile WCAG 2.1 A și AA) pe paginile principale.
 // Rulare: python3 scripts/stories.py stage && node --test tests/e2e/accesibilitate.test.mjs
-import { test, before, after } from "node:test";
+import { before, after } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { cpSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { test } from "./cadere.mjs";
 
 const require = createRequire(import.meta.url);
 const ENGINE = process.env.BROWSER || "chromium";

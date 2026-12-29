@@ -1,7 +1,7 @@
 // Teste pentru panoul de administrare (admin.html + api/admin.php, api/vizita.php, api/erori.php, api/citiri.php),
 // pe o copie a build/site cu serverul PHP real.
 // Rulare: python3 scripts/stories.py stage && BROWSER=webkit node --test tests/e2e/admin.test.mjs
-import { test, before, after } from "node:test";
+import { before, after } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -10,6 +10,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { test } from "./cadere.mjs";
 
 const require = createRequire(import.meta.url);
 const ENGINE = process.env.BROWSER || "chromium";
