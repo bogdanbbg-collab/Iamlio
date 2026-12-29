@@ -103,6 +103,10 @@ window.Efecte = (function () {
     day: function () { run([392, 494, 587, 784, 988], 0.09, 0.14); },
     night: function () { run([784, 659, 523, 392], 0.16, 0.12); },
     clap: function () { air(0.05, 0.5, 1900, 1100); air(0.1, 0.26, 900, 520); }, // o bătaie din labe, moale
+    toba: function () { tone(165, 0, 0.6, 0.34, 62); air(0.05, 0.4, 700, 300); },      // toba mare: tare
+    tobaincet: function () { tone(250, 0, 0.13, 0.16, 150); air(0.03, 0.06, 1200, 700); }, // toba mică: încet
+    inspir: function () { air(2.6, 0.12, 420, 1100); },
+    expir: function () { air(4.3, 0.14, 900, 260); },
     couple: function () { tone(150, 0, 0.26, 0.09, 90); note(784, 0.02, 0.05); },
     flip: function () { air(0.13, 0.5, 900, 3200); },
     rain: function () { for (var i = 0; i < 9; i++) note(1200 + Math.random() * 1400, i * 0.07 + Math.random() * 0.04, 0.05); },

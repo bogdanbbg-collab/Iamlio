@@ -20,6 +20,25 @@
    }
   },
   {
+   "id": "furios-respir",
+   "age": "3-4",
+   "subject": "viata",
+   "unit": "ce-simt",
+   "title": "Sunt furios",
+   "icon": "😠",
+   "scene": "apus",
+   "facts": [
+    {"pic": "😠", "teach": "Uneori ne înfuriem. Furia e o emoție, nu o greșeală.", "ask": "Cineva i-a stricat lui Lio castelul. Cum se simte?", "options": ["😠 furios", "😄 vesel", "😴 somnoros"], "askPic": "🏰"},
+    {"pic": "😠 💬", "teach": "Când suntem furioși, putem spune cu voce tare: sunt furios!", "ask": "Lio fierbe de supărare. Ce poate face?", "options": ["💬 spune ce simte", "✊ lovește", "💥 strică jucăria"], "askPic": "🦁"},
+    {"pic": "🌸 ☁️", "teach": "Mirosim floarea pe nas, apoi suflăm norul, încet.", "ask": "Un nor stă în fața ta. Ce faci cu el?", "options": ["🌬️ suflu încet", "✊ îl lovesc", "😋 îl mănânc"], "askPic": "☁️"},
+    {"pic": "😠 🤗", "teach": "Dacă furia nu trece, mergem la un om drag.", "ask": "Lio a suflat norul, dar tot e furios. Unde merge?", "options": ["👵 la bunica", "🐌 la un melc", "🌵 la un cactus"], "askPic": "🦁 😠"}
+   ],
+   "practica": [
+    {"mec": "sufla", "say": "Furia e ca un nor mare. Trage aer pe nas, apoi suflă încet!", "forma": "nor"},
+    {"mec": "ritm", "say": "Norul a plecat! Bate încet din palme, ca Lio.", "ritm": "tt-t", "pic": "👏"}
+   ]
+  },
+  {
    "id": "mi-e-frica",
    "age": "3-4",
    "subject": "viata",
@@ -56,6 +75,46 @@
     "ask": "Ce ne ajută să ne liniștim și ce face gălăgie?",
     "groups": [{"name": "🤗 Ne liniștește", "items": ["🧸 ursuleț", "📖 poveste", "🛏️ pătuț"]}, {"name": "🔊 Face gălăgie", "items": ["🥁 tobă", "🎺 trompetă", "🚒 sirenă"]}]
    }
+  },
+  {
+   "id": "impart",
+   "age": "3-4",
+   "subject": "viata",
+   "unit": "impreuna",
+   "title": "Împart jucăriile",
+   "icon": "🤝",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🦁 🚗 @mia", "teach": "O dată eu, o dată tu! Așa ne jucăm amândoi.", "ask": "Lio și Mia au o trotinetă. Lio s-a plimbat. Cine urmează?", "options": ["@mia Mia", "🦁 iar Lio"], "askPic": "🛴"},
+    {"pic": "🍪 | 🍪", "teach": "Doi biscuiți, doi prieteni: fiecare primește câte unul.", "ask": "Două mere, doi prieteni. Cât ia fiecare, ca să fie la fel?", "options": ["🍎 1", "🍎🍎 2"], "askPic": "🍎🍎"},
+    {"pic": "🧸 💜", "teach": "Jucăria ta cea mai dragă poate rămâne doar la tine.", "ask": "Lio vrea să-și țină ursulețul drag. Ce îi dă Miei?", "options": ["⚽ mingea", "🧸 ursulețul"], "askPic": "🧸 ⚽"},
+    {"pic": "💬 🙏", "teach": "Vrei jucăria altcuiva? Întreabă: pot să mă joc și eu?", "ask": "Pufi are cuburile. Lio le vrea și el. Ce face?", "options": ["💬 întreabă", "💨 le ia și fuge", "😠 strigă"], "askPic": "@pufi @cuburi"}
+   ],
+   "practica": [
+    {"mec": "taie", "say": "Taie turta în două, apoi dă câte o bucată lui Lio și Miei!", "forma": "turta", "parti": 2, "prieteni": ["lio", "mia"]},
+    {"mec": "taie", "say": "Sunt patru prieteni! Taie pizza în patru și dă fiecăruia câte o felie.", "forma": "pizza", "parti": 4, "prieteni": ["lio", "mia", "pufi", "hopi"]},
+    {"mec": "taie", "say": "Patru bucăți, doi prieteni: una ție, una mie, până se termină!", "forma": "turta", "parti": 4, "prieteni": ["pufi", "hopi"]}
+   ]
+  },
+  {
+   "id": "astept-randul",
+   "age": "3-4",
+   "subject": "viata",
+   "unit": "impreuna",
+   "title": "Îmi aștept rândul",
+   "icon": "⏳",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "⏳", "teach": "Uneori așteptăm puțin, până ne vine rândul.", "ask": "Mia e pe tobogan. Ce face Lio?", "options": ["⏳ așteaptă", "✋ o împinge", "😠 țipă"], "askPic": "@mia"},
+    {"pic": "🦁 🎵", "teach": "Așteptarea trece mai ușor dacă numărăm sau cântăm.", "ask": "Lio așteaptă la leagăn. Ce poate face până atunci?", "options": ["🎵 cântă un cântec", "😠 se ceartă", "🏃 intră în față"], "askPic": "🦁"},
+    {"pic": "🛴 ➡️ 🤝", "teach": "S-a terminat rândul tău? Dă jucăria mai departe!", "ask": "Lio și-a terminat tura cu bicicleta. Ce face cu ea?", "options": ["🤝 o dă altcuiva", "📦 o ascunde", "🛏️ o ia în pat"]},
+    {"pic": "😐 ⏳", "teach": "E greu să aștepți. E în regulă să nu-ți placă.", "ask": "Mia așteaptă de mult și oftează. Cum o ajută Lio?", "options": ["💬 vorbește cu ea", "😄 râde de ea", "🏃 pleacă"], "askPic": "@mia ⏳"}
+   ],
+   "practica": [
+    {"mec": "ritm", "say": "O dată Mia, o dată tu! Întâi bate ea, apoi e rândul tău.", "ritm": ".T.T", "prieten": "@mia"},
+    {"mec": "ritm", "say": "Așteaptă până numără Lio la trei, apoi bate toba!", "ritm": "...T", "numar": true, "prieten": "@lio"},
+    {"mec": "ritm", "say": "Pufi bate de cinci ori. Numără și așteaptă-ți rândul!", "ritm": ".....T", "numar": true, "prieten": "@pufi"}
+   ]
   },
   {
    "id": "te-rog",

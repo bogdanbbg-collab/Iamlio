@@ -2,7 +2,7 @@
    Meniul e în assets/lectii/index.json; lecțiile unei materii la o vârstă se descarcă abia când se deschide una
    (assets/lectii/<materie>-<vârstă>.json). Ecranul, vocea și stelele sunt în joaca.js, iar lecțiile cu tehnică (au
    „ecrane”) în tehnici.js. O lecție obișnuită: 3 noțiuni explicate (2 la cele scurte, de 3–4 ani) → întrebările despre ele → celelalte noțiuni → întrebările lor → ce a fost greșit se mai
-   întreabă o dată → ecranele „practica” (mecanici.js: scrie cu degetul, mută acele) → o provocare (sortare sau ordonare). La o greșeală, Lio explică din nou noțiunea. */
+   întreabă o dată → ecranele „practica” (mecanici.js: scrie cu degetul, mută acele, bate ritmul, plătește…) → o provocare (sortare sau ordonare). La o greșeală, Lio explică din nou noțiunea. */
 (function () {
   "use strict";
 
@@ -12,6 +12,7 @@
   var subjects = [];
 
   // „🐱 pisică” → { icon, text }; „@ro România” → steag; „@ceas 3:30” → un ceas cu ace; „carte” → doar text.
+  // „@bani 5 1” → bancnotele lui Lio; „@degete 7” → două palme cu șapte degete sus: made = [cum se desenează, ce, câte „em”].
   var FLAGS = { ro: ["v", "#002B7F", "#FCD116", "#CE1126"], fr: ["v", "#0055A4", "#FFFFFF", "#EF4135"],
     it: ["v", "#009246", "#FFFFFF", "#CE2B37"], de: ["h", "#000000", "#DD0000", "#FFCE00"],
     hu: ["h", "#CD2A3E", "#FFFFFF", "#436F4D"], bg: ["h", "#FFFFFF", "#00966E", "#D62612"], ua: ["h", "#0057B7", "#FFD700"] };
@@ -20,6 +21,8 @@
     var at = value.indexOf(" ");
     var first = at === -1 ? value : value.slice(0, at);
     if (first === "@ceas") return { clock: value.slice(at + 1), text: "" };
+    if (first === "@bani") return { made: [Mecanici.money, value.slice(6), 1.7 * (value.split(" ").length - 1) + 0.6], text: "" };
+    if (first === "@degete") return { made: [Mecanici.hands, Number(value.slice(8)), 4.3], text: "" };
     if (first[0] === "@") {
       var rest = { text: at === -1 ? "" : value.slice(at + 1) };
       rest[FLAGS[first.slice(1)] ? "flag" : "drawing"] = first.slice(1);
@@ -57,6 +60,13 @@
       node.appendChild(Mecanici.clock(clock));
       J.area.appendChild(node);
       return node; // ceasul spune și cititorului de ecran unde stau acele
+    }
+    var made = parse(value).made;
+    if (made) {
+      node.style.setProperty("--em", made[2]);
+      node.appendChild(made[0](made[1]));
+      J.area.appendChild(node);
+      return node;
     }
     if (FLAGS[value.slice(1)]) node.appendChild(flag(value.slice(1)));
     else {
@@ -102,6 +112,7 @@
     var node = el("span", "opt");
     if (parts.flag) node.appendChild(flag(parts.flag));
     if (parts.clock) node.appendChild(el("span", "opt-icon")).appendChild(Mecanici.clock(parts.clock));
+    if (parts.made) node.appendChild(el("span", "opt-icon")).appendChild(parts.made[0](parts.made[1]));
     if (parts.icon || parts.drawing) {
       var icon = el("span", "opt-icon", parts.icon);
       if (parts.drawing) icon.appendChild(drawing(parts.drawing));
@@ -118,7 +129,7 @@
   }
 
   function options(list, right, onRight) {
-    var texts = !list.some(function (o) { var p = parse(o); return p.icon || p.flag || p.drawing || p.clock; });
+    var texts = !list.some(function (o) { var p = parse(o); return p.icon || p.flag || p.drawing || p.clock || p.made; });
     var long = texts && list.some(function (o) { return o.length > 3; });
     J.choices(J.shuffle(list).map(function (o) {
       return { node: face(o), right: o === right };
@@ -230,10 +241,15 @@
   function practice(lesson, screen, n) {
     return function () {
       var id = lesson.id + "-p" + (n + 1);
+      var tools = { options: options, picture: picture, id: id };
+      function heard() { // Lio a terminat replica: mecanica poate arăta ceva (tools.heard)
+        if (tools.heard) tools.heard();
+        J.rest();
+      }
       J.scene(lesson.scene);
-      if (screen.en) J.ask([id, "en-" + slug(screen.en)], screen.say + " „" + screen.en + "”");
-      else J.ask(id);
-      Mecanici.play(screen, { options: options, picture: picture }, function () { J.won(J.praise()); });
+      if (screen.en) J.ask([id, "en-" + slug(screen.en)], screen.say + " „" + screen.en + "”", heard);
+      else J.ask(id, undefined, heard);
+      Mecanici.play(screen, tools, function () { J.won(J.praise()); });
     };
   }
 

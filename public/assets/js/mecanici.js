@@ -1,8 +1,9 @@
 /* Mecanicile din lecțiile obișnuite: ecranele „practica” dintr-o lecție (assets/lectii/<materie>-<vârstă>.json), în care
-   copilul face, nu doar alege. Aici stau acum „urma” (scrie cu degetul), „ceas” (mută acele), „scena” (atinge locul
-   cerut într-o imagine mare) și „labirint” (Lio merge pe un drum).
+   copilul face, nu doar alege. Aici stau „urma” (scrie cu degetul), „ceas” (mută acele), „scena” (atinge locul cerut
+   într-o imagine mare), „labirint” (Lio merge pe un drum), „ritm”, „sufla”, „degete”, „piata” și „taie”.
    O mecanică nouă: Mecanici.add("nume", function (o, tools, done) { … }) desenează în Joaca.area și cheamă done() la
-   reușită. o = ecranul din lecție, tools = { options, picture } din invata.js. O încercare greșită: Joaca.wrong(nod).
+   reușită. o = ecranul din lecție, tools = { options, picture, id } din invata.js; o funcție pusă în
+   tools.heard e chemată după ce Lio a spus replica. O încercare greșită: Joaca.wrong(nod).
    Bara, stelele, vocea, reluarea și „Ieși” sunt ale motorului (joaca.js). Fiecare mecanică merge și numai din atingeri,
    și de la tastatură. Câmpurile fiecăreia sunt verificate în scripts/verifica_lectii.py. */
 window.Mecanici = (function () {
@@ -939,5 +940,663 @@ window.Mecanici = (function () {
     } };
   });
 
-  return { add: add, knows: knows, play: play, clock: function (time) { return face(time).node; }, SIGNS: SIGNS };
+  // ---------- comune: RITM, SUFLĂ, DEGETE, PIAȚA, TAIE ----------
+
+  var FRIENDS = { lio: "Lio", mia: "Mia", pufi: "Pufi", hopi: "Hopi" };
+
+  // „@hopi” → personajul; „🐸” → iconița
+  function portrait(value) {
+    if (value[0] === "@") return J.image(value.slice(1));
+    var node = el("span", "mec-emoji", value);
+    node.setAttribute("aria-hidden", "true");
+    return node;
+  }
+
+  // ---------- RITM: ascult și răspund prin atingeri ----------
+
+  // o.ritm: T = tare, t = încet, - = pauză, . = bate prietenul (o.prieten), iar copilul își așteaptă rândul.
+  // o.numar: Lio numără bătăile (la ritmul cu puncte, pe cele așteptate). o.pic: ce se atinge în loc de tobă.
+  // Nicio atingere nu e greșită: nu se măsoară cât de repede vine, iar toba nepotrivită doar o luminează pe cealaltă.
+  var BEAT = 620;  // o bătaie din demonstrație
+  var WAIT = 1050; // o bătaie așteptată: cât să se audă și numărul
+
+  add("ritm", function (o, tools, done) {
+    var beats = Array.from(o.ritm);
+    var waits = beats.indexOf(".") !== -1;
+    var counted = waits ? "." : "Tt";
+    var kinds = ["T", "t"].filter(function (k) { return beats.indexOf(k) !== -1; });
+    var at = 0;
+    var number = 0;       // la al câtelea număr a ajuns
+    var started = !waits;
+    var over = false;
+    var shown = false;
+    var show = 0;         // demonstrația de acum; crește când e întreruptă
+
+    var game = el("div", "ritm-joc" + (waits ? " cu-prieten" : ""));
+    var row = el("div", "ritm-semne" + (beats.length > 6 ? " e-multe" : "")); // multe: câte cinci pe rând
+    row.setAttribute("role", "img");
+    row.setAttribute("aria-label", "Ritmul: " + beats.map(function (b) {
+      return { T: "tare", t: "încet", "-": "pauză", ".": "aștepți" }[b];
+    }).join(", "));
+    var n = 0;
+    var marks = beats.map(function (b) {
+      if (b !== "." && waits) n = 0;
+      var mark = el("span", "ritm-semn " + { T: "e-tare", t: "e-incet", "-": "e-pauza", ".": "e-asteptat" }[b],
+        o.numar && counted.indexOf(b) !== -1 ? String(++n) : undefined);
+      mark.dataset.n = o.numar && counted.indexOf(b) !== -1 ? n : "";
+      row.appendChild(mark);
+      return mark;
+    });
+    game.appendChild(row);
+
+    var stage = el("div", "ritm-tobe");
+    var friend = null;
+    if (waits) {
+      friend = el("div", "ritm-prieten");
+      friend.appendChild(portrait(o.prieten));
+      stage.appendChild(friend);
+    }
+    var drums = {};
+    kinds.forEach(function (k) {
+      var node = drums[k] = button("ritm-toba" + (k === "t" && kinds.length > 1 ? " e-mica" : ""), undefined,
+        kinds.length < 2 ? (o.pic ? "Atinge la fiecare bătaie" : "Bate toba") : k === "T" ? "Toba mare: tare" : "Toba mică: încet");
+      node.appendChild(portrait(o.pic || "🥁"));
+      node.addEventListener("click", function () { tap(k); });
+      stage.appendChild(node);
+    });
+    game.appendChild(stage);
+    J.area.appendChild(game);
+
+    function sound(k) {
+      J.notes(o.pic === "👏" ? "clap" : o.pic ? "boing" : k === "T" ? "toba" : "tobaincet");
+    }
+
+    function clear() { marks.forEach(function (m) { m.classList.remove("is-on"); }); }
+
+    // Lio arată ritmul: semnele se aprind pe rând, deci merge și cu sunetul oprit.
+    function demo() {
+      var mine = ++show;
+      clear();
+      beats.forEach(function (b, i) {
+        J.later(i * BEAT, function () {
+          if (mine !== show) return;
+          clear();
+          marks[i].classList.add("is-on");
+          if (b === "-") return;
+          sound(b);
+          J.replay(drums[b], "e-bate");
+        });
+      });
+      J.later(beats.length * BEAT, function () {
+        if (mine === show) clear();
+      });
+    }
+
+    function heard() {
+      if (over) return;
+      if (waits) start();
+      else if (!o.numar && (!at || shown)) demo(); // prima dată, cine a început deja nu e întrerupt; cerut, se arată iar
+      shown = true;
+    }
+
+    function start() {
+      if (started) return;
+      started = true;
+      turn();
+    }
+
+    // Pauzele trec singure; punctele le bate prietenul, pe rând.
+    function turn() {
+      while (beats[at] === "-") marks[at++].classList.add("is-done");
+      var theirs = beats[at] === ".";
+      game.classList.toggle("e-asteapta", theirs);
+      if (!theirs) return;
+      J.later(WAIT, function () {
+        J.notes("tobaincet");
+        J.replay(friend, "e-bate");
+        hit();
+        turn();
+      });
+    }
+
+    function hit() {
+      var mark = marks[at++];
+      mark.classList.add("is-done");
+      number = Number(mark.dataset.n);
+      if (number && at < beats.length) J.say("numar-" + number);
+      J.rest();
+    }
+
+    function tap(k) {
+      if (J.isLocked() || over) return;
+      show++;
+      clear();
+      if (!started) { start(); return; }
+      if (beats[at] === ".") { // încă nu e rândul lui: se vede ce așteaptă
+        J.replay(marks[at], "e-puls");
+        return;
+      }
+      sound(k);
+      J.replay(drums[k], "e-bate");
+      if (k !== beats[at]) {
+        J.replay(marks[at], "e-puls");
+        drums[beats[at]].classList.add("is-hint");
+        return;
+      }
+      drums[k].classList.remove("is-hint");
+      hit();
+      if (at < beats.length) { turn(); return; }
+      over = true;
+      if (number) J.say("numar-" + number, done); // și ultimul număr se aude întreg
+      else done();
+    }
+
+    tools.heard = heard;
+    J.show(function () { // Lio, atins, spune și arată din nou
+      if (over) done();
+      else J.say(tools.id, heard);
+    }, o.say);
+  });
+
+  // ---------- SUFLĂ: trei respirații liniștite ----------
+
+  // o.forma: „floare” (crește, apoi se deschide) sau „nor” (crește, apoi se risipește și apare soarele). Expirul e mai lung
+  // decât inspirul, fără ținut respirația; nu se măsoară nimic, iar „Mai departe” merge oricând.
+  var TICK = 450;
+  var IN = 6;
+  var OUT = 10;
+  var REST = 3;
+  var BREATHS = 3;
+
+  function flower() {
+    var node = svg("svg", { viewBox: "0 0 200 200", "aria-hidden": "true" });
+    svg("path", { d: "M100 96C104 130 96 160 100 198", "class": "sufla-tulpina" }, node);
+    svg("path", { d: "M100 170C76 172 62 158 56 142C80 140 96 150 100 170ZM100 184C124 186 140 172 146 156C122 154 104 164 100 184Z", "class": "sufla-frunze" }, node);
+    var head = svg("g", { "class": "sufla-misca" }, svg("g", { transform: "translate(100 88)" }, node));
+    var petals = [-157.5, 157.5, -112.5, 112.5, -67.5, 67.5, -22.5, 22.5].map(function (angle, i) {
+      return { angle: angle, node: svg("path", { d: "M0 0C-30 -24 -26 -76 0 -80C26 -76 30 -24 0 0Z", "class": "sufla-petala sufla-misca" + (i % 4 < 2 ? " e-spate" : "") }, head) };
+    });
+    var heart = svg("circle", { r: 19, "class": "sufla-inima sufla-misca" }, head);
+    return { node: node, set: function (full, open) {
+      head.style.transform = "scale(" + (0.55 + 0.45 * full) + ")";
+      heart.style.transform = "scale(" + open + ")";
+      petals.forEach(function (p) { p.node.style.transform = "rotate(" + p.angle * (0.14 + 0.86 * open) + "deg)"; });
+    } };
+  }
+
+  function cloud() {
+    var node = svg("svg", { viewBox: "0 0 200 200", "aria-hidden": "true" });
+    var sun = svg("g", { "class": "sufla-misca" }, svg("g", { transform: "translate(100 100)" }, node));
+    for (var i = 0; i < 12; i++) svg("path", { d: "M0 -56L0 -76", transform: "rotate(" + i * 30 + ")", "class": "sufla-raza" }, sun);
+    svg("circle", { r: 44, "class": "sufla-soare" }, sun);
+    var body = svg("g", { "class": "sufla-misca" }, svg("g", { transform: "translate(100 104)" }, node));
+    var puffs = [[-46, 14, 32], [46, 14, 32], [-20, -16, 38], [26, -12, 34], [0, 20, 36]].map(function (c) {
+      return { x: c[0], y: c[1], node: svg("circle", { cx: c[0], cy: c[1], r: c[2], "class": "sufla-puf sufla-misca" }, body) };
+    });
+    return { node: node, set: function (full, open) {
+      body.style.transform = "scale(" + (0.6 + 0.4 * full) + ")";
+      sun.style.transform = "scale(" + (0.3 + 0.7 * open) + ")";
+      sun.style.opacity = open;
+      puffs.forEach(function (p) {
+        p.node.style.transform = "translate(" + p.x * 1.3 * open + "px," + p.y * 1.3 * open + "px)";
+        p.node.style.opacity = 1 - open;
+      });
+    } };
+  }
+
+  add("sufla", function (o, tools, done) {
+    var drawing = o.forma === "nor" ? cloud() : flower();
+    var game = el("div", "sufla-joc");
+    var go = button("sufla-desen", undefined, "Respiră cu Lio");
+    var text = el("p", "sufla-text");
+    var dots = el("div", "sufla-pasi");
+    var skip = button("pill go sufla-gata", "Mai departe ▶");
+    var going = false;
+    dots.setAttribute("role", "img");
+    for (var i = 0; i < BREATHS; i++) dots.appendChild(el("span"));
+    text.setAttribute("aria-live", "polite");
+
+    function write(words) { if (text.textContent !== words) text.textContent = words; }
+    function count(n) {
+      Array.from(dots.children).forEach(function (dot, i) { dot.classList.toggle("is-on", i < n); });
+      dots.setAttribute("aria-label", "Respirații: " + n + " din " + BREATHS);
+    }
+
+    function step(breath, tick) {
+      J.rest(); // cât respiră copilul, Lio nu repetă întrebarea
+      if (tick === 0) J.notes("inspir");
+      if (tick === IN) J.notes("expir");
+      if (tick <= IN + OUT) {
+        write(tick < IN ? "👃 Trage aer" : tick < IN + OUT ? "🌬️ Suflă încet" : "🙂 Bine!");
+        drawing.set(Math.min(1, (tick + 1) / IN), Math.max(0, Math.min(1, (tick + 1 - IN) / OUT)));
+      }
+      if (tick === IN + OUT) {
+        count(breath + 1);
+        if (breath + 1 === BREATHS) {
+          J.later(2 * TICK, done);
+          return;
+        }
+      }
+      if (tick > IN + OUT) drawing.set(0, Math.max(0, 1 - (tick - IN - OUT) / REST));
+      J.later(TICK, function () {
+        if (tick < IN + OUT + REST) step(breath, tick + 1);
+        else step(breath + 1, 0);
+      });
+    }
+
+    go.addEventListener("click", function () {
+      if (going || J.isLocked()) return;
+      going = true;
+      go.classList.add("e-pornit");
+      step(0, 0);
+    });
+    skip.addEventListener("click", J.advance);
+
+    write(o.forma === "nor" ? "👇 Atinge norul" : "👇 Atinge floarea");
+    drawing.set(0, 0);
+    count(0);
+    go.style.setProperty("--pas", TICK + "ms");
+    go.appendChild(drawing.node);
+    [text, go, dots, skip].forEach(function (node) { game.appendChild(node); });
+    J.area.appendChild(game);
+  });
+
+  // ---------- DEGETE: două palme, zece degete ----------
+
+  var FINGERS = ["Degetul mare", "Degetul arătător", "Degetul mijlociu", "Degetul inelar", "Degetul mic"];
+  var TOPS = [0, 22, 8, 16, 38];
+
+  // O palmă privită ca palma ta: la stânga, degetul mare e în stânga. set(i, sus) ridică sau culcă degetul i.
+  function hand(right) {
+    var node = svg("svg", { viewBox: "-6 0 252 156", "class": "mana", "aria-hidden": "true" });
+    var all = svg("g", right ? { transform: "translate(240 0) scale(-1 1)" } : {}, node);
+    function capsule(d, parent) { // un deget, cu marginea lui
+      ["mana-contur", "mana-deget"].forEach(function (name) { svg("path", { "class": name, d: d }, parent); });
+    }
+    var fingers = FINGERS.map(function (name, i) {
+      var x = 24 + 48 * i;
+      var up = svg("g", {}, all);
+      capsule(i ? "M" + x + " 116L" + x + " " + (TOPS[i] + 23) : "M72 136L25 82", up);
+      return { up: up };
+    });
+    svg("path", { d: "M51 170L51 120Q51 100 71 100L217 100Q237 100 237 120L237 170Z", "class": "palma" }, all);
+    fingers.forEach(function (f, i) { // culcat pe palmă, i se vede unghia
+      var x = 24 + 48 * i;
+      f.down = svg("g", { "class": "mana-culcat" }, all);
+      capsule(i ? "M" + x + " 100L" + x + " 118" : "M50 142L36 128", f.down);
+      svg("ellipse", { "class": "unghie", cx: i ? x : 32, cy: i ? 125 : 125, rx: i ? 9 : 7, ry: i ? 7.5 : 7 }, f.down);
+    });
+    return { node: node, set: function (i, up) {
+      fingers[i].up.style.display = up ? "" : "none";
+      fingers[i].down.style.display = up ? "none" : "";
+    } };
+  }
+
+  // Imaginea „@degete 7”, pentru explicații și întrebări.
+  function handsPicture(count) {
+    var node = el("span", "maini-poza");
+    node.dataset.degete = count;
+    node.setAttribute("role", "img"); // spune ce se vede la fiecare mână, nu cât fac împreună
+    node.setAttribute("aria-label", "Degete ridicate: " + Math.min(5, count) + " la o mână, " + Math.max(0, count - 5) + " la cealaltă");
+    [false, true].forEach(function (right) {
+      var one = hand(right);
+      for (var i = 0; i < 5; i++) one.set(i, i + (right ? 5 : 0) < count);
+      node.appendChild(one.node);
+    });
+    return node;
+  }
+
+  add("degete", function (o, tools, done) {
+    var up = [];
+    var tries = 0;
+    var game = el("div", "degete-joc");
+    var hands = el("div", "degete-maini");
+    var nodes = [];
+    var tell = el("p", "degete-cate");
+    tell.setAttribute("aria-live", "polite");
+
+    [false, true].forEach(function (right) {
+      var one = hand(right);
+      var box = el("div", "degete-mana");
+      box.setAttribute("role", "group");
+      box.setAttribute("aria-label", right ? "Mâna dreaptă" : "Mâna stângă");
+      box.appendChild(one.node);
+      var row = el("div", "degete-atinse");
+      var five = FINGERS.map(function (name, i) {
+        var n = i + (right ? 5 : 0);
+        var node = button("deget-buton", undefined, name);
+        node.addEventListener("click", function () {
+          if (J.isLocked()) return;
+          put(!up[n]);
+          J.notes(up[n] ? "pop" : "tap");
+          if (tries) say();
+          nodes.forEach(function (x) { x.classList.remove("is-hint"); });
+        });
+        function put(on) {
+          up[n] = on;
+          one.set(i, on);
+          node.setAttribute("aria-pressed", on ? "true" : "false");
+        }
+        put(n < o.start);
+        nodes[n] = node;
+        return node;
+      });
+      (right ? five.slice().reverse() : five).forEach(function (node) { row.appendChild(node); }); // ca pe mână, de la stânga la dreapta
+      box.appendChild(row);
+      hands.appendChild(box);
+    });
+
+    function sum() { return up.filter(Boolean).length; }
+    function say() { tell.textContent = sum() + " sus, " + (10 - sum()) + " jos"; }
+
+    var ready = button("pill mec-gata", "Gata!");
+    ready.addEventListener("click", function () {
+      if (J.isLocked()) return;
+      if (sum() === o.tinta) {
+        say();
+        game.classList.add("e-bun");
+        done();
+        return;
+      }
+      tries++;
+      say(); // de acum se vede câte sunt sus și câte jos
+      J.wrong(hands);
+      if (tries < J.HINT_AFTER) return;
+      var more = sum() < o.tinta;
+      var next = more ? up.indexOf(false) : up.lastIndexOf(true);
+      nodes[next].classList.add("is-hint");
+    });
+    var foot = el("div", "mec-jos");
+    foot.appendChild(tell);
+    foot.appendChild(ready);
+    game.appendChild(hands);
+    game.appendChild(foot);
+    J.area.appendChild(game);
+  });
+
+  // ---------- PIAȚA: bani de jucărie, cu valorile bancnotelor adevărate ----------
+
+  var NOTES = { 1: ["#CDEBC0", "#3F7F35"], 5: ["#E2D0F5", "#6B47A3"], 10: ["#FFD3C7", "#A8452C"],
+    20: ["#EAE5BD", "#6F6A22"], 50: ["#FFE59A", "#8A6100"], 100: ["#C6DFF9", "#28609C"] };
+
+  function lei(n) { return n === 1 ? "1 leu" : n + (n && (n % 100 === 0 || n % 100 > 19) ? " de lei" : " lei"); }
+
+  // Bancnota lui Lio: culoare, număr mare și o lăbuță. Nu seamănă cu desenul celor adevărate.
+  function note(value) {
+    var node = svg("svg", { viewBox: "0 0 96 60", "class": "bancnota", "aria-hidden": "true" });
+    var box = svg("rect", { x: 2, y: 2, width: 92, height: 56, rx: 11 }, node);
+    box.style.fill = NOTES[value][0];
+    box.style.stroke = NOTES[value][1];
+    var paw = svg("g", { transform: "translate(66 7) scale(.95)" }, node);
+    paw.style.fill = NOTES[value][1];
+    [[12, 16.4, 6.2, 5.2], [4.2, 11.2, 2.4, 3.1], [9, 5.8, 2.5, 3.4], [15, 5.8, 2.5, 3.4], [19.8, 11.2, 2.4, 3.1]].forEach(function (e) {
+      svg("ellipse", { cx: e[0], cy: e[1], rx: e[2], ry: e[3] }, paw);
+    });
+    svg("text", { x: 9, y: 42, "class": "bancnota-cat" }, node).textContent = value;
+    svg("text", { x: 87, y: 50, "class": "bancnota-lei" }, node).textContent = value === 1 ? " leu" : " lei";
+    return node;
+  }
+
+  // Imaginea „@bani 5 1 1”.
+  function moneyPicture(values) {
+    var node = el("span", "bani-poza");
+    node.dataset.bani = values;
+    node.setAttribute("role", "img");
+    node.setAttribute("aria-label", "Bancnote: " + values.split(" ").map(function (v) { return lei(Number(v)); }).join(", "));
+    values.split(" ").forEach(function (v) { node.appendChild(note(Number(v))); });
+    return node;
+  }
+
+  var ROOM = 8; // câte bancnote încap pe tejghea
+
+  // o.marfa: [["🍎", 3], …]; o.bani: ce bancnote sunt în portofel. Copilul pune prețul întreg sau, cu o.platit, restul.
+  add("piata", function (o, tools, done) {
+    var price = o.marfa.reduce(function (sum, m) { return sum + m[1]; }, 0);
+    var goal = o.platit ? o.platit - price : price;
+    var tries = 0;
+    var game = el("div", "piata-joc");
+    var goods = el("div", "piata-marfa");
+    o.marfa.forEach(function (m) {
+      var item = el("div", "piata-produs");
+      item.appendChild(portrait(m[0]));
+      item.appendChild(el("span", "piata-pret", lei(m[1])));
+      goods.appendChild(item);
+    });
+    if (o.platit) {
+      var paid = el("div", "piata-produs piata-platit");
+      paid.appendChild(moneyPicture(String(o.platit)));
+      paid.appendChild(el("span", "piata-pret", "plătește"));
+      goods.appendChild(paid);
+    }
+    var counter = el("div", "piata-tejghea");
+    counter.setAttribute("role", "group");
+    counter.setAttribute("aria-label", o.platit ? "Restul, pe tejghea" : "Banii, pe tejghea");
+    var tell = el("p", "piata-suma");
+    tell.setAttribute("aria-live", "polite");
+    var purse = el("div", "piata-portofel");
+    purse.setAttribute("role", "group");
+    purse.setAttribute("aria-label", "Portofelul");
+
+    function laid() { return Array.from(counter.querySelectorAll("button")); }
+    function sum() { return laid().reduce(function (total, n) { return total + Number(n.dataset.lei); }, 0); }
+
+    function changed() {
+      game.querySelectorAll(".is-hint").forEach(function (n) { n.classList.remove("is-hint"); });
+      if (tries) tell.textContent = "Ai pus " + lei(sum());
+    }
+
+    function put(value) {
+      if (J.isLocked()) return;
+      if (laid().length === ROOM) { // nu mai e loc: se ia ceva înapoi
+        J.replay(counter, "e-plin");
+        return;
+      }
+      var node = button("piata-ban", undefined, "Bancnota „" + value + (value === 1 ? " leu" : " lei") + "”: ia-o înapoi");
+      node.dataset.lei = value;
+      node.appendChild(note(value));
+      node.addEventListener("click", function () {
+        if (J.isLocked()) return;
+        var next = node.nextSibling || node.previousSibling;
+        node.remove();
+        (next || purse.firstChild).focus({ preventScroll: true }); // tastatura rămâne pe tejghea
+        J.notes("tap");
+        changed();
+      });
+      counter.appendChild(node);
+      J.notes("couple");
+      changed();
+    }
+
+    o.bani.forEach(function (value) {
+      var node = button("piata-ban", undefined, "Bancnota „" + value + (value === 1 ? " leu" : " lei") + "”: pune-o pe tejghea");
+      node.dataset.lei = value;
+      node.appendChild(note(value));
+      J.draggable(node, function () { return [counter]; }, function (target, ghost) {
+        ghost.remove();
+        node.classList.remove("is-lifted");
+        put(value);
+      }, function () { put(value); });
+      purse.appendChild(node);
+    });
+
+    var ready = button("pill mec-gata", "Gata!");
+    ready.addEventListener("click", function () {
+      if (J.isLocked()) return;
+      if (sum() === goal) {
+        game.classList.add("e-bun");
+        done();
+        return;
+      }
+      tries++;
+      J.wrong(counter);
+      changed(); // de acum se vede cât e pe tejghea
+      if (tries < J.HINT_AFTER) return;
+      var left = goal - sum();
+      var next = o.bani.filter(function (v) { return v <= left; }).pop(); // cea mai mare bancnotă care încă încape în sumă
+      (next ? [purse.children[o.bani.indexOf(next)]] : laid()).forEach(function (n) { n.classList.add("is-hint"); });
+    });
+    var foot = el("div", "mec-jos");
+    foot.appendChild(tell);
+    foot.appendChild(ready);
+    [goods, counter, purse, foot].forEach(function (node) { game.appendChild(node); });
+    J.area.appendChild(game);
+  });
+
+  // ---------- TAIE: părți egale, împărțite la prieteni ----------
+
+  // Un sfert de turtă sau de pizza, cu vârful în (0, 0), rotit cu câte 90 de grade: toate bucățile ies la fel.
+  function quarter(shape, turn, parent) {
+    var g = svg("g", { transform: "rotate(" + turn + ")" }, parent);
+    svg("path", { d: "M0 0L0 -100A100 100 0 0 1 100 0Z", "class": "taie-coaja" }, g);
+    svg("path", { d: "M0 0L0 -87A87 87 0 0 1 87 0Z", "class": "taie-umplutura" }, g);
+    (shape === "pizza" ? [[34, -34, 12], [22, -67, 9], [67, -22, 9]] : [[25, -25, 6], [21, -64, 6], [64, -21, 6], [50, -50, 6]]).forEach(function (c) {
+      svg("circle", { cx: c[0], cy: c[1], r: c[2], "class": "taie-bulina" }, g);
+    });
+  }
+
+  // Bucata i din `parts`: la două, jumătatea din dreapta și cea din stânga; la patru, sferturile, de sus din dreapta.
+  function slice(shape, parts, i) {
+    var view = parts === 2 ? [["0 -102 102 204"], ["-102 -102 102 204"]][i][0] :
+      ["0 -102 102 102", "0 0 102 102", "-102 0 102 102", "-102 -102 102 102"][i];
+    var node = svg("svg", { viewBox: view, "class": "taie-desen e-" + shape, "aria-hidden": "true" });
+    if (parts === 4) quarter(shape, 90 * i, node);
+    else [0, 1].forEach(function (k) { quarter(shape, 180 * i + 90 * k, node); });
+    return node;
+  }
+
+  add("taie", function (o, tools, done) {
+    var share = o.parti / o.prieteni.length;
+    var game = el("div", "taie-joc");
+    var table = el("div", "taie-masa");
+    var cake = button("taie-turta");
+    var drawing = svg("svg", { viewBox: "-108 -108 216 216", "class": "taie-desen e-" + o.forma, "aria-hidden": "true" }, cake);
+    [0, 90, 180, 270].forEach(function (turn) { quarter(o.forma, turn, drawing); });
+    var lines = (o.parti === 2 ? [90] : [90, 0]).map(function (turn) { // întâi de sus în jos, apoi de la stânga la dreapta
+      var g = svg("g", { transform: "rotate(" + turn + ")" }, drawing);
+      return { turn: turn, dash: svg("path", { d: "M-106 0L106 0", "class": "taie-linie" }, g), cut: svg("path", { d: "M-106 0L106 0", "class": "taie-taietura" }, g) };
+    });
+    var now = 0;
+    var pieces = [];
+    table.appendChild(cake);
+    game.appendChild(table);
+
+    var row = el("div", "taie-prieteni");
+    var friends = o.prieteni.map(function (id) {
+      var node = button("taie-prieten");
+      var plate = el("span", "taie-farfurie");
+      var face = el("span", "taie-fata");
+      face.appendChild(J.image(id));
+      node.appendChild(face);
+      node.appendChild(plate);
+      var friend = { node: node, plate: plate, name: FRIENDS[id], got: 0 };
+      node.addEventListener("click", function () {
+        if (J.isLocked()) return;
+        if (now < lines.length) { // întâi se taie
+          J.replay(cake, "e-puls");
+          return;
+        }
+        var piece = pieces.filter(function (p) { return !p.disabled; })[0];
+        if (piece) give(piece, friend);
+      });
+      name(friend);
+      row.appendChild(node);
+      return friend;
+    });
+    game.appendChild(row);
+    J.area.appendChild(game);
+
+    function name(friend) {
+      friend.node.setAttribute("aria-label", friend.name + ": " + (friend.got === 1 ? "o bucată" : friend.got === 2 ? "două bucăți" : "nicio bucată"));
+    }
+
+    function draw() {
+      lines.forEach(function (line, i) {
+        line.dash.style.visibility = i === now ? "visible" : "hidden";
+        line.cut.style.strokeDasharray = i < now ? "none" : "0 999";
+        line.cut.style.visibility = i < now ? "visible" : "hidden";
+      });
+      cake.setAttribute("aria-label", "Taie pe linia punctată" + (lines.length > 1 ? ", tăietura " + (now + 1) + " din " + lines.length : ""));
+    }
+
+    function cut() {
+      if (J.isLocked() || now === lines.length) return;
+      now++;
+      J.notes("flip");
+      if (now < lines.length) { draw(); return; }
+      var focused = document.activeElement === cake;
+      cake.remove();
+      var plate = el("div", "taie-bucati parti-" + o.parti);
+      // pe ecran, de la stânga la dreapta și de sus în jos
+      (o.parti === 2 ? [1, 0] : [3, 0, 2, 1]).forEach(function (i, k) {
+        var piece = button("taie-bucata", undefined, "Bucata " + (k + 1) + " din " + o.parti);
+        piece.appendChild(slice(o.forma, o.parti, i));
+        J.draggable(piece, function () { return friends.map(function (f) { return f.node; }); }, function (hit, ghost) {
+          give(piece, friends.filter(function (f) { return f.node === hit; })[0], ghost);
+        }, function () { give(piece, neediest()); });
+        pieces.push(piece);
+        plate.appendChild(piece);
+      });
+      table.appendChild(plate);
+      if (focused) pieces[0].focus({ preventScroll: true });
+      J.rest();
+    }
+
+    function neediest() { return friends.reduce(function (a, b) { return b.got < a.got ? b : a; }); }
+
+    function give(piece, friend, ghost) {
+      if (friend.got === share) { // are deja partea lui: ceilalți așteaptă
+        if (ghost) ghost.back();
+        J.wrong(friend.node);
+        friends.forEach(function (f) { f.node.classList.toggle("is-hint", f.got < share); });
+        return;
+      }
+      friends.forEach(function (f) { f.node.classList.remove("is-hint"); });
+      friend.got++;
+      name(friend);
+      ghost = ghost || J.lift(piece);
+      piece.disabled = true;
+      piece.classList.add("is-gone");
+      var put = friend.plate.appendChild(el("span", "taie-primita"));
+      put.appendChild(piece.firstChild.cloneNode(true));
+      var last = pieces.every(function (p) { return p.disabled; });
+      if (!last) {
+        J.notes("pop");
+        if (document.activeElement === piece || document.activeElement === document.body) pieces.filter(function (p) { return !p.disabled; })[0].focus({ preventScroll: true });
+      }
+      ghost.into(put, function () { if (last) done(); });
+    }
+
+    // Degetul tras pe linie taie pe măsură ce merge; o atingere taie toată linia.
+    var finger = null;
+    cake.addEventListener("pointerdown", function (event) {
+      if (finger || J.isLocked()) return;
+      finger = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      try { cake.setPointerCapture(event.pointerId); } catch (e) { /* degetul s-a ridicat deja */ }
+    });
+    cake.addEventListener("pointermove", function (event) {
+      if (!finger || event.pointerId !== finger.id || finger.cut) return;
+      var line = lines[now];
+      var way = Math.abs(line.turn ? event.clientY - finger.y : event.clientX - finger.x) / cake.getBoundingClientRect().width;
+      line.cut.style.visibility = "visible";
+      line.cut.style.strokeDasharray = 212 * Math.min(1, way * 1.5) + " 999";
+      if (way < 0.6) return;
+      finger.cut = true;
+      cut();
+    });
+    ["pointerup", "pointercancel"].forEach(function (type) {
+      cake.addEventListener(type, function (event) {
+        if (!finger || event.pointerId !== finger.id) return;
+        var mine = finger;
+        finger = null;
+        if (mine.cut) skipped = event.timeStamp;
+        else draw();
+      });
+    });
+    var skipped = -1e9; // click-ul de la sfârșitul tragerii nu mai taie o dată
+    cake.addEventListener("click", function (event) { if (event.timeStamp - skipped > 400) cut(); });
+
+    draw();
+  });
+
+  return { add: add, knows: knows, play: play, clock: function (time) { return face(time).node; }, money: moneyPicture, hands: handsPicture, SIGNS: SIGNS };
 })();

@@ -467,6 +467,29 @@
    }
   },
   {
+   "id": "bani-rest",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "masuri",
+   "title": "Cât rest primesc?",
+   "icon": "🧾",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "20 − 13 = 7", "teach": "Restul e diferența dintre banii dați și preț. Dai douăzeci de lei, costă treisprezece, primești șapte.", "ask": "O carte costă douăzeci și opt de lei. Dai treizeci. Cât rest primești?", "options": ["2 lei", "12 lei", "8 lei"], "askPic": "30 − 28"},
+    {"pic": "@bani 20 50 100", "teach": "Avem bancnote de unu, cinci, zece, douăzeci, cincizeci, o sută, două sute și cinci sute de lei.", "ask": "Care bancnotă nu există?", "options": ["30 de lei", "20 de lei", "50 de lei"]},
+    {"pic": "70 + 30 = 100", "teach": "Poți afla restul numărând înainte: de la șaptezeci până la o sută mai sunt treizeci.", "ask": "Jocul costă șaizeci și cinci de lei. Dai o sută. Ce rest primești?", "options": ["35 de lei", "45 de lei", "25 de lei"], "askPic": "65 + … = 100"},
+    {"pic": "@bani 5 1 1", "teach": "Același rest se poate da în mai multe feluri. Șapte lei pot fi un cinci și doi de unu.", "ask": "Unde e un rest de doisprezece lei?", "options": ["@bani 10 1 1", "@bani 10 1", "@bani 5 5 1"]},
+    {"pic": "15 − 15 = 0", "teach": "Dacă dai exact cât costă, nu mai primești rest.", "ask": "Biletul costă patruzeci de lei. Cu ce plătești fără rest?", "options": ["@bani 20 20", "@bani 20 10", "@bani 50"]},
+    {"pic": "🧾 👀", "teach": "Restul se numără pe loc. Oricine se poate încurca, chiar și un leu priceput!", "ask": "Trebuia să primești nouă lei. Cât lipsește?", "options": ["1 leu", "2 lei", "nimic"], "askPic": "@bani 5 1 1 1"}
+   ],
+   "practica": [
+    {"mec": "piata", "say": "Cartea costă douăzeci și șase de lei. Pune suma exactă!", "marfa": [["📕", 26]], "bani": [1, 5, 10, 20]},
+    {"mec": "piata", "say": "Tu ești vânzătorul! Pufi dă douăzeci de lei pe minge. Pune-i restul.", "marfa": [["⚽", 13]], "platit": 20, "bani": [1, 5, 10]},
+    {"mec": "piata", "say": "Hopi cumpără un ghiozdan și dă cincizeci de lei. Cât rest primește?", "marfa": [["🎒", 38]], "platit": 50, "bani": [1, 5, 10]},
+    {"mec": "piata", "say": "Mia ia două jucării și plătește cu o sută de lei. Pune-i restul!", "marfa": [["🧸", 45], ["🧩", 20]], "platit": 100, "bani": [1, 5, 10, 20]}
+   ]
+  },
+  {
    "id": "corpuri-2",
    "age": "7-8",
    "subject": "matematica",

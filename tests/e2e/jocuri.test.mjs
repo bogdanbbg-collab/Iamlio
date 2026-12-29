@@ -70,7 +70,7 @@ async function open(p, game, section = "jocuri") {
 const layoutProblems = (p) => p.evaluate(() => {
   const found = [];
   const boxes = [];
-  for (const e of document.querySelectorAll("#game button, #area .picture, #area .sum, #area .sequence, #area .slots, #area .lesson-picture, #area .order-done, #area .mec-urma, #area .ceas-cadran, #area .scena-tabla, #area .lab-tabla, #area .lab-sir, #area .opt, #ask, #game-title")) {
+  for (const e of document.querySelectorAll("#game button, #area .picture, #area .sum, #area .sequence, #area .slots, #area .lesson-picture, #area .order-done, #area .mec-urma, #area .ceas-cadran, #area .scena-tabla, #area .lab-tabla, #area .lab-sir, #area .ritm-semne, #area .ritm-prieten, #area .sufla-text, #area .sufla-desen, #area .degete-mana, #area .piata-marfa, #area .piata-tejghea, #area .taie-masa, #area .mec-jos p:not(:empty), #area .opt, #ask, #game-title")) {
     const r = e.getBoundingClientRect();
     if (!r.width || getComputedStyle(e).visibility === "hidden") continue;
     const name = `${e.className || e.id} ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}`;
@@ -528,12 +528,12 @@ async function playLesson(p, lesson, mistakes) {
     assert.deepEqual(await layoutProblems(p), [], `${lesson.id}, ecranul ${steps + 1}`);
     // CAPTURI_LECTII=<folder>: fiecare ecran al fiecărei lecții, pentru cine le privește înainte de publicare
     if (process.env.CAPTURI_LECTII) await p.screenshot({ path: join(process.env.CAPTURI_LECTII, `${lesson.id}-${String(steps + 1).padStart(2, "0")}.jpg`), type: "jpeg", quality: 80 });
-    await p.evaluate(({ content, wrong, solver }) => {
+    await p.evaluate(async ({ content, wrong, solver }) => {
       const way = new Function(`return ${solver}`)();
       const all = (s) => [...document.querySelectorAll(`#area ${s}`)];
       const ask = document.querySelector("#ask").textContent;
       all("button").forEach((b) => b.classList.add("is-old")); // ecranul următor are butoane noi
-      const label = (n) => n.querySelector("[data-ceas]")?.dataset.ceas ?? n.textContent.trim(); // un ceas: ora pe care o arată
+      const label = (n) => n.querySelector("[data-ceas]")?.dataset.ceas ?? n.querySelector("[data-bani]")?.dataset.bani ?? n.textContent.trim(); // un ceas: ora pe care o arată
       const flat = (o) => o.replace(/^@\w+ /, "").replace(/ /g, "");
       const go = document.querySelector("#area .go");
       if (go) return go.click();
@@ -553,6 +553,36 @@ async function playLesson(p, lesson, mistakes) {
       if (all(".mec-labirint").length) {
         for (const c of way(screen)) document.querySelector(`#area [data-comanda="${c}"]`).click();
         return document.querySelector("#area .lab-porneste")?.click();
+      }
+      const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+      if (screen?.mec === "ritm") { // bătaia prietenului se așteaptă
+        const beats = screen.ritm.replace(/-/g, "");
+        if (screen.prieten) all(".ritm-toba")[0].click();
+        for (const [i, beat] of [...beats].entries()) {
+          if (beat === ".") continue;
+          for (let k = 0; k < 400 && all(".ritm-semn.is-done:not(.e-pauza)").length < i; k++) await pause(100);
+          all(".ritm-toba")[beat === "t" && all(".ritm-toba").length > 1 ? 1 : 0].click();
+        }
+        return;
+      }
+      if (screen?.mec === "sufla") return all(".sufla-desen")[0].click();
+      if (screen?.mec === "degete") {
+        const up = () => all('.deget-buton[aria-pressed="true"]').length;
+        while (up() < screen.tinta) all('.deget-buton[aria-pressed="false"]')[0].click();
+        while (up() > screen.tinta) all('.deget-buton[aria-pressed="true"]')[0].click();
+        return all(".mec-gata")[0].click();
+      }
+      if (screen?.mec === "piata") {
+        const price = screen.marfa.reduce((sum, [, lei]) => sum + lei, 0);
+        let left = screen.platit ? screen.platit - price : price;
+        for (const value of [...screen.bani].reverse()) for (; left >= value; left -= value) all(`.piata-portofel [data-lei="${value}"]`)[0].click();
+        all(".mec-gata")[0].click();
+        return all("button").forEach((b) => b.classList.add("is-old")); // și bancnotele de pe tejghea sunt ale ecranului acesta
+      }
+      if (screen?.mec === "taie") {
+        while (all(".taie-turta").length) all(".taie-turta")[0].click();
+        for (let i = 0; i < screen.parti; i++) all(".taie-prieten")[i % screen.prieteni.length].click();
+        return;
       }
       if (all(".bin").length) {
         for (let i = content.sort.groups.flatMap((g) => g.items).length; i > 0; i--) {
@@ -1037,9 +1067,214 @@ test("scenă și labirint: ecranul rămâne după reîncărcare, iar accesibilit
   await p.context().close();
 });
 
+// ---------- mecanicile: ritmul, respirația, degetele, piața și turta ----------
+
+const count = (p, selector) => p.locator(`#area ${selector}`).count();
+const noReproach = async (p) => assert.equal(await p.evaluate(() => JSON.parse(sessionStorage.getItem("iamlio-in-joc")).mistakes), 0, "fără greșeli notate");
+
+test("ritm: Lio îl arată și cu sunetul oprit; toba nepotrivită nu e o greșeală, ci o arată pe cealaltă", async () => {
+  const p = await page(SCREENS.telefon);
+  await p.addInitScript(() => {
+    localStorage.setItem("iamlio-sunete", "0");
+    window.lit = [];
+    document.addEventListener("DOMContentLoaded", () => new MutationObserver((list) => list.forEach((m) => {
+      if (m.target.matches?.(".ritm-semn.is-on") && m.target !== window.last) window.lit.push((window.last = m.target) &&m.target.className.match(/e-\w+/)[0]);
+    })).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true }));
+  });
+  await openPractice(p, "tare-incet", 4); // încet, încet, tare
+  await p.waitForFunction(() => window.lit.length >= 3 && !document.querySelector(".ritm-semn.is-on"));
+  assert.deepEqual(await p.evaluate(() => window.lit), ["e-incet", "e-incet", "e-tare"]);
+  assert.deepEqual(await p.evaluate(() => window.spoken), [], "nu se aude nimic");
+  const [big, small] = [".ritm-toba >> nth=0", ".ritm-toba >> nth=1"];
+  await p.click(big);
+  assert.equal(await count(p, ".is-done"), 0);
+  assert.equal(await count(p, ".e-mica.is-hint"), 1);
+  await p.click(small);
+  assert.equal(await count(p, ".is-hint"), 0);
+  await p.evaluate(() => { window.lit.length = 0; window.last = null; });
+  await p.click("#game-lio"); // Lio arată din nou, iar ce a bătut copilul rămâne
+  await p.waitForFunction(() => window.lit.length >= 3);
+  assert.equal(await count(p, ".is-done"), 1);
+  await p.focus(small);
+  await p.keyboard.press("Space");
+  const before = await barOf(p);
+  await noReproach(p);
+  await p.focus(big);
+  await p.keyboard.press("Enter");
+  await stepAfter(p, before);
+  assert.equal(await p.evaluate(() => JSON.parse(sessionStorage.getItem("iamlio-in-joc")).mistakes), 0);
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("ritm: pauza trece singură, numerele se aud, iar la rând copilul nu poate bate înaintea prietenului", async () => {
+  const p = await page(SCREENS["telefon mic"]);
+  await openPractice(p, "tare-incet", 3); // două bătăi, pauză, una
+  await p.click(".ritm-toba");
+  await p.click(".ritm-toba");
+  assert.equal(await count(p, ".e-pauza.is-done"), 1);
+  await openPractice(p, "pana10-cant", 1);
+  const start = await barOf(p);
+  await p.evaluate(() => { window.spoken.length = 0; });
+  for (let i = 0; i < 5; i++) await p.click(".ritm-toba");
+  await stepAfter(p, start);
+  assert.deepEqual((await p.evaluate(() => window.spoken)).filter((s) => s.includes("numar-")).map((s) => s.match(/(numar-\d+)/)[1]), [1, 2, 3, 4, 5].map((n) => `numar-${n}`));
+  await openPractice(p, "astept-randul", 3); // Pufi bate de cinci ori
+  const before = await barOf(p);
+  await p.evaluate(() => { for (let i = 0; i < 9; i++) document.querySelector(".ritm-toba").click(); });
+  assert.equal(await count(p, ".is-done"), 0, "încă nu e rândul copilului");
+  await p.waitForFunction(() => document.querySelectorAll(".e-asteptat.is-done").length === 5 && !document.querySelector(".e-asteapta"));
+  assert.equal(await barOf(p), before, "bătaia copilului se așteaptă oricât");
+  await noReproach(p);
+  await p.click(".ritm-toba");
+  await stepAfter(p, before);
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("suflă: trei respirații, expirul mai lung decât inspirul; se poate trece mai departe oricând", async () => {
+  const p = await page(SCREENS.telefon);
+  await openPractice(p, "respir-leu", 1);
+  const before = await barOf(p);
+  await p.evaluate(() => {
+    window.phases = [];
+    const text = document.querySelector(".sufla-text");
+    new MutationObserver(() => window.phases.push([text.textContent.replace(/^\P{L}+/u, ""), performance.now()])).observe(text, { childList: true });
+  });
+  await p.focus(".sufla-desen");
+  await p.keyboard.press("Enter");
+  await p.keyboard.press("Enter"); // a doua apăsare nu pornește altă numărătoare
+  await stepAfter(p, before);
+  const phases = (await p.evaluate(() => window.phases)).filter(([x], i, all) => !i || all[i - 1][0] !== x);
+  assert.deepEqual(phases.map(([x]) => x), Array(3).fill(["Trage aer", "Suflă încet", "Bine!"]).flat());
+  assert.ok(phases[2][1] - phases[1][1] > phases[1][1] - phases[0][1], "suflatul durează mai mult");
+  // și fără nicio respirație, sau în mijlocul uneia
+  for (const started of [false, true]) {
+    await openPractice(p, "respir-leu", 2);
+    const bar = await barOf(p);
+    if (started) await p.click(".sufla-desen");
+    await p.click(".sufla-gata");
+    await stepAfter(p, bar);
+    await p.waitForSelector("#area .order-item");
+    await p.waitForTimeout(400);
+    assert.equal(await count(p, ".order-item"), 3, "respirația întreruptă nu sare peste ecranul următor");
+    await noReproach(p);
+  }
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("degete: se ridică și se culcă la atingere și din tastatură; după o greșeală se vede câte sunt sus și jos", async () => {
+  const p = await page(SCREENS["telefon mic"]);
+  await openPractice(p, "zece-degete", 2); // toate sus, de culcat patru
+  const up = () => count(p, '.deget-buton[aria-pressed="true"]');
+  const drawn = () => p.evaluate(() => [...document.querySelectorAll(".mana-culcat")].filter((g) => g.style.display === "none").length);
+  assert.deepEqual([await up(), await drawn()], [10, 10]);
+  assert.equal(await p.textContent(".degete-cate"), "");
+  await p.click(".deget-buton >> nth=0");
+  await p.click(".mec-gata");
+  assert.equal(await p.textContent(".degete-cate"), "9 sus, 1 jos");
+  assert.equal(await count(p, ".is-hint"), 0);
+  await p.click(".mec-gata");
+  assert.equal(await count(p, '.deget-buton.is-hint[aria-pressed="true"]'), 1, "după două greșeli se arată un deget de culcat");
+  await p.focus(".deget-buton >> nth=5");
+  for (const key of ["Space", "Tab", "Enter", "Tab", "Space", "Space", "Space"]) await p.keyboard.press(key);
+  assert.deepEqual([await up(), await drawn(), await p.textContent(".degete-cate")], [6, 6, "6 sus, 4 jos"]);
+  const before = await barOf(p);
+  await p.click(".mec-gata");
+  await stepAfter(p, before);
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("piața: sume greșite, bani luați înapoi, tejghea plină, bancnota trasă cu degetul și restul", async () => {
+  const p = await page(SCREENS.telefon);
+  const purse = (value) => p.click(`.piata-portofel [data-lei="${value}"]`);
+  await openPractice(p, "bani-1", 1); // mărul: 3 lei, cu bancnote de 1 și 5
+  await purse(5);
+  await p.click(".mec-gata");
+  assert.equal(await p.textContent(".piata-suma"), "Ai pus 5 lei");
+  await p.click(".mec-gata");
+  assert.equal(await count(p, ".piata-tejghea .is-hint"), 1, "prea mult: se arată ce se ia înapoi");
+  await p.focus(".piata-tejghea .piata-ban");
+  await p.keyboard.press("Enter");
+  assert.equal(await p.textContent(".piata-suma"), "Ai pus 0 lei");
+  assert.equal(await p.evaluate(() => document.activeElement.dataset.lei), "1", "tastatura nu se pierde");
+  for (let i = 0; i < 12; i++) await purse(1);
+  assert.equal(await count(p, ".piata-tejghea .piata-ban"), 8, "mai multe nu încap");
+  assert.deepEqual(await layoutProblems(p), []);
+  for (let i = 0; i < 6; i++) await p.click(".piata-tejghea .piata-ban >> nth=0");
+  await p.click(".mec-gata");
+  assert.equal(await count(p, '.piata-portofel .is-hint[data-lei="1"]'), 1, "prea puțin: se arată bancnota potrivită");
+  const from = await p.locator('.piata-portofel [data-lei="1"]').boundingBox();
+  const to = await p.locator(".piata-tejghea").boundingBox();
+  await p.mouse.move(from.x + 20, from.y + 20);
+  await p.mouse.down();
+  await p.mouse.move(to.x + to.width - 30, to.y + 40, { steps: 6 });
+  await p.mouse.up();
+  assert.equal(await p.textContent(".piata-suma"), "Ai pus 3 lei");
+  assert.equal(await p.locator(".luat, .is-lifted").count(), 0);
+  let before = await barOf(p);
+  await p.click(".mec-gata");
+  await stepAfter(p, before);
+  await openPractice(p, "bani-rest", 2); // mingea: 13 lei, plătită cu 20
+  await purse(10);
+  await purse(1);
+  await purse(1);
+  await purse(1); // prețul nu e restul
+  await p.click(".mec-gata");
+  assert.equal(await p.textContent(".piata-suma"), "Ai pus 13 lei");
+  await p.click('.piata-tejghea [data-lei="10"]');
+  await p.click('.piata-tejghea [data-lei="1"]');
+  await purse(5);
+  before = await barOf(p);
+  await p.click(".mec-gata");
+  await stepAfter(p, before);
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("taie: pe linie cu degetul sau dintr-o atingere; nimeni nu primește două bucăți cât altul n-are niciuna", async () => {
+  const p = await page(SCREENS.telefon);
+  await openPractice(p, "impart", 3); // patru bucăți, doi prieteni
+  await p.click(".taie-prieten >> nth=0");
+  assert.equal(await count(p, ".taie-primita"), 0, "întâi se taie");
+  const c = await p.locator(".taie-turta").boundingBox();
+  const x = c.x + c.width / 2, y = c.y + c.height / 2;
+  const line = () => p.getAttribute(".taie-turta", "aria-label");
+  await drag(p, [[x, c.y + 8], [x, c.y + 20], [x, c.y + 40]]); // o zgârietură scurtă e o atingere: taie linia de acum
+  assert.match(await line(), /2 din 2/);
+  await drag(p, Array.from({ length: 12 }, (_, i) => [c.x + 8 + i * (c.width - 16) / 11, y + 4 * Math.sin(i)]));
+  assert.equal(await count(p, ".taie-bucata"), 4);
+  assert.deepEqual(await layoutProblems(p), []);
+  const areas = await p.$$eval(".taie-bucata", (all) => all.map((b) => Math.round(b.getBoundingClientRect().width * b.getBoundingClientRect().height)));
+  assert.ok(Math.max(...areas) - Math.min(...areas) < 200, `bucăți egale: ${areas}`);
+  const piece = await p.locator(".taie-bucata:not(:disabled) >> nth=0").boundingBox();
+  const friend = await p.locator(".taie-prieten >> nth=1").boundingBox();
+  await drag(p, [[piece.x + piece.width / 2, piece.y + piece.height / 2], [piece.x + 60, piece.y + 90], [friend.x + friend.width / 2, friend.y + friend.height / 2]]);
+  assert.equal(await p.getAttribute(".taie-prieten >> nth=1", "aria-label"), "Hopi: o bucată");
+  await p.click(".taie-prieten >> nth=1");
+  await p.click(".taie-prieten >> nth=1"); // a treia pentru Hopi: nu
+  assert.equal(await p.getAttribute(".taie-prieten >> nth=1", "aria-label"), "Hopi: două bucăți");
+  assert.equal(await count(p, ".taie-prieten.is-hint"), 1, "se vede cine mai are de primit");
+  await p.click(".taie-prieten >> nth=0");
+  let before = await barOf(p);
+  await p.click(".taie-bucata:not(:disabled)"); // atinsă, bucata merge la cine are mai puține
+  await stepAfter(p, before);
+  // numai din tastatură
+  await openPractice(p, "impart", 2);
+  before = await barOf(p);
+  await p.focus(".taie-turta");
+  for (const key of ["Enter", "Space", "Enter", "Space", "Enter", "Space"]) await p.keyboard.press(key); // două tăieturi, patru felii
+  await stepAfter(p, before);
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
 test("mecanici: ecranul de acum rămâne după reîncărcare, iar accesibilitatea e bună (axe)", async () => {
   const p = await page(SCREENS.telefon);
-  for (const [id, n] of [["litere-1", 2], ["ceas-fix", 1], ["ceas-fix", 3], ["en-ora", 1]]) {
+  for (const [id, n] of [["litere-1", 2], ["ceas-fix", 1], ["ceas-fix", 3], ["en-ora", 1],
+    ["tare-incet", 2], ["astept-randul", 1], ["furios-respir", 1], ["respir-leu", 1], ["zece-degete", 1], ["bani-1", 3], ["bani-rest", 4], ["impart", 2]]) {
     await openPractice(p, id, n);
     const before = [await barOf(p), await p.textContent("#ask")];
     await p.reload();

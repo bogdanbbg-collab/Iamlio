@@ -140,7 +140,65 @@ def check_maze(s):
         yield "capetele de drum arată la fel, deci replica trebuie să spună încotro"
 
 
-PRACTICE = {"urma": check_trace, "ceas": check_clock, "scena": check_scene, "labirint": check_maze}
+def check_rhythm(s):
+    beats = s.get("ritm", "")
+    if not re.fullmatch(r"[Tt.](?:-?[Tt.]){0,9}", beats) or beats[-1] == ".":
+        yield f"ritmul „{beats}”: cel mult 10 bătăi T (tare), t (încet), . (așteaptă), cu câte o pauză -; ultima e a copilului"
+    if ("." in beats) != (s.get("prieten") in {f"@{x}" for x in FRIENDS}):
+        yield "`prieten` (@lio, @mia, @pufi, @hopi) merge împreună cu bătăile „.”"
+    if s.get("numar") and "-" in beats:
+        yield "când se numără, ritmul nu are pauze"
+
+
+def check_breath(s):
+    if s.get("forma") not in ("floare", "nor"):
+        yield "`forma` e floare sau nor"
+
+
+def check_fingers(s):
+    if s.get("tinta") not in range(11) or s.get("start") not in range(11) or s["tinta"] == s["start"]:
+        yield "`tinta` și `start` sunt numere diferite, de la 0 la 10"
+
+
+def check_market(s):
+    goods, notes = s.get("marfa") or [], s.get("bani") or []
+    if not 1 <= len(goods) <= 2 or any(not EMOJI.fullmatch(icon) or type(price) is not int or price < 1 for icon, price in goods):
+        yield "`marfa`: unul sau două produse, [emoji, preț în lei întregi]"
+        return
+    if not 2 <= len(notes) <= 4 or notes != sorted(set(notes)) or set(notes) - LEI:
+        yield f"`bani`: 2–4 bancnote care există, în ordine ({sorted(LEI)})"
+        return
+    price = sum(p for _, p in goods)
+    goal = s["platit"] - price if "platit" in s else price
+    if "platit" in s and s["platit"] not in LEI:
+        yield f"nu există o bancnotă de {s['platit']} lei"
+    ways = [0] + [99] * max(goal, 0)  # cu câte bancnote se poate face fiecare sumă
+    for total in range(1, goal + 1):
+        ways[total] = min([ways[total - n] + 1 for n in notes if n <= total] or [99])
+    if goal < 1 or ways[goal] > 5:
+        yield f"suma de pus ({goal} lei) trebuie să iasă din cel mult 5 bancnote"
+
+
+def check_cut(s):
+    friends = s.get("prieteni") or []
+    if s.get("forma") not in ("turta", "pizza") or s.get("parti") not in (2, 4):
+        yield "`forma` e turta sau pizza, iar `parti` 2 sau 4"
+    elif len(friends) < 2 or set(friends) - FRIENDS or len(set(friends)) != len(friends) or s["parti"] % len(friends):
+        yield "`prieteni`: 2–4 dintre lio, mia, pufi, hopi, ca bucățile să ajungă egal la toți"
+
+
+FRIENDS = {"lio", "mia", "pufi", "hopi"}
+LEI = {1, 5, 10, 20, 50, 100}  # bancnotele desenate de mecanici.js; toate există (BNR, emisiunea 2026)
+PRACTICE = {"urma": check_trace, "ceas": check_clock, "scena": check_scene, "labirint": check_maze,
+            "ritm": check_rhythm, "sufla": check_breath, "degete": check_fingers, "piata": check_market, "taie": check_cut}
+
+
+def made(text):
+    """Imaginile desenate de mecanici.js: un ceas, bancnote („@bani 5 1”), două palme („@degete 7”)."""
+    if text.startswith("@bani "):
+        values = text[6:].split(" ")
+        return len(values) <= 4 and all(v.isdigit() and int(v) in LEI for v in values)
+    return bool(CLOCK.fullmatch(text) or re.fullmatch(r"@degete (\d|10)", text))
 
 
 def icon_codes():
@@ -154,7 +212,7 @@ def code(emoji):
 
 def label(option):
     """Textul spus sau citit al unei variante, fără imagine."""
-    if CLOCK.fullmatch(option):
+    if made(option):
         return ""
     return EMOJI.sub("", re.sub(r"@[a-z]+", "", option)).strip()
 
@@ -228,12 +286,13 @@ def check(lesson, icons):
     if final and len(final["ask"]) > 100:
         fail("provocarea are întrebarea prea lungă")
     if lesson.get("practica"):
+        pictures += [s["pic"] for s in lesson["practica"] if "pic" in s] + [m[0] for s in lesson["practica"] for m in s.get("marfa", [])]
         out.extend(check_practice(lesson))
         pictures += [sign for s in lesson["practica"] for sign in s.get("semne", {}).values()]
     elif not final and not lesson.get("words"):
         fail("lipsește provocarea de la final (practica, sort sau order)")
     for text in pictures:
-        if CLOCK.fullmatch(text):
+        if made(text):
             continue
         for drawing in re.findall(r"@([a-z]+)", text):
             if drawing not in FLAGS and not (DRAWINGS / f"{drawing}.webp").exists():
