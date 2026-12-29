@@ -222,7 +222,7 @@
     {"pic": "@liosus", "teach": "Pe hartă îl vezi pe Lio de sus. Uită-te întâi încotro îi stă botul!", "ask": "Lio merge în susul hărții. Ce are în stânga lui?", "options": ["🏠 casa", "🌳 copacul", "🎪 circul"], "askPic": "@rascrucesus"},
     {"pic": "@rascrucejos", "teach": "Când Lio coboară pe hartă, spre tine, dreapta lui e în stânga ta.", "ask": "Lio coboară pe hartă. Ce are în stânga lui?", "options": ["🌳 copacul", "🏠 casa", "🎪 circul"], "askPic": "@rascrucejos"},
     {"pic": "@sageatainainte", "teach": "Înainte înseamnă încotro te uiți. Nu e mereu în susul hărții!", "ask": "Lio merge drept înainte. La ce ajunge?", "options": ["🎪 la circ", "🏠 la casă", "🌳 la copac"], "askPic": "@rascrucedreapta"},
-    {"pic": "@sageatastanga", "teach": "Ca s-o iei la stânga, faci un sfert de tură spre stânga ta, apoi mergi înainte.", "ask": "Lio privește casa. Face un sfert de tură la dreapta, apoi încă unul. Cum stă?", "options": ["cu spatele la casă", "cu fața la casă", "cu casa în stânga"]},
+    {"pic": "@sageatastanga", "teach": "Ca s-o iei la stânga, te întorci pe loc spre stânga ta, apoi mergi înainte.", "ask": "Lio privește casa, apoi se întoarce pe loc spre stânga. Unde e casa acum?", "options": ["în dreapta lui", "în stânga lui", "în fața lui"]},
     {"pic": "@sageataintoarcere", "teach": "La întoarcere, drumul e pe dos: unde ai luat-o la stânga, acum o iei la dreapta.", "ask": "Spre bunica, Lio a luat-o o dată la dreapta. La întoarcere, cum o ia?", "options": ["la stânga", "la dreapta", "drept înainte"]},
     {"pic": "🗼", "teach": "Un reper e ceva ușor de văzut, care stă pe loc și ne arată drumul: un turn, un pod.", "ask": "Îi explici lui Lio drumul. Ce reper alegi?", "options": ["🏰 castelul", "☁️ norul", "🐈 pisica"]}
    ],
