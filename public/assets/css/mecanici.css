@@ -31,7 +31,9 @@
 .ceas-buric { fill: var(--ink); }
 .ceas-indiciu path { stroke: #FFC42E; stroke-width: 17; }
 .lesson-picture .ceas-fata { width: 1.7em; height: 1.7em; }
-@media (max-height: 640px) {
+/* „twelve o'clock” stă pe un singur rând */
+.lesson-picture:has(.ceas-fata) + .word { white-space: nowrap; min-height: 48px; font-size: clamp(1.6rem, min(9vw, 8vh), 4.4rem); }
+@media (max-height: 740px) {
   .lesson-picture:has(+ .word) .ceas-fata { width: 1.35em; height: 1.35em; } /* ceasul, cuvântul englezesc și butonul */
 }
 .opt-icon .ceas-fata { width: 1.25em; height: 1.25em; margin: auto; }

@@ -190,11 +190,11 @@ class Practice(unittest.TestCase):
             return list(verifica_lectii.check_practice({"practica": list(screens), **lesson}))
 
         good = {"mec": "urma", "semn": "A", "say": "Scrie litera A!"}
-        clock = {"mec": "ceas", "ora": "3:30", "start": "2:45", "pas": 15, "say": "Pune ceasul!"}
+        clock = {"mec": "ceas", "ora": "3:30", "start": "3:00", "pas": 15, "say": "Pune ceasul!"}
         read = {"mec": "ceas", "ora": "3:30", "variante": ["3 și jumătate", "ora 6"], "say": "Ce oră e?"}
         self.assertEqual(wrong(good, clock, read), [])
         for bad in ({**good, "semn": "Q"}, {**good, "semn": "ABC"}, {**good, "say": "fără punct"}, {**good, "mec": "dans"},
-                    {**clock, "ora": "13:00"}, {**clock, "ora": "3:25"}, {**clock, "start": "3:30"}, {**clock, "start": "4:00"},
+                    {**clock, "ora": "13:00"}, {**clock, "ora": "3:25"}, {**clock, "start": "3:30"}, {**clock, "start": "4:00"}, {**clock, "start": "2:45"},
                     {**clock, "pas": 10}, {**clock, "en": "half past three"}, {**read, "variante": ["ora 3", "ora 3"]}):
             self.assertTrue(wrong(good, bad), bad)
         self.assertTrue(wrong(good), "un singur ecran e prea puțin")

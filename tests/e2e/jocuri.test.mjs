@@ -17,7 +17,7 @@ const BUILT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "build/s
 const PORT = 8990 + Math.floor(Math.random() * 100);
 const BASE = `http://127.0.0.1:${PORT}`;
 const GAMES = ["hraneste", "animale", "forme", "litere", "numara", "perechi", "cuvinte", "socoteste", "urmeaza"];
-const SCREENS = { "telefon mic": [320, 568], telefon: [390, 844], "telefon culcat": [667, 375], "telefon culcat, scund": [844, 340], "tabletă": [820, 1180], calculator: [1280, 800] };
+const SCREENS = { "telefon mic": [320, 568], telefon: [390, 844], "telefon culcat": [667, 375], "telefon culcat, scund": [844, 340], "tabletă": [820, 1180], calculator: [1280, 800], "telefon cu bare": [390, 664] };
 
 let server, browser, site;
 
@@ -349,7 +349,7 @@ test("o atingere dublă pe „Am înțeles” nu sare peste o explicație și nu
   assert.equal(await p.locator(".choice:disabled, .choice.is-right").count(), 0, "a doua atingere nu a răspuns la întrebare");
 });
 
-for (const [name, size] of Object.entries({ telefon: [390, 664], ...SCREENS })) {
+for (const [name, size] of Object.entries(SCREENS)) {
   test(`final, ${name}: stele mari, pe mijloc, iar Lio sare de două ori fără să le acopere`, async () => {
     const context = await browser.newContext({ viewport: { width: size[0], height: size[1] } }); // cu animații
     const p = await context.newPage();
@@ -674,6 +674,58 @@ test("urmă: fiecare semn din lecții se poate scrie dintr-o mișcare iute pe fi
   }));
 });
 
+test("urmă: mâzgăleala nu scrie litera, oricât de deasă, dar un deget care tremură mult o termină", async () => {
+  const p = await page(SCREENS.telefon);
+  const all = CONTENT.obisnuite.flatMap((l) => (l.practica || []).map((s, i) => [s.semn, l.id, i + 1]));
+  for (const sign of "ILSCȘ") {
+    const [, id, n] = all.find(([s]) => s === sign);
+    // zigzag dintr-o singură mișcare peste tot panoul, cu rânduri rare și dese, pornit din stânga sau din dreapta
+    for (const rows of [6, 9, 13, 20, 32, 50]) for (const side of [0, 1]) {
+      await openPractice(p, id, n);
+      const before = await barOf(p);
+      await p.evaluate(({ rows, side }) => { // trimis din pagină: sute de mișcări, una câte una, ar dura minute întregi
+        const panel = document.querySelector(".mec-urma"), b = panel.getBoundingClientRect(), last = rows * 8;
+        for (let k = 0; k <= last; k++) {
+          const [row, part] = [Math.floor(k / 8), (k % 8) / 8];
+          const x = b.x + 8 + (b.width - 16) * ((row + side) % 2 ? 1 - part : part), y = b.y + 8 + (b.height - 16) * k / last;
+          const send = (type) => panel.dispatchEvent(new PointerEvent(type, { clientX: x, clientY: y, pointerId: 7, isPrimary: true, bubbles: true }));
+          send(k ? "pointermove" : "pointerdown");
+          if (k === last) send("pointerup");
+        }
+      }, { rows, side });
+      await p.waitForTimeout(150);
+      assert.equal(await barOf(p), before, `${sign}: ${rows} rânduri`);
+      assert.equal(await p.locator(".mec-urma.e-gata").count(), 0, `${sign}: ${rows} rânduri`);
+      assert.equal(await p.locator(".urma-punct").count(), 1);
+    }
+    await openPractice(p, id, n); // tremurat: 13 px într-o parte și în alta
+    const before = await barOf(p);
+    for (let k = 0, count = await p.locator(".urma-drum path").count(); k < count; k++) await drag(p, await pathOf(p, k, 13));
+    await stepAfter(p, before);
+  }
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("urmă: după ce degetul iese cu mult din drum, urma se reia de unde a rămas, nu de mai departe", async () => {
+  const p = await page(SCREENS.telefon);
+  const [id, n] = CONTENT.obisnuite.flatMap((l) => (l.practica || []).map((s, i) => [s.semn, l.id, i + 1])).find(([s]) => s === "I").slice(1);
+  for (const back of [true, false]) {
+    await openPractice(p, id, n);
+    const before = await barOf(p);
+    const path = await pathOf(p, 0);
+    const [half, later] = [Math.floor(path.length / 2), Math.floor(path.length * 0.8)];
+    const out = [path[half][0] + 110, path[half][1]];
+    await drag(p, [...path.slice(0, half), out, ...path.slice(back ? Math.max(0, half - 3) : later)]);
+    if (back) await stepAfter(p, before);
+    else {
+      await p.waitForTimeout(150);
+      assert.equal(await barOf(p), before);
+    }
+  }
+  await p.context().close();
+});
+
 test("urmă: merge și din atingeri, punct cu punct, și numai din tastatură; pagina nu se derulează", async () => {
   const context = await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, reducedMotion: "reduce", bypassCSP: true });
   const p = await context.newPage();
@@ -718,13 +770,13 @@ const handsOf = (p) => p.evaluate(() => ["mic", "mare"].map((x) => parseFloat(do
 
 test("ceas: acul mare se trage, acul mic vine singur, puțin câte puțin; se așază la pas și trece peste ora douăsprezece", async () => {
   const p = await page(SCREENS.telefon);
-  await openPractice(p, "ceas-jumatate", 1); // de la 2:45 la 3:30
-  assert.deepEqual(await handsOf(p), [82.5, 270]);
+  await openPractice(p, "ceas-jumatate", 1); // de la 3:00 la 3:30
+  assert.deepEqual(await handsOf(p), [90, 0]);
   const c = await p.locator(".ceas-cadran .ceas-fata").boundingBox();
   const at = (minute, r = 0.36) => [c.x + c.width / 2 + c.width * r * Math.sin(minute * Math.PI / 30), c.y + c.height / 2 - c.height * r * Math.cos(minute * Math.PI / 30)];
-  await p.mouse.move(...at(45));
+  await p.mouse.move(...at(0));
   await p.mouse.down();
-  for (let m = 45; m <= 60 + 21; m += 3) await p.mouse.move(...at(m));
+  for (let m = 0; m <= 21; m += 3) await p.mouse.move(...at(m));
   let [small, big] = await handsOf(p);
   assert.ok(Math.abs(big - 21 * 6) < 2 && Math.abs(small - (90 + 10.5)) < 0.3, `în timpul mișcării: ${small}, ${big}`);
   await p.mouse.up();
@@ -739,9 +791,9 @@ test("ceas: acul mare se trage, acul mic vine singur, puțin câte puțin; se a�
   await p.click(".ceas-gata");
   await stepAfter(p, before);
   // tastatura, cu trecere peste douăsprezece înainte și înapoi
-  await openPractice(p, "ceas-jumatate", 4); // de la 11:45 la 12:30
+  await openPractice(p, "ceas-jumatate", 4); // de la 12:00 la 12:30
   await p.focus(".ceas-cadran");
-  for (const key of ["ArrowRight", "ArrowLeft", "ArrowLeft", "ArrowUp", "ArrowUp", "ArrowUp"]) await p.keyboard.press(key);
+  for (const key of ["ArrowLeft", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowUp"]) await p.keyboard.press(key);
   assert.equal(await p.getAttribute(".ceas-cadran", "aria-valuetext"), "ora douăsprezece și 15 minute");
   assert.deepEqual(await handsOf(p), [7.5, 90]);
   await p.keyboard.press("ArrowRight");
@@ -754,11 +806,20 @@ test("ceas: acul mare se trage, acul mic vine singur, puțin câte puțin; se a�
 
 test("ceas: după o atingere pe cadran, acul mare vine acolo; în engleză se aude și cuvântul", async () => {
   const p = await page(SCREENS["telefon mic"]);
-  await openPractice(p, "ceas-sfert", 1); // de la 3:30 la 4:15
-  const c = await p.locator(".ceas-cadran").boundingBox();
-  await p.mouse.click(c.x + c.width / 2, c.y + 12); // sus, la doisprezece
-  await p.mouse.click(c.x + c.width - 12, c.y + c.height / 2 + 6); // la trei, cam pe lângă
-  assert.deepEqual(await handsOf(p), [127.5, 90]);
+  // pe fiecare ecran de potrivit, o singură atingere pe minutul bun (chiar și cam pe lângă) duce la ora cerută
+  let screens = 0;
+  for (const lesson of CONTENT.obisnuite) for (const [i, { mec, start, ora }] of (lesson.practica || []).entries()) {
+    if (mec !== "ceas" || !start) continue;
+    for (const beside of [-1, 0, 1]) {
+      await openPractice(p, lesson.id, i + 1);
+      const c = await p.locator(".ceas-cadran").boundingBox();
+      const angle = (Number(ora.split(":")[1]) + beside) * Math.PI / 30;
+      await p.mouse.click(c.x + c.width / 2 + c.width * 0.36 * Math.sin(angle), c.y + c.height / 2 - c.height * 0.36 * Math.cos(angle));
+      assert.equal(await p.getAttribute(".ceas-cadran [data-ceas]", "data-ceas"), ora, `${lesson.id}, practica ${i + 1}, de la ${start}`);
+    }
+    screens++;
+  }
+  assert.equal(screens, 13);
   await openPractice(p, "en-ora", 1);
   assert.match(await p.textContent("#ask"), /„three o'clock”$/);
   await p.context().close();

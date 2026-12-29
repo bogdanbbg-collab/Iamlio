@@ -32,7 +32,7 @@
     {"pic": "3 4", "teach": "Trei are două burtici, una peste alta. Patru se scrie numai cu linii drepte.", "ask": "Care cifră are numai linii drepte?", "options": ["4", "3", "6"]},
     {"pic": "5", "teach": "Cinci are gâtul drept, burta rotundă și o șapcă deasupra.", "ask": "Câte degete are o mână?", "options": ["5", "2", "3"], "askPic": "🖐️"},
     {"pic": "6 9", "teach": "Șase are cercul jos. Nouă are cercul sus. Dacă le întorci, se încurcă!", "ask": "Care dintre ele este cifra nouă?", "options": ["9", "6", "8"]},
-    {"pic": "7 8", "teach": "Șapte are acoperiș și un picior oblic. Opt e ca un om de zăpadă cu două bile.", "ask": "Caracatița are opt brațe. Care este cifra opt?", "options": ["8", "3", "6"], "askPic": "🐙"}
+    {"pic": "7 8", "teach": "Șapte are acoperiș și un picior oblic. Opt e ca un om de zăpadă cu două bile.", "ask": "Caracatița are opt brațe. Care este cifra opt?", "options": ["8", "3", "6"]}
    ],
    "practica": [
     {"mec": "urma", "semn": "01", "say": "Scrie zero, apoi unu. Pune degetul pe punctul verde și mergi după săgeată!"},

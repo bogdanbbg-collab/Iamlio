@@ -20,7 +20,7 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
   (cel mult 95 de semne) primește voce ca `<lecție>-p<n>`. Mecanicile sunt în `public/assets/js/mecanici.js` (cum se adaugă una: comentariul
   de la început), iar câmpurile lor le verifică `PRACTICE` din `scripts/verifica_lectii.py`:
   - `urma`: `semn` = o literă sau o cifră de scris cu degetul (ori două, una lângă alta). Trăsăturile sunt în `SIGNS`.
-  - `ceas`, de potrivit: `ora` „3:30”, `start` „2:45” (cu 1–6 pași înainte), `pas` 5 sau 15; `en` = un cuvânt din `words`, auzit după replică.
+  - `ceas`, de potrivit: `ora` „3:30”, `start` „3:00” (cu cel mult 30 de minute înainte), `pas` 5 sau 15; `en` = un cuvânt din `words`, auzit după replică.
   - `ceas`, de citit: `ora` și `variante` (prima e cea bună).
 - Un ceas cu ace poate sta oriunde stă o imagine: `"@ceas 3:30"` în `pic`, `askPic` sau `options`.
 - `scene`: apus, gradina, iarna, lac, padure, toamna, pajiste.
