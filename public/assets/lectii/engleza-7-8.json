@@ -49,12 +49,12 @@
    "icon": "🎵",
    "scene": "gradina",
    "words": [
-    {"pic": "👋 💬", "en": "how are you", "ro": "Ce mai faci?"},
+    {"pic": "👋 💬", "en": "how are you", "scris": "How are you?", "ro": "Ce mai faci?"},
     {"pic": "🙂", "en": "I am fine", "ro": "Sunt bine"},
     {"pic": "7 🎂", "en": "I am seven", "ro": "Am șapte ani"},
     {"pic": "🎒 😀", "en": "I am a pupil", "ro": "Sunt elev"},
     {"pic": "🎵 😍", "en": "I like music", "ro": "Îmi place muzica"},
-    {"pic": "👋", "en": "see you soon", "ro": "Pe curând"}
+    {"pic": "👋", "en": "see you soon", "scris": "See you soon", "ro": "Pe curând"}
    ],
    "order": {"ask": "Pune cuvintele în ordine, ca să spui: Sunt din România.", "items": ["I", "am", "from", "Romania."]}
   },
@@ -90,16 +90,64 @@
    "icon": "📖",
    "scene": "apus",
    "words": [
-    {"pic": "📖", "en": "open your book", "ro": "Deschide cartea"},
-    {"pic": "👂", "en": "listen", "ro": "Ascultă"},
-    {"pic": "👀", "en": "look", "ro": "Privește"},
-    {"pic": "✍️", "en": "write", "ro": "Scrie"},
-    {"pic": "✏️ ⭐", "en": "draw a star", "ro": "Desenează o stea"},
-    {"pic": "✋ ✋", "en": "hands up", "ro": "Mâinile sus"}
+    {"pic": "📖", "en": "open your book", "scris": "Open your book", "ro": "Deschide cartea"},
+    {"pic": "👂", "en": "listen", "scris": "Listen", "ro": "Ascultă"},
+    {"pic": "👀", "en": "look", "scris": "Look", "ro": "Privește"},
+    {"pic": "✍️", "en": "write", "scris": "Write", "ro": "Scrie"},
+    {"pic": "✏️ ⭐", "en": "draw a star", "scris": "Draw a star", "ro": "Desenează o stea"},
+    {"pic": "✋ ✋", "en": "hands up", "scris": "Hands up", "ro": "Mâinile sus"}
    ],
    "order": {
     "ask": "Pune cuvintele în ordine, ca să spui: Deschide cartea, te rog.",
     "items": ["Open", "your", "book,", "please."]
+   }
+  },
+  {
+   "id": "en-zile",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "ziua-mea-en",
+   "title": "Days of the week",
+   "tts": "Zilele săptămânii, în engleză",
+   "icon": "📅",
+   "scene": "pajiste",
+   "words": [
+    {"pic": "@degete 1", "en": "Monday", "ro": "luni"},
+    {"pic": "@degete 2", "en": "Tuesday", "ro": "marți"},
+    {"pic": "@degete 3", "en": "Wednesday", "ro": "miercuri"},
+    {"pic": "@degete 4", "en": "Thursday", "ro": "joi"},
+    {"pic": "@degete 5", "en": "Friday", "ro": "vineri"},
+    {"pic": "@degete 7", "en": "Saturday and Sunday", "ro": "sâmbătă și duminică"}
+   ],
+   "practica": [
+    {"mec": "asculta", "en": "Tuesday", "variante": ["Tuesday", "Thursday", "Monday"], "say": "Două zile sună cam la fel! Pe care o auzi?"},
+    {"mec": "asculta", "en": "Thursday", "variante": ["Thursday", "Tuesday", "Wednesday"], "say": "Mai ascultă o dată, cu urechi de leu. Ce zi e acum?"}
+   ],
+   "order": {
+    "ask": "Pune zilele în ordine. Duminica, Lio se odihnește!",
+    "items": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+   }
+  },
+  {
+   "id": "en-luni",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "ziua-mea-en",
+   "title": "Months",
+   "tts": "Lunile anului, în engleză",
+   "icon": "🎄",
+   "scene": "toamna",
+   "words": [
+    {"pic": "⛄", "en": "January and February", "ro": "ianuarie și februarie"},
+    {"pic": "🌷", "en": "March and April", "ro": "martie și aprilie"},
+    {"pic": "🍓", "en": "May and June", "ro": "mai și iunie"},
+    {"pic": "🏖️", "en": "July and August", "ro": "iulie și august"},
+    {"pic": "🍂", "en": "September and October", "ro": "septembrie și octombrie"},
+    {"pic": "🎄", "en": "November and December", "ro": "noiembrie și decembrie"}
+   ],
+   "order": {
+    "ask": "Pune lunile în ordine. E și ziua ta în vreuna?",
+    "items": ["January", "February", "March", "April", "May", "June"]
    }
   },
   {
@@ -303,6 +351,34 @@
    }
   },
   {
+   "id": "en-sunete",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "citesc-en",
+   "title": "Sh, ch, th",
+   "tts": "Sunete care se scriu altfel, în engleză",
+   "icon": "🚢",
+   "scene": "lac",
+   "words": [
+    {"pic": "🚢", "en": "ship", "ro": "vapor"},
+    {"pic": "🐟", "en": "fish", "ro": "pește"},
+    {"pic": "🍟", "en": "chips", "ro": "cartofi prăjiți"},
+    {"pic": "🧀", "en": "cheese", "ro": "brânză"},
+    {"pic": "⭐⭐⭐", "en": "three", "ro": "trei"},
+    {"pic": "🦷", "en": "tooth", "ro": "dinte"}
+   ],
+   "practica": [
+    {"mec": "asculta", "en": "ship", "variante": ["ship", "chip", "sip"], "say": "Fă urechea de leu! Ce cuvânt auzi?"},
+    {"mec": "asculta", "en": "three", "variante": ["three", "tree", "she"], "say": "Aici, limba stă puțin între dinți. Ascultă și alege:"},
+    {"mec": "asculta", "en": "chips", "variante": ["chips", "ships", "lips"], "say": "Fii atent la începutul cuvântului. Pe care îl auzi?"},
+    {"mec": "asculta", "en": "tooth", "variante": ["tooth", "two", "shoe"], "say": "Acum ascultă bine sfârșitul. Ce cuvânt e?"}
+   ],
+   "sort": {
+    "ask": "Spune cuvântul cu voce tare. Cu care seamănă?",
+    "groups": [{"name": "🚢 ca ship", "items": ["🐟 fish", "🐑 sheep", "🐚 shell"]}, {"name": "🧀 ca cheese", "items": ["🍟 chips", "🍒 cherry", "🍫 chocolate"]}]
+   }
+  },
+  {
    "id": "en-altfel",
    "age": "7-8",
    "subject": "engleza",
@@ -333,12 +409,12 @@
    "icon": "🧺",
    "scene": "toamna",
    "words": [
-    {"pic": "🏪 👋", "en": "excuse me", "ro": "Scuzați-mă"},
-    {"pic": "🧺 🙏", "en": "can I have", "ro": "Îmi puteți da"},
+    {"pic": "🏪 👋", "en": "excuse me", "scris": "Excuse me", "ro": "Scuzați-mă"},
+    {"pic": "🧺 🙏", "en": "can I have", "scris": "Can I have", "ro": "Îmi puteți da"},
     {"pic": "🍞", "en": "some bread", "ro": "niște pâine"},
     {"pic": "🥛", "en": "some milk", "ro": "niște lapte"},
-    {"pic": "🍞 🤝", "en": "here you are", "ro": "Poftim"},
-    {"pic": "🙂 🍞", "en": "of course", "ro": "Sigur că da"}
+    {"pic": "🍞 🤝", "en": "here you are", "scris": "Here you are", "ro": "Poftim"},
+    {"pic": "🙂 🍞", "en": "of course", "scris": "Of course", "ro": "Sigur că da"}
    ],
    "order": {
     "ask": "Pune cuvintele în ordine, ca să ceri politicos niște pâine.",
@@ -355,12 +431,12 @@
    "icon": "🐣",
    "scene": "pajiste",
    "words": [
-    {"pic": "🥚", "en": "this is an egg", "ro": "Acesta este un ou"},
-    {"pic": "🥚 💥", "en": "the egg cracks", "ro": "Oul crapă"},
-    {"pic": "🐣", "en": "hello little chick", "ro": "Bună, puișorule"},
-    {"pic": "🐥 💭 🌽", "en": "it is hungry", "ro": "Îi este foame"},
-    {"pic": "🐥 🌽", "en": "it eats corn", "ro": "Mănâncă porumb"},
-    {"pic": "🐥 😴", "en": "good night little chick", "ro": "Noapte bună, puișorule"}
+    {"pic": "🥚", "en": "this is an egg", "scris": "This is an egg", "ro": "Acesta este un ou"},
+    {"pic": "🥚 💥", "en": "the egg cracks", "scris": "The egg cracks", "ro": "Oul crapă"},
+    {"pic": "🐣", "en": "hello little chick", "scris": "Hello, little chick", "ro": "Bună, puișorule"},
+    {"pic": "🐥 💭 🌽", "en": "it is hungry", "scris": "It is hungry", "ro": "Îi este foame"},
+    {"pic": "🐥 🌽", "en": "it eats corn", "scris": "It eats corn", "ro": "Mănâncă porumb"},
+    {"pic": "🐥 😴", "en": "good night little chick", "scris": "Good night, little chick", "ro": "Noapte bună, puișorule"}
    ],
    "order": {
     "ask": "Pune povestea puiului în ordine, de la început până la sfârșit.",

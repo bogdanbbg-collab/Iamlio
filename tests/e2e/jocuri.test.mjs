@@ -1142,15 +1142,15 @@ async function playLesson(p, lesson, mistakes) {
         return;
       }
       const read = (content.practica || []).find((s) => s.variante && s.say === ask);
-      if (read) return all(".choice").find((b) => label(b) === read.variante[0]).click();
+      if (read) return all(".choice").find((b) => label(b).replace(/ /g, "") === flat(read.variante[0])).click();
       const same = (f) => f.options.map(flat).sort().join() === all(".choice").map((b) => label(b).replace(/ /g, "")).sort().join();
       const fact = (content.facts || []).find((f) => f.ask === ask && same(f)); // aceeași întrebare poate veni de două ori, cu alte variante
-      const word = (content.words || []).find((w) => ask.includes(`„${w.en}”`) || ask.includes(`„${w.ro}”`));
+      const word = (content.words || []).find((w) => ask.includes(`„${w.scris || w.en}”`) || ask.includes(`„${w.ro}”`));
       const right = fact ? flat(fact.options[0]) : null;
       // „ki_i” își păstrează locul gol: „_” micșorează doar o imagine
       const pic = fact?.askPic;
       if (pic && !/[@|~]/.test(pic) && document.querySelector(".lesson-picture").textContent !== pic.replace(/_(?=\p{Extended_Pictographic})/gu, "")) throw new Error(`imaginea arată altceva decât „${pic}”`);
-      const isRight = (b) => fact ? label(b).replace(/ /g, "") === right : word.pic[0] === "@" && !label(b) ? b.innerHTML.includes(`/${word.pic.slice(1)}.webp`) : [flat(word.en), flat(word.pic)].includes(label(b).replace(/ /g, ""));
+      const isRight = (b) => fact ? label(b).replace(/ /g, "") === right : word.pic[0] === "@" && !label(b) ? b.innerHTML.includes(`/${word.pic.slice(1)}.webp`) : [flat(word.scris || word.en), flat(word.pic)].includes(label(b).replace(/ /g, ""));
       if (wrong) all(".choice").find((b) => !isRight(b)).click();
       all(".choice").find(isRight).click();
     }, { content: lesson, wrong: mistakes && steps === 3, solver: mazeWay.toString() });
@@ -2178,10 +2178,177 @@ test("taie: pe linie cu degetul sau dintr-o atingere; nimeni nu primește două 
   await p.context().close();
 });
 
+// Ce s-a cerut să se audă, fără adresă și versiune: „sunete-casa-p1”, „sunet-usa”…
+const clips = (p) => p.evaluate(() => window.spoken.map((s) => s.match(/([^/]+)\.mp3/)[1]));
+
+// Replicile noi primesc voce abia la publicare; aici, redarea e oricum înlocuită, deci ajunge ca manifestul să le știe.
+const withVoices = (p, id) => p.route(/manifeste\/romana-3-4\.json/, async (route) => {
+  const json = await (await route.fetch()).json();
+  for (let n = 1; n <= 5; n++) for (const name of [`${id}-${n}`, `${id}-${n}-q`, `${id}-p${n}`]) json.invata.feminin[`${name}.mp3`] ||= "0000000000";
+  await route.fulfill({ json });
+});
+
+test("ascultă: sunetul vine după replică, se aude din nou oricând și după o greșeală; merge și din tastatură", async () => {
+  const p = await page(SCREENS["telefon mic"]);
+  await withVoices(p, "sunete-casa");
+  await openScreen(p, "sunete-casa", 1); // cineva bate la ușă
+  await p.waitForFunction(() => window.spoken.length >= 2);
+  assert.deepEqual((await clips(p)).slice(-2), ["sunete-casa-p1", "sunet-usa"]);
+  assert.equal((await p.textContent(".difuzor")).trim(), "🔊", "difuzorul nu arată răspunsul");
+  assert.doesNotMatch(await p.textContent("#ask"), /ușă|bătaie/, "nici balonul");
+  for (const press of [() => p.click(".difuzor"), async () => { await p.focus(".difuzor"); await p.keyboard.press("Enter"); }]) {
+    await p.evaluate(() => { window.spoken.length = 0; });
+    await press();
+    await p.waitForFunction(() => window.spoken.length === 1);
+    assert.deepEqual(await clips(p), ["sunet-usa"]);
+  }
+  await p.evaluate(() => { window.spoken.length = 0; });
+  await p.click("#game-lio");
+  await p.waitForFunction(() => window.spoken.length === 2);
+  assert.deepEqual(await clips(p), ["sunete-casa-p1", "sunet-usa"], "Lio, atins, spune și sunetul");
+  await p.evaluate(() => { window.spoken.length = 0; });
+  await p.click('.choice:has-text("pasărea")');
+  await p.waitForFunction(() => window.spoken.length === 3);
+  assert.deepEqual((await clips(p)).slice(1), ["sunete-casa-p1", "sunet-usa"]);
+  const before = await barOf(p);
+  await p.focus('.choice:has-text("bătaie")');
+  await p.keyboard.press("Space");
+  await stepAfter(p, before);
+  // explicația: întâi Lio, apoi sunetul, cu butonul lui
+  await openScreen(p, "sunete-casa", -7);
+  await p.waitForFunction(() => window.spoken.some((s) => s.includes("/sunete/")));
+  await p.evaluate(() => { window.spoken.length = 0; });
+  await p.click(".e-sunet");
+  assert.match((await clips(p))[0], /^sunet-/);
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("ascultă: cu sunetul oprit, difuzorul arată lucrul (și pe loc, când se oprește), deci se poate merge cinstit mai departe", async () => {
+  const p = await page(SCREENS.telefon);
+  await openScreen(p, "sunete-casa", 1);
+  await p.click(".sound-btn");
+  assert.equal((await p.textContent(".difuzor")).trim(), "🚪");
+  assert.match(await p.getAttribute(".difuzor", "aria-label"), /bătaie în ușă/);
+  await p.click(".sound-btn");
+  assert.equal((await p.textContent(".difuzor")).trim(), "🔊");
+  await p.click(".sound-btn");
+  await p.evaluate(() => { window.spoken.length = 0; });
+  for (const { variante } of CONTENT.lectii.find((l) => l.id === "sunete-casa").practica) {
+    const before = await barOf(p);
+    const pic = (await p.textContent(".difuzor")).trim();
+    assert.equal(pic, variante[0].split(" ")[0]);
+    await p.locator(".choice", { hasText: pic }).click();
+    await stepAfter(p, before);
+    await p.waitForFunction((old) => !document.querySelector(".is-right") && document.querySelector(".difuzor")?.textContent.trim() !== old, pic);
+  }
+  assert.deepEqual(await p.evaluate(() => window.spoken), [], "nu se aude nimic");
+  await openAt(p, "en-sunete", 14, "invata");
+  assert.equal(await p.textContent(".difuzor"), "🍟", "la un cuvânt englezesc, imaginea lui");
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("ascultă: cuvântul englezesc se aude, dar nu se scrie în balon", async () => {
+  const p = await page(SCREENS.telefon);
+  await openAt(p, "en-sunete", 13, "invata");
+  assert.doesNotMatch(await p.textContent("#ask"), /three/);
+  assert.equal(await p.getAttribute(".choices", "lang"), "en");
+  assert.deepEqual((await p.$$eval(".choice", (all) => all.map((n) => n.textContent))).sort(), ["she", "three", "tree"]);
+  await p.context().close();
+});
+
+test("ascultă: vocea și sunetul adevărat nu se suprapun (un singur element audio), iar Lio nu dă din gură la sunet", async () => {
+  const p = await page(SCREENS.telefon, false);
+  await p.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () { window.players = (window.players || new Set()).add(this); return play.call(this); };
+  });
+  await openScreen(p, "sunete-casa", 1);
+  await p.click(".difuzor");
+  await p.waitForSelector(".difuzor.e-suna");
+  assert.equal(await p.locator("#game-lio.is-talking").count(), 0);
+  assert.equal(await p.evaluate(() => { // replica taie sunetul pe loc
+    document.querySelector("#game-lio").click();
+    return document.querySelectorAll(".e-suna").length;
+  }), 0);
+  assert.equal(await p.evaluate(() => window.players.size), 1);
+  await p.context().close();
+});
+
+test("sunete: fiecare fișier se aude, nu e distorsionat și diferă clar de celelalte", async () => {
+  const p = await page(SCREENS.telefon);
+  await p.goto(`${BASE}/gol.html`);
+  const files = readdirSync(join(BUILT, "assets/audio/sunete/feminin"));
+  assert.ok(files.length >= 9);
+  const heard = await p.evaluate(async (names) => {
+    const BANDS = [150, 300, 600, 1200, 2400, 4800];
+    const out = {};
+    for (const name of names) {
+      const bytes = await (await fetch(`assets/audio/sunete/feminin/${name}`)).arrayBuffer();
+      const sound = await new OfflineAudioContext(1, 1, 44100).decodeAudioData(bytes);
+      const render = async (type, frequency) => {
+        const context = new OfflineAudioContext(1, sound.length, 44100);
+        const source = new AudioBufferSourceNode(context, { buffer: sound });
+        source.connect(new BiquadFilterNode(context, { type, frequency, Q: 1.4 })).connect(context.destination);
+        source.start();
+        return (await context.startRendering()).getChannelData(0);
+      };
+      const rms = (x, a = 0, b = x.length) => { let s = 0; for (let i = a; i < b; i++) s += x[i] * x[i]; return Math.sqrt(s / (b - a)); };
+      const x = sound.getChannelData(0);
+      const step = 441 * 2;
+      const levels = Array.from({ length: Math.floor(x.length / step) }, (_, i) => rms(x, i * step, (i + 1) * step));
+      const top = Math.max(...levels);
+      const bands = [];
+      for (const f of BANDS) bands.push(rms(await render("bandpass", f)));
+      const phone = rms(await render("highpass", 450));
+      const sum = Math.hypot(...bands);
+      out[name.slice(6, -4)] = {
+        seconds: sound.duration, peak: x.reduce((m, v) => Math.max(m, Math.abs(v)), 0), start: x.findIndex((v) => Math.abs(v) > 0.02) / 44100,
+        top, phone, clipped: x.reduce((n, v) => n + (Math.abs(v) > 0.985), 0), dc: Math.abs(x.reduce((s, v) => s + v, 0) / x.length),
+        // semnătura: cum e împărțită energia pe înălțimi, cât timp sună și câte bătăi are pe secundă
+        mark: [...bands.map((b) => b / sum), levels.filter((l) => l > top / 8).length / levels.length,
+          levels.filter((l, i) => l > top / 4 && l > 2 * (levels[i - 1] || 0)).length / sound.duration / 4],
+      };
+    }
+    return out;
+  }, files);
+  for (const [name, s] of Object.entries(heard)) {
+    const told = `${name}: ${JSON.stringify(s)}`;
+    assert.ok(s.seconds > 1.5 && s.seconds < 5.5, told);
+    assert.ok(s.start > 0.4 && s.start < 0.75, `joaca.js sare peste primele 0,4 secunde; ${told}`);
+    assert.ok(s.top > 0.08 && s.phone > 0.012, `prea încet; ${told}`);
+    assert.ok(s.peak < 0.985 && !s.clipped && s.dc < 0.005, `distorsionat; ${told}`);
+  }
+  const names = Object.keys(heard);
+  const near = names.flatMap((a, i) => names.slice(i + 1).map((b) => [Math.hypot(...heard[a].mark.map((v, k) => v - heard[b].mark[k])), a, b])).sort((a, b) => a[0] - b[0]);
+  if (process.env.SUNETE) console.log(heard, near.slice(0, 8));
+  assert.ok(near[0][0] > 0.25, `se aseamănă: ${near[0]}`);
+  await p.context().close();
+});
+
+test("engleză: variantele care sunt doar imagini au nume pentru cititoarele de ecran, care nu se văd; propozițiile încep cu literă mare", async () => {
+  const p = await page(SCREENS.telefon);
+  for (const [id, round, wanted] of [["en-mancare", 3, /^(măr|pâine|lapte|ou|brânză|banană)$/], ["en-cate", 3, / (pere|portocale|lămâi)$/], ["en-animale", 3, /^[a-zăâîșț]+$/]]) {
+    await openAt(p, id, round, "invata");
+    const names = await p.$$eval(".choice", (all) => all.map((n) => n.getAttribute("aria-label")));
+    assert.equal(new Set(names).size, 3, id);
+    for (const name of names) {
+      assert.match(name || "", wanted, id);
+      assert.ok(!(await p.locator("#game").innerText()).includes(name), "nu se vede");
+    }
+    assert.deepEqual(await p.$$eval(".choice [title], .choice[title]", (all) => all.length), 0);
+  }
+  await openAt(p, "en-prezint", 0, "invata");
+  assert.match(await p.textContent(".word"), /^(How are you\?|I am fine|I am seven)$/);
+  for (const lesson of CONTENT.obisnuite) for (const w of lesson.words || []) if (/^\p{Lu}/u.test(w.ro)) assert.match(w.scris || w.en, /^[A-Z]/, w.en);
+  await p.context().close();
+});
+
 test("mecanici: ecranul de acum rămâne după reîncărcare, iar accesibilitatea e bună (axe)", async () => {
   const p = await page(SCREENS.telefon);
   for (const [id, n] of [["litere-1", 2], ["ceas-fix", 1], ["ceas-fix", 3], ["en-ora", 1],
-    ["tare-incet", 2], ["astept-randul", 1], ["furios-respir", 1], ["respir-leu", 1], ["zece-degete", 1], ["bani-1", 3], ["bani-rest", 4], ["impart", 2], ["citesc-doua", 3]]) {
+    ["tare-incet", 2], ["astept-randul", 1], ["furios-respir", 1], ["respir-leu", 1], ["zece-degete", 1], ["bani-1", 3], ["bani-rest", 4], ["impart", 2], ["en-sunete", 2], ["en-zile", 1], ["citesc-doua", 3]]) {
     await openPractice(p, id, n);
     const before = [await barOf(p), await p.textContent("#ask")];
     await p.reload();

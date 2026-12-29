@@ -27,7 +27,7 @@
    "icon": "🦁",
    "scene": "pajiste",
    "words": [
-    {"pic": "@lio", "en": "my name is Lio", "ro": "Mă cheamă Lio"},
+    {"pic": "@lio", "en": "my name is Lio", "scris": "My name is Lio", "ro": "Mă cheamă Lio"},
     {"pic": "@mia", "en": "I am Mia", "ro": "Eu sunt Mia"},
     {"pic": "🎂 6", "en": "I am six", "ro": "Am șase ani"},
     {"pic": "💪", "en": "I am strong", "ro": "Sunt puternic"},
@@ -249,12 +249,12 @@
    "icon": "🐝",
    "scene": "gradina",
    "words": [
-    {"pic": "🐝", "en": "bees can fly", "ro": "Albinele pot să zboare"},
-    {"pic": "🐟", "en": "fish can swim", "ro": "Peștii pot să înoate"},
-    {"pic": "🐎", "en": "horses can run", "ro": "Caii pot să alerge"},
-    {"pic": "🐸", "en": "frogs can jump", "ro": "Broaștele pot să sară"},
-    {"pic": "🐈", "en": "cats can climb", "ro": "Pisicile pot să se cațăre"},
-    {"pic": "🐕", "en": "dogs can dig", "ro": "Câinii pot să sape"}
+    {"pic": "🐝", "en": "bees can fly", "scris": "Bees can fly", "ro": "Albinele pot să zboare"},
+    {"pic": "🐟", "en": "fish can swim", "scris": "Fish can swim", "ro": "Peștii pot să înoate"},
+    {"pic": "🐎", "en": "horses can run", "scris": "Horses can run", "ro": "Caii pot să alerge"},
+    {"pic": "🐸", "en": "frogs can jump", "scris": "Frogs can jump", "ro": "Broaștele pot să sară"},
+    {"pic": "🐈", "en": "cats can climb", "scris": "Cats can climb", "ro": "Pisicile pot să se cațăre"},
+    {"pic": "🐕", "en": "dogs can dig", "scris": "Dogs can dig", "ro": "Câinii pot să sape"}
    ]
   },
   {
@@ -328,12 +328,12 @@
    "icon": "🔑",
    "scene": "lac",
    "words": [
-    {"pic": "🔑", "en": "this is my key", "ro": "Aceasta este cheia mea"},
-    {"pic": "☕", "en": "this is my cup", "ro": "Aceasta este ceașca mea"},
-    {"pic": "🎩", "en": "this is my hat", "ro": "Aceasta este pălăria mea"},
-    {"pic": "🧸", "en": "this is my toy", "ro": "Aceasta este jucăria mea"},
-    {"pic": "📦", "en": "this is my box", "ro": "Aceasta este cutia mea"},
-    {"pic": "🚗", "en": "this is my car", "ro": "Aceasta este mașina mea"}
+    {"pic": "🔑", "en": "this is my key", "scris": "This is my key", "ro": "Aceasta este cheia mea"},
+    {"pic": "☕", "en": "this is my cup", "scris": "This is my cup", "ro": "Aceasta este ceașca mea"},
+    {"pic": "🎩", "en": "this is my hat", "scris": "This is my hat", "ro": "Aceasta este pălăria mea"},
+    {"pic": "🧸", "en": "this is my toy", "scris": "This is my toy", "ro": "Aceasta este jucăria mea"},
+    {"pic": "📦", "en": "this is my box", "scris": "This is my box", "ro": "Aceasta este cutia mea"},
+    {"pic": "🚗", "en": "this is my car", "scris": "This is my car", "ro": "Aceasta este mașina mea"}
    ]
   }
  ]

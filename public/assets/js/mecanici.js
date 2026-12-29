@@ -1,6 +1,6 @@
 /* Mecanicile: ecranele în care copilul face, nu doar alege. Aceleași în lecții („practica” din assets/lectii/<materie>-<vârstă>.json)
    și în jocuri (rundele din assets/jocuri/<joc>.json). Aici stau „urma” (scrie cu degetul), „ceas” (mută acele), „scena” (atinge locul cerut
-   într-o imagine mare), „labirint” (Lio merge pe un drum), „ritm”, „sufla”, „degete”, „piata”, „taie”, „salturi”, „tren” și „citeste”.
+   într-o imagine mare), „labirint” (Lio merge pe un drum), „ritm”, „sufla”, „degete”, „piata”, „taie”, „salturi”, „tren”, „citeste” și „asculta”.
    O mecanică nouă: Mecanici.add("nume", function (o, tools, done) { … }) desenează în Joaca.area și cheamă done() la
    reușită. o = ecranul, tools = { options, picture, id, praise… } din run; o funcție pusă în
    tools.heard e chemată după ce Lio a spus replica, iar tools.again pe loc, când copilul îl atinge ca s-o repete. O încercare greșită: Joaca.wrong(nod). Rundele jocurilor, coșurile și
@@ -25,10 +25,10 @@ window.Mecanici = (function () {
   function play(screen, tools, done) { known[screen.mec](screen, tools, done); }
 
   // Lio spune replica, iar mecanica își desenează ecranul. o: { id: replica (și ce repetă Lio), say: tot ce se aude (altfel, id),
-  // text: ce scrie în balon (altfel, textul replicii), quiet: replica doar se arată, praise(): lauda, choose: ce se aude când variantele apar abia la urmă (citeste), words, alike: vezi runde.js }
+  // text: ce scrie în balon (altfel, textul replicii), quiet: replica doar se arată, praise(): lauda, choose: ce se aude când variantele apar abia la urmă (citeste), words, alike: vezi runde.js, clip: ce se ascultă la „asculta” }
   // done(animate, line): vezi Joaca.won; fără line, lauda.
   function run(screen, o) {
-    var tools = { id: o.id, options: Imagini.options, picture: Imagini.picture, praise: o.praise || J.praise, choose: o.choose, words: o.words || {}, alike: o.alike || [] };
+    var tools = { id: o.id, options: Imagini.options, picture: Imagini.picture, praise: o.praise || J.praise, choose: o.choose, words: o.words || {}, alike: o.alike || [], clip: o.clip };
     function heard() {
       if (tools.heard) tools.heard();
       J.rest();
@@ -630,7 +630,7 @@ window.Mecanici = (function () {
     } },
     odaie: { w: 600, h: 520, img: "scena-odaie", front: "scena-odaie-fata", who: "@1f9f8", ratio: 1, spots: {
       "pe-pat": [190, 176, 92, "pe pat", [196, 234, 112, false, [196, 92]]],
-      "sub-pat": [155, 332, 92, "sub pat", [155, 376, 84, true, [155, 404]]],
+      "sub-pat": [155, 332, 92, "sub pat", [155, 376, 84, true, [155, 264]]],
       "pe-masa": [460, 166, 92, "pe masă", [460, 217, 112, false, [460, 76]]],
       "sub-masa": [460, 306, 92, "sub masă", [460, 374, 112, true, [460, 404]]],
       "in-cutie": [140, 446, 92, "în cutie", [140, 470, 118, true, [140, 478]]],
@@ -2272,5 +2272,38 @@ window.Mecanici = (function () {
     });
   });
 
-  return { add: add, knows: knows, play: play, run: run, clock: function (time) { return face(time).node; }, money: moneyPicture, hands: handsPicture, SIGNS: SIGNS, ROADS: ROADS };
+  // ---------- ASCULTĂ: un sunet adevărat sau un cuvânt englezesc și variantele lui ----------
+  // { sunet: „ploaie” (scripts/sunete.py) sau en: un cuvânt al lecției, variante: prima e cea bună }
+  // tools.clip = { id: replica sau sunetul, pic, name }, pregătit de invata.js. Sunetul vine după replica lui Lio, prin aceeași
+  // voce (joaca.js), deci nu se suprapun niciodată; difuzorul îl spune din nou, oricând și oricât.
+
+  var hush = null; // al difuzorului de pe ecran
+  Efecte.onMute(function () { if (hush) hush(); });
+
+  // Difuzorul de ascultat. Cu sunetul oprit (sau fără fișierul lui), arată chiar lucrul, ca la „Memorie cu sunete”: se caută cu ochii.
+  function speaker(clip) {
+    var box = el("div", "lesson-picture difuzor-loc");
+    var node = box.appendChild(button("difuzor"));
+    hush = function () {
+      var quiet = Efecte.isMuted() || (J.silent(clip.id) && !J.isBlocked());
+      node.textContent = "";
+      node.appendChild(quiet ? Imagini.face(clip.pic) : el("span", "opt-icon", "🔊"));
+      var made = quiet && Imagini.parse(clip.pic).made; // două palme sunt mai late decât un cerc
+      node.classList.toggle("e-lat", !!made);
+      box.style.setProperty("--em", made ? made[2] + 1 : 2);
+      node.setAttribute("aria-label", quiet ? "Fără sunet, în imagine: " + clip.name : "Ascultă din nou");
+    };
+    hush();
+    node.addEventListener("click", function () { if (!J.isLocked()) J.say(clip.id); });
+    J.area.appendChild(box);
+    return node;
+  }
+
+  add("asculta", function (o, tools, done) {
+    speaker(tools.clip);
+    var box = tools.options(o.variante, o.variante[0], function () { done(undefined, o.en ? [tools.clip.id, tools.praise()] : undefined); });
+    if (o.en) box.setAttribute("lang", "en");
+  });
+
+  return { add: add, speaker: speaker, knows: knows, play: play, run: run, clock: function (time) { return face(time).node; }, money: moneyPicture, hands: handsPicture, SIGNS: SIGNS, ROADS: ROADS };
 })();

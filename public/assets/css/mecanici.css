@@ -434,3 +434,21 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
 @media (prefers-reduced-motion: reduce) {
   .piata-raft.is-wrong, .degete-maini.is-wrong { border-radius: 24px; }
 }
+
+/* ---------- ASCULTĂ: difuzorul mare, deasupra variantelor ---------- */
+.difuzor { display: grid; place-items: center; min-width: 88px; min-height: 88px; width: 1.36em; height: 1.36em; padding: 0; border: 0; border-radius: 50%; background: #fff; font: inherit; cursor: pointer; touch-action: manipulation; box-shadow: 0 6px 0 rgba(43, 45, 66, .16); }
+.difuzor .opt-icon { font-size: max(.86em, 54px); line-height: 1.1; }
+.difuzor .opt-icon.is-many { font-size: max(.36em, 24px); line-height: 1.16; }
+.difuzor.e-lat { width: auto; height: auto; padding: .15em .4em; border-radius: 26px; }
+.difuzor.e-lat .opt-icon { font-size: 1em; }
+.difuzor:active { transform: translateY(3px); }
+.difuzor.e-suna { animation: difuzor-suna .7s ease-in-out infinite; }
+@keyframes difuzor-suna { 50% { box-shadow: 0 6px 0 rgba(43, 45, 66, .16), 0 0 0 12px rgba(255, 196, 46, .6); } }
+.word.e-sunet { min-width: 56px; min-height: 48px; padding: .2em .5em; line-height: 1; }
+.word.e-sunet::after { width: .9em; height: .9em; margin: 0; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .difuzor { min-width: 72px; min-height: 72px; }
+  .difuzor-loc { padding-block: 4px 8px; }
+  .difuzor-loc:not(:has(.e-lat)) { font-size: min(16vh, 4rem); }
+  .difuzor-loc + .answers-pictures { --lat: min((76vw - 88px) / 3, 40vh); }
+}

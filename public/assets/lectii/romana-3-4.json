@@ -176,6 +176,28 @@
    ]
   },
   {
+   "id": "sunete-casa",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "ascult",
+   "title": "Ce se aude?",
+   "icon": "🔔",
+   "scene": "apus",
+   "facts": [
+    {"pic": "🌧️", "sunet": "ploaie", "teach": "Pic, pic, pic! Așa sună ploaia la fereastră.", "ask": "Pune mâna la ureche. Ce se aude?", "options": ["🌧️ ploaia", "🚗 mașina", "🥁 toba"]},
+    {"pic": "🔔", "sunet": "sonerie", "teach": "Ding-dong! Sună cineva la ușă. Oare cine o fi?", "ask": "Ascultă bine. Ce a sunat acum?", "options": ["🔔 soneria", "🌧️ ploaia", "🚗 mașina"]},
+    {"pic": "🚗", "sunet": "claxon", "teach": "Tit-tit! Așa claxonează mașina.", "ask": "Ce sunet e acesta?", "options": ["🚗 mașina", "⏰ ceasul", "🐦 pasărea"]},
+    {"pic": "⏰", "sunet": "ceas", "teach": "Tic-tac, tic-tac! Ceasul merge și noaptea, când dormim.", "ask": "Șoricelul stă și ascultă. Ce aude el?", "options": ["⏰ ceasul", "🔔 soneria", "🌧️ ploaia"]}
+   ],
+   "practica": [
+    {"mec": "asculta", "sunet": "usa", "variante": ["🚪 bătaie în ușă", "🐦 pasărea", "🌧️ ploaia"], "say": "Acum vine un sunet nou! Ce se aude?"},
+    {"mec": "asculta", "sunet": "pasare", "variante": ["🐦 pasărea", "🚂 trenul", "🥁 toba"], "say": "Liniște, ca doi șoricei! Ce auzi acum?"},
+    {"mec": "asculta", "sunet": "tren", "variante": ["🚂 trenul", "🚪 bătaie în ușă", "🐦 pasărea"], "say": "Se aude ceva de departe. Ce crezi că este?"},
+    {"mec": "asculta", "sunet": "toba", "variante": ["🥁 toba", "🔔 soneria", "🚂 trenul"], "say": "Asta îi place lui Lio! Ce se aude?"},
+    {"mec": "asculta", "sunet": "sirena", "variante": ["🚒 sirena", "🥁 toba", "🔔 soneria"], "say": "Ultimul sunet e tare. Ce este?"}
+   ]
+  },
+  {
    "id": "tare-incet",
    "age": "3-4",
    "subject": "romana",

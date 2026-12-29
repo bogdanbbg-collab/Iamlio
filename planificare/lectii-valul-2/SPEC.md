@@ -14,7 +14,7 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
   le amestecă), `askPic` opțional (ce se vede la întrebare; fără el, întrebarea are doar text și voce).
 - `words` (engleză): `{pic, en, ro}`; 4 sau 6 la 3–4 ani, 6 în rest. La 3–6 ani copilul aude cuvântul și alege imaginea dintre celelalte `pic` ale
   lecției, deci **imaginile trebuie să nu se poată confunda**. `en` are doar litere, spații și apostrof. Un cuvânt folosit în două lecții are
-  aceeași traducere peste tot.
+  aceeași traducere peste tot. `scris` (opțional) = cum se vede pe ecran, când diferă doar prin literă mare sau semne: `en` „how are you”, `scris` „How are you?”; vocea spune tot `en`.
 - `sort`: `{"ask", "groups":[{"name":"🌊 În apă","items":[…3]}, {…3}]}`. `order`: `{"ask","items":[…3–6 în ordinea corectă]}`.
 - `practica` (opțional, în locul lui `sort`/`order` sau înaintea lor): 2–5 ecrane cu mecanică, `{"mec", "say", …}`, jucate după întrebări. `say`
   (cel mult 95 de semne) primește voce ca `<lecție>-p<n>`. Mecanicile sunt în `public/assets/js/mecanici.js` (cum se adaugă una: comentariul
@@ -54,7 +54,11 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
     pentru cititoarele de ecran); două imagini („🐮🌿 …”) = o propoziție; la 7–8 ani, variantele pot fi scrise. Fără `variante`, apasă „Am citit!”.
     Fără `vagoane`, repetă cu voce tare propoziția din `say`, apasă „Am spus!” și alege: fără microfon și fără „greșit” la vorbit.
     `gata` (obligatoriu aici) = ce se aude la reușită, în locul laudei (`<lecție>-p<n>-d`); spune cuvântul de pe tren, iar `say` nu îl spune.
+  - `asculta`: difuzorul mare și `variante` (2–4, prima e cea bună). `sunet` = un sunet adevărat făcut de `scripts/sunete.py` (ploaie, sonerie, claxon,
+    ceas, usa, toba, sirena, tren, pasare), cu variante „🌧️ ploaia”; cele din `ALIKE` nu stau împreună. Sau `en` = un cuvânt din `words`, cu variante
+    scrise (perechi care se încurcă: ship, chip). Se ascultă oricând din nou; cu sunetul oprit, difuzorul arată lucrul. `say` nu spune ce se va auzi.
 - `gata` merge la orice ecran din `practica`. `citit: true` la o noțiune de 5–6 ani: variantele scrise nu se rostesc, copilul le citește singur.
+- `sunet` poate sta și într-o noțiune din `facts`: se aude după explicație și la întrebare (în loc de `askPic`).
 - `"@bani 5 1 1"` (cel mult 4 bancnote, desenate de noi) și `"@degete 7"` (două palme; `"@degete 7 ascunse"`: cele culcate stau sub o păturică) pot sta și ele oriunde stă o imagine.
 - Un ceas cu ace poate sta oriunde stă o imagine: `"@ceas 3:30"` în `pic`, `askPic` sau `options`.
 - `scene`: apus, gradina, iarna, lac, padure, toamna, pajiste.
@@ -79,6 +83,6 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
 
 - Lecțiile a căror esență e o mecanică încă neconstruită: BATE, STRADA.
 - Lecțiile sensibile, care trebuie citite întâi de un specialist: `corpul-meu`, `ma-pierd`, `sun-112`, `foc-cutremur`, `ecrane`; iar `nu-ating`, `masina`, `bicicleta` sunt scrise în `asteapta-specialist.json`.
-- Cele la care curriculumul cere LOCUL, ASCULTĂ, PERECHI sau NUMĂRĂ se fac **numai dacă** ies bune și cinstite cu piesele de acum.
+- Cele la care curriculumul cere LOCUL, PERECHI sau NUMĂRĂ se fac **numai dacă** ies bune și cinstite cu piesele de acum.
 
 Verificare: `python3 scripts/verifica_lectii.py <materie>` trebuie să afișeze `[OK]`.

@@ -76,8 +76,11 @@ window.Joaca = (function () {
   var blocked = false; // browserul (Safari) nu dă voie sunetului până la prima atingere
   var heard = false;   // s-a auzit deja ceva: elementul audio nu mai trebuie „deblocat”
 
-  function talking(on) {
-    ["game-lio", "menu-lio"].forEach(function (id) { if ($(id)) $(id).classList.toggle("is-talking", on); });
+  // id: ce se aude acum. La un sunet adevărat (ploaia, soneria) Lio ascultă și el, iar difuzorul de pe ecran se mișcă.
+  function talking(on, id) {
+    var real = folders[id] === "sunete";
+    ["game-lio", "menu-lio"].forEach(function (lio) { if ($(lio)) $(lio).classList.toggle("is-talking", on && !real); });
+    document.querySelectorAll(".difuzor").forEach(function (node) { node.classList.toggle("e-suna", on && (real || folders[id] === "engleza")); });
   }
 
   function stopVoice() {
@@ -281,7 +284,7 @@ window.Joaca = (function () {
     player.src = "assets/audio/" + folders[id] + "/" + voice + "/" + file + "?v=" + version.slice(0, 10) + "#t=0.4";
     player.onplaying = function () {
       if (mine !== speech) return;
-      talking(true);
+      talking(true, id);
       if (isFinite(player.duration)) giveUpAfter((player.duration - player.currentTime) * 1000 + 2000);
       if (cues && cues.length) follow(moments());
     };

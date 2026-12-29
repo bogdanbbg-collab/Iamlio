@@ -116,6 +116,8 @@ confirmă; cercul se repetă până nu mai rămâne nimic grav. Agenții sunt î
 - `scripts/canon.py` — valorile oficiale: stilul imaginilor, descrierea și vocea lui Lio, câmpurile `review`
 - `scripts/lectii.py` — conținutul lecțiilor și jocurilor pe fișiere mici și manifestele mici de voce
   (`assets/audio/manifeste/`, generate); `--verifica` spune dacă sunt la zi
+- `scripts/sunete.py` — sunetele adevărate din „Ce se aude?” (ploaia, soneria, toba…), făcute de noi, fără licențe străine; scrie
+  `assets/audio/sunete/` (apoi `scripts/lectii.py`)
 - `scripts/verifica_jocuri.py`, `scripts/verifica_lectii.py` — regulile jocurilor și ale lecțiilor (rulate și de teste)
 - `sablon/story.json` — șablonul de poveste (generat din `canon.py` cu `python3 scripts/stories.py template`)
 - `scripts/pregatire.py` — repararea automată a poveștilor (`stories.py prepare`)

@@ -35,6 +35,9 @@
     // numele vocii: la recapitulare, fiecare noțiune vine din lecția ei
     function voice(n) { return review ? review[n].id : lesson.id + "-" + (n + 1); }
 
+    // Sunetul adevărat al unei noțiuni („sunet”: „ploaie”), auzit după replica lui Lio.
+    function heard(item) { return clipOf(item.sunet, item.options[0]); }
+
     function teach(n) {
       return function () {
         var item = items[n];
@@ -42,14 +45,19 @@
         if (lesson.words) {
           id = "en-" + slug(item.en);
           J.ask(["cum-" + slug(item.en), id]); // întâi în română, ca să știe și cine nu citește ce înseamnă
-        } else J.ask(id);
+        } else J.ask(item.sunet ? [id, heard(item).id] : id);
         J.scene(item.scene || lesson.scene);
         var big = picture(item.pic);
         if (lesson.words) {
-          var word = button("word", item.en, "Ascultă: " + item.en);
+          var word = button("word", written(item), "Ascultă: " + written(item));
           word.setAttribute("lang", "en");
           word.addEventListener("click", function () { J.say(id); });
           J.area.appendChild(word);
+        }
+        if (item.sunet) {
+          var again = button("word e-sunet", undefined, "Ascultă din nou sunetul");
+          again.addEventListener("click", function () { J.say(heard(item).id); });
+          J.area.appendChild(again);
         }
         big.classList.add("is-teaching");
         var go = button("pill go", "Am înțeles ▶");
@@ -77,24 +85,27 @@
           if (lesson.age === "7-8") { // citește și alege cuvântul
             J.ask("cum-" + slug(item.en));
             picture(item.pic);
-            options(others.map(function (w) { return w.en; }), item.en, function (count) {
+            options(others.map(written), written(item), function (count) {
               missed(n, count);
               J.won([sound, J.praise()]);
-            });
+            }).setAttribute("lang", "en");
           } else { // ascultă și alege imaginea
-            J.ask(["en-asculta", sound], "Ascultă: „" + item.en + "”");
+            J.ask(["en-asculta", sound], "Ascultă: „" + written(item) + "”");
+            var names = {}; // cine nu vede imaginile le aude numele în română: exact ce văd ceilalți
+            others.forEach(function (w) { names[w.pic] = w.ro; });
             options(others.map(function (w) { return w.pic; }), item.pic, function (count) {
               missed(n, count);
               J.won([sound, J.praise()]);
-            });
+            }, names);
           }
           return;
         }
-        J.ask(id + "-q");
-        if (item.askPic) picture(item.askPic);
+        J.ask(item.sunet ? [id + "-q", heard(item).id] : id + "-q");
+        if (item.sunet) Mecanici.speaker(heard(item));
+        else if (item.askPic) picture(item.askPic);
         options(item.options, item.options[0], function (count) {
           missed(n, count);
-          J.won(count ? id : J.praise()); // după o greșeală, explicația se aude din nou
+          J.won(!count ? J.praise() : item.sunet ? [id, heard(item).id] : id); // după o greșeală, explicația se aude din nou
         });
       };
     }
@@ -115,11 +126,26 @@
     return activity;
   }
 
+  // Cum se scrie un cuvânt englezesc pe ecran: „how are you” se aude, „How are you?” se citește (`scris`, doar unde diferă).
+  function written(word) { return word.scris || word.en; }
+
+  // Un sunet adevărat, pentru difuzor: „ploaie”, „🌧️ ploaia” → { id, pic, name }
+  function clipOf(name, option) {
+    var parts = Imagini.parse(option);
+    return { id: "sunet-" + name, pic: parts.icon || "@" + parts.drawing, name: parts.text };
+  }
+
   // Un ecran cu mecanică. `en`: cuvântul englezesc care se aude după replică (e unul dintre cuvintele lecției).
   function practice(lesson, screen, n) {
     return function () {
       var id = lesson.id + "-p" + (n + 1);
       J.scene(lesson.scene);
+      if (screen.mec === "asculta") { // ce se aude nu se și scrie în balon: ar fi chiar răspunsul
+        var word = screen.en && lesson.words.filter(function (w) { return w.en === screen.en; })[0];
+        var clip = word ? { id: "en-" + slug(word.en), pic: word.pic, name: word.ro } : clipOf(screen.sunet, screen.variante[0]);
+        Mecanici.run(screen, { id: id, say: [id, clip.id], clip: clip });
+        return;
+      }
       var o = screen.en ? { id: id, say: [id, "en-" + slug(screen.en)], text: screen.say + " „" + screen.en + "”" } : { id: id };
       o.choose = "acum-alege";
       if (screen.gata) o.praise = function () { return id + "-d"; }; // ce se aude după reușită, în locul laudei
@@ -194,23 +220,27 @@
   function addClassic(list, voices) {
     var lines = {};
     var english = {};
+    var sounds = {}; // sunetele adevărate nu au text
     list.forEach(function (l) {
       (l.facts || []).forEach(function (f, i) {
         lines[l.id + "-" + (i + 1)] = f.teach;
         lines[l.id + "-" + (i + 1) + "-q"] = f.ask;
+        if (f.sunet) sounds["sunet-" + f.sunet] = "";
       });
       (l.words || []).forEach(function (w) {
-        english["en-" + slug(w.en)] = w.en;
+        english["en-" + slug(w.en)] = written(w);
         lines["cum-" + slug(w.en)] = index.cum.replace("{ro}", w.ro);
       });
       (l.practica || []).forEach(function (s, i) {
         lines[l.id + "-p" + (i + 1)] = s.say;
         if (s.gata) lines[l.id + "-p" + (i + 1) + "-d"] = s.gata;
+        if (s.sunet) sounds["sunet-" + s.sunet] = "";
       });
       if (l.sort || l.order) lines[l.id + "-final"] = (l.sort || l.order).ask;
     });
     J.addLines("invata", lines, voices.invata);
     J.addLines("engleza", english, voices.engleza);
+    J.addLines("sunete", sounds, voices.sunete);
   }
 
   // ---------- deschiderea unei lecții sau a unei recapitulări ----------
