@@ -366,6 +366,7 @@ window.Joaca = (function () {
   var run = 0;         // crește la fiecare schimbare de ecran: ce era programat pentru cel vechi nu mai rulează
   var locked = false;  // între răspunsul bun și runda următoare
   var question = "";   // ce repetă Lio când e atins
+  var asked = null;    // ce mai face atunci ecranul (de exemplu, arată iar litera ascunsă)
   var mistakes = 0;    // în toată activitatea, pentru stele
 
   var screen = el("main", "game");
@@ -412,12 +413,15 @@ window.Joaca = (function () {
   // Arată întrebarea (textul ei sau altul) și o ține minte, ca Lio să o poată repeta.
   function show(id, text) {
     question = id;
+    asked = null;
     write(text || textOf(Array.isArray(id) ? id[0] : id));
   }
 
-  // done: ce urmează după ce replica s-a auzit până la capăt (nu și dacă a fost întreruptă)
-  function ask(id, text, done) {
+  // done: ce urmează după ce replica s-a auzit până la capăt (nu și dacă a fost întreruptă); again: ce se întâmplă pe loc când
+  // copilul îl atinge pe Lio (nu și când Lio repetă singur, din liniște sau după o greșeală)
+  function ask(id, text, done, again) {
     show(id, text);
+    asked = again || null;
     say(greeted(id), done);
   }
 
@@ -1260,7 +1264,11 @@ window.Joaca = (function () {
       open(game.id);
     });
     [$("game-lio"), $("ask")].forEach(function (node) { // și balonul se poate atinge
-      node.addEventListener("click", function () { if (!locked) repeat(); });
+      node.addEventListener("click", function () {
+        if (locked) return;
+        if (asked) asked();
+        repeat();
+      });
     });
     setLio();
     if ($("sunete")) Efecte.soundButton($("sunete"));

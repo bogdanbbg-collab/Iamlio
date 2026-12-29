@@ -174,6 +174,8 @@ def check_maze(s):
     if sorted(re.sub(r"[^a-z]", "", text)) != sorted(wanted) or len(set(wanted)) != len(wanted) or "aduna" in s and not 2 <= len(wanted) <= 5:
         yield "`aduna`: 2–5 litere diferite, fiecare o singură dată pe hartă, scrisă mic"
         return
+    if s.get("decor", "mare") != "mare" or "decor" in s and not seen_from_above:
+        yield "`decor`: doar „mare”, la intoarceri sau comenzi (Lio stă în barcă)"
     way = shortest(rows, s.get("spre", "sus"), seen_from_above, wanted)
     if way is None:
         yield "nu există drum de la S la T"

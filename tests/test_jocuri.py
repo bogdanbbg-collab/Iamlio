@@ -106,6 +106,8 @@ class Mistakes(unittest.TestCase):
                 ("animale", 2, {"rele": ["caine", "urs", "vaca"]}, "nu ajung variante"),
                 ("litere", 2, {"buna": "P"}, "nu începe cu P"),
                 ("litere", 3, {"buna": "T", "rele": ["N", "M", "R"]}, "nu se termină cu T"),
+                ("burta-turta", 2, {"lipsa": "bomboană"}, "un singur „_”"),
+                ("burta-turta", 2, {"lipsa": "fugi_", "buna": "t"}, "spune chiar cuvântul"),
                 ("forme", 1, {"piese": ["rosu", "cerc"]}, "arată la fel"),
                 ("numara", 2, {"cate": 11}, "`cate` e între"),
                 ("numara", 2, {"printre": ["capsuna", 2]}, "seamănă cu ce se numără"),

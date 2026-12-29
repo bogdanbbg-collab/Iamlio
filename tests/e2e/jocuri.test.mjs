@@ -1429,7 +1429,7 @@ test("urmă, din memorie: litera se ascunde la scris, iar după două încercăr
   const stem = await pathOf(p, 0);
   await drag(p, stem.slice(0, 25));
   assert.equal(await hidden(), 1);
-  await p.evaluate(() => { window.tools.heard(); window.tools.heard(); }); // Lio a repetat cerința
+  await p.evaluate(() => { window.tools.again(); }); // copilul l-a atins pe Lio
   assert.equal(await hidden(), 0, "se mai uită o dată");
   await drag(p, stem.slice(23, 40));
   assert.equal(await hidden(), 1);
@@ -1447,17 +1447,50 @@ test("urmă, din memorie: litera se ascunde la scris, iar după două încercăr
   await p.context().close();
 });
 
+test("urmă, din memorie: Lio, atins, arată iar litera ascunsă; când repetă singur, nu", async () => {
+  for (const lio of ["#game-lio", "#ask"]) {
+    const p = await page(SCREENS.telefon);
+    const file = structuredClone(FILES["urme-litere"]);
+    file.jocuri[0].niveluri[2].runde[0].say = "alege-nivelul"; // o replică înregistrată sigur, ca să se vadă că a fost spusă
+    await p.route("**/assets/jocuri/urme-litere.json*", (x) => x.fulfill({ json: file }));
+    await open(p, "urme-litere-3");
+    await settled(p);
+    const hidden = () => p.locator(".mec-urma.e-ascuns").count();
+    const stem = await pathOf(p, 0);
+    await drag(p, stem.slice(0, 25));
+    assert.equal(await hidden(), 1);
+    if (lio === "#ask") {
+      await p.click("#game .sound-btn");
+      const before = await p.evaluate(() => window.spoken.length);
+      await p.click("#game .sound-btn"); // la pornirea sunetului, Lio repetă singur, cu aceeași funcție ca în liniște
+      await p.waitForFunction((n) => window.spoken.length > n, before);
+      await p.waitForTimeout(300);
+      assert.equal(await hidden(), 1, "Lio a repetat singur: litera rămâne ascunsă");
+    }
+    await p.click(lio);
+    assert.equal(await hidden(), 0, `${lio}: litera se vede`);
+    await drag(p, stem.slice(23, 40));
+    assert.equal(await hidden(), 1, "scrie iar din memorie");
+    await p.context().close();
+  }
+});
+
 test("labirint: sosirea se deschide abia după literele strânse în ordine", async () => {
   const p = await alone(SCREENS.telefon, { mec: "labirint", cum: "pasi", cine: "pufi", harta: ["l.i", "#S#", "#T#"], semne: { T: "⭐" }, aduna: "LI" });
   const go = async (...ways) => { for (const way of ways) await p.click(`[data-comanda="${way}"]`); };
   const got = () => p.locator(".lab-cuvant .e-gasita").count();
   await go(2);
   assert.equal(await won(p), false, "încă închisă");
+  const calls = () => p.$$eval("#area .e-cheama", (all) => all.map((n) => n.textContent));
+  await go(2, 2);
+  assert.deepEqual(await calls(), ["L", "L"], "pulsează litera care urmează, în cuvânt și pe hartă");
+  assert.equal(await p.locator("#area .is-wrong, #area .is-hint").count(), 0, "nu e o greșeală");
   assert.equal(await p.locator(".lab-pion").getAttribute("data-loc"), "1,1");
   await go(0, 1);
   assert.equal(await got(), 0, "I vine după L");
   await go(3, 3);
   assert.equal(await got(), 1);
+  assert.deepEqual(await calls(), [], "a pornit: nu mai pulsează nimic");
   await go(1, 1, 3, 2, 2);
   assert.ok(await won(p));
   await p.context().close();
@@ -1480,6 +1513,16 @@ test("labirint: planul greșit se pornește fără să fie o greșeală a copilu
   await p.click('[data-comanda="inainte"]');
   await p.click(".lab-porneste");
   await p.waitForFunction(() => window.won);
+  await p.context().close();
+});
+
+test("litera lipsă: după răspunsul bun se vede cuvântul întreg", async () => {
+  const p = await page(SCREENS["telefon mic"]);
+  await open(p, "burta-turta-2");
+  assert.equal(await p.textContent("#area .e-cuvant"), "?omboană");
+  assert.ok(!(await p.textContent("#ask")).toLowerCase().includes("bomboană"));
+  await p.locator("#area .choice", { hasText: "b" }).click();
+  await p.waitForFunction(() => document.querySelector("#area .e-cuvant")?.textContent === "bomboană");
   await p.context().close();
 });
 

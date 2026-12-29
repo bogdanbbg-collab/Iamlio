@@ -252,6 +252,7 @@ class Practice(unittest.TestCase):
                           ({"mec": "ceas", "ceasuri": ["2:00", "12:10"]}, [{"ceasuri": ["2:00"]}, {"ceasuri": ["2:00", "2:00"]}, {"ceasuri": ["2:00", "14:00"]}]),
                           ({"mec": "scena", "scena": "curte", "loc": "in-cos", "cine": "mia"}, [{"cine": "ion"}, {"scena": "copil", "loc": "cap"}]),
                           (gather, [{"aduna": "LO"}, {"aduna": "LL"}, {"aduna": None}, {"cine": "masina"}, {"harta": ["S.l", "#.#", "i#T"]}, {"harta": ["STl", "#.#", "i.#"]}]),
+                          ({**plan, "decor": "mare"}, [{"decor": "luna"}, {"decor": "mare", "cum": "pasi"}]),
                           (plan, [{"plan": ["inainte", "inainte", "dreapta", "inainte"]}, {"plan": ["sari"]}, {"plan": []}, {"plan": ["inainte"] * 6}, {"cum": "intoarceri"}]),
                           (shop, [{"buget": 11}, {"cate": 3}, {"marfa": [["🥕", 3], ["🍋", 4], ["🍐", 6]]},
                                   {"marfa": [["🥕", 4, "morcovi"], ["🍋", 4, "lămâi"], ["🍐", 6, "pere"]]}])):

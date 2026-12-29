@@ -12,7 +12,7 @@
      "titlu": "Suma exactă",
      "runde": [
       {"mec": "piata", "say": "Brânza costă opt lei. Pune pe tejghea exact atât!", "marfa": [["🧀", 8]], "bani": [1, 5, 10]},
-      {"mec": "piata", "say": "Pepenele e mare: doisprezece lei. Cum îi plătești?", "marfa": [["🍉", 12]], "bani": [1, 5, 10]},
+      {"mec": "piata", "say": "O felie uriașă de pepene: doisprezece lei. Cum plătești?", "marfa": [["🍉", 12]], "bani": [1, 5, 10]},
       {"mec": "piata", "say": "O roșie uriașă și un castravete. Adună prețurile, apoi plătește!", "marfa": [["🍅", 7], ["🥒", 2]], "bani": [1, 5, 10]},
       {
        "cate": 1,

@@ -3,7 +3,7 @@
    într-o imagine mare), „labirint” (Lio merge pe un drum), „ritm”, „sufla”, „degete”, „piata”, „taie”, „salturi” și „tren”.
    O mecanică nouă: Mecanici.add("nume", function (o, tools, done) { … }) desenează în Joaca.area și cheamă done() la
    reușită. o = ecranul, tools = { options, picture, id, praise… } din run; o funcție pusă în
-   tools.heard e chemată după ce Lio a spus replica. O încercare greșită: Joaca.wrong(nod). Rundele jocurilor, coșurile și
+   tools.heard e chemată după ce Lio a spus replica, iar tools.again pe loc, când copilul îl atinge ca s-o repete. O încercare greșită: Joaca.wrong(nod). Rundele jocurilor, coșurile și
    ordonarea sunt înregistrate la fel, în runde.js.
    Bara, stelele, vocea, reluarea și „Ieși” sunt ale motorului (joaca.js). Fiecare mecanică merge și numai din atingeri,
    și de la tastatură. Câmpurile fiecăreia sunt verificate în scripts/verifica_lectii.py. */
@@ -34,7 +34,7 @@ window.Mecanici = (function () {
       J.rest();
     }
     if (o.quiet) J.show(o.id);
-    else J.ask(o.say || o.id, o.text, heard);
+    else J.ask(o.say || o.id, o.text, heard, function () { if (tools.again) tools.again(); });
     play(screen, tools, function (animate, line) { J.won(line || tools.praise(), animate); });
   }
 
@@ -238,11 +238,11 @@ window.Mecanici = (function () {
       // se văd doar următoarele trei puncte (unde linia se întoarce peste ea, celelalte ar încurca), cel verde deasupra
       for (var n = Math.min(goal + 2, s.dots.length - 1); n >= goal; n--) {
         var p = points[s.dots[n]];
-        if (n && (!help || traveller && n === s.dots.length - 1)) continue; // la capăt e chiar ce caută
+        if (n ? !help || traveller && n === s.dots.length - 1 : traveller) continue; // la capăt e chiar ce caută, la plecare, chiar cine merge
         svg("circle", { cx: p.x, cy: p.y, r: traveller ? 5 : 7.5, "class": n ? (n === goal ? "e-urmatorul" : "") : "e-start" }, layers[2]);
         if (help && !traveller) svg("text", { x: p.x, y: p.y, dy: ".35em" }, layers[2]).textContent = n + 1; // la drumuri, nimic de citit
       }
-      if (started) svg("circle", { cx: points[at].x, cy: points[at].y, r: 7.5, "class": "e-start" }, layers[2]);
+      if (started && !traveller) svg("circle", { cx: points[at].x, cy: points[at].y, r: 7.5, "class": "e-start" }, layers[2]);
       var front = traveller ? 12 : 5; // săgeata, chiar în fața degetului sau a celui care merge
       if (help && points.length - at > front + (traveller ? 18 : 9)) {
         var from = points[at + front], to = points[at + front + 8];
@@ -434,13 +434,10 @@ window.Mecanici = (function () {
     strokes.forEach(function (s) { fill(s, 0); });
     draw();
     if (window.ResizeObserver) new ResizeObserver(place).observe(box);
-    var told = false;
-    tools.heard = function () { // Lio, atins, repetă cerința, iar litera ascunsă se mai vede până se scrie iar
-      if (told && !over && o.ajutor === "memorie") {
-        peek = true;
-        draw();
-      }
-      told = true;
+    tools.again = function () { // copilul îl atinge pe Lio: litera ascunsă se mai vede până se scrie iar; din liniște, Lio doar vorbește
+      if (over || o.ajutor !== "memorie") return;
+      peek = true;
+      draw();
     };
   });
 
@@ -788,6 +785,7 @@ window.Mecanici = (function () {
   // cum: „pasi” = săgeți sau atins pătratul vecin; „intoarceri” = la stânga, înainte, la dreapta, din perspectiva lui Lio (la stânga
   // înseamnă că se întoarce pe loc); „comenzi” = aceleași, puse întâi în șir (`locuri` = câte încap), apoi pornite.
   // aduna: „LIO” = literele de strâns pe drum, în ordine; pe hartă sunt scrise mic. Sosirea se deschide după ultima.
+  // decor: „mare” = apă, insule și stânci în loc de pajiște și copaci.
   // plan: la „comenzi”, un șir gata scris, cu o greșeală de găsit și de reparat.
   var WAYS = [[0, -1], [1, 0], [0, 1], [-1, 0]]; // sus, dreapta, jos, stânga
   var NAMES = ["sus", "dreapta", "jos", "stanga"];
@@ -798,6 +796,24 @@ window.Mecanici = (function () {
     "inainte": ["înainte", "straight on", "M30 50V14M16 28 30 14l14 14"],
     "dreapta": ["la dreapta", "right", "M14 50V34q0-10 10-10h21M35 12l12 12-12 12"]
   };
+
+  // decor: „mare” = o hartă de navigat. Drumul e apă limpede, Lio stă într-o barcă, iar în loc de copaci sunt insule, stânci și recife.
+  var SEA = [["🌴", "insula"], ["🪨", "stanca"], ["🪸", "recif"], ["🌴", "insula"], ["🏔️", "stanca"]];
+  var BOAT = { viewBox: "0 0 100 100", "aria-hidden": "true", "class": "lab-barca" };
+
+  function boat() { // văzută de sus, cu fața în sus, ca Lio
+    var node = svg("svg", BOAT);
+    [["barca-spuma", "M50 -2C84 18 92 52 82 98L18 98C8 52 16 18 50 -2Z"], ["barca-margine", "M50 4C78 22 85 54 76 92L24 92C15 54 22 22 50 4Z"],
+      ["barca-podea", "M50 14C70 28 76 55 69 85L31 85C24 55 30 28 50 14Z"], ["barca-scandura", "M29 45H71M27 62H73M39 22V85M61 22V85"]]
+      .forEach(function (part) { svg("path", { "class": part[0], d: part[1] }, node); });
+    return node;
+  }
+
+  function ripples(x, y) { // valurele pe apa limpede
+    var node = svg("svg", { viewBox: "0 0 60 60", "aria-hidden": "true", "class": "lab-unde" });
+    svg("path", { d: (x + y) % 2 ? "M12 20q5-6 10 0t10 0M28 42q5-6 10 0t10 0" : "M26 18q5-6 10 0t10 0M10 40q5-6 10 0t10 0" }, node);
+    return node;
+  }
 
   var ROAD = /[.STa-z\d]/;
 
@@ -876,7 +892,9 @@ window.Mecanici = (function () {
     var planned = (o.plan || []).join(); // încă nereparat: prima pornire arată unde e greșeala, fără să fie una a copilului
     var busy = false;  // se plimbă singur, după șirul de comenzi, sau se întoarce la plecare
 
-    var box = el("div", "mec-labirint" + (program ? " cu-comenzi" : ""));
+    var sea = o.decor === "mare";
+
+    var box = el("div", "mec-labirint" + (program ? " cu-comenzi" : "") + (sea ? " pe-mare" : ""));
     var holder = el("div", "lab-loc");
     var board = el("div", "lab-tabla");
     var cells = {};
@@ -887,8 +905,11 @@ window.Mecanici = (function () {
         var cell = road && steps ? button("lab-patrat e-drum", undefined, "Drum, rândul " + (y + 1) + ", coloana " + (x + 1)) : el("span", "lab-patrat" + (road ? " e-drum" : ""));
         var letter = /[a-z]/.test(char);
         if (letter) cell.classList.add("e-litera");
+        if (sea && road && char !== "T") cell.appendChild(ripples(x, y));
         if (char !== "S" && char !== ".") {
-          var picture = cell.appendChild(sign(letter ? char.toUpperCase() : signs[char] || TREES[(x * 2 + y * 3) % TREES.length]));
+          var wild = sea ? SEA[(x * 2 + y * 3) % SEA.length] : [TREES[(x * 2 + y * 3) % TREES.length]];
+          if (sea && !road) cell.classList.add("e-" + (char === "#" ? wild[1] : "oprit")); // un val, un crab
+          var picture = cell.appendChild(sign(letter ? char.toUpperCase() : signs[char] || wild[0]));
           picture.setAttribute("aria-hidden", "true");
           if (char === "T" && !secret) cell.classList.add("e-tinta");
         }
@@ -906,6 +927,7 @@ window.Mecanici = (function () {
     var figure = pawn.appendChild(layer(steps ? o.cine || "lio" : car ? "masinasus" : "liosus"));
     if (!steps) { // după o greșeală, părțile lui Lio au culoarea butoanelor lor
       figure = el("div", "lab-intors");
+      if (sea) figure.appendChild(boat());
       figure.appendChild(pawn.firstChild);
       figure.appendChild(el("i", "lab-stanga"));
       figure.appendChild(el("i", "lab-dreapta"));
@@ -973,6 +995,7 @@ window.Mecanici = (function () {
       status.textContent = (car ? "Mașina" : FRIENDS[o.cine || "lio"]) + " e pe rândul " + (state.y + 1) + ", coloana " + (state.x + 1) +
         (steps ? "." : ", cu fața " + SHOWN[state.way] + ". În față " + (game.step(state, "inainte") ? "e drum." : "e închis.")) + goal();
       pawn.classList.remove("is-wrong");
+      Array.prototype.forEach.call(box.querySelectorAll(".e-cheama"), function (n) { n.classList.remove("e-cheama"); });
       var shown = box.querySelector(".is-hint");
       clearHint(); // indiciul e pentru locul în care stătea; dacă era pornit, se arată pasul de acum
       if (shown || tries >= J.HINT_AFTER) hint();
@@ -985,6 +1008,20 @@ window.Mecanici = (function () {
     function goal() {
       if (secret) return "";
       for (var y = 0; y < rows; y++) if (o.harta[y].indexOf("T") !== -1) return " Trebuie să ajungă pe rândul " + (y + 1) + ", coloana " + (o.harta[y].indexOf("T") + 1) + ".";
+    }
+
+    // A ajuns la sosire prea devreme: nu e o greșeală, doar pulsează litera care urmează, pe hartă și în cuvânt.
+    function missing(way) {
+      if (!steps || !word || game.at(state.x + WAYS[way][0], state.y + WAYS[way][1]) !== "T" || state.got === o.aduna.length) return false;
+      var letter = o.aduna[state.got];
+      o.harta.forEach(function (row, y) {
+        var x = row.indexOf(letter.toLowerCase());
+        if (x !== -1) J.replay(cells[x + "," + y], "e-cheama");
+      });
+      J.replay(word.children[state.got], "e-cheama");
+      J.notes("tap");
+      status.textContent = "Întâi literele. Urmează " + letter + ".";
+      return true;
     }
 
     // Pulsează următorul pas bun: butonul lui și, la „pasi”, pătratul.
@@ -1052,7 +1089,7 @@ window.Mecanici = (function () {
       }
       var to = game.step(state, command);
       if (!to) {
-        fail();
+        if (!missing(command)) fail();
         return;
       }
       var more = to.got > state.got;
@@ -1470,8 +1507,8 @@ window.Mecanici = (function () {
       var one = hand(right, hidden);
       for (var i = 0; i < 5; i++) one.set(i, i + (right ? 5 : 0) < count);
       if (hidden) {
-        svg("path", { "class": "paturica", d: "M-6 100Q12 84 36 96T78 96T120 96T162 96T204 96T246 90L246 156L-6 156Z" }, one.node);
-        [30, 78, 126, 174, 222].forEach(function (x) { svg("circle", { "class": "paturica-bulina", cx: x, cy: 126, r: 6 }, one.node); });
+        svg("path", { "class": "paturica", d: "M-8 88Q14 82 36 88T80 88T124 88T168 88T212 88T256 88L246 156L-6 156Z" }, one.node);
+        [30, 78, 126, 174, 222].forEach(function (x) { svg("circle", { "class": "paturica-bulina", cx: x, cy: 122, r: 6 }, one.node); });
       }
       node.appendChild(one.node);
     });

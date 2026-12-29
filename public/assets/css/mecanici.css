@@ -14,6 +14,9 @@
 .urma-semne .e-start { fill: #1B7F3B; stroke: #fff; stroke-width: 2; }
 /* degetul s-a plimbat mult pe lângă drum: punctul verde îl cheamă înapoi */
 .e-asteapta .urma-semne circle.e-start { stroke: #FFC93C; stroke-width: 5; transform-box: fill-box; transform-origin: center; animation: urma-cheama .8s ease-in-out infinite; }
+/* pe drumuri nu e punct verde: strălucește chiar cine merge */
+.e-asteapta .urma-calator image:last-child { filter: drop-shadow(0 0 4px #E08A00) drop-shadow(0 0 2px #FFC93C); animation: urma-licare .8s ease-in-out infinite; }
+@keyframes urma-licare { 50% { filter: none; } }
 @keyframes urma-cheama { 50% { transform: scale(1.5); } }
 .urma-semne text { fill: var(--ink); font: 800 10px var(--font); text-anchor: middle; }
 .urma-semne .e-start + text { fill: #fff; }
@@ -102,6 +105,27 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
 .lab-patrat.is-hint { z-index: 1; border-radius: 12px; }
 .e-litera .lab-semn { width: 76%; height: 76%; border-radius: 22%; background: #6A4BC4; color: #fff; font-weight: 800; overflow: hidden; box-shadow: 0 3px 0 rgba(43, 45, 66, .3); }
 .e-luata .lab-semn { visibility: hidden; }
+.lab-patrat.e-cheama, .lab-cuvant .e-cheama { z-index: 1; box-shadow: 0 0 0 5px var(--gold); animation: lab-cheama .6s ease-in-out 3; }
+.lab-patrat.e-cheama { box-shadow: inset 0 0 0 5px var(--gold); }
+@keyframes lab-cheama { 50% { transform: scale(1.2); } }
+/* harta de navigat: apă adâncă, drum de apă limpede, insule, stânci și recife */
+.pe-mare .lab-tabla { background: radial-gradient(circle at 25% 15%, #3C93D6, transparent 60%), linear-gradient(#2A7DC4, #175A9C); }
+.pe-mare .lab-patrat.e-drum { background: linear-gradient(135deg, #CDF6F4, #A6E9EE); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .75); }
+.lab-unde { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #5DBFD0; stroke-width: 2.6; stroke-linecap: round; opacity: .75; }
+.pe-mare .lab-patrat.e-tinta { background: radial-gradient(circle, #FFF6B8 0 52%, #FFC42E 53% 59%, transparent 60%), linear-gradient(135deg, #CDF6F4, #A6E9EE); }
+.pe-mare .e-tinta .lab-semn { font-size: .86em; }
+.e-insula::before, .e-stanca::before, .e-recif::before, .e-oprit::before { content: ""; position: absolute; inset: 9%; border-radius: 47% 53% 44% 56% / 55% 46% 54% 45%; }
+.e-insula::before { background: radial-gradient(circle at 45% 40%, #FFE9AE, #F2C974); box-shadow: 0 0 0 .07em rgba(174, 238, 240, .75); }
+.e-stanca::before { inset: 14%; background: rgba(174, 238, 240, .38); box-shadow: 0 0 0 .05em rgba(255, 255, 255, .55); }
+.e-recif::before { background: radial-gradient(circle, #58C9CF, #3AA6CB); box-shadow: 0 0 0 .05em rgba(174, 238, 240, .5); }
+.e-oprit::before { inset: 6%; background: radial-gradient(circle, rgba(226, 248, 255, .92) 35%, rgba(174, 226, 245, .55)); }
+.e-insula .lab-semn, .e-stanca .lab-semn, .e-recif .lab-semn, .e-oprit .lab-semn { position: relative; font-size: .84em; }
+.lab-barca { position: absolute; inset: 2%; width: 96%; height: 96%; filter: drop-shadow(0 2px 3px rgba(11, 60, 110, .4)); }
+.barca-spuma { fill: #fff; opacity: .8; }
+.barca-margine { fill: #A8562A; }
+.barca-podea { fill: #EDB777; }
+.barca-scandura { fill: none; stroke: #C98B4C; stroke-width: 2; }
+.pe-mare .lab-pion img { position: relative; padding: 12%; filter: none; }
 .lab-cuvant { flex: 0 0 auto; display: flex; gap: 6px; }
 .lab-cuvant span { display: grid; place-items: center; width: clamp(34px, 6vh, 60px); height: clamp(34px, 6vh, 60px); border: 3px dashed #8B86A6; border-radius: 12px; background: rgba(255, 255, 255, .85); color: #5B5675; font-size: clamp(1.2rem, 3.4vh, 2.1rem); font-weight: 800; line-height: 1; }
 .lab-cuvant .e-gasita { border: 3px solid #fff; background: #6A4BC4; color: #fff; }
@@ -379,4 +403,8 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
   .tren-sir, .tren-gara { gap: 5px 8px; }
   .tren-loco img { height: calc(var(--litera) * 3.4); }
   .area:has(> .tren-joc) .lesson-picture { font-size: 15vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piata-raft.is-wrong, .degete-maini.is-wrong { border-radius: 24px; }
 }

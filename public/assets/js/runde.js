@@ -181,6 +181,14 @@
     if (o.umbra) J.area.classList.add("cu-umbra");
     if (o.umbra === "sus") top.classList.add("e-umbra");
     if (o.scrie) J.show(tools.id, o.scrie); // cuvântul se aude, dar nu se poate copia de pe ecran
+    var gap = null;
+    if (o.lipsa) { // cuvântul fără o literă: cea bună zboară la locul ei, iar cuvântul se vede întreg
+      var word = J.area.appendChild(el("div", "sum e-cuvant"));
+      o.lipsa.split("_").forEach(function (part, n) {
+        if (n) gap = word.appendChild(el("span", "gap", "?"));
+        if (part) word.appendChild(el("span", "", part));
+      });
+    }
     var chosen = company(tools, [o.buna], o.rele, o.cate);
     if (chosen.every(function (id) { return isText(id, tools) && id.length > 3; })) { // cuvinte și adunări: unul sub altul
       tools.options(chosen, o.buna, function () { done(); });
@@ -194,6 +202,10 @@
       return { node: shadow, label: "Umbra " + (i + 1), right: id === o.buna };
     });
     J.choices(options, "cu-" + options.length + (isText(o.buna, tools) ? " choices-text" : ""), function (missed, node) {
+      if (gap) {
+        fillGap(gap, node, o.buna, done);
+        return;
+      }
       if (o.umbra) (o.umbra === "sus" ? top : node.firstChild).classList.remove("e-umbra"); // umbra prinde culoare
       done();
     });

@@ -31,7 +31,7 @@ Id-ul, titlul și nivelurile sunt în `../CURRICULUM.md` §4; id-ul e definitiv 
 | `mec` | Câmpuri |
 |---|---|
 | `hraneste` | `vrea`: unul sau două lucruri, `cate`: câte se văd; la două, `apoi` = ce spune Lio între ele |
-| `alege` | `buna`, `cate`, `rele` (fără ea, celelalte lucruri), `pic` = imaginea de sus. Variantele: lucruri sau texte scurte (cele de peste 3 semne se așază unul sub altul). `scrie`: textul de pe ecran, când replica ar da răspunsul. `umbra`: `sus` = se vede umbra („A cui e?”), `jos` = se aleg umbre |
+| `alege` | `buna`, `cate`, `rele` (fără ea, celelalte lucruri), `pic` = imaginea de sus. Variantele: lucruri sau texte scurte (cele de peste 3 semne se așază unul sub altul). `scrie`: textul de pe ecran, când replica ar da răspunsul. `lipsa`: „um_relă” = cuvântul de sub imagine, fără o literă; variantele sunt litere, iar la reușită cuvântul se vede întreg. `umbra`: `sus` = se vede umbra („A cui e?”), `jos` = se aleg umbre |
 | `loc` | `piese`: 2–4 lucruri, `casa`: `umbra` sau `cos` (coșul de culoarea piesei) |
 | `cutii` | `cutii`: 2–3 cutii `{"semn": lucru sau "culoare": "rosu", "ce": [1–3 lucruri]}`, 3–6 lucruri în total. `altfel` = aceleași lucruri după altă regulă (culoare, apoi fel, sau invers), cu `apoi` = replica ei |
 | `puzzle` | `poza`: „stories/<poveste>/images/coperta.webp”, `coloane` 2–3, `randuri` 1–3. Poza se vede ștearsă pe tablă; cu `model: true`, tabla e goală, iar poza mică stă alături |
