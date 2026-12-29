@@ -69,6 +69,12 @@ def check_choose(r, game, text):
             yield "`umbra` e sus sau jos, fără `pic`, cu variante din `lucruri`"
         else:
             yield from same_shadow([right, *wrong], game)
+    if "lipsa" in r:
+        whole = r["lipsa"].replace("_", right)
+        if r["lipsa"].count("_") != 1 or any(len(x) != 1 for x in [right, *wrong]) or not r.get("pic"):
+            yield "`lipsa`: cuvântul cu un singur „_” în locul literei, cu `pic` și variante de câte o literă"
+        elif whole.lower() in text.lower():
+            yield f"replica spune chiar cuvântul „{whole}”"
     ask = re.search(r"literă (începe|se termină) cuvântul (\w+)\?", text)
     if ask and ask[2][0 if ask[1] == "începe" else -1].upper() != right:
         yield f"„{ask[2]}” nu {ask[1]} cu {right}"

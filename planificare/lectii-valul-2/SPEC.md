@@ -21,7 +21,7 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
   de la început), iar câmpurile lor le verifică `PRACTICE` din `scripts/verifica_lectii.py`:
   - `urma`: `semn` = o literă sau o cifră de scris cu degetul (ori două, una lângă alta). Trăsăturile sunt în `SIGNS`.
     `ajutor` (opțional): `punct` = fără săgeată și puncte, doar cel verde, de pornire; `memorie` = litera se ascunde când începe scrisul și se mai arată
-    când Lio, atins, repetă cerința. După două încercări fără spor, trăsătura de acum primește tot ajutorul.
+    când copilul îl atinge pe Lio (nu și când Lio repetă singur, din liniște: exercițiul rămâne din memorie). După două încercări fără spor, trăsătura de acum primește tot ajutorul.
     În loc de `semn`, un drum: `drum` (drept, cade, coboara, urca, pod, vale, cotit, ocol, val, valuri, bucla, spirala, desfasurata; vezi `ROADS`), `cine`
     merge pe el și `spre` ce; `lat`: true = drum mai lat; `intors`: true = iconița privește spre stânga și se întoarce.
   - `ceas`, de potrivit: `ora` „3:30”, `start` „3:00” (cu cel mult 30 de minute înainte), `pas` 5 sau 15; `en` = un cuvânt din `words`, auzit după replică.
@@ -31,7 +31,9 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
   - `labirint`: `harta` = 3–5 rânduri de semne („.” drum, „#” copac, S plecarea, T sosirea, cifre = capete de drum greșite, alte litere mari =
     clădiri), `semne` = imaginea fiecărei litere și cifre, `spre` = încotro privește la început, `cine` = lio sau masina (la `pasi`: lio, mia, pufi, hopi). `cum`: `pasi` (săgeți sau
     atins pătratul vecin), `intoarceri` (la stânga, înainte, la dreapta, din perspectiva lui Lio), `comenzi` (întâi șirul, apoi pornește; `locuri`).
-    `aduna`: „LIO” = 2–5 litere diferite, de strâns în ordine; pe hartă sunt scrise mic (l, i, o), iar sosirea se deschide după ultima.
+    `aduna`: „LIO” = 2–5 litere diferite, de strâns în ordine; pe hartă sunt scrise mic (l, i, o), iar sosirea se deschide după ultima
+    (cine încearcă mai devreme nu greșește: pulsează litera care urmează).
+    `decor`: „mare” (la `intoarceri` și `comenzi`) = hartă de navigat: drumul e apă limpede, Lio stă în barcă, iar „#” sunt insule, stânci și recife.
     `plan` (la `comenzi`): un șir gata scris, care nu ajunge la sosire: copilul îl pornește, vede unde se oprește și îl repară.
     Dacă sosirea și un capăt greșit au aceeași imagine, replica (sau `en`) spune încotro.
   - `ritm`: `ritm` = 1–10 bătăi: `T` tare, `t` încet, `-` pauză, `.` bate prietenul din `prieten` („@mia”), iar copilul așteaptă. `tacere: true` = pauza trebuie ținută (altfel trece singură). `numar`: true =

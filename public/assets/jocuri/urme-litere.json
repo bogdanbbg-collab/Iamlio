@@ -72,7 +72,7 @@
       {
        "cate": 1,
        "din": [
-        {"mec": "urma", "say": "Cu litera asta începe oaie. Privește-o, apoi scrie-o din memorie!", "semn": "O", "ajutor": "memorie"},
+        {"mec": "urma", "say": "Cu litera asta începe ochi. Privește-o, apoi scrie-o din memorie!", "semn": "O", "ajutor": "memorie"},
         {"mec": "urma", "say": "Cu litera asta începe urs. Privește-o, apoi scrie-o din memorie!", "semn": "U", "ajutor": "memorie"}
        ]
       },

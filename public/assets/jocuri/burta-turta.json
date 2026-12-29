@@ -21,11 +21,11 @@
     {
      "titlu": "În cuvinte",
      "runde": [
-      {"mec": "alege", "say": "Care cuvânt e scris corect?", "pic": "🍬", "buna": "bomboană", "rele": ["domboană", "bomdoană"], "cate": 3},
-      {"mec": "alege", "say": "Litera se ascunde în mijlocul cuvântului. Care e scris corect?", "pic": "🌂", "buna": "umbrelă", "rele": ["umdrelă", "umprelă"], "cate": 3},
-      {"mec": "cos", "say": "Prima literă a fugit iar! Cuvântul începe cu b sau cu d?", "groups": [{"name": "b, burta în față", "items": ["🦉 _ufniță", "🐋 _alenă", "🥦 _roccoli"]}, {"name": "d, turta în spate", "items": ["🐉 _ragon", "🚿 _uș", "🖐️ _egete"]}]},
-      {"mec": "alege", "say": "Ursul alb cu ochelari negri! Care cuvânt e scris corect?", "pic": "🐼", "buna": "panda", "rele": ["panba", "panpa"], "cate": 3},
-      {"mec": "alege", "say": "Pe el trecem râul. Care cuvânt e scris corect?", "pic": "🌉", "buna": "pod", "rele": ["pob", "bod"], "cate": 3}
+      {"mec": "alege", "say": "Prima literă a fugit! E b sau d?", "pic": "🍬", "buna": "b", "rele": ["d"], "cate": 2, "lipsa": "_omboană", "gata": "Bomboană, cu b!"},
+      {"mec": "alege", "say": "Acum litera s-a ascuns în mijlocul cuvântului. E b sau d?", "pic": "🌂", "buna": "b", "rele": ["d"], "cate": 2, "lipsa": "um_relă", "gata": "Umbrelă, cu b!"},
+      {"mec": "cos", "say": "Trei cuvinte încep cu b și trei cu d. Pune-le la locul lor!", "groups": [{"name": "b, burta în față", "items": ["🦉 _ufniță", "🐋 _alenă", "🥦 _roccoli"]}, {"name": "d, turta în spate", "items": ["🐉 _ragon", "🚿 _uș", "🖐️ _egete"]}]},
+      {"mec": "alege", "say": "Ursul alb cu ochelari negri! Ce literă îi lipsește?", "pic": "🐼", "buna": "d", "rele": ["b"], "cate": 2, "lipsa": "pan_a", "gata": "Panda, cu d!"},
+      {"mec": "alege", "say": "Pe el trecem râul. Ce literă s-a ascuns la sfârșit?", "pic": "🌉", "buna": "d", "rele": ["b"], "cate": 2, "lipsa": "po_", "gata": "Pod, cu d la sfârșit!"}
      ]
     },
     {

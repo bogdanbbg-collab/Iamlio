@@ -365,6 +365,9 @@ body.is-playing { overflow: hidden; }
 .letter { width: clamp(56px, min(17vw, 13vh), 92px); border: 0; background: #fff; cursor: pointer; box-shadow: 0 5px 0 rgba(43, 45, 66, .14); }
 .sequence { font-size: clamp(1.2rem, min((100vw - 60px) / var(--n, 6) / 1.45, 11vh), 4.6rem); gap: .15em; }
 .sum { display: flex; align-items: center; gap: .3em; font-size: clamp(2.6rem, 13.2vw, 6rem); font-weight: 800; line-height: 1; white-space: nowrap; }
+.sum.e-cuvant { gap: 0; font-size: clamp(2.2rem, min(11vw, 9vh), 5rem); }
+.e-cuvant .gap { margin: 0 .06em; min-width: 1em; }
+.e-cuvant .gap.is-full { min-width: 0; margin: 0; border-color: transparent; background: none; color: var(--teal); }
 .sum-ajutor { min-height: 1.3em; margin: 0; font-size: clamp(1.3rem, min(6vw, 5vh), 2.4rem); font-weight: 700; line-height: 1.3; }
 .cell .shape, .lesson-picture .shape, .opt-icon .shape { width: 1.1em; height: 1.1em; }
 .cell { display: grid; place-items: center; min-width: 1.2em; font-weight: 800; line-height: 1.2; }

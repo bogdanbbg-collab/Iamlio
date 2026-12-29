@@ -11,25 +11,25 @@
     {
      "titlu": "Primele comenzi",
      "runde": [
-      {"mec": "labirint", "say": "Căpitane, cheia e drept în față! Pune comenzile, apoi pornește.", "cum": "comenzi", "spre": "sus", "harta": ["#T#", "#.#", "#.#", "#S#"], "semne": {"T": "🔑"}, "locuri": 4},
-      {"mec": "labirint", "say": "Cortul e după colț. Înainte, o întoarcere și iar înainte!", "cum": "comenzi", "spre": "sus", "harta": ["#.T", "#S#", "###"], "semne": {"T": "⛺"}, "locuri": 4},
-      {"mec": "labirint", "say": "Papagalul te strigă din cealaltă parte. Încotro se întoarce Lio?", "cum": "comenzi", "spre": "sus", "harta": ["T.#", "#.#", "#S#"], "semne": {"T": "🦜"}, "locuri": 5},
-      {"mec": "labirint", "say": "Acum Lio privește spre dreapta hărții. Ajută-l să ajungă la scoică!", "cum": "comenzi", "spre": "dreapta", "harta": ["S.#", "#.#", "#T#"], "semne": {"T": "🐚"}, "locuri": 5},
-      {"mec": "labirint", "say": "Lio vine spre tine! Stânga și dreapta sunt ale lui. Hai la busolă!", "cum": "comenzi", "spre": "jos", "harta": ["#S#", "#.#", "#.T"], "semne": {"T": "🧭"}, "locuri": 5}
+      {"mec": "labirint", "say": "Căpitane, cheia e drept în față! Pune comenzile, apoi pornește.", "cum": "comenzi", "decor": "mare", "spre": "sus", "harta": ["#T#", "#.#", "#.#", "#S#"], "semne": {"T": "🔑"}, "locuri": 4},
+      {"mec": "labirint", "say": "Cortul e după colț. Înainte, o întoarcere și iar înainte!", "cum": "comenzi", "decor": "mare", "spre": "sus", "harta": ["#.T", "#S#", "###"], "semne": {"T": "⛺"}, "locuri": 4},
+      {"mec": "labirint", "say": "Papagalul te strigă din cealaltă parte. Încotro se întoarce Lio?", "cum": "comenzi", "decor": "mare", "spre": "sus", "harta": ["T.#", "#.#", "#S#"], "semne": {"T": "🦜"}, "locuri": 5},
+      {"mec": "labirint", "say": "Acum Lio privește spre dreapta hărții. Ajută-l să ajungă la scoică!", "cum": "comenzi", "decor": "mare", "spre": "dreapta", "harta": ["S.#", "#.#", "#T#"], "semne": {"T": "🐚"}, "locuri": 5},
+      {"mec": "labirint", "say": "Lio vine spre tine! Stânga și dreapta sunt ale lui. Hai la busolă!", "cum": "comenzi", "decor": "mare", "spre": "jos", "harta": ["#S#", "#.#", "#.T"], "semne": {"T": "🧭"}, "locuri": 5}
      ]
     },
     {
      "titlu": "Ocolește valurile",
      "runde": [
-      {"mec": "labirint", "say": "Valul e chiar în față! Ocolește-l și ajungi la coroană.", "cum": "comenzi", "spre": "sus", "harta": ["#T.", "#V.", "#S."], "semne": {"T": "👑", "V": "🌊"}, "locuri": 8},
-      {"mec": "labirint", "say": "Printre valuri, ca pe scări, până la nuca de cocos.", "cum": "comenzi", "spre": "sus", "harta": ["VV.T", "V..V", "VSVV"], "semne": {"T": "🥥", "V": "🌊"}, "locuri": 8},
-      {"mec": "labirint", "say": "Crabul nu lasă pe nimeni să treacă. Pe unde ajungi la delfin?", "cum": "comenzi", "spre": "dreapta", "harta": ["S..#", "#C.#", "#T.#"], "semne": {"T": "🐬", "C": "🦀"}, "locuri": 8},
-      {"mec": "labirint", "say": "Lio vine spre tine, printre valuri. Du-l la harta comorii!", "cum": "comenzi", "spre": "jos", "harta": ["#S#V", "V.V#", "#..T"], "semne": {"T": "🗺️", "V": "🌊"}, "locuri": 6},
+      {"mec": "labirint", "say": "Valul e chiar în față! Ocolește-l și ajungi la coroană.", "cum": "comenzi", "decor": "mare", "spre": "sus", "harta": ["#T.", "#V.", "#S."], "semne": {"T": "👑", "V": "🌊"}, "locuri": 8},
+      {"mec": "labirint", "say": "Printre valuri, ca pe scări, până la nuca de cocos.", "cum": "comenzi", "decor": "mare", "spre": "sus", "harta": ["VV.T", "V..V", "VSVV"], "semne": {"T": "🥥", "V": "🌊"}, "locuri": 8},
+      {"mec": "labirint", "say": "Crabul nu lasă pe nimeni să treacă. Pe unde ajungi la delfin?", "cum": "comenzi", "decor": "mare", "spre": "dreapta", "harta": ["S..#", "#C.#", "#T.#"], "semne": {"T": "🐬", "C": "🦀"}, "locuri": 8},
+      {"mec": "labirint", "say": "Lio vine spre tine, printre valuri. Du-l la harta comorii!", "cum": "comenzi", "decor": "mare", "spre": "jos", "harta": ["#S#V", "V.V#", "#..T"], "semne": {"T": "🗺️", "V": "🌊"}, "locuri": 6},
       {
        "cate": 1,
        "din": [
-        {"mec": "labirint", "say": "Două drumuri duc la vapor. Alege-l pe cel care încape în șir!", "cum": "comenzi", "spre": "stanga", "harta": ["..T#", ".V.#", ".V.#", "..S#"], "semne": {"T": "🚢", "V": "🌊"}, "locuri": 6},
-        {"mec": "labirint", "say": "Două drumuri duc la balenă. Alege-l pe cel care încape în șir!", "cum": "comenzi", "spre": "dreapta", "harta": ["#T..", "#.V.", "#.V.", "#S.."], "semne": {"T": "🐳", "V": "🌊"}, "locuri": 6}
+        {"mec": "labirint", "say": "Două drumuri duc la vapor. Alege-l pe cel care încape în șir!", "cum": "comenzi", "decor": "mare", "spre": "stanga", "harta": ["..T#", ".V.#", ".V.#", "..S#"], "semne": {"T": "🚢", "V": "🌊"}, "locuri": 6},
+        {"mec": "labirint", "say": "Două drumuri duc la balenă. Alege-l pe cel care încape în șir!", "cum": "comenzi", "decor": "mare", "spre": "dreapta", "harta": ["#T..", "#.V.", "#.V.", "#S.."], "semne": {"T": "🐳", "V": "🌊"}, "locuri": 6}
        ]
       }
      ]
@@ -37,15 +37,15 @@
     {
      "titlu": "Repară planul",
      "runde": [
-      {"mec": "labirint", "say": "Planul e gata, dar are o greșeală. Pornește-l, vezi unde se oprește, apoi repară-l!", "cum": "comenzi", "spre": "sus", "harta": ["#.T", "#.#", "#S#"], "semne": {"T": "⭐"}, "locuri": 5, "plan": ["inainte", "inainte", "stanga", "inainte"]},
-      {"mec": "labirint", "say": "Hopi a scris un plan prea scurt. Pornește-l, apoi completează-l!", "cum": "comenzi", "spre": "dreapta", "harta": ["S.#", "#.#", "#.T"], "semne": {"T": "🍌"}, "locuri": 8, "plan": ["inainte", "dreapta", "inainte"]},
-      {"mec": "labirint", "say": "Hopi a sărit peste o comandă! Găsește locul și repară planul.", "cum": "comenzi", "spre": "jos", "harta": ["#S#", "#.#", "T.#"], "semne": {"T": "🔑"}, "locuri": 6, "plan": ["inainte", "inainte", "inainte"]},
-      {"mec": "labirint", "say": "Planul acesta întoarce de două ori la fel. Unde trebuia altfel?", "cum": "comenzi", "spre": "sus", "harta": ["##.T", "#..#", "#S##"], "semne": {"T": "🦜"}, "locuri": 8, "plan": ["inainte", "dreapta", "inainte", "dreapta", "inainte"]},
+      {"mec": "labirint", "say": "Planul e gata, dar are o greșeală. Pornește-l, vezi unde se oprește, apoi repară-l!", "cum": "comenzi", "decor": "mare", "spre": "sus", "harta": ["#.T", "#.#", "#S#"], "semne": {"T": "⭐"}, "locuri": 5, "plan": ["inainte", "inainte", "stanga", "inainte"]},
+      {"mec": "labirint", "say": "Hopi a scris un plan prea scurt. Pornește-l, apoi completează-l!", "cum": "comenzi", "decor": "mare", "spre": "dreapta", "harta": ["S.#", "#.#", "#.T"], "semne": {"T": "🍌"}, "locuri": 8, "plan": ["inainte", "dreapta", "inainte"]},
+      {"mec": "labirint", "say": "Hopi a sărit peste o comandă! Găsește locul și repară planul.", "cum": "comenzi", "decor": "mare", "spre": "jos", "harta": ["#S#", "#.#", "T.#"], "semne": {"T": "🔑"}, "locuri": 6, "plan": ["inainte", "inainte", "inainte"]},
+      {"mec": "labirint", "say": "Planul acesta întoarce de două ori la fel. Unde trebuia altfel?", "cum": "comenzi", "decor": "mare", "spre": "sus", "harta": ["##.T", "#..#", "#S##"], "semne": {"T": "🦜"}, "locuri": 8, "plan": ["inainte", "dreapta", "inainte", "dreapta", "inainte"]},
       {
        "cate": 1,
        "din": [
-        {"mec": "labirint", "say": "Planul te duce drept în val! Șterge ce nu e bun și scrie drumul corect.", "cum": "comenzi", "spre": "sus", "harta": ["T..", "VV.", "#S."], "semne": {"T": "👑", "V": "🌊"}, "locuri": 8, "plan": ["inainte", "dreapta", "inainte"]},
-        {"mec": "labirint", "say": "Planul se oprește la crab! Șterge ce nu e bun și scrie drumul corect.", "cum": "comenzi", "spre": "dreapta", "harta": ["S.C", "#.#", "#.T"], "semne": {"T": "⛺", "C": "🦀"}, "locuri": 7, "plan": ["inainte", "inainte", "dreapta", "inainte"]}
+        {"mec": "labirint", "say": "Planul te duce drept în val! Șterge ce nu e bun și scrie drumul corect.", "cum": "comenzi", "decor": "mare", "spre": "sus", "harta": ["T..", "VV.", "#S."], "semne": {"T": "👑", "V": "🌊"}, "locuri": 8, "plan": ["inainte", "dreapta", "inainte"]},
+        {"mec": "labirint", "say": "Planul se oprește la crab! Șterge ce nu e bun și scrie drumul corect.", "cum": "comenzi", "decor": "mare", "spre": "dreapta", "harta": ["S.C", "#.#", "#.T"], "semne": {"T": "⛺", "C": "🦀"}, "locuri": 7, "plan": ["inainte", "inainte", "dreapta", "inainte"]}
        ]
       }
      ]
