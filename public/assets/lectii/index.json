@@ -588,6 +588,14 @@
    "unit": "cuvinte-lume"
   },
   {
+   "id": "tare-incet",
+   "title": "Tare sau încet?",
+   "icon": "🥁",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "ascult"
+  },
+  {
    "id": "rime-1",
    "title": "Cuvinte care sună la fel",
    "icon": "👂",
@@ -1062,6 +1070,14 @@
    "unit": "acasa"
   },
   {
+   "id": "pana10-cant",
+   "title": "Numărătoarea până la 10",
+   "icon": "🎵",
+   "age": "3-4",
+   "subject": "matematica",
+   "unit": "acasa"
+  },
+  {
    "id": "pana10",
    "title": "Până la zece",
    "icon": "🐌",
@@ -1100,6 +1116,14 @@
    "age": "5-6",
    "subject": "matematica",
    "unit": "numere-10"
+  },
+  {
+   "id": "zece-degete",
+   "title": "Zece degete, zece prieteni",
+   "icon": "🖐️",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "prietenii-zece"
   },
   {
    "id": "cinci-si",
@@ -1217,6 +1241,14 @@
    "id": "saptamana",
    "title": "Zilele săptămânii",
    "icon": "🌞",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "forme-timp"
+  },
+  {
+   "id": "bani-1",
+   "title": "1 leu, 5 lei, 10 lei",
+   "icon": "🏪",
    "age": "5-6",
    "subject": "matematica",
    "unit": "forme-timp"
@@ -1393,6 +1425,14 @@
    "id": "kilogram-litru",
    "title": "Kilogram și litru",
    "icon": "🥛",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "masuri"
+  },
+  {
+   "id": "bani-rest",
+   "title": "Cât rest primesc?",
+   "icon": "🧾",
    "age": "7-8",
    "subject": "matematica",
    "unit": "masuri"
@@ -2127,6 +2167,14 @@
    "unit": "corpul-meu"
   },
   {
+   "id": "ce-pot-face",
+   "title": "Ce știe corpul meu?",
+   "icon": "🦘",
+   "age": "3-4",
+   "subject": "biologie",
+   "unit": "corpul-meu"
+  },
+  {
    "id": "ferma",
    "title": "Prietenii noștri, animalele",
    "icon": "🐮",
@@ -2480,6 +2528,14 @@
    "unit": "ce-simt"
   },
   {
+   "id": "furios-respir",
+   "title": "Sunt furios",
+   "icon": "😠",
+   "age": "3-4",
+   "subject": "viata",
+   "unit": "ce-simt"
+  },
+  {
    "id": "mi-e-frica",
    "title": "Mi-e frică",
    "icon": "🌩️",
@@ -2488,6 +2544,22 @@
    "unit": "ce-simt"
   },
   {"id": "ma-alin", "title": "Ce mă ajută?", "icon": "🤗", "age": "3-4", "subject": "viata", "unit": "ce-simt"},
+  {
+   "id": "impart",
+   "title": "Împart jucăriile",
+   "icon": "🤝",
+   "age": "3-4",
+   "subject": "viata",
+   "unit": "impreuna"
+  },
+  {
+   "id": "astept-randul",
+   "title": "Îmi aștept rândul",
+   "icon": "⏳",
+   "age": "3-4",
+   "subject": "viata",
+   "unit": "impreuna"
+  },
   {
    "id": "te-rog",
    "title": "Te rog și mulțumesc",
@@ -2532,6 +2604,14 @@
    "id": "emotii-fata",
    "title": "Cinci emoții",
    "icon": "🎭",
+   "age": "5-6",
+   "subject": "viata",
+   "unit": "emotiile-mele"
+  },
+  {
+   "id": "respir-leu",
+   "title": "Respir ca Lio",
+   "icon": "🌬️",
    "age": "5-6",
    "subject": "viata",
    "unit": "emotiile-mele"

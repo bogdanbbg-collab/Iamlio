@@ -22,6 +22,14 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
   - `urma`: `semn` = o literă sau o cifră de scris cu degetul (ori două, una lângă alta). Trăsăturile sunt în `SIGNS`.
   - `ceas`, de potrivit: `ora` „3:30”, `start` „2:45” (cu 1–6 pași înainte), `pas` 5 sau 15; `en` = un cuvânt din `words`, auzit după replică.
   - `ceas`, de citit: `ora` și `variante` (prima e cea bună).
+  - `ritm`: `ritm` = 1–10 bătăi: `T` tare, `t` încet, `-` pauză, `.` bate prietenul din `prieten` („@mia”), iar copilul așteaptă. `numar`: true =
+    Lio numără; `pic` = ce se atinge în loc de tobă. Nu se măsoară viteza și nimic nu e greșit; `say` spune ce face copilul.
+  - `sufla`: `forma` „floare” sau „nor”. Trei respirații, fără microfon și fără ținut respirația; „Mai departe” merge oricând. Nu promite că trece supărarea.
+  - `degete`: `tinta` = câte degete să fie sus, `start` = câte sunt la început (diferit de `tinta`).
+  - `piata`: `marfa` [["🍎", 3]] (1–2 produse, lei întregi), `bani` = 2–4 bancnote din portofel, crescător. Cu `platit` (o bancnotă), copilul e
+    vânzătorul și pune restul. Suma trebuie să iasă din cel mult 5 bancnote. Se folosesc doar 1, 5, 10, 20, 50, 100 de lei; monede de un leu nu există.
+  - `taie`: `forma` „turta” sau „pizza”, `parti` 2 sau 4, `prieteni` = 2–4 dintre lio, mia, pufi, hopi, ca fiecare să primească la fel.
+- `"@bani 5 1 1"` (cel mult 4 bancnote, desenate de noi) și `"@degete 7"` (două palme) pot sta și ele oriunde stă o imagine.
 - Un ceas cu ace poate sta oriunde stă o imagine: `"@ceas 3:30"` în `pic`, `askPic` sau `options`.
 - `scene`: apus, gradina, iarna, lac, padure, toamna, pajiste.
 - Imagini: numai emoji cu iconiță 3D în site (`verifica_lectii.py` le știe), pătrate/cercuri colorate, text și cifre în `pic`/`askPic`, steaguri `@ro @fr @it @de
@@ -43,7 +51,7 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
 
 ## Ce nu se face acum
 
-- Lecțiile a căror esență e o mecanică încă neconstruită: PIAȚA, TREN, BATE, SUFLĂ, STRADA, LABIRINT, RITM, SALTURI, DEGETE, TAIE.
+- Lecțiile a căror esență e o mecanică încă neconstruită: TREN, BATE, STRADA, LABIRINT, SALTURI.
 - Lecțiile sensibile, care trebuie citite întâi de un specialist: `corpul-meu`, `ma-pierd`, `sun-112`, `foc-cutremur`, `ecrane`; iar `nu-ating`, `masina`, `bicicleta` sunt scrise în `asteapta-specialist.json`.
 - Cele la care curriculumul cere SCENĂ, LOCUL, ASCULTĂ, PERECHI sau NUMĂRĂ se fac **numai dacă** ies bune și cinstite cu piesele de acum.
 

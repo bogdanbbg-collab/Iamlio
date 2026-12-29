@@ -154,6 +154,27 @@
    }
   },
   {
+   "id": "tare-incet",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "ascult",
+   "title": "Tare sau încet?",
+   "icon": "🥁",
+   "scene": "padure",
+   "facts": [
+    {"pic": "🥁", "teach": "Toba bate tare: bum, bum! Se aude până departe.", "ask": "Ce se aude tare, de foarte departe?", "options": ["🚒 mașina cu sirenă", "🐌 melcul", "🦋 fluturele"]},
+    {"pic": "🐁", "teach": "Șoricelul chițăie încet. Abia îl auzi!", "ask": "Cine merge fără să îl auzi?", "options": ["🐜 furnica", "🐘 elefantul", "🚂 trenul"]},
+    {"pic": "👶 🌙", "teach": "Când bebelușul doarme, vorbim în șoaptă. Foarte încet!", "ask": "Bunica doarme. Ce poate face Lio?", "options": ["🧩 face un puzzle", "🥁 bate toba", "🎺 suflă tare"], "askPic": "👵 🌙"},
+    {"pic": "🌧️ 🌩️", "teach": "Ploaia mică șoptește: pic, pic. Tunetul bubuie tare!", "ask": "Care se aude cel mai tare?", "options": ["✈️ avionul", "🐝 albina", "🐈 pisica"]}
+   ],
+   "practica": [
+    {"mec": "ritm", "say": "Ascultă toba lui Lio, apoi bate și tu la fel!", "ritm": "TT"},
+    {"mec": "ritm", "say": "Toba mare bate tare, toba mică bate încet. Fă ca Lio!", "ritm": "Tt"},
+    {"mec": "ritm", "say": "Ritmul acesta are și o pauză. Ascultă și repetă!", "ritm": "TT-T"},
+    {"mec": "ritm", "say": "Încet, încet, apoi tare! Bate și tu.", "ritm": "ttT"}
+   ]
+  },
+  {
    "id": "rime-1",
    "age": "3-4",
    "subject": "romana",

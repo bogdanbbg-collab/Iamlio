@@ -103,6 +103,29 @@
    }
   },
   {
+   "id": "zece-degete",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "prietenii-zece",
+   "title": "Zece degete, zece prieteni",
+   "icon": "🖐️",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "@degete 10", "teach": "Ai zece degete: cinci la o mână și cinci la cealaltă.", "ask": "Câte degete are o singură mână?", "options": ["5", "10", "4"]},
+    {"pic": "@degete 7", "teach": "Șapte degete sunt sus și trei sunt jos. Împreună sunt tot zece!", "ask": "Din zece degete, opt sunt sus. Câte sunt jos?", "options": ["2", "3", "8"]},
+    {"pic": "@degete 9", "teach": "Culci un singur deget și rămân nouă sus. Nouă și unu fac zece.", "ask": "Câte degete sunt sus?", "options": ["6", "5", "4"], "askPic": "@degete 6"},
+    {"pic": "@degete 5", "teach": "O mână sus, o mână jos: cinci și cinci. Ce bine se potrivesc!", "ask": "Lio are șase degete sus. Câte mai ridică până la zece?", "options": ["4", "3", "6"]},
+    {"pic": "@degete 4", "teach": "Când mai ridici un deget, jos rămâne cu unul mai puțin.", "ask": "Sunt trei degete jos. Mai ridici unul. Câte rămân jos?", "options": ["2", "4", "3"]},
+    {"pic": "@degete 0", "teach": "Toate sunt culcate: zero sus, zece jos. Și zero are un prieten!", "ask": "Toate cele zece degete sunt sus. Câte sunt jos?", "options": ["0", "10", "1"]}
+   ],
+   "practica": [
+    {"mec": "degete", "say": "Ridică șapte degete! Începe cu o mână întreagă.", "tinta": 7, "start": 0},
+    {"mec": "degete", "say": "Toate degetele sunt sus. Culcă patru!", "tinta": 6, "start": 10},
+    {"mec": "degete", "say": "Cinci degete sunt sus. Mai ridică, până sunt nouă!", "tinta": 9, "start": 5},
+    {"mec": "degete", "say": "Vrem două degete jos și pe toate celelalte sus!", "tinta": 8, "start": 5}
+   ]
+  },
+  {
    "id": "cinci-si",
    "age": "5-6",
    "subject": "matematica",
@@ -407,6 +430,29 @@
     "ask": "Pune zilele în ordine, de miercuri până duminică.",
     "items": ["miercuri", "joi", "vineri", "sâmbătă", "duminică"]
    }
+  },
+  {
+   "id": "bani-1",
+   "age": "5-6",
+   "subject": "matematica",
+   "unit": "forme-timp",
+   "title": "1 leu, 5 lei, 10 lei",
+   "icon": "🏪",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "@bani 1", "teach": "Banii noștri se numesc lei. Aceasta e bancnota de un leu, desenată de Lio.", "ask": "Cum se numesc banii din România?", "options": ["lei", "tigri", "urși"]},
+    {"pic": "@bani 5", "teach": "O bancnotă de cinci lei face cât cinci bancnote de un leu.", "ask": "Câți lei sunt aici?", "options": ["3", "1", "5"], "askPic": "@bani 1 1 1"},
+    {"pic": "@bani 10", "teach": "Două bancnote de cinci lei fac exact zece lei.", "ask": "Unde sunt șase lei?", "options": ["@bani 5 1", "@bani 5 5", "@bani 1 1"]},
+    {"pic": "@bani 5 1 1", "teach": "Citești numărul de pe bancnotă. El îți spune câți lei valorează.", "ask": "Unde sunt cei mai mulți lei?", "options": ["@bani 10", "@bani 1 1 1", "@bani 5 1"]},
+    {"pic": "🍐 2 lei", "teach": "Prețul îți spune câți lei costă ceva. Para costă doi lei.", "ask": "Covrigul costă trei lei, iar cartea opt. Ce e mai ieftin?", "options": ["🥨 covrig", "📕 carte"]},
+    {"pic": "🪁 9 lei", "teach": "Când ai mai puțini lei decât prețul, nu ajung. Mai strângi sau alegi altceva.", "ask": "Ai cinci lei. Ce poți cumpăra?", "options": ["🍌 4 lei", "🧸 10 lei", "⚽ 7 lei"], "askPic": "@bani 5"}
+   ],
+   "practica": [
+    {"mec": "piata", "say": "Mărul costă trei lei. Pune banii pe tejghea!", "marfa": [["🍎", 3]], "bani": [1, 5]},
+    {"mec": "piata", "say": "Pâinea costă șase lei. Cum plătești?", "marfa": [["🍞", 6]], "bani": [1, 5, 10]},
+    {"mec": "piata", "say": "Cumperi un morcov și o lămâie. Cât plătești cu totul?", "marfa": [["🥕", 4], ["🍋", 3]], "bani": [1, 5, 10]},
+    {"mec": "piata", "say": "Mașinuța costă unsprezece lei. Pune suma exactă!", "marfa": [["🚗", 11]], "bani": [1, 5, 10]}
+   ]
   }
  ]
 }

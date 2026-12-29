@@ -199,6 +199,36 @@ class Practice(unittest.TestCase):
             self.assertTrue(wrong(good, bad), bad)
         self.assertTrue(wrong(good), "un singur ecran e prea puțin")
 
+    def test_mistakes_are_found_in_rhythm_breath_fingers_market_and_cake(self):
+        import verifica_lectii
+        rhythm = {"mec": "ritm", "ritm": "T-tT"}
+        turns = {"mec": "ritm", "ritm": "..T", "prieten": "@mia", "numar": True}
+        market = {"mec": "piata", "marfa": [["🍎", 3], ["🍞", 4]], "bani": [1, 5]}
+        cake = {"mec": "taie", "forma": "turta", "parti": 4, "prieteni": ["lio", "mia"]}
+        fingers = {"mec": "degete", "tinta": 7, "start": 10}
+        for good, bad in ((rhythm, [{"ritm": "T-"}, {"ritm": "T--T"}, {"ritm": ""}, {"ritm": "T" * 11}, {"ritm": "xT"}, {"numar": True}, {"prieten": "@mia"}]),
+                          (turns, [{"ritm": "T.."}, {"prieten": "@ion"}, {"prieten": None}]),
+                          ({"mec": "sufla", "forma": "nor"}, [{"forma": "lumânare"}]),
+                          (fingers, [{"tinta": 11}, {"tinta": 10}, {"start": None}]),
+                          (market, [{"bani": [1, 2]}, {"bani": [5, 1]}, {"bani": [5, 10]}, {"marfa": [["🍎", 2.5]]}, {"marfa": []}, {"marfa": [["🍎", 14]]},
+                                    {"platit": 5}, {"platit": 30}]),
+                          ({**market, "platit": 10}, [{"platit": 7}]),
+                          (cake, [{"parti": 3}, {"prieteni": ["lio"]}, {"prieteni": ["lio", "lio"]}, {"prieteni": ["lio", "mia", "pufi"]}, {"forma": "tort"}])):
+            check = verifica_lectii.PRACTICE[good["mec"]]
+            self.assertEqual(list(check(good)), [], good)
+            for change in bad:
+                self.assertTrue(list(check({**good, **change})), {**good, **change})
+
+    def test_the_drawn_notes_are_the_ones_checked(self):
+        import verifica_lectii
+        script = (lectii.ASSETS / "js" / "mecanici.js").read_text(encoding="utf-8")
+        drawn = {int(x) for x in re.findall(r"(\d+): \[\"#", script.split("var NOTES = {")[1].split("};")[0])}
+        self.assertEqual(drawn, verifica_lectii.LEI)
+        for good in ("@bani 5 1", "@degete 10", "@ceas 3:30"):
+            self.assertTrue(verifica_lectii.made(good))
+        for bad in ("@bani 2", "@bani 5 1 1 1 1", "@degete 11", "@bani "):
+            self.assertFalse(verifica_lectii.made(bad))
+
 
 class Versions(unittest.TestCase):
     def test_index_knows_the_version_written_in_each_file(self):
