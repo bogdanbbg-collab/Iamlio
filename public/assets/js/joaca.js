@@ -856,6 +856,7 @@ window.Joaca = (function () {
     var ghost = null;
     var near = null;
     node.classList.add("drag");
+    node.addEventListener("dragstart", function (event) { event.preventDefault(); }); // Firefox ar lua poza din el, ca pe un fișier
 
     function targetAt(x, y) {
       var best = null, least = Infinity; // locurile lipite unul de altul: cel mai apropiat
