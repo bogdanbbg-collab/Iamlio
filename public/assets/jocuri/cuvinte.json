@@ -92,7 +92,7 @@
         {"mec": "cuvant", "say": "Hai să scriem cuvântul rachetă! Ai și litere în plus.", "cuvant": "RACHETĂ", "pic": "🚀", "inPlus": ["G", "I"]},
         {"mec": "cuvant", "say": "Hai să scriem cuvântul chitară! Ai și litere în plus.", "cuvant": "CHITARĂ", "pic": "🎸", "inPlus": ["G"]},
         {"mec": "cuvant", "say": "Hai să scriem cuvântul ciupercă! Ai și litere în plus.", "cuvant": "CIUPERCĂ", "pic": "🍄", "inPlus": ["H"]},
-        {"mec": "cuvant", "say": "Hai să scriem cuvântul porumbel! Ai și litere în plus.", "cuvant": "PORUMBEL", "pic": "🕊️", "inPlus": ["N"]}
+        {"mec": "cuvant", "say": "Hai să scriem cuvântul bomboană! Ai și litere în plus.", "cuvant": "BOMBOANĂ", "pic": "🍬", "inPlus": ["N"]}
        ]
       }
      ]
