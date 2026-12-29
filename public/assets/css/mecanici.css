@@ -69,8 +69,12 @@
 .scena-loc:active::before { transform: scale(.92); }
 .scena-loc.is-hint { background: rgba(255, 196, 46, .45); }
 .scena-tabla.e-gata .scena-loc { visibility: hidden; }
-.scena-nume { position: absolute; top: 4%; left: 50%; z-index: 5; padding: .15em .7em; border-radius: 99px; background: #1B7F3B; color: #fff; font-size: clamp(1.1rem, 3.4vh, 1.7rem); font-weight: 800; white-space: nowrap; transform: translateX(-50%); }
-.scena-nume.e-sus { transform: translate(-50%, -100%); }
+.scena-loc.e-lat, .scena-loc.e-lat::before { border-radius: 99px; }
+.scena-loc.e-lat::before { background: radial-gradient(circle at 34% 50%, #fff 0 5px, transparent 6px), radial-gradient(circle at 66% 50%, #fff 0 5px, transparent 6px), rgba(43, 45, 66, .3); }
+.scena-tabla.e-gata .scena-loc.e-gasit { visibility: visible; background: none; }
+.scena-tabla .scena-loc.e-gasit::before { border: 5px solid #1B7F3B; background: none; box-shadow: 0 0 0 3px #fff, inset 0 0 0 2px #fff; }
+.scena-loc.e-larg::before { inset: -6%; } /* numele stă în mijlocul inelului */
+.scena-nume { position: absolute; z-index: 5; padding: .1em .6em; border-radius: 99px; background: #1B7F3B; color: #fff; font-size: clamp(1rem, min(3.4vh, 4.6vw), 1.7rem); font-weight: 800; white-space: nowrap; transform: translate(-50%, -50%); }
 
 /* ---------- LABIRINT ---------- */
 .mec-labirint { flex: 1; align-self: stretch; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 16px; }

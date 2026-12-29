@@ -48,7 +48,7 @@ const room = (more) => `<rect width="600" height="520" ${f("wall")}/><path d="M0
 const window_ = `<rect x="226" y="34" width="120" height="118" rx="12" fill="#fff"/><rect x="236" y="44" width="100" height="98" rx="6" ${f("sea")}/><circle cx="310" cy="70" r="15" ${f("yellow")}/><path d="M286 44v98M236 93h100" stroke="#fff" stroke-width="7"/>`;
 const frame_ = `<rect x="430" y="60" width="74" height="60" rx="8" ${f("wood")}/><rect x="439" y="69" width="56" height="42" rx="4" ${f("leaf")}/><circle cx="480" cy="84" r="7" ${f("yellow")}/>`;
 
-const BOX1 = box(385, 492), BOX2 = box(140, 498), BAG = bag(440, 498);
+const BOX1 = box(385, 492), BOX2 = box(140, 498), BAG = bag(290, 498);
 const all = (part, ...things) => things.map((t) => t[part]).join("");
 
 // ---------- copilul, Lio din spate, Lio și mașina văzuți de sus ----------

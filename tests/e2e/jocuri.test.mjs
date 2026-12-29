@@ -839,7 +839,7 @@ test("scenă: fiecare loc cerut e chiar sub deget, se poate atinge pe ecrane mic
       }));
       assert.ok(spots.every((s) => s.size >= 44 && s.over && s.label), `${size}, ${lesson.id}: ${JSON.stringify(spots)}`);
       const before = await barOf(p);
-      await p.focus(`[data-loc="${screen.loc}"]`);
+      await p.locator(`[data-loc="${screen.loc}"]`).last().focus();
       await p.keyboard.press(i % 2 ? "Enter" : "Space");
       await stepAfter(p, before);
     }
@@ -855,6 +855,77 @@ test("scenă: stânga lui Lio e în stânga noastră când îl vedem din spate �
   for (const part of ["laba", "ureche"]) assert.ok(await x(`${part}-stanga`) < await x(`${part}-dreapta`), `din spate: ${part}`);
   await openScreen(p, "stanga-dreapta", 2);
   for (const part of ["laba", "ureche"]) assert.ok(await x(`${part}-stanga`) > await x(`${part}-dreapta`), `din față: ${part}`);
+  await p.context().close();
+});
+
+// Toate locurile din toate scenele, puse pe rând într-o lecție adevărată.
+const SPOTS = [...readFileSync(new URL("../../public/assets/js/mecanici.js", import.meta.url), "utf8").split("var SCENES = {")[1].split("\n  };")[0]
+  .matchAll(/^    "?([a-z-]+)"?: \{ w: (.*?)^    \} \}/gms)].flatMap(([, scene, body]) => [...body.matchAll(/^      "([a-z-]+)": \[/gm)].map(([, loc]) => [scene, loc]));
+
+test("scenă: numele apare pe locul găsit sau lipit de inelul lui, întreg în imagine și niciodată pe fața lui Lio", async () => {
+  assert.ok(SPOTS.length > 35);
+  const p = await page(SCREENS["telefon mic"]);
+  let now;
+  await p.route(/lectii\/viata-5-6\.json/, async (route) => {
+    const json = await (await route.fetch()).json();
+    Object.assign(json.lectii.find((l) => l.id === "stanga-dreapta").practica[0], { scena: now[0], loc: now[1] });
+    await route.fulfill({ json });
+  });
+  for (now of SPOTS.filter(([scene]) => !["camera", "odaie"].includes(scene))) {
+    await openScreen(p, "stanga-dreapta", 1);
+    for (const n of (await p.$$(`[data-loc="${now[1]}"]`)).keys()) {
+      if (n) await openScreen(p, "stanga-dreapta", 1);
+      const seen = await p.evaluate(([loc, i]) => {
+        HTMLMediaElement.prototype.play = () => Promise.resolve();
+        const node = document.querySelectorAll(`[data-loc="${loc}"]`)[i];
+        node.click();
+        const box = (el) => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; };
+        const board = box(document.querySelector(".scena-tabla"));
+        const spot = box(node), name = box(document.querySelector(".scena-nume"));
+        const gap = Math.max(name[0] - spot[2], spot[0] - name[2], name[1] - spot[3], spot[1] - name[3]);
+        const unit = (board[2] - board[0]) / 560;
+        const face = [215, 150, 355, 290].map((v, k) => board[k % 2] + v * unit);
+        return { gap, text: document.querySelector(".scena-nume").textContent, ring: getComputedStyle(node).visibility,
+          inside: name[0] >= board[0] && name[1] >= board[1] && name[2] <= board[2] && name[3] <= board[3],
+          face: name[0] < face[2] && name[2] > face[0] && name[1] < face[3] && name[3] > face[1] };
+      }, [now[1], n]);
+      assert.ok(seen.gap <= 0 && seen.inside && seen.ring === "visible", `${now}: ${JSON.stringify(seen)}`);
+      if (now[0] === "lio-fata") {
+        assert.equal(seen.face, false, `${now}`);
+        assert.match(seen.text, now[1].endsWith("stanga") ? /stângă$/ : /dreaptă$/);
+      }
+    }
+  }
+  await p.context().close();
+});
+
+test("scenă: o parte pe care o avem de două ori se poate atinge în oricare loc", async () => {
+  const p = await page(SCREENS.telefon);
+  for (const [id, n, loc] of [["parti-corp", 2, "umar"], ["parti-corp", 3, "mana"], ["en-corp-2", 1, "umeri"]]) for (const side of [0, 1]) {
+    await openScreen(p, id, n);
+    const nodes = p.locator(`[data-loc="${loc}"]`);
+    assert.equal(await nodes.count(), 2);
+    assert.notEqual(await nodes.first().getAttribute("aria-label"), await nodes.last().getAttribute("aria-label"));
+    const before = await barOf(p);
+    await nodes.nth(side).click();
+    await stepAfter(p, before);
+  }
+  await p.context().close();
+});
+
+test("labirint: indiciul se mută odată cu Lio, iar semnul greșelii dispare la prima mutare bună", async () => {
+  const p = await page(SCREENS.telefon);
+  await openScreen(p, "gradinita-parc", 2); // ##T# / #..# / #.## / #SA#
+  const hinted = () => p.$$eval(".is-hint", (n) => n.map((x) => x.getAttribute("aria-label")));
+  await p.click('.lab-patrat[aria-label="Drum, rândul 1, coloana 3"]'); // prea departe
+  assert.deepEqual(await hinted(), ["Drum, rândul 3, coloana 2", "Sus"]);
+  await p.click('[data-comanda="1"]'); // un copac
+  assert.equal(await p.locator(".lab-pion.is-wrong").count(), 1);
+  await p.click('[data-comanda="0"]');
+  assert.equal(await p.locator(".lab-pion.is-wrong").count(), 0);
+  assert.deepEqual(await hinted(), ["Drum, rândul 2, coloana 2", "Sus"]);
+  await p.click('[data-comanda="0"]');
+  assert.deepEqual(await hinted(), ["Drum, rândul 2, coloana 3", "La dreapta"]);
   await p.context().close();
 });
 

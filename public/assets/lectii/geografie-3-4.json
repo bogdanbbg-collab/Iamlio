@@ -194,7 +194,7 @@
    "facts": [
     {"pic": "@drumharta", "teach": "Harta e un desen mic al drumului, văzut de sus.", "ask": "Lio nu știe pe unde e parcul. Pe ce se uită?", "options": ["🗺️ pe hartă", "⚽ pe minge", "🎂 pe tort"]},
     {"pic": "@gradinita @parc", "teach": "Drumul începe la grădiniță și se termină la parc.", "ask": "Joaca din parc s-a terminat. Unde se întoarce Lio?", "options": ["@gradinita la grădiniță", "🌊 la mare", "🏔️ la munte"]},
-    {"pic": "👵 🧒", "teach": "Mergem la parc de mână cu un om mare.", "ask": "Cine îl ține pe Lio de mână până la parc?", "options": ["👵 bunica", "🐌 melcul", "🦆 rața"]},
+    {"pic": "👵 @lio", "teach": "Bunica vine cu Lio la parc.", "ask": "Cine merge cu Lio la parc?", "options": ["👵 bunica", "🐌 melcul", "🦆 rața"]},
     {"pic": "🪨", "teach": "Un bolovan stă în drum! Ne întoarcem și mergem pe altă parte.", "ask": "Drumul se înfundă. Ce caută Lio?", "options": ["@drumharta alt drum", "🍪 un biscuit", "🎈 un balon"]}
    ],
    "practica": [

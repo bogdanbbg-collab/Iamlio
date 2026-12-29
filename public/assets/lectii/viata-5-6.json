@@ -73,10 +73,10 @@
    "scene": "pajiste",
    "facts": [
     {"pic": "❤️", "teach": "Pune palma pe inimă. Bătaia se simte mai bine în partea stângă.", "ask": "Lio își caută inima cu palma. În ce parte a pieptului o simte mai bine?", "options": ["în stânga", "în dreapta"]},
-    {"pic": "👋", "teach": "Cealaltă parte e dreapta. Lio salută cu laba dreaptă: salutare!", "ask": "Ții palma stângă pe inimă. Cu ce mână poți să saluți?", "options": ["cu dreapta", "cu stânga"]},
+    {"pic": "👋", "teach": "Cealaltă parte e dreapta. Ridică mâna dreaptă și salută: salutare!", "ask": "Ții palma stângă pe inimă. Cu ce mână poți să saluți?", "options": ["cu dreapta", "cu stânga"]},
     {"pic": "@liospate", "teach": "Când stai în spatele lui Lio, stânga lui e în aceeași parte cu stânga ta.", "ask": "Stai în spatele lui Lio, iar el ridică laba dreaptă. În ce parte o vezi?", "options": ["în dreapta", "în stânga"]},
-    {"pic": "@lio", "teach": "Când Lio stă cu fața la tine, stânga lui e în dreapta ta. Ce încurcătură!", "ask": "Lio stă cu fața la tine și ridică laba dreaptă. În ce parte o vezi?", "options": ["în stânga mea", "în dreapta mea"]},
-    {"pic": "@sageataintoarcere", "teach": "Stânga ta vine cu tine. Când te întorci, se întoarce și ea!", "ask": "Ușa e în stânga ta. Te întorci cu spatele. Unde e ușa acum?", "options": ["în dreapta mea", "în stânga mea"]},
+    {"pic": "@lio", "teach": "Lio stă cu fața la tine și ridică laba stângă. Tu o vezi în dreapta ta. Ce încurcătură!", "ask": "Lio stă cu fața la tine. În ce parte vezi laba lui dreaptă?", "options": ["în stânga mea", "în dreapta mea"]},
+    {"pic": "@sageataintoarcere", "teach": "Stânga ta vine cu tine. Când te întorci, se întoarce și ea!", "ask": "Ușa e în stânga ta. Te întorci și privești exact în partea cealaltă. Unde e ușa?", "options": ["în dreapta mea", "în stânga mea"]},
     {"pic": "👟", "teach": "Fiecare pantof are piciorul lui: stângul pe stângul, dreptul pe dreptul.", "ask": "Lio și-a încurcat pantofii: dreptul e pe piciorul stâng. Unde e stângul?", "options": ["pe piciorul drept", "pe piciorul stâng"]}
    ],
    "practica": [

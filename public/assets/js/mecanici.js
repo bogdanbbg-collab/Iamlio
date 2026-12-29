@@ -454,8 +454,11 @@ window.Mecanici = (function () {
 
   // ---------- SCENĂ: o imagine mare, în care atinge locul cerut ----------
 
-  // Desenele: scripts/desene_scene.mjs. Fiecare loc: [x, y, mărime] în unitățile desenului, numele lui și, la camere, unde
-  // apare cel ascuns: [mijloc, jos, înălțime], plus „true” dacă stă în spatele mobilei (stratul „fata” îl acoperă).
+  // Desenele: scripts/desene_scene.mjs. Fiecare loc: [x, y, mărime, numele, …], în unitățile desenului. O parte care e de două ori
+  // (umerii, mâinile) are doi x sau doi y și se poate atinge oricare; dacă sunt prea aproape (genunchii), locul e lat: [lățime, înălțime].
+  // Mai departe: la camere, unde apare cel ascuns: [mijloc, jos, înălțime, în spatele mobilei (stratul „fata” îl acoperă), unde
+  // stă cuvântul englezesc]; la celelalte, unde stă numele după reușită („pe” loc, „sus”, „jos”, „stanga”, „dreapta” = lipit de el, „margine” = jos, spre marginea imaginii)
+  // și, dacă e altul decât numele locului, ce scrie atunci.
   var SCENES = {
     camera: { w: 600, h: 520, img: "scena-camera", front: "scena-camera-fata", who: "lio", ratio: 428 / 636, spots: {
       "pe-pat": [190, 176, 92, "pe pat", [190, 236, 136]],
@@ -466,55 +469,55 @@ window.Mecanici = (function () {
       "pe-fotoliu": [470, 262, 92, "pe fotoliu", [470, 300, 150]]
     } },
     odaie: { w: 600, h: 520, img: "scena-odaie", front: "scena-odaie-fata", who: "@1f9f8", ratio: 1, spots: {
-      "pe-pat": [190, 176, 92, "pe pat", [196, 234, 112]],
-      "sub-pat": [155, 332, 92, "sub pat", [155, 376, 84, true]],
-      "pe-masa": [460, 166, 92, "pe masă", [460, 217, 112]],
-      "sub-masa": [460, 306, 92, "sub masă", [460, 374, 112, true]],
-      "in-cutie": [140, 446, 92, "în cutie", [140, 470, 118, true]],
-      "in-geanta": [440, 446, 92, "în geantă", [440, 462, 118, true]]
+      "pe-pat": [190, 176, 92, "pe pat", [196, 234, 112, false, [196, 92]]],
+      "sub-pat": [155, 332, 92, "sub pat", [155, 376, 84, true, [155, 404]]],
+      "pe-masa": [460, 166, 92, "pe masă", [460, 217, 112, false, [460, 76]]],
+      "sub-masa": [460, 306, 92, "sub masă", [460, 374, 112, true, [460, 404]]],
+      "in-cutie": [140, 446, 92, "în cutie", [140, 470, 118, true, [140, 478]]],
+      "in-geanta": [290, 446, 92, "în geantă", [290, 462, 118, true, [290, 478]]]
     } },
     copil: { w: 560, h: 560, img: "scena-copil", spots: {
-      "cap": [280, 60, 100, "capul"],
-      "umar": [352, 222, 94, "umărul"],
-      "burta": [270, 320, 94, "burta"],
-      "mana": [82, 320, 94, "mâna"],
-      "genunchi": [254, 420, 94, "genunchiul"],
-      "talpa": [340, 512, 94, "laba piciorului"]
+      "cap": [280, 60, 100, "capul", "pe"],
+      "umar": [[208, 352], 214, 94, "umărul", "afara"],
+      "burta": [280, 310, 94, "burta", "pe"],
+      "mana": [[72, 488], 322, 94, "mâna", "jos"],
+      "genunchi": [280, 410, [150, 94], "genunchii", "dreapta"],
+      "talpa": [280, 510, [180, 94], "labele picioarelor", "sus"]
     } },
     "copil-en": { w: 560, h: 560, img: "scena-copil", spots: {
-      "cap": [280, 60, 100, "capul"],
-      "umeri": [208, 222, 94, "umerii"],
-      "burtica": [280, 320, 94, "burtica"],
-      "brate": [428, 280, 94, "brațele"],
-      "genunchi": [254, 420, 94, "genunchii"],
-      "degete": [340, 516, 94, "degetele de la picioare"]
+      "cap": [280, 60, 100, "capul", "pe"],
+      "umeri": [[208, 352], 214, 94, "umărul", "afara"],
+      "burtica": [280, 310, 94, "burtica", "pe"],
+      "brate": [[114, 446], 298, 94, "brațul", "jos"],
+      "genunchi": [280, 410, [150, 94], "genunchii", "dreapta"],
+      "degete": [280, 510, [180, 94], "degetele de la picioare", "dreapta"]
     } },
     lio: { w: 560, h: 560, img: "scena-lio", spots: {
-      "cap": [285, 96, 100, "capul"],
-      "laba": [428, 236, 94, "laba"],
-      "burta": [292, 400, 100, "burta"],
-      "coada": [164, 392, 94, "coada"],
-      "talpa": [350, 510, 94, "laba piciorului"]
+      "cap": [285, 96, 100, "capul", "pe"],
+      "laba": [[172, 430], [290, 214], 94, "laba", "jos"],
+      "burta": [292, 400, 100, "burta", "pe"],
+      "coada": [164, 392, 94, "coada", "jos"],
+      "talpa": [290, 510, [190, 94], "labele picioarelor", "sus"]
     } },
     "lio-fata": { w: 560, h: 560, img: "scena-lio", spots: { // Lio ne privește: stânga lui e în dreapta noastră
-      "ureche-dreapta": [180, 134, 94, "urechea din stânga imaginii"],
-      "ureche-stanga": [388, 134, 94, "urechea din dreapta imaginii"],
-      "laba-dreapta": [172, 290, 94, "laba din stânga imaginii"],
-      "laba-stanga": [434, 236, 94, "laba din dreapta imaginii"]
+      "ureche-dreapta": [180, 128, 94, "urechea din stânga imaginii", "sus", "urechea dreaptă"],
+      "ureche-stanga": [376, 118, 94, "urechea din dreapta imaginii", "sus", "urechea stângă"],
+      "laba-dreapta": [172, 290, 94, "laba din stânga imaginii", "jos", "laba dreaptă"],
+      "laba-stanga": [430, 214, 94, "laba din dreapta imaginii", "margine", "laba stângă"]
     } },
     "lio-spate": { w: 560, h: 560, img: "scena-liospate", spots: { // ca noi: stânga lui e în stânga noastră
-      "ureche-stanga": [172, 84, 94, "urechea din stânga imaginii"],
-      "ureche-dreapta": [388, 84, 94, "urechea din dreapta imaginii"],
-      "laba-stanga": [96, 252, 94, "laba din stânga imaginii"],
-      "laba-dreapta": [464, 252, 94, "laba din dreapta imaginii"]
+      "ureche-stanga": [172, 84, 94, "urechea din stânga imaginii", "jos", "urechea stângă"],
+      "ureche-dreapta": [388, 84, 94, "urechea din dreapta imaginii", "jos", "urechea dreaptă"],
+      "laba-stanga": [96, 252, 94, "laba din stânga imaginii", "jos", "laba stângă"],
+      "laba-dreapta": [464, 252, 94, "laba din dreapta imaginii", "jos", "laba dreaptă"]
     } },
-    europa: { w: 600, h: 520, img: "scena-europa", spots: {
-      "romania": [477, 301, 92, "România"],
-      "italia": [318, 368, 92, "Italia"],
-      "franta": [179, 293, 100, "Franța"],
-      "spania": [72, 408, 100, "Spania"],
-      "germania": [282, 212, 92, "Germania"],
-      "polonia": [389, 190, 92, "Polonia"]
+    europa: { w: 600, h: 520, img: "scena-europa", spots: { // numele: spre mare sau spre țările necolorate
+      "romania": [480, 301, 92, "România", "jos"],
+      "italia": [309, 338, 92, "Italia", "dreapta"],
+      "franta": [203, 293, 100, "Franța", "stanga"],
+      "spania": [107, 398, 100, "Spania", "jos"],
+      "germania": [297, 218, 92, "Germania", "sus"],
+      "polonia": [397, 196, 92, "Polonia", "sus"]
     } }
   };
 
@@ -526,12 +529,14 @@ window.Mecanici = (function () {
     return node;
   }
 
+  var RING = 0.36; // cât din loc ocupă inelul văzut, de la mijloc (restul e margine de atins; vezi .scena-loc::before)
+
   add("scena", function (o, tools, done) {
     var scene = SCENES[o.scena];
     var box = el("div", "mec-scena");
     var board = el("div", "scena-tabla");
     var tries = 0;
-    var nodes = {};
+    var nodes = [];
 
     // x, y = colțul din stânga sus, în unitățile desenului
     function put(node, x, y, width, height) {
@@ -542,43 +547,57 @@ window.Mecanici = (function () {
       board.appendChild(node);
     }
 
-    function found(spot, node) {
-      board.classList.add("e-gata");
-      node.classList.add("e-gasit");
-      if (scene.who) {
-        var place = spot[4];
-        var who = layer(scene.who, "scena-cine" + (place[3] ? " e-ascuns" : ""));
-        put(who, place[0] - place[2] * scene.ratio / 2, place[1] - place[2], place[2] * scene.ratio, place[2]);
-      }
-      if (scene.who && !o.en) return;
-      var name = el("span", "scena-nume", o.en || spot[3]);
+    // Numele, chiar pe locul găsit sau lipit de inelul lui, mereu întreg în imagine.
+    function write(text, x, y, width, height, side) {
+      var name = board.appendChild(el("span", "scena-nume", text));
       if (o.en) name.setAttribute("lang", "en");
-      if (!scene.who) { // lângă locul găsit; în cameră, sus, ca să nu acopere ursulețul
-        var low = spot[1] > scene.h * 0.75;
-        name.style.left = Math.max(20, Math.min(80, 100 * spot[0] / scene.w)) + "%";
-        name.style.top = 100 * (spot[1] + spot[2] * (low ? -0.5 : 0.5)) / scene.h + "%";
-        if (low) name.classList.add("e-sus");
+      var wide = name.offsetWidth / board.clientWidth * scene.w / 2, tall = name.offsetHeight / board.clientHeight * scene.h / 2;
+      if (side === "afara") side = x < scene.w / 2 ? "stanga" : "dreapta";
+      var way = { "stanga": [-1, 0], "dreapta": [1, 0], "sus": [0, -1], "jos": [0, 1], "margine": [0, 1] }[side] || [0, 0];
+      x += way[0] * (width * RING + wide);
+      y += way[1] * (height * RING + tall);
+      if (side === "margine") x += wide - width * RING;
+      name.style.left = 100 * Math.max(wide + 6, Math.min(scene.w - wide - 6, x)) / scene.w + "%";
+      name.style.top = 100 * Math.max(tall + 6, Math.min(scene.h - tall - 6, y)) / scene.h + "%";
+    }
+
+    function found(spot, node, x, y, size) {
+      board.classList.add("e-gata");
+      if (!scene.who) {
+        node.classList.add("e-gasit");
+        if (spot[4] === "pe") node.classList.add("e-larg");
+        write(o.en || spot[5] || spot[3], x, y, size[0], size[1], spot[4]);
+        return;
       }
-      board.appendChild(name);
+      var place = spot[4];
+      var who = layer(scene.who, "scena-cine" + (place[3] ? " e-ascuns" : ""));
+      put(who, place[0] - place[2] * scene.ratio / 2, place[1] - place[2], place[2] * scene.ratio, place[2]);
+      if (o.en) write(o.en, place[4][0], place[4][1], 0, 0, "pe");
     }
 
     board.appendChild(layer(scene.img, "scena-strat"));
     if (scene.front) board.appendChild(layer(scene.front, "scena-strat e-fata"));
     Object.keys(scene.spots).forEach(function (id) {
       var spot = scene.spots[id];
-      var node = nodes[id] = button("scena-loc", undefined, spot[3]);
-      node.dataset.loc = id;
-      put(node, spot[0] - spot[2] / 2, spot[1] - spot[2] / 2, spot[2], spot[2]);
-      node.addEventListener("click", function () {
-        if (J.isLocked()) return;
-        if (id === o.loc) {
-          found(spot, node);
-          done();
-          return;
-        }
-        tries++;
-        J.wrong(node);
-        if (tries >= J.HINT_AFTER) nodes[o.loc].classList.add("is-hint");
+      var xs = [].concat(spot[0]), ys = [].concat(spot[1]);
+      var size = [].concat(spot[2], spot[2]).slice(0, 2);
+      xs.forEach(function (x, n) {
+        var y = ys[n] || ys[0];
+        var node = button("scena-loc" + (size[0] > size[1] ? " e-lat" : ""), undefined, spot[3] + (xs.length > 1 ? n ? " din dreapta imaginii" : " din stânga imaginii" : ""));
+        node.dataset.loc = id;
+        nodes.push(node);
+        put(node, x - size[0] / 2, y - size[1] / 2, size[0], size[1]);
+        node.addEventListener("click", function () {
+          if (J.isLocked()) return;
+          if (id === o.loc) {
+            found(spot, node, x, y, size);
+            done();
+            return;
+          }
+          tries++;
+          J.wrong(node);
+          if (tries >= J.HINT_AFTER) nodes.forEach(function (other) { other.classList.toggle("is-hint", other.dataset.loc === o.loc); });
+        });
       });
     });
     box.appendChild(board);
@@ -751,7 +770,14 @@ window.Mecanici = (function () {
       if (!steps) figure.style.transform = "rotate(" + angle + "deg)";
       status.textContent = (car ? "Mașina" : "Lio") + " e pe rândul " + (state.y + 1) + ", coloana " + (state.x + 1) +
         (steps ? "." : ", cu fața " + SHOWN[state.way] + ". În față " + (game.step(state, "inainte") ? "e drum." : "e închis.")) + goal();
-      if (tries >= J.HINT_AFTER) hint();
+      pawn.classList.remove("is-wrong");
+      var shown = box.querySelector(".is-hint");
+      clearHint(); // indiciul e pentru locul în care stătea; dacă era pornit, se arată pasul de acum
+      if (shown || tries >= J.HINT_AFTER) hint();
+    }
+
+    function clearHint() {
+      Array.prototype.forEach.call(box.querySelectorAll(".is-hint"), function (n) { n.classList.remove("is-hint"); });
     }
 
     function goal() {
@@ -763,7 +789,7 @@ window.Mecanici = (function () {
     function hint() {
       board.classList.add("cu-semne");
       keys.classList.add("cu-semne");
-      Array.prototype.forEach.call(box.querySelectorAll(".is-hint"), function (n) { n.classList.remove("is-hint"); });
+      clearHint();
       var from = state;
       var node = null;
       if (program) {
@@ -839,6 +865,7 @@ window.Mecanici = (function () {
     }
 
     function drawLine() {
+      slots.classList.remove("is-wrong");
       Array.prototype.forEach.call(slots.children, function (slot, n) {
         slot.textContent = "";
         slot.className = line[n] ? "e-plin lab-" + line[n] : "";
