@@ -31,14 +31,14 @@
     {
      "titlu": "În propoziții",
      "runde": [
-      {"mec": "alege", "say": "fraza", "pic": "Mia are … ochi.", "buna": "doi", "rele": ["boi", "poi"], "cate": 3},
+      {"mec": "alege", "say": "fraza", "pic": "Mia are … ochi.", "buna": "doi", "rele": ["boi", "goi"], "cate": 3},
       {"mec": "alege", "say": "fraza", "pic": "Sticla are un …", "buna": "dop", "rele": ["bob", "pop"], "cate": 3},
       {"mec": "alege", "say": "fraza", "pic": "Hopi sare în …", "buna": "baltă", "rele": ["daltă", "haltă"], "cate": 3},
       {
        "cate": 1,
        "din": [
-        {"mec": "alege", "say": "fraza", "pic": "Vântul … în geam.", "buna": "bate", "rele": ["date", "pate"], "cate": 3},
-        {"mec": "alege", "say": "fraza", "pic": "Lio … toba tare.", "buna": "bate", "rele": ["date", "pate"], "cate": 3}
+        {"mec": "alege", "say": "fraza", "pic": "Vântul … în geam.", "buna": "bate", "rele": ["date", "rate"], "cate": 3},
+        {"mec": "alege", "say": "fraza", "pic": "Lio … toba tare.", "buna": "bate", "rele": ["date", "rate"], "cate": 3}
        ]
       },
       {
