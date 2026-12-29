@@ -340,16 +340,16 @@
    "icon": "🤝",
    "scene": "pajiste",
    "facts": [
-    {"pic": "AM", "teach": "Nu te opri între litere! A și M se iau de mână: am. Eu am o coadă!", "ask": "Tu ai doi ochi. Unde scrie ai?", "options": ["AI", "IA", "AM"], "askPic": "👀", "citit": true},
-    {"pic": "NU", "teach": "N și U se leagă: nu. E un cuvânt mic, dar foarte hotărât!", "ask": "Lio are un măr. Unde scrie un?", "options": ["UN", "NU", "ÎN"], "askPic": "🍎", "citit": true},
-    {"pic": "🦴 OS", "teach": "O și S, unul lângă altul, scriu os. Cățelul ar citi asta toată ziua!", "ask": "Găina a făcut un ou. Unde scrie ou?", "options": ["OU", "OS", "UO"], "askPic": "🥚", "citit": true},
-    {"pic": "DA", "teach": "D și A se iau de mână: da. Da, da, da, mai vreau clătite!", "ask": "Ea este Mia. Unde scrie ea?", "options": ["EA", "EU", "AE"], "askPic": "@mia", "citit": true},
-    {"pic": "AM MA", "teach": "Am și ma au aceleași litere, dar sună altfel. Contează care e prima!", "ask": "Cu ce literă începi să citești aici?", "options": ["I", "A"], "askPic": "IA"},
-    {"pic": "@lio EU", "teach": "E și U scriu eu. Cine e cel mai pufos leu? Eu!", "ask": "Pisica stă în cutie. Unde scrie în?", "options": ["ÎN", "NU", "IN"], "askPic": "📦", "citit": true}
+    {"pic": "AM", "teach": "Nu te opri între litere! A și M se iau de mână: am. Eu am o coadă!", "ask": "Tu ai doi ochi. Unde scrie ai?", "options": ["AI", "IA", "AM"], "askPic": "👀", "citit": true, "gata": "Ai! A, apoi I."},
+    {"pic": "NU", "teach": "N și U se leagă: nu. E un cuvânt mic, dar foarte hotărât!", "ask": "Lio are un măr. Unde scrie un?", "options": ["UN", "NU", "ÎN"], "askPic": "🍎", "citit": true, "gata": "Un! U, apoi N."},
+    {"pic": "🦴 OS", "teach": "O și S, unul lângă altul, scriu os. Cățelul ar citi asta toată ziua!", "ask": "Găina a făcut un ou. Unde scrie ou?", "options": ["OU", "OS", "UO"], "askPic": "🥚", "citit": true, "gata": "Ou! O, apoi U."},
+    {"pic": "AU", "teach": "A și U se iau de mână: au. Așa strig când calc pe o jucărie!", "ask": "Ea este Mia. Unde scrie ea?", "options": ["EA", "EU", "AE"], "askPic": "@mia", "citit": true, "gata": "Ea! E, apoi A."},
+    {"pic": "AM MA", "teach": "Am și ma au aceleași litere, dar sună altfel. Contează care e prima!", "ask": "Cu ce literă începi să citești aici?", "options": ["I", "A"], "askPic": "IA", "gata": "Da, începi cu litera I. Aici scrie ia."},
+    {"pic": "@lio EU", "teach": "E și U scriu eu. Cine e cel mai pufos leu? Eu!", "ask": "Pisica stă în cutie. Unde scrie în?", "options": ["ÎN", "NU", "IN"], "askPic": "📦", "citit": true, "gata": "În! Litera Î are acoperiș."}
    ],
    "practica": [
     {"mec": "citeste", "vagoane": ["A", "M"], "say": "Trage vagoanele la tren. Apoi citește cu voce tare, fără să te oprești!", "gata": "Am! Eu am un tren cu două vagoane."},
-    {"mec": "citeste", "vagoane": ["N", "U"], "say": "Alte două litere vor să se ia de mână. Leagă-le și citește!", "gata": "Nu! Un cuvânt întreg, citit de tine."},
+    {"mec": "citeste", "vagoane": ["D", "A"], "say": "Alte două litere vor să se ia de mână. Leagă-le și citește!", "gata": "Da! Da, da, da, mai vreau clătite!"},
     {"mec": "citeste", "vagoane": ["O", "S"], "variante": ["🦴 os", "🥚 ou", "👂 ureche"], "say": "Leagă vagoanele și citește. Apoi atinge imaginea potrivită!", "gata": "Os! Hai să i-l ducem cățelului."},
     {"mec": "citeste", "vagoane": ["O", "U"], "variante": ["🥚 ou", "🦴 os", "👀 ochi"], "say": "Atenție la ultimul vagon! Leagă, citește și alege imaginea.", "gata": "Ou! L-ai citit fără să-l spargi."}
    ]
@@ -364,12 +364,12 @@
    "icon": "🎶",
    "scene": "gradina",
    "facts": [
-    {"pic": "🚗 MA", "teach": "M și A, legate, fac ma. Ma, ca la începutul cuvântului mașină!", "ask": "Citește silaba. Care cuvânt începe cu ea?", "options": ["🌷 lalea", "🦢 lebădă", "🦇 liliac"], "askPic": "LA"},
-    {"pic": "🪼 ME", "teach": "Schimbăm vocala: M și E fac me. Me, ca la începutul cuvântului meduză!", "ask": "Ce silabă scrie? Alege cuvântul care începe cu ea!", "options": ["🚀 rachetă", "🍅 roșie", "🌙 lună"], "askPic": "RA"},
-    {"pic": "🎤 MI", "teach": "M și I fac mi. Mi, ca la microfon. Probă, probă, se aude leul?", "ask": "Citește silaba. Cine își începe numele cu ea?", "options": ["🦜 papagal", "🐱 pisică", "🐟 pește"], "askPic": "PA"},
-    {"pic": "MA ME MI", "teach": "Consoana rămâne pe loc și doar vocala se schimbă: ma, me, mi. Parcă ar fi un cântec!", "ask": "Cu ce silabă începe meduza?", "options": ["ME", "MA", "MI"], "askPic": "🪼", "citit": true},
-    {"pic": "🪷 NU", "teach": "Merge și cu alte litere! N și U fac nu. Nu, ca la nufăr.", "ask": "Cu ce silabă începe vaca?", "options": ["VA", "AV", "VI"], "askPic": "🐮", "citit": true},
-    {"pic": "🥁 TO", "teach": "T și O fac to. To, to, to, așa începe toba!", "ask": "Ce silabă scrie aici? Alege cuvântul potrivit!", "options": ["🎈 balon", "🦉 bufniță", "🐸 broască"], "askPic": "BA"}
+    {"pic": "🚗 MA", "teach": "M și A, legate, fac ma. Ma, ca la începutul cuvântului mașină!", "ask": "Citește silaba. Care cuvânt începe cu ea?", "options": ["🌷 lalea", "🦢 lebădă", "🦇 liliac"], "askPic": "LA", "gata": "La! La, ca la lalea."},
+    {"pic": "🪼 ME", "teach": "Schimbăm vocala: M și E fac me. Me, ca la începutul cuvântului meduză!", "ask": "Ce silabă scrie? Alege cuvântul care începe cu ea!", "options": ["🚀 rachetă", "🍅 roșie", "🌙 lună"], "askPic": "RA", "gata": "Ra! Ra, ca la rachetă."},
+    {"pic": "🎤 MI", "teach": "M și I fac mi. Mi, ca la microfon. Probă, probă, se aude leul?", "ask": "Citește silaba. Cine își începe numele cu ea?", "options": ["🦜 papagal", "🐱 pisică", "🐟 pește"], "askPic": "PA", "gata": "Pa! Pa, ca la papagal."},
+    {"pic": "MA ME MI", "teach": "Consoana rămâne pe loc și doar vocala se schimbă: ma, me, mi. Parcă ar fi un cântec!", "ask": "Cu ce silabă începe meduza?", "options": ["ME", "MA", "MI"], "askPic": "🪼", "citit": true, "gata": "Me! Me, ca la meduză."},
+    {"pic": "🪷 NU", "teach": "Merge și cu alte litere! N și U fac nu. Nu, ca la nufăr.", "ask": "Cu ce silabă începe vaca?", "options": ["VA", "AV", "VI"], "askPic": "🐮", "citit": true, "gata": "Va! Va, ca la vacă."},
+    {"pic": "🥁 TO", "teach": "T și O fac to. To, to, to, așa începe toba!", "ask": "Ce silabă scrie aici? Alege cuvântul potrivit!", "options": ["🎈 balon", "🦉 bufniță", "🐸 broască"], "askPic": "BA", "gata": "Ba! Ba, ca la balon."}
    ],
    "practica": [
     {"mec": "citeste", "vagoane": ["M", "A"], "variante": ["🚗 mașină", "🪼 meduză", "🎤 microfon"], "say": "Leagă vagoanele și citește. Ce imagine începe cu silaba ta?", "gata": "Ma! Ma, ca la mașină."},
@@ -388,19 +388,19 @@
    "icon": "🐺",
    "scene": "padure",
    "facts": [
-    {"pic": "👃 NAS", "teach": "Întâi legi primele două litere, apoi mai vine un vagon: nas. Dintr-o suflare!", "ask": "Unde scrie pat?", "options": ["PAT", "PAS", "TAP"], "askPic": "🛏️", "citit": true},
-    {"pic": "🦞 RAC", "teach": "Racul merge și înapoi. Dar noi citim numai înainte, de la stânga: rac!", "ask": "Unde scrie nor?", "options": ["NOR", "NAS", "RON"], "askPic": "☁️", "citit": true},
-    {"pic": "🐺 LUP", "teach": "Citește până la capăt! Fără ultima literă, bietul lup rămâne fără coadă.", "ask": "Unde scrie cal?", "options": ["CAL", "LAC", "CAP"], "askPic": "🐴", "citit": true},
-    {"pic": "🐻 URS", "teach": "Un cuvânt poate începe și cu o vocală: urs. Citește-l fără frică!", "ask": "Unde scrie bec?", "options": ["BEC", "BAC", "CUB"], "askPic": "💡", "citit": true},
-    {"pic": "NAS NOR", "teach": "Nas și nor încep la fel. Uită-te la toate literele, nu doar la prima!", "ask": "Unde scrie coș?", "options": ["COȘ", "COC", "ȘOC"], "askPic": "🧺", "citit": true},
-    {"pic": "🍎 MĂR", "teach": "În măr, litera Ă poartă căciuliță. Căciulița îi schimbă sunetul!", "ask": "Unde scrie pui?", "options": ["PUI", "PAI", "PUN"], "askPic": "🐤", "citit": true}
+    {"pic": "👃 NAS", "teach": "Întâi legi primele două litere, apoi mai vine un vagon: nas. Dintr-o suflare!", "ask": "Unde scrie pat?", "options": ["PAT", "PAS", "TAP"], "askPic": "🛏️", "citit": true, "gata": "Pat! La sfârșit stă litera T."},
+    {"pic": "🦞 RAC", "teach": "Racul merge și înapoi. Dar noi citim numai înainte, de la stânga: rac!", "ask": "Unde scrie nor?", "options": ["NOR", "NAS", "RON"], "askPic": "☁️", "citit": true, "gata": "Nor! La mijloc stă litera O."},
+    {"pic": "🐺 LUP", "teach": "Citește până la capăt! Fără ultima literă, bietul lup rămâne fără coadă.", "ask": "Unde scrie cal?", "options": ["CAL", "LAC", "CAP"], "askPic": "🐴", "citit": true, "gata": "Cal! Începe cu litera C."},
+    {"pic": "🐻 URS", "teach": "Un cuvânt poate începe și cu o vocală: urs. Citește-l fără frică!", "ask": "Unde scrie bec?", "options": ["BEC", "BAC", "CUB"], "askPic": "💡", "citit": true, "gata": "Bec! La mijloc stă litera E."},
+    {"pic": "NAS NOR", "teach": "Nas și nor încep la fel. Uită-te la toate literele, nu doar la prima!", "ask": "Unde scrie coș?", "options": ["COȘ", "COC", "ȘOC"], "askPic": "🧺", "citit": true, "gata": "Coș! La sfârșit stă litera Ș, cu codiță."},
+    {"pic": "🍎 MĂR", "teach": "În măr, litera Ă poartă căciuliță. Căciulița îi schimbă sunetul!", "ask": "Unde scrie pui?", "options": ["PUI", "PAI", "PUN"], "askPic": "🐤", "citit": true, "gata": "Pui! La mijloc stă litera U."}
    ],
    "practica": [
     {"mec": "citeste", "vagoane": ["N", "A", "S"], "variante": ["👃 nas", "☁️ nor", "👂 ureche"], "say": "Trei vagoane! Leagă-le, citește și atinge imaginea.", "gata": "Nas! Cu el miros eu clătitele."},
     {"mec": "citeste", "vagoane": ["R", "A", "C"], "variante": ["🦞 rac", "🦆 rață", "🚀 rachetă"], "say": "Citește până la ultima literă. Ce ai găsit?", "gata": "Rac! Ai citit și ultima literă."},
     {"mec": "citeste", "vagoane": ["L", "U", "P"], "variante": ["🐺 lup", "🌙 lună", "🦁 leu"], "say": "Cine vine cu trenul acesta? Leagă și citește!", "gata": "Lup! Lupul a luat trenul."},
-    {"mec": "citeste", "vagoane": ["L", "E", "U"], "variante": ["🦁 leu", "🐺 lup", "🦢 lebădă"], "say": "Pe cine cunoști tu foarte bine? Citește și alege!", "gata": "Leu! Mă bucur că m-ai recunoscut."},
-    {"mec": "citeste", "vagoane": ["P", "O", "D"], "variante": ["🌉 pod", "🐟 pește", "🛏️ pat"], "say": "Ultimul tren trece peste ceva. Peste ce?", "gata": "Pod! Trenul a trecut cu bine."}
+    {"mec": "citeste", "vagoane": ["L", "E", "U"], "variante": ["🦁 leu", "🐺 lup", "🦢 lebădă"], "say": "Alt tren, alt cuvânt. Leagă, citește și alege imaginea!", "gata": "Leu! Mă bucur că m-ai recunoscut."},
+    {"mec": "citeste", "vagoane": ["P", "O", "D"], "variante": ["🌉 pod", "🐟 pește", "🛏️ pat"], "say": "Ultimul tren! Citește cuvântul și atinge imaginea lui.", "gata": "Pod! Trenul a trecut cu bine."}
    ]
   },
   {
@@ -413,18 +413,18 @@
    "icon": "🌙",
    "scene": "apus",
    "facts": [
-    {"pic": "👩 MA-MA", "teach": "Ma și încă o dată ma: mama! Două silabe, două bătăi din labe.", "ask": "Ce scrie sub imaginea aceasta?", "options": ["TOBĂ", "TOC", "SOBĂ"], "askPic": "🥁", "citit": true},
-    {"pic": "🌙 LU-NĂ", "teach": "Citim lu, apoi nă, și le lipim: lună! A răsărit din două vagoane.", "ask": "Care cuvânt se potrivește cu imaginea?", "options": ["VACĂ", "VARĂ", "CASĂ"], "askPic": "🐮", "citit": true},
-    {"pic": "🏠 CA-SĂ", "teach": "Ține minte prima silabă și lipește-o de a doua: casă. Poftim înăuntru!", "ask": "Ce vezi aici? Găsește cuvântul scris!", "options": ["PARĂ", "RAPĂ", "PANĂ"], "askPic": "🍐", "citit": true},
-    {"pic": "@pufi PU-FI", "teach": "Pu și fi: Pufi! Și numele prietenilor se pot citi.", "ask": "Dar aici cine este? Găsește numele!", "options": ["MIA", "MAMA", "LIO"], "askPic": "@mia", "citit": true},
-    {"pic": "🥣 SU-PĂ", "teach": "Su și pă: supă. Citește până la capăt, că altfel se răcește!", "ask": "Care cuvânt se potrivește aici?", "options": ["MERE", "MARE", "MURE"], "askPic": "🍎🍎", "citit": true},
-    {"pic": "🍌 BA-NA-NĂ", "teach": "Trei silabe, trei vagoane: banană. Se citește la fel, vagon după vagon!", "ask": "Acum un cuvânt cu trei silabe. Care este?", "options": ["ROȘIE", "ROCĂ", "RACI"], "askPic": "🍅", "citit": true}
+    {"pic": "👩 MA-MA", "teach": "Ma și încă o dată ma: mama! Două silabe, două bătăi din labe.", "ask": "Ce vezi? Găsește cuvântul!", "options": ["TOBĂ", "TOC", "SOBĂ"], "askPic": "🥁", "citit": true, "gata": "To și bă: tobă! Bum, bum!"},
+    {"pic": "🌙 LU-NĂ", "teach": "Citim lu, apoi nă, și le lipim: lună! A răsărit din două vagoane.", "ask": "Care cuvânt se potrivește cu imaginea?", "options": ["VACĂ", "VARĂ", "CASĂ"], "askPic": "🐮", "citit": true, "gata": "Va și că: vacă! Muuu!"},
+    {"pic": "🏠 CA-SĂ", "teach": "Ține minte prima silabă și lipește-o de a doua: casă. Poftim înăuntru!", "ask": "Ce vezi aici? Găsește cuvântul scris!", "options": ["PARĂ", "RAPĂ", "PANĂ"], "askPic": "🍐", "citit": true, "gata": "Pa și ră: pară! Ce dulce e!"},
+    {"pic": "@pufi PU-FI", "teach": "Pu și fi: Pufi! Și numele prietenilor se pot citi.", "ask": "Cine este aici? Găsește numele!", "options": ["MIA", "MAMA", "LIO"], "askPic": "@mia", "citit": true, "gata": "Mi și a: Mia!"},
+    {"pic": "🍲 SU-PĂ", "teach": "Su și pă: supă. Citește până la capăt, că altfel se răcește!", "ask": "Care cuvânt se potrivește aici?", "options": ["MERE", "MARE", "MURE"], "askPic": "🍎🍎", "citit": true, "gata": "Me și re: mere! Două mere roșii."},
+    {"pic": "🍌 BA-NA-NĂ", "teach": "Trei silabe, trei vagoane: banană. Se citește la fel, vagon după vagon!", "ask": "Acum un cuvânt cu trei silabe. Care este?", "options": ["ROȘIE", "ROCĂ", "RACI"], "askPic": "🍅", "citit": true, "gata": "Ro, și, e: roșie! Trei silabe."}
    ],
    "practica": [
     {"mec": "citeste", "vagoane": ["MA", "MA"], "variante": ["👩 mama", "🚗 mașină", "🌊 mare"], "say": "Acum fiecare vagon duce o silabă. Leagă-le, citește și alege!", "gata": "Mama! Ma și încă o dată ma."},
     {"mec": "citeste", "vagoane": ["LU", "NĂ"], "variante": ["🌙 lună", "🐺 lup", "🥄 lingură"], "say": "Citește amândouă vagoanele. Ce ai găsit?", "gata": "Lună! Noapte bună, trenule."},
     {"mec": "citeste", "vagoane": ["CA", "SĂ"], "variante": ["🏠 casă", "🐴 cal", "🐮 vacă"], "say": "Bate din labe la fiecare silabă, apoi citește legat!", "gata": "Casă! Trenul a ajuns acasă."},
-    {"mec": "citeste", "vagoane": ["SU", "PĂ"], "variante": ["🥣 supă", "🧼 săpun", "☀️ soare"], "say": "Miroase a ceva bun în tren. Citește și alege!", "gata": "Supă! Poftă bună!"},
+    {"mec": "citeste", "vagoane": ["SU", "PĂ"], "variante": ["🍲 supă", "🛷 sanie", "☀️ soare"], "say": "Încă două silabe. Citește legat și alege imaginea!", "gata": "Supă! Poftă bună!"},
     {"mec": "citeste", "vagoane": ["PI", "SI", "CĂ"], "variante": ["🐱 pisică", "🐟 pește", "🐧 pinguin"], "say": "Trei silabe! Leagă-le pe toate, apoi citește legat.", "gata": "Pisică! Miau, ce bine citești."}
    ]
   },

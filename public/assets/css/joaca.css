@@ -445,6 +445,7 @@ body.is-playing { overflow: hidden; }
 .answers-long { flex-direction: column; align-items: center; }
 .joaca .answers-long .choice { width: min(92%, 460px); aspect-ratio: auto; min-height: clamp(48px, 10vh, 84px); padding: 6px 16px; }
 .answers-long .opt-text { font-size: clamp(1.2rem, min(5.6vw, 5vh), 1.9rem); }
+.answers-long.e-citit .opt-text { font-size: clamp(1.8rem, min(9vw, 6vh), 2.8rem); font-weight: 800; line-height: 1; }
 
 @media (orientation: portrait) {
   .answers-pictures { --lat: min(43vw, 26vh, 300px); }
@@ -480,6 +481,8 @@ body.is-playing { overflow: hidden; }
 .order-item .opt-icon, .order-slot .opt-icon { font-size: clamp(1.7rem, min(10vw, 6.4vh), 4rem); }
 .order-item .is-many, .order-slot .is-many { font-size: clamp(1.15rem, min(7vw, 4.6vh), 2.6rem); }
 .order-item .opt-text:only-child, .order-slot .opt-text:only-child { font-size: clamp(1.2rem, min(5vw, 4.6vh), 1.9rem); }
+.order-item .e-una:only-child, .order-slot .e-una:only-child { font-size: clamp(2rem, min(10vw, 8vh), 4.2rem); font-weight: 800; line-height: 1.5; }
+#area:has(.order-item .e-una:only-child) :is(.order-slot, .order-item) { min-height: clamp(56px, 14vh, 122px); } /* și locul gol, ca să nu crească la umplere */
 
 /* prima pagină */
 .acasa .menu-main { padding-top: 14px; }
@@ -544,7 +547,7 @@ body.is-playing { overflow: hidden; }
 .confetti i { position: absolute; top: -20px; width: 12px; height: 18px; border-radius: 3px; animation: fall 2.4s linear both; }
 @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
 
-@media (max-width: 480px), (orientation: landscape) and (max-width: 640px) and (max-height: 520px) {
+@media (max-width: 480px), (orientation: landscape) and (max-width: 720px) and (max-height: 520px) {
   /* pe telefon titlul nu încape lângă „Ieși” și pași: rămâne doar pentru cititoarele de ecran */
   .game-bar { justify-content: space-between; }
   .game-bar h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -563,6 +566,9 @@ body.is-playing { overflow: hidden; }
   .game-lio { width: 100px; }
   .ask { padding: 8px 12px; font-size: 1rem; text-align: center; }
   .game-ask:has(.ask-long) .game-lio { width: 64px; }
+  /* balonul și difuzorul lui încap mereu întregi: Lio se face mai mic cât trebuie (testul „telefon culcat: orice explicație”) */
+  .game:not(.tehnici, :has(.dif-joc)) > .game-ask { height: calc(100dvh - 82px); padding: 4px 0 20px; box-sizing: border-box; }
+  .game:not(.tehnici, :has(.dif-joc)) > .game-ask .game-lio { flex: 0 1 92px; width: auto; min-height: 40px; }
   .ask-long { font-size: .94rem; line-height: 1.3; }
   .choice, .nest, .piece { width: min(24vh, 17vw); min-width: 76px; }
   .homes > .nest, .pieces > .piece { width: min(32vh, 17vw); }
@@ -613,13 +619,14 @@ body.is-playing { overflow: hidden; }
   .answers-short { --lat: min(16vw, 30vh); }
   /* trei răspunsuri unul sub altul nu încap: stau unul lângă altul */
   .answers-long { flex-flow: row nowrap; align-items: stretch; }
+  .answers-long.e-citit .opt-text { font-size: clamp(1.8rem, min(5vw, 11vh), 2.8rem); }
   .joaca .answers-long .choice { flex: 1 1 0; width: auto; min-width: 0; min-height: clamp(56px, 24vh, 96px); padding: 6px 8px; }
   .piece-big .opt-icon { font-size: 18vh; }
   .final-stars { --stea: min(13vw, 20vh); }
   .final-sticker { font-size: 20vh; }
   .joaca .final-btn { min-height: 52px; padding: 4px 16px; line-height: 1.15; }
 }
-/* telefon mic, culcat (568 × 320): balonul de cinci rânduri și „Continuă” încap întregi */
+/* telefon mic, culcat (568 × 320): balonul de cinci-șase rânduri și „Continuă” încap întregi */
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 640px) {
   .ask { font-size: .94rem; line-height: 1.2; }
   .joaca .final-btn { padding: 0 14px; font-size: 1.1rem; }

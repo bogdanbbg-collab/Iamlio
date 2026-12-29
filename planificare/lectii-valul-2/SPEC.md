@@ -60,7 +60,9 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
   - `asculta`: difuzorul mare și `variante` (2–4, prima e cea bună). `sunet` = un sunet adevărat făcut de `scripts/sunete.py` (ploaie, sonerie, claxon,
     ceas, usa, toba, sirena, tren, pasare), cu variante „🌧️ ploaia”; cele din `ALIKE` nu stau împreună. Sau `en` = un cuvânt din `words`, cu variante
     scrise (perechi care se încurcă: ship, chip). Se ascultă oricând din nou; cu sunetul oprit, difuzorul arată lucrul. `say` nu spune ce se va auzi.
-- `gata` merge la orice ecran din `practica`. `citit: true` la o noțiune de 5–6 ani: variantele scrise nu se rostesc, copilul le citește singur.
+    `pic` (fără `vagoane`) = despre cine e propoziția.
+- `gata` merge la orice ecran din `practica` și la orice noțiune (`<lecție>-<n>-d`): ce se aude după răspunsul bun, în locul laudei și al explicației.
+  Se pune unde întrebarea e despre alt cuvânt decât explicația; la `citit` e obligatoriu și spune cuvântul. `citit: true` la o noțiune de 5–6 ani: variantele scrise nu se rostesc, copilul le citește singur.
 - `sunet` poate sta și într-o noțiune din `facts`: se aude după explicație și la întrebare (în loc de `askPic`).
 - `"@bani 5 1 1"` (cel mult 4 bancnote, desenate de noi) și `"@degete 7"` (două palme; `"@degete 7 ascunse"`: cele culcate stau sub o păturică) pot sta și ele oriunde stă o imagine.
 - Un ceas cu ace poate sta oriunde stă o imagine: `"@ceas 3:30"` în `pic`, `askPic` sau `options`.

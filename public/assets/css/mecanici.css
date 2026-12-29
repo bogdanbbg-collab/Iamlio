@@ -406,22 +406,29 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
 @keyframes tren-pleaca { 50% { transform: translateX(-14px); } }
 
 /* ---------- CITEȘTE ---------- */
-.citeste-joc { --litera: clamp(1.9rem, min(80vw / (var(--n, 5) + 2.4), 7.5vh), 4.2rem); display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 14px; flex: 1; width: 100%; max-width: 860px; }
+.citeste-joc { --litera: clamp(1.7rem, min((86vw - 30px) / var(--n, 5), 7.5vh), 4.2rem); display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 14px; flex: 1; width: 100%; max-width: 860px; }
 .citeste-joc .tren-sir { flex-wrap: nowrap; border-radius: 24px; }
-.citeste-joc .tren-sir.is-near .tren-loc:not(.is-full) { background: #FFE9A8; }
 .citeste-joc .tren-gara { gap: 14px clamp(14px, 6vw, 44px); }
 .citeste-joc .tren-loco img { height: calc(var(--litera) * 2.5); }
 .citeste-joc .tren-loc, .citeste-joc .tren-vagon { min-width: max(48px, calc(var(--litera) * 1.35)); height: max(56px, calc(var(--litera) * 1.7)); }
-.citeste-joc .tren-loc:not(.is-full) { height: max(47px, calc(var(--litera) * 1.7 - 9px)); }
+.citeste-joc .tren-loc:not(.is-full) { margin: 0; border: 0; background: none; }
+.citeste-joc .tren-loc:not(.is-full)::before { content: ""; position: absolute; inset: 0 0 9px; border: 3px dashed #8B86A6; border-radius: 12px; background: rgba(255, 255, 255, .6); }
+.citeste-joc .tren-sir.is-near .tren-loc:not(.is-full)::before { background: #FFE9A8; }
+.citeste-tren .tren-loc:not(.is-full) > .tren-cuvant, .tren-loc:has(> .is-arriving)::after { visibility: hidden; }
 .citeste-joc .tren-cuvant { padding: 0 .28em; }
-.citeste-tren .tren-loc { transition: margin .4s ease; }
-.citeste-tren.e-legat { --litera: clamp(2.3rem, min(78vw / (var(--n) + .6), 9vh), 5rem); gap: 0; } /* vagoanele lipite și mai mari: literele se citesc legat */
-.citeste-tren.e-legat .tren-loc { min-width: 0; }
+/* legat: vagoanele se lipesc și cresc, lin; niciodată mai mici decât erau */
+.citeste-tren, .citeste-tren .tren-loco img, .citeste-tren .tren-loc, .citeste-tren .tren-cuvant { transition: gap .5s ease, height .5s ease, min-width .5s ease, padding .5s ease, border-radius .5s ease; }
+.citeste-tren .tren-loc { transition: height .5s ease, min-width .5s ease, font-size .5s ease; }
+.citeste-tren.e-legat { --mare: clamp(1.7rem, min((86vw - 6px) / var(--n), 9vh), 5rem); gap: 0; }
+.citeste-tren.e-legat .tren-loco img { height: calc(max(var(--litera), var(--mare)) * 2.5); }
+.citeste-tren.e-legat .tren-loc { min-width: 0; height: max(56px, calc(max(var(--litera), var(--mare)) * 1.7)); font-size: max(var(--litera), var(--mare)); }
 .citeste-tren.e-legat .tren-cuvant { padding: 0 .1em; border-radius: 0; }
 .citeste-tren.e-legat .tren-loc:nth-child(2) .tren-cuvant { padding-left: .3em; border-radius: 12px 0 0 12px; }
 .citeste-tren.e-legat .tren-loc:last-child .tren-cuvant { padding-right: .3em; border-radius: 0 12px 12px 0; }
-.citeste-apoi { display: flex; align-items: center; justify-content: center; width: 100%; }
+.citeste-tren.e-legat .e-litera::after { background: radial-gradient(circle, #4A4458 0 5px, transparent 5.6px) 50% 0 / 12px 12px no-repeat; } /* un vagon îngust: o singură roată */
+.citeste-apoi { display: flex; flex-direction: column; gap: 18px; align-items: center; justify-content: center; width: 100%; }
 .joaca .citeste-gata { display: inline-flex; align-items: center; gap: .4em; min-height: clamp(64px, 12vh, 104px); padding: 0 1.2em; color: #fff; font-size: clamp(1.4rem, 3.4vh, 2.2rem); }
+.citeste-pic { font-size: min(34vw, 22vh, 200px); line-height: 1.1; animation: apare .45s cubic-bezier(.3, 1.5, .5, 1) backwards; }
 .citeste-gata > span:first-child { font-size: 1.7em; line-height: 1; }
 .citeste-tren ~ .citeste-apoi .answers-pictures { --lat: min(29vw, 25vh, 250px); flex-wrap: nowrap; }
 .citeste-apoi:first-child .answers-pictures { --lat: min(43vw, 26vh, 280px); }
@@ -436,7 +443,9 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
   .tren-loco img { height: calc(var(--litera) * 3.4); }
   .area:has(> .tren-joc) .lesson-picture { font-size: 15vh; }
   .citeste-joc { --litera: clamp(1.7rem, 10vh, 3rem); gap: 6px; }
-  .citeste-tren.e-legat { --litera: clamp(1.9rem, 12vh, 3.4rem); }
+  .citeste-tren.e-legat { --mare: clamp(1.9rem, 12vh, 3.4rem); }
+  .citeste-apoi { gap: 8px; }
+  .citeste-pic { font-size: 30vh; }
   .citeste-tren ~ .citeste-apoi .answers-pictures { --lat: min((76vw - 88px) / 3, 34vh); }
   .citeste-apoi:first-child .answers-pictures { --lat: min((76vw - 88px) / 3, 48vh); flex-wrap: nowrap; }
 }

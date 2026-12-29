@@ -322,16 +322,16 @@
    "icon": "💬",
    "scene": "gradina",
    "facts": [
-    {"pic": "🐱 🥛", "teach": "Pisica bea lapte. Spune și tu tot: pisica bea lapte!", "ask": "Spune tot, apoi atinge: ce bea pisica?", "options": ["🥛 lapte", "🍵 ceai", "💧 apă"]},
-    {"pic": "🐻 🍯", "teach": "Ursul mănâncă miere. Acum tu: ursul mănâncă miere!", "ask": "Cine mănâncă miere? Spune tot!", "options": ["🐻 ursul", "🐟 peștele", "🐔 găina"]},
-    {"pic": "🐵 🍌", "teach": "Maimuța are o banană. Spune și tu, cu voce de maimuță!", "ask": "Ce are maimuța? Spune tot!", "options": ["🍌 o banană", "🍕 o pizza", "🎁 un cadou"]},
-    {"pic": "🐶 ⚽", "teach": "Cățelul aduce mingea. Tot, tot: cățelul aduce mingea!", "ask": "Cine aduce mingea? Spune tot!", "options": ["🐶 cățelul", "🐘 elefantul", "🦋 fluturele"]}
+    {"pic": "🐱 🥛", "teach": "Pisica bea lapte. Spune toată propoziția: pisica bea lapte!", "ask": "Ce bea pisica? Spune toată propoziția!", "options": ["🥛 lapte", "🍵 ceai", "🍬 o bomboană"]},
+    {"pic": "🐻 🍯", "teach": "Ursul mănâncă miere. Acum tu: ursul mănâncă miere!", "ask": "Cine mănâncă miere? Spune toată propoziția!", "options": ["🐻 ursul", "🐟 peștele", "🐔 găina"]},
+    {"pic": "🐵 🍌", "teach": "Maimuța are o banană. Spune și tu, cu voce de maimuță!", "ask": "Ce are maimuța? Spune toată propoziția!", "options": ["🍌 o banană", "🍕 o pizza", "🎁 un cadou"]},
+    {"pic": "🐶 ⚽", "teach": "Cățelul aduce mingea. Spune și tu: cățelul aduce mingea!", "ask": "Cine aduce mingea? Spune toată propoziția!", "options": ["🐶 cățelul", "🐘 elefantul", "🦋 fluturele"]}
    ],
    "practica": [
-    {"mec": "citeste", "variante": ["🐮🌿 vaca mănâncă iarbă", "🐮🍕 vaca mănâncă pizza", "🐴🌿 calul mănâncă iarbă"], "say": "Spune după mine, apoi atinge gura: Vaca mănâncă iarbă!", "gata": "Vaca mănâncă iarbă. Poftă bună, vacă!"},
-    {"mec": "citeste", "variante": ["🐸🎩 broasca are pălărie", "🐸👑 broasca are coroană", "🦊🎩 vulpea are pălărie"], "say": "Spune și tu: Broasca are o pălărie!", "gata": "Broasca are o pălărie. Ce elegantă e!"},
-    {"mec": "citeste", "variante": ["🐘🛏️ elefantul doarme în pat", "🐘🛁 elefantul stă în cadă", "🐭🛏️ șoarecele doarme în pat"], "say": "Acum tare, ca un leu: Elefantul doarme în pat!", "gata": "Elefantul doarme în pat. Sper că încape!"},
-    {"mec": "citeste", "variante": ["🐭🚗 șoarecele conduce mașina", "🐭🚀 șoarecele conduce racheta", "🐱🚗 pisica conduce mașina"], "say": "Acum încet, în șoaptă: Șoarecele conduce mașina!", "gata": "Șoarecele conduce mașina. Tit, tit!"}
+    {"mec": "citeste", "variante": ["🐮🌼 vaca miroase o floare", "🐮🍕 vaca miroase o pizza", "🐴🌼 calul miroase o floare"], "say": "Spune după mine, apoi atinge gura: Vaca miroase o floare!", "gata": "Vaca miroase o floare. Hapciu!", "pic": "🐮"},
+    {"mec": "citeste", "variante": ["🐸🎩 broasca are pălărie", "🐸👑 broasca are coroană", "🦊🎩 vulpea are pălărie"], "say": "Spune și tu, apoi atinge gura: Broasca are o pălărie!", "gata": "Broasca are o pălărie. Ce elegantă e!", "pic": "🐸"},
+    {"mec": "citeste", "variante": ["🐘🛏️ elefantul doarme în pat", "🐘🛁 elefantul stă în cadă", "🐭🛏️ șoarecele doarme în pat"], "say": "Tare, ca un leu, apoi atinge gura: Elefantul doarme în pat!", "gata": "Elefantul doarme în pat. Sper să încapă!", "pic": "🐘"},
+    {"mec": "citeste", "variante": ["🐭🚗 șoarecele conduce mașina", "🐭🚀 șoarecele conduce racheta", "🐱🚗 pisica conduce mașina"], "say": "În șoaptă, apoi atinge gura: Șoarecele conduce mașina!", "gata": "Șoarecele conduce mașina. Tit, tit!", "pic": "🐭"}
    ]
   }
  ],

@@ -105,8 +105,9 @@
         else if (item.askPic) picture(item.askPic);
         options(item.options, item.options[0], function (count) {
           missed(n, count);
-          J.won(!count ? J.praise() : item.sunet ? [id, heard(item).id] : id); // după o greșeală, explicația se aude din nou
+          J.won(item.gata ? id + "-d" : !count ? J.praise() : item.sunet ? [id, heard(item).id] : id); // după o greșeală, explicația se aude din nou
         });
+        if (item.citit) J.area.querySelector(".answers").classList.add("e-citit"); // de citit, deci scrise mare
       };
     }
 
@@ -225,6 +226,7 @@
       (l.facts || []).forEach(function (f, i) {
         lines[l.id + "-" + (i + 1)] = f.teach;
         lines[l.id + "-" + (i + 1) + "-q"] = f.ask;
+        if (f.gata) lines[l.id + "-" + (i + 1) + "-d"] = f.gata;
         if (f.sunet) sounds["sunet-" + f.sunet] = "";
       });
       (l.words || []).forEach(function (w) {

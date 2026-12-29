@@ -466,8 +466,8 @@ def voice_lines():
 def lesson_names(lesson):
     """Fișierele de voce ale unei lecții obișnuite: (invata, engleza)."""
     names, english = [], []
-    for n in range(1, len(lesson.get("facts") or []) + 1):
-        names += [f"{lesson['id']}-{n}", f"{lesson['id']}-{n}-q"]
+    for n, fact in enumerate(lesson.get("facts") or [], 1):
+        names += [f"{lesson['id']}-{n}", f"{lesson['id']}-{n}-q"] + ([f"{lesson['id']}-{n}-d"] if fact.get("gata") else [])
     for word in lesson.get("words") or []:
         names.append("cum-" + slug(word["en"]))
         english.append("en-" + slug(word["en"]))

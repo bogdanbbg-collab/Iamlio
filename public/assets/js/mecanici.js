@@ -2243,7 +2243,7 @@ window.Mecanici = (function () {
   // ---------- CITEȘTE: copilul leagă vagoanele și citește singur; vocea confirmă abia la sfârșit ----------
   // { vagoane: ["N", "A", "S"] = litere sau silabe, în ordine (fără ele, copilul repetă ce a spus Lio),
   //   variante: ["👃 nas", …] = apoi alege ce a citit, prima e cea bună; se văd doar imaginile, numele e pentru cititoarele de ecran.
-  //   Fără variante, spune singur când e gata. gata: ce se aude după aceea (e lauda ecranului, din invata.js și jocuri.js) }
+  //   pic: fără vagoane, despre cine e propoziția; dispare când vin variantele. Fără variante, spune singur când e gata. gata: ce se aude după aceea (e lauda ecranului, din invata.js și jocuri.js) }
 
   add("citeste", function (o, tools, done) {
     var parts = o.vagoane || [];
@@ -2254,10 +2254,12 @@ window.Mecanici = (function () {
     var at = 0;
     if (parts.length) {
       track = game.appendChild(el("div", "tren-sir citeste-tren"));
-      track.style.setProperty("--n", parts.join("").length + parts.length);
+      // cât e de lat trenul, în litere: locomotiva și vagoanele, fiecare cât textul lui
+      game.style.setProperty("--n", parts.reduce(function (sum, part) { return sum + Math.max(1.35, part.length * 0.72 + 0.56); }, 2.5).toFixed(2));
       track.dataset.mic = 1;
       track.appendChild(el("div", "tren-loco")).appendChild(J.image("tren-loco"));
-      parts.forEach(function () { track.appendChild(el("div", "tren-loc")); });
+      // vagonul stă de la început la locul lui, dar nu se vede: când vine cel adevărat, nimic nu se mai mută
+      parts.forEach(function (part, i) { track.appendChild(el("div", "tren-loc" + (part.length === 1 ? " e-litera" : ""))).appendChild(wagon(i)); });
       name();
     }
     game.appendChild(after);
@@ -2288,7 +2290,7 @@ window.Mecanici = (function () {
       node.classList.add("is-gone");
       var place = track.children[i + 1];
       place.classList.add("is-full");
-      var put = place.appendChild(wagon(i));
+      var put = place.firstChild;
       at++;
       name();
       Efecte.sound("couple");
@@ -2337,6 +2339,7 @@ window.Mecanici = (function () {
     }
 
     if (!parts.length) {
+      if (o.pic) after.appendChild(el("div", "citeste-pic", o.pic)).setAttribute("aria-hidden", "true"); // despre cine e propoziția
       tell("Am spus!");
       return;
     }
