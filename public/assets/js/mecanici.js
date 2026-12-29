@@ -2299,10 +2299,15 @@ window.Mecanici = (function () {
         return;
       }
       ghost.into(put, function () {
+        var top = track.getBoundingClientRect().top;
         track.classList.add("e-legat");
         after.textContent = "";
         if (o.variante) choose();
         else tell("Am citit!");
+        var jump = top - track.getBoundingClientRect().top; // variantele sunt mai înalte decât gara: trenul alunecă la locul nou, nu sare
+        if (track.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          track.animate([{ transform: "translateY(" + jump + "px)" }, { transform: "none" }], { duration: 500, easing: "ease" });
+        }
         if (focused) after.querySelector("button").focus({ preventScroll: true });
       });
     }

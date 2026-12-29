@@ -2780,6 +2780,28 @@ test("citește: trenul stă pe loc cât se leagă vagoanele, iar la sfârșit cu
   }
 });
 
+test("citește: când vin variantele, trenul alunecă la locul nou, nu sare", async () => {
+  for (const [id, n] of [["b-d-cuvinte", 1], ["citesc-mama", 1]]) {
+    const p = await page(SCREENS.telefon);
+    await p.emulateMedia({ reducedMotion: "no-preference" });
+    await openPractice(p, id, n);
+    await p.evaluate(() => { // unde e trenul cu o clipă înainte să fie întreg și imediat după
+      const train = document.querySelector(".citeste-tren");
+      const y = () => train.getBoundingClientRect().y;
+      let last = y();
+      const frame = () => { if (!window.jump) { last = y(); requestAnimationFrame(frame); } };
+      frame();
+      new MutationObserver(() => { if (train.classList.contains("e-legat")) window.jump ||= [last, y(), train.getAnimations().length]; }).observe(train, { attributes: true });
+    });
+    for (const wagon of await p.locator(".tren-vagon").all()) { await wagon.click(); await p.waitForTimeout(500); }
+    await p.waitForSelector(".choice");
+    const [before, after, moves] = await p.evaluate(() => window.jump);
+    assert.ok(Math.abs(before - after) < 3, `${id}: ${before} → ${after}`);
+    assert.ok(moves > 0, id);
+    await p.context().close();
+  }
+});
+
 test("citește: numai din tastatură, iar la repetat propoziția vin întâi „Am spus!”, apoi imaginile", async () => {
   const p = await page(SCREENS.telefon);
   await openPractice(p, "citesc-doua", 1); // A-M, fără variante
