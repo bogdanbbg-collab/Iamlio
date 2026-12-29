@@ -42,7 +42,7 @@
   // La fel, dar mereu într-un nod al ei, ca să i se poată face umbra.
   function photo(pic) {
     var node = face(pic);
-    if (node.nodeType !== 3) return node;
+    if (node.nodeType !== 3 && !node.classList.contains("ico")) return node;
     var holder = el("span", "piesa-poza");
     holder.appendChild(node);
     return holder;

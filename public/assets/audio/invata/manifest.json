@@ -3976,7 +3976,595 @@
     "vagon-tu.mp3": "936c90b80cb1c368942497e495b79eecb27bba9a",
     "vagon-tax.mp3": "719ecb87474b34fb8c21172a8f5fd825665bb57b",
     "vagon-va.mp3": "e9764dda6c54cba08d14040533490fd5f5d1866b",
-    "vagon-zax.mp3": "156d130e3075b15a5734d9f28f687f5a14f34e91"
+    "vagon-zax.mp3": "156d130e3075b15a5734d9f28f687f5a14f34e91",
+    "nume-animale.mp3": "5e7483c1dde897104046c1455c46842bfa250e58",
+    "animale-n2-1.mp3": "999462dc889f0811729a3384bf2fee0b034e3a27",
+    "animale-n2-1-d.mp3": "7c2214a8c97543677705ee0d880b3f8f5c91b526",
+    "animale-n2-2.mp3": "1433a8abeca702b7404ce90cd22ec448602ec57c",
+    "animale-n2-2-d.mp3": "bd47a9f3b36b615453e1ad8fbfc6937a52e683bc",
+    "animale-n2-3.mp3": "563ddf35ec7c2e2b173ec00d4a40c02b14834f08",
+    "animale-n2-3-d.mp3": "80fd29d7ffcc26d821221d73d2e7f13d2f0d3cb7",
+    "animale-n2-4.mp3": "d3f3c280bc57f14d7b13b91f74194dba6d456aa0",
+    "animale-n2-4-d.mp3": "709d86bd763b1ff8ea95e074e94a32671743f547",
+    "animale-n2-5.mp3": "566519b3270a3c1f26019b0f0ada36b016f2606f",
+    "animale-n2-5-d.mp3": "b66fd3946ea197a3504713ebe692da7f369c4282",
+    "animale-n2-6.mp3": "7382b21994de34fcd0723628f90ec1fa73237411",
+    "animale-n2-6-d.mp3": "408101cbbdf8cedd60c7874842c30be8ecc2c6fa",
+    "animale-n2-7.mp3": "ccbf01c94515bab3ed6db41e6fd8d1a24bd8b513",
+    "animale-n2-7-d.mp3": "2c55d3b3098e8c61182c7270c1db3ee09a30f916",
+    "animale-n2-8.mp3": "accf4a882b8e34f018b2bceaca417d968f4dfa31",
+    "animale-n2-8-d.mp3": "79a08de7c43da88777c914a2c8503d0b70e21672",
+    "animale-n3-1.mp3": "be76b704b48cbb6c43b7620b0d8a16d9f55ee229",
+    "animale-n3-1-d.mp3": "65b37356930418d41b43730debf175f066bf4dcc",
+    "animale-n3-2.mp3": "95091a03655419ac8f264adfe66a4e27c1a80c4f",
+    "animale-n3-2-d.mp3": "836a5cb7b2b18cccc75b371d0b851bb6129010eb",
+    "animale-n3-3.mp3": "21fe8a593e34d9cd8c50137b235ca5010cc11f21",
+    "animale-n3-3-d.mp3": "7bde0801520cc672d8615f184477369a2480b056",
+    "animale-n3-4.mp3": "d2b52ec77c51fc4f55c9e9fe1dccecd8dab6b018",
+    "animale-n3-4-d.mp3": "d268844083564cfe5d1f1ed6237ccd411620bb7f",
+    "animale-n3-5.mp3": "319168d2e078e331422cf876695fc381322d944d",
+    "animale-n3-5-d.mp3": "7b73b59a6de79b870333c7ff30693940560a6ade",
+    "animale-n3-6.mp3": "053e9a347aa98aab69773c92f028923026cd86c0",
+    "animale-n3-6-d.mp3": "8cfce0f54b953d8593638a3c670560a36327d821",
+    "animale-n3-7.mp3": "918dd0c655a4e460ae7f962e677f989afbdb801c",
+    "animale-n3-7-d.mp3": "7158560de67c6d61d655a94f5239ed96be911658",
+    "animale-n3-8.mp3": "7491582424671a2d71cc3900e50af6b794705fe8",
+    "animale-n3-8-d.mp3": "b4b4f7f9b36662a8403f30badd225e26e136122c",
+    "animale-n3-9.mp3": "1a24986204c2b6f1db7a9f42a71ff95a6e88b2a9",
+    "animale-n3-9-d.mp3": "5a1e828d9e6617f74a5658054f7a59c0428b209b",
+    "animale-n3-10.mp3": "e356c9cbb9b857cff94ee20e9dcb777e995b7e4e",
+    "animale-n3-10-d.mp3": "f8a3b476176e32bfa222b3eb108eb707604d7632",
+    "nume-ascunselea.mp3": "f442ca858909e1be37eabd41b23887ee85c857d5",
+    "ascunselea-n1-1.mp3": "7975bbab1f890193d6bfbe19f65ad215a1472bb1",
+    "ascunselea-n1-2.mp3": "65222cc79b2a60a634aa49ae9e2eab64daca9a05",
+    "ascunselea-n1-3.mp3": "95c6eb05cb4ac7e10b759793a2bdf330b10ad190",
+    "ascunselea-n1-4.mp3": "497d32b2e48bc0e885e39c8dd6e19fefb22eafa9",
+    "ascunselea-n1-5.mp3": "946540bfdfbe113d94c9740bd2edb6a41cf5afba",
+    "ascunselea-n1-6.mp3": "996820f59f2d3e7c135237d63fc13d8046a66941",
+    "ascunselea-n1-7.mp3": "028e7c366b23af2c31e5c25d0daf4de7a6c5fce2",
+    "ascunselea-n2-1.mp3": "ab374b7e89c6b907af49c6c1548aa0b89f08f64e",
+    "ascunselea-n2-2.mp3": "a2cb397e336e2a54f50615fc5fc5380522785f70",
+    "ascunselea-n2-3.mp3": "4d7df24ec24c8cace77d240123739f2344411b88",
+    "ascunselea-n2-4.mp3": "5dcd56fa24d6f7ff5644546663b7dcb8c9e77d58",
+    "ascunselea-n2-5.mp3": "1ba86661e811c3616bcba3e932ece331fe33f0c1",
+    "ascunselea-n2-6.mp3": "e850a5b9ee407a5b6a0c56799283737740d94ea3",
+    "ascunselea-n2-7.mp3": "2955f1cd22790cd036f7f90444281f73f4f5365c",
+    "ascunselea-n2-8.mp3": "649547b69740056711d2b487100441282718fa14",
+    "ascunselea-n3-1.mp3": "1e7eb5e29b6e1efb7dd4b56292ace15ead3b8ff5",
+    "ascunselea-n3-2.mp3": "03d3a5f4b167ca4b9fe66634142d187aadcdb923",
+    "ascunselea-n3-3.mp3": "3d2740b73af19b01a51fd4aa4fae5dbd4f8b1f1e",
+    "ascunselea-n3-4.mp3": "4c404be80900f063f27baa0d9872f22f6d32384a",
+    "ascunselea-n3-5.mp3": "eed61674b4025db01fce8faf7cbb109c07ca18ce",
+    "ascunselea-n3-6.mp3": "51be25a4122e755b059edd6e5c31d8ce26bac3db",
+    "ascunselea-n3-7.mp3": "b4a3af915b4c2e4a4ee0d266134a55f24e33a1e8",
+    "ascunselea-n3-8.mp3": "ee44c67544a0cc6c842f8235efecdd16a7dd3fa9",
+    "fraza.mp3": "aa62081015c2670f22921cafc6bfa32eed4eda68",
+    "nume-burta-turta.mp3": "269b5435ff3fe94cdc366a3b658049f5123ba800",
+    "burta-turta-n1-1.mp3": "337ad67aaf98542046951d52d479b863cbb99ec2",
+    "burta-turta-n1-2.mp3": "0d8643f692caf2487d06a21f6b217b46b02199e6",
+    "burta-turta-n1-3.mp3": "f2c675a5d1891eb1b6bff4c58453a2f0c62f370c",
+    "burta-turta-n1-4.mp3": "ab017e5ac8972b76080e3bbfe32070c7ddf1746b",
+    "burta-turta-n1-5.mp3": "26e0d99f91ffbc1046e4e65d3767cb6547d1dffd",
+    "burta-turta-n2-1.mp3": "1fc1a9d20c2148e7f185c2f7d04a4aea6494ceb2",
+    "burta-turta-n2-1-d.mp3": "3e35f41ffc5539806408ea18c2e23ee47337fbf3",
+    "burta-turta-n2-2.mp3": "dbe2a6ad5a9a138484d04c69e64e7938b30fc3ce",
+    "burta-turta-n2-2-d.mp3": "5863bc417e60951db39e47ba3bb00037aecf9fa4",
+    "burta-turta-n2-3.mp3": "aef0d2d2ce5cbe6a5e6c3c14c8039492ab05fb93",
+    "burta-turta-n2-4.mp3": "6cddf2fcb940c5cc48ca6dadbfb2dfa04a530d52",
+    "burta-turta-n2-4-d.mp3": "e6fe78957123ae6881b32f161f46f37454f12d22",
+    "burta-turta-n2-5.mp3": "7d3757eb2aa010382fc2d3c655324e2f8906b8b5",
+    "burta-turta-n2-5-d.mp3": "c697ee5fe664a514882571dea672c2e96f7de7d7",
+    "nume-capitan.mp3": "48173e61d8e2d1112065766e172c55f13474b5e5",
+    "capitan-n1-1.mp3": "7a5e5749958cb4af4172b0f40174b4731e06cce7",
+    "capitan-n1-2.mp3": "7ef6eccf2f821780c1e0d7297722660ec1179168",
+    "capitan-n1-3.mp3": "c9ffa752acc978ebad34083f5ad4a93e1bd11ea4",
+    "capitan-n1-4.mp3": "b7a5b1e08b9ec3c3cf2d1393ee88c21cd40fdc76",
+    "capitan-n1-5.mp3": "83b6a54dae517320dece4ac019fe76073c3ae325",
+    "capitan-n2-1.mp3": "07ffb6d3abf76899e6204c7f6557cfdcf7d4ddcb",
+    "capitan-n2-2.mp3": "5890183554eda636ecd8a52159110ce046a9a582",
+    "capitan-n2-3.mp3": "30edd9a7c4cbc9b2a6905cf6c0aebc68f67d9c38",
+    "capitan-n2-4.mp3": "becdee8d9f04c01e4819860a36bd94397d699d6f",
+    "capitan-n2-5.mp3": "c6c41d99587424c337f9fae9c818584b021a385f",
+    "capitan-n2-6.mp3": "cc987d0e97221055d4cfe2c2ad6ddb3314c7dfba",
+    "capitan-n3-1.mp3": "6c159c23f9e007394ca700ed21219d897f613dcd",
+    "capitan-n3-2.mp3": "4874b22febde95cd1cc3fa0529ee8d023c9406e2",
+    "capitan-n3-3.mp3": "9d65ba0f93edef095c6558842b8ee1f0cbe3a3a8",
+    "capitan-n3-4.mp3": "833926f6bb24f02d67027342e15c6e1c271fa390",
+    "capitan-n3-5.mp3": "310b17d724c1c89cd3fe9d28a429557065bb5479",
+    "capitan-n3-6.mp3": "62ab5b32f47c287c2589171d32576624aac552e0",
+    "nume-ceasornicar.mp3": "5fddad38dcb5a3c5f2a6d4dedaaf280daa83b03e",
+    "ceasornicar-n1-1.mp3": "a473d2723bb24cfa2b7ea500d8f0762ee2aa5c77",
+    "ceasornicar-n1-2.mp3": "ed147be7607edcb92f1398d5a7af7ad7c19ad09e",
+    "ceasornicar-n1-3.mp3": "85d32455319aae6752ec08fc191fe7092885660f",
+    "ceasornicar-n1-4.mp3": "aec995224fbbbc27df47a5196de3008168e4fe75",
+    "ceasornicar-n1-5.mp3": "57718d38b7d888632de6abb3f1308d2de58c5ea5",
+    "ceasornicar-n1-6.mp3": "848c288bdbd4cdbb67cc5c0546cfab82573e43e7",
+    "ceasornicar-n2-1.mp3": "89340fa94b23eedd5e6d6b834d2f08ba5eebfb73",
+    "ceasornicar-n2-2.mp3": "1931dfeb44551698f699b1d48c93316a5fff1dd1",
+    "ceasornicar-n2-3.mp3": "4e3dc81b8e640d8049a433f10daaa3392d259e78",
+    "ceasornicar-n2-4.mp3": "cb2e8e99a5b17ee5df949e0753e449c934ad5c66",
+    "ceasornicar-n2-5.mp3": "22be918b23e1684354327a0d36561cedac946994",
+    "ceasornicar-n2-6.mp3": "9e5f8d3768c0a155211fd4b9948425e5cd556e07",
+    "ceasornicar-n3-1.mp3": "77c1767d18d77bbb31641bf21fc73b50bbaf8c6f",
+    "ceasornicar-n3-1-d.mp3": "00f4daad88028968f41e29a92c8d924b1785135e",
+    "ceasornicar-n3-2.mp3": "89f4fad0fdfb3fa5be100078fbdb0a8738e282c3",
+    "ceasornicar-n3-3.mp3": "72d99c73d8a72e62514f8a6061366c8ff8420e32",
+    "ceasornicar-n3-3-d.mp3": "4ed8fca57549d581975796607cc00cafdb62f0c6",
+    "ceasornicar-n3-4.mp3": "84355ea54dc1b424d88fee48f7e1e89429981646",
+    "ceasornicar-n3-5.mp3": "30a9011e031e151c218900a112de5f515f4c8a68",
+    "ceasornicar-n3-5-d.mp3": "1059fcefac5d829345207a6a8f02a8a36ee9140d",
+    "ceasornicar-n3-6.mp3": "f2984c2ae355c5fd8b5d44b9614bba4f1774a3f6",
+    "ceasornicar-n3-6-d.mp3": "c55783affa19940a2bc9142d23116b27afe07883",
+    "nume-curatenie.mp3": "e35993745e04d0e2a4a53f65cd4f0cebb8bf7ebb",
+    "curatenie-n1-1.mp3": "66b1e75323d71fe45c8639ea74d7775cf4509809",
+    "curatenie-n1-2.mp3": "9a3793aa8fd070c0ead52a1e2107b8d4d50aa59a",
+    "curatenie-n1-3.mp3": "b9e1bed52981fcc7d935c98cbdbdbd58da630500",
+    "curatenie-n1-4.mp3": "fbcbc3d7a5eecdb06a3f26e29655aadd19a18f2e",
+    "curatenie-n1-5.mp3": "97f80f6cfc3c08a246acad577e2ac7bc5497ec06",
+    "curatenie-n1-6.mp3": "8f80fc9455ee38eac75cc6eaa4cdef535f781e56",
+    "curatenie-n1-7.mp3": "311fe51759f2385327a76970e7c866876739385b",
+    "curatenie-n1-8.mp3": "cb02cbb2cb6e24e012bd717d2338404fb94603d0",
+    "curatenie-n1-9.mp3": "b90cac7673b48f9e9195db17fb4c5c78ea51b39d",
+    "curatenie-n1-10.mp3": "277381d2a828c1d399b4dc9f28a879d051382701",
+    "curatenie-n2-1.mp3": "9c9c44c5b8eb9427bec85687c8a1cead0cd353f3",
+    "curatenie-n2-2.mp3": "3a97f2a93f2328e55bb6f04cc94441f4f10062e1",
+    "curatenie-n2-3.mp3": "e7f756cf2bb71ad391f4f07613dce36590e07e95",
+    "curatenie-n2-4.mp3": "e7f756cf2bb71ad391f4f07613dce36590e07e95",
+    "curatenie-n2-5.mp3": "3ff0b7ae9f8a0e7cad6deb086a7c38c3b9702d8d",
+    "curatenie-n2-6.mp3": "cc13609c6267a0899ddb8dada679b1df5931e4fc",
+    "curatenie-n2-7.mp3": "d61402b3592b2c3e28922fc70a6ce4436e84928a",
+    "curatenie-n2-8.mp3": "d61402b3592b2c3e28922fc70a6ce4436e84928a",
+    "curatenie-n2-9.mp3": "14441c55041eaca0c2be95ea1d7040735690df79",
+    "curatenie-n2-10.mp3": "3b303fe21b1ea1a1822610e0a19bf7df94e3760f",
+    "curatenie-n3-1.mp3": "382dc1984d4259439dafad01e8405b56693eaa6c",
+    "curatenie-n3-1-a.mp3": "25b137ef5046850da0fccad507340b95ba1b0369",
+    "curatenie-n3-2.mp3": "72fe6bf7337da9c7c5cf2965a8574eec3980128e",
+    "curatenie-n3-2-a.mp3": "8de2c0326919cec3cdb098cc5281c9f33e4d9f18",
+    "curatenie-n3-3.mp3": "1819717f03e775261d571972ca50feef11a9aad0",
+    "curatenie-n3-3-a.mp3": "d9955f3a6b11f9a03f7d8c9dbe88d6a19ffd1bf8",
+    "curatenie-n3-4.mp3": "464f1b0c08b27107684a18a390a282b483d8634c",
+    "curatenie-n3-4-a.mp3": "f3892890982e638b24f08b1031aa9c8c77e18b61",
+    "curatenie-n3-5.mp3": "f1859a48d29466bc13861ffbb8471d9e8cd874fc",
+    "curatenie-n3-5-a.mp3": "e855d5bd8af3a88566cf8969c1416854b173d4ef",
+    "curatenie-n3-6.mp3": "071a16f9648784c852254e47dc3c73f1a630c1ff",
+    "curatenie-n3-6-a.mp3": "6a2d858413f3dd8145e4cb6d2165224e1560955d",
+    "curatenie-n3-7.mp3": "e7f756cf2bb71ad391f4f07613dce36590e07e95",
+    "curatenie-n3-7-a.mp3": "25b137ef5046850da0fccad507340b95ba1b0369",
+    "curatenie-n3-8.mp3": "e7f756cf2bb71ad391f4f07613dce36590e07e95",
+    "curatenie-n3-8-a.mp3": "8de2c0326919cec3cdb098cc5281c9f33e4d9f18",
+    "curatenie-n3-9.mp3": "1f7c47894a23dddbfc1074b94c02f14a4f131eb3",
+    "curatenie-n3-9-a.mp3": "7f499d855e210989e96a46e4c58af33bd707aaec",
+    "curatenie-n3-10.mp3": "2930e5deec4f78d98a4b0a1340aba1f2b1782883",
+    "curatenie-n3-10-a.mp3": "7f499d855e210989e96a46e4c58af33bd707aaec",
+    "nume-cuvinte.mp3": "43b185900cf84923f8c7b703ec951411837b5d51",
+    "cuvinte-n1-3.mp3": "1d274910ce3577b970bf6ee099b59af00ae7157b",
+    "cuvinte-n1-4.mp3": "93e6bdda9d245f1792946cb928eb3a83193d607f",
+    "cuvinte-n1-5.mp3": "ee9c1444aa9a009a0ea01cf31de30b45004bbfae",
+    "cuvinte-n1-9.mp3": "d70cfd47f28a616c167aba5cc3b755b85acf9997",
+    "cuvinte-n1-10.mp3": "f940f8f0e34c6233dcf9a1cfb3ab725d77649329",
+    "cuvinte-n2-4.mp3": "3a648fdf1b96faefa722e17caddd894746a83f62",
+    "cuvinte-n2-8.mp3": "e9866f9974d9f448eed15e79a43a6d14f39da444",
+    "cuvinte-n2-10.mp3": "9c5480bf2faf1220ff053bfe5cf9619863d36693",
+    "cuvinte-n2-11.mp3": "aa7f531dc6c81e745a69a38628862d810e6d6d7e",
+    "cuvinte-n3-1.mp3": "225e7f8560cd9414f7f3a4bcdaa182ed8acd1008",
+    "cuvinte-n3-2.mp3": "d7d77039e1ba1e72a6e0d212ea79836838185d4d",
+    "cuvinte-n3-3.mp3": "ef7c358823913980513c12d92a63d1c39cedb769",
+    "cuvinte-n3-4.mp3": "311fafe0fe00401103c47547b8459433a9a0c2c7",
+    "cuvinte-n3-5.mp3": "9c277d79efc7c84be6bfb112b4590947735876ed",
+    "cuvinte-n3-6.mp3": "dc0f01eb4ad8c5664095400ff3a4387574a77911",
+    "cuvinte-n3-7.mp3": "d9dc93573a53b83ff23dbf4f56fbc2a96aad2a4e",
+    "cuvinte-n3-8.mp3": "22221d4eb92ef83d13a32b7347062554bc63de3c",
+    "cuvinte-n3-9.mp3": "fc72fda29c8272e040bd16609b3c1b8c1c3b94f8",
+    "cuvinte-n3-10.mp3": "54bc65409662781c358d2f8fa31b5d9fc7e6807e",
+    "cuvinte-n3-11.mp3": "1822709ff7ace227a81a9a18b2d99f24db8075fc",
+    "cuvinte-n3-12.mp3": "9dfac474cb9795a1d6c613471062e525408ff7c3",
+    "nume-drumulet.mp3": "723aab9956471c493bd7975c831a3fc3332b2c29",
+    "drumulet-n1-1.mp3": "52f6ff6396f7ee7735b2b984645242e3627e0f51",
+    "drumulet-n1-2.mp3": "a1a270ecb850704a4f72397aac73a1e2d7000eb3",
+    "drumulet-n1-3.mp3": "3394f9eb10bd37d8bb3ddeea9e213d428aaabf39",
+    "drumulet-n1-4.mp3": "5f3e2bccf3c61b34c07aaac700b39e26fc719522",
+    "drumulet-n1-5.mp3": "ce59a4d5c4672e5815c740e09e15f9bac28dc44b",
+    "drumulet-n1-6.mp3": "83b3173b89961e31699970a6a26d46ddc750eb66",
+    "drumulet-n2-1.mp3": "5b50609d6130484177057516a946cc5eed4ab37e",
+    "drumulet-n2-2.mp3": "1e5bdfdfe3aa41a73e81862228272a4e8222893a",
+    "drumulet-n2-3.mp3": "039636e2e161063ca05d11f4f242916d984dc777",
+    "drumulet-n2-4.mp3": "0158b9f96ba0ad47975e2dff9c68531cfbb25263",
+    "drumulet-n2-5.mp3": "917ced1ff824ac020cce6c8f5fec47e26660bf48",
+    "drumulet-n2-6.mp3": "32085569c9ef17c1fe10fd4c87e6937812daf366",
+    "drumulet-n3-1.mp3": "05533db0493730d2f6d1b84092bd2ae748633a03",
+    "drumulet-n3-2.mp3": "9cb66d99ff747c9a0a09f82e795ed4e910d7f9a1",
+    "drumulet-n3-3.mp3": "ffabbf65cbfe4f73f16bfac11a743374d7f2dc85",
+    "drumulet-n3-4.mp3": "2c3ee4fddc95ffcb8dbb87a5a501df9469d94962",
+    "drumulet-n3-5.mp3": "ee91ac26eedbce316414c36345f1be19ed91592b",
+    "forme-marimi.mp3": "14e3bb5bc33aba5709157280bffa80085da2589f",
+    "forme-trei-marimi.mp3": "fb8d58372901ab1345e5a21d61873c7e52dc975f",
+    "forme-cerc-mare.mp3": "5df6e5a7df72135ac7a6764ebed0fb4770ef3c97",
+    "forme-cerc-mic.mp3": "9dfd02c7f058e443ee8fde61095dbee3d546232c",
+    "forme-stea-mare.mp3": "ed1f645744ba841f32e8ca4467a81b670465011e",
+    "forme-stea-mic.mp3": "79301450eb3cabcaa309c2e678e71d8ee90a40c3",
+    "forme-patrat-mare.mp3": "eded99ab160e1860ef8f60088ff401c56ff65d6f",
+    "forme-patrat-mic.mp3": "81a55a113e5a0daf096319bcd9b3fb0fa82d9404",
+    "forme-inima-mare.mp3": "cce343d410664f78b508c0e1bca9a1ce111331cf",
+    "forme-inima-mic.mp3": "27ff284f15f2d392f6779162fb234428c11c5b70",
+    "forme-triunghi-mare.mp3": "362f995c9fd07fb283eb50e18eebfc89c7d7ca12",
+    "forme-triunghi-mijlociu.mp3": "9359beb2be4af47bbd257ee6713a1470fd571a40",
+    "forme-triunghi-mic.mp3": "361dd976ceb8c049dfa67fcd561702fa58a550cd",
+    "forme-stea-mijlociu.mp3": "46e0da4f2c1eea0a10569f4ea32dd5698e77398c",
+    "nume-forme.mp3": "c36cfde4d90de99d5969ca91325b4b3b96588be1",
+    "forme-n3-1.mp3": "ded412a4e7f1559588db8421b7bab0711ffd6145",
+    "forme-n3-2.mp3": "5d245e6c0df6cf6d8c456e874a47c75ac03ede98",
+    "forme-n3-3.mp3": "b8fa76081fc21490c7a5831c2ba934576247b752",
+    "forme-n3-4.mp3": "3747ef1656d3ae13843e5656d2670f8003d18963",
+    "forme-n3-5.mp3": "7822d67ae8cc829d8cdedc4469cc4ebfbf0c7781",
+    "forme-n3-6.mp3": "63a43f4e907b2879a9489f53aef325613aab7e6b",
+    "forme-n3-7.mp3": "9b4d2ee180291d6cb6a3b108ada0ebf221d4004c",
+    "forme-n3-8.mp3": "09bc0fdd6202e1babca81c3563973fa357b6f952",
+    "forme-n3-9.mp3": "8ff5fe30f41eb4c0fc390688cd89d5d3986fcba8",
+    "forme-n3-10.mp3": "429c245ac50e8d6a68e4ef0c3ca498fa5111e504",
+    "hraneste-apoi.mp3": "8ebd32cb2cc13ceacca8b480923b76a7ecb4fc64",
+    "nume-hraneste.mp3": "cf437da28f827e4a5fc542b23e28fdeb81c0cfa7",
+    "hraneste-n3-1.mp3": "8cfde26010784d2c8c26ff87e5fe15c3554c3c72",
+    "hraneste-n3-2.mp3": "f9251410991f7fb1e8a9bf706ddc2ed9ef82a54e",
+    "hraneste-n3-3.mp3": "2dbb2d4e0fa6255dc6532e8b1d4634d6c986eaa9",
+    "hraneste-n3-4.mp3": "f32a545bd59c3af05a55bdcfce12dc363bbe8fa3",
+    "hraneste-n3-5.mp3": "6e21631fe47e5f0f756cda016edc1e57b84c0427",
+    "hraneste-n3-6.mp3": "19f47443809630a2d28b0843dc76c4566fd54311",
+    "hraneste-n3-7.mp3": "0e13df2d9210d7e18dd2fe924e9191d68b2092b1",
+    "hraneste-n3-8.mp3": "dbd81e3aa37df9bb7abf2ea4bcdc7990fb20e6a7",
+    "hraneste-n3-9.mp3": "d2e667488a79d260f1ebbc1aa4b53eb507128d2a",
+    "hraneste-n3-10.mp3": "4246d47c6be18ba477939d27280ff0a006261e5d",
+    "nume-labirint.mp3": "ce243f66ae2761716110096ee26dc0fc18a9f17a",
+    "labirint-n1-1.mp3": "cce755d9127656b66befe4416ac6da7d291f2dd3",
+    "labirint-n1-2.mp3": "d269cfa46a04db329f62436a34cff2f05f1c4315",
+    "labirint-n1-3.mp3": "228ffd6eeef3a0bf3707c3e6e9953f2e28a6dbe8",
+    "labirint-n1-4.mp3": "0f43275d39808b4fded7dbac0a8d2baec3c3444b",
+    "labirint-n1-5.mp3": "39213c1e7c9d403df2f6d47c15a06f5e197a119c",
+    "labirint-n1-6.mp3": "23e0153194280c8e5fb22e7f164341bfac3d0d92",
+    "labirint-n2-1.mp3": "ac0d2e5de262ca8717dd753fb415f7123a052cfb",
+    "labirint-n2-2.mp3": "95e4761b58d18751f79398dd6b3d2488a804f8df",
+    "labirint-n2-3.mp3": "b88de66a3173ba2686f6043ed6f567470df3c73b",
+    "labirint-n2-4.mp3": "18d6df6ad179c535709c8814ad080b39b8b867e5",
+    "labirint-n2-5.mp3": "f494eee20aa6c9c3ca6c11d78aaf8251fec022b4",
+    "labirint-n2-6.mp3": "9c09e59da9cf042891304f08016554aab830975a",
+    "labirint-n3-1.mp3": "7168c0229b176f28b0983738eb039ec774d52ea0",
+    "labirint-n3-2.mp3": "5c82c5ae6e2837f39a3f6b6d94df689cb71bd773",
+    "labirint-n3-3.mp3": "7bc3c10b6cb909c8c84b6005f1b646b64fcbec10",
+    "labirint-n3-4.mp3": "1014c3d42cd7e6ea942a1f84bdc6ed6277fab3a1",
+    "labirint-n3-5.mp3": "5317997f170e121c4043bceb637899e9305fa797",
+    "labirint-n3-6.mp3": "6cd02b28c3a2e0fdce6453c35f6927bff3b060a7",
+    "nume-litere.mp3": "a5c79000e4e3f23deff4210b5d71599b94d6bc36",
+    "litere-n2-1.mp3": "d71db8b7a0163a9e44d60365aa0a972f6e4918fc",
+    "litere-n2-1-d.mp3": "115b7f40e2132fd18ff9e1cb83cf495cab45ea06",
+    "litere-n2-2.mp3": "c396016edadbea37c69f302a4d6abc9d1547a4c0",
+    "litere-n2-2-d.mp3": "7eebef3c38a2c926238dfcb2ed108f9760781fdc",
+    "litere-n2-3.mp3": "b0e854f92fb9e137982797ebfe775b2b89e81a6d",
+    "litere-n2-3-d.mp3": "a2cf32eb9dd1b493b87e9c1b53b8868db6065d6d",
+    "litere-n2-4.mp3": "091462e20135c45e188525ea8a88f3956a8b5816",
+    "litere-n2-4-d.mp3": "c145c4de1a8eb6e00fc20ccf39905a249b67625c",
+    "litere-n2-5.mp3": "557dce64c8cbe80be83f3873bd8e995e8c868373",
+    "litere-n2-5-d.mp3": "b1d1e660de3cb25aae2c81bf82cbb850df385fc1",
+    "litere-n2-6.mp3": "5b6f4e01435ae03b8ea7391fd1b6521a25f6a06f",
+    "litere-n2-6-d.mp3": "399c3963dfe861c8634328609d18e2fb373c60fd",
+    "litere-n2-7.mp3": "99985ab75b51c135a880692426b6394794797aaa",
+    "litere-n2-7-d.mp3": "8daf2e068344b79cfe160392bae02db41ce89d06",
+    "litere-n2-8.mp3": "dc3a505e627d5609a3faed02595673e1f336fa1d",
+    "litere-n2-8-d.mp3": "1a038bf0b029b0f6e4201b85de88d13fa6d0d0a1",
+    "litere-n2-9.mp3": "b367c1732f014d347cb15d9e7332939ea508a04a",
+    "litere-n2-9-d.mp3": "089a9374efdfc83364cf0323baf4401f991aa09e",
+    "litere-n2-10.mp3": "6be93730cdf0301be25b0c519268d9f122981ead",
+    "litere-n2-10-d.mp3": "8b973d1e63786e5150c438548e5b1e25810b9e3a",
+    "litere-n2-11.mp3": "882776211408f9d86ecf50a214d7f5d056909560",
+    "litere-n2-11-d.mp3": "7c1c686a855b156ef076e51c115ccce7b67f1bac",
+    "litere-n2-12.mp3": "8a37d4dcb1661772edad4ae4844b43b9133a2475",
+    "litere-n2-12-d.mp3": "151e29073ca96f483b6e4418fd8b652343f79cee",
+    "litere-n3-1.mp3": "e6bfdc46f57387e524bfea0cdf452ae5bd76f0c8",
+    "litere-n3-1-d.mp3": "d7b90d8cca1a1be802ddc384d00a6178c3169e04",
+    "litere-n3-2.mp3": "14a9c136a2082b73c58eba08018aef959b277750",
+    "litere-n3-2-d.mp3": "0616f4ec9a53398a31cb2331f52a7f56b3151fab",
+    "litere-n3-3.mp3": "32d8dd39c858505aa6827cc01e5f3dd27caef588",
+    "litere-n3-3-d.mp3": "89096d8a5945ae8406231987f98a120c97a45554",
+    "litere-n3-4.mp3": "1440cbbfa10f9c61e7b7268616eebf3f4366f4b5",
+    "litere-n3-4-d.mp3": "b596e97463da4e8a2a4bf96b2a08ed1a187c8ea4",
+    "litere-n3-5.mp3": "9479d43ba883248724813eb1f3e51d62595dbb43",
+    "litere-n3-5-d.mp3": "0e0598bfa238eaa4720c5934a63035e1757d5903",
+    "litere-n3-6.mp3": "689afc0caacc247c3f342156139e667b9315e10e",
+    "litere-n3-6-d.mp3": "102328e15e0b47138903e9942aa17076619bc89f",
+    "litere-n3-7.mp3": "aa0727a9a051db80c5d80edf6c4e86ed229456fa",
+    "litere-n3-7-d.mp3": "c000c83822b24711747f5ad50a3615a32cf4dd5e",
+    "litere-n3-8.mp3": "8a7c835c87e6c55a8f427b34ea885ccaff4f4f87",
+    "litere-n3-8-d.mp3": "922935173a58d54c298fc8966b29922d2b94564b",
+    "litere-n3-9.mp3": "ff0e57722d294a3936ccfb2d66d616a3fee36181",
+    "litere-n3-9-d.mp3": "4c4f1a45b90ea78d5d93621572a30ba2cdfae062",
+    "litere-n3-10.mp3": "cefaa73630fe66936b03852ee6db4459311ddb21",
+    "litere-n3-10-d.mp3": "8c97632ee84ba9885a1149efd301b68b90530e8d",
+    "litere-n3-11.mp3": "a1c87142757d0b928cce3161cbe8e96ccab55ea6",
+    "litere-n3-11-d.mp3": "84c2c3adbabd1f455489221da940ebdfdafb1600",
+    "litere-n3-12.mp3": "b9c8d9d13c43750ff28e18157c960ecc5883e4a8",
+    "litere-n3-12-d.mp3": "72ecb73aa95075ea336b07e43a96b97a1dfcce6c",
+    "numara-i.mp3": "7b213be782f9ea45cee09f161b765bc6f7fa56fc",
+    "numai-buburuza.mp3": "44e5350dd246c74f5fabf9057deb1dfa00d68e65",
+    "numai-peste.mp3": "9e50d8e9d8a8540d0866488f89a0cf29dbfc02a2",
+    "numai-stea.mp3": "b8c0bd2dcca800c1dee2e18ce86082006d86a0be",
+    "numai-floare.mp3": "d176c3a8f14ef6afc918707dba54a855ede62c12",
+    "numai-fluture.mp3": "dffffe739b02451b35eb094c2512440f7be40128",
+    "numai-pui.mp3": "f62d669b2c27319750214afc5d219ef52619e612",
+    "numai-capsuna.mp3": "db0cd2e876d3f26598f4a1f49592cca188ac094e",
+    "numara-zeci.mp3": "7af259bfade84d6bc8c53ffa14799dac375dbf3f",
+    "numara-doua-cutii.mp3": "0f01da9ece5ed66041276c0ffd5677431b1bc3d2",
+    "nume-numara.mp3": "88d90375560c630bb87de66eb1358fcab58c6e4a",
+    "perechi-litere.mp3": "a4abb75ac575cfc4b17810e84d4b44d6e50985f3",
+    "perechi-leu.mp3": "999064e524f3391cc56fa418718d18a4f343536c",
+    "perechi-elefant.mp3": "e14893fd1632817c6a5c9e351c06483a08f3640c",
+    "perechi-vulpe.mp3": "7474a87a4c1c10502cd7849080a62536fec8b773",
+    "perechi-soare.mp3": "f439c6c645a0c59f1a06332319c9cbd6b82d82a0",
+    "perechi-avion.mp3": "d66baacf8ca81cc436a37eb57c5ebce7f169b391",
+    "perechi-mar.mp3": "007c4c1bc46a015918976c11ca7543e5bec00d0d",
+    "perechi-tren.mp3": "89ae68e683b408be32d8ee38b3ffeabe141e2395",
+    "perechi-casa.mp3": "174182a20fb77f48a3b2190970b8806790b5822e",
+    "perechi-rata.mp3": "043c236c78b9a55da276e0905fb1ba9a5823c661",
+    "perechi-zebra.mp3": "6e3f8d79845b33eca149a64255d2395df9f7bfa2",
+    "perechi-oaie.mp3": "0e9b91748cea181cfd95ea5afc2feac351da03cd",
+    "nume-perechi.mp3": "a28a2a42c9a900c4cfc0aaf834606f26e2a48022",
+    "nume-piata.mp3": "1a882a86d1cdbea1a0399700b23ba33d6a8e46b7",
+    "piata-n1-1.mp3": "5ef6dc00a34ac299e783c347300d977289b65b11",
+    "piata-n1-2.mp3": "9fa5026902ec99d563259ae139a4123def949b91",
+    "piata-n1-3.mp3": "e8525f9a159d0ba3a4d3a6fde352c12a206a209b",
+    "piata-n1-4.mp3": "013f5c6c73bdc8a72b5c984d2bca610fd38ffdee",
+    "piata-n1-5.mp3": "d33c86160e95f18dd3fe6e68cad95194077ba164",
+    "piata-n1-6.mp3": "76fff20047f6b5074063166a0c2adcd347a2b0f4",
+    "piata-n2-1.mp3": "0f049f767549b83ff33b9c0bd9519c2c02903871",
+    "piata-n2-2.mp3": "84eb4c708f980b7bb5c61fe49ee721b66b326607",
+    "piata-n2-3.mp3": "e7578e7a7e7a95db121154ef0216c855628f2fcf",
+    "piata-n2-4.mp3": "463d39b3a7ff1525f332cabf5392b14b6aa7aebc",
+    "piata-n2-5.mp3": "0fcc8c198d053bc9a2190b54012f87d023d0ba6e",
+    "piata-n2-6.mp3": "2dbb1066e4b2417ac29c4bc867342b06e4895443",
+    "piata-n3-1.mp3": "0652ce11390e4f0a4f102264585d1c51a50d6ef5",
+    "piata-n3-2.mp3": "6b027e15636da98ae71740185ab1a2d634dd83c1",
+    "piata-n3-3.mp3": "0ab6684b2893bb082cf96be38bc8fe83b4fbfca4",
+    "piata-n3-4.mp3": "cf644d6124ce601c0846d1007643f79512811f67",
+    "piata-n3-5.mp3": "141f879690e8af732dc8ed656098994e809695ac",
+    "puzzle-pune.mp3": "45e3d50a3eb0511ca5386d4f7dd4c1b2ce0ce398",
+    "puzzle-model.mp3": "d67e32216b69f21bccc43d2cfb3bd6c7b21b3aaa",
+    "puzzle-gata-1.mp3": "de8b3789f1a7d105990b257bd97622868843262f",
+    "puzzle-gata-2.mp3": "89f3e9976b3d76440bb763b13ded4d6cf67b75f7",
+    "nume-puzzle.mp3": "281894be6128eb589c22485f559cdaeaa59b6986",
+    "salturi-lipsa.mp3": "d6e20a87c93413c91cbdd971bf2804f2f7a9688f",
+    "nume-salturi.mp3": "8d33c19e7bf1f867d6a39fbf3952ff56b4847c25",
+    "salturi-n1-1.mp3": "94724374e226267f3289ec84c223d88762cfcd78",
+    "salturi-n1-2.mp3": "cdc0573d65058ac278b0f4e071a707f4ab0e03a1",
+    "salturi-n1-3.mp3": "da3c5d6f9c865bc35ab73bbae2584cb3a26a0e12",
+    "salturi-n1-4.mp3": "7df0aea094355438d8e7f138915d85eb9988c2af",
+    "salturi-n1-5.mp3": "e697bed63e00a191231d127482ba2fbf0fab4bb6",
+    "salturi-n1-6.mp3": "865ca4792e2838468c6f1a9eaa75ebb119c4ca3e",
+    "salturi-n1-7.mp3": "4e9a31532fc010cbf5c335b28848139198d8c8c1",
+    "salturi-n1-8.mp3": "3985c0032331d40bee7f1ff1eaba0f614e9ef173",
+    "salturi-n1-9.mp3": "627d0fcb99fdfac7a38a2e454e0b46c3f97e854c",
+    "salturi-n1-10.mp3": "bd957b6dc4eef9ca628c9572f8745d03a0bcf106",
+    "salturi-n2-1.mp3": "84ce7ed32f415cd498cafbd4697ba51b7f617b61",
+    "salturi-n2-2.mp3": "da78805e95b51902b56d34b10e9b8e46c4b73312",
+    "salturi-n2-3.mp3": "86b927c220122659f1a2d840755e012a9eb4526f",
+    "salturi-n2-4.mp3": "0245064365306cefa27cf4dd758b750781d2d2ce",
+    "salturi-n2-5.mp3": "94d4492bd36f0da715e776ecf7d698cc30d0d68f",
+    "salturi-n2-6.mp3": "2946d53a1032b094ca02de1be44aa897bca8c6f8",
+    "salturi-n2-7.mp3": "e376b70f64a19d8bf1c45d0e070a15415e80530d",
+    "salturi-n2-8.mp3": "4f8e8dc23e20d50d34cebeaa3a65c485ec63b7b3",
+    "salturi-n2-9.mp3": "02c35936c0f8df95db3d78e93ee7d5db611e436e",
+    "salturi-n2-10.mp3": "b7cd06a19c5badf6e5d1feebaeb0628df6e09792",
+    "salturi-n3-17.mp3": "70fc3d213c87d8fb78cc5eaff43af20cbb5d1ed2",
+    "salturi-n3-18.mp3": "70fc3d213c87d8fb78cc5eaff43af20cbb5d1ed2",
+    "salturi-n3-19.mp3": "70fc3d213c87d8fb78cc5eaff43af20cbb5d1ed2",
+    "socoteste-inmultiri.mp3": "9685c29789083ed70a50084d3a4aee7fa481d1ed",
+    "nume-socoteste.mp3": "a094f2442aba274c2c82e6a4996d78f53a490105",
+    "nume-toba.mp3": "f6c89d63fbb67f2f37497503daa9897cb8ecdb8b",
+    "toba-n1-1.mp3": "f35cba3c5eea74edc30650ef9ea7bbff74744863",
+    "toba-n1-2.mp3": "b7a5b89799e39a94eb16a056ced3b4d419dbb1af",
+    "toba-n1-3.mp3": "4391a90f98012dfa73b23a35b7579a524de033e7",
+    "toba-n1-4.mp3": "2b95ab6f056f4c25fe7ee12111cc85f8d77e1230",
+    "toba-n1-5.mp3": "14cb012087317ad90f0ca76d95937fa16bfdb058",
+    "toba-n2-1.mp3": "5aa81aab9060c70000028bafa59b2f0304c7c21e",
+    "toba-n2-2.mp3": "7acf264c843a8f7da99d4e0f29a90482efb1009e",
+    "toba-n2-3.mp3": "17466c26ae5d70a765d0d25dff2148e79cdc5213",
+    "toba-n2-4.mp3": "8a60b2683ddb1ead08b5ed88fe0f51d376733606",
+    "toba-n2-5.mp3": "c74810de4a56baaf5a0d794893b1cee9e44c3937",
+    "toba-n2-6.mp3": "bf0f0668c6e2b4fba0ffe878d6208ace33712bd4",
+    "toba-n2-7.mp3": "523d3e53f50151ad5b9a3a50b9d1ae0589930cae",
+    "toba-n3-1.mp3": "d092dbfd6e88313ff5c39f036d1e524677a2d711",
+    "toba-n3-2.mp3": "bdc012a29b30460f2c7b2bbd09857e92f1474fff",
+    "toba-n3-3.mp3": "5d7c72f6850531cb223e6e8062c71875715a8603",
+    "toba-n3-4.mp3": "7820278ddddd3e7f8b034f8798649dc3ef9f3a50",
+    "toba-n3-5.mp3": "2b0e38a79ab1d807d267d8b0a1827570a19be08e",
+    "toba-n3-6.mp3": "7d90d2aa8f674c5a4daf8968d0034a6ba2d9e502",
+    "tren-ordine.mp3": "f4f05a1e484c53f6fc4c864663a1da74a6b6e23c",
+    "tren-punct.mp3": "282906f4efe9e0dbee7d6f7cffc83bf3bb39fc21",
+    "tren-semn.mp3": "66780f770b6d2f470e26bd2625ea164a84554bf7",
+    "nume-trenul-frazei.mp3": "3cce628a038546e41c66e418fc7de5f05ffe6097",
+    "trenul-frazei-n1-1-d.mp3": "6dc81f169818a5723fed93c5e2d0e8cb05ed32fa",
+    "trenul-frazei-n1-2-d.mp3": "4ae1998fceb2b4302b5ab67de8213af3c07110af",
+    "trenul-frazei-n1-3-d.mp3": "f9272857ace793b847e89ca384e57a9ae0f905bf",
+    "trenul-frazei-n1-4-d.mp3": "3431f616931ccca17bd33a8ff146c32867e249a6",
+    "trenul-frazei-n1-5-d.mp3": "bb87e02c574997597dd46c8f0a5099b4792afe66",
+    "trenul-frazei-n1-6-d.mp3": "431ce0b2dcbb0bec333fa50465295fc08a1b3896",
+    "trenul-frazei-n1-7-d.mp3": "5365f2ab823fd59ef79a5e0b30f7eb3ce2c9a5f1",
+    "trenul-frazei-n1-8-d.mp3": "687d4083a776dafc9af086ae874565032fca641a",
+    "trenul-frazei-n1-9-d.mp3": "8dd13e593880bd859c9b52b6b6d69af36dab20fa",
+    "trenul-frazei-n1-10-d.mp3": "192bbb9861b38b52b1135600709ecfd79185e1ab",
+    "trenul-frazei-n2-1-d.mp3": "961837c281ea7b64f21de452c866c7bc3c458f7f",
+    "trenul-frazei-n2-2-d.mp3": "a7437c8b054e01135041d799db56dea5752ce13e",
+    "trenul-frazei-n2-3-d.mp3": "916f60c671c24995f1a789d83449897fe2cb1ac1",
+    "trenul-frazei-n2-4-d.mp3": "594f27c85d64ba685b0aa923c261a7892d04ac10",
+    "trenul-frazei-n2-5-d.mp3": "619ef63250cd9faf9a9de696a39143ceacdccfdc",
+    "trenul-frazei-n2-6-d.mp3": "7a729d977f4b63c5c20e331bf857d1070fd8a83d",
+    "trenul-frazei-n2-7-d.mp3": "a9c1596c4ad0a8d094a680988364fc722f4ad371",
+    "trenul-frazei-n2-8-d.mp3": "aa0e339c8c317f082a8e7a9bcac3041240d5e1e0",
+    "trenul-frazei-n2-9-d.mp3": "32d65e1ab2b929d920aa89100afa24905f5e6dc9",
+    "trenul-frazei-n2-10-d.mp3": "dd1cc1da93003af474b37ce3f7031ce405b5b16b",
+    "trenul-frazei-n3-1-d.mp3": "b3f5445602aa60f72b0a9d18cbe1668c6981b732",
+    "trenul-frazei-n3-2-d.mp3": "2c144f1a16fa66402f0a8f89d0105094381c115a",
+    "trenul-frazei-n3-3-d.mp3": "203083ee5ccd428b19de5d013320d571ddae43a5",
+    "trenul-frazei-n3-4-d.mp3": "f7f50c3d20712e32cb25c6c8f92c56f33b7bcf4c",
+    "trenul-frazei-n3-5-d.mp3": "caa661583aa332599b7f726c9b98d41ad165c386",
+    "trenul-frazei-n3-6-d.mp3": "7f137b4ae7e373e6fc0f2c6df8ea7f3c077c7a71",
+    "trenul-frazei-n3-7-d.mp3": "a646df9d10c4beeac2edb01eb43c6b9ca272f14f",
+    "trenul-frazei-n3-8-d.mp3": "95b9ff68d33045eb9d08544701633824911fc006",
+    "trenul-frazei-n3-9-d.mp3": "9b914984e3c58d7e61c38074f1784c88eddd65bc",
+    "trenul-frazei-n3-10-d.mp3": "ed83afc6b53c43dcabe7f30c42bddf0d0e41ac75",
+    "umbre-cui.mp3": "4d74272a58dedad66026e0ead43f8f53416a98a4",
+    "umbre-loc.mp3": "fe0ee53ad6791914974315d41be5b942b8a2a5d7",
+    "nume-umbre.mp3": "2e5c133f4086330a0b2b1535990a1768cbad688a",
+    "umbre-n1-1-d.mp3": "94e32debcb23a64816b41de3e6c2db9f2cdfecc0",
+    "umbre-n1-2-d.mp3": "df620ae9913dd1d59beaa60767aae87d0e258ab5",
+    "umbre-n1-3-d.mp3": "21146d2a4a51ce756c1d4d57feac4a13e2bff62a",
+    "umbre-n1-4-d.mp3": "4ee2c0572795db99f135ff3b7e579bfa1fc51011",
+    "umbre-n1-8-d.mp3": "a8d8381f56bbf2eabe427b2477b41fa3bc38b898",
+    "umbre-n1-9-d.mp3": "c90bb7b0921195a64d8c2a3e93ce0f703cb159a3",
+    "umbre-n1-10-d.mp3": "42276068580adc8627c5e77b396c37cf51e949d4",
+    "umbre-n1-11-d.mp3": "3a05ea673dc0236c5096a1b3ec8912ae561eb28b",
+    "umbre-n1-15-d.mp3": "1247b41f6fb0e62dac79016f45fd89ffac5ddfec",
+    "umbre-n1-16-d.mp3": "7b4bc3e75a43075411140eb110f2e7160a084650",
+    "umbre-n1-17-d.mp3": "73c5018e3e6d7b95eb8b5a9a83e9146a4b635663",
+    "umbre-n2-1-d.mp3": "d178924413afc686e65538e4b026926093c5538a",
+    "umbre-n2-2-d.mp3": "33646d2b77b1fd3cdbcc1eff60982ff3cfb8ee2e",
+    "umbre-n2-3-d.mp3": "9c6b5df74d39c80c26bf6b60325661269a173ab3",
+    "umbre-n2-7-d.mp3": "73c5018e3e6d7b95eb8b5a9a83e9146a4b635663",
+    "umbre-n2-8-d.mp3": "1247b41f6fb0e62dac79016f45fd89ffac5ddfec",
+    "umbre-n2-9-d.mp3": "f6cdae84aea9a90cc50face57218b2d1a8639679",
+    "umbre-n2-13-d.mp3": "6ad95acf3c50e71ec6b4285883e16f2c92b95205",
+    "umbre-n2-14-d.mp3": "6d8bac1db33b5ba81c07972c18e80ba3250aaa03",
+    "umbre-n2-15-d.mp3": "7defe5afe4d3ec9e3edacb276d61db7f28729897",
+    "umbre-n3-1-d.mp3": "737cccab8bc9ff07d17369b3aeeb2c8d2d887457",
+    "umbre-n3-2-d.mp3": "6f7ff668667b97bb3c56b0e5fcf2146b5c89a999",
+    "umbre-n3-3-d.mp3": "13cc2c9a385f715277277e00e8e53e6314ff6d90",
+    "umbre-n3-4.mp3": "d3f2704c27e252f5dba656957b22ac4e2f37bce8",
+    "umbre-n3-5.mp3": "fef51d9d7d918cf57609b2e41f4307c473be5cab",
+    "umbre-n3-6.mp3": "1c0fa66a620a4cf39648312398c20c99a127eb7f",
+    "umbre-n3-7-d.mp3": "5f57f67360926f48cefcf472609ee9ef2c3bd477",
+    "umbre-n3-8-d.mp3": "7defe5afe4d3ec9e3edacb276d61db7f28729897",
+    "umbre-n3-9-d.mp3": "375efa50becc64c4307a88652f5ffe6520070d24",
+    "umbre-n3-10.mp3": "c794f114f25031ae68d03514aa6c5cdd6b1142fd",
+    "umbre-n3-11.mp3": "b4630861e28c14da91ca7336ba5ede7d148aafab",
+    "umbre-n3-12.mp3": "2fc413e98f7ac412aaaaa20a9c7b07b5a7b69625",
+    "umbre-n3-13.mp3": "60efccbaed598267ae35cc48583cf9d259fc6cce",
+    "umbre-n3-14.mp3": "050b80b7707e454979f88a3cf7648fc8d82d573e",
+    "umbre-n3-15.mp3": "4fc8b82038cbee5610b44ac3855ae5d1acea1951",
+    "ureche-asculta.mp3": "7ac0ce8baf029ed13c0893fd824c52cb764117b1",
+    "ureche-intoarce.mp3": "b38f28c4cd2b666d65c45f59cf69177001d9e518",
+    "ureche-rima.mp3": "8baeb1611445c9d6bac6e66b5d5f54d46f72c727",
+    "ureche-rima-ascuns.mp3": "b2366cb8d53a4cf78f697c2e47d17fa3d8ba8c37",
+    "ureche-sunet.mp3": "9b55d9685d48a8d1440328f334def87e44b42fbe",
+    "ureche-sunet-ascuns.mp3": "d4d6aa772f4a6e9b8c014f8597339d9430175968",
+    "ureche-floare.mp3": "1140d2f42e61ca8b1e6e4710812036819f33fe7b",
+    "ureche-soare.mp3": "f439c6c645a0c59f1a06332319c9cbd6b82d82a0",
+    "ureche-pisica.mp3": "467488839d352db307f5b364b811dff43111f8bf",
+    "ureche-furnica.mp3": "f2e7bdaf8cb2971efac60f21aada1d512dc6c95f",
+    "ureche-cos.mp3": "2673862fe77028ea99068ba68e03046c6b64728d",
+    "ureche-cocos.mp3": "ddad42364bd64e240654b09c56de2022183fffaa",
+    "ureche-ou.mp3": "ab000f6a5b9e75a85abf73e34eda443134b30df8",
+    "ureche-bou.mp3": "21019d0d4cc42cabf21e8f6faf3462fcf24a303c",
+    "ureche-nor.mp3": "707d0d22c1adbf0e2f2560590c379b05e51ed1f6",
+    "ureche-tractor.mp3": "8399479ae576b87c4d080416ca518ed3e232ce2b",
+    "ureche-leu.mp3": "999064e524f3391cc56fa418718d18a4f343536c",
+    "ureche-curcubeu.mp3": "bd73d96d9c85f6e399a1abb071a6475204021644",
+    "ureche-balon.mp3": "cd48706e7212af452b571744ab88da8ccea01f3c",
+    "ureche-avion.mp3": "d66baacf8ca81cc436a37eb57c5ebce7f169b391",
+    "ureche-castel.mp3": "e35f7e9a24da154d0797cdf63440a7e57c0b94cc",
+    "ureche-catel.mp3": "4ec377de8d586af4a530144a0d54fd5af70cdbbe",
+    "ureche-racheta.mp3": "1a1e9e377a9598a1364c912f838f6c246794449e",
+    "ureche-trompeta.mp3": "77e7c28ba45e3372cb585218f89ad8014e096036",
+    "ureche-albina.mp3": "453edea19f6baea458f4a8ed7a602e277583ba4a",
+    "ureche-masina.mp3": "b95652b973428b19e6b81dd1e670bd76ee385caa",
+    "ureche-zar.mp3": "8a91ed93e3309436f1db36d1267655c8b097cf9f",
+    "ureche-dar.mp3": "df817db153ccd67f9d4a975d801c83ea5933e774",
+    "ureche-paine.mp3": "85d87d18e783e17d9924b3a578867cbe36dd22c9",
+    "ureche-caine.mp3": "00109241eb81ac1ed002da3a2c3c24bce2ed7cf8",
+    "ureche-fetita.mp3": "9a5d39fd1371a8da5727ba7df6026d514731a99f",
+    "ureche-veverita.mp3": "13bb873b1d3602bd94eae33e037a09e1ba3da9a2",
+    "ureche-capsuna.mp3": "9e57b270880e189c33e51017706511a2430593a3",
+    "ureche-luna.mp3": "a560ed4b01a255ba08d23ba08b599747d6629eeb",
+    "ureche-delfin.mp3": "b7821bc460101fc4c77d5da96f9b8d25a4bedb9d",
+    "ureche-rechin.mp3": "b1c552c2bca63390ad33c668a254c9702c34f5d3",
+    "ureche-nas.mp3": "7b5e7d29f0295dd790ef94a16ad65fe696743ec7",
+    "ureche-ceas.mp3": "a7cd04059558702bda6888336bb4ea8afd845fa8",
+    "ureche-cheie.mp3": "e9e76a93cc1ff4ebdb53c6a72a91317cee84d55b",
+    "ureche-femeie.mp3": "49a1e87461ab27919a12c5db89e09bd3e901dff5",
+    "ureche-morcov.mp3": "906c76aca950f19d19a54f940f16a2376e3c1446",
+    "ureche-broasca.mp3": "39b37499d3abb79623d8069e37a2b479550cb623",
+    "ureche-peste.mp3": "3d28221bb0dcd434e199847e08c65704e77f7cea",
+    "ureche-rata.mp3": "043c236c78b9a55da276e0905fb1ba9a5823c661",
+    "ureche-tren.mp3": "89ae68e683b408be32d8ee38b3ffeabe141e2395",
+    "ureche-tort.mp3": "2b97a92330f09f21275367373b146b354dcdc2b5",
+    "ureche-dovleac.mp3": "7381695f908d29715a31ad1955909a9a16494fe1",
+    "ureche-vaca.mp3": "91cba1d395c644fdf92d8cbc1026ffde5a0e7fc4",
+    "ureche-sarpe.mp3": "12bcfc274c379a62a6e9f0abe8a5ac68adf4fad0",
+    "ureche-soarece.mp3": "4ed53535e7353a4c7d4a2209c9ac5d82018fd494",
+    "ureche-urs.mp3": "2b8f7ecc5f745e44621959d35b18db5b0805c676",
+    "ureche-umbrela.mp3": "585dcd920a550a63066f93a83fe3be4f343475df",
+    "ureche-fluture.mp3": "55d9791193040ee340cdce4c5f8f08e3ecd61bdc",
+    "ureche-melc.mp3": "9d3043355827b088fb0300a1e3136c4556067c63",
+    "ureche-zebra.mp3": "6e3f8d79845b33eca149a64255d2395df9f7bfa2",
+    "ureche-lamaie.mp3": "d1ad4c4e4fcbbdac2de937cf5a805204408f5f1f",
+    "ureche-mar.mp3": "007c4c1bc46a015918976c11ca7543e5bec00d0d",
+    "ureche-banana.mp3": "b375664f9691480c6090f217a2260111b1dfdf31",
+    "ureche-steluta.mp3": "f5f61da624b7a1867cbfd98f5881205330557a14",
+    "nume-ureche.mp3": "898f4bab940628d6c443157865b81013a05fec4a",
+    "nume-urme-litere.mp3": "4af6dd63fe7e69104336bc3116e15b7c0db8a60a",
+    "urme-litere-n1-1.mp3": "839b41890cca69b8efaf2d60c5ca08abf29910b4",
+    "urme-litere-n1-2.mp3": "bef7746795915cb96ca4d21587f7f5c896b76778",
+    "urme-litere-n1-3.mp3": "ca60a8b77fb63fd280c34ac8905ca91ed92e50e6",
+    "urme-litere-n1-4.mp3": "185424aa827d59071bb95de3e16a0e282c6699ca",
+    "urme-litere-n1-5.mp3": "04c9e4da4071ee70a5b5c12b2be2cb4ba2b5563e",
+    "urme-litere-n1-6.mp3": "7abff78d38dd7db5e64355f153cd4ccb7e6d8861",
+    "urme-litere-n1-7.mp3": "9dd0845bfa2636f28486b12210f1fcab92f2795a",
+    "urme-litere-n1-8.mp3": "a364756fc574301f79040431a778ebde8933d98e",
+    "urme-litere-n2-1.mp3": "70d9776ce39566c6817acb90a2360b73fb92367a",
+    "urme-litere-n2-2.mp3": "f7e7482b20723fc59e2a64ced07717214695464d",
+    "urme-litere-n2-3.mp3": "1e036717c1df76edc546f887e6463cc7cfc61bf6",
+    "urme-litere-n2-4.mp3": "741d05e9300bb04395e77cdabd903897bd4b98d0",
+    "urme-litere-n2-5.mp3": "c035588ffdaa190cce3be0f7e9d4210c5c9a0b22",
+    "urme-litere-n2-6.mp3": "436b5d5bc0f162a9babc18735d90ae6be86734fa",
+    "urme-litere-n2-7.mp3": "ef8855dbc346d830717ec02799acbdee672a9788",
+    "urme-litere-n2-8.mp3": "45085fcdc4124e4ba0af526d2d248a0bbcd7535a",
+    "urme-litere-n3-1.mp3": "1d6bdc0d325d64d724de06901746b389e4767533",
+    "urme-litere-n3-2.mp3": "224d3921fa40f38e4d1b443caa66245e38207789",
+    "urme-litere-n3-3.mp3": "073995a8c55bae040805df34d507aa48af46f270",
+    "urme-litere-n3-4.mp3": "994ca3280cfdfc611450518d2e1f34ec4d7b863a",
+    "urme-litere-n3-5.mp3": "2f0c10306f5e7062a391d9b1ff059ab7475bb393",
+    "urme-litere-n3-6.mp3": "c22543a207c8aec76b39817865af33a8691112b6",
+    "urme-litere-n3-7.mp3": "21e33f979dce60bd4b1b7b6f445ad5482c678de1",
+    "urme-litere-n3-8.mp3": "383b243beebec30dd85df1cb221b40505a026100",
+    "urmeaza-doua-reguli.mp3": "5564e23f2c6b59fae49a48ad3084afdbf819bc36",
+    "nume-urmeaza.mp3": "89cae84a0f2aca482b09f4a59efbd47740f60974",
+    "nume-zece.mp3": "5e17598028af1d0dfb5f6b20a0f443f9df0242b3",
+    "zece-n1-1.mp3": "b3104d916fa05b6b2c1c68e535c3a8bc4b253819",
+    "zece-n1-1-d.mp3": "81c76c3d6b681a1600123b1f59016a0dcbd2e1e3",
+    "zece-n1-2.mp3": "0b625ca652ceb8dbab50e176f93dd0b523f0e6d7",
+    "zece-n1-2-d.mp3": "9e4e4d1aa736a4c2e696a41ec43ec73ead9641de",
+    "zece-n1-3.mp3": "2c7bf4090d45fc44db277df03d2175d3b9f57f32",
+    "zece-n1-3-d.mp3": "e3ef09c1677833a22b56527c421759e5f7d0cbbe",
+    "zece-n1-4.mp3": "c8852e5468339df12c7535d4dd2d2c9210dcc5cd",
+    "zece-n1-4-d.mp3": "5fbc49bcbec460ecc3967e49d25e86de95a36921",
+    "zece-n1-5.mp3": "92f32b85ea60dd9348fdd04c99da0abf5ec06903",
+    "zece-n1-5-d.mp3": "c911879d8bbac2f7ceffb2e44da50c5e50e947bc",
+    "zece-n1-6.mp3": "33aed5639207f3477d9ea64b17c1ca8d6c79a72c",
+    "zece-n1-6-d.mp3": "77e3aa0970b113d0e0f84131f7ee90dd06b5940f",
+    "zece-n2-1.mp3": "a29a85f86f0cca5b12c85d322baa908e3ad119af",
+    "zece-n2-1-d.mp3": "9e4e4d1aa736a4c2e696a41ec43ec73ead9641de",
+    "zece-n2-2.mp3": "d2c336b27c55b1098dc073e436b6ddd94efd27e2",
+    "zece-n2-2-d.mp3": "c911879d8bbac2f7ceffb2e44da50c5e50e947bc",
+    "zece-n2-3.mp3": "75cd2cd7ec02c81ad6ae99cb9c48b8b5081a2ee2",
+    "zece-n2-3-d.mp3": "5fbc49bcbec460ecc3967e49d25e86de95a36921",
+    "zece-n2-4.mp3": "1bf1c4631da33d40dccfc932c644bb2585a918d8",
+    "zece-n2-4-d.mp3": "c51113495806e0d069a7206c219299a92911d08a",
+    "zece-n2-5.mp3": "f7ac93c41cb3e543ecb85a97e97bc0ee8ca3774d",
+    "zece-n2-5-d.mp3": "08c5ec3148eac236f65f26f928ae47f1b44429b5",
+    "zece-n2-6.mp3": "54a85bc736b2e55c0dedc556454b80479cc202ba",
+    "zece-n2-6-d.mp3": "727d94915243de2ec42854a855dfc062a282dff3",
+    "zece-n3-1.mp3": "34a5bcbd175a7810ff2250439986e55a753fe953",
+    "zece-n3-2.mp3": "10c5fdef17a06f754a29b458334f100e16c7823c",
+    "zece-n3-3.mp3": "152f285d3d8dbf8264f9134dd32b48a4929c3076",
+    "zece-n3-3-d.mp3": "40cc1682b8708c2b62bdf451b506c67c1b813661",
+    "zece-n3-4.mp3": "72fbdea629a63f15eeaba0d5fd37cafbb48cd625",
+    "zece-n3-4-d.mp3": "a4bb4cf1d9167d362d62eca746e39e576025ef47",
+    "zece-n3-5.mp3": "72c2a5e3501e0d93b54cb9a6952923727fe62568"
   },
   "timing": {
     "feminin": {
@@ -33169,6 +33757,3534 @@
           0.6,
           1.33
         ]
+      ],
+      "nume-animale.mp3": [
+        [
+          0.6,
+          1.85
+        ]
+      ],
+      "animale-n2-1.mp3": [
+        [
+          0.6,
+          1.96
+        ]
+      ],
+      "animale-n2-1-d.mp3": [
+        [
+          0.6,
+          2.99
+        ]
+      ],
+      "animale-n2-2.mp3": [
+        [
+          0.6,
+          2.13
+        ]
+      ],
+      "animale-n2-2-d.mp3": [
+        [
+          0.6,
+          4.11
+        ]
+      ],
+      "animale-n2-3.mp3": [
+        [
+          0.6,
+          2.02
+        ]
+      ],
+      "animale-n2-3-d.mp3": [
+        [
+          0.6,
+          3.38
+        ]
+      ],
+      "animale-n2-4.mp3": [
+        [
+          0.6,
+          2.25
+        ]
+      ],
+      "animale-n2-4-d.mp3": [
+        [
+          0.6,
+          2.56
+        ]
+      ],
+      "animale-n2-5.mp3": [
+        [
+          0.6,
+          2.17
+        ]
+      ],
+      "animale-n2-5-d.mp3": [
+        [
+          0.6,
+          4.07
+        ]
+      ],
+      "animale-n2-6.mp3": [
+        [
+          0.6,
+          2.68
+        ]
+      ],
+      "animale-n2-6-d.mp3": [
+        [
+          0.6,
+          4.07
+        ]
+      ],
+      "animale-n2-7.mp3": [
+        [
+          0.6,
+          2.11
+        ]
+      ],
+      "animale-n2-7-d.mp3": [
+        [
+          0.6,
+          4.23
+        ]
+      ],
+      "animale-n2-8.mp3": [
+        [
+          0.6,
+          2.13
+        ]
+      ],
+      "animale-n2-8-d.mp3": [
+        [
+          0.6,
+          4.05
+        ]
+      ],
+      "animale-n3-1.mp3": [
+        [
+          0.6,
+          5.1
+        ]
+      ],
+      "animale-n3-1-d.mp3": [
+        [
+          0.6,
+          3.07
+        ]
+      ],
+      "animale-n3-2.mp3": [
+        [
+          0.6,
+          5.08
+        ]
+      ],
+      "animale-n3-2-d.mp3": [
+        [
+          0.6,
+          3.15
+        ]
+      ],
+      "animale-n3-3.mp3": [
+        [
+          0.6,
+          4.72
+        ]
+      ],
+      "animale-n3-3-d.mp3": [
+        [
+          0.6,
+          2.53
+        ]
+      ],
+      "animale-n3-4.mp3": [
+        [
+          0.6,
+          3.82
+        ]
+      ],
+      "animale-n3-4-d.mp3": [
+        [
+          0.6,
+          3.71
+        ]
+      ],
+      "animale-n3-5.mp3": [
+        [
+          0.6,
+          4.66
+        ]
+      ],
+      "animale-n3-5-d.mp3": [
+        [
+          0.6,
+          2.61
+        ]
+      ],
+      "animale-n3-6.mp3": [
+        [
+          0.6,
+          3.17
+        ]
+      ],
+      "animale-n3-6-d.mp3": [
+        [
+          0.6,
+          3.6
+        ]
+      ],
+      "animale-n3-7.mp3": [
+        [
+          0.6,
+          5.18
+        ]
+      ],
+      "animale-n3-7-d.mp3": [
+        [
+          0.6,
+          2.7
+        ]
+      ],
+      "animale-n3-8.mp3": [
+        [
+          0.6,
+          4.15
+        ]
+      ],
+      "animale-n3-8-d.mp3": [
+        [
+          0.6,
+          3.22
+        ]
+      ],
+      "animale-n3-9.mp3": [
+        [
+          0.6,
+          5.49
+        ]
+      ],
+      "animale-n3-9-d.mp3": [
+        [
+          0.6,
+          2.67
+        ]
+      ],
+      "animale-n3-10.mp3": [
+        [
+          0.6,
+          6.03
+        ]
+      ],
+      "animale-n3-10-d.mp3": [
+        [
+          0.6,
+          2.59
+        ]
+      ],
+      "nume-ascunselea.mp3": [
+        [
+          0.6,
+          2.23
+        ]
+      ],
+      "ascunselea-n1-1.mp3": [
+        [
+          0.6,
+          3.82
+        ]
+      ],
+      "ascunselea-n1-2.mp3": [
+        [
+          0.6,
+          6.21
+        ]
+      ],
+      "ascunselea-n1-3.mp3": [
+        [
+          0.6,
+          5.19
+        ]
+      ],
+      "ascunselea-n1-4.mp3": [
+        [
+          0.6,
+          3.93
+        ]
+      ],
+      "ascunselea-n1-5.mp3": [
+        [
+          0.6,
+          3.76
+        ]
+      ],
+      "ascunselea-n1-6.mp3": [
+        [
+          0.6,
+          6.31
+        ]
+      ],
+      "ascunselea-n1-7.mp3": [
+        [
+          0.6,
+          5.61
+        ]
+      ],
+      "ascunselea-n2-1.mp3": [
+        [
+          0.6,
+          4.24
+        ]
+      ],
+      "ascunselea-n2-2.mp3": [
+        [
+          0.6,
+          3.42
+        ]
+      ],
+      "ascunselea-n2-3.mp3": [
+        [
+          0.6,
+          4.74
+        ]
+      ],
+      "ascunselea-n2-4.mp3": [
+        [
+          0.6,
+          5.51
+        ]
+      ],
+      "ascunselea-n2-5.mp3": [
+        [
+          0.6,
+          3.37
+        ]
+      ],
+      "ascunselea-n2-6.mp3": [
+        [
+          0.6,
+          6.54
+        ]
+      ],
+      "ascunselea-n2-7.mp3": [
+        [
+          0.6,
+          4.99
+        ]
+      ],
+      "ascunselea-n2-8.mp3": [
+        [
+          0.6,
+          5.26
+        ]
+      ],
+      "ascunselea-n3-1.mp3": [
+        [
+          0.6,
+          6.0
+        ]
+      ],
+      "ascunselea-n3-2.mp3": [
+        [
+          0.6,
+          3.71
+        ]
+      ],
+      "ascunselea-n3-3.mp3": [
+        [
+          0.6,
+          4.9
+        ]
+      ],
+      "ascunselea-n3-4.mp3": [
+        [
+          0.6,
+          5.77
+        ]
+      ],
+      "ascunselea-n3-5.mp3": [
+        [
+          0.6,
+          4.22
+        ]
+      ],
+      "ascunselea-n3-6.mp3": [
+        [
+          0.6,
+          6.07
+        ]
+      ],
+      "ascunselea-n3-7.mp3": [
+        [
+          0.6,
+          4.12
+        ]
+      ],
+      "ascunselea-n3-8.mp3": [
+        [
+          0.6,
+          5.15
+        ]
+      ],
+      "fraza.mp3": [
+        [
+          0.6,
+          4.96
+        ]
+      ],
+      "nume-burta-turta.mp3": [
+        [
+          0.6,
+          1.96
+        ]
+      ],
+      "burta-turta-n1-1.mp3": [
+        [
+          0.6,
+          5.75
+        ]
+      ],
+      "burta-turta-n1-2.mp3": [
+        [
+          0.6,
+          4.63
+        ]
+      ],
+      "burta-turta-n1-3.mp3": [
+        [
+          0.6,
+          4.65
+        ]
+      ],
+      "burta-turta-n1-4.mp3": [
+        [
+          0.6,
+          4.23
+        ]
+      ],
+      "burta-turta-n1-5.mp3": [
+        [
+          0.6,
+          7.72
+        ]
+      ],
+      "burta-turta-n2-1.mp3": [
+        [
+          0.6,
+          3.61
+        ]
+      ],
+      "burta-turta-n2-1-d.mp3": [
+        [
+          0.6,
+          1.93
+        ]
+      ],
+      "burta-turta-n2-2.mp3": [
+        [
+          0.6,
+          5.58
+        ]
+      ],
+      "burta-turta-n2-2-d.mp3": [
+        [
+          0.6,
+          1.75
+        ]
+      ],
+      "burta-turta-n2-3.mp3": [
+        [
+          0.6,
+          4.69
+        ]
+      ],
+      "burta-turta-n2-4.mp3": [
+        [
+          0.6,
+          4.97
+        ]
+      ],
+      "burta-turta-n2-4-d.mp3": [
+        [
+          0.6,
+          1.83
+        ]
+      ],
+      "burta-turta-n2-5.mp3": [
+        [
+          0.6,
+          5.61
+        ]
+      ],
+      "burta-turta-n2-5-d.mp3": [
+        [
+          0.6,
+          2.3
+        ]
+      ],
+      "nume-capitan.mp3": [
+        [
+          0.6,
+          1.91
+        ]
+      ],
+      "capitan-n1-1.mp3": [
+        [
+          0.6,
+          5.93
+        ]
+      ],
+      "capitan-n1-2.mp3": [
+        [
+          0.6,
+          6.75
+        ]
+      ],
+      "capitan-n1-3.mp3": [
+        [
+          0.6,
+          6.06
+        ]
+      ],
+      "capitan-n1-4.mp3": [
+        [
+          0.6,
+          5.84
+        ]
+      ],
+      "capitan-n1-5.mp3": [
+        [
+          0.6,
+          6.86
+        ]
+      ],
+      "capitan-n2-1.mp3": [
+        [
+          0.6,
+          5.96
+        ]
+      ],
+      "capitan-n2-2.mp3": [
+        [
+          0.6,
+          4.8
+        ]
+      ],
+      "capitan-n2-3.mp3": [
+        [
+          0.6,
+          5.56
+        ]
+      ],
+      "capitan-n2-4.mp3": [
+        [
+          0.6,
+          5.18
+        ]
+      ],
+      "capitan-n2-5.mp3": [
+        [
+          0.6,
+          5.43
+        ]
+      ],
+      "capitan-n2-6.mp3": [
+        [
+          0.6,
+          5.64
+        ]
+      ],
+      "capitan-n3-1.mp3": [
+        [
+          0.6,
+          7.26
+        ]
+      ],
+      "capitan-n3-2.mp3": [
+        [
+          0.6,
+          5.95
+        ]
+      ],
+      "capitan-n3-3.mp3": [
+        [
+          0.6,
+          5.92
+        ]
+      ],
+      "capitan-n3-4.mp3": [
+        [
+          0.6,
+          5.67
+        ]
+      ],
+      "capitan-n3-5.mp3": [
+        [
+          0.6,
+          5.72
+        ]
+      ],
+      "capitan-n3-6.mp3": [
+        [
+          0.6,
+          5.94
+        ]
+      ],
+      "nume-ceasornicar.mp3": [
+        [
+          0.6,
+          1.93
+        ]
+      ],
+      "ceasornicar-n1-1.mp3": [
+        [
+          0.6,
+          4.09
+        ]
+      ],
+      "ceasornicar-n1-2.mp3": [
+        [
+          0.6,
+          4.65
+        ]
+      ],
+      "ceasornicar-n1-3.mp3": [
+        [
+          0.6,
+          5.78
+        ]
+      ],
+      "ceasornicar-n1-4.mp3": [
+        [
+          0.6,
+          5.34
+        ]
+      ],
+      "ceasornicar-n1-5.mp3": [
+        [
+          0.6,
+          4.24
+        ]
+      ],
+      "ceasornicar-n1-6.mp3": [
+        [
+          0.6,
+          4.83
+        ]
+      ],
+      "ceasornicar-n2-1.mp3": [
+        [
+          0.6,
+          4.36
+        ]
+      ],
+      "ceasornicar-n2-2.mp3": [
+        [
+          0.6,
+          3.09
+        ]
+      ],
+      "ceasornicar-n2-3.mp3": [
+        [
+          0.6,
+          6.92
+        ]
+      ],
+      "ceasornicar-n2-4.mp3": [
+        [
+          0.6,
+          4.87
+        ]
+      ],
+      "ceasornicar-n2-5.mp3": [
+        [
+          0.6,
+          5.92
+        ]
+      ],
+      "ceasornicar-n2-6.mp3": [
+        [
+          0.6,
+          3.03
+        ]
+      ],
+      "ceasornicar-n3-1.mp3": [
+        [
+          0.6,
+          7.59
+        ]
+      ],
+      "ceasornicar-n3-1-d.mp3": [
+        [
+          0.6,
+          3.55
+        ]
+      ],
+      "ceasornicar-n3-2.mp3": [
+        [
+          0.6,
+          5.3
+        ]
+      ],
+      "ceasornicar-n3-3.mp3": [
+        [
+          0.6,
+          6.41
+        ]
+      ],
+      "ceasornicar-n3-3-d.mp3": [
+        [
+          0.6,
+          2.7
+        ]
+      ],
+      "ceasornicar-n3-4.mp3": [
+        [
+          0.6,
+          9.31
+        ]
+      ],
+      "ceasornicar-n3-5.mp3": [
+        [
+          0.6,
+          5.55
+        ]
+      ],
+      "ceasornicar-n3-5-d.mp3": [
+        [
+          0.6,
+          3.31
+        ]
+      ],
+      "ceasornicar-n3-6.mp3": [
+        [
+          0.6,
+          4.67
+        ]
+      ],
+      "ceasornicar-n3-6-d.mp3": [
+        [
+          0.6,
+          4.18
+        ]
+      ],
+      "nume-curatenie.mp3": [
+        [
+          0.6,
+          2.16
+        ]
+      ],
+      "curatenie-n1-1.mp3": [
+        [
+          0.6,
+          5.45
+        ]
+      ],
+      "curatenie-n1-2.mp3": [
+        [
+          0.6,
+          4.49
+        ]
+      ],
+      "curatenie-n1-3.mp3": [
+        [
+          0.6,
+          4.38
+        ]
+      ],
+      "curatenie-n1-4.mp3": [
+        [
+          0.6,
+          4.06
+        ]
+      ],
+      "curatenie-n1-5.mp3": [
+        [
+          0.6,
+          5.2
+        ]
+      ],
+      "curatenie-n1-6.mp3": [
+        [
+          0.6,
+          5.2
+        ]
+      ],
+      "curatenie-n1-7.mp3": [
+        [
+          0.6,
+          4.22
+        ]
+      ],
+      "curatenie-n1-8.mp3": [
+        [
+          0.6,
+          3.89
+        ]
+      ],
+      "curatenie-n1-9.mp3": [
+        [
+          0.6,
+          6.07
+        ]
+      ],
+      "curatenie-n1-10.mp3": [
+        [
+          0.6,
+          5.72
+        ]
+      ],
+      "curatenie-n2-1.mp3": [
+        [
+          0.6,
+          5.37
+        ]
+      ],
+      "curatenie-n2-2.mp3": [
+        [
+          0.6,
+          5.84
+        ]
+      ],
+      "curatenie-n2-3.mp3": [
+        [
+          0.6,
+          3.95
+        ]
+      ],
+      "curatenie-n2-4.mp3": [
+        [
+          0.6,
+          4.32
+        ]
+      ],
+      "curatenie-n2-5.mp3": [
+        [
+          0.6,
+          4.87
+        ]
+      ],
+      "curatenie-n2-6.mp3": [
+        [
+          0.6,
+          5.61
+        ]
+      ],
+      "curatenie-n2-7.mp3": [
+        [
+          0.6,
+          5.19
+        ]
+      ],
+      "curatenie-n2-8.mp3": [
+        [
+          0.6,
+          5.16
+        ]
+      ],
+      "curatenie-n2-9.mp3": [
+        [
+          0.6,
+          5.48
+        ]
+      ],
+      "curatenie-n2-10.mp3": [
+        [
+          0.6,
+          7.02
+        ]
+      ],
+      "curatenie-n3-1.mp3": [
+        [
+          0.6,
+          5.95
+        ]
+      ],
+      "curatenie-n3-1-a.mp3": [
+        [
+          0.6,
+          5.31
+        ]
+      ],
+      "curatenie-n3-2.mp3": [
+        [
+          0.6,
+          4.96
+        ]
+      ],
+      "curatenie-n3-2-a.mp3": [
+        [
+          0.6,
+          4.02
+        ]
+      ],
+      "curatenie-n3-3.mp3": [
+        [
+          0.6,
+          5.61
+        ]
+      ],
+      "curatenie-n3-3-a.mp3": [
+        [
+          0.6,
+          5.62
+        ]
+      ],
+      "curatenie-n3-4.mp3": [
+        [
+          0.6,
+          5.55
+        ]
+      ],
+      "curatenie-n3-4-a.mp3": [
+        [
+          0.6,
+          4.49
+        ]
+      ],
+      "curatenie-n3-5.mp3": [
+        [
+          0.6,
+          3.46
+        ]
+      ],
+      "curatenie-n3-5-a.mp3": [
+        [
+          0.6,
+          5.31
+        ]
+      ],
+      "curatenie-n3-6.mp3": [
+        [
+          0.6,
+          4.54
+        ]
+      ],
+      "curatenie-n3-6-a.mp3": [
+        [
+          0.6,
+          5.1
+        ]
+      ],
+      "curatenie-n3-7.mp3": [
+        [
+          0.6,
+          4.78
+        ]
+      ],
+      "curatenie-n3-7-a.mp3": [
+        [
+          0.6,
+          5.0
+        ]
+      ],
+      "curatenie-n3-8.mp3": [
+        [
+          0.6,
+          4.4
+        ]
+      ],
+      "curatenie-n3-8-a.mp3": [
+        [
+          0.6,
+          4.02
+        ]
+      ],
+      "curatenie-n3-9.mp3": [
+        [
+          0.6,
+          5.26
+        ]
+      ],
+      "curatenie-n3-9-a.mp3": [
+        [
+          0.6,
+          5.72
+        ]
+      ],
+      "curatenie-n3-10.mp3": [
+        [
+          0.6,
+          5.05
+        ]
+      ],
+      "curatenie-n3-10-a.mp3": [
+        [
+          0.6,
+          5.7
+        ]
+      ],
+      "nume-cuvinte.mp3": [
+        [
+          0.6,
+          1.88
+        ]
+      ],
+      "cuvinte-n1-3.mp3": [
+        [
+          0.6,
+          2.36
+        ]
+      ],
+      "cuvinte-n1-4.mp3": [
+        [
+          0.6,
+          2.28
+        ]
+      ],
+      "cuvinte-n1-5.mp3": [
+        [
+          0.6,
+          2.75
+        ]
+      ],
+      "cuvinte-n1-9.mp3": [
+        [
+          0.6,
+          2.74
+        ]
+      ],
+      "cuvinte-n1-10.mp3": [
+        [
+          0.6,
+          2.63
+        ]
+      ],
+      "cuvinte-n2-4.mp3": [
+        [
+          0.6,
+          2.65
+        ]
+      ],
+      "cuvinte-n2-8.mp3": [
+        [
+          0.6,
+          2.74
+        ]
+      ],
+      "cuvinte-n2-10.mp3": [
+        [
+          0.6,
+          2.63
+        ]
+      ],
+      "cuvinte-n2-11.mp3": [
+        [
+          0.6,
+          2.93
+        ]
+      ],
+      "cuvinte-n3-1.mp3": [
+        [
+          0.6,
+          5.01
+        ]
+      ],
+      "cuvinte-n3-2.mp3": [
+        [
+          0.6,
+          5.43
+        ]
+      ],
+      "cuvinte-n3-3.mp3": [
+        [
+          0.6,
+          4.63
+        ]
+      ],
+      "cuvinte-n3-4.mp3": [
+        [
+          0.6,
+          4.79
+        ]
+      ],
+      "cuvinte-n3-5.mp3": [
+        [
+          0.6,
+          4.34
+        ]
+      ],
+      "cuvinte-n3-6.mp3": [
+        [
+          0.6,
+          5.99
+        ]
+      ],
+      "cuvinte-n3-7.mp3": [
+        [
+          0.6,
+          4.9
+        ]
+      ],
+      "cuvinte-n3-8.mp3": [
+        [
+          0.6,
+          5.51
+        ]
+      ],
+      "cuvinte-n3-9.mp3": [
+        [
+          0.6,
+          5.0
+        ]
+      ],
+      "cuvinte-n3-10.mp3": [
+        [
+          0.6,
+          6.12
+        ]
+      ],
+      "cuvinte-n3-11.mp3": [
+        [
+          0.6,
+          4.9
+        ]
+      ],
+      "cuvinte-n3-12.mp3": [
+        [
+          0.6,
+          5.22
+        ]
+      ],
+      "nume-drumulet.mp3": [
+        [
+          0.6,
+          2.0
+        ]
+      ],
+      "drumulet-n1-1.mp3": [
+        [
+          0.6,
+          3.96
+        ]
+      ],
+      "drumulet-n1-2.mp3": [
+        [
+          0.6,
+          5.73
+        ]
+      ],
+      "drumulet-n1-3.mp3": [
+        [
+          0.6,
+          3.95
+        ]
+      ],
+      "drumulet-n1-4.mp3": [
+        [
+          0.6,
+          4.6
+        ]
+      ],
+      "drumulet-n1-5.mp3": [
+        [
+          0.6,
+          5.15
+        ]
+      ],
+      "drumulet-n1-6.mp3": [
+        [
+          0.6,
+          4.85
+        ]
+      ],
+      "drumulet-n2-1.mp3": [
+        [
+          0.6,
+          4.81
+        ]
+      ],
+      "drumulet-n2-2.mp3": [
+        [
+          0.6,
+          4.47
+        ]
+      ],
+      "drumulet-n2-3.mp3": [
+        [
+          0.6,
+          4.07
+        ]
+      ],
+      "drumulet-n2-4.mp3": [
+        [
+          0.6,
+          4.87
+        ]
+      ],
+      "drumulet-n2-5.mp3": [
+        [
+          0.6,
+          6.75
+        ]
+      ],
+      "drumulet-n2-6.mp3": [
+        [
+          0.6,
+          4.63
+        ]
+      ],
+      "drumulet-n3-1.mp3": [
+        [
+          0.6,
+          4.54
+        ]
+      ],
+      "drumulet-n3-2.mp3": [
+        [
+          0.6,
+          5.78
+        ]
+      ],
+      "drumulet-n3-3.mp3": [
+        [
+          0.6,
+          5.78
+        ]
+      ],
+      "drumulet-n3-4.mp3": [
+        [
+          0.6,
+          5.14
+        ]
+      ],
+      "drumulet-n3-5.mp3": [
+        [
+          0.6,
+          5.57
+        ]
+      ],
+      "forme-marimi.mp3": [
+        [
+          0.6,
+          6.18
+        ]
+      ],
+      "forme-trei-marimi.mp3": [
+        [
+          0.6,
+          6.81
+        ]
+      ],
+      "forme-cerc-mare.mp3": [
+        [
+          0.6,
+          1.73
+        ]
+      ],
+      "forme-cerc-mic.mp3": [
+        [
+          0.6,
+          1.36
+        ]
+      ],
+      "forme-stea-mare.mp3": [
+        [
+          0.6,
+          1.66
+        ]
+      ],
+      "forme-stea-mic.mp3": [
+        [
+          0.6,
+          1.62
+        ]
+      ],
+      "forme-patrat-mare.mp3": [
+        [
+          0.6,
+          1.6
+        ]
+      ],
+      "forme-patrat-mic.mp3": [
+        [
+          0.6,
+          1.56
+        ]
+      ],
+      "forme-inima-mare.mp3": [
+        [
+          0.6,
+          1.76
+        ]
+      ],
+      "forme-inima-mic.mp3": [
+        [
+          0.6,
+          1.71
+        ]
+      ],
+      "forme-triunghi-mare.mp3": [
+        [
+          0.6,
+          1.75
+        ]
+      ],
+      "forme-triunghi-mijlociu.mp3": [
+        [
+          0.6,
+          2.02
+        ]
+      ],
+      "forme-triunghi-mic.mp3": [
+        [
+          0.6,
+          1.69
+        ]
+      ],
+      "forme-stea-mijlociu.mp3": [
+        [
+          0.6,
+          1.85
+        ]
+      ],
+      "nume-forme.mp3": [
+        [
+          0.6,
+          1.78
+        ]
+      ],
+      "forme-n3-1.mp3": [
+        [
+          0.6,
+          2.22
+        ]
+      ],
+      "forme-n3-2.mp3": [
+        [
+          0.6,
+          2.34
+        ]
+      ],
+      "forme-n3-3.mp3": [
+        [
+          0.6,
+          2.85
+        ]
+      ],
+      "forme-n3-4.mp3": [
+        [
+          0.6,
+          2.34
+        ]
+      ],
+      "forme-n3-5.mp3": [
+        [
+          0.6,
+          2.45
+        ]
+      ],
+      "forme-n3-6.mp3": [
+        [
+          0.6,
+          2.56
+        ]
+      ],
+      "forme-n3-7.mp3": [
+        [
+          0.6,
+          2.22
+        ]
+      ],
+      "forme-n3-8.mp3": [
+        [
+          0.6,
+          2.37
+        ]
+      ],
+      "forme-n3-9.mp3": [
+        [
+          0.6,
+          2.13
+        ]
+      ],
+      "forme-n3-10.mp3": [
+        [
+          0.6,
+          2.28
+        ]
+      ],
+      "hraneste-apoi.mp3": [
+        [
+          0.6,
+          6.74
+        ]
+      ],
+      "nume-hraneste.mp3": [
+        [
+          0.6,
+          2.11
+        ]
+      ],
+      "hraneste-n3-1.mp3": [
+        [
+          0.6,
+          5.24
+        ]
+      ],
+      "hraneste-n3-2.mp3": [
+        [
+          0.6,
+          5.95
+        ]
+      ],
+      "hraneste-n3-3.mp3": [
+        [
+          0.6,
+          4.95
+        ]
+      ],
+      "hraneste-n3-4.mp3": [
+        [
+          0.6,
+          4.68
+        ]
+      ],
+      "hraneste-n3-5.mp3": [
+        [
+          0.6,
+          5.85
+        ]
+      ],
+      "hraneste-n3-6.mp3": [
+        [
+          0.6,
+          4.67
+        ]
+      ],
+      "hraneste-n3-7.mp3": [
+        [
+          0.6,
+          4.14
+        ]
+      ],
+      "hraneste-n3-8.mp3": [
+        [
+          0.6,
+          4.15
+        ]
+      ],
+      "hraneste-n3-9.mp3": [
+        [
+          0.6,
+          5.62
+        ]
+      ],
+      "hraneste-n3-10.mp3": [
+        [
+          0.6,
+          4.23
+        ]
+      ],
+      "nume-labirint.mp3": [
+        [
+          0.6,
+          2.25
+        ]
+      ],
+      "labirint-n1-1.mp3": [
+        [
+          0.6,
+          5.21
+        ]
+      ],
+      "labirint-n1-2.mp3": [
+        [
+          0.6,
+          4.45
+        ]
+      ],
+      "labirint-n1-3.mp3": [
+        [
+          0.6,
+          4.74
+        ]
+      ],
+      "labirint-n1-4.mp3": [
+        [
+          0.6,
+          5.94
+        ]
+      ],
+      "labirint-n1-5.mp3": [
+        [
+          0.6,
+          4.49
+        ]
+      ],
+      "labirint-n1-6.mp3": [
+        [
+          0.6,
+          3.84
+        ]
+      ],
+      "labirint-n2-1.mp3": [
+        [
+          0.6,
+          5.61
+        ]
+      ],
+      "labirint-n2-2.mp3": [
+        [
+          0.6,
+          5.75
+        ]
+      ],
+      "labirint-n2-3.mp3": [
+        [
+          0.6,
+          4.8
+        ]
+      ],
+      "labirint-n2-4.mp3": [
+        [
+          0.6,
+          5.67
+        ]
+      ],
+      "labirint-n2-5.mp3": [
+        [
+          0.6,
+          4.75
+        ]
+      ],
+      "labirint-n2-6.mp3": [
+        [
+          0.6,
+          4.47
+        ]
+      ],
+      "labirint-n3-1.mp3": [
+        [
+          0.6,
+          5.35
+        ]
+      ],
+      "labirint-n3-2.mp3": [
+        [
+          0.6,
+          5.66
+        ]
+      ],
+      "labirint-n3-3.mp3": [
+        [
+          0.6,
+          5.59
+        ]
+      ],
+      "labirint-n3-4.mp3": [
+        [
+          0.6,
+          5.89
+        ]
+      ],
+      "labirint-n3-5.mp3": [
+        [
+          0.6,
+          5.72
+        ]
+      ],
+      "labirint-n3-6.mp3": [
+        [
+          0.6,
+          5.72
+        ]
+      ],
+      "nume-litere.mp3": [
+        [
+          0.6,
+          2.12
+        ]
+      ],
+      "litere-n2-1.mp3": [
+        [
+          0.6,
+          3.02
+        ]
+      ],
+      "litere-n2-1-d.mp3": [
+        [
+          0.6,
+          3.53
+        ]
+      ],
+      "litere-n2-2.mp3": [
+        [
+          0.6,
+          3.44
+        ]
+      ],
+      "litere-n2-2-d.mp3": [
+        [
+          0.6,
+          3.16
+        ]
+      ],
+      "litere-n2-3.mp3": [
+        [
+          0.6,
+          2.86
+        ]
+      ],
+      "litere-n2-3-d.mp3": [
+        [
+          0.6,
+          2.59
+        ]
+      ],
+      "litere-n2-4.mp3": [
+        [
+          0.6,
+          2.86
+        ]
+      ],
+      "litere-n2-4-d.mp3": [
+        [
+          0.6,
+          4.01
+        ]
+      ],
+      "litere-n2-5.mp3": [
+        [
+          0.6,
+          3.18
+        ]
+      ],
+      "litere-n2-5-d.mp3": [
+        [
+          0.6,
+          2.83
+        ]
+      ],
+      "litere-n2-6.mp3": [
+        [
+          0.6,
+          3.18
+        ]
+      ],
+      "litere-n2-6-d.mp3": [
+        [
+          0.6,
+          3.43
+        ]
+      ],
+      "litere-n2-7.mp3": [
+        [
+          0.6,
+          3.03
+        ]
+      ],
+      "litere-n2-7-d.mp3": [
+        [
+          0.6,
+          3.6
+        ]
+      ],
+      "litere-n2-8.mp3": [
+        [
+          0.6,
+          3.12
+        ]
+      ],
+      "litere-n2-8-d.mp3": [
+        [
+          0.6,
+          3.21
+        ]
+      ],
+      "litere-n2-9.mp3": [
+        [
+          0.6,
+          3.16
+        ]
+      ],
+      "litere-n2-9-d.mp3": [
+        [
+          0.6,
+          3.66
+        ]
+      ],
+      "litere-n2-10.mp3": [
+        [
+          0.6,
+          3.18
+        ]
+      ],
+      "litere-n2-10-d.mp3": [
+        [
+          0.6,
+          4.23
+        ]
+      ],
+      "litere-n2-11.mp3": [
+        [
+          0.6,
+          3.25
+        ]
+      ],
+      "litere-n2-11-d.mp3": [
+        [
+          0.6,
+          3.67
+        ]
+      ],
+      "litere-n2-12.mp3": [
+        [
+          0.6,
+          3.12
+        ]
+      ],
+      "litere-n2-12-d.mp3": [
+        [
+          0.6,
+          4.1
+        ]
+      ],
+      "litere-n3-1.mp3": [
+        [
+          0.6,
+          3.31
+        ]
+      ],
+      "litere-n3-1-d.mp3": [
+        [
+          0.6,
+          3.93
+        ]
+      ],
+      "litere-n3-2.mp3": [
+        [
+          0.6,
+          3.2
+        ]
+      ],
+      "litere-n3-2-d.mp3": [
+        [
+          0.6,
+          3.21
+        ]
+      ],
+      "litere-n3-3.mp3": [
+        [
+          0.6,
+          3.16
+        ]
+      ],
+      "litere-n3-3-d.mp3": [
+        [
+          0.6,
+          3.16
+        ]
+      ],
+      "litere-n3-4.mp3": [
+        [
+          0.6,
+          3.15
+        ]
+      ],
+      "litere-n3-4-d.mp3": [
+        [
+          0.6,
+          2.56
+        ]
+      ],
+      "litere-n3-5.mp3": [
+        [
+          0.6,
+          3.6
+        ]
+      ],
+      "litere-n3-5-d.mp3": [
+        [
+          0.6,
+          3.39
+        ]
+      ],
+      "litere-n3-6.mp3": [
+        [
+          0.6,
+          3.08
+        ]
+      ],
+      "litere-n3-6-d.mp3": [
+        [
+          0.6,
+          4.23
+        ]
+      ],
+      "litere-n3-7.mp3": [
+        [
+          0.6,
+          3.47
+        ]
+      ],
+      "litere-n3-7-d.mp3": [
+        [
+          0.6,
+          3.22
+        ]
+      ],
+      "litere-n3-8.mp3": [
+        [
+          0.6,
+          3.37
+        ]
+      ],
+      "litere-n3-8-d.mp3": [
+        [
+          0.6,
+          4.06
+        ]
+      ],
+      "litere-n3-9.mp3": [
+        [
+          0.6,
+          3.2
+        ]
+      ],
+      "litere-n3-9-d.mp3": [
+        [
+          0.6,
+          4.11
+        ]
+      ],
+      "litere-n3-10.mp3": [
+        [
+          0.6,
+          2.86
+        ]
+      ],
+      "litere-n3-10-d.mp3": [
+        [
+          0.6,
+          3.87
+        ]
+      ],
+      "litere-n3-11.mp3": [
+        [
+          0.6,
+          3.37
+        ]
+      ],
+      "litere-n3-11-d.mp3": [
+        [
+          0.6,
+          3.52
+        ]
+      ],
+      "litere-n3-12.mp3": [
+        [
+          0.6,
+          3.25
+        ]
+      ],
+      "litere-n3-12-d.mp3": [
+        [
+          0.6,
+          3.78
+        ]
+      ],
+      "numara-i.mp3": [
+        [
+          0.6,
+          5.25
+        ]
+      ],
+      "numai-buburuza.mp3": [
+        [
+          0.6,
+          4.02
+        ]
+      ],
+      "numai-peste.mp3": [
+        [
+          0.6,
+          3.27
+        ]
+      ],
+      "numai-stea.mp3": [
+        [
+          0.6,
+          3.96
+        ]
+      ],
+      "numai-floare.mp3": [
+        [
+          0.6,
+          3.6
+        ]
+      ],
+      "numai-fluture.mp3": [
+        [
+          0.6,
+          3.22
+        ]
+      ],
+      "numai-pui.mp3": [
+        [
+          0.6,
+          3.56
+        ]
+      ],
+      "numai-capsuna.mp3": [
+        [
+          0.6,
+          3.31
+        ]
+      ],
+      "numara-zeci.mp3": [
+        [
+          0.6,
+          5.79
+        ]
+      ],
+      "numara-doua-cutii.mp3": [
+        [
+          0.6,
+          5.48
+        ]
+      ],
+      "nume-numara.mp3": [
+        [
+          0.6,
+          1.87
+        ]
+      ],
+      "perechi-litere.mp3": [
+        [
+          0.6,
+          3.61
+        ]
+      ],
+      "perechi-leu.mp3": [
+        [
+          0.6,
+          1.25
+        ]
+      ],
+      "perechi-elefant.mp3": [
+        [
+          0.6,
+          1.54
+        ]
+      ],
+      "perechi-vulpe.mp3": [
+        [
+          0.6,
+          1.5
+        ]
+      ],
+      "perechi-soare.mp3": [
+        [
+          0.6,
+          1.36
+        ]
+      ],
+      "perechi-avion.mp3": [
+        [
+          0.6,
+          1.4
+        ]
+      ],
+      "perechi-mar.mp3": [
+        [
+          0.6,
+          1.1
+        ]
+      ],
+      "perechi-tren.mp3": [
+        [
+          0.6,
+          1.13
+        ]
+      ],
+      "perechi-casa.mp3": [
+        [
+          0.6,
+          1.27
+        ]
+      ],
+      "perechi-rata.mp3": [
+        [
+          0.6,
+          1.39
+        ]
+      ],
+      "perechi-zebra.mp3": [
+        [
+          0.6,
+          1.33
+        ]
+      ],
+      "perechi-oaie.mp3": [
+        [
+          0.6,
+          1.34
+        ]
+      ],
+      "nume-perechi.mp3": [
+        [
+          0.6,
+          2.17
+        ]
+      ],
+      "nume-piata.mp3": [
+        [
+          0.6,
+          2.06
+        ]
+      ],
+      "piata-n1-1.mp3": [
+        [
+          0.6,
+          5.27
+        ]
+      ],
+      "piata-n1-2.mp3": [
+        [
+          0.6,
+          6.5
+        ]
+      ],
+      "piata-n1-3.mp3": [
+        [
+          0.6,
+          6.97
+        ]
+      ],
+      "piata-n1-4.mp3": [
+        [
+          0.6,
+          5.76
+        ]
+      ],
+      "piata-n1-5.mp3": [
+        [
+          0.6,
+          5.44
+        ]
+      ],
+      "piata-n1-6.mp3": [
+        [
+          0.6,
+          4.96
+        ]
+      ],
+      "piata-n2-1.mp3": [
+        [
+          0.6,
+          6.2
+        ]
+      ],
+      "piata-n2-2.mp3": [
+        [
+          0.6,
+          5.82
+        ]
+      ],
+      "piata-n2-3.mp3": [
+        [
+          0.6,
+          5.28
+        ]
+      ],
+      "piata-n2-4.mp3": [
+        [
+          0.6,
+          6.75
+        ]
+      ],
+      "piata-n2-5.mp3": [
+        [
+          0.6,
+          5.49
+        ]
+      ],
+      "piata-n2-6.mp3": [
+        [
+          0.6,
+          5.63
+        ]
+      ],
+      "piata-n3-1.mp3": [
+        [
+          0.6,
+          4.94
+        ]
+      ],
+      "piata-n3-2.mp3": [
+        [
+          0.6,
+          5.92
+        ]
+      ],
+      "piata-n3-3.mp3": [
+        [
+          0.6,
+          6.03
+        ]
+      ],
+      "piata-n3-4.mp3": [
+        [
+          0.6,
+          5.55
+        ]
+      ],
+      "piata-n3-5.mp3": [
+        [
+          0.6,
+          6.6
+        ]
+      ],
+      "puzzle-pune.mp3": [
+        [
+          0.6,
+          3.98
+        ]
+      ],
+      "puzzle-model.mp3": [
+        [
+          0.6,
+          3.56
+        ]
+      ],
+      "puzzle-gata-1.mp3": [
+        [
+          0.6,
+          2.86
+        ]
+      ],
+      "puzzle-gata-2.mp3": [
+        [
+          0.6,
+          3.94
+        ]
+      ],
+      "nume-puzzle.mp3": [
+        [
+          0.6,
+          1.93
+        ]
+      ],
+      "salturi-lipsa.mp3": [
+        [
+          0.6,
+          4.93
+        ]
+      ],
+      "nume-salturi.mp3": [
+        [
+          0.6,
+          2.19
+        ]
+      ],
+      "salturi-n1-1.mp3": [
+        [
+          0.6,
+          5.51
+        ]
+      ],
+      "salturi-n1-2.mp3": [
+        [
+          0.6,
+          4.95
+        ]
+      ],
+      "salturi-n1-3.mp3": [
+        [
+          0.6,
+          6.22
+        ]
+      ],
+      "salturi-n1-4.mp3": [
+        [
+          0.6,
+          5.77
+        ]
+      ],
+      "salturi-n1-5.mp3": [
+        [
+          0.6,
+          4.07
+        ]
+      ],
+      "salturi-n1-6.mp3": [
+        [
+          0.6,
+          4.07
+        ]
+      ],
+      "salturi-n1-7.mp3": [
+        [
+          0.6,
+          5.95
+        ]
+      ],
+      "salturi-n1-8.mp3": [
+        [
+          0.6,
+          5.57
+        ]
+      ],
+      "salturi-n1-9.mp3": [
+        [
+          0.6,
+          3.72
+        ]
+      ],
+      "salturi-n1-10.mp3": [
+        [
+          0.6,
+          3.67
+        ]
+      ],
+      "salturi-n2-1.mp3": [
+        [
+          0.6,
+          5.89
+        ]
+      ],
+      "salturi-n2-2.mp3": [
+        [
+          0.6,
+          5.55
+        ]
+      ],
+      "salturi-n2-3.mp3": [
+        [
+          0.6,
+          6.87
+        ]
+      ],
+      "salturi-n2-4.mp3": [
+        [
+          0.6,
+          5.76
+        ]
+      ],
+      "salturi-n2-5.mp3": [
+        [
+          0.6,
+          4.57
+        ]
+      ],
+      "salturi-n2-6.mp3": [
+        [
+          0.6,
+          4.74
+        ]
+      ],
+      "salturi-n2-7.mp3": [
+        [
+          0.6,
+          4.98
+        ]
+      ],
+      "salturi-n2-8.mp3": [
+        [
+          0.6,
+          4.22
+        ]
+      ],
+      "salturi-n2-9.mp3": [
+        [
+          0.6,
+          5.37
+        ]
+      ],
+      "salturi-n2-10.mp3": [
+        [
+          0.6,
+          5.8
+        ]
+      ],
+      "salturi-n3-17.mp3": [
+        [
+          0.6,
+          4.48
+        ]
+      ],
+      "salturi-n3-18.mp3": [
+        [
+          0.6,
+          4.44
+        ]
+      ],
+      "salturi-n3-19.mp3": [
+        [
+          0.6,
+          4.27
+        ]
+      ],
+      "socoteste-inmultiri.mp3": [
+        [
+          0.6,
+          4.1
+        ]
+      ],
+      "nume-socoteste.mp3": [
+        [
+          0.6,
+          1.68
+        ]
+      ],
+      "nume-toba.mp3": [
+        [
+          0.6,
+          1.71
+        ]
+      ],
+      "toba-n1-1.mp3": [
+        [
+          0.6,
+          5.66
+        ]
+      ],
+      "toba-n1-2.mp3": [
+        [
+          0.6,
+          4.47
+        ]
+      ],
+      "toba-n1-3.mp3": [
+        [
+          0.6,
+          4.09
+        ]
+      ],
+      "toba-n1-4.mp3": [
+        [
+          0.6,
+          5.38
+        ]
+      ],
+      "toba-n1-5.mp3": [
+        [
+          0.6,
+          3.72
+        ]
+      ],
+      "toba-n2-1.mp3": [
+        [
+          0.6,
+          6.0
+        ]
+      ],
+      "toba-n2-2.mp3": [
+        [
+          0.6,
+          5.04
+        ]
+      ],
+      "toba-n2-3.mp3": [
+        [
+          0.6,
+          5.27
+        ]
+      ],
+      "toba-n2-4.mp3": [
+        [
+          0.6,
+          5.84
+        ]
+      ],
+      "toba-n2-5.mp3": [
+        [
+          0.6,
+          4.81
+        ]
+      ],
+      "toba-n2-6.mp3": [
+        [
+          0.6,
+          5.44
+        ]
+      ],
+      "toba-n2-7.mp3": [
+        [
+          0.6,
+          5.01
+        ]
+      ],
+      "toba-n3-1.mp3": [
+        [
+          0.6,
+          4.4
+        ]
+      ],
+      "toba-n3-2.mp3": [
+        [
+          0.6,
+          5.23
+        ]
+      ],
+      "toba-n3-3.mp3": [
+        [
+          0.6,
+          4.4
+        ]
+      ],
+      "toba-n3-4.mp3": [
+        [
+          0.6,
+          4.79
+        ]
+      ],
+      "toba-n3-5.mp3": [
+        [
+          0.6,
+          5.09
+        ]
+      ],
+      "toba-n3-6.mp3": [
+        [
+          0.6,
+          4.67
+        ]
+      ],
+      "tren-ordine.mp3": [
+        [
+          0.6,
+          5.21
+        ]
+      ],
+      "tren-punct.mp3": [
+        [
+          0.6,
+          4.09
+        ]
+      ],
+      "tren-semn.mp3": [
+        [
+          0.6,
+          4.15
+        ]
+      ],
+      "nume-trenul-frazei.mp3": [
+        [
+          0.6,
+          2.21
+        ]
+      ],
+      "trenul-frazei-n1-1-d.mp3": [
+        [
+          0.6,
+          3.21
+        ]
+      ],
+      "trenul-frazei-n1-2-d.mp3": [
+        [
+          0.6,
+          4.0
+        ]
+      ],
+      "trenul-frazei-n1-3-d.mp3": [
+        [
+          0.6,
+          3.31
+        ]
+      ],
+      "trenul-frazei-n1-4-d.mp3": [
+        [
+          0.6,
+          3.67
+        ]
+      ],
+      "trenul-frazei-n1-5-d.mp3": [
+        [
+          0.6,
+          3.55
+        ]
+      ],
+      "trenul-frazei-n1-6-d.mp3": [
+        [
+          0.6,
+          3.27
+        ]
+      ],
+      "trenul-frazei-n1-7-d.mp3": [
+        [
+          0.6,
+          3.06
+        ]
+      ],
+      "trenul-frazei-n1-8-d.mp3": [
+        [
+          0.6,
+          3.38
+        ]
+      ],
+      "trenul-frazei-n1-9-d.mp3": [
+        [
+          0.6,
+          4.07
+        ]
+      ],
+      "trenul-frazei-n1-10-d.mp3": [
+        [
+          0.6,
+          3.83
+        ]
+      ],
+      "trenul-frazei-n2-1-d.mp3": [
+        [
+          0.6,
+          4.29
+        ]
+      ],
+      "trenul-frazei-n2-2-d.mp3": [
+        [
+          0.6,
+          5.43
+        ]
+      ],
+      "trenul-frazei-n2-3-d.mp3": [
+        [
+          0.6,
+          3.8
+        ]
+      ],
+      "trenul-frazei-n2-4-d.mp3": [
+        [
+          0.6,
+          3.82
+        ]
+      ],
+      "trenul-frazei-n2-5-d.mp3": [
+        [
+          0.6,
+          4.57
+        ]
+      ],
+      "trenul-frazei-n2-6-d.mp3": [
+        [
+          0.6,
+          3.22
+        ]
+      ],
+      "trenul-frazei-n2-7-d.mp3": [
+        [
+          0.6,
+          4.57
+        ]
+      ],
+      "trenul-frazei-n2-8-d.mp3": [
+        [
+          0.6,
+          4.07
+        ]
+      ],
+      "trenul-frazei-n2-9-d.mp3": [
+        [
+          0.6,
+          3.61
+        ]
+      ],
+      "trenul-frazei-n2-10-d.mp3": [
+        [
+          0.6,
+          4.18
+        ]
+      ],
+      "trenul-frazei-n3-1-d.mp3": [
+        [
+          0.6,
+          3.45
+        ]
+      ],
+      "trenul-frazei-n3-2-d.mp3": [
+        [
+          0.6,
+          3.56
+        ]
+      ],
+      "trenul-frazei-n3-3-d.mp3": [
+        [
+          0.6,
+          3.89
+        ]
+      ],
+      "trenul-frazei-n3-4-d.mp3": [
+        [
+          0.6,
+          3.94
+        ]
+      ],
+      "trenul-frazei-n3-5-d.mp3": [
+        [
+          0.6,
+          3.99
+        ]
+      ],
+      "trenul-frazei-n3-6-d.mp3": [
+        [
+          0.6,
+          3.76
+        ]
+      ],
+      "trenul-frazei-n3-7-d.mp3": [
+        [
+          0.6,
+          3.71
+        ]
+      ],
+      "trenul-frazei-n3-8-d.mp3": [
+        [
+          0.6,
+          4.0
+        ]
+      ],
+      "trenul-frazei-n3-9-d.mp3": [
+        [
+          0.6,
+          4.44
+        ]
+      ],
+      "trenul-frazei-n3-10-d.mp3": [
+        [
+          0.6,
+          2.92
+        ]
+      ],
+      "umbre-cui.mp3": [
+        [
+          0.6,
+          3.11
+        ]
+      ],
+      "umbre-loc.mp3": [
+        [
+          0.6,
+          2.7
+        ]
+      ],
+      "nume-umbre.mp3": [
+        [
+          0.6,
+          1.89
+        ]
+      ],
+      "umbre-n1-1-d.mp3": [
+        [
+          0.6,
+          3.36
+        ]
+      ],
+      "umbre-n1-2-d.mp3": [
+        [
+          0.6,
+          3.04
+        ]
+      ],
+      "umbre-n1-3-d.mp3": [
+        [
+          0.6,
+          3.22
+        ]
+      ],
+      "umbre-n1-4-d.mp3": [
+        [
+          0.6,
+          3.21
+        ]
+      ],
+      "umbre-n1-8-d.mp3": [
+        [
+          0.6,
+          4.04
+        ]
+      ],
+      "umbre-n1-9-d.mp3": [
+        [
+          0.6,
+          2.87
+        ]
+      ],
+      "umbre-n1-10-d.mp3": [
+        [
+          0.6,
+          3.31
+        ]
+      ],
+      "umbre-n1-11-d.mp3": [
+        [
+          0.6,
+          3.23
+        ]
+      ],
+      "umbre-n1-15-d.mp3": [
+        [
+          0.6,
+          3.53
+        ]
+      ],
+      "umbre-n1-16-d.mp3": [
+        [
+          0.6,
+          3.92
+        ]
+      ],
+      "umbre-n1-17-d.mp3": [
+        [
+          0.6,
+          3.35
+        ]
+      ],
+      "umbre-n2-1-d.mp3": [
+        [
+          0.6,
+          2.62
+        ]
+      ],
+      "umbre-n2-2-d.mp3": [
+        [
+          0.6,
+          3.25
+        ]
+      ],
+      "umbre-n2-3-d.mp3": [
+        [
+          0.6,
+          3.11
+        ]
+      ],
+      "umbre-n2-7-d.mp3": [
+        [
+          0.6,
+          3.38
+        ]
+      ],
+      "umbre-n2-8-d.mp3": [
+        [
+          0.6,
+          2.79
+        ]
+      ],
+      "umbre-n2-9-d.mp3": [
+        [
+          0.6,
+          3.25
+        ]
+      ],
+      "umbre-n2-13-d.mp3": [
+        [
+          0.6,
+          3.38
+        ]
+      ],
+      "umbre-n2-14-d.mp3": [
+        [
+          0.6,
+          2.98
+        ]
+      ],
+      "umbre-n2-15-d.mp3": [
+        [
+          0.6,
+          2.99
+        ]
+      ],
+      "umbre-n3-1-d.mp3": [
+        [
+          0.6,
+          2.58
+        ]
+      ],
+      "umbre-n3-2-d.mp3": [
+        [
+          0.6,
+          3.18
+        ]
+      ],
+      "umbre-n3-3-d.mp3": [
+        [
+          0.6,
+          3.23
+        ]
+      ],
+      "umbre-n3-4.mp3": [
+        [
+          0.6,
+          2.02
+        ]
+      ],
+      "umbre-n3-5.mp3": [
+        [
+          0.6,
+          2.46
+        ]
+      ],
+      "umbre-n3-6.mp3": [
+        [
+          0.6,
+          2.19
+        ]
+      ],
+      "umbre-n3-7-d.mp3": [
+        [
+          0.6,
+          2.93
+        ]
+      ],
+      "umbre-n3-8-d.mp3": [
+        [
+          0.6,
+          3.58
+        ]
+      ],
+      "umbre-n3-9-d.mp3": [
+        [
+          0.6,
+          3.8
+        ]
+      ],
+      "umbre-n3-10.mp3": [
+        [
+          0.6,
+          2.35
+        ]
+      ],
+      "umbre-n3-11.mp3": [
+        [
+          0.6,
+          2.35
+        ]
+      ],
+      "umbre-n3-12.mp3": [
+        [
+          0.6,
+          2.34
+        ]
+      ],
+      "umbre-n3-13.mp3": [
+        [
+          0.6,
+          2.23
+        ]
+      ],
+      "umbre-n3-14.mp3": [
+        [
+          0.6,
+          2.14
+        ]
+      ],
+      "umbre-n3-15.mp3": [
+        [
+          0.6,
+          2.46
+        ]
+      ],
+      "ureche-asculta.mp3": [
+        [
+          0.6,
+          4.76
+        ]
+      ],
+      "ureche-intoarce.mp3": [
+        [
+          0.6,
+          4.57
+        ]
+      ],
+      "ureche-rima.mp3": [
+        [
+          0.6,
+          4.74
+        ]
+      ],
+      "ureche-rima-ascuns.mp3": [
+        [
+          0.6,
+          4.58
+        ]
+      ],
+      "ureche-sunet.mp3": [
+        [
+          0.6,
+          4.26
+        ]
+      ],
+      "ureche-sunet-ascuns.mp3": [
+        [
+          0.6,
+          5.17
+        ]
+      ],
+      "ureche-floare.mp3": [
+        [
+          0.6,
+          1.35
+        ]
+      ],
+      "ureche-soare.mp3": [
+        [
+          0.6,
+          1.23
+        ]
+      ],
+      "ureche-pisica.mp3": [
+        [
+          0.6,
+          1.53
+        ]
+      ],
+      "ureche-furnica.mp3": [
+        [
+          0.6,
+          1.45
+        ]
+      ],
+      "ureche-cos.mp3": [
+        [
+          0.6,
+          1.27
+        ]
+      ],
+      "ureche-cocos.mp3": [
+        [
+          0.6,
+          1.36
+        ]
+      ],
+      "ureche-ou.mp3": [
+        [
+          0.6,
+          1.17
+        ]
+      ],
+      "ureche-bou.mp3": [
+        [
+          0.6,
+          1.14
+        ]
+      ],
+      "ureche-nor.mp3": [
+        [
+          0.6,
+          1.21
+        ]
+      ],
+      "ureche-tractor.mp3": [
+        [
+          0.6,
+          1.38
+        ]
+      ],
+      "ureche-leu.mp3": [
+        [
+          0.6,
+          1.21
+        ]
+      ],
+      "ureche-curcubeu.mp3": [
+        [
+          0.6,
+          1.58
+        ]
+      ],
+      "ureche-balon.mp3": [
+        [
+          0.6,
+          1.33
+        ]
+      ],
+      "ureche-avion.mp3": [
+        [
+          0.6,
+          1.33
+        ]
+      ],
+      "ureche-castel.mp3": [
+        [
+          0.6,
+          1.35
+        ]
+      ],
+      "ureche-catel.mp3": [
+        [
+          0.6,
+          1.38
+        ]
+      ],
+      "ureche-racheta.mp3": [
+        [
+          0.6,
+          1.73
+        ]
+      ],
+      "ureche-trompeta.mp3": [
+        [
+          0.6,
+          1.43
+        ]
+      ],
+      "ureche-albina.mp3": [
+        [
+          0.6,
+          1.38
+        ]
+      ],
+      "ureche-masina.mp3": [
+        [
+          0.6,
+          1.51
+        ]
+      ],
+      "ureche-zar.mp3": [
+        [
+          0.6,
+          1.13
+        ]
+      ],
+      "ureche-dar.mp3": [
+        [
+          0.6,
+          1.27
+        ]
+      ],
+      "ureche-paine.mp3": [
+        [
+          0.6,
+          1.28
+        ]
+      ],
+      "ureche-caine.mp3": [
+        [
+          0.6,
+          1.22
+        ]
+      ],
+      "ureche-fetita.mp3": [
+        [
+          0.6,
+          1.35
+        ]
+      ],
+      "ureche-veverita.mp3": [
+        [
+          0.6,
+          1.62
+        ]
+      ],
+      "ureche-capsuna.mp3": [
+        [
+          0.6,
+          1.6
+        ]
+      ],
+      "ureche-luna.mp3": [
+        [
+          0.6,
+          1.25
+        ]
+      ],
+      "ureche-delfin.mp3": [
+        [
+          0.6,
+          1.51
+        ]
+      ],
+      "ureche-rechin.mp3": [
+        [
+          0.6,
+          1.38
+        ]
+      ],
+      "ureche-nas.mp3": [
+        [
+          0.6,
+          1.35
+        ]
+      ],
+      "ureche-ceas.mp3": [
+        [
+          0.6,
+          1.1
+        ]
+      ],
+      "ureche-cheie.mp3": [
+        [
+          0.6,
+          1.58
+        ]
+      ],
+      "ureche-femeie.mp3": [
+        [
+          0.6,
+          1.59
+        ]
+      ],
+      "ureche-morcov.mp3": [
+        [
+          0.6,
+          1.45
+        ]
+      ],
+      "ureche-broasca.mp3": [
+        [
+          0.6,
+          1.61
+        ]
+      ],
+      "ureche-peste.mp3": [
+        [
+          0.6,
+          1.58
+        ]
+      ],
+      "ureche-rata.mp3": [
+        [
+          0.6,
+          1.52
+        ]
+      ],
+      "ureche-tren.mp3": [
+        [
+          0.6,
+          1.2
+        ]
+      ],
+      "ureche-tort.mp3": [
+        [
+          0.6,
+          1.12
+        ]
+      ],
+      "ureche-dovleac.mp3": [
+        [
+          0.6,
+          1.43
+        ]
+      ],
+      "ureche-vaca.mp3": [
+        [
+          0.6,
+          1.39
+        ]
+      ],
+      "ureche-sarpe.mp3": [
+        [
+          0.6,
+          1.57
+        ]
+      ],
+      "ureche-soarece.mp3": [
+        [
+          0.6,
+          1.56
+        ]
+      ],
+      "ureche-urs.mp3": [
+        [
+          0.6,
+          1.13
+        ]
+      ],
+      "ureche-umbrela.mp3": [
+        [
+          0.6,
+          1.28
+        ]
+      ],
+      "ureche-fluture.mp3": [
+        [
+          0.6,
+          1.51
+        ]
+      ],
+      "ureche-melc.mp3": [
+        [
+          0.6,
+          1.27
+        ]
+      ],
+      "ureche-zebra.mp3": [
+        [
+          0.6,
+          1.33
+        ]
+      ],
+      "ureche-lamaie.mp3": [
+        [
+          0.6,
+          1.53
+        ]
+      ],
+      "ureche-mar.mp3": [
+        [
+          0.6,
+          1.22
+        ]
+      ],
+      "ureche-banana.mp3": [
+        [
+          0.6,
+          1.58
+        ]
+      ],
+      "ureche-steluta.mp3": [
+        [
+          0.6,
+          1.32
+        ]
+      ],
+      "nume-ureche.mp3": [
+        [
+          0.6,
+          2.11
+        ]
+      ],
+      "nume-urme-litere.mp3": [
+        [
+          0.6,
+          1.96
+        ]
+      ],
+      "urme-litere-n1-1.mp3": [
+        [
+          0.6,
+          5.61
+        ]
+      ],
+      "urme-litere-n1-2.mp3": [
+        [
+          0.6,
+          5.84
+        ]
+      ],
+      "urme-litere-n1-3.mp3": [
+        [
+          0.6,
+          5.51
+        ]
+      ],
+      "urme-litere-n1-4.mp3": [
+        [
+          0.6,
+          5.65
+        ]
+      ],
+      "urme-litere-n1-5.mp3": [
+        [
+          0.6,
+          4.48
+        ]
+      ],
+      "urme-litere-n1-6.mp3": [
+        [
+          0.6,
+          4.31
+        ]
+      ],
+      "urme-litere-n1-7.mp3": [
+        [
+          0.6,
+          4.41
+        ]
+      ],
+      "urme-litere-n1-8.mp3": [
+        [
+          0.6,
+          4.64
+        ]
+      ],
+      "urme-litere-n2-1.mp3": [
+        [
+          0.6,
+          6.36
+        ]
+      ],
+      "urme-litere-n2-2.mp3": [
+        [
+          0.6,
+          5.11
+        ]
+      ],
+      "urme-litere-n2-3.mp3": [
+        [
+          0.6,
+          5.1
+        ]
+      ],
+      "urme-litere-n2-4.mp3": [
+        [
+          0.6,
+          3.96
+        ]
+      ],
+      "urme-litere-n2-5.mp3": [
+        [
+          0.6,
+          5.06
+        ]
+      ],
+      "urme-litere-n2-6.mp3": [
+        [
+          0.6,
+          5.1
+        ]
+      ],
+      "urme-litere-n2-7.mp3": [
+        [
+          0.6,
+          6.06
+        ]
+      ],
+      "urme-litere-n2-8.mp3": [
+        [
+          0.6,
+          4.37
+        ]
+      ],
+      "urme-litere-n3-1.mp3": [
+        [
+          0.6,
+          6.14
+        ]
+      ],
+      "urme-litere-n3-2.mp3": [
+        [
+          0.6,
+          8.35
+        ]
+      ],
+      "urme-litere-n3-3.mp3": [
+        [
+          0.6,
+          6.35
+        ]
+      ],
+      "urme-litere-n3-4.mp3": [
+        [
+          0.6,
+          4.87
+        ]
+      ],
+      "urme-litere-n3-5.mp3": [
+        [
+          0.6,
+          5.5
+        ]
+      ],
+      "urme-litere-n3-6.mp3": [
+        [
+          0.6,
+          5.59
+        ]
+      ],
+      "urme-litere-n3-7.mp3": [
+        [
+          0.6,
+          6.01
+        ]
+      ],
+      "urme-litere-n3-8.mp3": [
+        [
+          0.6,
+          6.1
+        ]
+      ],
+      "urmeaza-doua-reguli.mp3": [
+        [
+          0.6,
+          4.04
+        ]
+      ],
+      "nume-urmeaza.mp3": [
+        [
+          0.6,
+          1.6
+        ]
+      ],
+      "nume-zece.mp3": [
+        [
+          0.6,
+          2.08
+        ]
+      ],
+      "zece-n1-1.mp3": [
+        [
+          0.6,
+          4.68
+        ]
+      ],
+      "zece-n1-1-d.mp3": [
+        [
+          0.6,
+          2.7
+        ]
+      ],
+      "zece-n1-2.mp3": [
+        [
+          0.6,
+          4.7
+        ]
+      ],
+      "zece-n1-2-d.mp3": [
+        [
+          0.6,
+          2.47
+        ]
+      ],
+      "zece-n1-3.mp3": [
+        [
+          0.6,
+          6.2
+        ]
+      ],
+      "zece-n1-3-d.mp3": [
+        [
+          0.6,
+          2.54
+        ]
+      ],
+      "zece-n1-4.mp3": [
+        [
+          0.6,
+          4.17
+        ]
+      ],
+      "zece-n1-4-d.mp3": [
+        [
+          0.6,
+          2.96
+        ]
+      ],
+      "zece-n1-5.mp3": [
+        [
+          0.6,
+          5.06
+        ]
+      ],
+      "zece-n1-5-d.mp3": [
+        [
+          0.6,
+          2.59
+        ]
+      ],
+      "zece-n1-6.mp3": [
+        [
+          0.6,
+          4.79
+        ]
+      ],
+      "zece-n1-6-d.mp3": [
+        [
+          0.6,
+          2.64
+        ]
+      ],
+      "zece-n2-1.mp3": [
+        [
+          0.6,
+          5.89
+        ]
+      ],
+      "zece-n2-1-d.mp3": [
+        [
+          0.6,
+          2.44
+        ]
+      ],
+      "zece-n2-2.mp3": [
+        [
+          0.6,
+          4.8
+        ]
+      ],
+      "zece-n2-2-d.mp3": [
+        [
+          0.6,
+          2.85
+        ]
+      ],
+      "zece-n2-3.mp3": [
+        [
+          0.6,
+          5.02
+        ]
+      ],
+      "zece-n2-3-d.mp3": [
+        [
+          0.6,
+          2.96
+        ]
+      ],
+      "zece-n2-4.mp3": [
+        [
+          0.6,
+          5.4
+        ]
+      ],
+      "zece-n2-4-d.mp3": [
+        [
+          0.6,
+          2.95
+        ]
+      ],
+      "zece-n2-5.mp3": [
+        [
+          0.6,
+          5.18
+        ]
+      ],
+      "zece-n2-5-d.mp3": [
+        [
+          0.6,
+          2.24
+        ]
+      ],
+      "zece-n2-6.mp3": [
+        [
+          0.6,
+          5.31
+        ]
+      ],
+      "zece-n2-6-d.mp3": [
+        [
+          0.6,
+          2.63
+        ]
+      ],
+      "zece-n3-1.mp3": [
+        [
+          0.6,
+          2.58
+        ]
+      ],
+      "zece-n3-2.mp3": [
+        [
+          0.6,
+          6.58
+        ]
+      ],
+      "zece-n3-3.mp3": [
+        [
+          0.6,
+          4.98
+        ]
+      ],
+      "zece-n3-3-d.mp3": [
+        [
+          0.6,
+          3.5
+        ]
+      ],
+      "zece-n3-4.mp3": [
+        [
+          0.6,
+          4.05
+        ]
+      ],
+      "zece-n3-4-d.mp3": [
+        [
+          0.6,
+          3.43
+        ]
+      ],
+      "zece-n3-5.mp3": [
+        [
+          0.6,
+          4.8
+        ]
       ]
     }
   },
@@ -37150,7 +41266,595 @@
       "vagon-tu.mp3": "chirp",
       "vagon-tax.mp3": "chirp",
       "vagon-va.mp3": "chirp",
-      "vagon-zax.mp3": "chirp"
+      "vagon-zax.mp3": "chirp",
+      "nume-animale.mp3": "chirp",
+      "animale-n2-1.mp3": "chirp",
+      "animale-n2-1-d.mp3": "chirp",
+      "animale-n2-2.mp3": "chirp",
+      "animale-n2-2-d.mp3": "chirp",
+      "animale-n2-3.mp3": "chirp",
+      "animale-n2-3-d.mp3": "chirp",
+      "animale-n2-4.mp3": "chirp",
+      "animale-n2-4-d.mp3": "chirp",
+      "animale-n2-5.mp3": "chirp",
+      "animale-n2-5-d.mp3": "chirp",
+      "animale-n2-6.mp3": "chirp",
+      "animale-n2-6-d.mp3": "chirp",
+      "animale-n2-7.mp3": "chirp",
+      "animale-n2-7-d.mp3": "chirp",
+      "animale-n2-8.mp3": "chirp",
+      "animale-n2-8-d.mp3": "chirp",
+      "animale-n3-1.mp3": "chirp",
+      "animale-n3-1-d.mp3": "chirp",
+      "animale-n3-2.mp3": "chirp",
+      "animale-n3-2-d.mp3": "chirp",
+      "animale-n3-3.mp3": "chirp",
+      "animale-n3-3-d.mp3": "chirp",
+      "animale-n3-4.mp3": "chirp",
+      "animale-n3-4-d.mp3": "chirp",
+      "animale-n3-5.mp3": "chirp",
+      "animale-n3-5-d.mp3": "chirp",
+      "animale-n3-6.mp3": "chirp",
+      "animale-n3-6-d.mp3": "chirp",
+      "animale-n3-7.mp3": "chirp",
+      "animale-n3-7-d.mp3": "chirp",
+      "animale-n3-8.mp3": "chirp",
+      "animale-n3-8-d.mp3": "chirp",
+      "animale-n3-9.mp3": "chirp",
+      "animale-n3-9-d.mp3": "chirp",
+      "animale-n3-10.mp3": "chirp",
+      "animale-n3-10-d.mp3": "chirp",
+      "nume-ascunselea.mp3": "chirp",
+      "ascunselea-n1-1.mp3": "chirp",
+      "ascunselea-n1-2.mp3": "chirp",
+      "ascunselea-n1-3.mp3": "chirp",
+      "ascunselea-n1-4.mp3": "chirp",
+      "ascunselea-n1-5.mp3": "chirp",
+      "ascunselea-n1-6.mp3": "chirp",
+      "ascunselea-n1-7.mp3": "chirp",
+      "ascunselea-n2-1.mp3": "chirp",
+      "ascunselea-n2-2.mp3": "chirp",
+      "ascunselea-n2-3.mp3": "chirp",
+      "ascunselea-n2-4.mp3": "chirp",
+      "ascunselea-n2-5.mp3": "chirp",
+      "ascunselea-n2-6.mp3": "chirp",
+      "ascunselea-n2-7.mp3": "chirp",
+      "ascunselea-n2-8.mp3": "chirp",
+      "ascunselea-n3-1.mp3": "chirp",
+      "ascunselea-n3-2.mp3": "chirp",
+      "ascunselea-n3-3.mp3": "chirp",
+      "ascunselea-n3-4.mp3": "chirp",
+      "ascunselea-n3-5.mp3": "chirp",
+      "ascunselea-n3-6.mp3": "chirp",
+      "ascunselea-n3-7.mp3": "chirp",
+      "ascunselea-n3-8.mp3": "chirp",
+      "fraza.mp3": "chirp",
+      "nume-burta-turta.mp3": "chirp",
+      "burta-turta-n1-1.mp3": "chirp",
+      "burta-turta-n1-2.mp3": "chirp",
+      "burta-turta-n1-3.mp3": "chirp",
+      "burta-turta-n1-4.mp3": "chirp",
+      "burta-turta-n1-5.mp3": "chirp",
+      "burta-turta-n2-1.mp3": "chirp",
+      "burta-turta-n2-1-d.mp3": "chirp",
+      "burta-turta-n2-2.mp3": "chirp",
+      "burta-turta-n2-2-d.mp3": "chirp",
+      "burta-turta-n2-3.mp3": "chirp",
+      "burta-turta-n2-4.mp3": "chirp",
+      "burta-turta-n2-4-d.mp3": "chirp",
+      "burta-turta-n2-5.mp3": "chirp",
+      "burta-turta-n2-5-d.mp3": "chirp",
+      "nume-capitan.mp3": "chirp",
+      "capitan-n1-1.mp3": "chirp",
+      "capitan-n1-2.mp3": "chirp",
+      "capitan-n1-3.mp3": "chirp",
+      "capitan-n1-4.mp3": "chirp",
+      "capitan-n1-5.mp3": "chirp",
+      "capitan-n2-1.mp3": "chirp",
+      "capitan-n2-2.mp3": "chirp",
+      "capitan-n2-3.mp3": "chirp",
+      "capitan-n2-4.mp3": "chirp",
+      "capitan-n2-5.mp3": "chirp",
+      "capitan-n2-6.mp3": "chirp",
+      "capitan-n3-1.mp3": "chirp",
+      "capitan-n3-2.mp3": "chirp",
+      "capitan-n3-3.mp3": "chirp",
+      "capitan-n3-4.mp3": "chirp",
+      "capitan-n3-5.mp3": "chirp",
+      "capitan-n3-6.mp3": "chirp",
+      "nume-ceasornicar.mp3": "chirp",
+      "ceasornicar-n1-1.mp3": "chirp",
+      "ceasornicar-n1-2.mp3": "chirp",
+      "ceasornicar-n1-3.mp3": "chirp",
+      "ceasornicar-n1-4.mp3": "chirp",
+      "ceasornicar-n1-5.mp3": "chirp",
+      "ceasornicar-n1-6.mp3": "chirp",
+      "ceasornicar-n2-1.mp3": "chirp",
+      "ceasornicar-n2-2.mp3": "chirp",
+      "ceasornicar-n2-3.mp3": "chirp",
+      "ceasornicar-n2-4.mp3": "chirp",
+      "ceasornicar-n2-5.mp3": "chirp",
+      "ceasornicar-n2-6.mp3": "chirp",
+      "ceasornicar-n3-1.mp3": "chirp",
+      "ceasornicar-n3-1-d.mp3": "chirp",
+      "ceasornicar-n3-2.mp3": "chirp",
+      "ceasornicar-n3-3.mp3": "chirp",
+      "ceasornicar-n3-3-d.mp3": "chirp",
+      "ceasornicar-n3-4.mp3": "chirp",
+      "ceasornicar-n3-5.mp3": "chirp",
+      "ceasornicar-n3-5-d.mp3": "chirp",
+      "ceasornicar-n3-6.mp3": "chirp",
+      "ceasornicar-n3-6-d.mp3": "chirp",
+      "nume-curatenie.mp3": "chirp",
+      "curatenie-n1-1.mp3": "chirp",
+      "curatenie-n1-2.mp3": "chirp",
+      "curatenie-n1-3.mp3": "chirp",
+      "curatenie-n1-4.mp3": "chirp",
+      "curatenie-n1-5.mp3": "chirp",
+      "curatenie-n1-6.mp3": "chirp",
+      "curatenie-n1-7.mp3": "chirp",
+      "curatenie-n1-8.mp3": "chirp",
+      "curatenie-n1-9.mp3": "chirp",
+      "curatenie-n1-10.mp3": "chirp",
+      "curatenie-n2-1.mp3": "chirp",
+      "curatenie-n2-2.mp3": "chirp",
+      "curatenie-n2-3.mp3": "chirp",
+      "curatenie-n2-4.mp3": "chirp",
+      "curatenie-n2-5.mp3": "chirp",
+      "curatenie-n2-6.mp3": "chirp",
+      "curatenie-n2-7.mp3": "chirp",
+      "curatenie-n2-8.mp3": "chirp",
+      "curatenie-n2-9.mp3": "chirp",
+      "curatenie-n2-10.mp3": "chirp",
+      "curatenie-n3-1.mp3": "chirp",
+      "curatenie-n3-1-a.mp3": "chirp",
+      "curatenie-n3-2.mp3": "chirp",
+      "curatenie-n3-2-a.mp3": "chirp",
+      "curatenie-n3-3.mp3": "chirp",
+      "curatenie-n3-3-a.mp3": "chirp",
+      "curatenie-n3-4.mp3": "chirp",
+      "curatenie-n3-4-a.mp3": "chirp",
+      "curatenie-n3-5.mp3": "chirp",
+      "curatenie-n3-5-a.mp3": "chirp",
+      "curatenie-n3-6.mp3": "chirp",
+      "curatenie-n3-6-a.mp3": "chirp",
+      "curatenie-n3-7.mp3": "chirp",
+      "curatenie-n3-7-a.mp3": "chirp",
+      "curatenie-n3-8.mp3": "chirp",
+      "curatenie-n3-8-a.mp3": "chirp",
+      "curatenie-n3-9.mp3": "chirp",
+      "curatenie-n3-9-a.mp3": "chirp",
+      "curatenie-n3-10.mp3": "chirp",
+      "curatenie-n3-10-a.mp3": "chirp",
+      "nume-cuvinte.mp3": "chirp",
+      "cuvinte-n1-3.mp3": "chirp",
+      "cuvinte-n1-4.mp3": "chirp",
+      "cuvinte-n1-5.mp3": "chirp",
+      "cuvinte-n1-9.mp3": "chirp",
+      "cuvinte-n1-10.mp3": "chirp",
+      "cuvinte-n2-4.mp3": "chirp",
+      "cuvinte-n2-8.mp3": "chirp",
+      "cuvinte-n2-10.mp3": "chirp",
+      "cuvinte-n2-11.mp3": "chirp",
+      "cuvinte-n3-1.mp3": "chirp",
+      "cuvinte-n3-2.mp3": "chirp",
+      "cuvinte-n3-3.mp3": "chirp",
+      "cuvinte-n3-4.mp3": "chirp",
+      "cuvinte-n3-5.mp3": "chirp",
+      "cuvinte-n3-6.mp3": "chirp",
+      "cuvinte-n3-7.mp3": "chirp",
+      "cuvinte-n3-8.mp3": "chirp",
+      "cuvinte-n3-9.mp3": "chirp",
+      "cuvinte-n3-10.mp3": "chirp",
+      "cuvinte-n3-11.mp3": "chirp",
+      "cuvinte-n3-12.mp3": "chirp",
+      "nume-drumulet.mp3": "chirp",
+      "drumulet-n1-1.mp3": "chirp",
+      "drumulet-n1-2.mp3": "chirp",
+      "drumulet-n1-3.mp3": "chirp",
+      "drumulet-n1-4.mp3": "chirp",
+      "drumulet-n1-5.mp3": "chirp",
+      "drumulet-n1-6.mp3": "chirp",
+      "drumulet-n2-1.mp3": "chirp",
+      "drumulet-n2-2.mp3": "chirp",
+      "drumulet-n2-3.mp3": "chirp",
+      "drumulet-n2-4.mp3": "chirp",
+      "drumulet-n2-5.mp3": "chirp",
+      "drumulet-n2-6.mp3": "chirp",
+      "drumulet-n3-1.mp3": "chirp",
+      "drumulet-n3-2.mp3": "chirp",
+      "drumulet-n3-3.mp3": "chirp",
+      "drumulet-n3-4.mp3": "chirp",
+      "drumulet-n3-5.mp3": "chirp",
+      "forme-marimi.mp3": "chirp",
+      "forme-trei-marimi.mp3": "chirp",
+      "forme-cerc-mare.mp3": "chirp",
+      "forme-cerc-mic.mp3": "chirp",
+      "forme-stea-mare.mp3": "chirp",
+      "forme-stea-mic.mp3": "chirp",
+      "forme-patrat-mare.mp3": "chirp",
+      "forme-patrat-mic.mp3": "chirp",
+      "forme-inima-mare.mp3": "chirp",
+      "forme-inima-mic.mp3": "chirp",
+      "forme-triunghi-mare.mp3": "chirp",
+      "forme-triunghi-mijlociu.mp3": "chirp",
+      "forme-triunghi-mic.mp3": "chirp",
+      "forme-stea-mijlociu.mp3": "chirp",
+      "nume-forme.mp3": "chirp",
+      "forme-n3-1.mp3": "chirp",
+      "forme-n3-2.mp3": "chirp",
+      "forme-n3-3.mp3": "chirp",
+      "forme-n3-4.mp3": "chirp",
+      "forme-n3-5.mp3": "chirp",
+      "forme-n3-6.mp3": "chirp",
+      "forme-n3-7.mp3": "chirp",
+      "forme-n3-8.mp3": "chirp",
+      "forme-n3-9.mp3": "chirp",
+      "forme-n3-10.mp3": "chirp",
+      "hraneste-apoi.mp3": "chirp",
+      "nume-hraneste.mp3": "chirp",
+      "hraneste-n3-1.mp3": "chirp",
+      "hraneste-n3-2.mp3": "chirp",
+      "hraneste-n3-3.mp3": "chirp",
+      "hraneste-n3-4.mp3": "chirp",
+      "hraneste-n3-5.mp3": "chirp",
+      "hraneste-n3-6.mp3": "chirp",
+      "hraneste-n3-7.mp3": "chirp",
+      "hraneste-n3-8.mp3": "chirp",
+      "hraneste-n3-9.mp3": "chirp",
+      "hraneste-n3-10.mp3": "chirp",
+      "nume-labirint.mp3": "chirp",
+      "labirint-n1-1.mp3": "chirp",
+      "labirint-n1-2.mp3": "chirp",
+      "labirint-n1-3.mp3": "chirp",
+      "labirint-n1-4.mp3": "chirp",
+      "labirint-n1-5.mp3": "chirp",
+      "labirint-n1-6.mp3": "chirp",
+      "labirint-n2-1.mp3": "chirp",
+      "labirint-n2-2.mp3": "chirp",
+      "labirint-n2-3.mp3": "chirp",
+      "labirint-n2-4.mp3": "chirp",
+      "labirint-n2-5.mp3": "chirp",
+      "labirint-n2-6.mp3": "chirp",
+      "labirint-n3-1.mp3": "chirp",
+      "labirint-n3-2.mp3": "chirp",
+      "labirint-n3-3.mp3": "chirp",
+      "labirint-n3-4.mp3": "chirp",
+      "labirint-n3-5.mp3": "chirp",
+      "labirint-n3-6.mp3": "chirp",
+      "nume-litere.mp3": "chirp",
+      "litere-n2-1.mp3": "chirp",
+      "litere-n2-1-d.mp3": "chirp",
+      "litere-n2-2.mp3": "chirp",
+      "litere-n2-2-d.mp3": "chirp",
+      "litere-n2-3.mp3": "chirp",
+      "litere-n2-3-d.mp3": "chirp",
+      "litere-n2-4.mp3": "chirp",
+      "litere-n2-4-d.mp3": "chirp",
+      "litere-n2-5.mp3": "chirp",
+      "litere-n2-5-d.mp3": "chirp",
+      "litere-n2-6.mp3": "chirp",
+      "litere-n2-6-d.mp3": "chirp",
+      "litere-n2-7.mp3": "chirp",
+      "litere-n2-7-d.mp3": "chirp",
+      "litere-n2-8.mp3": "chirp",
+      "litere-n2-8-d.mp3": "chirp",
+      "litere-n2-9.mp3": "chirp",
+      "litere-n2-9-d.mp3": "chirp",
+      "litere-n2-10.mp3": "chirp",
+      "litere-n2-10-d.mp3": "chirp",
+      "litere-n2-11.mp3": "chirp",
+      "litere-n2-11-d.mp3": "chirp",
+      "litere-n2-12.mp3": "chirp",
+      "litere-n2-12-d.mp3": "chirp",
+      "litere-n3-1.mp3": "chirp",
+      "litere-n3-1-d.mp3": "chirp",
+      "litere-n3-2.mp3": "chirp",
+      "litere-n3-2-d.mp3": "chirp",
+      "litere-n3-3.mp3": "chirp",
+      "litere-n3-3-d.mp3": "chirp",
+      "litere-n3-4.mp3": "chirp",
+      "litere-n3-4-d.mp3": "chirp",
+      "litere-n3-5.mp3": "chirp",
+      "litere-n3-5-d.mp3": "chirp",
+      "litere-n3-6.mp3": "chirp",
+      "litere-n3-6-d.mp3": "chirp",
+      "litere-n3-7.mp3": "chirp",
+      "litere-n3-7-d.mp3": "chirp",
+      "litere-n3-8.mp3": "chirp",
+      "litere-n3-8-d.mp3": "chirp",
+      "litere-n3-9.mp3": "chirp",
+      "litere-n3-9-d.mp3": "chirp",
+      "litere-n3-10.mp3": "chirp",
+      "litere-n3-10-d.mp3": "chirp",
+      "litere-n3-11.mp3": "chirp",
+      "litere-n3-11-d.mp3": "chirp",
+      "litere-n3-12.mp3": "chirp",
+      "litere-n3-12-d.mp3": "chirp",
+      "numara-i.mp3": "chirp",
+      "numai-buburuza.mp3": "chirp",
+      "numai-peste.mp3": "chirp",
+      "numai-stea.mp3": "chirp",
+      "numai-floare.mp3": "chirp",
+      "numai-fluture.mp3": "chirp",
+      "numai-pui.mp3": "chirp",
+      "numai-capsuna.mp3": "chirp",
+      "numara-zeci.mp3": "chirp",
+      "numara-doua-cutii.mp3": "chirp",
+      "nume-numara.mp3": "chirp",
+      "perechi-litere.mp3": "chirp",
+      "perechi-leu.mp3": "chirp",
+      "perechi-elefant.mp3": "chirp",
+      "perechi-vulpe.mp3": "chirp",
+      "perechi-soare.mp3": "chirp",
+      "perechi-avion.mp3": "chirp",
+      "perechi-mar.mp3": "chirp",
+      "perechi-tren.mp3": "chirp",
+      "perechi-casa.mp3": "chirp",
+      "perechi-rata.mp3": "chirp",
+      "perechi-zebra.mp3": "chirp",
+      "perechi-oaie.mp3": "chirp",
+      "nume-perechi.mp3": "chirp",
+      "nume-piata.mp3": "chirp",
+      "piata-n1-1.mp3": "chirp",
+      "piata-n1-2.mp3": "chirp",
+      "piata-n1-3.mp3": "chirp",
+      "piata-n1-4.mp3": "chirp",
+      "piata-n1-5.mp3": "chirp",
+      "piata-n1-6.mp3": "chirp",
+      "piata-n2-1.mp3": "chirp",
+      "piata-n2-2.mp3": "chirp",
+      "piata-n2-3.mp3": "chirp",
+      "piata-n2-4.mp3": "chirp",
+      "piata-n2-5.mp3": "chirp",
+      "piata-n2-6.mp3": "chirp",
+      "piata-n3-1.mp3": "chirp",
+      "piata-n3-2.mp3": "chirp",
+      "piata-n3-3.mp3": "chirp",
+      "piata-n3-4.mp3": "chirp",
+      "piata-n3-5.mp3": "chirp",
+      "puzzle-pune.mp3": "chirp",
+      "puzzle-model.mp3": "chirp",
+      "puzzle-gata-1.mp3": "chirp",
+      "puzzle-gata-2.mp3": "chirp",
+      "nume-puzzle.mp3": "chirp",
+      "salturi-lipsa.mp3": "chirp",
+      "nume-salturi.mp3": "chirp",
+      "salturi-n1-1.mp3": "chirp",
+      "salturi-n1-2.mp3": "chirp",
+      "salturi-n1-3.mp3": "chirp",
+      "salturi-n1-4.mp3": "chirp",
+      "salturi-n1-5.mp3": "chirp",
+      "salturi-n1-6.mp3": "chirp",
+      "salturi-n1-7.mp3": "chirp",
+      "salturi-n1-8.mp3": "chirp",
+      "salturi-n1-9.mp3": "chirp",
+      "salturi-n1-10.mp3": "chirp",
+      "salturi-n2-1.mp3": "chirp",
+      "salturi-n2-2.mp3": "chirp",
+      "salturi-n2-3.mp3": "chirp",
+      "salturi-n2-4.mp3": "chirp",
+      "salturi-n2-5.mp3": "chirp",
+      "salturi-n2-6.mp3": "chirp",
+      "salturi-n2-7.mp3": "chirp",
+      "salturi-n2-8.mp3": "chirp",
+      "salturi-n2-9.mp3": "chirp",
+      "salturi-n2-10.mp3": "chirp",
+      "salturi-n3-17.mp3": "chirp",
+      "salturi-n3-18.mp3": "chirp",
+      "salturi-n3-19.mp3": "chirp",
+      "socoteste-inmultiri.mp3": "chirp",
+      "nume-socoteste.mp3": "chirp",
+      "nume-toba.mp3": "chirp",
+      "toba-n1-1.mp3": "chirp",
+      "toba-n1-2.mp3": "chirp",
+      "toba-n1-3.mp3": "chirp",
+      "toba-n1-4.mp3": "chirp",
+      "toba-n1-5.mp3": "chirp",
+      "toba-n2-1.mp3": "chirp",
+      "toba-n2-2.mp3": "chirp",
+      "toba-n2-3.mp3": "chirp",
+      "toba-n2-4.mp3": "chirp",
+      "toba-n2-5.mp3": "chirp",
+      "toba-n2-6.mp3": "chirp",
+      "toba-n2-7.mp3": "chirp",
+      "toba-n3-1.mp3": "chirp",
+      "toba-n3-2.mp3": "chirp",
+      "toba-n3-3.mp3": "chirp",
+      "toba-n3-4.mp3": "chirp",
+      "toba-n3-5.mp3": "chirp",
+      "toba-n3-6.mp3": "chirp",
+      "tren-ordine.mp3": "chirp",
+      "tren-punct.mp3": "chirp",
+      "tren-semn.mp3": "chirp",
+      "nume-trenul-frazei.mp3": "chirp",
+      "trenul-frazei-n1-1-d.mp3": "chirp",
+      "trenul-frazei-n1-2-d.mp3": "chirp",
+      "trenul-frazei-n1-3-d.mp3": "chirp",
+      "trenul-frazei-n1-4-d.mp3": "chirp",
+      "trenul-frazei-n1-5-d.mp3": "chirp",
+      "trenul-frazei-n1-6-d.mp3": "chirp",
+      "trenul-frazei-n1-7-d.mp3": "chirp",
+      "trenul-frazei-n1-8-d.mp3": "chirp",
+      "trenul-frazei-n1-9-d.mp3": "chirp",
+      "trenul-frazei-n1-10-d.mp3": "chirp",
+      "trenul-frazei-n2-1-d.mp3": "chirp",
+      "trenul-frazei-n2-2-d.mp3": "chirp",
+      "trenul-frazei-n2-3-d.mp3": "chirp",
+      "trenul-frazei-n2-4-d.mp3": "chirp",
+      "trenul-frazei-n2-5-d.mp3": "chirp",
+      "trenul-frazei-n2-6-d.mp3": "chirp",
+      "trenul-frazei-n2-7-d.mp3": "chirp",
+      "trenul-frazei-n2-8-d.mp3": "chirp",
+      "trenul-frazei-n2-9-d.mp3": "chirp",
+      "trenul-frazei-n2-10-d.mp3": "chirp",
+      "trenul-frazei-n3-1-d.mp3": "chirp",
+      "trenul-frazei-n3-2-d.mp3": "chirp",
+      "trenul-frazei-n3-3-d.mp3": "chirp",
+      "trenul-frazei-n3-4-d.mp3": "chirp",
+      "trenul-frazei-n3-5-d.mp3": "chirp",
+      "trenul-frazei-n3-6-d.mp3": "chirp",
+      "trenul-frazei-n3-7-d.mp3": "chirp",
+      "trenul-frazei-n3-8-d.mp3": "chirp",
+      "trenul-frazei-n3-9-d.mp3": "chirp",
+      "trenul-frazei-n3-10-d.mp3": "chirp",
+      "umbre-cui.mp3": "chirp",
+      "umbre-loc.mp3": "chirp",
+      "nume-umbre.mp3": "chirp",
+      "umbre-n1-1-d.mp3": "chirp",
+      "umbre-n1-2-d.mp3": "chirp",
+      "umbre-n1-3-d.mp3": "chirp",
+      "umbre-n1-4-d.mp3": "chirp",
+      "umbre-n1-8-d.mp3": "chirp",
+      "umbre-n1-9-d.mp3": "chirp",
+      "umbre-n1-10-d.mp3": "chirp",
+      "umbre-n1-11-d.mp3": "chirp",
+      "umbre-n1-15-d.mp3": "chirp",
+      "umbre-n1-16-d.mp3": "chirp",
+      "umbre-n1-17-d.mp3": "chirp",
+      "umbre-n2-1-d.mp3": "chirp",
+      "umbre-n2-2-d.mp3": "chirp",
+      "umbre-n2-3-d.mp3": "chirp",
+      "umbre-n2-7-d.mp3": "chirp",
+      "umbre-n2-8-d.mp3": "chirp",
+      "umbre-n2-9-d.mp3": "chirp",
+      "umbre-n2-13-d.mp3": "chirp",
+      "umbre-n2-14-d.mp3": "chirp",
+      "umbre-n2-15-d.mp3": "chirp",
+      "umbre-n3-1-d.mp3": "chirp",
+      "umbre-n3-2-d.mp3": "chirp",
+      "umbre-n3-3-d.mp3": "chirp",
+      "umbre-n3-4.mp3": "chirp",
+      "umbre-n3-5.mp3": "chirp",
+      "umbre-n3-6.mp3": "chirp",
+      "umbre-n3-7-d.mp3": "chirp",
+      "umbre-n3-8-d.mp3": "chirp",
+      "umbre-n3-9-d.mp3": "chirp",
+      "umbre-n3-10.mp3": "chirp",
+      "umbre-n3-11.mp3": "chirp",
+      "umbre-n3-12.mp3": "chirp",
+      "umbre-n3-13.mp3": "chirp",
+      "umbre-n3-14.mp3": "chirp",
+      "umbre-n3-15.mp3": "chirp",
+      "ureche-asculta.mp3": "chirp",
+      "ureche-intoarce.mp3": "chirp",
+      "ureche-rima.mp3": "chirp",
+      "ureche-rima-ascuns.mp3": "chirp",
+      "ureche-sunet.mp3": "chirp",
+      "ureche-sunet-ascuns.mp3": "chirp",
+      "ureche-floare.mp3": "chirp",
+      "ureche-soare.mp3": "chirp",
+      "ureche-pisica.mp3": "chirp",
+      "ureche-furnica.mp3": "chirp",
+      "ureche-cos.mp3": "chirp",
+      "ureche-cocos.mp3": "chirp",
+      "ureche-ou.mp3": "chirp",
+      "ureche-bou.mp3": "chirp",
+      "ureche-nor.mp3": "chirp",
+      "ureche-tractor.mp3": "chirp",
+      "ureche-leu.mp3": "chirp",
+      "ureche-curcubeu.mp3": "chirp",
+      "ureche-balon.mp3": "chirp",
+      "ureche-avion.mp3": "chirp",
+      "ureche-castel.mp3": "chirp",
+      "ureche-catel.mp3": "chirp",
+      "ureche-racheta.mp3": "chirp",
+      "ureche-trompeta.mp3": "chirp",
+      "ureche-albina.mp3": "chirp",
+      "ureche-masina.mp3": "chirp",
+      "ureche-zar.mp3": "chirp",
+      "ureche-dar.mp3": "chirp",
+      "ureche-paine.mp3": "chirp",
+      "ureche-caine.mp3": "chirp",
+      "ureche-fetita.mp3": "chirp",
+      "ureche-veverita.mp3": "chirp",
+      "ureche-capsuna.mp3": "chirp",
+      "ureche-luna.mp3": "chirp",
+      "ureche-delfin.mp3": "chirp",
+      "ureche-rechin.mp3": "chirp",
+      "ureche-nas.mp3": "chirp",
+      "ureche-ceas.mp3": "chirp",
+      "ureche-cheie.mp3": "chirp",
+      "ureche-femeie.mp3": "chirp",
+      "ureche-morcov.mp3": "chirp",
+      "ureche-broasca.mp3": "chirp",
+      "ureche-peste.mp3": "chirp",
+      "ureche-rata.mp3": "chirp",
+      "ureche-tren.mp3": "chirp",
+      "ureche-tort.mp3": "chirp",
+      "ureche-dovleac.mp3": "chirp",
+      "ureche-vaca.mp3": "chirp",
+      "ureche-sarpe.mp3": "chirp",
+      "ureche-soarece.mp3": "chirp",
+      "ureche-urs.mp3": "chirp",
+      "ureche-umbrela.mp3": "chirp",
+      "ureche-fluture.mp3": "chirp",
+      "ureche-melc.mp3": "chirp",
+      "ureche-zebra.mp3": "chirp",
+      "ureche-lamaie.mp3": "chirp",
+      "ureche-mar.mp3": "chirp",
+      "ureche-banana.mp3": "chirp",
+      "ureche-steluta.mp3": "chirp",
+      "nume-ureche.mp3": "chirp",
+      "nume-urme-litere.mp3": "chirp",
+      "urme-litere-n1-1.mp3": "chirp",
+      "urme-litere-n1-2.mp3": "chirp",
+      "urme-litere-n1-3.mp3": "chirp",
+      "urme-litere-n1-4.mp3": "chirp",
+      "urme-litere-n1-5.mp3": "chirp",
+      "urme-litere-n1-6.mp3": "chirp",
+      "urme-litere-n1-7.mp3": "chirp",
+      "urme-litere-n1-8.mp3": "chirp",
+      "urme-litere-n2-1.mp3": "chirp",
+      "urme-litere-n2-2.mp3": "chirp",
+      "urme-litere-n2-3.mp3": "chirp",
+      "urme-litere-n2-4.mp3": "chirp",
+      "urme-litere-n2-5.mp3": "chirp",
+      "urme-litere-n2-6.mp3": "chirp",
+      "urme-litere-n2-7.mp3": "chirp",
+      "urme-litere-n2-8.mp3": "chirp",
+      "urme-litere-n3-1.mp3": "chirp",
+      "urme-litere-n3-2.mp3": "chirp",
+      "urme-litere-n3-3.mp3": "chirp",
+      "urme-litere-n3-4.mp3": "chirp",
+      "urme-litere-n3-5.mp3": "chirp",
+      "urme-litere-n3-6.mp3": "chirp",
+      "urme-litere-n3-7.mp3": "chirp",
+      "urme-litere-n3-8.mp3": "chirp",
+      "urmeaza-doua-reguli.mp3": "chirp",
+      "nume-urmeaza.mp3": "chirp",
+      "nume-zece.mp3": "chirp",
+      "zece-n1-1.mp3": "chirp",
+      "zece-n1-1-d.mp3": "chirp",
+      "zece-n1-2.mp3": "chirp",
+      "zece-n1-2-d.mp3": "chirp",
+      "zece-n1-3.mp3": "chirp",
+      "zece-n1-3-d.mp3": "chirp",
+      "zece-n1-4.mp3": "chirp",
+      "zece-n1-4-d.mp3": "chirp",
+      "zece-n1-5.mp3": "chirp",
+      "zece-n1-5-d.mp3": "chirp",
+      "zece-n1-6.mp3": "chirp",
+      "zece-n1-6-d.mp3": "chirp",
+      "zece-n2-1.mp3": "chirp",
+      "zece-n2-1-d.mp3": "chirp",
+      "zece-n2-2.mp3": "chirp",
+      "zece-n2-2-d.mp3": "chirp",
+      "zece-n2-3.mp3": "chirp",
+      "zece-n2-3-d.mp3": "chirp",
+      "zece-n2-4.mp3": "chirp",
+      "zece-n2-4-d.mp3": "chirp",
+      "zece-n2-5.mp3": "chirp",
+      "zece-n2-5-d.mp3": "chirp",
+      "zece-n2-6.mp3": "chirp",
+      "zece-n2-6-d.mp3": "chirp",
+      "zece-n3-1.mp3": "chirp",
+      "zece-n3-2.mp3": "chirp",
+      "zece-n3-3.mp3": "chirp",
+      "zece-n3-3-d.mp3": "chirp",
+      "zece-n3-4.mp3": "chirp",
+      "zece-n3-4-d.mp3": "chirp",
+      "zece-n3-5.mp3": "chirp"
     }
   }
 }

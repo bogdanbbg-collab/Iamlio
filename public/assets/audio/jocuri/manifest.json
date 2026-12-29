@@ -13,7 +13,7 @@
     "vreau-para.mp3": "9b9a0ff4312803c46681e31232695e5371aedd64",
     "vreau-rosie.mp3": "e85a75560aa705d4ed78ecc36d78e810d248c569",
     "vreau-inghetata.mp3": "c18878f84efc4cf36de40385d0c9dda2f0589ae8",
-    "vreau-biscuite.mp3": "3212835eee06fa8a875f2544e0896902c52e297c",
+    "vreau-biscuite.mp3": "a56c3b604a2826bc4f83a7c60e7c66c01a05dab4",
     "cine-vaca.mp3": "3128987700a94f135385ed4e38b7811ff1032f87",
     "cine-caine.mp3": "49a751c53894b3410956ba2e51501d0ff5399234",
     "cine-pisica.mp3": "0fe6d60ba288f3e0ec0b7724fffd3307a53daada",
@@ -68,6 +68,20 @@
     "numar-18.mp3": "21808725b5e80d5355474ff6870a11a442da0099",
     "numar-19.mp3": "51882eb820410afc1a32ba08b18db5489d9e02be",
     "numar-20.mp3": "3d4d56605ee98bd7db1390034affe12817585cd8",
+    "numar-21.mp3": "d1de3c62db536496cfd33a361b2dedd4bb3b6879",
+    "numar-24.mp3": "43a627a973be3b493ff8714542981f155b9d8bbb",
+    "numar-27.mp3": "7599194bb9e76706bff63cd1ca6013d8e9a4e78a",
+    "numar-28.mp3": "10a86bd9f4f08316d9ec89300f49c116ae079659",
+    "numar-30.mp3": "ee69a954d7498fd7d4ba59bdb7d5a9210acde775",
+    "numar-32.mp3": "234bd58336da86530708b1c03f5d93ae1c447437",
+    "numar-35.mp3": "b5b7e773592083d8c4c98b390140efb3e9d78537",
+    "numar-36.mp3": "bc3380b1cbacad814ef643f85111560b674dd793",
+    "numar-40.mp3": "47ae33d83a9afe0c6053566f6a0de791ce105fbb",
+    "numar-45.mp3": "0c2814e7468986e0c408f65caa1fcb8ced32d2a7",
+    "numar-50.mp3": "d35576c63911944ca7c2ba1f0c4b72697578f0ce",
+    "numar-60.mp3": "ef7037a2a7ee90c4499aeee8e0316685c44f8269",
+    "numar-70.mp3": "d8da0ff105501dc03a695967c770e8011a8e421c",
+    "numar-80.mp3": "fa228f1dd77330f0c473aa83c5a5f747ea95771b",
     "numara.mp3": "471d0ba5776211e615ad92506dcb2685b91dc383",
     "forme.mp3": "3eee6831ca636ce9e9f2640e92964f1ebedc23c1",
     "culori.mp3": "6b8d7269bdd1539586beb2d07d0fa74cb883dd0a",
@@ -205,7 +219,7 @@
       "vreau-biscuite.mp3": [
         [
           0.6,
-          2.74
+          3.15
         ]
       ],
       "cine-vaca.mp3": [
@@ -530,6 +544,90 @@
         [
           0.6,
           1.67
+        ]
+      ],
+      "numar-21.mp3": [
+        [
+          0.6,
+          2.13
+        ]
+      ],
+      "numar-24.mp3": [
+        [
+          0.6,
+          2.28
+        ]
+      ],
+      "numar-27.mp3": [
+        [
+          0.6,
+          2.22
+        ]
+      ],
+      "numar-28.mp3": [
+        [
+          0.6,
+          1.94
+        ]
+      ],
+      "numar-30.mp3": [
+        [
+          0.6,
+          1.56
+        ]
+      ],
+      "numar-32.mp3": [
+        [
+          0.6,
+          1.76
+        ]
+      ],
+      "numar-35.mp3": [
+        [
+          0.6,
+          2.24
+        ]
+      ],
+      "numar-36.mp3": [
+        [
+          0.6,
+          2.14
+        ]
+      ],
+      "numar-40.mp3": [
+        [
+          0.6,
+          1.45
+        ]
+      ],
+      "numar-45.mp3": [
+        [
+          0.6,
+          2.16
+        ]
+      ],
+      "numar-50.mp3": [
+        [
+          0.6,
+          1.61
+        ]
+      ],
+      "numar-60.mp3": [
+        [
+          0.6,
+          1.55
+        ]
+      ],
+      "numar-70.mp3": [
+        [
+          0.6,
+          1.77
+        ]
+      ],
+      "numar-80.mp3": [
+        [
+          0.6,
+          1.43
         ]
       ],
       "numara.mp3": [
@@ -867,7 +965,7 @@
       "vreau-para.mp3": "gemini",
       "vreau-rosie.mp3": "gemini",
       "vreau-inghetata.mp3": "gemini",
-      "vreau-biscuite.mp3": "gemini",
+      "vreau-biscuite.mp3": "chirp",
       "cine-vaca.mp3": "gemini",
       "cine-caine.mp3": "gemini",
       "cine-pisica.mp3": "gemini",
@@ -922,6 +1020,20 @@
       "numar-18.mp3": "chirp",
       "numar-19.mp3": "chirp",
       "numar-20.mp3": "chirp",
+      "numar-21.mp3": "chirp",
+      "numar-24.mp3": "chirp",
+      "numar-27.mp3": "chirp",
+      "numar-28.mp3": "chirp",
+      "numar-30.mp3": "chirp",
+      "numar-32.mp3": "chirp",
+      "numar-35.mp3": "chirp",
+      "numar-36.mp3": "chirp",
+      "numar-40.mp3": "chirp",
+      "numar-45.mp3": "chirp",
+      "numar-50.mp3": "chirp",
+      "numar-60.mp3": "chirp",
+      "numar-70.mp3": "chirp",
+      "numar-80.mp3": "chirp",
       "numara.mp3": "chirp",
       "forme.mp3": "chirp",
       "culori.mp3": "chirp",
