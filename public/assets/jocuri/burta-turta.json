@@ -33,7 +33,7 @@
      "runde": [
       {"mec": "alege", "say": "fraza", "pic": "Mia are … ochi.", "buna": "doi", "rele": ["boi", "poi"], "cate": 3},
       {"mec": "alege", "say": "fraza", "pic": "Sticla are un …", "buna": "dop", "rele": ["bob", "pop"], "cate": 3},
-      {"mec": "alege", "say": "fraza", "pic": "Hopi sare în …", "buna": "baltă", "rele": ["daltă", "paltă"], "cate": 3},
+      {"mec": "alege", "say": "fraza", "pic": "Hopi sare în …", "buna": "baltă", "rele": ["daltă", "haltă"], "cate": 3},
       {
        "cate": 1,
        "din": [
@@ -45,7 +45,7 @@
        "cate": 1,
        "din": [
         {"mec": "alege", "say": "fraza", "pic": "Merele sunt …", "buna": "bune", "rele": ["dune", "pune"], "cate": 3},
-        {"mec": "alege", "say": "fraza", "pic": "Ghiozdanul stă pe …", "buna": "bancă", "rele": ["dancă", "pancă"], "cate": 3}
+        {"mec": "alege", "say": "fraza", "pic": "Mia primește un …", "buna": "dar", "rele": ["bar", "par"], "cate": 3}
        ]
       }
      ]

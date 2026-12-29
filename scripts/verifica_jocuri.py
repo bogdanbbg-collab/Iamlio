@@ -122,7 +122,8 @@ def check_place(r, game, text):
         yield from same_shadow(items, game)
 
 
-BOX_COLORS = {"rosu": "🔴🚗🟥", "albastru": "🔵🚙🟦", "galben": "🟡🚕🟨"}  # ce are, fără îndoială, o singură culoare
+BOX_COLORS = {"rosu": ("@mingerosie", "🚗", "@cubrosu"), "albastru": ("@mingealbastra", "🚙", "@cubalbastru"),
+              "galben": ("@mingegalbena", "🚕", "@cubgalben")}  # ce are, fără îndoială, o singură culoare
 
 
 def check_boxes(r, game, text):

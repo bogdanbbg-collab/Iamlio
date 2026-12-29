@@ -35,7 +35,8 @@
   // Imaginea unui lucru: emoji sau desenul lui („@forma cerc rosu”, „@degete 3”…); un text rămâne text.
   function face(pic) {
     var made = Imagini.parse(pic).made;
-    return made ? made[0](made[1]) : document.createTextNode(pic);
+    if (made) return made[0](made[1]);
+    return pic[0] === "@" ? Imagini.drawing(pic.slice(1)) : document.createTextNode(pic); // „@mingerosie” e desenul nostru
   }
 
   // La fel, dar mereu într-un nod al ei, ca să i se poată face umbra.
@@ -508,7 +509,7 @@
       var front = card.node.appendChild(el("span", "card-face"));
       if (o.legate || o.sunet) {
         front.appendChild(el("span", "card-poza", card.pic));
-        if (o.legate || card.mute) front.appendChild(el("small", "", card.name));
+        if (o.legate || card.mute && !o.fata) front.appendChild(el("small", "", card.name));
       } else front.textContent = card.pic;
       hush(card);
       card.node.addEventListener("click", function () { tap(card); });

@@ -166,5 +166,5 @@ window.Imagini = (function () {
     }), "answers" + (long ? " answers-long" : texts ? " answers-short" : " answers-pictures"), onRight);
   }
 
-  return { parse: parse, picture: picture, face: face, options: options, story: story, COLORS: COLORS };
+  return { drawing: drawing, parse: parse, picture: picture, face: face, options: options, story: story, COLORS: COLORS };
 })();
