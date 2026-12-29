@@ -2,51 +2,39 @@
   "replici": {
     "41fa9b339f968d301a608e31f0ce006907b5fcf2": {
       "fisier": "acasa/feminin/bravo-03.mp3",
-      "incercari": 1,
-      "zi": "2026-12-26",
-      "motiv": "se aude „Ura! Exact așa a fost. Bate”"
+      "incercari": 2,
+      "zi": "2026-12-28",
+      "motiv": "se aude „Ura! Exact așa a fost.”"
     },
     "f1571241bfd2cc3035a8d1b0f5fc9ea8127a0ac9": {
       "fisier": "jocuri/feminin/bravo-1.mp3",
-      "incercari": 1,
-      "zi": "2026-12-26",
-      "motiv": "se aude „palma! Bravo!”"
+      "incercari": 2,
+      "zi": "2026-12-28",
+      "motiv": "se aude „Bate palma.”"
     },
     "05f3f759cf37194743723b6f50de72159ab2e50f": {
       "fisier": "jocuri/feminin/bravo-2.mp3",
-      "incercari": 1,
-      "zi": "2026-12-26",
-      "motiv": "se aude „Da,”"
+      "incercari": 2,
+      "zi": "2026-12-28",
+      "motiv": "se aude „Bravo.”"
     },
     "fa5e3b99daeb04a3c299b90561020085a1a6e3ca": {
       "fisier": "jocuri/feminin/bravo-3.mp3",
-      "incercari": 1,
-      "zi": "2026-12-26",
-      "motiv": "se aude „corect. Super.”"
+      "incercari": 2,
+      "zi": "2026-12-28",
+      "motiv": "se aude „Da, corect.”"
     },
     "ad6bb052b411e75f1ff09c32dd73f1415e94a85b": {
       "fisier": "jocuri/feminin/bravo-4.mp3",
-      "incercari": 1,
-      "zi": "2026-12-26",
-      "motiv": "se aude „Exact”"
+      "incercari": 2,
+      "zi": "2026-12-28",
+      "motiv": "se aude „Super. Exact”"
     },
     "afaa832e7455f27e753545edbaf4afeef2bc9315": {
       "fisier": "jocuri/feminin/bravo-5.mp3",
-      "incercari": 1,
-      "zi": "2026-12-26",
+      "incercari": 2,
+      "zi": "2026-12-28",
       "motiv": "se aude „așa. Foarte bine.”"
-    },
-    "1163f54e249435b19b7c2b5c4fe4dad959b214fd": {
-      "fisier": "jocuri/feminin/face-caine.mp3",
-      "incercari": 1,
-      "zi": "2026-12-26",
-      "motiv": "se aude „Da, câinele face ham,”"
-    },
-    "8f80bd183dc185dcb195516fd6706dbe1ae25079": {
-      "fisier": "jocuri/feminin/face-pisica.mp3",
-      "incercari": 1,
-      "zi": "2026-12-26",
-      "motiv": "se aude „ham. Da, pisica face miau.”"
     },
     "053526ee5f7ada2576c1011986f84429f7dbb04c": {
       "fisier": "jocuri/feminin/face-rata.mp3",
@@ -80,21 +68,15 @@
     },
     "a6096389c57f5af8fa8428689857944a657d6ae2": {
       "fisier": "acasa/feminin/incearca-01.mp3",
-      "incercari": 1,
-      "zi": "2026-12-26",
+      "incercari": 2,
+      "zi": "2026-12-28",
       "motiv": "se aude „Aproape. Mai încearcă o dată.”"
-    },
-    "16fa1022c2d0880ed2b5e85503d96e67f1f466b7": {
-      "fisier": "acasa/feminin/incearca-02.mp3",
-      "incercari": 1,
-      "zi": "2026-12-26",
-      "motiv": "se aude „Nu-i nimic. Mai gândește-te puțin și alege din”"
     },
     "fc935214897bcb2c3ee3ec2fc572f6b5a4fc7cf0": {
       "fisier": "acasa/feminin/incearca-03.mp3",
-      "incercari": 1,
-      "zi": "2026-12-26",
-      "motiv": "se aude „nou. Oh, nu chiar. Mai încearcă. Știu că poți.”"
+      "incercari": 2,
+      "zi": "2026-12-28",
+      "motiv": "se aude „Oh, nu chiar. Mai încearcă. Știu că poți.”"
     },
     "5cc727705a4c14727528bfca4bc422354a6553d1": {
       "fisier": "acasa/feminin/replica-01.mp3",
@@ -122,6 +104,6 @@
     }
   },
   "respinse": {
-    "2026-12-26": 1
+    "2026-12-28": 2
   }
 }

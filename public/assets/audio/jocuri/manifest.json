@@ -94,8 +94,8 @@
     "bun-2.mp3": "105701d2a6c77375883994f7507a983a2e318207",
     "bun-3.mp3": "7d1ac716ba2404c8b5f7dca7e5c3281c5def8f49",
     "face-vaca.mp3": "174acbd2568c8d2c827a3dce3a7814e8b17e08af",
-    "face-caine.mp3": "c1e9b71701d7b6d91b888ef6da9c8e403986d714",
-    "face-pisica.mp3": "248ab9f87a1fccf669c7e086421fa72d7e3d28bc",
+    "face-caine.mp3": "1163f54e249435b19b7c2b5c4fe4dad959b214fd",
+    "face-pisica.mp3": "8f80bd183dc185dcb195516fd6706dbe1ae25079",
     "face-oaie.mp3": "adf2a49487b0a879b273610cdab129b19fe0bf0d",
     "face-rata.mp3": "4313038b25a4542988c45f1d6cc5a8fca2a02cad",
     "face-cocos.mp3": "a87d2db9ce9b937a607928cf3fb2af72d557df87",
@@ -691,13 +691,13 @@
       "face-caine.mp3": [
         [
           0.6,
-          3.91
+          2.93
         ]
       ],
       "face-pisica.mp3": [
         [
           0.6,
-          3.43
+          3.35
         ]
       ],
       "face-oaie.mp3": [
@@ -948,8 +948,8 @@
       "bun-2.mp3": "gemini",
       "bun-3.mp3": "gemini",
       "face-vaca.mp3": "gemini",
-      "face-caine.mp3": "chirp",
-      "face-pisica.mp3": "chirp",
+      "face-caine.mp3": "gemini",
+      "face-pisica.mp3": "gemini",
       "face-oaie.mp3": "gemini",
       "face-rata.mp3": "chirp",
       "face-cocos.mp3": "chirp",
