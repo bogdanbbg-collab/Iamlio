@@ -494,6 +494,11 @@ body.is-playing { overflow: hidden; }
 .order-item .is-many, .order-slot .is-many { font-size: clamp(1.15rem, min(7vw, 4.6vh), 2.6rem); }
 .order-item .opt-text:only-child, .order-slot .opt-text:only-child { font-size: clamp(1.2rem, min(5vw, 4.6vh), 1.9rem); }
 .order-item .e-una:only-child, .order-slot .e-una:only-child { font-size: clamp(2rem, min(10vw, 8vh), 4.2rem); font-weight: 800; line-height: 1.5; }
+/* patru bucăți sau mai puține: pe tabletă și pe calculator au loc să fie mari */
+@media (min-width: 700px) and (min-height: 600px) {
+  .order-items:not(:has(.order-item:nth-child(5))) .order-item:has(.opt-icon:not(.is-many) + .opt-text) { min-width: min(20vw, 160px); padding: 10px 16px; }
+  .order-items:not(:has(.order-item:nth-child(5))) .order-item .opt-icon:not(.is-many) { font-size: min(11vh, 6.4rem); }
+}
 #area:has(.order-item .e-una:only-child) :is(.order-slot, .order-item) { min-height: clamp(56px, 14vh, 122px); } /* și locul gol, ca să nu crească la umplere */
 
 /* prima pagină */
@@ -653,6 +658,8 @@ body.is-playing { overflow: hidden; }
   .cutii-podea { --buc: min(23vh, 9.4vw); gap: 4px 8px; padding: 4px 8px; }
   .cutii-rand { --lat: min(16.5vw, 46vh); gap: 8px; }
   .cutii-rand.cu-3 { --lat: 72px; }
+  .joaca .answers-long:not(.e-citit) .choice { padding: 6px 4px; }
+  .answers-long:not(.e-citit) .opt-text { font-size: 1.15rem; }
   .letters { gap: 3px; }
   .letter { width: max(44px, min(15vh, (100vw - 194px) / var(--n, 6) - 4px)); }
   .letters:has(.letter:nth-child(9)) { flex-wrap: wrap; gap: 6px 8px; } /* nouă litere: două rânduri, cu imaginea mai mică */
