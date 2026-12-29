@@ -164,6 +164,7 @@ body.is-playing { overflow: hidden; }
 .choices-text .choice { width: clamp(84px, min(25vw, 19vh), 150px); font-size: clamp(2.6rem, min(12vw, 10vh), 4.6rem); font-weight: 800; }
 /* 3–4 ani: cât mai mari */
 .de-3-4 .choice { width: min(43vw, 26vh, 300px); font-size: min(27vw, 16.5vh, 190px); }
+.de-3-4 .choices-text .choice { font-size: min(22vw, 13vh, 150px); }
 /* patru variante: două pe rând, iar pe ecranul lat, toate pe un rând */
 .choices.cu-4 { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; }
 .choices-text.cu-4 .choice { width: clamp(84px, min(25vw, 15vh), 150px); }
