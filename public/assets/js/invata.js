@@ -121,6 +121,7 @@
       var id = lesson.id + "-p" + (n + 1);
       J.scene(lesson.scene);
       var o = screen.en ? { id: id, say: [id, "en-" + slug(screen.en)], text: screen.say + " „" + screen.en + "”" } : { id: id };
+      o.choose = "acum-alege";
       if (screen.gata) o.praise = function () { return id + "-d"; }; // ce se aude după reușită, în locul laudei
       Mecanici.run(screen, o);
     };

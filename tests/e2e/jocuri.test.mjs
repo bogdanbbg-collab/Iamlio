@@ -2218,6 +2218,7 @@ test("citește: vagonul se trage sau se atinge la rând, vocea spune cuvântul a
     assert.deepEqual(await layoutProblems(p), []);
     assert.equal(await p.getAttribute(".citeste-tren", "aria-label"), "Trenul: RAC");
     assert.equal(await p.textContent("#area .choices").then((t) => /[a-z]/i.test(t)), false, "numele imaginilor nu se văd");
+    assert.ok(await p.evaluate(() => Joaca.textOf("acum-alege")), "îndemnul care vine odată cu variantele are text");
     await p.locator('.choice[aria-label="rață"]').click();
     assert.doesNotMatch(await said(), /rac/i);
     assert.equal(await barOf(p), before);
