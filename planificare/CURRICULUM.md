@@ -733,11 +733,11 @@ Au câte trei niveluri: cele 9 jocuri dintâi (✅), `toba`, cele trei cu silabe
 | `forme` ✅ | Culori și forme | 2 forme | 4 forme și mărimi | regulă dublă: cercul roșu | LOCUL | gata | mic | 4 |  |
 | `bate` | Bate din labe! | Lio bate, copilul repetă | copilul bate singur | două cuvinte: care e mai lung? | BATE | de făcut (pilot) | mediu | 1 | Bat din labe |
 | `toba` ✅ | Toba lui Lio | repetă 2 bătăi | 3–4 bătăi, tare și încet | ritm cu pauză | RITM | gata | mic | 2 |  |
-| `umbre` | A cui e umbra? | 3 umbre foarte diferite | 4 umbre | umbre apropiate (câine, vulpe, lup) | LOCUL | piesele există; umbra se face din imagine | mic | 4 |  |
+| `umbre` ✅ | A cui e umbra? | 3 umbre foarte diferite | 4 umbre | umbre apropiate (vulpe, lup, pisică); și invers: care e umbra lui? | LOCUL, ALEGE | gata | mic | 4 |  |
 | `ascunselea` ✅ | Unde s-a ascuns Mia? | „în” și „pe” | „sub”, „lângă”, „în spatele” | două indicii; se ascunde Hopi | SCENĂ | gata | mediu | 4 |  |
-| `curatenie` | Strânge jucăriile | 2 cutii | 3 cutii | se schimbă regula: culoare, apoi fel | COȘ | gata; de extins la 3 coșuri | mic | 4 |  |
+| `curatenie` ✅ | Strânge jucăriile | 2 cutii | 3 cutii | se schimbă regula: culoare, apoi fel | CUTII | gata | mic | 4 |  |
 | `drumulet` ✅ | Drumul cu degetul | linie dreaptă, lată | drumuri cotite, late | valuri, o buclă și spirale | URMĂ | gata | mediu | 2 |  |
-| `puzzle` | Puzzle din povești | 2–3 piese | 4–6 piese | 9 piese | LOCUL | tăierea imaginii e de făcut | mic | 4 |  |
+| `puzzle` ✅ | Puzzle din povești | 2–3 piese | 4–6 piese | până la 9 piese, cu poza mică alături | PUZZLE | gata | mic | 4 |  |
 
 ### Jocuri, 5–6 ani
 
@@ -747,7 +747,7 @@ Au câte trei niveluri: cele 9 jocuri dintâi (✅), `toba`, cele trei cu silabe
 | `numara` ✅ | Numără cu Lio | până la 6 | până la 10, amestecate | până la 20, grupate câte zece | NUMĂRĂ | gata | mic | 3 | O labă, un număr |
 | `perechi` ✅ | Găsește perechile | 2–3 perechi | 4–6 perechi | imagine cu prima literă | PERECHI | gata | mic | 3 |  |
 | `silabe-tren` | Trenul silabelor | lipește 2 silabe | 3 silabe, vagoane amestecate | un vagon în plus | BATE, TREN | de făcut (pilot) | mediu | 1 | Bat din labe |
-| `ureche` | Memorie cu sunete | perechi de sunete | cuvinte care rimează | cuvinte cu același prim sunet | ASCULTĂ, PERECHI | de făcut | mic | 3 | Urechea de leu |
+| `ureche` ✅ | Memorie cu sunete | cuvinte spuse de Lio și imaginile lor (nu avem sunete reale) | cuvinte care rimează | cuvinte cu același prim sunet | ASCULTĂ, PERECHI | gata | mic | 3 | Urechea de leu |
 | `labirint` ✅ | Labirintul lui Pufi | drum scurt | fundături | adună literele unui cuvânt (LIO, MIA…) pe drum | LABIRINT | gata | mediu | 3 |  |
 | `zece` ✅ | Prietenii lui zece | cu degete la vedere | degetele ascunse sub păturică | fără degete: perechi, trei prieteni, „care nu fac zece?” (în loc de ceasul de nisip) | DEGETE | gata | mediu | 2 | Prietenii lui zece |
 | `diferente` | Găsește diferențele | 3 diferențe mari | 5 diferențe | 7 diferențe mici | DIFERENȚE | de făcut; imagini de pregătit | mediu | 3 |  |
@@ -765,9 +765,9 @@ Au câte trei niveluri: cele 9 jocuri dintâi (✅), `toba`, cele trei cu silabe
 | `burta-turta` ✅ | Burtă sau turtă? | doar b și d, mari | în cuvinte | în propoziții scurte: „Hopi sare în …” baltă, daltă | URMĂ, COȘ | gata | mic | 2 | Burtă și turtă |
 | `ceasornicar` ✅ | Ceasornicarul | ora fixă | jumătate și sfert | „peste 20 de minute e…” | CEAS | gata | mediu | 5 | Brațele-ceas |
 | `piata` ✅ | La piață cu Lio | plătește suma exactă | calculează restul | alege produsele care costă exact cât bugetul | PIAȚA | gata | mare | 5 |  |
-| `salturi` | Săriturile lui Lio | din 2 în 2, din 5 în 5, din 10 în 10 | din 3 în 3, din 4 în 4 | găsește numărul care lipsește | SALTURI | de făcut | mediu | 5 | Salturile |
+| `salturi` ✅ | Săriturile lui Lio | din 2 în 2, din 5 în 5, din 10 în 10 | din 3 în 3, din 4 în 4 | găsește numărul care lipsește | SALTURI | gata | mediu | 5 | Salturile |
 | `capitan` ✅ | Căpitanul Lio | 3 comenzi: înainte, stânga, dreapta | ocolește obstacole | repară un plan greșit (în loc de „repetă de 3 ori”) | LABIRINT | gata | mediu | 7 | Ochi de far |
-| `trenul-frazei` | Trenul propoziției | 3 cuvinte | 5 cuvinte și punct | întrebare sau mirare | TREN | după TREN, rămân textele | mic | 5 | Trenul sunetelor |
+| `trenul-frazei` ✅ | Trenul propoziției | 3 cuvinte | 5 cuvinte și punct | întrebare sau mirare | TREN | gata | mic | 5 | Trenul sunetelor |
 
 
 ## 5. Ordinea în care le facem

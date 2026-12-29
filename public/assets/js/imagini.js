@@ -151,6 +151,13 @@ window.Imagini = (function () {
     return node;
   }
 
+  // O pagină dintr-o poveste (la puzzle). Varianta ei mică o face scripts/stories.py la publicare; fără ea, imaginea întreagă.
+  function story(path) {
+    var small = path.replace(/\.\w+$/, "-mic.webp");
+    var known = Iamlio.versioned(small);
+    return known === small ? path : known;
+  }
+
   function options(list, right, onRight) {
     var texts = !list.some(function (o) { var p = parse(o); return p.icon || p.flag || p.drawing || p.clock || p.made; });
     var long = texts && list.some(function (o) { return o.length > 3; });
@@ -159,5 +166,5 @@ window.Imagini = (function () {
     }), "answers" + (long ? " answers-long" : texts ? " answers-short" : " answers-pictures"), onRight);
   }
 
-  return { parse: parse, picture: picture, face: face, options: options, COLORS: COLORS };
+  return { parse: parse, picture: picture, face: face, options: options, story: story, COLORS: COLORS };
 })();

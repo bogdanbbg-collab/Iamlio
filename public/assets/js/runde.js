@@ -1,5 +1,5 @@
 /* Felurile de runde ale jocurilor (assets/jocuri/<joc>.json), înregistrate lângă mecanicile din mecanici.js: hraneste, alege,
-   loc, numara, perechi, cuvant, socoteste, sir; plus cos și ordine, care sunt și provocările de la sfârșitul lecțiilor.
+   loc, cutii, puzzle, numara, perechi, cuvant, socoteste, sir; plus cos și ordine, care sunt și provocările de la sfârșitul lecțiilor.
    Lucrurile unui joc sunt scrise o singură dată, în „lucruri” (tools.words): { id: [imaginea, numele, replica lui] }, iar rundele
    le cheamă după id. Ce se confundă stă în „seamana” (tools.alike) și nu apare niciodată în aceeași rundă.
    Câmpurile fiecărui fel de rundă sunt descrise în planificare/jocuri/SPEC.md și verificate de scripts/verifica_jocuri.py. */
@@ -36,6 +36,69 @@
   function face(pic) {
     var made = Imagini.parse(pic).made;
     return made ? made[0](made[1]) : document.createTextNode(pic);
+  }
+
+  // La fel, dar mereu într-un nod al ei, ca să i se poată face umbra.
+  function photo(pic) {
+    var node = face(pic);
+    if (node.nodeType !== 3) return node;
+    var holder = el("span", "piesa-poza");
+    holder.appendChild(node);
+    return holder;
+  }
+
+  // Piese de dus la locul lor: tras cu degetul sau atinsă piesa, apoi locul. pieces: [{ node, line }], homes: butoane.
+  // fits(piesa, locul); put(piesa, locul) pune piesa în pagină și dă nodul peste care aterizează; done ca la orice rundă.
+  function placing(pieces, homes, fits, put, done) {
+    var selected = null;
+    var left = pieces.length;
+
+    function select(piece) {
+      if (selected) selected.node.classList.remove("is-selected");
+      selected = piece;
+      if (piece) piece.node.classList.add("is-selected");
+    }
+
+    function place(piece, home, ghost) {
+      if (home.disabled || !fits(piece, home)) {
+        if (ghost) ghost.back();
+        if (home.disabled) return;
+        J.wrong(piece.node);
+        piece.mistakes = (piece.mistakes || 0) + 1;
+        if (piece.mistakes >= HINT_AFTER) homes.forEach(function (h) { h.classList.toggle("is-hint", !h.disabled && fits(piece, h)); });
+        return;
+      }
+      select(null);
+      homes.forEach(function (h) { h.classList.remove("is-hint"); });
+      ghost = ghost || J.lift(piece.node);
+      var landing = put(piece, home);
+      piece.node.disabled = true;
+      piece.node.classList.add("is-gone");
+      left--;
+      if (left) {
+        ghost.into(landing, function () {
+          home.classList.add("is-full");
+          Efecte.burstAt(home, 14, 200);
+          J.notes(J.SOUND.good);
+          if (piece.line && !J.isLocked()) J.say(piece.line);
+        });
+      } else done(function (ready) {
+        ghost.into(landing, function () {
+          home.classList.add("is-full");
+          ready();
+        });
+      });
+    }
+
+    homes.forEach(function (home) {
+      home.addEventListener("click", function () { if (!J.isLocked() && selected) place(selected, home); });
+    });
+    pieces.forEach(function (piece) {
+      J.draggable(piece.node, function () { return homes; }, function (home, ghost) { place(piece, home, ghost); }, function () {
+        select(piece);
+        if (piece.line) J.say(piece.line);
+      });
+    });
   }
 
   // Răspunsul bun zboară de pe butonul lui în locul liber din socoteală sau din șir.
@@ -110,21 +173,30 @@
     J.area.appendChild(box);
   });
 
-  // ---------- ALEGE: { buna: id sau text, rele: […] (fără ea, celelalte lucruri), cate: câte variante, pic: imaginea de sus } ----------
+  // ---------- ALEGE: { buna: id sau text, rele: […] (fără ea, celelalte lucruri), cate: câte variante, pic: imaginea de sus,
+  //   umbra: „sus” (se vede umbra: a cui e?) sau „jos” (se vede lucrul: care e umbra lui?) } ----------
 
   add("alege", function (o, tools, done) {
-    if (o.pic) pictureOf(tools, o.pic);
+    var top = o.pic || o.umbra ? pictureOf(tools, o.pic || o.buna) : null;
+    if (o.umbra) J.area.classList.add("cu-umbra");
+    if (o.umbra === "sus") top.classList.add("e-umbra");
     if (o.scrie) J.show(tools.id, o.scrie); // cuvântul se aude, dar nu se poate copia de pe ecran
     var chosen = company(tools, [o.buna], o.rele, o.cate);
     if (chosen.every(function (id) { return isText(id, tools) && id.length > 3; })) { // cuvinte și adunări: unul sub altul
       tools.options(chosen, o.buna, function () { done(); });
       return;
     }
-    var options = chosen.map(function (id) {
+    var options = chosen.map(function (id, i) {
       var x = thing(tools, id);
-      return { node: face(x.pic), label: x.name, right: id === o.buna };
+      if (o.umbra !== "jos") return { node: face(x.pic), label: x.name, right: id === o.buna };
+      var shadow = photo(x.pic);
+      shadow.classList.add("e-umbra");
+      return { node: shadow, label: "Umbra " + (i + 1), right: id === o.buna };
     });
-    J.choices(options, "cu-" + options.length + (isText(o.buna, tools) ? " choices-text" : ""), function () { done(); });
+    J.choices(options, "cu-" + options.length + (isText(o.buna, tools) ? " choices-text" : ""), function (missed, node) {
+      if (o.umbra) (o.umbra === "sus" ? top : node.firstChild).classList.remove("e-umbra"); // umbra prinde culoare
+      done();
+    });
   });
 
   // ---------- LOCUL: { piese: [id, …], casa: „umbra” sau „cos” } ----------
@@ -135,18 +207,10 @@
     var homes = el("div", "homes");
     var pieces = el("div", "pieces");
     var tints = J.shuffle(Object.keys(Imagini.COLORS));
-    var selected = null;
-    var left = items.length;
-    var homeNodes = [];
 
     function makePiece(item) {
-      var node = face(item.pic);
-      if (node.nodeType === 3) {
-        var holder = el("span", "piesa-poza");
-        holder.appendChild(node);
-        return holder;
-      }
-      if (!node.style.color) node.style.color = Imagini.COLORS[tints[items.indexOf(item)]]; // o formă fără culoarea ei
+      var node = photo(item.pic);
+      if (node.classList.contains("shape") && !node.style.color) node.style.color = Imagini.COLORS[tints[items.indexOf(item)]]; // o formă fără culoarea ei
       return node;
     }
 
@@ -162,74 +226,137 @@
       return node;
     }
 
-    function select(entry) {
-      if (selected) selected.node.classList.remove("is-selected");
-      selected = entry;
-      if (entry) entry.node.classList.add("is-selected");
-    }
-
-    function place(entry, home, ghost) {
-      if (home.disabled || home.dataset.key !== entry.item.id) {
-        if (ghost) ghost.back();
-        if (home.disabled) return;
-        J.wrong(entry.node);
-        entry.mistakes++;
-        if (entry.mistakes >= HINT_AFTER) {
-          homeNodes.forEach(function (h) { h.classList.toggle("is-hint", h.dataset.key === entry.item.id); });
-        }
-        return;
-      }
-      select(null);
-      home.disabled = true;
-      home.classList.remove("is-hint");
-      ghost = ghost || J.lift(entry.node);
-      var piece = makePiece(entry.item);
-      home.appendChild(piece);
-      entry.node.disabled = true;
-      entry.node.classList.add("is-gone");
-      left--;
-      if (left) {
-        ghost.into(piece, function () {
-          home.classList.add("is-full");
-          Efecte.burstAt(home, 14, 200);
-          J.notes(J.SOUND.good);
-          if (entry.item.line && !J.isLocked()) J.say(entry.item.line);
-        });
-      } else done(function (ready) {
-        ghost.into(piece, function () {
-          home.classList.add("is-full");
-          ready();
-        });
-      });
-    }
-
     var homeOrder = J.shuffle(items);
     var pieceOrder = J.shuffle(items);
     // nicio piesă nu stă chiar sub locul ei: altfel nu mai e nimic de căutat
     while (pieceOrder.some(function (item, i) { return item === homeOrder[i]; })) pieceOrder = J.shuffle(items);
 
     homeOrder.forEach(function (item) {
-      var home = button("nest", undefined, "Locul pentru " + item.name);
+      var home = homes.appendChild(button("nest", undefined, "Locul pentru " + item.name));
       home.dataset.key = item.id;
       home.appendChild(makeHome(item));
-      home.addEventListener("click", function () { if (!J.isLocked() && selected) place(selected, home); });
-      homeNodes.push(home);
-      homes.appendChild(home);
     });
-    pieceOrder.forEach(function (item) {
-      var node = button("piece", undefined, item.name);
-      var entry = { item: item, node: node, mistakes: 0 };
+    var list = pieceOrder.map(function (item) {
+      var node = pieces.appendChild(button("piece", undefined, item.name));
       node.appendChild(makePiece(item));
-      J.draggable(node, function () { return homeNodes; }, function (home, ghost) { place(entry, home, ghost); }, function () {
-        select(entry);
-        if (item.line) J.say(item.line);
-      });
-      pieces.appendChild(node);
+      return { item: item, node: node, line: item.line };
     });
+    placing(list, Array.from(homes.children), function (piece, home) { return home.dataset.key === piece.item.id; }, function (piece, home) {
+      home.disabled = true;
+      return home.appendChild(makePiece(piece.item));
+    }, done);
     [homes, pieces].forEach(function (row) {
       row.classList.add("cu-" + items.length);
       J.area.appendChild(row);
     });
+  });
+
+  // ---------- CUTII: { cutii: [{ semn: id sau culoare: „rosu”, ce: [id, …] }, …], altfel: aceleași lucruri, împărțite după altă
+  //   regulă, apoi: replica regulii noi } ----------
+
+  // Lucrurile stau împrăștiate pe jos, fiecare cu o singură cutie a lui.
+  add("cutii", function (o, tools, done) {
+    var FEM = { rosu: "roșie", galben: "galbenă", albastru: "albastră", verde: "verde", mov: "mov" };
+
+    function tidy(boxes, finished) {
+      var floor = el("div", "cutii-podea");
+      var row = el("div", "cutii-rand cu-" + boxes.length);
+      var homes = J.shuffle(boxes).map(function (box) {
+        var sign = box.semn && thing(tools, box.semn);
+        var home = row.appendChild(button("lada", undefined, sign ? "Cutia cu " + sign.name : "Cutia " + FEM[box.culoare]));
+        home.dataset.key = box.ce.join(" ");
+        home.appendChild(el("span", "lada-in"));
+        var front = home.appendChild(el("span", "lada-fata"));
+        if (sign) front.appendChild(el("span", "lada-semn")).appendChild(face(sign.pic));
+        else front.style.setProperty("--cutie", Imagini.COLORS[box.culoare]);
+        return home;
+      });
+      var pieces = J.shuffle(boxes.reduce(function (all, box) { return all.concat(box.ce); }, [])).map(function (id) {
+        var item = thing(tools, id);
+        var node = floor.appendChild(button("jucarie", undefined, item.name));
+        node.appendChild(photo(item.pic));
+        return { item: item, node: node, line: item.line };
+      });
+      floor.style.setProperty("--n", Math.ceil(pieces.length / 2));
+      placing(pieces, homes, function (piece, home) { return home.dataset.key.split(" ").indexOf(piece.item.id) !== -1; },
+        function (piece, home) { return home.firstChild.appendChild(photo(piece.item.pic)); }, finished);
+      J.area.textContent = "";
+      J.area.appendChild(floor);
+      J.area.appendChild(row);
+    }
+
+    tidy(o.cutii, o.altfel ? function (animate) {
+      animate(function () {
+        J.notes(J.SOUND.good);
+        J.later(700, function () { // o clipă se vede că totul e strâns, apoi jucăriile ies din nou
+          J.ask(o.apoi);
+          tidy(o.altfel, done);
+        });
+      });
+    } : done);
+  });
+
+  // ---------- PUZZLE: { poza: „stories/<poveste>/images/pagina-01.webp”, coloane, randuri, model: true } ----------
+
+  // Fără `model`, poza se vede ștearsă chiar pe tablă; cu el, tabla e goală, iar poza întreagă stă alături, mică: atinsă, apare o
+  // clipă și pe tablă.
+  add("puzzle", function (o, tools, done) {
+    var url = 'url("' + Imagini.story(o.poza) + '")';
+    var game = el("div", "puzzle are-" + o.coloane + " pe-" + o.randuri + (o.model ? " cu-model" : ""));
+    game.style.setProperty("--c", o.coloane);
+    game.style.setProperty("--r", o.randuri);
+    var board = el("div", "puzzle-tabla");
+    var tray = el("div", "puzzle-piese");
+    var places = [];
+
+    function part(n) {
+      var node = el("span", "puzzle-parte");
+      var x = n % o.coloane, y = Math.floor(n / o.coloane);
+      node.style.backgroundImage = url;
+      node.style.backgroundPosition = (o.coloane > 1 ? 100 * x / (o.coloane - 1) : 0) + "% " + (o.randuri > 1 ? 100 * y / (o.randuri - 1) : 0) + "%";
+      return node;
+    }
+
+    for (var n = 0; n < o.coloane * o.randuri; n++) places.push(n);
+    var homes = places.map(function (n) {
+      var home = board.appendChild(button("puzzle-loc", undefined, "Rândul " + (Math.floor(n / o.coloane) + 1) + ", locul " + (n % o.coloane + 1)));
+      home.appendChild(part(n)).classList.add("e-model");
+      home.dataset.n = n;
+      home.dataset.mic = 0.6; // piesa e cât locul ei: se micșorează când ajunge deasupra, ca să se vadă unde cade
+      return home;
+    });
+    var order = J.shuffle(places);
+    while (order.join() === places.join()) order = J.shuffle(places);
+    var pieces = order.map(function (n, i) {
+      var node = tray.appendChild(button("puzzle-piesa", undefined, "Piesa " + (i + 1)));
+      node.dataset.n = n;
+      node.appendChild(part(n));
+      return { n: n, node: node };
+    });
+    placing(pieces, homes, function (piece, home) { return Number(home.dataset.n) === piece.n; }, function (piece, home) {
+      home.disabled = true;
+      return home.appendChild(part(piece.n));
+    }, function (animate) {
+      done(function (ready) {
+        animate(function () {
+          game.classList.add("e-gata");
+          ready();
+        });
+      });
+    });
+    if (o.model) {
+      var model = game.appendChild(button("puzzle-model", undefined, "Poza întreagă: arat-o pe tablă"));
+      model.style.backgroundImage = url;
+      model.addEventListener("click", function () {
+        if (J.isLocked() || game.classList.contains("cu-ajutor")) return;
+        J.notes(J.SOUND.flip);
+        game.classList.add("cu-ajutor");
+        J.later(2500, function () { game.classList.remove("cu-ajutor"); });
+      });
+    }
+    game.appendChild(board);
+    game.appendChild(tray);
+    J.area.appendChild(game);
   });
 
   // ---------- NUMĂRĂ: { cate, ce: id, printre: [alt id, câte], zeci: câte cutii pline, max } ----------
@@ -278,16 +405,21 @@
       "choices-text", function () { done(); });
   });
 
-  // ---------- PERECHI: { din: [id, …], cate: perechi, litere: true = imaginea cu prima ei literă } ----------
+  // ---------- PERECHI: { din: [id, …], cate: perechi, litere: true = imaginea cu prima ei literă,
+  //   sunet: true = cuvântul spus de Lio cu imaginea lui, legate: [[id, id], …] = perechile (rime, același sunet), fata: true = se văd } ----------
 
   add("perechi", function (o, tools, done) {
-    var things = company(tools, [], o.din, o.cate).map(function (id) { return thing(tools, id); });
+    var things = o.legate ? J.shuffle(o.legate).slice(0, o.cate) : company(tools, [], o.din, o.cate).map(function (id) { return thing(tools, id); });
     var cards = [];
     var openCard = null;
     var busy = false;
     var left = things.length;
 
-    function speak(card) { if (o.litere && card.line) J.say(card.line); } // cuvântul se aude, ca să i se caute prima literă
+    // cuvântul se aude, ca să i se caute perechea; la „sunet”, imaginea tace: altfel cuvântul ei ar fi răspunsul
+    function speak(card) { if ((o.litere || o.legate || card.mute) && card.line) J.say(card.line); }
+
+    // Cartonașul care vorbește arată un difuzor; cu sunetul oprit, arată chiar lucrul, ca jocul să meargă și așa.
+    function hush(card) { if (card.mute) card.node.firstChild.firstChild.textContent = Efecte.isMuted() ? card.pic : "🔊"; }
 
     function close(card) {
       card.node.classList.remove("is-open");
@@ -299,6 +431,7 @@
     function tap(card) {
       if (busy || J.isLocked() || card.node.classList.contains("is-open")) return;
       J.notes(J.SOUND.flip);
+      hush(card);
       card.node.classList.remove("is-closing", "is-hint");
       card.node.classList.add("is-open");
       card.node.setAttribute("aria-label", card.name);
@@ -318,17 +451,19 @@
           Efecte.burstAt(c.node, 16, 220);
         });
         left--;
-        if (!left) done();
+        var both = o.legate && [first.line, card.line]; // se aud una după alta: așa se aude și ce au la fel
+        if (!left) done(undefined, both && both.concat(tools.praise()));
         else {
           J.notes(J.SOUND.good);
-          speak(card);
+          if (both) J.say(both);
+          else speak(card);
         }
         return;
       }
       first.missed++;
       speak(card);
       busy = true;
-      J.later(1000, function () {
+      J.later(o.fata ? 500 : 1000, function () {
         busy = false;
         close(first);
         close(card);
@@ -336,20 +471,32 @@
     }
 
     things.forEach(function (x) {
+      if (o.legate) {
+        var a = thing(tools, x[0]), b = thing(tools, x[1]);
+        a.twin = b;
+        b.twin = a;
+        cards.push(a, b);
+        return;
+      }
       var one = { pic: x.pic, name: x.name, line: x.line };
       var letter = x.name && x.name[0].toUpperCase();
       var two = o.litere ? { pic: letter, name: "litera " + letter } : { pic: x.pic, name: x.name, line: x.line };
+      if (o.sunet) two.mute = true;
       one.twin = two;
       two.twin = one;
       cards.push(one, two);
     });
     cards = J.shuffle(cards);
-    var box = el("div", "cards cards-" + things.length);
+    var box = el("div", "cards cards-" + things.length + (o.fata ? " pe-fata" : "") + (o.legate || o.sunet ? " cu-nume" : ""));
     cards.forEach(function (card, i) {
       card.missed = 0;
-      card.label = "Cartonașul " + (i + 1);
+      card.label = o.fata ? card.name : "Cartonașul " + (i + 1);
       card.node = button("card", undefined, card.label);
-      card.node.appendChild(el("span", "card-face", card.pic));
+      var front = card.node.appendChild(el("span", "card-face"));
+      if (o.legate || o.sunet) {
+        front.appendChild(el("span", "card-poza", card.pic));
+        if (o.legate || card.mute) front.appendChild(el("small", "", card.name));
+      } else front.textContent = card.pic;
       card.node.addEventListener("click", function () { tap(card); });
       box.appendChild(card.node);
     });

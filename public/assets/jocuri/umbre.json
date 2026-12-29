@@ -1,0 +1,204 @@
+{
+ "jocuri": [
+  {
+   "id": "umbre",
+   "age": "3-4",
+   "title": "A cui e umbra?",
+   "icon": "🔦",
+   "scene": "padure",
+   "color": "#DDD8F5",
+   "niveluri": [
+    {
+     "titlu": "Umbre foarte diferite",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "alege", "say": "umbre-cui", "buna": "elefant", "rele": ["peste", "fluture"], "cate": 3, "umbra": "sus", "gata": "Da! E umbra elefantului!"},
+        {"mec": "alege", "say": "umbre-cui", "buna": "girafa", "rele": ["testoasa", "stea"], "cate": 3, "umbra": "sus", "gata": "Da! E umbra girafei!"},
+        {"mec": "alege", "say": "umbre-cui", "buna": "fluture", "rele": ["elefant", "cheie"], "cate": 3, "umbra": "sus", "gata": "Da! E umbra fluturelui!"},
+        {"mec": "alege", "say": "umbre-cui", "buna": "umbrela", "rele": ["caine", "para"], "cate": 3, "umbra": "sus", "gata": "Da! E umbra umbrelei!"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "loc", "say": "umbre-loc", "piese": ["melc", "avion"], "casa": "umbra"},
+        {"mec": "loc", "say": "umbre-loc", "piese": ["elefant", "stea"], "casa": "umbra"},
+        {"mec": "loc", "say": "umbre-loc", "piese": ["peste", "casa"], "casa": "umbra"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "alege", "say": "umbre-cui", "buna": "testoasa", "rele": ["cocos", "racheta"], "cate": 3, "umbra": "sus", "gata": "Da! E umbra broaștei țestoase!"},
+        {"mec": "alege", "say": "umbre-cui", "buna": "rac", "rele": ["girafa", "luna"], "cate": 3, "umbra": "sus", "gata": "Da! E umbra crabului!"},
+        {"mec": "alege", "say": "umbre-cui", "buna": "cocos", "rele": ["peste", "casa"], "cate": 3, "umbra": "sus", "gata": "Da! E umbra cocoșului!"},
+        {"mec": "alege", "say": "umbre-cui", "buna": "iepure", "rele": ["floare", "avion"], "cate": 3, "umbra": "sus", "gata": "Da! E umbra iepurelui!"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "loc", "say": "umbre-loc", "piese": ["caine", "umbrela", "peste"], "casa": "umbra"},
+        {"mec": "loc", "say": "umbre-loc", "piese": ["cheie", "elefant", "ciuperca"], "casa": "umbra"},
+        {"mec": "loc", "say": "umbre-loc", "piese": ["girafa", "mar", "fluture"], "casa": "umbra"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "alege", "say": "umbre-cui", "buna": "camila", "rele": ["banana", "fluture"], "cate": 3, "umbra": "sus", "gata": "Da! E umbra cămilei!"},
+        {"mec": "alege", "say": "umbre-cui", "buna": "cangur", "rele": ["testoasa", "umbrela"], "cate": 3, "umbra": "sus", "gata": "Da! E umbra cangurului!"},
+        {"mec": "alege", "say": "umbre-cui", "buna": "veverita", "rele": ["peste", "racheta"], "cate": 3, "umbra": "sus", "gata": "Da! E umbra veveriței!"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Patru umbre",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "alege", "say": "umbre-cui", "buna": "pinguin", "rele": ["peste", "melc", "girafa"], "cate": 4, "umbra": "sus", "gata": "Da! E umbra pinguinului!"},
+        {"mec": "alege", "say": "umbre-cui", "buna": "arici", "rele": ["fluture", "cocos", "caine"], "cate": 4, "umbra": "sus", "gata": "Da! E umbra ariciului!"},
+        {"mec": "alege", "say": "umbre-cui", "buna": "rata", "rele": ["iepure", "rac", "elefant"], "cate": 4, "umbra": "sus", "gata": "Da! E umbra raței!"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "loc", "say": "umbre-loc", "piese": ["caine", "cocos", "testoasa", "fluture"], "casa": "umbra"},
+        {"mec": "loc", "say": "umbre-loc", "piese": ["iepure", "girafa", "peste", "rata"], "casa": "umbra"},
+        {"mec": "loc", "say": "umbre-loc", "piese": ["pisica", "elefant", "melc", "pinguin"], "casa": "umbra"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "alege", "say": "umbre-cui", "buna": "veverita", "rele": ["cangur", "caine", "rata"], "cate": 4, "umbra": "sus", "gata": "Da! E umbra veveriței!"},
+        {"mec": "alege", "say": "umbre-cui", "buna": "camila", "rele": ["elefant", "girafa", "porc"], "cate": 4, "umbra": "sus", "gata": "Da! E umbra cămilei!"},
+        {"mec": "alege", "say": "umbre-cui", "buna": "delfin", "rele": ["testoasa", "cocos", "rac"], "cate": 4, "umbra": "sus", "gata": "Da! E umbra delfinului!"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "loc", "say": "umbre-loc", "piese": ["para", "ciuperca", "cheie", "stea"], "casa": "umbra"},
+        {"mec": "loc", "say": "umbre-loc", "piese": ["floare", "mar", "umbrela", "luna"], "casa": "umbra"},
+        {"mec": "loc", "say": "umbre-loc", "piese": ["racheta", "casa", "banana", "ciuperca"], "casa": "umbra"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "alege", "say": "umbre-cui", "buna": "crocodil", "rele": ["caine", "peste", "arici"], "cate": 4, "umbra": "sus", "gata": "Da! E umbra crocodilului!"},
+        {"mec": "alege", "say": "umbre-cui", "buna": "flamingo", "rele": ["pui", "melc", "girafa"], "cate": 4, "umbra": "sus", "gata": "Da! E umbra păsării flamingo!"},
+        {"mec": "alege", "say": "umbre-cui", "buna": "cerb", "rele": ["iepure", "elefant", "cocos"], "cate": 4, "umbra": "sus", "gata": "Da! E umbra cerbului!"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Umbre care seamănă",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "alege", "say": "umbre-cui", "buna": "vulpe", "rele": ["iepuras", "soricel"], "cate": 3, "umbra": "sus", "gata": "Da! E umbra vulpii!"},
+        {"mec": "alege", "say": "umbre-cui", "buna": "lup", "rele": ["iepuras", "ursulet"], "cate": 3, "umbra": "sus", "gata": "Da! E umbra lupului!"},
+        {"mec": "alege", "say": "umbre-cui", "buna": "motan", "rele": ["soricel", "ursulet"], "cate": 3, "umbra": "sus", "gata": "Da! E umbra pisicuței!"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "alege", "say": "Care e umbra raței?", "buna": "rata", "rele": ["pui", "flamingo"], "cate": 3, "umbra": "jos"},
+        {"mec": "alege", "say": "Care e umbra lebedei?", "buna": "lebada", "rele": ["pui", "cocos"], "cate": 3, "umbra": "jos"},
+        {"mec": "alege", "say": "Care e umbra puiului?", "buna": "pui", "rele": ["lebada", "pinguin"], "cate": 3, "umbra": "jos"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "alege", "say": "umbre-cui", "buna": "capra", "rele": ["camila", "porc"], "cate": 3, "umbra": "sus", "gata": "Da! E umbra caprei!"},
+        {"mec": "alege", "say": "umbre-cui", "buna": "cerb", "rele": ["porc", "oaie"], "cate": 3, "umbra": "sus", "gata": "Da! E umbra cerbului!"},
+        {"mec": "alege", "say": "umbre-cui", "buna": "vaca", "rele": ["girafa", "oaie"], "cate": 3, "umbra": "sus", "gata": "Da! E umbra vacii!"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "alege", "say": "Care e umbra vulpii?", "buna": "vulpe", "rele": ["lup", "iepuras"], "cate": 3, "umbra": "jos"},
+        {"mec": "alege", "say": "Care e umbra lupului?", "buna": "lup", "rele": ["motan", "vulpe"], "cate": 3, "umbra": "jos"},
+        {"mec": "alege", "say": "Care e umbra iepurașului?", "buna": "iepuras", "rele": ["vulpe", "soricel"], "cate": 3, "umbra": "jos"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "alege", "say": "Care e umbra delfinului?", "buna": "delfin", "rele": ["peste", "balena", "crocodil"], "cate": 4, "umbra": "jos"},
+        {"mec": "alege", "say": "Care e umbra câinelui?", "buna": "caine", "rele": ["cerb", "porc", "camila"], "cate": 4, "umbra": "jos"},
+        {"mec": "alege", "say": "Care e umbra pisicii?", "buna": "pisica", "rele": ["capra", "girafa", "oaie"], "cate": 4, "umbra": "jos"}
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "lucruri": {
+  "caine": ["🐕", "câinele"],
+  "pisica": ["🐈", "pisica"],
+  "iepure": ["🐇", "iepurele"],
+  "elefant": ["🐘", "elefantul"],
+  "girafa": ["🦒", "girafa"],
+  "testoasa": ["🐢", "broasca țestoasă"],
+  "peste": ["🐟", "peștele"],
+  "fluture": ["🦋", "fluturele"],
+  "melc": ["🐌", "melcul"],
+  "rac": ["🦀", "crabul"],
+  "camila": ["🐪", "cămila"],
+  "cangur": ["🦘", "cangurul"],
+  "veverita": ["🐿", "veverița"],
+  "arici": ["🦔", "ariciul"],
+  "cocos": ["🐓", "cocoșul"],
+  "rata": ["🦆", "rața"],
+  "lebada": ["🦢", "lebăda"],
+  "pui": ["🐤", "puiul"],
+  "pinguin": ["🐧", "pinguinul"],
+  "flamingo": ["🦩", "pasărea flamingo"],
+  "cerb": ["🦌", "cerbul"],
+  "capra": ["🐐", "capra"],
+  "oaie": ["🐑", "oaia"],
+  "vaca": ["🐄", "vaca"],
+  "porc": ["🐖", "porcul"],
+  "vulpe": ["🦊", "vulpea"],
+  "lup": ["🐺", "lupul"],
+  "iepuras": ["🐰", "iepurașul"],
+  "soricel": ["🐭", "șoricelul"],
+  "ursulet": ["🐻", "ursulețul"],
+  "motan": ["🐱", "pisicuța"],
+  "delfin": ["🐬", "delfinul"],
+  "rechin": ["🦈", "rechinul"],
+  "balena": ["🐳", "balena"],
+  "crocodil": ["🐊", "crocodilul"],
+  "avion": ["✈️", "avionul"],
+  "racheta": ["🚀", "racheta"],
+  "cheie": ["🔑", "cheia"],
+  "umbrela": ["☂️", "umbrela"],
+  "casa": ["🏠", "casa"],
+  "floare": ["🌷", "laleaua"],
+  "ciuperca": ["🍄", "ciuperca"],
+  "stea": ["⭐", "steaua"],
+  "luna": ["🌙", "luna"],
+  "para": ["🍐", "para"],
+  "banana": ["🍌", "banana"],
+  "mar": ["🍎", "mărul"]
+ },
+ "replici": {
+  "umbre-cui": "Uite o umbră! Ghici a cui e!",
+  "umbre-loc": "Pune-i fiecăruia umbra lui!"
+ }
+}

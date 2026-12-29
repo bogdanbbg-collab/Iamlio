@@ -21,6 +21,7 @@ const GAMES = ["hraneste", "animale", "forme", "litere", "numara", "perechi", "c
 const read = (path) => JSON.parse(readFileSync(join(BUILT, path), "utf-8"));
 // Toate jocurile scrise în assets/jocuri/<joc>.json (cele cu silabe sunt jucate în silabe.test.mjs)
 const TILES = read("assets/jocuri/index.json").jocuri.filter((g) => !g.tehnica);
+const TILES78 = read("assets/jocuri/index.json").jocuri.filter((g) => g.age === "7-8").map((g) => g.id);
 const FILES = Object.fromEntries(TILES.map((g) => [g.id, read(`assets/jocuri/${g.fisier}.json`)]));
 const roundsOf = (level) => level.runde.flatMap((r) => r.din && !r.mec ? r.din : [r]);
 const contentOf = (id) => FILES[id.replace(/-\d$/, "")].jocuri[0].niveluri[(id.match(/-(\d)$/)?.[1] || 1) - 1];
@@ -82,7 +83,7 @@ async function openFresh(p, game) {
 const layoutProblems = (p) => p.evaluate(() => {
   const found = [];
   const boxes = [];
-  for (const e of document.querySelectorAll("#game button, #area .sum, #area .sum-ajutor:not(:empty), #area .sequence, #area .slots, #area .lesson-picture, #area .order-done, #area .mec-urma, #area .ceas-cadran, #area .scena-tabla, #area .lab-tabla, #area .lab-sir, #area .lab-cuvant, #area .piata-pusculita, #area .ritm-semne, #area .ritm-prieten, #area .sufla-text, #area .sufla-desen, #area .degete-mana, #area .piata-marfa, #area .piata-tejghea, #area .taie-masa, #area .mec-jos p:not(:empty), #area .opt, #ask, #game-title")) {
+  for (const e of document.querySelectorAll("#game button, #area .sum, #area .sum-ajutor:not(:empty), #area .sequence, #area .slots, #area .lesson-picture, #area .order-done, #area .mec-urma, #area .ceas-cadran, #area .scena-tabla, #area .lab-tabla, #area .lab-sir, #area .lab-cuvant, #area .piata-pusculita, #area .ritm-semne, #area .ritm-prieten, #area .sufla-text, #area .sufla-desen, #area .degete-mana, #area .piata-marfa, #area .piata-tejghea, #area .taie-masa, #area .mec-jos p:not(:empty), #area .opt, #area .puzzle-tabla, #area .salt-sir, #area .tren-sir, #ask, #game-title")) {
     const r = e.getBoundingClientRect();
     if (!r.width || getComputedStyle(e).visibility === "hidden") continue;
     const name = `${e.className || e.id} ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}`;
@@ -115,7 +116,7 @@ const roundNow = (p, id) => p.evaluate(() => JSON.parse(sessionStorage.getItem("
 
 // Un „copil” care încearcă pe rând tot ce se poate atinge, până câștigă runda.
 async function playRound(p, id) {
-  await p.evaluate(async ({ r, solver }) => {
+  await p.evaluate(async ({ r, solver, words }) => {
     const all = (s) => [...document.querySelectorAll(`#area ${s}`)];
     const steps = () => document.querySelectorAll("#progress .is-on").length;
     const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -127,6 +128,27 @@ async function playRound(p, id) {
         if (piece.disabled || done()) break;
         piece.click();
         home.click();
+      }
+    } else if (r.mec === "cutii") {
+      for (const stage of [r.cutii, r.altfel].filter(Boolean)) {
+        for (let i = 0; i < 40 && !all(".jucarie:not(:disabled)").length; i++) await wait(200); // jucăriile ies din nou
+        for (const toy of all(".jucarie")) for (const box of all(".lada")) if (!toy.disabled) { toy.click(); box.click(); }
+        if (all(".jucarie:not(:disabled)").length) throw new Error(`au rămas jucării pe jos: ${JSON.stringify(stage)}`);
+      }
+    } else if (r.mec === "puzzle") {
+      for (const piece of all(".puzzle-piesa")) for (const place of all(".puzzle-loc")) if (!piece.disabled) { piece.click(); place.click(); }
+    } else if (r.mec === "salturi" && r.lipsa === undefined) {
+      for (let n = r.de + r.pas; n <= r.pana; n += r.pas) document.querySelector(`#area [data-n="${n}"]`).click();
+    } else if (r.mec === "salturi") {
+      for (const tile of all(".salt-varianta")) if (!done()) tile.click();
+    } else if (r.mec === "tren") {
+      for (const word of [...r.fraza.slice(0, -1).split(" "), ...(r.finaluri ? [r.fraza.slice(-1)] : [])]) all(".tren-vagon:not(:disabled)").find((n) => n.dataset.cuvant === word).click();
+    } else if (r.mec === "perechi" && (r.legate || r.sunet)) {
+      const cards = all(".card").map((node) => [node, node.querySelector(".card-poza").textContent]);
+      const pairs = r.legate ? r.legate.map((pair) => pair.map((id) => words[id][0])) : r.din.map((id) => [words[id][0], words[id][0]]);
+      for (const [one, two] of pairs) {
+        const a = cards.find(([, pic]) => pic === one), b = cards.findLast(([, pic]) => pic === two);
+        if (a) { a[0].click(); b[0].click(); }
       }
     } else if (r.mec === "perechi") {
       const cards = all(".card");
@@ -189,7 +211,7 @@ async function playRound(p, id) {
       for (const choice of all(".choice")) if (!done()) choice.click();
     }
     all("button").forEach((b) => b.classList.add("is-old")); // și bancnotele de pe tejghea sunt ale acestei runde
-  }, { r: await roundNow(p, id), solver: mazeWay.toString() });
+  }, { r: await roundNow(p, id), solver: mazeWay.toString(), words: FILES[id.replace(/-\d$/, "")].lucruri || {} });
 }
 
 // Un nivel întreg, de la prima rundă la stele.
@@ -342,7 +364,7 @@ test("jocuri: vârsta aleasă se ține minte, iar de pe prima pagină se ajunge 
   await p.waitForSelector(".tile");
   await p.click('.age[data-age="7-8"]');
   await p.reload();
-  assert.deepEqual(await p.$$eval(".tile", (t) => t.map((x) => x.dataset.game)), ["liniuta", ...TILES.filter((g) => g.age === "7-8").map((g) => g.id)]);
+  assert.deepEqual(await p.$$eval(".tile", (t) => t.map((x) => x.dataset.game)), TILES78);
 });
 
 test("jocuri: accesibilitate (axe, WCAG 2.1 AA)", async () => {
@@ -604,6 +626,209 @@ test("jocuri: fiecare joc merge până la capăt și cu sunetul oprit", async ()
   });
 });
 
+// ---------- jocurile cu cutii, umbre, puzzle, cuvinte auzite, salturi și trenul propoziției ----------
+
+// O anumită rundă (a câta din fișier), cu fereastra ei; sunetul e pornit, dar vocile se termină imediat.
+async function openRound(p, id, n) {
+  await p.goto(`${BASE}/robots.txt`);
+  await p.evaluate(([key, k]) => sessionStorage.setItem("iamlio-in-joc", JSON.stringify({ id: key, round: 1, mistakes: 0, more: { runde: [0, k, 0, 0, 0] } })), [id, n]);
+  await open(p, id);
+  return roundsOf(contentOf(id))[n];
+}
+const oneMore = (p) => p.waitForFunction(() => document.querySelectorAll("#progress .is-on").length === 2);
+const mistakesOf = (p) => p.evaluate(() => JSON.parse(sessionStorage.getItem("iamlio-in-joc")).mistakes);
+async function dragTo(p, from, to) {
+  const [a, b] = [await p.locator(from).first().boundingBox(), await p.locator(to).first().boundingBox()];
+  await p.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+  await p.mouse.down();
+  await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 8 });
+}
+
+test("curățenie: jucăria se trage în cutie, iar la nivelul 3 aceleași jucării ies din nou și regula se schimbă", async () => {
+  for (const size of ["telefon mic", "telefon culcat, scund", "telefon cu bare", "tabletă"]) {
+    const p = await page(SCREENS[size]);
+    const r = await openRound(p, "curatenie-3", 9);
+    const name = (id) => FILES.curatenie.lucruri[id][1];
+    const boxOf = (boxes, id) => `.lada[data-key="${boxes.find((b) => b.ce.includes(id)).ce.join(" ")}"]`;
+    const toys = r.cutii.flatMap((b) => b.ce);
+    const names = () => p.$$eval(".jucarie", (n) => n.map((x) => x.getAttribute("aria-label")).sort());
+    const before = await names();
+    await dragTo(p, `.jucarie[aria-label="${name(toys[0])}"]`, boxOf(r.cutii, toys[0]));
+    await p.mouse.up();
+    await p.waitForSelector(".lada .piesa-poza");
+    // două greșeli cu aceeași jucărie: cutia ei strălucește, dar jucăria rămâne jos
+    const wrong = boxOf(r.cutii, r.cutii[1].ce[0]);
+    for (let i = 0; i < 2; i++) { await p.click(`.jucarie[aria-label="${name(toys[1])}"]`); await p.click(wrong); }
+    assert.equal(await p.locator(".lada.is-hint").getAttribute("data-key"), r.cutii[0].ce.join(" "));
+    for (const id of toys.slice(1)) for (const place of [`.jucarie[aria-label="${name(id)}"]`, boxOf(r.cutii, id)]) { await p.focus(place); await p.keyboard.press("Enter"); }
+    assert.deepEqual(await layoutProblems(p), [], `${size}: cutiile pline`);
+    await p.waitForFunction((n) => document.querySelectorAll("#area .jucarie:not(:disabled)").length === n, toys.length);
+    assert.equal(await p.textContent("#ask"), r.apoi);
+    assert.deepEqual(await names(), before, "aceleași jucării");
+    assert.equal(await p.locator(".lada").count(), r.altfel.length);
+    assert.equal(await stepsOf(p), 1, "runda nu s-a terminat");
+    assert.deepEqual(await layoutProblems(p), [], `${size}: a doua regulă`);
+    for (const id of toys) { await p.click(`.jucarie[aria-label="${name(id)}"]`); await p.click(boxOf(r.altfel, id)); }
+    await oneMore(p);
+    assert.deepEqual(p.problems, []);
+    await p.context().close();
+  }
+});
+
+test("umbre: umbra e chiar iconița, fără culori; numele ei nu dă răspunsul, iar la reușită prinde culoare", async () => {
+  const p = await page(SCREENS.telefon);
+  const dark = (selector) => p.$$eval(selector, (n) => n.map((x) => getComputedStyle(x).filter));
+  await openRound(p, "umbre-1", 0);
+  assert.deepEqual(await dark(".lesson-picture .ico"), ["brightness(0)"]);
+  assert.equal(await p.getAttribute(".lesson-picture", "aria-hidden"), "true");
+  const n = roundsOf(contentOf("umbre-3")).findIndex((r) => r.umbra === "jos");
+  const r = await openRound(p, "umbre-3", n);
+  assert.deepEqual(await dark(".choice > *"), Array(r.cate).fill("brightness(0)"));
+  assert.deepEqual(await p.$$eval(".choice", (x) => x.map((c) => c.getAttribute("aria-label"))), Array.from({ length: r.cate }, (_, i) => `Umbra ${i + 1}`));
+  const right = `.choice:has-text("${FILES.umbre.lucruri[r.buna][0]}")`;
+  for (const c of await p.locator(`.choice:not(:has-text("${FILES.umbre.lucruri[r.buna][0]}"))`).all()) await c.click();
+  assert.match(await p.getAttribute(right, "class"), /is-hint/);
+  await p.focus(right);
+  await p.keyboard.press("Enter");
+  assert.deepEqual(await dark(`${right} > *`), ["none"]);
+  await oneMore(p);
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("puzzle: piesa se trage la locul ei, după două greșeli locul bun se vede, iar poza mică se poate arăta pe tablă", async () => {
+  for (const size of ["telefon mic", "telefon culcat, scund", "tabletă"]) {
+    const p = await page(SCREENS[size]);
+    const pictures = [];
+    p.on("response", (x) => { if (x.url().includes("/stories/")) pictures.push([x.status(), new URL(x.url()).pathname]); });
+    const n = roundsOf(contentOf("puzzle-3")).findIndex((r) => r.randuri === 3);
+    const r = await openRound(p, "puzzle-3", n);
+    assert.equal(await p.locator(".puzzle-piesa").count(), 9);
+    assert.ok(pictures.length && pictures.every(([status, path]) => status === 200 && path.endsWith("-mic.webp")), `poza mică: ${pictures}`);
+    assert.ok(pictures.some(([, path]) => path === `/${r.poza.replace(".webp", "-mic.webp")}`));
+    const seen = () => p.$eval(".e-model", (x) => getComputedStyle(x).visibility);
+    assert.equal(await seen(), "hidden");
+    await p.click(".puzzle-model");
+    assert.equal(await seen(), "visible");
+    await p.waitForFunction(() => getComputedStyle(document.querySelector("#area .e-model")).visibility === "hidden");
+    await dragTo(p, '.puzzle-piesa[data-n="4"]', '.puzzle-loc[data-n="4"]');
+    await p.waitForFunction(() => { // lângă locul ei, piesa se face mai mică decât el
+      const a = document.querySelector(".luat .puzzle-parte").getBoundingClientRect(), b = document.querySelector('.puzzle-loc[data-n="4"]').getBoundingClientRect();
+      return a.width < b.width * 0.9;
+    });
+    await p.mouse.up();
+    await p.waitForSelector('.puzzle-loc[data-n="4"].is-full');
+    for (const wrong of [1, 2]) { await p.click('.puzzle-piesa[data-n="0"]'); await p.click(`.puzzle-loc[data-n="${wrong}"]`); }
+    assert.equal(await p.locator(".puzzle-loc.is-hint").getAttribute("data-n"), "0");
+    for (const k of [0, 1, 2, 3, 5, 6, 7, 8]) for (const place of [`.puzzle-piesa[data-n="${k}"]`, `.puzzle-loc[data-n="${k}"]`]) { await p.focus(place); await p.keyboard.press("Enter"); }
+    await oneMore(p);
+    assert.deepEqual(p.problems, []);
+    await p.context().close();
+  }
+});
+
+test("ureche: difuzorul spune cuvântul, iar cu sunetul oprit arată lucrul; rimele se aud una după alta", async () => {
+  const p = await page(SCREENS["telefon mic"]);
+  const word = (id) => FILES.ureche.lucruri[id];
+  await openRound(p, "ureche-1", 0);
+  const speaker = p.locator(".card:has(small)").first();
+  const picture = await speaker.locator(".card-poza").textContent();
+  await speaker.click();
+  assert.equal(await speaker.locator(".card-poza").textContent(), "🔊", "nu se vede ce e");
+  await p.click(".sound-btn");
+  await openRound(p, "ureche-1", 0);
+  const quiet = p.locator(".card:has(small)").first();
+  await quiet.click();
+  assert.notEqual(await quiet.locator(".card-poza").textContent(), "🔊");
+  assert.ok(picture);
+  await p.click(".sound-btn");
+  const r = await openRound(p, "ureche-2", 0);
+  const shown = await p.$$eval(".card", (n) => n.map((x) => x.getAttribute("aria-label")));
+  assert.equal(shown.length, 4, "pe față: fiecare cartonaș are numele lui");
+  const pairs = r.legate.map((pair) => pair.map((id) => word(id)[1])).filter((pair) => shown.includes(pair[0]));
+  await p.click(`.card[aria-label="${pairs[0][0]}"]`);
+  await p.click(`.card[aria-label="${pairs[1][0]}"]`);
+  await p.waitForFunction(() => !document.querySelector("#area .is-open"));
+  assert.equal(await mistakesOf(p), 0, "o pereche nepotrivită nu e o greșeală");
+  for (const pair of pairs) for (const name of pair) { await p.focus(`.card[aria-label="${name}"]`); await p.keyboard.press("Enter"); }
+  assert.match(await p.textContent("#ask"), new RegExp(pairs[1].join(".+"), "i"));
+  await oneMore(p);
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("salturi: Lio se trage pe piatra lui sau se atinge piatra; după două greșeli piatra bună strălucește; merge din tastatură", async () => {
+  for (const size of ["telefon mic", "telefon culcat", "telefon culcat, scund", "tabletă"]) {
+    const p = await page(SCREENS[size]);
+    const r = await openRound(p, "salturi-2", 3); // din patru în patru, până la douăzeci
+    const stone = (n) => `.salt-piatra[data-n="${n}"]`;
+    const lio = () => p.$eval(".salt-lio", (n) => Number(n.parentNode.querySelector("button").dataset.n));
+    assert.equal(await lio(), r.de);
+    await p.click(stone(r.pas - 1));
+    assert.equal(await lio(), r.de, "piatra greșită nu îl mută");
+    await p.click(stone(r.pas + 1));
+    assert.match(await p.getAttribute(stone(r.pas), "class"), /is-hint/);
+    await dragTo(p, ".salt-lio", stone(r.pas));
+    await p.mouse.up();
+    assert.equal(await lio(), r.pas);
+    assert.equal(await p.locator("#area .is-hint").count(), 0);
+    assert.deepEqual(await layoutProblems(p), [], size);
+    for (let n = 2 * r.pas; n <= r.pana; n += r.pas) { await p.focus(stone(n)); await p.keyboard.press("Enter"); }
+    await oneMore(p);
+    const gap = await openRound(p, "salturi-3", 0);
+    await dragTo(p, `.salt-varianta:text-is("${gap.lipsa}")`, ".salt-numar.e-gol");
+    await p.mouse.up();
+    await oneMore(p);
+    assert.deepEqual(p.problems, []);
+    await p.context().close();
+  }
+});
+
+test("trenul propoziției: fiecare propoziție încape întreagă pe ecran, cu toate vagoanele la locul lor", async () => {
+  for (const size of ["telefon mic", "telefon culcat", "telefon culcat, scund", "telefon cu bare"]) {
+    const p = await page(SCREENS[size]);
+    for (const level of [1, 2, 3]) for (const [n, r] of roundsOf(contentOf(`trenul-frazei-${level}`)).entries()) {
+      await openRound(p, `trenul-frazei-${level}`, n);
+      const words = [...r.fraza.slice(0, -1).split(" "), ...(r.finaluri ? [r.fraza.slice(-1)] : [])];
+      for (const word of words.slice(0, -1)) await p.click(`.tren-vagon[data-cuvant="${word}"]:not(:disabled)`);
+      assert.deepEqual(await layoutProblems(p), [], `${size}: ${r.fraza}`);
+      assert.equal(await stepsOf(p), 1);
+      await p.click(`.tren-vagon[data-cuvant="${words.at(-1)}"]`);
+      assert.equal(await p.$$eval(".tren-loc", (x) => x.map((y) => y.textContent).join(" ").replace(/ ([.?!])$/, "$1")), r.fraza);
+      assert.deepEqual(await layoutProblems(p), [], `${size}: ${r.fraza}`);
+    }
+    assert.deepEqual(p.problems, []);
+    await p.context().close();
+  }
+});
+
+test("trenul propoziției: vagonul greșit se întoarce, indiciul îl arată pe cel bun, iar altă ordine corectă se primește", async () => {
+  const p = await page(SCREENS.telefon);
+  const file = structuredClone(FILES["trenul-frazei"]);
+  file.jocuri[0].niveluri[0].runde[0] = { mec: "tren", say: "tren-ordine", fraza: "Azi Mia desenează acasă.", altele: ["Azi desenează Mia acasă."], gata: "Azi Mia desenează acasă. Bravo!" };
+  await p.route("**/assets/jocuri/trenul-frazei.json*", (x) => x.fulfill({ json: file }));
+  await openFresh(p, "trenul-frazei-1");
+  const wagon = (w) => `.tren-vagon[data-cuvant="${w}"]`;
+  await p.click(wagon("acasă"));
+  await p.click(wagon("Mia"));
+  assert.match(await p.getAttribute(wagon("Azi"), "class"), /is-hint/);
+  assert.equal(await p.locator(".tren-loc.is-full").count(), 0);
+  await dragTo(p, wagon("acasă"), '.tren-loc[data-loc="3"]'); // și un cuvânt din mijloc se poate pune direct la locul lui
+  await p.mouse.up();
+  await p.waitForSelector('.tren-loc[data-loc="3"].is-full');
+  for (const w of ["Azi", "desenează", "Mia"]) { await p.focus(wagon(w)); await p.keyboard.press("Enter"); }
+  assert.match(await p.textContent("#ask"), /^(?!.*Azi Mia)/, "lauda nu spune altă ordine decât cea de pe ecran");
+  await p.waitForFunction(() => document.querySelectorAll("#progress .is-on").length === 1);
+  const sign = await openRound(p, "trenul-frazei-3", 0);
+  for (const w of sign.fraza.slice(0, -1).split(" ")) await p.click(wagon(w));
+  await p.click(wagon("!"));
+  assert.equal(await stepsOf(p), 1, "semnul greșit nu termină propoziția");
+  await p.click(wagon("?"));
+  await oneMore(p);
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
 test("o atingere dublă pe „Am înțeles” nu sare peste o explicație și nu alege un răspuns", async () => {
   const p = await page(SCREENS.telefon, false);
   await p.goto(`${BASE}/invata/#opuse`);
@@ -860,6 +1085,14 @@ async function playLesson(p, lesson, mistakes) {
         for (const value of [...screen.bani].reverse()) for (; left >= value; left -= value) all(`.piata-portofel [data-lei="${value}"]`)[0].click();
         all(".mec-gata")[0].click();
         return all("button").forEach((b) => b.classList.add("is-old")); // și bancnotele de pe tejghea sunt ale ecranului acesta
+      }
+      if (screen?.mec === "salturi") {
+        for (const n of screen.lipsa === undefined ? all(".salt-piatra").map((b) => Number(b.dataset.n)).filter((n) => n > screen.de && !((n - screen.de) % screen.pas)) : []) document.querySelector(`#area [data-n="${n}"]`).click();
+        return all(".salt-varianta").find((b) => b.textContent === String(screen.lipsa))?.click();
+      }
+      if (screen?.mec === "tren") {
+        for (const w of [...screen.fraza.slice(0, -1).split(" "), ...(screen.finaluri ? [screen.fraza.slice(-1)] : [])]) all(".tren-vagon:not(:disabled)").find((b) => b.dataset.cuvant === w).click();
+        return;
       }
       if (screen?.mec === "taie") {
         while (all(".taie-turta").length) all(".taie-turta")[0].click();

@@ -9,9 +9,10 @@ planificare/jocuri/SPEC.md. Nu poate judeca dacă un enunț e adevărat sau frum
 
 import re
 import sys
+from functools import lru_cache
 
 import lectii
-from verifica_lectii import DRAWINGS, EMOJI, FLAGS, FREE, PRACTICE, SCENES, code, icon_codes, made
+from verifica_lectii import DRAWINGS, EMOJI, FLAGS, FREE, ICONS, PRACTICE, SCENES, code, icon_codes, made
 
 LEVELS, ROUNDS = 3, 5
 # Jocurile de dinaintea nivelurilor: stelele lor vechi sunt ale nivelului 1. Lista e închisă; un joc nou nu primește `vechi`.
@@ -63,9 +64,37 @@ def check_choose(r, game, text):
         yield "ori toate variantele sunt din `lucruri`, ori niciuna"
     if not enough([right], wrong, count, game):
         yield f"nu ajung variante care să nu semene ({count})"
+    if "umbra" in r:
+        if r["umbra"] not in ("sus", "jos") or "pic" in r or unknown([right, *wrong], game):
+            yield "`umbra` e sus sau jos, fără `pic`, cu variante din `lucruri`"
+        else:
+            yield from same_shadow([right, *wrong], game)
     ask = re.search(r"literă (începe|se termină) cuvântul (\w+)\?", text)
     if ask and ask[2][0 if ask[1] == "începe" else -1].upper() != right:
         yield f"„{ask[2]}” nu {ask[1]} cu {right}"
+
+
+SHADOWS = 0.12  # cât din cele două umbre, puse una peste alta, trebuie să difere ca un copil să le deosebească sigur
+
+
+@lru_cache(maxsize=None)
+def silhouette(emoji):
+    """Umbra unei iconițe, mică: ce e plin (1) și ce e gol (0)."""
+    from PIL import Image
+
+    with Image.open(ICONS / f"{code(emoji)}.webp") as image:
+        return [a > 127 for a in image.convert("RGBA").getchannel("A").resize((48, 48)).tobytes()]
+
+
+def same_shadow(ids, game):
+    """Umbrele care nu se pot deosebi sigur (🐻 și 🐼 au aceeași umbră)."""
+    pictures = {x: game["lucruri"][x][0] for x in ids}
+    drawn = {x: silhouette(p) for x, p in pictures.items() if EMOJI.fullmatch(p) and (ICONS / f"{code(p)}.webp").exists()}
+    for i, a in enumerate(drawn):
+        for b in list(drawn)[i + 1:]:
+            both, either = (sum(f(x, y) for x, y in zip(drawn[a], drawn[b])) for f in (lambda x, y: x and y, lambda x, y: x or y))
+            if 1 - both / either < SHADOWS:
+                yield f"umbrele seamănă prea mult: {a} și {b}"
 
 
 def check_place(r, game, text):
@@ -83,7 +112,54 @@ def check_place(r, game, text):
         homes = [re.sub(r" (rosu|galben|albastru|verde|mov)", "", p) for p in pictures]  # umbra nu are culoare
     if None in homes or len(set(homes)) != len(homes) or alike(items, game.get("seamana", [])):
         yield "două locuri arată la fel, deci nu se vede unde merge piesa"
+    elif r["casa"] == "umbra":
+        yield from same_shadow(items, game)
 
+
+BOX_COLORS = {"rosu": "🔴🚗🟥", "albastru": "🔵🚙🟦", "galben": "🟡🚕🟨"}  # ce are, fără îndoială, o singură culoare
+
+
+def check_boxes(r, game, text):
+    words, before = game.get("lucruri", {}), None
+    if ("altfel" in r) != ("apoi" in r):
+        yield "`altfel` (a doua regulă) merge împreună cu `apoi`, replica ei"
+    for boxes in [r.get("cutii", [])] + ([r["altfel"]] if "altfel" in r else []):
+        things = [x for b in boxes for x in b.get("ce", [])]
+        signs = [b["semn"] for b in boxes if "semn" in b]
+        if unknown(things + signs, game):
+            yield f"nu sunt în `lucruri`: {unknown(things + signs, game)}"
+            return
+        if not 2 <= len(boxes) <= 3 or not 3 <= len(things) <= 6 or any(not 1 <= len(b.get("ce", [])) <= 3 for b in boxes):
+            yield "2–3 cutii, cu 3–6 lucruri în total, cel mult trei într-o cutie"
+        if len(set(things)) != len(things) or len({words[x][0] for x in things}) != len(things):
+            yield "un lucru apare de două ori"
+        if len(signs) not in (0, len(boxes)) or len({b.get("semn") or b.get("culoare") for b in boxes}) != len(boxes):
+            yield "fiecare cutie are semnul ei, iar toate sunt ori cu `semn`, ori cu `culoare`"
+        for b in boxes:
+            if "culoare" in b and any(words[x][0] not in BOX_COLORS.get(b["culoare"], "") for x in b["ce"]):
+                yield f"în cutia „{b['culoare']}” e ceva de altă culoare"
+        if before is not None:
+            if sorted(things) != sorted(x for b in before for x in b["ce"]):
+                yield "la a doua regulă sunt alte lucruri"
+            if {frozenset(b["ce"]) for b in boxes} == {frozenset(b["ce"]) for b in before} or ("culoare" in boxes[0]) == ("culoare" in before[0]):
+                yield "a doua regulă trebuie să fie alta: întâi culoarea, apoi felul (sau invers)"
+        before = boxes
+
+
+PAGE = re.compile(r"stories/([a-z0-9-]+)/images/[a-z0-9-]+\.webp")
+
+
+def check_puzzle(r, game, text):
+    page = PAGE.fullmatch(r.get("poza", ""))
+    if not page or not (lectii.ROOT / "public" / page[0]).is_file():
+        yield f"imaginea „{r.get('poza')}” nu există (stories/<poveste>/images/pagina-01.webp)"
+        return
+    story = lectii.read(lectii.ROOT / "public" / "stories" / page[1] / "story.json", {})
+    if story.get("verified") is False or story.get("approved") is not None:
+        yield f"povestea „{page[1]}” nu e publicată sau e personalizată"
+    columns, rows = r.get("coloane", 0), r.get("randuri", 0)
+    if not 2 <= columns <= 3 or not 1 <= rows <= 3 or rows > columns:
+        yield "`coloane` e 2 sau 3, iar `randuri` de la 1 la 3, cel mult câte coloane: 2, 3, 4, 6 sau 9 piese"
 
 def check_count(r, game, text):
     others = r.get("printre", ["", 0])
@@ -103,7 +179,40 @@ def check_count(r, game, text):
         yield "replica trebuie să spună ce se numără („Numără doar…”)"
 
 
+def plain_word(word):
+    return word.lower().translate(str.maketrans("âî", "îî"))
+
+
+def first_sound(word):
+    """Primul sunet, după litere: „ce”, „ci”, „ghe”… nu sună ca „ca” și „ga”."""
+    soft = re.match(r"([cg])(h?)[ei]", word)
+    return {"c": "k", "ch": "k", "g": "g", "gh": "g"}[soft[1] + soft[2]] if soft and soft[2] else soft[1] + "e" if soft else {"c": "k"}.get(word[0], word[0])
+
+
+def check_heard_pairs(r, game):
+    """`legate`: perechi care rimează („rima”) sau încep cu același sunet („sunet”), fără o a doua pereche posibilă."""
+    words, pairs = game.get("lucruri", {}), r["legate"]
+    ids = [x for pair in pairs for x in pair]
+    if unknown(ids, game) or len(set(ids)) != len(ids) or any(len(p) != 2 or len(words[x]) != 3 for p in pairs for x in p if x in words):
+        yield "`legate`: perechi de lucruri diferite, fiecare cu replica lui"
+        return
+    if r.get("dupa") not in ("rima", "sunet") or not 2 <= r.get("cate", 0) <= min(4, len(pairs)):
+        yield "`dupa` e rima sau sunet, iar `cate` e între 2 și 4 perechi"
+        return
+    key = (lambda x: plain_word(words[x][1])[-2:]) if r["dupa"] == "rima" else (lambda x: first_sound(plain_word(words[x][1])))
+    for a, b in pairs:
+        if key(a) != key(b):
+            yield f"„{a}” și „{b}” nu se potrivesc ({r['dupa']})"
+    if len({key(a) for a, _ in pairs}) != len(pairs):
+        yield "două perechi se potrivesc și între ele"
+
+
 def check_pairs(r, game, text):
+    if "legate" in r:
+        yield from check_heard_pairs(r, game)
+        return
+    if r.get("sunet") and any(len(game.get("lucruri", {}).get(x, [])) != 3 for x in r.get("din", [])):
+        yield "la `sunet`, fiecare lucru are replica lui"
     pool, words = r.get("din", []), game.get("lucruri", {})
     if unknown(pool, game):
         yield f"nu sunt în `lucruri`: {unknown(pool, game)}"
@@ -195,12 +304,12 @@ def check_order(r, game, text):
 
 
 # Rundele din runde.js; cele din mecanici.js se verifică la fel ca în lecții (verifica_lectii.py).
-KINDS = {"hraneste": check_feed, "alege": check_choose, "loc": check_place, "numara": check_count, "perechi": check_pairs,
+KINDS = {"hraneste": check_feed, "alege": check_choose, "loc": check_place, "cutii": check_boxes, "puzzle": check_puzzle, "numara": check_count, "perechi": check_pairs,
          "cuvant": check_word, "socoteste": check_sum, "sir": check_row, "cos": check_sort, "ordine": check_order}
 
 
 def pictures_of(r):
-    yield from (r[k] for k in ("pic", "prieten", *(("cine", "spre") if "drum" in r else ())) if k in r)
+    yield from (r[k] for k in ("pic", "prieten", *(("cine", "spre") if "drum" in r else ()), *(("semn",) if r["mec"] != "urma" else ())) if k in r)
     yield from (m[0] for m in r.get("marfa", []))
     yield from r.get("semne", {}).values()
     yield from (x for g in r.get("groups", []) for x in (g["name"], *g["items"]))
@@ -229,6 +338,8 @@ def check_round(r, game, lines):
     kind = r.get("mec")
     if kind in PRACTICE:
         yield from PRACTICE[kind](r)
+        if kind == "tren" and r["fraza"] not in lines.get(r.get("gata"), r.get("gata", r["fraza"])):
+            yield "lauda (`gata`) trebuie să spună chiar propoziția"
     elif kind in KINDS:
         yield from KINDS[kind](r, game, say)
     else:

@@ -1,0 +1,161 @@
+{
+ "jocuri": [
+  {
+   "id": "curatenie",
+   "age": "3-4",
+   "title": "Strânge jucăriile",
+   "icon": "🧹",
+   "scene": "apus",
+   "color": "#FFE3C2",
+   "niveluri": [
+    {
+     "titlu": "Două cutii",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "cutii", "say": "Strângem? Mingile într-o cutie, mașinile în cealaltă!", "cutii": [{"semn": "minge", "ce": ["minge", "baschet"]}, {"semn": "camion", "ce": ["masina-rosie", "camion"]}]},
+        {"mec": "cutii", "say": "Strângem? Cărțile într-o cutie, mingile în cealaltă!", "cutii": [{"semn": "carte", "ce": ["carte", "carti"]}, {"semn": "minge", "ce": ["baschet", "bila-albastra"]}]}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "cutii", "say": "Animalele se culcă într-o cutie, mașinile în cealaltă!", "cutii": [{"semn": "ursulet", "ce": ["ursulet", "elefant"]}, {"semn": "camion", "ce": ["pompieri", "masina-albastra"]}]},
+        {"mec": "cutii", "say": "Animalele se culcă într-o cutie, cărțile în cealaltă!", "cutii": [{"semn": "ursulet", "ce": ["girafa", "dinozaur"]}, {"semn": "carte", "ce": ["carti", "caiet"]}]}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "cutii", "say": "Acum după culoare: roșu la roșu, albastru la albastru!", "cutii": [{"culoare": "rosu", "ce": ["bila-rosie", "masina-rosie"]}, {"culoare": "albastru", "ce": ["bila-albastra", "masina-albastra"]}]},
+        {"mec": "cutii", "say": "Acum după culoare: galben la galben, roșu la roșu!", "cutii": [{"culoare": "rosu", "ce": ["cub-rosu", "bila-rosie"]}, {"culoare": "galben", "ce": ["cub-galben", "bila-galbena"]}]}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "cutii", "say": "Instrumentele într-o cutie, animalele în cealaltă!", "cutii": [{"semn": "toba", "ce": ["toba", "trompeta", "chitara"]}, {"semn": "ursulet", "ce": ["ursulet", "dinozaur", "elefant"]}]},
+        {"mec": "cutii", "say": "Instrumentele într-o cutie, mingile în cealaltă!", "cutii": [{"semn": "toba", "ce": ["pian", "trompeta", "chitara"]}, {"semn": "minge", "ce": ["minge", "baschet", "bila-galbena"]}]}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "cutii", "say": "Uf, ce de jucării! Galben la galben, albastru la albastru!", "cutii": [{"culoare": "galben", "ce": ["cub-galben", "masina-galbena", "bila-galbena"]}, {"culoare": "albastru", "ce": ["cub-albastru", "masina-albastra", "bila-albastra"]}]},
+        {"mec": "cutii", "say": "Uf, ce de jucării! Roșu la roșu, albastru la albastru!", "cutii": [{"culoare": "rosu", "ce": ["cub-rosu", "masina-rosie", "bila-rosie"]}, {"culoare": "albastru", "ce": ["cub-albastru", "masina-albastra", "bila-albastra"]}]}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Trei cutii",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "cutii", "say": "Trei cutii! Una pentru mingi, una pentru mașini, una pentru cărți.", "cutii": [{"semn": "minge", "ce": ["baschet"]}, {"semn": "camion", "ce": ["masina-rosie"]}, {"semn": "carte", "ce": ["carti"]}]},
+        {"mec": "cutii", "say": "Trei cutii! Una pentru animale, una pentru mașini, una pentru cărți.", "cutii": [{"semn": "ursulet", "ce": ["elefant"]}, {"semn": "camion", "ce": ["pompieri"]}, {"semn": "carte", "ce": ["caiet"]}]}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "cutii", "say": "Trei culori! Fiecare jucărie, la culoarea ei.", "cutii": [{"culoare": "rosu", "ce": ["bila-rosie", "masina-rosie"]}, {"culoare": "albastru", "ce": ["cub-albastru"]}, {"culoare": "galben", "ce": ["masina-galbena"]}]},
+        {"mec": "cutii", "say": "Trei culori! Fiecare jucărie, la culoarea ei.", "cutii": [{"culoare": "rosu", "ce": ["cub-rosu"]}, {"culoare": "albastru", "ce": ["masina-albastra", "bila-albastra"]}, {"culoare": "galben", "ce": ["bila-galbena"]}]}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "cutii", "say": "Unde stau mingile? Dar animalele? Dar instrumentele?", "cutii": [{"semn": "minge", "ce": ["baschet", "bila-rosie"]}, {"semn": "ursulet", "ce": ["girafa", "dinozaur"]}, {"semn": "toba", "ce": ["chitara", "trompeta"]}]},
+        {"mec": "cutii", "say": "Unde stau cărțile? Dar animalele? Dar mașinile?", "cutii": [{"semn": "carte", "ce": ["carti", "caiet"]}, {"semn": "ursulet", "ce": ["ursulet", "elefant"]}, {"semn": "camion", "ce": ["masina-galbena", "pompieri"]}]}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "cutii", "say": "Fiecare la culoarea ei: roșu, albastru, galben!", "cutii": [{"culoare": "rosu", "ce": ["bila-rosie", "cub-rosu"]}, {"culoare": "albastru", "ce": ["bila-albastra", "cub-albastru"]}, {"culoare": "galben", "ce": ["bila-galbena", "cub-galben"]}]},
+        {"mec": "cutii", "say": "Fiecare la culoarea ei: roșu, albastru, galben!", "cutii": [{"culoare": "rosu", "ce": ["masina-rosie", "cub-rosu"]}, {"culoare": "albastru", "ce": ["masina-albastra", "cub-albastru"]}, {"culoare": "galben", "ce": ["masina-galbena", "cub-galben"]}]}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "cutii", "say": "Ultimele! Instrumentele, mingile și mașinile, la locul lor!", "cutii": [{"semn": "toba", "ce": ["pian", "toba"]}, {"semn": "minge", "ce": ["minge", "bila-galbena"]}, {"semn": "camion", "ce": ["camion", "masina-albastra"]}]},
+        {"mec": "cutii", "say": "Ultimele! Instrumentele, animalele și cărțile, la locul lor!", "cutii": [{"semn": "toba", "ce": ["chitara", "pian"]}, {"semn": "ursulet", "ce": ["ursulet", "dinozaur"]}, {"semn": "carte", "ce": ["carte", "carti"]}]}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Se schimbă regula",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "cutii", "say": "Întâi după culoare: roșu la roșu, albastru la albastru!", "cutii": [{"culoare": "rosu", "ce": ["bila-rosie", "masina-rosie"]}, {"culoare": "albastru", "ce": ["bila-albastra", "masina-albastra"]}], "altfel": [{"semn": "minge", "ce": ["bila-rosie", "bila-albastra"]}, {"semn": "camion", "ce": ["masina-rosie", "masina-albastra"]}], "apoi": "Acum altfel! Mingile la mingi, mașinile la mașini."},
+        {"mec": "cutii", "say": "Întâi după culoare: roșu la roșu, galben la galben!", "cutii": [{"culoare": "rosu", "ce": ["bila-rosie", "cub-rosu"]}, {"culoare": "galben", "ce": ["bila-galbena", "cub-galben"]}], "altfel": [{"semn": "minge", "ce": ["bila-rosie", "bila-galbena"]}, {"semn": "zar", "ce": ["cub-rosu", "cub-galben"]}], "apoi": "Acum altfel! Mingile la mingi, cuburile la cuburi."}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "cutii", "say": "Întâi după culoare: albastru la albastru, galben la galben!", "cutii": [{"culoare": "albastru", "ce": ["masina-albastra", "cub-albastru"]}, {"culoare": "galben", "ce": ["masina-galbena", "cub-galben"]}], "altfel": [{"semn": "camion", "ce": ["masina-albastra", "masina-galbena"]}, {"semn": "zar", "ce": ["cub-albastru", "cub-galben"]}], "apoi": "Acum altfel! Mașinile la mașini, cuburile la cuburi."},
+        {"mec": "cutii", "say": "Întâi după culoare: galben la galben, roșu la roșu!", "cutii": [{"culoare": "galben", "ce": ["bila-galbena", "masina-galbena"]}, {"culoare": "rosu", "ce": ["bila-rosie", "masina-rosie"]}], "altfel": [{"semn": "minge", "ce": ["bila-galbena", "bila-rosie"]}, {"semn": "camion", "ce": ["masina-galbena", "masina-rosie"]}], "apoi": "Acum altfel! Mașinile la mașini, mingile la mingi."}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "cutii", "say": "Întâi mingile la mingi și cuburile la cuburi!", "cutii": [{"semn": "minge", "ce": ["bila-rosie", "bila-albastra"]}, {"semn": "zar", "ce": ["cub-rosu", "cub-albastru"]}], "altfel": [{"culoare": "rosu", "ce": ["bila-rosie", "cub-rosu"]}, {"culoare": "albastru", "ce": ["bila-albastra", "cub-albastru"]}], "apoi": "Acum altfel! Roșu la roșu, albastru la albastru."},
+        {"mec": "cutii", "say": "Întâi mașinile la mașini și cuburile la cuburi!", "cutii": [{"semn": "camion", "ce": ["masina-rosie", "masina-galbena"]}, {"semn": "zar", "ce": ["cub-rosu", "cub-galben"]}], "altfel": [{"culoare": "rosu", "ce": ["masina-rosie", "cub-rosu"]}, {"culoare": "galben", "ce": ["masina-galbena", "cub-galben"]}], "apoi": "Acum altfel! Roșu la roșu, galben la galben."}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "cutii", "say": "Trei culori! Fiecare jucărie, la culoarea ei.", "cutii": [{"culoare": "rosu", "ce": ["bila-rosie", "masina-rosie"]}, {"culoare": "albastru", "ce": ["bila-albastra", "masina-albastra"]}, {"culoare": "galben", "ce": ["bila-galbena", "masina-galbena"]}], "altfel": [{"semn": "minge", "ce": ["bila-rosie", "bila-albastra", "bila-galbena"]}, {"semn": "camion", "ce": ["masina-rosie", "masina-albastra", "masina-galbena"]}], "apoi": "Acum altfel! Mingile la mingi, mașinile la mașini."},
+        {"mec": "cutii", "say": "Trei culori! Fiecare jucărie, la culoarea ei.", "cutii": [{"culoare": "rosu", "ce": ["bila-rosie", "cub-rosu"]}, {"culoare": "albastru", "ce": ["bila-albastra", "cub-albastru"]}, {"culoare": "galben", "ce": ["bila-galbena", "cub-galben"]}], "altfel": [{"semn": "minge", "ce": ["bila-rosie", "bila-albastra", "bila-galbena"]}, {"semn": "zar", "ce": ["cub-rosu", "cub-albastru", "cub-galben"]}], "apoi": "Acum altfel! Mingile la mingi, cuburile la cuburi."}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "cutii", "say": "Ultima dată! Roșu la roșu, albastru la albastru.", "cutii": [{"culoare": "rosu", "ce": ["bila-rosie", "masina-rosie", "cub-rosu"]}, {"culoare": "albastru", "ce": ["bila-albastra", "masina-albastra", "cub-albastru"]}], "altfel": [{"semn": "minge", "ce": ["bila-rosie", "bila-albastra"]}, {"semn": "camion", "ce": ["masina-rosie", "masina-albastra"]}, {"semn": "zar", "ce": ["cub-rosu", "cub-albastru"]}], "apoi": "Acum altfel! Mingi, mașini, cuburi: fiecare la felul ei."},
+        {"mec": "cutii", "say": "Ultima dată! Galben la galben, albastru la albastru.", "cutii": [{"culoare": "galben", "ce": ["bila-galbena", "masina-galbena", "cub-galben"]}, {"culoare": "albastru", "ce": ["bila-albastra", "masina-albastra", "cub-albastru"]}], "altfel": [{"semn": "minge", "ce": ["bila-galbena", "bila-albastra"]}, {"semn": "camion", "ce": ["masina-galbena", "masina-albastra"]}, {"semn": "zar", "ce": ["cub-galben", "cub-albastru"]}], "apoi": "Acum altfel! Mingi, mașini, cuburi: fiecare la felul ei."}
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "lucruri": {
+  "minge": ["⚽", "mingea"],
+  "baschet": ["🏀", "mingea de baschet"],
+  "bila-rosie": ["🔴", "mingea roșie"],
+  "bila-albastra": ["🔵", "mingea albastră"],
+  "bila-galbena": ["🟡", "mingea galbenă"],
+  "masina-rosie": ["🚗", "mașina roșie"],
+  "masina-albastra": ["🚙", "mașina albastră"],
+  "masina-galbena": ["🚕", "mașina galbenă"],
+  "camion": ["🚚", "camionul"],
+  "pompieri": ["🚒", "mașina de pompieri"],
+  "cub-rosu": ["🟥", "cubul roșu"],
+  "cub-albastru": ["🟦", "cubul albastru"],
+  "cub-galben": ["🟨", "cubul galben"],
+  "zar": ["🎲", "zarul"],
+  "toba": ["🥁", "toba"],
+  "trompeta": ["🎺", "trompeta"],
+  "chitara": ["🎸", "chitara"],
+  "pian": ["🎹", "pianul"],
+  "carte": ["📕", "cartea"],
+  "carti": ["📚", "cărțile"],
+  "caiet": ["📖", "cartea deschisă"],
+  "ursulet": ["🧸", "ursulețul"],
+  "elefant": ["🐘", "elefantul"],
+  "girafa": ["🦒", "girafa"],
+  "dinozaur": ["🦕", "dinozaurul"]
+ }
+}

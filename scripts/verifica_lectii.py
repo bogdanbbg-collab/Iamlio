@@ -243,10 +243,47 @@ def check_cut(s):
         yield "`prieteni`: 2–4 dintre lio, mia, pufi, hopi, ca bucățile să ajungă egal la toți"
 
 
+def check_jumps(s):
+    numbers = [s.get(k) for k in ("de", "pas", "pana")]
+    if any(type(n) is not int for n in numbers) or s["pas"] == 0 or (s["pana"] - s["de"]) % abs(s["pas"]) or not 3 <= (s["pana"] - s["de"]) // s["pas"] <= 6:
+        yield "`de`, `pas`, `pana` sunt numere întregi, iar drumul are 3–6 sărituri egale"
+        return
+    if min(s["de"], s["pana"]) < 0 or max(s["de"], s["pana"]) > 100:
+        yield "numerele sunt între 0 și 100"
+    if "lipsa" in s:
+        if s["lipsa"] not in range(s["de"] + s["pas"], s["pana"] + s["pas"] // abs(s["pas"]), s["pas"]) or set(s) & {"treapta", "semn"}:
+            yield "`lipsa` e unul dintre numerele șirului (nu primul), fără `treapta` și `semn`"
+        return
+    step = s.get("treapta", 1)
+    if step < 1 or s["pas"] < 2 * step or s["pas"] % step or (s["pana"] - s["de"]) // step > 20:
+        yield "o săritură trece peste cel puțin o piatră, iar pe drum sunt cel mult 21 de pietre (`treapta`)"
+    if not EMOJI.fullmatch(s.get("semn", "")):
+        yield "`semn` e emoji-ul de la capătul drumului"
+
+
+SENTENCE = re.compile(r"[A-ZĂÂÎȘȚ][^.?!]*[^\s.?!][.?!]")
+
+
+def check_train(s):
+    text, signs = s.get("fraza", ""), s.get("finaluri", [])
+    if not SENTENCE.fullmatch(text) or not 3 <= len(text.split(" ")) <= 6 or any(len(w) > 12 for w in text[:-1].split(" ")):
+        yield "`fraza` are 3–6 cuvinte de cel mult 12 litere, începe cu literă mare și se termină cu . ? sau !"
+        return
+    if len(set(text.split(" "))) != len(text.split(" ")):
+        yield "un cuvânt apare de două ori în propoziție"
+    if signs and (text[-1] not in signs or set(signs) - set(".?!") or len(set(signs)) != len(signs)):
+        yield "`finaluri`: semnul propoziției și, dacă se alege, altele dintre . ? !"
+    if any(x == text or sorted(x[:-1].split(" ")) != sorted(text[:-1].split(" ")) or x[-1] != text[-1] for x in s.get("altele", [])):
+        yield "`altele` au aceleași cuvinte și același semn, în altă ordine"
+    if text in s.get("say", ""):
+        yield "replica spune chiar propoziția"
+
+
 FRIENDS = {"lio", "mia", "pufi", "hopi"}
 LEI = {1, 5, 10, 20, 50, 100}  # bancnotele desenate de mecanici.js; toate există (BNR, emisiunea 2026)
 PRACTICE = {"urma": check_trace, "ceas": check_clock, "scena": check_scene, "labirint": check_maze,
-            "ritm": check_rhythm, "sufla": check_breath, "degete": check_fingers, "piata": check_market, "taie": check_cut}
+            "ritm": check_rhythm, "sufla": check_breath, "degete": check_fingers, "piata": check_market, "taie": check_cut,
+            "salturi": check_jumps, "tren": check_train}
 
 
 def made(text):

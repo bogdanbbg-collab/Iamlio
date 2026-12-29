@@ -31,15 +31,18 @@ Id-ul, titlul și nivelurile sunt în `../CURRICULUM.md` §4; id-ul e definitiv 
 | `mec` | Câmpuri |
 |---|---|
 | `hraneste` | `vrea`: unul sau două lucruri, `cate`: câte se văd; la două, `apoi` = ce spune Lio între ele |
-| `alege` | `buna`, `cate`, `rele` (fără ea, celelalte lucruri), `pic` = imaginea de sus. Variantele: lucruri sau texte scurte (cele de peste 3 semne se așază unul sub altul). `scrie`: textul de pe ecran, când replica ar da răspunsul |
+| `alege` | `buna`, `cate`, `rele` (fără ea, celelalte lucruri), `pic` = imaginea de sus. Variantele: lucruri sau texte scurte (cele de peste 3 semne se așază unul sub altul). `scrie`: textul de pe ecran, când replica ar da răspunsul. `umbra`: `sus` = se vede umbra („A cui e?”), `jos` = se aleg umbre |
 | `loc` | `piese`: 2–4 lucruri, `casa`: `umbra` sau `cos` (coșul de culoarea piesei) |
+| `cutii` | `cutii`: 2–3 cutii `{"semn": lucru sau "culoare": "rosu", "ce": [1–3 lucruri]}`, 3–6 lucruri în total. `altfel` = aceleași lucruri după altă regulă (culoare, apoi fel, sau invers), cu `apoi` = replica ei |
+| `puzzle` | `poza`: „stories/<poveste>/images/coperta.webp”, `coloane` 2–3, `randuri` 1–3. Poza se vede ștearsă pe tablă; cu `model: true`, tabla e goală, iar poza mică stă alături |
 | `numara` | `ce`, `cate`, `printre`: [alt lucru, câte], `zeci`: câte cutii pline, `min`, `max` |
-| `perechi` | `din`, `cate` perechi (2–6), `litere: true` = imaginea cu prima ei literă |
+| `perechi` | `din`, `cate` perechi (2–6), `litere: true` = imaginea cu prima ei literă; `sunet: true` = cuvântul spus de Lio cu imaginea lui |
+| `perechi`, auzite | `legate`: [[lucru, lucru], …], din care se iau `cate`; `dupa`: `rima` sau `sunet` (același prim sunet); `fata: true` = cartonașele se văd de la început. Fiecare lucru are replica lui |
 | `cuvant` | `cuvant` (3–8 litere mari), `pic`, `inPlus`: litere care nu sunt în cuvânt. Textul de pe ecran nu spune cuvântul; vocea, da |
 | `socoteste` | `calcul`: „7 + 5”, „12 - 4”, „3 x 4” |
 | `sir` | `model`: „ABABAB” (ultima e cea cerută) și `din`; sau `sir`, `buna`, `rele` |
 | `cos`, `ordine` | `groups` / `items`, ca `sort` și `order` din lecții |
-| `urma`, `ceas`, `scena`, `labirint`, `ritm`, `sufla`, `degete`, `piata`, `taie` | exact ca în lecții: `../lectii-valul-2/SPEC.md` |
+| `urma`, `ceas`, `scena`, `labirint`, `ritm`, `sufla`, `degete`, `piata`, `taie`, `salturi`, `tren` | exact ca în lecții: `../lectii-valul-2/SPEC.md` |
 
 Un fel nou de rundă se înregistrează în `assets/js/runde.js` (sau `mecanici.js`, dacă îl folosesc și lecțiile) cu
 `add("nume", function (o, tools, done) {…})` și primește o verificare în `KINDS` din `scripts/verifica_jocuri.py`.
@@ -50,5 +53,10 @@ Un fel nou de rundă se înregistrează în `assets/js/runde.js` (sau `mecanici.
 - Greșeala nu pedepsește; după două, răspunsul bun strălucește (o fac deja toate felurile de runde).
 - Nivelul 3 e **altfel**, nu doar mai mult: o regulă nouă, două reguli deodată, ceva de ținut minte.
 - Stânga și dreapta sunt ale lui Lio, iar iconița care merge pe un drum privește încotro merge (`intors`).
+- Umbrele: scriptul respinge siluetele aproape la fel (🐻 și 🐼), dar tot cu ochiul se vede dacă un copil le deosebește sigur.
+- Rimele și primul sunet: scriptul compară literele; că se aud la fel, cu tot cu accent, o spune cine citește cu voce tare.
+- Puzzle: nicio piesă nu e doar cer sau doar iarbă, ca să nu semene două între ele.
+- `tren`: o singură ordine corectă (litera mare arată începutul); dacă mai e una bună, se scrie în `altele`.
+- `ureche`, nivelul 1: curriculumul cerea perechi de sunete. Nu avem sunete adevărate, așa că Lio spune cuvinte, iar copilul le caută imaginea.
 - `animale`, nivelul 3: curriculumul cerea „numai sunetul”. Nu avem sunete adevărate de animale și nu inventăm unele, așa că nivelul e
   din ghicitori („Toarce când o mângâi. Cine e?”). Când vom avea înregistrări, se pot adăuga.

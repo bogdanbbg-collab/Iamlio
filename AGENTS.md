@@ -75,7 +75,7 @@ confirmă; cercul se repetă până nu mai rămâne nimic grav. Agenții sunt î
   - `poveste.html` + `assets/js/reader.js` — cititorul cu întoarcere de pagină și voce
   - `jocuri/index.html` + `assets/js/jocuri.js` — jocurile pe vârste (3–4, 5–6, 7–8 ani), fiecare cu trei niveluri; un joc e doar un fișier,
     `assets/jocuri/<joc>.json` (cum se adaugă unul: `planificare/jocuri/SPEC.md`); replicile comune sunt în `assets/jocuri-replici.json`
-  - `assets/js/runde.js` — felurile de runde ale jocurilor (hrănește, alege, locul, numără, perechi, cuvânt…) și provocările lecțiilor;
+  - `assets/js/runde.js` — felurile de runde ale jocurilor (hrănește, alege, locul, cutii, puzzle, numără, perechi, cuvânt…) și provocările lecțiilor;
     `assets/js/imagini.js` — imaginile scrise ca text (emoji, `@ceas 3:30`, `@forma cerc rosu`)
   - `invata/index.html` + `assets/js/invata.js` — lecțiile: vârsta → materia → unitățile, fiecare o potecă cu recapitulare la capăt
     (`invata/?lectie=<id>` deschide direct o lecție, `jocuri/?joc=<id>` un joc). Conținutul: `assets/lectii/index.json`
@@ -85,7 +85,7 @@ confirmă; cercul se repetă până nu mai rămâne nimic grav. Agenții sunt î
     conținutul lor („ecrane”, `assets/jocuri/silabe.json`) se scrie în `planificare/pilot-silabe/continut.json` și se transformă
     cu `python3 scripts/lectii.py` — nu se modifică de mână în `assets/`
   - `assets/js/mecanici.js` + `assets/css/mecanici.css` — ecranele de practică ale lecțiilor obișnuite („practica”: scris cu degetul,
-    ceasul…); cum se scriu: `planificare/lectii-valul-2/SPEC.md`
+    ceasul, salturile, trenul propoziției…); cum se scriu: `planificare/lectii-valul-2/SPEC.md`
   - `assets/js/parinti.js` — cartonașul „Pentru părinți” și „Trimite tehnica”; `metoda/silabe/index.html` — pagina tehnicii
   - `assets/js/joaca.js` + `assets/css/joaca.css` — motorul comun al jocurilor și lecțiilor (voce, runde, stele)
   - vocile lor sunt în `assets/audio/jocuri|invata|engleza/` (generate automat); subpaginile au `<base href="../">`

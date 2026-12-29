@@ -42,6 +42,11 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
     vânzătorul și pune restul. Suma trebuie să iasă din cel mult 5 bancnote. Se folosesc doar 1, 5, 10, 20, 50, 100 de lei; monede de un leu nu există.
     Cu `buget`: `marfa` are 3–4 produse [["🍎", 8, "mere"], …], iar copilul alege `cate` dintre ele, care costă împreună exact bugetul (o singură alegere bună).
   - `taie`: `forma` „turta” sau „pizza”, `parti` 2 sau 4, `prieteni` = 2–4 dintre lio, mia, pufi, hopi, ca fiecare să primească la fel.
+  - `salturi`: Lio sare pe linia numerelor, de la `de` la `pana`, din `pas` în `pas` (3–6 sărituri, numere până la 100); `semn` = emoji-ul de la
+    capăt; `treapta` = din cât în cât sunt pietrele (1; la salturi de zece, 5), cel mult 21 de pietre. Cu `lipsa` se văd doar numerele pe care a
+    sărit, iar acela lipsește și se alege din trei; aici `pas` poate fi și negativ (înapoi).
+  - `tren`: `fraza` = o propoziție de 3–6 cuvinte, ale cărei vagoane se pun în ordine. `finaluri` = semnul de la sfârșit e și el un vagon: ["."] sau, de
+    ales, ["?", "!"]; fără el, semnul vine singur la final. `altele` = alte ordini la fel de corecte. `pic` = imaginea de sus. Replica nu spune propoziția.
 - `"@bani 5 1 1"` (cel mult 4 bancnote, desenate de noi) și `"@degete 7"` (două palme; `"@degete 7 ascunse"`: cele culcate stau sub o păturică) pot sta și ele oriunde stă o imagine.
 - Un ceas cu ace poate sta oriunde stă o imagine: `"@ceas 3:30"` în `pic`, `askPic` sau `options`.
 - `scene`: apus, gradina, iarna, lac, padure, toamna, pajiste.
@@ -64,7 +69,7 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
 
 ## Ce nu se face acum
 
-- Lecțiile a căror esență e o mecanică încă neconstruită: TREN, BATE, STRADA, SALTURI.
+- Lecțiile a căror esență e o mecanică încă neconstruită: BATE, STRADA.
 - Lecțiile sensibile, care trebuie citite întâi de un specialist: `corpul-meu`, `ma-pierd`, `sun-112`, `foc-cutremur`, `ecrane`; iar `nu-ating`, `masina`, `bicicleta` sunt scrise în `asteapta-specialist.json`.
 - Cele la care curriculumul cere LOCUL, ASCULTĂ, PERECHI sau NUMĂRĂ se fac **numai dacă** ies bune și cinstite cu piesele de acum.
 

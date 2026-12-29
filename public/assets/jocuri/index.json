@@ -231,6 +231,66 @@
    "niveluri": 3,
    "fisier": "zece",
    "color": "#FFE0B8"
+  },
+  {
+   "id": "curatenie",
+   "age": "3-4",
+   "title": "Strânge jucăriile",
+   "icon": "🧹",
+   "scene": "apus",
+   "niveluri": 3,
+   "fisier": "curatenie",
+   "color": "#FFE3C2"
+  },
+  {
+   "id": "puzzle",
+   "age": "3-4",
+   "title": "Puzzle din povești",
+   "icon": "🧩",
+   "scene": "gradina",
+   "niveluri": 3,
+   "fisier": "puzzle",
+   "color": "#CDEBDD"
+  },
+  {
+   "id": "salturi",
+   "age": "7-8",
+   "title": "Săriturile lui Lio",
+   "icon": "🦘",
+   "scene": "pajiste",
+   "niveluri": 3,
+   "fisier": "salturi",
+   "color": "#D9F0C4"
+  },
+  {
+   "id": "trenul-frazei",
+   "age": "7-8",
+   "title": "Trenul propoziției",
+   "icon": "🚂",
+   "scene": "toamna",
+   "niveluri": 3,
+   "fisier": "trenul-frazei",
+   "color": "#FFDCC8"
+  },
+  {
+   "id": "umbre",
+   "age": "3-4",
+   "title": "A cui e umbra?",
+   "icon": "🔦",
+   "scene": "padure",
+   "niveluri": 3,
+   "fisier": "umbre",
+   "color": "#DDD8F5"
+  },
+  {
+   "id": "ureche",
+   "age": "5-6",
+   "title": "Memorie cu sunete",
+   "icon": "👂",
+   "scene": "lac",
+   "niveluri": 3,
+   "fisier": "ureche",
+   "color": "#CFE6FA"
   }
  ]
 }

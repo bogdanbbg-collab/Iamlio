@@ -1,0 +1,141 @@
+{
+ "jocuri": [
+  {
+   "id": "puzzle",
+   "age": "3-4",
+   "title": "Puzzle din povești",
+   "icon": "🧩",
+   "scene": "gradina",
+   "color": "#CDEBDD",
+   "niveluri": [
+    {
+     "titlu": "Două sau trei piese",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "puzzle", "say": "puzzle-pune", "poza": "stories/hopi-broscuta-care-sarea-prea-tare/images/coperta.webp", "coloane": 2, "randuri": 1},
+        {"mec": "puzzle", "say": "puzzle-pune", "poza": "stories/fulguta-puiul-de-pinguin-care-se-temea-de-apa/images/coperta.webp", "coloane": 2, "randuri": 1}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "puzzle", "say": "puzzle-pune", "poza": "stories/miti-pisicuta-care-voia-sa-zboare/images/pagina-02.webp", "coloane": 2, "randuri": 1},
+        {"mec": "puzzle", "say": "puzzle-pune", "poza": "stories/lio-si-coama-incalcita/images/coperta.webp", "coloane": 2, "randuri": 1}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "puzzle", "say": "puzzle-pune", "poza": "stories/lio-si-tobi-la-semafor/images/coperta.webp", "coloane": 3, "randuri": 1},
+        {"mec": "puzzle", "say": "puzzle-pune", "poza": "stories/supa-de-piatra-a-lui-lio/images/pagina-03.webp", "coloane": 3, "randuri": 1}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "puzzle", "say": "puzzle-pune", "poza": "stories/lio-si-omul-de-zapada/images/coperta.webp", "coloane": 3, "randuri": 1},
+        {"mec": "puzzle", "say": "puzzle-pune", "poza": "stories/lio-si-pensula-toamnei/images/pagina-02.webp", "coloane": 3, "randuri": 1}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "puzzle", "say": "puzzle-pune", "poza": "stories/lio-si-trenuletul-cuvintelor/images/coperta.webp", "coloane": 3, "randuri": 1},
+        {"mec": "puzzle", "say": "puzzle-pune", "poza": "stories/tudor-si-masinuta-fulger/images/coperta.webp", "coloane": 3, "randuri": 1}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Patru, apoi șase piese",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "puzzle", "say": "puzzle-pune", "poza": "stories/pufi-norul-care-nu-voia-sa-ploua/images/coperta.webp", "coloane": 2, "randuri": 2},
+        {"mec": "puzzle", "say": "puzzle-pune", "poza": "stories/bip-robotul-care-nu-stia-sa-zambeasca/images/coperta.webp", "coloane": 2, "randuri": 2}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "puzzle", "say": "puzzle-pune", "poza": "stories/tup-iepurasul-care-numara-morcovi/images/coperta.webp", "coloane": 2, "randuri": 2},
+        {"mec": "puzzle", "say": "puzzle-pune", "poza": "stories/tepi-si-frunza-cea-mai-frumoasa/images/coperta.webp", "coloane": 2, "randuri": 2}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "puzzle", "say": "puzzle-pune", "poza": "stories/lio-si-trenuletul-cuvintelor/images/pagina-03.webp", "coloane": 2, "randuri": 2},
+        {"mec": "puzzle", "say": "puzzle-pune", "poza": "stories/lio-si-bufnita-care-dormea-ziua/images/pagina-01.webp", "coloane": 2, "randuri": 2}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "puzzle", "say": "puzzle-pune", "poza": "stories/lio-si-ceasul-care-a-uitat-ora/images/coperta.webp", "coloane": 3, "randuri": 2},
+        {"mec": "puzzle", "say": "puzzle-pune", "poza": "stories/lio-si-pensula-toamnei/images/coperta.webp", "coloane": 3, "randuri": 2}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "puzzle", "say": "puzzle-pune", "poza": "stories/bubu-dragonul-care-stranuta-bule/images/coperta.webp", "coloane": 3, "randuri": 2},
+        {"mec": "puzzle", "say": "puzzle-pune", "poza": "stories/lio-si-podul-care-manca-silabe/images/coperta.webp", "coloane": 3, "randuri": 2}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Cu poza alături, până la nouă piese",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "puzzle", "say": "puzzle-model", "poza": "stories/lio-si-omul-de-zapada/images/pagina-02.webp", "coloane": 2, "randuri": 2, "model": true},
+        {"mec": "puzzle", "say": "puzzle-model", "poza": "stories/lio-si-steluta-cazatoare/images/coperta.webp", "coloane": 2, "randuri": 2, "model": true}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "puzzle", "say": "puzzle-model", "poza": "stories/lio-si-tobi-la-semafor/images/pagina-02.webp", "coloane": 3, "randuri": 2, "model": true},
+        {"mec": "puzzle", "say": "puzzle-model", "poza": "stories/supa-de-piatra-a-lui-lio/images/coperta.webp", "coloane": 3, "randuri": 2, "model": true}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "puzzle", "say": "puzzle-model", "poza": "stories/lio-si-trenuletul-cuvintelor/images/pagina-02.webp", "coloane": 3, "randuri": 3, "model": true},
+        {"mec": "puzzle", "say": "puzzle-model", "poza": "stories/lio-si-ceasul-care-a-uitat-ora/images/pagina-02.webp", "coloane": 3, "randuri": 3, "model": true}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "puzzle", "say": "puzzle-model", "poza": "stories/matei-si-limonada-fermecata/images/coperta.webp", "coloane": 3, "randuri": 3, "model": true},
+        {"mec": "puzzle", "say": "puzzle-model", "poza": "stories/lio-si-pensula-toamnei/images/pagina-03.webp", "coloane": 3, "randuri": 3, "model": true}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "puzzle", "say": "puzzle-model", "poza": "stories/lio-si-omul-de-zapada/images/pagina-01.webp", "coloane": 3, "randuri": 3, "model": true},
+        {"mec": "puzzle", "say": "puzzle-model", "poza": "stories/tudor-si-masinuta-fulger/images/pagina-03.webp", "coloane": 3, "randuri": 3, "model": true}
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "replici": {
+  "puzzle-pune": "Poza s-a făcut bucățele! O facem la loc?",
+  "puzzle-model": "Uite cum era poza! Fă-o la loc!",
+  "puzzle-gata-1": "Uite ce poză frumoasă ai făcut!",
+  "puzzle-gata-2": "Gata poza! E dintr-o poveste de-a noastră."
+ },
+ "laude": ["puzzle-gata-1", "puzzle-gata-2", "bravo-1", "bravo-2", "bravo-3"]
+}

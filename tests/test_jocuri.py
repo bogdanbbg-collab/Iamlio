@@ -113,6 +113,24 @@ class Mistakes(unittest.TestCase):
                 ("cuvinte", 3, {"inPlus": ["C"]}, "nu sunt în cuvânt"),
                 ("cuvinte", 1, {"cuvant": "LUP"}, "nu spune cuvântul"),
                 ("socoteste", 1, {"calcul": "3 - 4"}, "rezultatul e între"),
+                ("curatenie", 1, {"cutii": [{"semn": "minge", "ce": ["minge", "mar"]}, {"semn": "camion", "ce": ["camion"]}]}, "nu sunt în `lucruri`"),
+                ("curatenie", 2, {"cutii": [{"semn": "minge", "ce": ["minge", "baschet"]}, {"culoare": "rosu", "ce": ["masina-rosie", "cub-rosu"]}]}, "ori cu `semn`, ori cu `culoare`"),
+                ("curatenie", 3, {"cutii": [{"culoare": "rosu", "ce": ["bila-rosie", "bila-albastra"]}, {"culoare": "albastru", "ce": ["masina-rosie", "masina-albastra"]}]}, "de altă culoare"),
+                ("curatenie", 3, {"apoi": None}, "merge împreună cu `apoi`"),
+                ("curatenie", 3, {"altfel": [{"culoare": "rosu", "ce": ["bila-rosie", "masina-rosie"]}, {"culoare": "albastru", "ce": ["bila-albastra", "masina-albastra"]}]}, "a doua regulă trebuie să fie alta"),
+                ("umbre", 1, {"umbra": "stanga"}, "`umbra` e sus sau jos"),
+                ("puzzle", 1, {"poza": "stories/lio-si-luna/images/coperta.webp"}, "nu există"),
+                ("puzzle", 2, {"randuri": 4}, "2, 3, 4, 6 sau 9 piese"),
+                ("ureche", 2, {"legate": [["floare", "caine"], ["ou", "bou"]]}, "nu se potrivesc (rima)"),
+                ("ureche", 3, {"legate": [["mar", "soare"], ["banana", "balon"]]}, "nu se potrivesc (sunet)"),
+                ("ureche", 3, {"legate": [["mar", "masina"], ["melc", "morcov"]]}, "și între ele"),
+                ("salturi", 1, {"pana": 11}, "sărituri egale"),
+                ("salturi", 1, {"pas": 1, "pana": 6}, "peste cel puțin o piatră"),
+                ("salturi", 3, {"lipsa": 7}, "unul dintre numerele șirului"),
+                ("trenul-frazei", 1, {"fraza": "mia bea lapte."}, "începe cu literă mare"),
+                ("trenul-frazei", 1, {"gata": "Bravo!"}, "să spună chiar propoziția"),
+                ("trenul-frazei", 1, {"altele": ["Mia bea ceai."]}, "aceleași cuvinte"),
+                ("trenul-frazei", 3, {"finaluri": [".", "!"]}, "semnul propoziției"),
                 ("urmeaza", 1, {"model": "ABCABA"}, "nu are un singur răspuns"),
                 ("urmeaza", 2, {"buna": "11", "rele": ["10", "12"]}, "urmează 10, nu 11")):
             with self.subTest(message=message):
@@ -123,6 +141,15 @@ class Mistakes(unittest.TestCase):
                         if x is None:
                             r.pop(k)
                 self.assertIn(message, self.found(name, edit))
+
+    def test_the_first_sound_is_heard_not_read(self):
+        for word, sound in (("casă", "k"), ("cheie", "k"), ("ceas", "ce"), ("cireașă", "ce"), ("ghiozdan", "g"), ("girafă", "ge"), ("șarpe", "ș")):
+            self.assertEqual(v.first_sound(word), sound, word)
+
+    def test_shadows_that_look_the_same_are_refused(self):
+        words = {"lucruri": {"urs": ["🐻", "ursul"], "panda": ["🐼", "ursul panda"], "vulpe": ["🦊", "vulpea"], "lup": ["🐺", "lupul"]}}
+        self.assertEqual(list(v.same_shadow(["urs", "panda", "vulpe"], words)), ["umbrele seamănă prea mult: urs și panda"])
+        self.assertEqual(list(v.same_shadow(["vulpe", "lup"], words)), [])
 
     def test_two_rules_at_once_are_solved(self):
         for row, answer in ((["A1", "B2", "C3", "D4"], "E5"), (["1", "10", "2", "20", "3"], "30"), (["10", "1", "20", "2", "30"], "3"),
