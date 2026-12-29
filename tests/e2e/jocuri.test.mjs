@@ -781,6 +781,95 @@ test("urmă: după ce degetul iese cu mult din drum, urma se reia de unde a răm
   await p.context().close();
 });
 
+test("urmă: orice trăsătură oprită oriunde, mai ales la colț sau puțin înainte, se reia din punctul verde", { timeout: 600000 }, async () => {
+  for (const size of [SCREENS["telefon cu bare"], SCREENS["tabletă"]]) {
+    const p = await page(size);
+    await openPractice(p, "litere-1", 1);
+    const { bad, corners, tried } = await p.evaluate(() => {
+      const bad = [], corners = [];
+      let tried = 0;
+      for (const [sign, strokes] of Object.entries(Mecanici.SIGNS)) strokes.forEach((_, k) => {
+        let ends = false;
+        const fresh = () => {
+          Joaca.area.textContent = "";
+          ends = false;
+          Mecanici.play({ mec: "urma", semn: sign }, {}, () => { ends = true; });
+          const box = document.querySelector(".mec-urma"), path = box.querySelectorAll(".urma-drum path")[k];
+          return { box, path, m: path.getScreenCTM(), long: path.getTotalLength() };
+        };
+        const { path, long } = fresh();
+        const at = (u) => path.getPointAtLength(Math.max(0, Math.min(long, u)));
+        const turn = (u) => { // cât se întoarce drumul în locul u, în grade
+          const [a, b, c] = [at(u - 3), at(u), at(u + 3)];
+          const d = Math.abs(Math.atan2(c.y - b.y, c.x - b.x) - Math.atan2(b.y - a.y, b.x - a.x)) * 180 / Math.PI;
+          return Math.min(d, 360 - d);
+        };
+        const stops = [];
+        for (let u = 4; u < long - 4; u++) if (turn(u) > 40 && turn(u) >= turn(u - 1) && turn(u) > turn(u + 1)) {
+          corners.push(sign + (k + 1));
+          for (const early of [0, 2, 3, 4, 5, 6]) for (const beside of [0, 8, -8]) stops.push([u - early, beside]);
+        }
+        for (let u = 25; u < long - 12; u += 25) stops.push([u, 0]); // și în rest, din loc în loc
+        for (const [stop, beside] of stops) {
+          const { box, path: way, m } = fresh();
+          const send = (type, [x, y]) => box.dispatchEvent(new PointerEvent(type, { clientX: x, clientY: y, pointerId: 7, isPrimary: true, bubbles: true }));
+          const walk = (path, from, to, aside) => { // de-a lungul drumului, la aside pixeli de el
+            const points = [];
+            for (let u = from; ; u = Math.min(to, u + 3)) {
+              const [a, b, q] = [Math.max(0, u - 1), Math.min(long, u + 1), u].map((v) => path.getPointAtLength(v).matrixTransform(m));
+              const d = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+              points.push([q.x - (b.y - a.y) / d * aside, q.y + (b.x - a.x) / d * aside]);
+              if (u >= to) break;
+            }
+            points.forEach((q, i) => send(i ? "pointermove" : "pointerdown", q));
+            send("pointerup", points[points.length - 1]);
+          };
+          const fills = [...box.querySelectorAll(".urma-umplut path")]; // trăsăturile dinainte, din atingeri
+          for (let before = 0; before < k; before++) while (fills[before].style.strokeDasharray !== "none") box.querySelector(".urma-punct").click();
+          walk(way, 0, stop, 0);
+          const s = box.querySelectorAll(".urma-umplut path")[k].style;
+          const part = () => s.visibility === "hidden" ? 0 : s.strokeDasharray === "none" ? 1 : parseFloat(s.strokeDasharray) / long;
+          walk(way, part() * long, long, beside); // punctul verde e unde s-a oprit culoarea
+          tried++;
+          if (part() < 1) bad.push(`${sign}, linia ${k + 1}, oprit la ${stop} din ${Math.round(long)}, abatere ${beside}: ${part().toFixed(2)}`);
+        }
+      });
+      return { bad, corners, tried };
+    });
+    assert.deepEqual(bad, [], `${size}, din ${tried} încercări`);
+    for (const known of ["V1", "11", "41", "71", "21"]) assert.ok(corners.includes(known), `colțul lui ${known} e încercat: ${corners}`);
+    await p.context().close();
+  }
+});
+
+test("urmă: un deget lent care iese din drum și se întoarce termină linia fără să fie ridicat", async () => {
+  const p = await page(SCREENS["telefon cu bare"]);
+  const [id, n] = CONTENT.obisnuite.flatMap((l) => (l.practica || []).map((s, i) => [s.semn, l.id, i + 1])).find(([s]) => s === "I").slice(1);
+  for (const [trips, far, step] of [[1, 90, 2], [3, 90, 2], [10, 160, 20]]) { // la prea multe plimbări punctul verde pulsează; o clipă lângă el și urma merge mai departe
+    await openPractice(p, id, n);
+    const before = await barOf(p);
+    const path = await pathOf(p, 0);
+    const half = path.length / 2;
+    const [x, y] = path[half];
+    await p.mouse.move(...path[0]);
+    await p.mouse.down();
+    for (const q of path.slice(1, half + 1)) await p.mouse.move(...q);
+    for (let t = 0; t < trips; t++) {
+      for (let d = step; d <= far; d += step) await p.mouse.move(x + d, y);
+      for (let d = far - step; d >= 0; d -= step) await p.mouse.move(x + d, y);
+    }
+    if (trips === 10) {
+      assert.equal(await p.locator(".mec-urma.e-asteapta").count(), 1, "punctul verde cheamă degetul");
+      await p.waitForTimeout(300);
+    }
+    for (const q of path.slice(half)) await p.mouse.move(...q);
+    await p.mouse.up();
+    await stepAfter(p, before);
+  }
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
 test("urmă: merge și din atingeri, punct cu punct, și numai din tastatură; pagina nu se derulează", async () => {
   const context = await browser.newContext({ viewport: { width: 390, height: 664 }, hasTouch: true, reducedMotion: "reduce", bypassCSP: true });
   const p = await context.newPage();

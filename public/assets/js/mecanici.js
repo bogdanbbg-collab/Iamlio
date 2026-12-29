@@ -74,7 +74,8 @@ window.Mecanici = (function () {
   var STEP = 2;    // la câte unități se măsoară drumul
   var AHEAD = 28;  // cât poate sări degetul înainte pe drum, dintr-o mișcare
   var BACK = 14;   // cât de aproape de punctul verde se reia urma, după ce degetul a ieșit din drum
-  var LOST = 30;   // cât poate hoinări pe lângă drum dintr-o mișcare (în bucăți de 4 unități), până trebuie ridicat degetul
+  var STRAY = 240; // cât se plimbă pe lângă drum, dintr-o mișcare, până trebuie să zăbovească o clipă lângă punctul verde
+  var DWELL = 250;  // cât e clipa aceea (ms): un copil care se întoarce o face singur, o mâzgăleală trece în fugă
   var DOTS = 42;   // distanța dintre punctele numerotate
   var COLORS = ["#E2621B", "#168A7F", "#6A4BC4", "#C73E6B"];
 
@@ -211,7 +212,9 @@ window.Mecanici = (function () {
     // Degetul e la p (în unitățile desenului): urma înaintează până la cel mai apropiat loc din bucata de drum din fața ei.
     // Mâzgăleala nu scrie: degetul trebuie să meargă de-a lungul drumului, nu de-a curmezișul, iar dacă a ieșit cu mult
     // din el, urma se reia numai de lângă punctul verde. Tremuratul nu contează: direcția se ia pe o bucată mai lungă.
-    function trace(p, reach) {
+    // Degetul abia pus lângă punctul verde e primit oricum ar porni, iar cel plimbat mult pe lângă nu e blocat: punctul
+    // verde pulsează și îl așteaptă să se oprească puțin acolo (sau să fie ridicat și pus la loc).
+    function trace(p, reach, time) {
       if (over) return;
       var points = stroke().points;
       var ways = headings(p);
@@ -223,10 +226,24 @@ window.Mecanici = (function () {
         if (away(points[0], p) > reach) return;
         finger.off = false;
       } else if (finger.off) {
-        if (!finger.fresh && ++finger.lost > LOST) return; // a hoinărit prea mult pe lângă: continuă după ce ridică degetul
-        if (away(points[at], p) > (finger.fresh ? reach : Math.max(BACK, reach * BACK / 22)) || !along(at)) return;
+        var gap = away(points[at], p);
+        if (!finger.fresh) {
+          finger.stray += away(finger.before, p);
+          if (gap > Math.max(BACK, reach * BACK / 22)) finger.home = null;
+          else if (finger.home === null) finger.home = time;
+          var tired = finger.stray > STRAY;
+          box.classList.toggle("e-asteapta", tired);
+          if (finger.home === null) return;
+          if (time - finger.home < DWELL) {
+            if (tired) return;
+            for (var ahead = at; ahead < Math.min(at + 10, points.length - 1) && !along(ahead);) ahead++; // și direcția de după colț
+            if (!along(ahead)) return;
+          } else finger.stray = 0;
+          box.classList.remove("e-asteapta");
+        } else if (gap > reach) return;
         finger.off = false;
-      }
+        finger.back = time;
+      } else if (time - finger.back > 2 * DWELL) finger.stray = 0; // merge iar cuminte pe drum
       finger.fresh = false;
       var close = -1, best = -1; // cel mai apropiat loc de pe drum și cel mai apropiat pe unde degetul chiar merge
       var nearest = reach, nearBest = reach;
@@ -236,7 +253,10 @@ window.Mecanici = (function () {
         if (d < nearest) { nearest = d; close = i; }
         if (d < nearBest && along(i)) { nearBest = d; best = i; }
       }
-      if (close === -1) finger.off = true;
+      if (close === -1) {
+        finger.off = true;
+        finger.home = null;
+      }
       if (close === -1 || (close === end && end < points.length - 1)) return;
       if (!started) {
         started = true;
@@ -289,7 +309,7 @@ window.Mecanici = (function () {
       if (finger || J.isLocked() || over) return;
       var p = where(event);
       // off: în afara drumului (urma se reia de lângă punctul verde); fresh: abia pus pe ecran, se iartă mai mult
-      finger = { id: event.pointerId, last: p, from: p, moved: false, trail: [p], off: true, fresh: true, lost: 0 };
+      finger = { id: event.pointerId, last: p, from: p, moved: false, trail: [p], off: true, fresh: true, stray: 0, before: p, home: null, back: event.timeStamp };
       try { box.setPointerCapture(event.pointerId); } catch (e) { /* degetul s-a ridicat deja */ }
     });
     box.addEventListener("pointermove", function (event) {
@@ -301,7 +321,9 @@ window.Mecanici = (function () {
       // un deget iute lasă urme rare: se umple și drumul dintre ele. Iertător: 22 de unități, dar niciodată sub 26 px
       var steps = Math.max(1, Math.ceil(away(p, finger.last) / 4));
       for (var i = 1; i <= steps; i++) {
-        trace({ x: finger.last.x + (p.x - finger.last.x) * i / steps, y: finger.last.y + (p.y - finger.last.y) * i / steps }, Math.max(22, 26 / k));
+        var q = { x: finger.last.x + (p.x - finger.last.x) * i / steps, y: finger.last.y + (p.y - finger.last.y) * i / steps };
+        trace(q, Math.max(22, 26 / k), event.timeStamp);
+        finger.before = q;
       }
       finger.last = p;
     });
@@ -309,6 +331,7 @@ window.Mecanici = (function () {
       if (!finger || event.pointerId !== finger.id) return;
       var mine = finger;
       finger = null;
+      box.classList.remove("e-asteapta");
       lifted = event.timeStamp;
       if (mine.moved || event.type === "pointercancel" || over) return;
       if (away(mine.last, stroke().points[stroke().dots[dot()]]) < Math.max(18, 30 / scale())) tap();
