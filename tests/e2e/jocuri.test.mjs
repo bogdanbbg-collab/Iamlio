@@ -146,7 +146,13 @@ async function playRound(p, id) {
       for (const word of [...r.fraza.slice(0, -1).split(" "), ...(r.finaluri ? [r.fraza.slice(-1)] : [])]) all(".tren-vagon:not(:disabled)").find((n) => n.dataset.cuvant === word).click();
     } else if (r.mec === "perechi" && (r.legate || r.sunet)) {
       const cards = all(".card").map((node) => [node, node.querySelector(".card-poza").textContent]);
-      const pairs = r.legate ? r.legate.map((pair) => pair.map((id) => words[id][0])) : r.din.map((id) => [words[id][0], words[id][0]]);
+      const speakers = cards.filter(([, pic]) => pic === "🔊"); // cuvântul se află doar atingând difuzorul
+      for (const [node] of speakers) {
+        node.click();
+        const heard = Object.values(words).find((w) => w[1] === node.getAttribute("aria-label"));
+        cards.find(([, pic]) => pic === heard[0])[0].click();
+      }
+      const pairs = speakers.length ? [] : r.legate ? r.legate.map((pair) => pair.map((id) => words[id][0])) : r.din.map((id) => [words[id][0], words[id][0]]);
       for (const [one, two] of pairs) {
         const a = cards.find(([, pic]) => pic === one), b = cards.findLast(([, pic]) => pic === two);
         if (a) { a[0].click(); b[0].click(); }
@@ -734,16 +740,14 @@ test("ureche: difuzorul spune cuvântul, iar cu sunetul oprit arată lucrul; rim
   const p = await page(SCREENS["telefon mic"]);
   const word = (id) => FILES.ureche.lucruri[id];
   await openRound(p, "ureche-1", 0);
-  const speaker = p.locator(".card:has(small)").first();
-  const picture = await speaker.locator(".card-poza").textContent();
+  const speaker = p.locator(".card").nth(await p.$$eval(".card", (all) => all.findIndex((c) => c.getAttribute("aria-label") === "Difuzor")));
+  assert.equal((await speaker.textContent()).trim(), "🔊", "nu se vede ce e");
   await speaker.click();
-  assert.equal(await speaker.locator(".card-poza").textContent(), "🔊", "nu se vede ce e");
+  assert.equal((await speaker.textContent()).trim(), "🔊", "nici după ce a vorbit");
   await p.click(".sound-btn");
   await openRound(p, "ureche-1", 0);
-  const quiet = p.locator(".card:has(small)").first();
-  await quiet.click();
-  assert.notEqual(await quiet.locator(".card-poza").textContent(), "🔊");
-  assert.ok(picture);
+  const quiet = p.locator('.card[aria-label="Difuzor"]').first();
+  assert.notEqual(await quiet.locator(".card-poza").textContent(), "🔊", "fără sunet, difuzorul arată chiar lucrul");
   await p.click(".sound-btn");
   const r = await openRound(p, "ureche-2", 0);
   const shown = await p.$$eval(".card", (n) => n.map((x) => x.getAttribute("aria-label")));
@@ -770,7 +774,7 @@ test("ureche: cartonașele de pe față arată doar imaginea și numele, fără 
   await openFresh(p, "ureche-1");
   const speakers = p.locator('.card[aria-label="Difuzor"]');
   assert.equal(await speakers.count(), 2);
-  assert.match(await speakers.first().textContent(), /^\s*$/);
+  assert.equal((await speakers.first().textContent()).trim(), "🔊");
   await p.context().close();
 });
 

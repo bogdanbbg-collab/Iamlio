@@ -92,12 +92,12 @@ jobs:
     needs: verifica
     if: needs.verifica.outputs.cod == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: true
       matrix:
         browser: [chromium, firefox, webkit]
-        parte: [silabe, restul, lectii-1, lectii-2, lectii-3] # pe mașini separate: împreună, browserele lente depășesc limitele de timp ale testelor
+        parte: [silabe, jocuri, restul, lectii-1, lectii-2, lectii-3] # pe mașini separate: împreună, browserele lente depășesc limitele de timp ale testelor
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -134,8 +134,9 @@ jobs:
           # lecțiile se joacă toate, pe fiecare ecran: ecranele sunt împărțite pe trei mașini (LECTII, vezi jocuri.test.mjs)
           case "$PARTE" in
             silabe) teste=(tests/e2e/silabe.test.mjs) ;;
+            jocuri) export LECTII=0; teste=(--test-name-pattern="^jocuri, " tests/e2e/jocuri.test.mjs) ;; # toate nivelurile, pe fiecare ecran
             lectii-*) export LECTII="${PARTE#lectii-}"; teste=(--test-name-pattern="^lecții, " tests/e2e/jocuri.test.mjs) ;;
-            *) export LECTII=0; mapfile -t teste < <(ls tests/e2e/*.test.mjs | grep -v /silabe.test.mjs) ;;
+            *) export LECTII=0; mapfile -t teste < <(ls tests/e2e/*.test.mjs | grep -v /silabe.test.mjs); teste=(--test-skip-pattern="^jocuri, " "${teste[@]}") ;;
           esac
           BROWSER=${{ matrix.browser }} node --test "${teste[@]}"
         env:
