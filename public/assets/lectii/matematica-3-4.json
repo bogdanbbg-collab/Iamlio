@@ -152,15 +152,15 @@
    "scene": "lac",
    "facts": [
     {"pic": "⚽", "teach": "Mingea este rotundă.", "ask": "Ce este rotund?", "options": ["⚽ minge", "🎁 cadou", "📖 carte"]},
-    {"pic": "🎁", "teach": "Cadoul seamănă cu un pătrat. Are colțuri.", "ask": "Ce are colțuri?", "options": ["🎁 cadou", "⚽ minge", "🍪 biscuite"]},
+    {"pic": "🎁", "teach": "Cadoul seamănă cu un pătrat. Are colțuri.", "ask": "Ce are colțuri?", "options": ["🎁 cadou", "⚽ minge", "🍪 biscuit"]},
     {"pic": "🍕", "teach": "Felia de pizza seamănă cu un triunghi.", "ask": "Ce seamănă cu un triunghi?", "options": ["🍕 pizza", "⚽ minge", "🎁 cadou"]},
     {"pic": "⭐", "teach": "Steaua are cinci colțuri.", "ask": "Unde este steaua?", "options": ["⭐ stea", "🌙 lună", "☀️ soare"]},
     {"pic": "🌙", "teach": "Luna poate semăna cu o corniță.", "ask": "Ce seamănă cu o corniță?", "options": ["🌙 lună", "⭐ stea", "🍕 pizza"]},
-    {"pic": "🍩", "teach": "Gogoașa este rotundă și are o gaură la mijloc.", "ask": "Ce are o gaură la mijloc?", "options": ["🍩 gogoașă", "🍕 pizza", "🍪 biscuite"]}
+    {"pic": "🍩", "teach": "Gogoașa este rotundă și are o gaură la mijloc.", "ask": "Ce are o gaură la mijloc?", "options": ["🍩 gogoașă", "🍕 pizza", "🍪 biscuit"]}
    ],
    "sort": {
     "ask": "Ce este rotund și ce are colțuri?",
-    "groups": [{"name": "⚽ Rotund", "items": ["🍪 biscuite", "🍊 portocală", "🍩 gogoașă"]}, {"name": "🎁 Cu colțuri", "items": ["📖 carte", "📦 cutie", "🚪 ușă"]}]
+    "groups": [{"name": "⚽ Rotund", "items": ["🍪 biscuit", "🍊 portocală", "🍩 gogoașă"]}, {"name": "🎁 Cu colțuri", "items": ["📖 carte", "📦 cutie", "🚪 ușă"]}]
    }
   },
   {

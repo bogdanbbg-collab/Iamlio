@@ -142,6 +142,10 @@
     {"pic": "🐦 | 🐦 | 🐦", "teach": "O pasăre are două picioare. Trei păsări au de trei ori câte două, adică șase.", "ask": "Câte picioare au zece găini?", "options": ["20", "12", "10"]},
     {"pic": "… × 2 = 6", "teach": "Mergi și invers: șase pantofi înseamnă trei perechi, fiindcă trei ori doi fac șase.", "ask": "În dulap sunt paisprezece pantofi. Câte perechi sunt?", "options": ["7", "14", "12"], "askPic": "… × 2 = 14"}
    ],
+   "practica": [
+    {"mec": "salturi", "say": "Fiecare săritură e un doi. Sari până la șase ori doi!", "de": 0, "pas": 2, "pana": 12, "semn": "🥾"},
+    {"mec": "salturi", "say": "Aici a sărit cineva din doi în doi. Ce număr lipsește?", "de": 8, "pas": 2, "pana": 18, "lipsa": 14}
+   ],
    "sort": {
     "ask": "Rezultatul este sub zece sau peste zece?",
     "groups": [{"name": "🐁 Sub 10", "items": ["1 × 2", "3 × 2", "4 × 2"]}, {"name": "🐘 Peste 10", "items": ["6 × 2", "8 × 2", "9 × 2"]}]
@@ -163,6 +167,11 @@
     {"pic": "5, 10, 15", "teach": "Pe ceas, de la un număr la următorul, acul mare face cinci minute. Până la trei face cincisprezece.", "ask": "Acul mare a mers de la doisprezece la cinci. Câte minute au trecut?", "options": ["25", "5", "20"]},
     {"pic": "10 × 5 = 5 × 10", "teach": "Zece ori cinci e la fel ca cinci ori zece: cincizeci.", "ask": "Șapte stele de mare au câte cinci brațe. Câte brațe sunt?", "options": ["35", "12", "30"], "askPic": "7 × 5"}
    ],
+   "practica": [
+    {"mec": "salturi", "say": "Sari din cinci în cinci, până la patru ori cinci!", "de": 0, "pas": 5, "pana": 20, "semn": "🖐️"},
+    {"mec": "salturi", "say": "Acum din zece în zece, până la cinci ori zece!", "de": 0, "pas": 10, "pana": 50, "semn": "🚀", "treapta": 5},
+    {"mec": "salturi", "say": "Acul mare sare din cinci în cinci minute. Ce număr lipsește?", "de": 15, "pas": 5, "pana": 40, "lipsa": 30}
+   ],
    "order": {
     "ask": "Care rezultat e cel mai mic? Pune-le în ordine, până la cel mai mare.",
     "items": ["1 × 5", "1 × 10", "5 × 5", "3 × 10"]
@@ -183,6 +192,11 @@
     {"pic": "4 × 6 = 12 + 12", "teach": "Ori patru înseamnă dublul dublului: șase, apoi doisprezece, apoi douăzeci și patru.", "ask": "Cât fac patru ori opt?", "options": ["32", "16", "36"], "askPic": "4 × 8"},
     {"pic": "10 × 3 − 3 = 27", "teach": "De la zece ori trei iei un trei și ai aflat nouă ori trei: douăzeci și șapte.", "ask": "Zece ori patru fac patruzeci. Cât fac nouă ori patru?", "options": ["36", "39", "32"], "askPic": "9 × 4"},
     {"pic": "🍀 | 🍀 | 🍀", "teach": "Trei trifoi cu câte patru foi au douăsprezece foi. Și mult noroc!", "ask": "La trei mese stau câte trei prieteni. Câți prieteni sunt?", "options": ["9", "6", "12"], "askPic": "3 × 3"}
+   ],
+   "practica": [
+    {"mec": "salturi", "say": "Sari din trei în trei, până la cinci ori trei!", "de": 0, "pas": 3, "pana": 15, "semn": "🍀"},
+    {"mec": "salturi", "say": "Acum din patru în patru, până la cinci ori patru!", "de": 0, "pas": 4, "pana": 20, "semn": "🐈"},
+    {"mec": "salturi", "say": "Sărituri de câte patru! Ce număr din tabla lui patru lipsește?", "de": 12, "pas": 4, "pana": 32, "lipsa": 24}
    ],
    "sort": {
     "ask": "Ce rezultate sunt în tabla lui trei și ce rezultate sunt în tabla lui patru?",

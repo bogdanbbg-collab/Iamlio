@@ -396,10 +396,11 @@
     {"pic": "💨", "teach": "O propoziție întreagă îți spune ceva cu înțeles: Vântul șuieră.", "ask": "Care este o propoziție întreagă?", "options": ["Ploaia bate în geam", "Ploaia rece de toamnă", "Pe geamul cel mare"]},
     {"pic": "🔊", "teach": "Citește propoziția cu voce tare. Dacă sună ciudat, un vagon e la locul greșit.", "ask": "Care propoziție sună bine?", "options": ["Noi mergem la munte.", "Noi la mergem munte.", "La noi munte mergem."]}
    ],
-   "order": {
-    "ask": "Leagă vagoanele în ordine, ca să iasă o propoziție.",
-    "items": ["Bunica", "a copt", "o plăcintă", "cu mere."]
-   }
+   "practica": [
+    {"mec": "tren", "say": "Leagă vagoanele în ordine, ca să iasă o propoziție.", "fraza": "Melcul urcă pe frunză.", "pic": "🐌"},
+    {"mec": "tren", "say": "Caută vagonul cu literă mare: el merge primul!", "fraza": "Astăzi vântul bate foarte tare.", "altele": ["Astăzi bate vântul foarte tare.", "Astăzi bate foarte tare vântul.", "Astăzi foarte tare bate vântul."]},
+    {"mec": "tren", "say": "Trenul acesta are și vagonul cu punctul. Unde îl pui?", "fraza": "Mia și Pufi construiesc un castel.", "finaluri": ["."], "altele": ["Pufi și Mia construiesc un castel."]}
+   ]
   },
   {
    "id": "semne",
@@ -416,6 +417,11 @@
     {"pic": "cine, unde, când", "teach": "Cuvintele „cine”, „unde”, „când” și „de ce” anunță adesea o întrebare.", "ask": "Care propoziție trebuie să aibă semnul întrebării?", "options": ["Unde este Pufi", "Pufi este aici", "Ce frumos este Pufi"]},
     {"pic": "Vine mama. Vine mama?", "teach": "Aceleași cuvinte, alt semn: Vine mama. Vine mama? Semnul îți spune cum să citești.", "ask": "Cum citești propoziția: Ai găsit cheia?", "options": ["ca pe o întrebare", "ca pe un strigăt", "ca pe o veste"]},
     {"pic": "A nins. Ieșim!", "teach": "După punct începe o propoziție nouă, cu literă mare: A nins. Ieșim la săniuș!", "ask": "Care variantă este scrisă corect?", "options": ["E vară. Mergem la mare.", "E vară, Mergem la mare.", "E vară mergem. La mare."]}
+   ],
+   "practica": [
+    {"mec": "tren", "say": "Cineva vrea să afle ceva. Leagă vagoanele și alege semnul!", "fraza": "Unde este ghiozdanul meu?", "finaluri": ["?", "."]},
+    {"mec": "tren", "say": "Aici cineva se bucură. Ce semn pui la sfârșit?", "fraza": "Ce bine miroase plăcinta!", "finaluri": ["!", "?"]},
+    {"mec": "tren", "say": "Citește propoziția în gând. Care e semnul ei?", "fraza": "Când începe filmul?", "finaluri": ["?", "!"]}
    ],
    "sort": {
     "ask": "Care propoziții întreabă și care se miră sau se bucură?",
