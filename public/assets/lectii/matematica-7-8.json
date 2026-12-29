@@ -343,17 +343,17 @@
    "scene": "pajiste",
    "facts": [
     {"pic": "@ceas 4:00", "teach": "La ora fixă, acul mare stă drept în sus, la doisprezece. Acul mic arată ora: aici, patru.", "ask": "Ce oră arată ceasul?", "options": ["ora 9", "ora 12", "ora 10"], "askPic": "@ceas 9:00"},
-    {"pic": "@ceas 7:00", "teach": "Ține minte: acul mic, e ora, clar! Acul mare, minutar!", "ask": "Care ceas arată ora două fix?", "options": ["@ceas 2:00", "@ceas 12:10", "@ceas 10:00"]},
+    {"pic": "@ceas 7:00", "teach": "Ține minte: acul mic e ora, clar! Acul mare, minutar!", "ask": "Care ceas arată ora două fix?", "options": ["@ceas 2:00", "@ceas 12:10", "@ceas 10:00"]},
     {"pic": "@ceas 12:00", "teach": "La ora douăsprezece fix, acele se întâlnesc sus, ca doi prieteni.", "ask": "Cum stau acele la ora șase fix?", "options": ["pe o linie dreaptă", "unul peste altul"]},
     {"pic": "@ceas 5:00", "teach": "Acul mare face un tur întreg într-o oră. În timpul ăsta, acul mic ajunge la numărul următor.", "ask": "E ora cinci fix. Unde ajunge acul mic peste o oră?", "options": ["la 6", "la 5", "la 12"], "askPic": "@ceas 5:00"},
     {"pic": "@ceas 8:00", "teach": "Ora opt e și dimineața, și seara. Ceasul arată la fel, așa că mă uit și pe fereastră!", "ask": "Lio se trezește la ora șapte. Care ceas arată ora șapte?", "options": ["@ceas 7:00", "@ceas 12:35", "@ceas 5:00"]},
     {"pic": "10:00", "teach": "Un ceas cu cifre arată ora, apoi minutele. La ora fixă, minutele sunt două zerouri.", "ask": "Care dintre acestea este o oră fixă?", "options": ["11:00", "11:30", "11:15"]}
    ],
    "practica": [
-    {"mec": "ceas", "ora": "3:00", "start": "2:15", "pas": 15, "say": "Pune ceasul la ora trei fix. Mută acul mare, iar cel mic vine singur!"},
-    {"mec": "ceas", "ora": "7:00", "start": "6:15", "pas": 15, "say": "Lio se trezește la șapte fix. Pune acele la locul lor!"},
+    {"mec": "ceas", "ora": "3:00", "start": "2:30", "pas": 15, "say": "Pune ceasul la ora trei fix. Mută acul mare, iar cel mic vine singur!"},
+    {"mec": "ceas", "ora": "7:00", "start": "6:30", "pas": 15, "say": "Lio se trezește la șapte fix. Pune acele la locul lor!"},
     {"mec": "ceas", "ora": "11:00", "variante": ["ora 11", "ora 12", "ora 10"], "say": "Acum citește tu. Ce oră arată ceasul?"},
-    {"mec": "ceas", "ora": "12:00", "start": "11:15", "pas": 15, "say": "E ora prânzului: douăsprezece fix! Unde se întâlnesc acele?"}
+    {"mec": "ceas", "ora": "12:00", "start": "11:30", "pas": 15, "say": "E ora prânzului: douăsprezece fix! Unde se întâlnesc acele?"}
    ]
   },
   {
@@ -370,13 +370,13 @@
     {"pic": "10:30", "teach": "Pe un ceas cu cifre, jumătatea se vede ușor: la minute scrie treizeci.", "ask": "Filmul începe la patru și jumătate. Ce scrie pe bilet?", "options": ["4:30", "5:30", "4:15"], "askPic": "🎫"},
     {"pic": "@ceas 7:30", "teach": "Acul mare la șase înseamnă și jumătate, nu ora șase. Ora o spune tot acul mic!", "ask": "Care ceas arată ora două și jumătate?", "options": ["@ceas 2:30", "@ceas 6:10", "@ceas 1:30"]},
     {"pic": "@ceas 9:00", "teach": "În jumătate de oră, acul mare trece exact în partea cealaltă: de sus, jos, sau de jos, sus.", "ask": "E ora nouă fix. Cât va fi ceasul peste o jumătate de oră?", "options": ["9 și jumătate", "ora 10", "8 și jumătate"], "askPic": "@ceas 9:00"},
-    {"pic": "@ceas 12:30", "teach": "La douăsprezece și jumătate, acul mic abia a trecut de doisprezece. Merge încet, ca melcul!", "ask": "Ce oră arată ceasul?", "options": ["11 și jumătate", "12 și jumătate", "6 și jumătate"], "askPic": "@ceas 11:30"}
+    {"pic": "@ceas 12:30", "teach": "La douăsprezece și jumătate, acul mic e la jumătatea drumului dintre doisprezece și unu. Merge încet, ca melcul!", "ask": "Ce oră arată ceasul?", "options": ["11 și jumătate", "12 și jumătate", "6 și jumătate"], "askPic": "@ceas 11:30"}
    ],
    "practica": [
-    {"mec": "ceas", "ora": "3:30", "start": "2:45", "pas": 15, "say": "Pune ceasul la trei și jumătate. Vezi unde se oprește acul mic?"},
+    {"mec": "ceas", "ora": "3:30", "start": "3:00", "pas": 15, "say": "Pune ceasul la trei și jumătate. Vezi unde se oprește acul mic?"},
     {"mec": "ceas", "ora": "6:30", "variante": ["6 și jumătate", "5 și jumătate", "ora 6"], "say": "Amândouă acele sunt jos! Ce oră este?"},
-    {"mec": "ceas", "ora": "9:30", "start": "8:45", "pas": 15, "say": "La nouă și jumătate, Lio stinge lumina. Arată ora pe ceas!"},
-    {"mec": "ceas", "ora": "12:30", "start": "11:45", "pas": 15, "say": "Încă una, mai isteață: douăsprezece și jumătate."}
+    {"mec": "ceas", "ora": "9:30", "start": "9:00", "pas": 15, "say": "La nouă și jumătate, Lio stinge lumina. Arată ora pe ceas!"},
+    {"mec": "ceas", "ora": "12:30", "start": "12:00", "pas": 15, "say": "Încă una, mai isteață: douăsprezece și jumătate."}
    ]
   },
   {
@@ -396,8 +396,8 @@
     {"pic": "@ceas 10:15", "teach": "E zece și un sfert. Peste încă un sfert va fi zece și jumătate. Pas cu pas, sfert cu sfert!", "ask": "E șase și jumătate. Cât va fi ceasul peste un sfert de oră?", "options": ["7 fără un sfert", "6 și un sfert", "7 și un sfert"], "askPic": "@ceas 6:30"}
    ],
    "practica": [
-    {"mec": "ceas", "ora": "4:15", "start": "3:30", "pas": 15, "say": "Pune ceasul la patru și un sfert."},
-    {"mec": "ceas", "ora": "8:45", "start": "8:00", "pas": 15, "say": "Acum pune-l la nouă fără un sfert. Unde trebuie să ajungă acul mare?"},
+    {"mec": "ceas", "ora": "4:15", "start": "3:45", "pas": 15, "say": "Pune ceasul la patru și un sfert."},
+    {"mec": "ceas", "ora": "8:45", "start": "8:15", "pas": 15, "say": "Acum pune-l la nouă fără un sfert. Unde trebuie să ajungă acul mare?"},
     {"mec": "ceas", "ora": "1:40", "variante": ["2 fără 20 de minute", "1 și 20 de minute", "8 și 5 minute"], "say": "Numără din cinci în cinci. Ce oră arată ceasul?"},
     {"mec": "ceas", "ora": "7:10", "start": "6:50", "pas": 5, "say": "Autobuzul vine la șapte și zece minute. Arată ora pe ceas!"},
     {"mec": "ceas", "ora": "10:55", "start": "10:35", "pas": 5, "say": "Ultima, pentru campioni: unsprezece fără cinci minute!"}
@@ -465,6 +465,29 @@
     "ask": "Le măsori în kilograme sau în litri?",
     "groups": [{"name": "⚖️ Kilograme", "items": ["🥕 morcovi", "🍇 struguri", "🍞 pâine"]}, {"name": "🫗 Litri", "items": ["💧 apă", "🍵 ceai", "🍲 supă"]}]
    }
+  },
+  {
+   "id": "bani-rest",
+   "age": "7-8",
+   "subject": "matematica",
+   "unit": "masuri",
+   "title": "Cât rest primesc?",
+   "icon": "🧾",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "20 − 13 = 7", "teach": "Restul e diferența dintre banii dați și preț. Dai douăzeci de lei, costă treisprezece, primești șapte.", "ask": "O carte costă douăzeci și opt de lei. Dai treizeci. Cât rest primești?", "options": ["2 lei", "12 lei", "8 lei"], "askPic": "30 − 28"},
+    {"pic": "@bani 20 50 100", "teach": "Avem bancnote de unu, cinci, zece, douăzeci, cincizeci, o sută, două sute și cinci sute de lei.", "ask": "Care bancnotă nu există?", "options": ["30 de lei", "20 de lei", "50 de lei"]},
+    {"pic": "70 + 30 = 100", "teach": "Poți afla restul numărând înainte: de la șaptezeci până la o sută mai sunt treizeci.", "ask": "Jocul costă șaizeci și cinci de lei. Dai o sută. Ce rest primești?", "options": ["35 de lei", "45 de lei", "25 de lei"], "askPic": "65 + … = 100"},
+    {"pic": "@bani 5 1 1", "teach": "Același rest se poate da în mai multe feluri. Șapte lei pot fi un cinci și doi de unu.", "ask": "Unde e un rest de doisprezece lei?", "options": ["@bani 10 1 1", "@bani 10 1", "@bani 5 5 1"]},
+    {"pic": "15 − 15 = 0", "teach": "Dacă dai exact cât costă, nu mai primești rest.", "ask": "Biletul costă patruzeci de lei. Cu ce plătești fără rest?", "options": ["@bani 20 20", "@bani 20 10", "@bani 50"]},
+    {"pic": "🧾 👀", "teach": "Restul se numără pe loc. Oricine se poate încurca, chiar și un leu priceput!", "ask": "Trebuia să primești nouă lei. Cât lipsește?", "options": ["1 leu", "2 lei", "nimic"], "askPic": "@bani 5 1 1 1"}
+   ],
+   "practica": [
+    {"mec": "piata", "say": "Cartea costă douăzeci și șase de lei. Pune suma exactă!", "marfa": [["📕", 26]], "bani": [1, 5, 10, 20]},
+    {"mec": "piata", "say": "Tu ești vânzătorul! Pufi dă douăzeci de lei pe minge. Pune-i restul.", "marfa": [["⚽", 13]], "platit": 20, "bani": [1, 5, 10]},
+    {"mec": "piata", "say": "Hopi cumpără un ghiozdan și dă cincizeci de lei. Cât rest primește?", "marfa": [["🎒", 38]], "platit": 50, "bani": [1, 5, 10]},
+    {"mec": "piata", "say": "Mia ia două jucării și plătește cu o sută de lei. Pune-i restul!", "marfa": [["🧸", 45], ["🧩", 20]], "platit": 100, "bani": [1, 5, 10, 20]}
+   ]
   },
   {
    "id": "corpuri-2",

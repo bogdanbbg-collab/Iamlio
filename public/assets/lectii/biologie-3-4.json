@@ -60,6 +60,27 @@
    "order": {"ask": "Lio desenează o față, de sus în jos. Ce pune întâi?", "items": ["👀 ochi", "👃 nas", "👄 gură"]}
   },
   {
+   "id": "ce-pot-face",
+   "age": "3-4",
+   "subject": "biologie",
+   "unit": "corpul-meu",
+   "title": "Ce știe corpul meu?",
+   "icon": "🦘",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🦘", "teach": "Picioarele ne ajută să sărim, să alergăm și să dansăm.", "ask": "Cine sare cel mai bine?", "options": ["🐸 broasca", "🐌 melcul", "🐢 țestoasa"]},
+    {"pic": "🦒", "teach": "Ne întindem sus, sus, ca o girafă care vrea o frunză.", "ask": "Lio se întinde pe vârfuri. Ce vrea să ia?", "options": ["🍎 mărul din copac", "👟 pantoful de jos", "🐌 melcul din iarbă"], "askPic": "🦁"},
+    {"pic": "🦩", "teach": "Pasărea flamingo stă într-un picior. Și tu poți, puțin!", "ask": "Stai într-un picior și te clatini. De ce te ții?", "options": ["🤝 de o mână", "🎈 de un balon", "🦋 de un fluture"]},
+    {"pic": "✊ 🖐️", "teach": "Mâinile se strâng și se deschid: pumn, palmă, pumn!", "ask": "Batem palma cu Lio! Cum e mâna?", "options": ["✋ deschisă", "✊ strânsă"], "askPic": "🦁"}
+   ],
+   "practica": [
+    {"mec": "ritm", "say": "Sari ca Hopi de patru ori! La fiecare săritură, atinge-o.", "ritm": "TTTT", "numar": true, "pic": "@hopi"},
+    {"mec": "ritm", "say": "Întinde-te sus, ca girafa, apoi lasă-te jos. De trei ori!", "ritm": "TTT", "numar": true, "pic": "🦒"},
+    {"mec": "ritm", "say": "Ține-te de cineva și stai într-un picior cât numără Lio. Apoi atinge pasărea!", "ritm": "...T", "numar": true, "pic": "🦩", "prieten": "@lio"},
+    {"mec": "ritm", "say": "Bate din palme ca Lio: o dată, pauză, apoi de două ori!", "ritm": "T-TT", "pic": "👏"}
+   ]
+  },
+  {
    "id": "ferma",
    "age": "3-4",
    "subject": "biologie",

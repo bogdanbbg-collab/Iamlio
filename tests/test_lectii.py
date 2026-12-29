@@ -190,11 +190,11 @@ class Practice(unittest.TestCase):
             return list(verifica_lectii.check_practice({"practica": list(screens), **lesson}))
 
         good = {"mec": "urma", "semn": "A", "say": "Scrie litera A!"}
-        clock = {"mec": "ceas", "ora": "3:30", "start": "2:45", "pas": 15, "say": "Pune ceasul!"}
+        clock = {"mec": "ceas", "ora": "3:30", "start": "3:00", "pas": 15, "say": "Pune ceasul!"}
         read = {"mec": "ceas", "ora": "3:30", "variante": ["3 și jumătate", "ora 6"], "say": "Ce oră e?"}
         self.assertEqual(wrong(good, clock, read), [])
         for bad in ({**good, "semn": "Q"}, {**good, "semn": "ABC"}, {**good, "say": "fără punct"}, {**good, "mec": "dans"},
-                    {**clock, "ora": "13:00"}, {**clock, "ora": "3:25"}, {**clock, "start": "3:30"}, {**clock, "start": "4:00"},
+                    {**clock, "ora": "13:00"}, {**clock, "ora": "3:25"}, {**clock, "start": "3:30"}, {**clock, "start": "4:00"}, {**clock, "start": "2:45"},
                     {**clock, "pas": 10}, {**clock, "en": "half past three"}, {**read, "variante": ["ora 3", "ora 3"]}):
             self.assertTrue(wrong(good, bad), bad)
         self.assertTrue(wrong(good), "un singur ecran e prea puțin")
@@ -220,6 +220,36 @@ class Practice(unittest.TestCase):
         script = (lectii.ASSETS / "js" / "mecanici.js").read_text(encoding="utf-8")
         for name in re.findall(r'(?:img|front): "([\w-]+)"', script) + ["liosus", "masinasus"]:
             self.assertTrue((lectii.ASSETS / "img" / "lume" / f"{name}.webp").exists(), name)
+
+    def test_mistakes_are_found_in_rhythm_breath_fingers_market_and_cake(self):
+        import verifica_lectii
+        rhythm = {"mec": "ritm", "ritm": "T-tT"}
+        turns = {"mec": "ritm", "ritm": "..T", "prieten": "@mia", "numar": True}
+        market = {"mec": "piata", "marfa": [["🍎", 3], ["🍞", 4]], "bani": [1, 5]}
+        cake = {"mec": "taie", "forma": "turta", "parti": 4, "prieteni": ["lio", "mia"]}
+        fingers = {"mec": "degete", "tinta": 7, "start": 10}
+        for good, bad in ((rhythm, [{"ritm": "T-"}, {"ritm": "T--T"}, {"ritm": ""}, {"ritm": "T" * 11}, {"ritm": "xT"}, {"numar": True}, {"prieten": "@mia"}]),
+                          (turns, [{"ritm": "T.."}, {"prieten": "@ion"}, {"prieten": None}]),
+                          ({"mec": "sufla", "forma": "nor"}, [{"forma": "lumânare"}]),
+                          (fingers, [{"tinta": 11}, {"tinta": 10}, {"start": None}]),
+                          (market, [{"bani": [1, 2]}, {"bani": [5, 1]}, {"bani": [5, 10]}, {"marfa": [["🍎", 2.5]]}, {"marfa": []}, {"marfa": [["🍎", 14]]},
+                                    {"platit": 5}, {"platit": 30}]),
+                          ({**market, "platit": 10}, [{"platit": 7}]),
+                          (cake, [{"parti": 3}, {"prieteni": ["lio"]}, {"prieteni": ["lio", "lio"]}, {"prieteni": ["lio", "mia", "pufi"]}, {"forma": "tort"}])):
+            check = verifica_lectii.PRACTICE[good["mec"]]
+            self.assertEqual(list(check(good)), [], good)
+            for change in bad:
+                self.assertTrue(list(check({**good, **change})), {**good, **change})
+
+    def test_the_drawn_notes_are_the_ones_checked(self):
+        import verifica_lectii
+        script = (lectii.ASSETS / "js" / "mecanici.js").read_text(encoding="utf-8")
+        drawn = {int(x) for x in re.findall(r"(\d+): \[\"#", script.split("var NOTES = {")[1].split("};")[0])}
+        self.assertEqual(drawn, verifica_lectii.LEI)
+        for good in ("@bani 5 1", "@degete 10", "@ceas 3:30"):
+            self.assertTrue(verifica_lectii.made(good))
+        for bad in ("@bani 2", "@bani 5 1 1 1 1", "@degete 11", "@bani "):
+            self.assertFalse(verifica_lectii.made(bad))
 
 
 class Versions(unittest.TestCase):

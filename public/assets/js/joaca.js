@@ -415,9 +415,10 @@ window.Joaca = (function () {
     write(text || textOf(Array.isArray(id) ? id[0] : id));
   }
 
-  function ask(id, text) {
+  // done: ce urmează după ce replica s-a auzit până la capăt (nu și dacă a fost întreruptă)
+  function ask(id, text, done) {
     show(id, text);
-    say(greeted(id));
+    say(greeted(id), done);
   }
 
   // Cine nu știe să citească află la deschidere cum se numește ce a ales: numele se aude înaintea primei replici.

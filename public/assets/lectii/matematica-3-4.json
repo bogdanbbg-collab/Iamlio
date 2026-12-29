@@ -273,6 +273,26 @@
     {"pic": "🐢🐢🐢~🐢", "teach": "Erau patru țestoase. Una a plecat. Au rămas trei.", "ask": "Un crab a plecat. Câți au rămas?", "options": ["🦀🦀🦀 3", "🦀🦀 2", "🦀🦀🦀🦀 4"], "askPic": "🦀🦀🦀~🦀"}
    ],
    "order": {"ask": "Peștii pleacă pe rând, câte unul. Pune pozele în ordine.", "items": ["🐠🐠🐠 3", "🐠🐠 2", "🐠 1"]}
+  },
+  {
+   "id": "pana10-cant",
+   "age": "3-4",
+   "subject": "matematica",
+   "unit": "acasa",
+   "title": "Numărătoarea până la 10",
+   "icon": "🎵",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "🐞🐞🐞🐞🐞", "teach": "Unu, doi, trei, patru, cinci! Cântă odată cu Lio.", "ask": "Unu, doi, trei… Ce număr vine acum?", "options": ["⭐⭐⭐⭐ 4", "⭐⭐ 2", "⭐ 1"]},
+    {"pic": "🐞🐞🐞🐞🐞 | 🐞🐞", "teach": "Cinci, șase, șapte! Șapte e mai mult decât cinci.", "ask": "Unde sunt cele mai multe mingi?", "options": ["⚽⚽⚽⚽⚽⚽⚽ 7", "⚽⚽⚽⚽⚽ 5", "⚽⚽ 2"]},
+    {"pic": "🐥🐥🐥🐥🐥 | 🐥🐥🐥🐥🐥", "teach": "Opt, nouă, zece! Am ajuns la zece. Ce departe!", "ask": "Numărăm până la zece. Cu ce număr începem?", "options": ["🍓 1", "🍓🍓 2", "🍓🍓🍓 3"]},
+    {"pic": "🚂🚃🚃🚃", "teach": "Numerele stau la rând, ca vagoanele. Nu sărim niciunul!", "ask": "Lio a zis: unu, doi, patru. Ce număr a sărit?", "options": ["🐸🐸🐸 3", "🐸 1", "🐸🐸🐸🐸🐸 5"]}
+   ],
+   "practica": [
+    {"mec": "ritm", "say": "Bate toba de cinci ori și numără cu Lio!", "ritm": "TTTTT", "numar": true},
+    {"mec": "ritm", "say": "Broscuța sare de șapte ori. Numără săriturile!", "ritm": "TTTTTTT", "numar": true, "pic": "🐸"},
+    {"mec": "ritm", "say": "Acum până la zece! La fiecare număr, o bătaie.", "ritm": "TTTTTTTTTT", "numar": true}
+   ]
   }
  ]
 }

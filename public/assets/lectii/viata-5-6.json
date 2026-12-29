@@ -22,6 +22,31 @@
    }
   },
   {
+   "id": "respir-leu",
+   "age": "5-6",
+   "subject": "viata",
+   "unit": "emotiile-mele",
+   "title": "Respir ca Lio",
+   "icon": "🌬️",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "🦁 🌸", "teach": "Când e agitat, Lio respiră rar. Aerul intră pe nas și iese pe gură.", "ask": "Pe unde iese aerul când Lio suflă?", "options": ["pe gură", "pe urechi", "pe frunte"]},
+    {"pic": "🌸", "teach": "Trage aer pe nas încet, ca și cum ai mirosi o floare.", "ask": "Lio trage aer ca la floare. Cum face?", "options": ["încet, pe nas", "repede, pe gură", "deloc"], "askPic": "🦁 🌸"},
+    {"pic": "☁️ 🌬️", "teach": "Suflatul durează mai mult decât trasul. Norul pleacă încetișor.", "ask": "Ce durează mai mult, când respiri ca Lio?", "options": ["când sufli", "când tragi aer"]},
+    {"pic": "✋", "teach": "Nu îți ții respirația. Dacă amețești, te oprești și respiri ca de obicei.", "ask": "Respiri ca Lio și amețești puțin. Ce faci?", "options": ["mă opresc", "suflu mai tare", "nu mai trag aer"]},
+    {"pic": "🦁 🙂", "teach": "Exersează și când ești liniștit. Așa îți amintești mai ușor când ești agitat.", "ask": "Când e bun de exersat respiratul ca Lio?", "options": ["și când ești liniștit", "doar când te cerți", "doar când plouă"]},
+    {"pic": "💬 👪", "teach": "Uneori respiratul nu ajunge. Atunci spune unui om drag ce simți.", "ask": "Lio a respirat rar, dar tot e agitat. Ce face?", "options": ["vorbește cu bunica", "se ascunde de toți", "se ceartă cu norul"], "askPic": "🦁"}
+   ],
+   "practica": [
+    {"mec": "sufla", "say": "Miroase floarea, apoi suflă încet. De trei ori, fără grabă!", "forma": "floare"},
+    {"mec": "sufla", "say": "Acum suflă norul! Suflă mai lung decât tragi aer.", "forma": "nor"}
+   ],
+   "order": {
+    "ask": "Lio e agitat. Ce face pe rând? Începe cu oprirea.",
+    "items": ["✋ se oprește", "🌸 miroase floarea", "🌬️ suflă norul"]
+   }
+  },
+  {
    "id": "spun-ce-simt",
    "age": "5-6",
    "subject": "viata",
