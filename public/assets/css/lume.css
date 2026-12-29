@@ -478,7 +478,7 @@ body.ratacit { min-height: 100vh; background: url("../img/lume/pajiste-scena.web
 .choice.is-right, .card.is-pair { background: linear-gradient(#EAFBE4, #A9E29B); box-shadow: inset 0 3px 0 #fff, 0 6px 0 #5FA750, 0 14px 22px rgba(20, 70, 0, .28); }
 .choice.is-right { animation: salt .75s; }
 .is-wrong { animation: wiggle .45s ease; }
-.is-hint { animation: glow 1s ease-in-out infinite alternate; }
+.is-hint:where(:not(.is-lifted)) { animation: glow 1s ease-in-out infinite alternate; }
 
 .picture, .lesson-picture, .sum, .sequence { padding: .12em .3em; border-radius: 28px; background: rgba(255, 255, 255, .84); box-shadow: 0 10px 26px rgba(60, 40, 0, .16); }
 .sum { padding: 0 .35em .06em; }

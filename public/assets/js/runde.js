@@ -386,13 +386,23 @@
   add("diferente", function (o, tools, done) {
     var scene = tools.scenes[o.tablou];
     var ids = Object.keys(scene.lucruri);
-    var chosen = J.shuffle(Object.keys(o.altfel)).slice(0, o.cate);
-    var changedFirst = Math.random() < 0.5;
+    var before = tools.saved && fits(tools.saved) ? tools.saved : null; // începută înaintea unei reîncărcări: aceleași diferențe, cu cele găsite
+    var chosen = before ? before.alese : J.shuffle(Object.keys(o.altfel)).slice(0, o.cate);
+    var changedFirst = before ? before.prima : Math.random() < 0.5;
     var game = el("div", "dif-joc");
     var lens = { x: WIDTH / 2, y: HEIGHT / 2 }; // unde e lupa, pentru tastatură
     var left = o.cate;
     var missed = 0;
     var waiting = 0; // crește la fiecare găsire: răbdarea de dinainte nu mai contează
+
+    function fits(kept) {
+      return kept.tablou === o.tablou && Array.isArray(kept.alese) && Array.isArray(kept.gasite) && kept.alese.length === o.cate && kept.gasite.length < o.cate &&
+        kept.alese.every(function (id, i) { return id in o.altfel && kept.alese.indexOf(id) === i; });
+    }
+
+    function remember() {
+      tools.remember({ tablou: o.tablou, alese: chosen, prima: changedFirst, gasite: spots.filter(function (x) { return x.found; }).map(function (x) { return x.id; }) });
+    }
 
     function changed(id) { return o.altfel[id] ? Object.assign({}, scene.lucruri[id], o.altfel[id]) : null; }
 
@@ -430,7 +440,7 @@
 
     var spots = chosen.map(function (id) { // locul unei diferențe: tot ce ocupă lucrul, și înainte, și după
       var a = boxOf(scene.lucruri[id]), b = o.altfel[id] ? boxOf(changed(id)) : a;
-      return { box: [Math.max(0, Math.min(a[0], b[0])), Math.max(0, Math.min(a[1], b[1])), Math.min(WIDTH, Math.max(a[2], b[2])), Math.min(HEIGHT, Math.max(a[3], b[3]))] };
+      return { id: id, box: [Math.max(0, Math.min(a[0], b[0])), Math.max(0, Math.min(a[1], b[1])), Math.min(WIDTH, Math.max(a[2], b[2])), Math.min(HEIGHT, Math.max(a[3], b[3]))] };
     });
 
     function middle(spot) { return { x: (spot.box[0] + spot.box[2]) / 2, y: (spot.box[1] + spot.box[3]) / 2 }; }
@@ -446,19 +456,20 @@
 
     function far(spot, p) { return Math.hypot(middle(spot).x - p.x, middle(spot).y - p.y); }
 
-    // Un semn pe locul diferenței, în amândouă pozele: cu `more` unități mai mare decât ea, mereu întreg în poză.
+    // Un semn în jurul diferenței, în amândouă pozele: cu `more` pixeli mai mare decât ea, oricât de mică e poza, mereu întreg în ea.
     function mark(spot, className, more) {
       return boards.map(function (board) {
-        var m = middle(spot);
-        var w = Math.max(56, spot.box[2] - spot.box[0]) / 2 + more, h = Math.max(56, spot.box[3] - spot.box[1]) / 2 + more;
-        return put(board.over.appendChild(el("span", className)), [Math.max(4, m.x - w), Math.max(4, m.y - h), Math.min(WIDTH - 4, m.x + w), Math.min(HEIGHT - 4, m.y + h)]);
+        var node = board.over.appendChild(el("span", className));
+        var share = [spot.box[0] / WIDTH, spot.box[1] / HEIGHT, 1 - spot.box[2] / WIDTH, 1 - spot.box[3] / HEIGHT];
+        ["left", "top", "right", "bottom"].forEach(function (side, i) { node.style[side] = "max(2px, calc(" + 100 * share[i] + "% - " + more + "px))"; });
+        return node;
       });
     }
 
     // quiet: fără vorbe, când Lio tocmai repetă cerința
     function hint(quiet) {
       if (J.isLocked() || !left || game.querySelector(".dif-indiciu")) return;
-      mark(spots.filter(function (spot) { return !spot.found; })[0], "dif-indiciu", 26);
+      mark(spots.filter(function (spot) { return !spot.found; })[0], "dif-indiciu", 14);
       tell.textContent = "Uită-te unde strălucește.";
       if (!quiet) J.say("dif-indiciu");
     }
@@ -484,17 +495,22 @@
       left--;
       missed = 0;
       game.querySelectorAll(".dif-indiciu").forEach(function (node) { node.remove(); });
-      var rings = mark(spot, "dif-gasit", 7);
-      count.children[o.cate - left - 1].classList.add("is-on");
+      var rings = found(spot);
       tell.textContent = "Ai găsit " + (o.cate - left) + " din " + o.cate + ".";
       if (!left) {
         done();
         return;
       }
+      remember();
       rings.forEach(function (ring) { Efecte.burstAt(ring, 10, 150); });
       J.notes(J.SOUND.good);
       J.say("numar-" + (o.cate - left));
       wait();
+    }
+
+    function found(spot) {
+      count.children[count.querySelectorAll(".is-on").length].classList.add("is-on");
+      return mark(spot, "dif-gasit", 12);
     }
 
     function namesAt(p, altered) {
@@ -549,6 +565,13 @@
     tell.setAttribute("aria-live", "polite");
     [boards[0].node, count, boards[1].node, tell].forEach(function (node) { game.appendChild(node); });
     J.area.appendChild(game);
+    if (before) spots.forEach(function (spot) {
+      if (before.gasite.indexOf(spot.id) === -1) return;
+      spot.found = true;
+      left--;
+      found(spot);
+    });
+    remember();
 
     // Una sub alta sau alături: cum ies pozele mai mari.
     function size() {

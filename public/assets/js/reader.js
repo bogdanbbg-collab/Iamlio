@@ -294,6 +294,13 @@
     return text.replace(/([.!?…:”"»)]) (?=[—–] [^a-zăâîșț])/g, "$1\n");
   }
 
+  // Cuvintele cu cratimă („într-un”) rămân întregi pe rândul lor.
+  function write(node, text) {
+    text.split(/([^\s-]+(?:-[^\s-]+)+)/).forEach(function (part, i) {
+      if (part) node.appendChild(i % 2 ? el("span", "nerupt", part) : document.createTextNode(part));
+    });
+  }
+
   function pageText(item) {
     var p = el("p", "page-text");
     var full = item.text;
@@ -317,11 +324,11 @@
     full = dialogueLines(full);
     var last = 0;
     ranges.forEach(function (range) {
-      if (range[0] > last) p.appendChild(document.createTextNode(full.slice(last, range[0])));
-      p.appendChild(el("span", "seg", full.slice(range[0], range[1])));
+      if (range[0] > last) write(p, full.slice(last, range[0]));
+      write(p.appendChild(el("span", "seg")), full.slice(range[0], range[1]));
       last = range[1];
     });
-    if (last < full.length) p.appendChild(document.createTextNode(full.slice(last)));
+    if (last < full.length) write(p, full.slice(last));
     return p;
   }
 

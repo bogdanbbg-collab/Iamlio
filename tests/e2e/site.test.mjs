@@ -691,6 +691,13 @@ test("telefon culcat foarte mic: coperta încape și după ce vine contorul, iar
       await p.keyboard.press("ArrowRight");
       await settle(p, i === SHEETS - 1 ? "Sfârșit" : `Pagina ${i}`);
     }
+    const broken = await p.$$eval(".page-text .nerupt", (nodes) => nodes.filter((n) => n.getClientRects().length > 1).map((n) => n.textContent));
+    assert.deepEqual(broken, [], "cuvintele cu cratimă nu se rup");
+    await p.click("#settings-btn");
+    await p.waitForTimeout(100);
+    const rows = await p.$$eval(".speed-switch button", (nodes) => new Set(nodes.map((n) => Math.round(n.getBoundingClientRect().top))).size);
+    assert.equal(rows, 1, "vitezele stau pe un rând");
+    await p.click("#settings-close");
     const end = ".is-current .sheet-end";
     assert.deepEqual(await out(`${end} > *, ${end} button, ${end} a`, end), [], `finalul la ${width}x${height}`);
     const touching = await p.evaluate((sheet) => {

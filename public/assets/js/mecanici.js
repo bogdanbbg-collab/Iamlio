@@ -28,7 +28,8 @@ window.Mecanici = (function () {
   // text: ce scrie în balon (altfel, textul replicii), quiet: replica doar se arată, praise(): lauda, choose: ce se aude când variantele apar abia la urmă (citeste), words, alike, scenes: vezi runde.js, clip: ce se ascultă la „asculta” }
   // done(animate, line): vezi Joaca.won; fără line, lauda.
   function run(screen, o) {
-    var tools = { id: o.id, options: Imagini.options, picture: Imagini.picture, praise: o.praise || J.praise, choose: o.choose, words: o.words || {}, alike: o.alike || [], clip: o.clip, scenes: o.scenes || {} };
+    var tools = { id: o.id, options: Imagini.options, picture: Imagini.picture, praise: o.praise || J.praise, choose: o.choose, words: o.words || {}, alike: o.alike || [], clip: o.clip, scenes: o.scenes || {},
+      saved: o.saved, remember: o.remember || function () {} }; // ce ține minte mecanica din runda aceasta, pentru o reîncărcare
     function heard() {
       if (tools.heard) tools.heard();
       J.rest();

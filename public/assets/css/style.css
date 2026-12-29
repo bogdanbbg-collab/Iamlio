@@ -791,6 +791,7 @@ body.reader {
 .sheet-text p { margin: 0; }
 .sheet-text .page-text { margin: auto 0; white-space: pre-line; } /* la mijloc când e loc; derulabil de sus când nu e */
 
+.nerupt { white-space: nowrap; }
 .page-num {
   position: absolute;
   right: 0;
@@ -885,18 +886,19 @@ body.reader {
     font-size: clamp(1.05rem, min(2.2cqw, 4.6cqh), 1.6rem);
   }
   .sheet-end > * { grid-column: 2; }
-  .sheet-end > .end-lio { grid-column: 1; grid-row: 1 / 5; justify-self: center; align-self: end; height: 52cqh; margin: 0; }
+  .sheet-end > .end-lio { grid-column: 1; grid-row: 1 / 5; justify-self: center; align-self: end; height: 48cqh; margin: 0; }
   .sheet-end > .feedback { grid-column: 1; grid-row: 5; justify-self: center; align-self: start; flex-direction: column; }
   .sheet-end > h2 { grid-row: 2; justify-self: start; }
   .sheet-end > .moral { grid-row: 3; }
   .sheet-end > .end-outro { grid-row: 4; }
-  .sheet-end > .end-actions { grid-row: 5; align-self: start; justify-content: flex-start; margin: 0; }
+  .sheet-end > .end-actions { grid-row: 5; align-self: start; justify-content: flex-start; gap: 10px; margin: 0; }
 }
 /* cele mai mici telefoane culcate: finalul se strânge ca să încapă butoanele */
 @container book (min-aspect-ratio: 5/4) and (max-height: 280px) {
   .sheet-end { grid-template-columns: max(26cqw, 146px) minmax(0, 32em); gap: .3em 12px; padding: 4px 8px 4px 12px; }
   .sheet-end .feedback-row { gap: 6px; }
-  .sheet-end > .end-actions { gap: 6px; }
+  .sheet-end > .end-lio { height: 43cqh; }
+  .sheet-end > .end-actions { gap: 10px 8px; }
   .sheet-end .pill { padding-inline: 14px; }
 }
 
@@ -1108,6 +1110,8 @@ body.reader {
 @media (max-height: 600px) {
   .settings-head { padding: 6px 20px 4px; }
   .setting { padding: 6px 0; gap: 4px; }
+  .setting .speed-switch { flex-wrap: nowrap; }
+  .setting .speed-switch button { min-width: 48px; padding: 0 4px; }
   .setting small { line-height: 1.25; }
   .setting-actions { gap: 8px; padding: 8px 0 4px; }
   .setting-hint { font-size: .9rem; line-height: 1.25; }

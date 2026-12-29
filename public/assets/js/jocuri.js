@@ -113,10 +113,11 @@
     var picked = choose(content, saved);
     var all = roundsOf(content);
     var rounds = picked.map(function (n) { return all[n]; });
+    var middle = { now: saved && saved.miez }; // { n: runda, stare }: cât s-a făcut dintr-o rundă lungă
     var game = g.tehnica ? Tehnici.activity({ id: id, title: g.title, age: g.age, scene: g.scene, color: g.color, ecrane: rounds.map(function (r, i) {
       return i ? r : Object.assign({}, r, { intro: level === 1 ? ["nume-" + g.id, content.intro] : [content.intro] });
-    }) }) : ordinary(g, id, rounds, file);
-    game.keep = function () { return { runde: picked }; };
+    }) }) : ordinary(g, id, rounds, file, middle);
+    game.keep = function () { return { runde: picked, miez: middle.now }; };
     game.again = g.id + "-" + level;
     game.starsId = starsId(g, level);
     game.level = level;
@@ -124,7 +125,7 @@
     return game;
   }
 
-  function ordinary(g, id, rounds, file) {
+  function ordinary(g, id, rounds, file, middle) {
     return { id: id, nameId: g.id, title: g.title, color: g.color, scene: g.scene, rounds: rounds.length,
       prepare: function () { // imaginile sunt gata înainte de runda lor
         var scenes = rounds.map(function (r) { return r.tablou && file.tablouri[r.tablou]; });
@@ -136,6 +137,7 @@
         var r = rounds[n];
         J.area.classList.add("joc-" + r.mec, "de-" + g.age);
         Mecanici.run(Object.assign({}, r, { say: J.textOf(r.say) }), { id: r.say, words: file.lucruri, alike: file.seamana, scenes: file.tablouri,
+          saved: middle.now && middle.now.n === n ? middle.now.stare : null, remember: function (state) { middle.now = { n: n, stare: state }; J.keep(); },
           quiet: r.mec === "perechi" && n > 0 && rounds[n - 1].say === r.say, // la cartonașe, regula se spune o dată
           praise: function () { return r.gata || (file.laude ? J.pick(file.laude) : J.praise()); } });
       } };

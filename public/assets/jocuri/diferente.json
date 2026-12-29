@@ -119,7 +119,7 @@
          "cate": 5,
          "altfel": {
           "soare": {"pic": "🌙", "nume": "lună"},
-          "barca": {"culoare": 140},
+          "barca": {"culoare": 200},
           "rata": false,
           "nuferi": false,
           "testoasa": {"pic": "🐌", "nume": "melc"},
@@ -167,7 +167,7 @@
          "cate": 5,
          "altfel": {
           "soare": {"pic": "🌤️", "nume": "soare cu nor"},
-          "balon": {"culoare": 120},
+          "balon": {"culoare": 220},
           "balonas": false,
           "tort": {"pic": "🍉", "nume": "pepene"},
           "cadou": false,
@@ -184,7 +184,7 @@
           "avion": {"pic": "🚁", "nume": "elicopter"},
           "copac": false,
           "brad": {"pic": "🌳", "nume": "copac"},
-          "cort": {"culoare": 140},
+          "cort": {"h": 108},
           "rucsac": {"pic": "🧺", "nume": "coș"},
           "urs": false,
           "stea": false,
@@ -224,7 +224,7 @@
          "cate": 7,
          "altfel": {
           "fluture": {"pic": "🐝", "nume": "albină"},
-          "pasare": {"culoare": 200},
+          "pasare": {"pic": "🐿️", "nume": "veveriță"},
           "balon": {"h": 66},
           "floare": {"pic": "🌼", "nume": "floare"},
           "lio": {"pic": "@lio-arata", "nume": "Lio arată cu laba", "lat": 0.71},
@@ -240,7 +240,7 @@
          "cate": 7,
          "altfel": {
           "fulg": {"pic": "⭐", "nume": "stea"},
-          "fulgulet": {"h": 62},
+          "fulgulet": {"h": 80},
           "brad": {"h": 98},
           "mia": {"h": 108},
           "sanie": {"intors": true},
@@ -259,7 +259,7 @@
           "lebada": {"h": 46},
           "rata": {"intors": true},
           "barca": {"intors": true},
-          "nuferi": {"culoare": 140},
+          "nuferi": {"pic": "@nufargalben", "nume": "nufăr galben"},
           "testoasa": false,
           "pufi": {"h": 52},
           "soare": {"h": 52}
@@ -276,7 +276,7 @@
           "bufnita": {"h": 46},
           "arici": {"intors": true},
           "caprioara": {"h": 82},
-          "cos": {"h": 56},
+          "cos": {"h": 48},
           "ciuperca": {"culoare": 220},
           "veverita": {"intors": true}
          }
@@ -288,13 +288,13 @@
          "cate": 7,
          "altfel": {
           "zmeu": {"intors": true},
-          "frunza": {"culoare": 120},
+          "frunza": {"h": 78},
           "frunze": {"pic": "🍁", "nume": "frunză"},
           "pasare": {"intors": true},
           "veverita": {"h": 52},
           "arici": {"intors": true},
-          "dovleac": {"pic": "🍎", "nume": "măr", "h": 70},
-          "castana": {"pic": "🍄", "nume": "ciupercă"}
+          "dovleac": {"pic": "🧺", "nume": "coș"},
+          "castana": {"pic": "🍎", "nume": "măr"}
          }
         },
         {
@@ -305,7 +305,7 @@
          "altfel": {
           "soare": {"h": 50},
           "balon": {"h": 62},
-          "balonas": {"culoare": 120},
+          "balonas": {"culoare": 0},
           "floare": {"pic": "🌻", "nume": "floarea-soarelui"},
           "cadou": {"culoare": 140},
           "suc": false,
@@ -359,7 +359,7 @@
    "fundal": "fundal-gradina",
    "lucruri": {
     "fluture": {"pic": "🦋", "nume": "fluture", "x": 80, "y": 150, "h": 62, "sus": true},
-    "pasare": {"pic": "🐦", "nume": "pasăre", "x": 410, "y": 92, "h": 52, "sus": true},
+    "pasare": {"pic": "🐦", "nume": "pasăre", "x": 446, "y": 63, "h": 44, "sus": true},
     "balon": {"pic": "🎈", "nume": "balon", "x": 205, "y": 196, "h": 96, "sus": true},
     "floare": {"pic": "🌻", "nume": "floarea-soarelui", "x": 552, "y": 298, "h": 98},
     "melc": {"pic": "🐌", "nume": "melc", "x": 145, "y": 302, "h": 50},
@@ -374,8 +374,8 @@
   "iarna": {
    "fundal": "fundal-iarna",
    "lucruri": {
-    "fulg": {"pic": "❄️", "nume": "fulg de zăpadă", "x": 330, "y": 72, "h": 48, "sus": true},
-    "fulgulet": {"pic": "❄️", "nume": "fulg de zăpadă", "x": 70, "y": 96, "h": 36, "sus": true},
+    "fulg": {"pic": "❄️", "nume": "fulg de zăpadă", "x": 330, "y": 84, "h": 70, "sus": true},
+    "fulgulet": {"pic": "❄️", "nume": "fulg de zăpadă", "x": 70, "y": 102, "h": 50, "sus": true},
     "brad": {"pic": "🎄", "nume": "brad împodobit", "x": 548, "y": 298, "h": 130},
     "veverita": {"pic": "🐿️", "nume": "veveriță", "x": 306, "y": 290, "h": 56},
     "mia": {"pic": "@mia", "nume": "Mia", "x": 92, "y": 378, "h": 136, "lat": 0.82},
@@ -392,11 +392,11 @@
     "soare": {"pic": "☀️", "nume": "soare", "x": 548, "y": 100, "h": 78, "sus": true},
     "pufi": {"pic": "@pufi", "nume": "Pufi", "x": 84, "y": 180, "h": 74, "lat": 1.36, "sus": true},
     "fluture": {"pic": "🦋", "nume": "fluture", "x": 268, "y": 160, "h": 50, "sus": true},
-    "lebada": {"pic": "🦢", "nume": "lebădă", "x": 460, "y": 274, "h": 70},
+    "lebada": {"pic": "🦢", "nume": "lebădă", "x": 456, "y": 270, "h": 70},
     "barca": {"pic": "@barcuta", "nume": "barcă cu pânze", "x": 300, "y": 292, "h": 100},
     "rata": {"pic": "🦆", "nume": "rață", "x": 146, "y": 273, "h": 54},
-    "nufar": {"pic": "🪷", "nume": "nufăr", "x": 222, "y": 346, "h": 50},
-    "nuferi": {"pic": "🪷", "nume": "nufăr", "x": 562, "y": 334, "h": 56},
+    "nufar": {"pic": "@nufar", "nume": "nufăr", "x": 232, "y": 340, "h": 38, "lat": 1.7, "sus": true},
+    "nuferi": {"pic": "@nufar", "nume": "nufăr", "x": 559, "y": 339, "h": 46, "lat": 1.7, "sus": true},
     "hopi": {"pic": "@hopi", "nume": "Hopi", "x": 98, "y": 394, "h": 92, "lat": 1.48},
     "testoasa": {"pic": "🐢", "nume": "țestoasă", "x": 262, "y": 398, "h": 62},
     "lio": {"pic": "@lio-arata", "nume": "Lio", "x": 384, "y": 396, "h": 136, "lat": 0.71},
@@ -411,11 +411,11 @@
     "caprioara": {"pic": "🦌", "nume": "căprioară", "x": 324, "y": 298, "h": 104},
     "bustean": {"pic": "🪵", "nume": "buștean", "x": 498, "y": 326, "h": 76},
     "bufnita": {"pic": "🦉", "nume": "bufniță", "x": 498, "y": 262, "h": 66, "sus": true},
-    "arici": {"pic": "🦔", "nume": "arici", "x": 193, "y": 338, "h": 66},
+    "arici": {"pic": "🦔", "nume": "arici", "x": 210, "y": 338, "h": 66},
     "hopi": {"pic": "@hopi", "nume": "Hopi", "x": 96, "y": 390, "h": 104, "lat": 1.48},
     "melc": {"pic": "🐌", "nume": "melc", "x": 408, "y": 336, "h": 48},
-    "cos": {"pic": "🧺", "nume": "coș", "x": 297, "y": 392, "h": 80},
-    "ciuperca": {"pic": "🍄", "nume": "ciupercă", "x": 401, "y": 394, "h": 58},
+    "cos": {"pic": "🧺", "nume": "coș", "x": 312, "y": 392, "h": 80},
+    "ciuperca": {"pic": "🍄", "nume": "ciupercă", "x": 414, "y": 396, "h": 58},
     "veverita": {"pic": "🐿️", "nume": "veveriță", "x": 546, "y": 394, "h": 86}
    }
   },
@@ -456,12 +456,11 @@
    "fundal": "fundal-apus",
    "lucruri": {
     "avion": {"pic": "✈️", "nume": "avion", "x": 524, "y": 96, "h": 66, "sus": true},
-    "stea": {"pic": "⭐", "nume": "stea", "x": 306, "y": 64, "h": 40, "sus": true},
+    "stea": {"pic": "⭐", "nume": "stea", "x": 306, "y": 84, "h": 40, "sus": true},
     "steluta": {"pic": "⭐", "nume": "stea", "x": 70, "y": 90, "h": 34, "sus": true},
     "brad": {"pic": "🌲", "nume": "brad", "x": 556, "y": 272, "h": 120},
     "copac": {"pic": "🌲", "nume": "brad", "x": 36, "y": 262, "h": 96},
     "cort": {"pic": "⛺", "nume": "cort", "x": 392, "y": 300, "h": 146},
-    "carte": {"pic": "📕", "nume": "carte", "x": 238, "y": 300, "h": 48},
     "lio": {"pic": "@lio", "nume": "Lio", "x": 222, "y": 388, "h": 166, "lat": 0.67},
     "rucsac": {"pic": "🎒", "nume": "rucsac", "x": 110, "y": 384, "h": 82},
     "chitara": {"pic": "🎸", "nume": "chitară", "x": 320, "y": 396, "h": 86},
@@ -480,7 +479,7 @@
     "urs": {"pic": "🧸", "nume": "ursuleț", "x": 150, "y": 254, "h": 76, "sus": true},
     "mia": {"pic": "@mia", "nume": "Mia", "x": 296, "y": 364, "h": 140, "lat": 0.82},
     "cub": {"pic": "@cubrosu", "nume": "cub", "x": 398, "y": 344, "h": 52},
-    "cubulet": {"pic": "@cubgalben", "nume": "cub", "x": 398, "y": 298, "h": 40, "sus": true},
+    "cubulet": {"pic": "@cubgalben", "nume": "cub", "x": 398, "y": 314, "h": 40, "sus": true},
     "tren": {"pic": "🚂", "nume": "trenuleț", "x": 500, "y": 366, "h": 76},
     "toba": {"pic": "🥁", "nume": "tobă", "x": 222, "y": 394, "h": 62},
     "minge": {"pic": "⚽", "nume": "minge", "x": 96, "y": 394, "h": 64},

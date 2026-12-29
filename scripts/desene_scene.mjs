@@ -136,7 +136,7 @@ const ground = `<ellipse cx="280" cy="520" rx="250" ry="34" ${f("leaf")}/>`;
 const FIGURES = { "scena-copil": ground + child, "scena-lio": ground + shadow(280, 536, 120, 13) + lio(280, 540, 520), "scena-liospate": ground + lioBack };
 
 const DRAWINGS = {}; // imagini mici, pătrate: [viewBox, conținut]
-const small = (name, view, body) => { DRAWINGS[name] = [view, body]; };
+const small = (name, view, body, ...size) => { DRAWINGS[name] = [view, body, ...size]; };
 const T = "330 90 260 300", spot = (n, x, y, h, behind, things) => (behind ? all("back", things) + n(x, y, h) + all("front", things) : all("back", things) + all("front", things) + n(x, y, h));
 small("liopemasa", T, spot(lio, 460, 216, 120, false, table));
 small("liosubmasa", T, spot(lio, 460, 374, 128, true, table));
@@ -199,9 +199,9 @@ small("semntrecere", "0 0 256 256", `<rect x="6" y="6" width="244" height="244" 
 small("semndrum", "0 0 256 256", `<circle cx="128" cy="128" r="122" fill="#fff" stroke="#C9CEDA" stroke-width="3"/><circle cx="128" cy="128" r="114" fill="${BLUE}"/>${walker(108, 212, 1.6, "#fff")}
   <g><circle cx="178" cy="124" r="10" fill="#fff"/><path d="M168 138q10-5 20 0l7 36h-33Z" fill="#fff"/>${line("M168 142 150 146", 7, "#fff")}${line("M188 142 198 156 196 164", 7, "#fff")}${line("M172 174 162 206", 9, "#fff")}${line("M184 174 194 206", 9, "#fff")}</g>`);
 small("semnsubteran", "0 0 256 256", `<rect x="42" y="6" width="172" height="244" rx="20" fill="#fff" stroke="#C9CEDA" stroke-width="3"/><rect x="50" y="14" width="156" height="228" rx="14" fill="${BLUE}"/><rect x="64" y="30" width="128" height="128" fill="#fff"/>
-  <path d="M74 145h36v-8h34v-8h38" fill="none" stroke="#17181C" stroke-width="7"/><g transform="rotate(-7 128 128)">${walker(125, 128, 0.88, "#17181C", -1)}</g>`);
+  <path d="M71 147h27v-6h19v-6h19v-6h19v-6h30" fill="none" stroke="#17181C" stroke-width="7"/><g transform="rotate(-7 128 128)">${walker(125, 128, 0.88, "#17181C", -1)}</g>`);
 small("semncopii", "0 0 256 256", `<path d="M128 24 236 214H20Z" fill="${RED}" stroke="${RED}" stroke-width="28" stroke-linejoin="round"/><path d="M128 50 212 200H44Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
-  <g transform="translate(21 26) scale(.835)"><path d="M66 193h126" stroke="#17181C" stroke-width="7" stroke-linecap="round"/>
+  <g transform="translate(28 38) scale(.77)"><path d="M66 193h126" stroke="#17181C" stroke-width="7" stroke-linecap="round"/>
   <g fill="#17181C"><circle cx="137" cy="88" r="11"/><path d="M134 102q15-5 22 7l11 34-26 9q-9-26-15-40Z"/><path d="M169 132l17-7 7 15-17 8Z"/><circle cx="92" cy="115" r="10"/><path d="M99 108l17-4-6 9 8 5-17 2Z"/><path d="M87 127q9-4 14 2l14 30q-16 8-35 5Z"/></g>
   ${line("M134 108 125 128 114 136 101 133", 7, "#17181C")}${line("M157 112 169 125 170 134", 7, "#17181C")}${line("M147 148 139 165 144 186 135 188", 10, "#17181C")}${line("M157 146 168 160 187 158 190 170", 9, "#17181C")}
   ${line("M88 131 76 145 73 153", 6, "#17181C")}${line("M88 163 85 176 86 187 78 189", 8, "#17181C")}${line("M103 161 114 170 124 165", 7, "#17181C")}</g>`);
@@ -210,13 +210,25 @@ small("semninterzis", "0 0 256 256", `<circle cx="128" cy="128" r="122" fill="#f
 // „Mă spăl pe dinți”: periuța, chiuveta și gura mare (220 x 190), peste care mecanica „urma” pune drumurile din cele patru colțuri
 const brush = (paste) => `<g transform="rotate(-38 128 128)"><rect x="-16" y="118" width="190" height="24" rx="12" ${f("teal")}/><rect x="-2" y="122" width="96" height="6" rx="3" fill="#fff" opacity=".45"/><rect x="164" y="116" width="86" height="27" rx="12" ${f("teal")}/>
   <g fill="#fff" stroke="#C4D3E6" stroke-width="2">${[0, 1, 2, 3, 4].map((i) => `<rect x="${171 + i * 14.4}" y="80" width="12.500" height="38" rx="4"/>`).join("")}</g><g fill="#6DBBFF">${[1, 3].map((i) => `<rect x="${171 + i * 14.4}" y="80" width="12.500" height="16" rx="4"/>`).join("")}</g>${paste}</g>`;
+// Nuferi culcați pe apă, pentru „Găsește diferențele”: frunza văzută din lateral, floarea deschisă pe ea.
+const lily = (out, inn, heart) => {
+  const petal = (deg, long, wide, c) => `<path d="M0 0C${-wide} ${-long * .35} ${-wide * .8} ${-long * .8} 0 ${-long}C${wide * .8} ${-long * .8} ${wide} ${-long * .35} 0 0Z" fill="${c}" transform="translate(150 118) rotate(${deg})"/>`;
+  return `<ellipse cx="150" cy="140" rx="142" ry="46" fill="#1E6B52" opacity=".45"/><path d="M150 126 278 120A136 42 0 1 1 237 102Z" fill="#3E9B4F"/><path d="M150 126 265 122A122 34 0 1 1 228 108Z" fill="#62BC5F"/><path d="M150 124 36 116M150 124 70 146M150 124 148 158M150 124 226 146" stroke="#3E9B4F" stroke-width="4" stroke-linecap="round"/>`
+    + [-84, 84, -62, 62].map((d) => petal(d, 82, 24, out)).join("") + [-38, 38, -14, 14].map((d) => petal(d, 92, 25, out)).join("")
+    + [-50, 50, -25, 25, 0].map((d) => petal(d, 68, 20, inn)).join("") + `<ellipse cx="150" cy="106" rx="24" ry="13" fill="${heart}"/>`;
+};
+small("nufar", "0 16 300 176", lily("#E8479B", "#FF8CC6", "#FFD34D"), 300, 176);
+small("nufargalben", "0 16 300 176", lily("#FFC42E", "#FFF0A0", "#F08A1D"), 300, 176);
+
 small("periuta", "0 0 256 256", brush(""));
-small("periutapasta", "0 0 256 256", brush(`<circle cx="206" cy="68" r="16" ${f("green")}/><path d="M197 63q3-7 10-7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>`));
+small("periutapasta", "0 0 256 256", brush(`<path d="M190 84q-9-17 7-23 1-13 17-19-2 10 6 17 13 7 5 25Z" fill="#fff" stroke="#5FA9E0" stroke-width="4" stroke-linejoin="round"/><path d="M196 73q14 5 23-4M203 60q8 3 12-3" fill="none" stroke="#6DBBFF" stroke-width="5" stroke-linecap="round"/>`));
 small("bobmazare", "0 0 256 256", `<ellipse cx="128" cy="172" rx="44" ry="8" fill="#5A3410" opacity=".2"/><circle cx="128" cy="134" r="38" ${f("green")}/><path d="M108 124q6-16 22-18" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>`);
 const bubbles = (list) => list.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#A9CBEB" stroke-width="2"/><circle cx="${x - r * 0.3}" cy="${y - r * 0.35}" r="${r * 0.22}" fill="#D6EBFB"/>`).join("");
+// Laptele: se copiază peste iconița 🥛 (img/iconite/1f95b.webp), care părea un pahar gol
+small("lapte", "0 0 256 256", `<ellipse cx="128" cy="240" rx="62" ry="8" fill="#5A3410" opacity=".2"/><path d="M58 28h140l-18 198q-1 12-14 12H90q-13 0-14-12Z" fill="#BFE0F5" stroke="#4E8FC2" stroke-width="7" stroke-linejoin="round"/><path d="M70 72q58 20 116 0l-14 148q-1 9-10 9H94q-9 0-10-9Z" fill="#FFFEFA"/><path d="M150 82q22-3 34-9l-14 147q-1 9-10 9h-16q8-70 6-147Z" fill="#E6E9F2"/><ellipse cx="128" cy="72" rx="58" ry="15" fill="#fff" stroke="#D3DCEA" stroke-width="3"/><path d="M104 73q22 8 46-1" fill="none" stroke="#D3DCEA" stroke-width="4" stroke-linecap="round"/><path d="M84 44l3 24" stroke="#fff" stroke-width="8" stroke-linecap="round"/>`);
 small("chiuveta", "0 0 256 256", `<path d="M106 176h44l8 66H98Z" ${f("snow")} stroke="#B9C9DB" stroke-width="3"/><path d="M118 104V66q0-30 32-30 28 0 28 26" fill="none" stroke="#8A97AB" stroke-width="17" stroke-linecap="round"/><path d="M118 104V66q0-30 32-30 28 0 28 26" fill="none" stroke="#DDE6F0" stroke-width="7" stroke-linecap="round"/>
   <path d="M22 122h212q-4 66-70 66H92q-66 0-70-66Z" ${f("snow")} stroke="#B9C9DB" stroke-width="3"/><ellipse cx="128" cy="122" rx="106" ry="24" fill="#EAF3FB" stroke="#B9C9DB" stroke-width="3"/><ellipse cx="128" cy="125" rx="84" ry="15" ${f("sea")}/>${bubbles([[92, 122, 14], [116, 116, 17], [142, 121, 15], [164, 124, 11], [128, 128, 12], [104, 130, 9]])}`);
-small("paharperiuta", "0 0 256 256", `<ellipse cx="128" cy="238" rx="66" ry="9" fill="#5A3410" opacity=".2"/><g transform="translate(52 26) rotate(-38 118 150) scale(.68)">${brush("")}</g><path d="M72 118h112l-12 112q-1 8-10 8H94q-9 0-10-8Z" fill="#8FCBF0" fill-opacity=".72" stroke="#5FA6D6" stroke-width="4"/><path d="M90 136l7 80" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/>`);
+small("paharperiuta", "0 0 256 256", `<ellipse cx="128" cy="238" rx="66" ry="9" fill="#5A3410" opacity=".2"/><g transform="translate(106 222) rotate(-72) scale(.72) translate(16 -130)">${brush("").replace("rotate(-38 128 128)", "")}</g><path d="M72 118h112l-12 112q-1 8-10 8H94q-9 0-10-8Z" fill="#8FCBF0" fill-opacity=".72" stroke="#5FA6D6" stroke-width="4"/><path d="M90 136l7 80" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/>`);
 small("liospala", "0 0 256 256", `<clipPath id="rotund"><circle cx="128" cy="128" r="124"/></clipPath><g clip-path="url(#rotund)">${image("lume/lio-cap", 128, 256, 256)}<g transform="translate(292 228) rotate(176) scale(.56)">${brush("").replace("rotate(-38 128 128)", "")}</g></g>${bubbles([[136, 192, 12], [120, 202, 9], [140, 210, 9], [156, 214, 8]])}`);
 const ARCH = (a, dy, rx, ry) => { const t = a * Math.PI / 180; return [110 + rx * Math.cos(t), 95 + dy + ry * Math.sin(t)]; };
 const teeth = [0, 1].map((low) => [12, 31, 49, 66, 82, 98, 114, 131, 149, 168].map((a) => { // dinții din spate sunt mai lați și mai scunzi

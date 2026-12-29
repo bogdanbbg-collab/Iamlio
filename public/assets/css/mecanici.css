@@ -333,9 +333,9 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
   .sufla-pasi { grid-area: 2 / 2; }
   .sufla-gata { grid-area: 3 / 2; }
   .lesson-picture:not(.is-teaching):has(.bani-poza) { font-size: clamp(1rem, min(66vw / var(--em, 2), 14vh), 5rem); }
-  .piata-joc { display: grid; grid-template: auto auto auto / auto auto; place-content: space-evenly; justify-items: center; align-items: center; gap: 6px 10px; }
+  .piata-joc { display: grid; grid-template: auto auto auto / auto minmax(0, 1fr); align-content: space-evenly; justify-items: center; align-items: center; gap: 6px 10px; }
   .piata-joc { --ban: clamp(50px, min(7.6vw, 17vh), 92px); }
-  .piata-tejghea { --ban: clamp(50px, min(7.6vw, 17vh), 92px); grid-auto-rows: max(44px, calc(var(--ban) * .72)); grid-area: 1 / 2; min-height: 108px; }
+  .piata-tejghea { --ban: clamp(50px, min(7.6vw, 17vh), 92px); grid-template-columns: repeat(auto-fill, var(--ban)); max-width: calc(4 * var(--ban) + 44px); grid-auto-rows: max(44px, calc(var(--ban) * .72)); grid-area: 1 / 2; min-height: 108px; }
   .piata-marfa { grid-area: 1 / 1; gap: clamp(4px, 1.2vw, 10px); }
   .piata-pret { padding: 1px clamp(5px, 1.2vw, 12px); font-size: clamp(1rem, 2.1vw, 1.2rem); }
   .piata-produs { font-size: 15vh; }
@@ -359,7 +359,7 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
 }
 
 /* ---------- SALTURI ---------- */
-.salturi { --col: 7; --mare: min((100vw - 24px) / var(--col), 9.6vh, 84px); display: grid; grid-template-columns: repeat(var(--col), var(--mare)); justify-content: center; row-gap: calc(var(--mare) * .56); width: 100%; padding-top: calc(var(--mare) * .5); }
+.salturi { --col: 7; --mare: min((100vw - 24px) / var(--col), 9.6vh, 84px); display: grid; grid-template-columns: repeat(var(--col), var(--mare)); justify-content: center; row-gap: calc(var(--mare) * .74); width: 100%; padding-top: calc(var(--mare) * .5); }
 .salt-loc { position: relative; height: var(--mare); }
 .salt-loc::before { content: ""; position: absolute; left: 0; right: 0; bottom: 22%; height: 6px; background: #C9A565; } /* linia numerelor */
 .salt-loc:first-child::before { left: 50%; }
@@ -371,7 +371,7 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
 .salt-lio { position: absolute; z-index: 3; left: 4%; bottom: 74%; width: 92%; aspect-ratio: 1; }
 .joaca .salt-lio.is-lifted { background: none; box-shadow: none; }
 .salt-lio img, .luat img { display: block; pointer-events: none; width: 100%; height: 100%; object-fit: contain; }
-.salt-semn { position: absolute; z-index: 2; left: 0; right: 0; bottom: 84%; font-size: calc(var(--mare) * .62); line-height: 1; text-align: center; pointer-events: none; }
+.salt-semn { position: absolute; z-index: 2; left: 0; right: 0; bottom: 82%; font-size: calc(var(--mare) * .56); line-height: 1; text-align: center; pointer-events: none; }
 .salt-loc:has(.salt-lio) .salt-semn { opacity: 0; }
 @media (min-width: 700px) { .salturi { --col: min(var(--n), 11); --mare: min((100vw - 60px) / var(--col), 13vh, 84px); } }
 
@@ -428,7 +428,7 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
 .answers .e-doua .opt-icon:last-child { font-size: calc(var(--lat) * .4); white-space: nowrap; }
 
 @media (orientation: landscape) and (max-height: 520px) {
-  .salturi { --col: 8; --mare: min((76vw - 40px) / var(--col), 17vh); row-gap: calc(var(--mare) * .5); }
+  .salturi { --col: 8; --mare: min((76vw - 40px) / var(--col), (100vw - 194px) / var(--col), 17vh); row-gap: calc(var(--mare) * .66); }
   .salt-sir { --mare: min((74vw - 30px) / var(--n) - 8px, 22vh); }
   .salt-varianta { width: min(26vh, 14vw); }
   .tren-joc { --litera: clamp(1.1rem, 5.6vh, 1.6rem); gap: 4px; }
@@ -470,10 +470,10 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
 .dif-fundal { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .dif-lucru, .dif-umbra, .dif-semne span, .dif-lupa { position: absolute; }
 .dif-umbra { border-radius: 50%; background: radial-gradient(closest-side, rgba(30, 22, 10, .5), rgba(30, 22, 10, .28) 55%, transparent); }
-.dif-gasit { border: 4px solid #1B7F3B; border-radius: 50%; box-shadow: 0 0 0 3px #fff, inset 0 0 0 2px #fff; animation: scena-apare .35s cubic-bezier(.3, 1.6, .6, 1); }
+.dif-gasit { border: 3px solid #1B7F3B; border-radius: 38px; box-shadow: 0 0 0 2px #fff, inset 0 0 0 1px #fff; animation: scena-apare .35s cubic-bezier(.3, 1.6, .6, 1); }
 .dif-nimic { border: 3px solid #fff; border-radius: 50%; background: rgba(43, 45, 66, .35); animation: dif-trece .9s ease forwards; }
 @keyframes dif-trece { 60% { opacity: 1; } to { opacity: 0; } }
-.dif-indiciu { border-radius: 50%; box-shadow: 0 0 0 4px #FFC93C, 0 0 16px 8px rgba(255, 214, 80, .9), inset 0 0 18px 6px rgba(255, 226, 120, .85); animation: dif-cheama 1.3s ease-in-out infinite; }
+.dif-indiciu { border-radius: 40px; box-shadow: 0 0 0 4px #FFC93C, 0 0 16px 8px rgba(255, 214, 80, .9), inset 0 0 18px 6px rgba(255, 226, 120, .85); animation: dif-cheama 1.3s ease-in-out infinite; }
 @keyframes dif-cheama { 50% { opacity: .45; } }
 .dif-lupa { display: none; border: 4px solid var(--night); border-radius: 50%; box-shadow: 0 0 0 3px #fff, inset 0 0 0 2px #fff; pointer-events: none; }
 .dif-poza:focus-visible .dif-lupa { display: block; }

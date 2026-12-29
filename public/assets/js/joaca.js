@@ -561,7 +561,7 @@ window.Joaca = (function () {
   function kept(id) {
     try {
       var saved = JSON.parse(sessionStorage.getItem(KEPT));
-      if (saved && saved.id === id) return saved.round > 0 ? saved : null;
+      if (saved && saved.id === id) return saved.round > 0 || (saved.more && saved.more.miez) ? saved : null;
     } catch (e) { /* poate e în lista zilei */ }
     var left = config.resume && leftToday()[id];
     return left ? Object.assign({ left: true }, left) : null;
@@ -737,6 +737,7 @@ window.Joaca = (function () {
     var copy = el("div", "luat");
     Array.prototype.forEach.call(node.childNodes, function (child) { copy.appendChild(child.cloneNode(true)); });
     copy.setAttribute("aria-hidden", "true");
+    if (node.classList.contains("piece-big") && node.querySelector(".opt-icon")) copy.classList.add("e-poza");
     ["fontFamily", "fontSize", "fontWeight", "lineHeight", "color"].forEach(function (name) { copy.style[name] = style[name]; });
     copy.style.width = r.width + "px";
     copy.style.height = r.height + "px";
@@ -1286,7 +1287,7 @@ window.Joaca = (function () {
     HINT_AFTER: HINT_AFTER, SOUND: SOUND, area: area,
     el: el, button: button, random: random, pick: pick, shuffle: shuffle, withOthers: withOthers, numbersNear: numbersNear,
     addLines: addLines, textOf: textOf, partsOf: partsOf, partTime: partTime, json: json, once: once, voices: voices, versioned: versioned, refresh: refresh, say: say, silent: silent, stop: stopVoice, greeted: greeted, write: write, fill: fill, notes: notes, greet: greet,
-    ask: ask, show: show, praise: praise, won: won, wrong: wrong, miss: miss, pass: pass, award: award, advance: advance, later: later,
+    ask: ask, show: show, praise: praise, won: won, keep: keep, wrong: wrong, miss: miss, pass: pass, award: award, advance: advance, later: later,
     isLocked: function () { return locked; }, isBlocked: function () { return blocked; }, isTalking: function () { return !!ending; }, isPlaying: function () { return !!game; },
     lock: function (on) { locked = on; }, rest: waitForChild, screenNow: function () { return run; }, swap: swap, redraw: drawMenu, currentAge: currentAge, PAW: PAW, image: image, replay: replay,
     choices: choices, sorting: sorting, draggable: draggable, lift: lift, starRow: starRow, scene: scene, enter: enter, start: start
