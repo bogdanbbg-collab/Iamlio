@@ -86,8 +86,8 @@
     "mov.mp3": "2d32be526d68a35bd03ed23ae58d2d3f25820df4",
     "lumea.mp3": "962b07c9f54d46912ccc9b38ad4f096d2d7fe9ad",
     "bravo-1.mp3": "5b659cc62af28462a724354d1e6da06863d8621a",
-    "bravo-2.mp3": "4f93a28950848d30bd379d42bad50c3fdca8e223",
-    "bravo-3.mp3": "93682081dcc27f018bb2d9f626b81babf28dcc9b",
+    "bravo-2.mp3": "05f3f759cf37194743723b6f50de72159ab2e50f",
+    "bravo-3.mp3": "fa5e3b99daeb04a3c299b90561020085a1a6e3ca",
     "bravo-4.mp3": "96e52cf3d4c2f2496857745e65a06ae58864dadf",
     "bravo-5.mp3": "03996f29353579fdd96f642ad2d20dcb72c17edc",
     "bun-1.mp3": "0203d27ccf4feaf42dabdc50554f0e66538f924b",
@@ -643,13 +643,13 @@
       "bravo-2.mp3": [
         [
           0.6,
-          1.73
+          1.87
         ]
       ],
       "bravo-3.mp3": [
         [
           0.6,
-          1.22
+          1.36
         ]
       ],
       "bravo-4.mp3": [
@@ -940,8 +940,8 @@
       "mov.mp3": "chirp",
       "lumea.mp3": "chirp",
       "bravo-1.mp3": "chirp",
-      "bravo-2.mp3": "chirp",
-      "bravo-3.mp3": "chirp",
+      "bravo-2.mp3": "gemini",
+      "bravo-3.mp3": "gemini",
       "bravo-4.mp3": "chirp",
       "bravo-5.mp3": "chirp",
       "bun-1.mp3": "gemini",
