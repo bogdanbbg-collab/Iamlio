@@ -72,7 +72,7 @@ async function open(p, game, section = "jocuri") {
 const layoutProblems = (p) => p.evaluate(() => {
   const found = [];
   const boxes = [];
-  for (const e of document.querySelectorAll("#game button, #area .picture, #area .sum, #area .sequence, #area .slots, #area .lesson-picture, #area .order-done, #area .mec-urma, #area .ceas-cadran, #area .opt, #ask, #game-title")) {
+  for (const e of document.querySelectorAll("#game button, #area .picture, #area .sum, #area .sequence, #area .slots, #area .lesson-picture, #area .order-done, #area .mec-urma, #area .ceas-cadran, #area .scena-tabla, #area .lab-tabla, #area .lab-sir, #area .opt, #ask, #game-title")) {
     const r = e.getBoundingClientRect();
     if (!r.width || getComputedStyle(e).visibility === "hidden") continue;
     const name = `${e.className || e.id} ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}`;
@@ -500,6 +500,26 @@ test("culori și forme: nicio piesă nu stă chiar sub locul ei", async () => {
 
 const CONTENT = readContent(BUILT); // lecțiile cu silabe (cele cu „ecrane”) sunt jucate în silabe.test.mjs
 
+// Cel mai scurt șir de comenzi pentru un ecran „labirint”, socotit separat de codul paginii. „pasi”: 0–3 = sus, dreapta, jos,
+// stânga pe hartă; altfel „stanga”/„dreapta” = se întoarce pe loc spre partea LUI, „inainte” = un pătrat.
+function mazeWay({ harta, cum, spre = "sus" }) {
+  const at = (x, y) => harta[y]?.[x] ?? "#";
+  const y0 = harta.findIndex((row) => row.includes("S"));
+  const queue = [[harta[y0].indexOf("S"), y0, { sus: [0, -1], dreapta: [1, 0], jos: [0, 1], stanga: [-1, 0] }[spre], []]];
+  const seen = new Set();
+  for (const [x, y, [dx, dy], path] of queue) {
+    if (at(x, y) === "T") return path;
+    if (seen.has(`${x},${y},${dx},${dy}`)) continue;
+    seen.add(`${x},${y},${dx},${dy}`);
+    const go = (d, name) => { if (".ST".includes(at(x + d[0], y + d[1]))) queue.push([x + d[0], y + d[1], d, [...path, name]]); };
+    if (cum === "pasi") [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach((d, i) => go(d, i));
+    else { // y crește în jos: la dreapta lui, (dx, dy) devine (-dy, dx)
+      go([dx, dy], "inainte");
+      queue.push([x, y, [-dy, dx], [...path, "dreapta"]], [x, y, [dy, -dx], [...path, "stanga"]]);
+    }
+  }
+}
+
 // Parcurge o lecție întreagă; `mistakes`: greșește o dată la prima întrebare. Întoarce câte ecrane au fost.
 async function playLesson(p, lesson, mistakes) {
   await open(p, lesson.id, "invata");
@@ -510,7 +530,8 @@ async function playLesson(p, lesson, mistakes) {
     assert.deepEqual(await layoutProblems(p), [], `${lesson.id}, ecranul ${steps + 1}`);
     // CAPTURI_LECTII=<folder>: fiecare ecran al fiecărei lecții, pentru cine le privește înainte de publicare
     if (process.env.CAPTURI_LECTII) await p.screenshot({ path: join(process.env.CAPTURI_LECTII, `${lesson.id}-${String(steps + 1).padStart(2, "0")}.jpg`), type: "jpeg", quality: 80 });
-    await p.evaluate(({ content, wrong }) => {
+    await p.evaluate(({ content, wrong, solver }) => {
+      const way = new Function(`return ${solver}`)();
       const all = (s) => [...document.querySelectorAll(`#area ${s}`)];
       const ask = document.querySelector("#ask").textContent;
       all("button").forEach((b) => b.classList.add("is-old")); // ecranul următor are butoane noi
@@ -528,6 +549,12 @@ async function playLesson(p, lesson, mistakes) {
         const { ora } = content.practica.find((s) => ask.startsWith(s.say));
         for (let i = 0; i < 12 && label(document.querySelector(".ceas-cadran")) !== ora; i++) all(".ceas-pas")[1].click();
         return document.querySelector(".ceas-gata").click();
+      }
+      const screen = (content.practica || []).find((s) => s.say === ask || s.en && ask === `${s.say} „${s.en}”`);
+      if (all(".scena-loc").length) return document.querySelector(`#area [data-loc="${screen.loc}"]`).click();
+      if (all(".mec-labirint").length) {
+        for (const c of way(screen)) document.querySelector(`#area [data-comanda="${c}"]`).click();
+        return document.querySelector("#area .lab-porneste")?.click();
       }
       if (all(".bin").length) {
         for (let i = content.sort.groups.flatMap((g) => g.items).length; i > 0; i--) {
@@ -553,7 +580,7 @@ async function playLesson(p, lesson, mistakes) {
       const isRight = (b) => fact ? label(b).replace(/ /g, "") === right : word.pic[0] === "@" && !label(b) ? b.innerHTML.includes(`/${word.pic.slice(1)}.webp`) : [flat(word.en), flat(word.pic)].includes(label(b).replace(/ /g, ""));
       if (wrong) all(".choice").find((b) => !isRight(b)).click();
       all(".choice").find(isRight).click();
-    }, { content: lesson, wrong: mistakes && steps === 3 });
+    }, { content: lesson, wrong: mistakes && steps === 3, solver: mazeWay.toString() });
   }
   await p.waitForSelector(".final-actions");
   assert.deepEqual(await layoutProblems(p), [], `${lesson.id}, final`);
@@ -761,6 +788,193 @@ test("ceas: după o atingere pe cadran, acul mare vine acolo; în engleză se au
   assert.deepEqual(await handsOf(p), [127.5, 90]);
   await openPractice(p, "en-ora", 1);
   assert.match(await p.textContent("#ask"), /„three o'clock”$/);
+  await p.context().close();
+});
+
+// ---------- mecanicile: scena și labirintul ----------
+
+// Ca openPractice, dar socotind câte noțiuni are lecția (la 3–4 ani sunt patru).
+async function openScreen(p, id, n) {
+  const lesson = CONTENT.lectii.find((l) => l.id === id);
+  const count = (lesson.facts || lesson.words).length;
+  const half = Math.ceil(count / 2);
+  const all = Array.from({ length: count }, (_, i) => i);
+  await p.goto(`${BASE}/robots.txt`);
+  await p.evaluate(([lessonId, round, order]) => sessionStorage.setItem("iamlio-in-joc", JSON.stringify({ id: lessonId, round, mistakes: 0, more: { order, again: [] } })),
+    [id, 2 * count + n - 1, [all.slice(0, half), all.slice(half)]]);
+  await open(p, id, "invata");
+  return lesson.practica[n - 1];
+}
+
+const pawn = (p) => p.getAttribute(".lab-pion", "data-loc");
+
+test("scenă: atingerea greșită nu termină, la a doua locul bun pulsează, iar Lio apare unde i s-a cerut, ascuns de mobilă", async () => {
+  const p = await page(SCREENS["telefon mic"]);
+  await openScreen(p, "unde-e", 1);
+  const before = await barOf(p);
+  assert.equal(await p.locator(".scena-loc").count(), 6);
+  await p.click('[data-loc="pe-pat"]');
+  assert.equal(await p.locator(".scena-loc.is-hint").count(), 0);
+  await p.click('[data-loc="in-cutie"]');
+  assert.deepEqual(await p.$$eval(".scena-loc.is-hint", (n) => n.map((x) => x.dataset.loc)), ["sub-pat"]);
+  assert.equal(await barOf(p), before);
+  assert.equal(await p.locator(".scena-cine").count(), 0);
+  // vocea „ține” puțin, ca să se vadă ecranul câștigat
+  await p.evaluate(() => { HTMLMediaElement.prototype.play = () => Promise.resolve(); document.querySelector('[data-loc="sub-pat"]').click(); });
+  const [who, bed] = await p.$$eval(".scena-cine, .scena-strat.e-fata", (n) => n.map((x) => Number(getComputedStyle(x).zIndex)).sort());
+  assert.ok(who < bed, "Lio e în spatele stratului din față");
+  assert.notEqual(await barOf(p), before);
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("scenă: fiecare loc cerut e chiar sub deget, se poate atinge pe ecrane mici și merge și din tastatură", async () => {
+  for (const size of ["telefon mic", "telefon culcat, scund"]) {
+    const p = await page(SCREENS[size]);
+    for (const lesson of CONTENT.obisnuite) for (const [i, screen] of (lesson.practica || []).entries()) {
+      if (screen.mec !== "scena") continue;
+      await openScreen(p, lesson.id, i + 1);
+      const spots = await p.$$eval(".scena-loc", (nodes) => nodes.map((n) => {
+        const r = n.getBoundingClientRect();
+        const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return { loc: n.dataset.loc, label: n.getAttribute("aria-label"), size: Math.min(r.width, r.height), over: top === n };
+      }));
+      assert.ok(spots.every((s) => s.size >= 44 && s.over && s.label), `${size}, ${lesson.id}: ${JSON.stringify(spots)}`);
+      const before = await barOf(p);
+      await p.focus(`[data-loc="${screen.loc}"]`);
+      await p.keyboard.press(i % 2 ? "Enter" : "Space");
+      await stepAfter(p, before);
+    }
+    assert.deepEqual(p.problems, []);
+    await p.context().close();
+  }
+});
+
+test("scenă: stânga lui Lio e în stânga noastră când îl vedem din spate și în dreapta când ne privește", async () => {
+  const p = await page(SCREENS.telefon);
+  const x = (part) => p.$eval(`[data-loc="${part}"]`, (n) => n.getBoundingClientRect().left);
+  await openScreen(p, "stanga-dreapta", 1);
+  for (const part of ["laba", "ureche"]) assert.ok(await x(`${part}-stanga`) < await x(`${part}-dreapta`), `din spate: ${part}`);
+  await openScreen(p, "stanga-dreapta", 2);
+  for (const part of ["laba", "ureche"]) assert.ok(await x(`${part}-stanga`) > await x(`${part}-dreapta`), `din față: ${part}`);
+  await p.context().close();
+});
+
+test("labirint: Lio merge atingând pătratul vecin; un pătrat îndepărtat arată doar pasul următor; copacii opresc", async () => {
+  const context = await browser.newContext({ viewport: { width: 320, height: 568 }, hasTouch: true, reducedMotion: "reduce", bypassCSP: true });
+  const p = await context.newPage();
+  await openScreen(p, "gradinita-parc", 2); // ##T# / #..# / #.## / #SA#
+  const tap = (column, row) => p.locator(`.lab-patrat[aria-label="Drum, rândul ${row}, coloana ${column}"]`).tap();
+  assert.equal(await pawn(p), "1,3");
+  await tap(3, 1); // direct la parc
+  assert.equal(await pawn(p), "1,3");
+  assert.equal(await p.locator(".lab-patrat.is-hint").getAttribute("aria-label"), "Drum, rândul 3, coloana 2");
+  await tap(2, 3);
+  assert.equal(await pawn(p), "1,2");
+  await p.locator('[data-comanda="1"]').tap(); // spre dreapta e un copac
+  assert.equal(await pawn(p), "1,2");
+  await tap(2, 2);
+  await tap(3, 2);
+  const before = await barOf(p);
+  await tap(3, 1);
+  await stepAfter(p, before);
+  await context.close();
+});
+
+test("labirint: la stânga și la dreapta sunt ale lui Lio, oricum ar sta pe hartă; capătul greșit îl aduce înapoi", async () => {
+  const p = await page(SCREENS.telefon);
+  const turned = () => p.$eval(".lab-intors", (n) => n.style.transform);
+  await openScreen(p, "stanga-dreapta", 5); // Lio coboară: stânga lui e în dreapta hărții
+  assert.equal(await pawn(p), "1,0,jos");
+  assert.equal(await turned(), "rotate(180deg)");
+  const click = async (...commands) => { for (const c of commands) await p.click(`[data-comanda="${c}"]`); };
+  await click("inainte", "inainte", "dreapta");
+  assert.equal(await pawn(p), "1,2,stanga");
+  assert.equal(await turned(), "rotate(270deg)");
+  const before = await barOf(p);
+  await click("inainte"); // capătul celălalt
+  assert.equal(await pawn(p), "0,2,stanga");
+  assert.equal(await p.locator(".cu-semne").count(), 2, "după o greșeală, părțile lui Lio au culoarea butoanelor");
+  await p.waitForFunction(() => document.querySelector(".lab-pion").dataset.loc === "1,0,jos");
+  assert.equal(await barOf(p), before);
+  await click("inainte", "inainte", "stanga");
+  assert.equal(await pawn(p), "1,2,dreapta");
+  await click("inainte");
+  await stepAfter(p, before);
+  // patru întoarceri la rând: imaginea se rotește mereu în aceeași parte, nu dă înapoi
+  await openScreen(p, "stanga-dreapta-harta", 1);
+  await click("stanga", "stanga", "stanga", "stanga");
+  assert.equal(await pawn(p), "1,2,sus");
+  assert.equal(await turned(), "rotate(-360deg)");
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("labirint: din tastatură, cu ce vede Lio spus în cuvinte; Tab nu trece prin fiecare pătrat", async () => {
+  const p = await page(SCREENS.calculator);
+  await openScreen(p, "stanga-dreapta-harta", 3); // Lio coboară; circul e în stânga lui
+  assert.match(await p.textContent(".mec-labirint > .lab-spune"), /^Lio e pe rândul 1, coloana 2, cu fața în jos\. În față e drum\. Trebuie să ajungă pe rândul 3, coloana 4\.$/);
+  const before = await barOf(p);
+  await p.focus('[data-comanda="inainte"]');
+  for (const key of ["ArrowUp", "ArrowUp", "ArrowLeft", "ArrowUp", "ArrowUp"]) await p.keyboard.press(key);
+  await stepAfter(p, before);
+  await openScreen(p, "gradinita-parc", 1);
+  const bar = await barOf(p);
+  await p.focus('[data-comanda="0"]');
+  assert.equal(await p.locator("button.lab-patrat:not([tabindex='-1'])").count(), 0);
+  for (const key of ["ArrowRight", "ArrowRight", "ArrowUp"]) await p.keyboard.press(key);
+  await stepAfter(p, bar);
+  await p.context().close();
+});
+
+test("labirint: șirul de comenzi se corectează, pornește, se oprește la greșeală și o ia de la plecare", async () => {
+  const p = await page(SCREENS["telefon mic"]);
+  await openScreen(p, "en-directii", 4); // #.T# / #.## / #S##
+  assert.match(await p.textContent("#ask"), /„stop”$/);
+  assert.equal(await p.getAttribute('[data-comanda="inainte"]', "aria-label"), "straight on");
+  const before = await barOf(p);
+  const filledSlots = () => p.$$eval(".lab-sir .e-plin", (n) => n.map((x) => x.textContent));
+  await p.click(".lab-porneste"); // un șir gol nu pornește și nu e o greșeală
+  assert.equal(await pawn(p), "1,2,sus");
+  const put = async (...commands) => { for (const c of commands) await p.click(`[data-comanda="${c}"]`); };
+  await put("inainte", "stanga", "inainte");
+  assert.deepEqual(await filledSlots(), ["straight on", "left", "straight on"]);
+  assert.equal(await pawn(p), "1,2,sus", "se pune la rând, nu pleacă");
+  for (let i = 1; i <= 2; i++) {
+    await p.click(".lab-porneste");
+    await p.waitForSelector(".lab-sir .e-gresit");
+    assert.equal(await p.locator(".lab-sir li").nth(2).getAttribute("class").then((c) => c.includes("e-gresit")), true, "se vede care comandă nu a mers");
+    await p.waitForFunction(() => document.querySelector(".lab-pion").dataset.loc === "1,2,sus");
+    await p.waitForTimeout(150);
+  }
+  assert.equal(await p.locator(".lab-sterge.is-hint").count(), 1, "după două încercări, Lio arată ce e de făcut");
+  assert.equal((await filledSlots()).length, 3, "comenzile rămân, ca să le poată corecta");
+  // indiciile, urmate pe rând, duc la capăt
+  for (let i = 0; i < 12 && !(await p.locator(".lab-porneste.is-hint").count()); i++) await p.click(".lab-buton.is-hint");
+  assert.deepEqual(await filledSlots(), ["straight on", "straight on", "right", "straight on"]);
+  await p.click(".lab-porneste");
+  await stepAfter(p, before);
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("scenă și labirint: ecranul rămâne după reîncărcare, iar accesibilitatea e bună (axe), și cu indiciile pornite", async () => {
+  const p = await page(SCREENS.telefon);
+  for (const [id, n] of [["unde-e", 1], ["en-unde", 2], ["europa", 1], ["parti-corp", 4], ["stanga-dreapta", 1], ["stanga-dreapta", 4], ["gradinita-parc", 3], ["en-directii", 4]]) {
+    const screen = await openScreen(p, id, n);
+    const before = [await barOf(p), await p.textContent("#ask")];
+    await p.reload();
+    await p.waitForSelector("#area:not(.is-new) button");
+    assert.deepEqual([await barOf(p), await p.textContent("#ask")], before);
+    // greșeli făcute dinadins, ca să apară și indiciile
+    if (screen.mec === "scena") for (const i of [0, 1]) await p.locator(`.scena-loc:not([data-loc="${screen.loc}"])`).nth(i).click();
+    else await p.evaluate(() => { const c = [...document.querySelectorAll("[data-comanda]")]; c[2].click(); c[2].click(); });
+    await p.addScriptTag({ path: AXE });
+    const bad = await p.evaluate(async () => (await window.axe.run(document, {
+      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] } })).violations
+      .map((v) => `${v.id}: ${v.nodes[0].target}`));
+    assert.deepEqual(bad, [], id);
+  }
   await p.context().close();
 });
 

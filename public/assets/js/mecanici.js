@@ -1,5 +1,6 @@
 /* Mecanicile din lecțiile obișnuite: ecranele „practica” dintr-o lecție (assets/lectii/<materie>-<vârstă>.json), în care
-   copilul face, nu doar alege. Aici stau acum „urma” (scrie cu degetul) și „ceas” (mută acele).
+   copilul face, nu doar alege. Aici stau acum „urma” (scrie cu degetul), „ceas” (mută acele), „scena” (atinge locul
+   cerut într-o imagine mare) și „labirint” (Lio merge pe un drum).
    O mecanică nouă: Mecanici.add("nume", function (o, tools, done) { … }) desenează în Joaca.area și cheamă done() la
    reușită. o = ecranul din lecție, tools = { options, picture } din invata.js. O încercare greșită: Joaca.wrong(nod).
    Bara, stelele, vocea, reluarea și „Ieși” sunt ale motorului (joaca.js). Fiecare mecanică merge și numai din atingeri,
@@ -434,6 +435,470 @@ window.Mecanici = (function () {
     game.appendChild(dial);
     game.appendChild(keys);
     J.area.appendChild(game);
+  });
+
+  // ---------- comune pentru SCENĂ și LABIRINT ----------
+
+  // Ține `node` cât mai mare în `box`, cu proporția lui (lățime / înălțime).
+  function fit(box, node, ratio, sized) {
+    function size() {
+      var width = Math.min(box.clientWidth, box.clientHeight * ratio);
+      node.style.width = width + "px";
+      node.style.height = width / ratio + "px";
+      if (sized) sized(width);
+    }
+    size();
+    if (window.ResizeObserver) new ResizeObserver(size).observe(box);
+    else window.addEventListener("resize", size);
+  }
+
+  // ---------- SCENĂ: o imagine mare, în care atinge locul cerut ----------
+
+  // Desenele: scripts/desene_scene.mjs. Fiecare loc: [x, y, mărime] în unitățile desenului, numele lui și, la camere, unde
+  // apare cel ascuns: [mijloc, jos, înălțime], plus „true” dacă stă în spatele mobilei (stratul „fata” îl acoperă).
+  var SCENES = {
+    camera: { w: 600, h: 520, img: "scena-camera", front: "scena-camera-fata", who: "lio", ratio: 428 / 636, spots: {
+      "pe-pat": [190, 176, 92, "pe pat", [190, 236, 136]],
+      "sub-pat": [155, 332, 92, "sub pat", [155, 376, 84, true]],
+      "in-cutie": [385, 440, 92, "în cutie", [385, 484, 150, true]],
+      "langa-cutie": [520, 440, 92, "lângă cutie", [520, 496, 150]],
+      "spate-fotoliu": [470, 138, 92, "în spatele fotoliului", [470, 262, 190, true]],
+      "pe-fotoliu": [470, 262, 92, "pe fotoliu", [470, 300, 150]]
+    } },
+    odaie: { w: 600, h: 520, img: "scena-odaie", front: "scena-odaie-fata", who: "@1f9f8", ratio: 1, spots: {
+      "pe-pat": [190, 176, 92, "pe pat", [196, 234, 112]],
+      "sub-pat": [155, 332, 92, "sub pat", [155, 376, 84, true]],
+      "pe-masa": [460, 166, 92, "pe masă", [460, 217, 112]],
+      "sub-masa": [460, 306, 92, "sub masă", [460, 374, 112, true]],
+      "in-cutie": [140, 446, 92, "în cutie", [140, 470, 118, true]],
+      "in-geanta": [440, 446, 92, "în geantă", [440, 462, 118, true]]
+    } },
+    copil: { w: 560, h: 560, img: "scena-copil", spots: {
+      "cap": [280, 60, 100, "capul"],
+      "umar": [352, 222, 94, "umărul"],
+      "burta": [270, 320, 94, "burta"],
+      "mana": [82, 320, 94, "mâna"],
+      "genunchi": [254, 420, 94, "genunchiul"],
+      "talpa": [340, 512, 94, "laba piciorului"]
+    } },
+    "copil-en": { w: 560, h: 560, img: "scena-copil", spots: {
+      "cap": [280, 60, 100, "capul"],
+      "umeri": [208, 222, 94, "umerii"],
+      "burtica": [280, 320, 94, "burtica"],
+      "brate": [428, 280, 94, "brațele"],
+      "genunchi": [254, 420, 94, "genunchii"],
+      "degete": [340, 516, 94, "degetele de la picioare"]
+    } },
+    lio: { w: 560, h: 560, img: "scena-lio", spots: {
+      "cap": [285, 96, 100, "capul"],
+      "laba": [428, 236, 94, "laba"],
+      "burta": [292, 400, 100, "burta"],
+      "coada": [164, 392, 94, "coada"],
+      "talpa": [350, 510, 94, "laba piciorului"]
+    } },
+    "lio-fata": { w: 560, h: 560, img: "scena-lio", spots: { // Lio ne privește: stânga lui e în dreapta noastră
+      "ureche-dreapta": [180, 134, 94, "urechea din stânga imaginii"],
+      "ureche-stanga": [388, 134, 94, "urechea din dreapta imaginii"],
+      "laba-dreapta": [172, 290, 94, "laba din stânga imaginii"],
+      "laba-stanga": [434, 236, 94, "laba din dreapta imaginii"]
+    } },
+    "lio-spate": { w: 560, h: 560, img: "scena-liospate", spots: { // ca noi: stânga lui e în stânga noastră
+      "ureche-stanga": [172, 84, 94, "urechea din stânga imaginii"],
+      "ureche-dreapta": [388, 84, 94, "urechea din dreapta imaginii"],
+      "laba-stanga": [96, 252, 94, "laba din stânga imaginii"],
+      "laba-dreapta": [464, 252, 94, "laba din dreapta imaginii"]
+    } },
+    europa: { w: 600, h: 520, img: "scena-europa", spots: {
+      "romania": [477, 301, 92, "România"],
+      "italia": [318, 368, 92, "Italia"],
+      "franta": [179, 293, 100, "Franța"],
+      "spania": [72, 408, 100, "Spania"],
+      "germania": [282, 212, 92, "Germania"],
+      "polonia": [389, 190, 92, "Polonia"]
+    } }
+  };
+
+  function layer(name, className) {
+    var node = el("img", className);
+    node.src = Iamlio.versioned(name[0] === "@" ? "assets/img/iconite/" + name.slice(1) + ".webp" : "assets/img/lume/" + name + ".webp");
+    node.alt = "";
+    node.draggable = false;
+    return node;
+  }
+
+  add("scena", function (o, tools, done) {
+    var scene = SCENES[o.scena];
+    var box = el("div", "mec-scena");
+    var board = el("div", "scena-tabla");
+    var tries = 0;
+    var nodes = {};
+
+    // x, y = colțul din stânga sus, în unitățile desenului
+    function put(node, x, y, width, height) {
+      node.style.left = 100 * x / scene.w + "%";
+      node.style.top = 100 * y / scene.h + "%";
+      node.style.width = 100 * width / scene.w + "%";
+      node.style.height = 100 * height / scene.h + "%";
+      board.appendChild(node);
+    }
+
+    function found(spot, node) {
+      board.classList.add("e-gata");
+      node.classList.add("e-gasit");
+      if (scene.who) {
+        var place = spot[4];
+        var who = layer(scene.who, "scena-cine" + (place[3] ? " e-ascuns" : ""));
+        put(who, place[0] - place[2] * scene.ratio / 2, place[1] - place[2], place[2] * scene.ratio, place[2]);
+      }
+      if (scene.who && !o.en) return;
+      var name = el("span", "scena-nume", o.en || spot[3]);
+      if (o.en) name.setAttribute("lang", "en");
+      if (!scene.who) { // lângă locul găsit; în cameră, sus, ca să nu acopere ursulețul
+        var low = spot[1] > scene.h * 0.75;
+        name.style.left = Math.max(20, Math.min(80, 100 * spot[0] / scene.w)) + "%";
+        name.style.top = 100 * (spot[1] + spot[2] * (low ? -0.5 : 0.5)) / scene.h + "%";
+        if (low) name.classList.add("e-sus");
+      }
+      board.appendChild(name);
+    }
+
+    board.appendChild(layer(scene.img, "scena-strat"));
+    if (scene.front) board.appendChild(layer(scene.front, "scena-strat e-fata"));
+    Object.keys(scene.spots).forEach(function (id) {
+      var spot = scene.spots[id];
+      var node = nodes[id] = button("scena-loc", undefined, spot[3]);
+      node.dataset.loc = id;
+      put(node, spot[0] - spot[2] / 2, spot[1] - spot[2] / 2, spot[2], spot[2]);
+      node.addEventListener("click", function () {
+        if (J.isLocked()) return;
+        if (id === o.loc) {
+          found(spot, node);
+          done();
+          return;
+        }
+        tries++;
+        J.wrong(node);
+        if (tries >= J.HINT_AFTER) nodes[o.loc].classList.add("is-hint");
+      });
+    });
+    box.appendChild(board);
+    J.area.appendChild(box);
+    fit(box, board, scene.w / scene.h);
+  });
+
+  // ---------- LABIRINT: Lio (sau mașina) merge pe un drum, pe o tablă de 3x3 până la 5x5 ----------
+
+  // harta: câte un rând de semne; „.” = drum, „#” = copac, S = plecarea, T = sosirea, cifre = capete de drum greșite,
+  // celelalte litere = clădiri (nu se trece prin ele). `semne`: ce imagine are fiecare literă sau cifră.
+  // cum: „pasi” = săgeți sau atins pătratul vecin; „intoarceri” = la stânga, înainte, la dreapta, din perspectiva lui Lio (la stânga
+  // înseamnă că se întoarce pe loc); „comenzi” = aceleași, puse întâi în șir (`locuri` = câte încap), apoi pornite.
+  var WAYS = [[0, -1], [1, 0], [0, 1], [-1, 0]]; // sus, dreapta, jos, stânga
+  var NAMES = ["sus", "dreapta", "jos", "stanga"];
+  var SHOWN = ["în sus", "spre dreapta hărții", "în jos", "spre stânga hărții"];
+  var TREES = ["🌳", "🌲", "🌼", "🌳", "🌲"];
+  var COMMANDS = { // numele, numele în engleză, săgeata
+    "stanga": ["la stânga", "left", "M46 50V34q0-10-10-10H15M25 12 13 24l12 12"],
+    "inainte": ["înainte", "straight on", "M30 50V14M16 28 30 14l14 14"],
+    "dreapta": ["la dreapta", "right", "M14 50V34q0-10 10-10h21M35 12l12 12-12 12"]
+  };
+
+  function maze(o) {
+    var rows = o.harta;
+    var start = null;
+    rows.forEach(function (row, y) {
+      if (row.indexOf("S") !== -1) start = { x: row.indexOf("S"), y: y, way: NAMES.indexOf(o.spre || "sus") };
+    });
+
+    function at(x, y) { return (rows[y] || "")[x] || "#"; }
+
+    // Unde ajunge după o comandă; null = drum închis. Comenzile „pasi” sunt direcții de pe hartă, 0–3.
+    function step(from, command) {
+      var way = typeof command === "number" ? command : from.way;
+      if (command === "stanga" || command === "dreapta") return { x: from.x, y: from.y, way: (way + (command === "stanga" ? 3 : 1)) % 4 };
+      var to = { x: from.x + WAYS[way][0], y: from.y + WAYS[way][1], way: way };
+      return /[.ST\d]/.test(at(to.x, to.y)) ? to : null;
+    }
+
+    // Cel mai scurt șir de comenzi până la sosire, fără capetele greșite.
+    function best(from, commands) {
+      var queue = [{ state: from, path: [] }];
+      var seen = {};
+      while (queue.length) {
+        var now = queue.shift();
+        if (at(now.state.x, now.state.y) === "T") return now.path;
+        for (var i = 0; i < commands.length; i++) {
+          var to = step(now.state, commands[i]);
+          var key = to && [to.x, to.y, typeof commands[i] === "number" ? "" : to.way].join();
+          if (!to || seen[key] || /\d/.test(at(to.x, to.y))) continue;
+          seen[key] = true;
+          queue.push({ state: to, path: now.path.concat(commands[i]) });
+        }
+      }
+      return [];
+    }
+
+    return { start: start, at: at, step: step, best: best };
+  }
+
+  var onKey = null; // tastele labirintului de pe ecran
+  J.area.addEventListener("keydown", function (event) {
+    if (onKey && onKey.box.isConnected && !event.altKey && !event.ctrlKey && !event.metaKey && onKey.press(event.key)) event.preventDefault();
+  });
+
+  function arrow(d, turn) {
+    var node = svg("svg", { viewBox: "0 0 60 60", "aria-hidden": "true" });
+    svg("path", { d: d, transform: "rotate(" + (turn || 0) + " 30 30)" }, node);
+    return node;
+  }
+
+  function sign(text) {
+    if (text[0] !== "@") return el("span", "lab-semn", text);
+    var node = el("span", "lab-semn");
+    node.appendChild(el("span", "ico")).style.backgroundImage = 'url("' + Iamlio.versioned("assets/img/lume/" + text.slice(1) + ".webp") + '")';
+    return node;
+  }
+
+  add("labirint", function (o, tools, done) {
+    var game = maze(o);
+    var steps = o.cum === "pasi";
+    var program = o.cum === "comenzi";
+    var commands = steps ? [0, 1, 2, 3] : Object.keys(COMMANDS);
+    var rows = o.harta.length, columns = o.harta[0].length;
+    var car = o.cine === "masina";
+    var state = game.start;
+    var angle = state.way * 90; // crește mereu pe drumul scurt, ca întoarcerea să se vadă în partea bună
+    var signs = o.semne || {};
+    var secret = Object.keys(signs).some(function (c) { return /\d/.test(c) && signs[c] === signs.T; }); // capete la fel: Lio spune care e
+    var tries = 0;
+    var line = [];     // șirul de comenzi
+    var busy = false;  // se plimbă singur, după șirul de comenzi, sau se întoarce la plecare
+
+    var box = el("div", "mec-labirint" + (program ? " cu-comenzi" : ""));
+    var holder = el("div", "lab-loc");
+    var board = el("div", "lab-tabla");
+    var cells = {};
+    board.style.setProperty("--lab-n", columns);
+    o.harta.forEach(function (row, y) {
+      Array.from(row).forEach(function (char, x) {
+        var road = /[.ST\d]/.test(char);
+        var cell = road && steps ? button("lab-patrat e-drum", undefined, "Drum, rândul " + (y + 1) + ", coloana " + (x + 1)) : el("span", "lab-patrat" + (road ? " e-drum" : ""));
+        if (char !== "S" && char !== ".") {
+          var picture = cell.appendChild(sign(signs[char] || TREES[(x * 2 + y * 3) % TREES.length]));
+          picture.setAttribute("aria-hidden", "true");
+          if (char === "T" && !secret) cell.classList.add("e-tinta");
+        }
+        if (road && steps) {
+          cell.tabIndex = -1; // la tastatură, drumul se face din săgeți
+          cell.addEventListener("click", function () { walkTo(x, y); });
+        }
+        cells[x + "," + y] = cell;
+        board.appendChild(cell);
+      });
+    });
+    var pawn = board.appendChild(el("div", "lab-pion"));
+    pawn.style.width = 100 / columns + "%";
+    pawn.style.height = 100 / rows + "%";
+    var figure = pawn.appendChild(layer(steps ? "lio" : car ? "masinasus" : "liosus"));
+    if (!steps) { // după o greșeală, părțile lui Lio au culoarea butoanelor lor
+      figure = el("div", "lab-intors");
+      figure.appendChild(pawn.firstChild);
+      figure.appendChild(el("i", "lab-stanga"));
+      figure.appendChild(el("i", "lab-dreapta"));
+      pawn.appendChild(figure);
+    }
+    var status = el("p", "lab-spune");
+    status.setAttribute("aria-live", "polite");
+
+    var keys = el("div", "lab-butoane " + (steps ? "cu-pasi" : "cu-intoarceri"));
+    var buttons = {};
+    commands.forEach(function (command) {
+      var known = COMMANDS[command];
+      var node = button("lab-buton " + (steps ? "lab-" + NAMES[command] : "lab-" + command), undefined,
+        steps ? ["Sus", "La dreapta", "Jos", "La stânga"][command] : o.en ? known[1] : known[0]);
+      if (o.en) node.setAttribute("lang", "en");
+      node.dataset.comanda = command;
+      node.appendChild(steps ? arrow(COMMANDS.inainte[2], command * 90) : arrow(known[2]));
+      node.addEventListener("click", function () { press(command); });
+      buttons[command] = node;
+      keys.appendChild(node);
+    });
+    var slots = null, wipe = null, run = null;
+    if (program) {
+      slots = el("ol", "lab-sir");
+      slots.setAttribute("aria-label", "Șirul de comenzi");
+      for (var i = 0; i < o.locuri; i++) slots.appendChild(el("li"));
+      wipe = button("lab-buton lab-sterge", undefined, "Șterge ultima comandă");
+      wipe.appendChild(arrow("M22 14h28v32H22L8 30ZM29 23l14 14M43 23 29 37"));
+      wipe.addEventListener("click", function () {
+        if (J.isLocked() || busy || !line.length) return;
+        line.pop();
+        J.notes("tap");
+        drawLine();
+      });
+      run = button("lab-buton lab-porneste", undefined, "Pornește");
+      run.appendChild(arrow("M20 12v36l28-18Z"));
+      run.addEventListener("click", start);
+      keys.appendChild(wipe);
+      keys.appendChild(run);
+    }
+
+    function draw() {
+      pawn.style.left = 100 * state.x / columns + "%";
+      pawn.style.top = 100 * state.y / rows + "%";
+      pawn.dataset.loc = state.x + "," + state.y + (steps ? "" : "," + NAMES[state.way]);
+      var turn = (state.way * 90 - angle) % 360;
+      angle += turn > 180 ? turn - 360 : turn < -180 ? turn + 360 : turn;
+      if (!steps) figure.style.transform = "rotate(" + angle + "deg)";
+      status.textContent = (car ? "Mașina" : "Lio") + " e pe rândul " + (state.y + 1) + ", coloana " + (state.x + 1) +
+        (steps ? "." : ", cu fața " + SHOWN[state.way] + ". În față " + (game.step(state, "inainte") ? "e drum." : "e închis.")) + goal();
+      if (tries >= J.HINT_AFTER) hint();
+    }
+
+    function goal() {
+      if (secret) return "";
+      for (var y = 0; y < rows; y++) if (o.harta[y].indexOf("T") !== -1) return " Trebuie să ajungă pe rândul " + (y + 1) + ", coloana " + (o.harta[y].indexOf("T") + 1) + ".";
+    }
+
+    // Pulsează următorul pas bun: butonul lui și, la „pasi”, pătratul.
+    function hint() {
+      board.classList.add("cu-semne");
+      keys.classList.add("cu-semne");
+      Array.prototype.forEach.call(box.querySelectorAll(".is-hint"), function (n) { n.classList.remove("is-hint"); });
+      var from = state;
+      var node = null;
+      if (program) {
+        from = line.reduce(function (now, command) { return now && !/\d/.test(game.at(now.x, now.y)) ? game.step(now, command) : null; }, game.start);
+        if (from && game.at(from.x, from.y) === "T") node = run;
+        else if (!from || line.length + game.best(from, commands).length > game.best(game.start, commands).length) node = wipe; // un ocol
+      }
+      var next = node ? null : game.best(from, commands)[0];
+      if (!node) node = buttons[next];
+      if (node) node.classList.add("is-hint");
+      if (steps && next !== undefined) {
+        var to = game.step(from, next);
+        cells[to.x + "," + to.y].classList.add("is-hint");
+      }
+    }
+
+    function fail() {
+      tries++;
+      J.wrong(pawn);
+      if (!steps) {
+        board.classList.add("cu-semne");
+        keys.classList.add("cu-semne");
+      }
+      if (tries >= J.HINT_AFTER) hint();
+    }
+
+    function back() { // înapoi la plecare, după ce s-a văzut unde a greșit
+      busy = true;
+      J.later(900, function () {
+        busy = false;
+        state = game.start;
+        draw();
+      });
+    }
+
+    function win() {
+      board.classList.add("e-gata");
+      done();
+    }
+
+    function press(command) {
+      if (J.isLocked() || busy) return;
+      if (program) {
+        if (line.length >= o.locuri) {
+          J.replay(slots, "is-wrong"); // nu mai e loc în șir
+          return;
+        }
+        line.push(command);
+        J.notes("tap");
+        drawLine();
+        return;
+      }
+      var to = game.step(state, command);
+      if (!to) {
+        fail();
+        return;
+      }
+      state = to;
+      draw();
+      var here = game.at(state.x, state.y);
+      if (here === "T") win();
+      else if (/\d/.test(here)) {
+        fail();
+        back();
+      } else J.notes("tap");
+    }
+
+    function walkTo(x, y) {
+      if (J.isLocked() || busy) return;
+      var way = commands.filter(function (c) { return state.x + WAYS[c][0] === x && state.y + WAYS[c][1] === y; })[0];
+      if (way !== undefined) press(way);
+      else if (x !== state.x || y !== state.y) hint(); // prea departe: se arată pătratul de alături
+    }
+
+    function drawLine() {
+      Array.prototype.forEach.call(slots.children, function (slot, n) {
+        slot.textContent = "";
+        slot.className = line[n] ? "e-plin lab-" + line[n] : "";
+        if (!line[n]) return;
+        slot.appendChild(arrow(COMMANDS[line[n]][2]));
+        slot.appendChild(el("span", "lab-spune", COMMANDS[line[n]][o.en ? 1 : 0]));
+      });
+      if (tries >= J.HINT_AFTER) hint();
+    }
+
+    function start() {
+      if (J.isLocked() || busy) return;
+      if (!line.length) {
+        J.replay(slots, "is-wrong");
+        return;
+      }
+      busy = true;
+      drawLine();
+      follow(0);
+    }
+
+    function follow(n) {
+      Array.prototype.forEach.call(slots.children, function (slot, i) { slot.classList.toggle("e-acum", i === n); });
+      var here = game.at(state.x, state.y);
+      if (here === "T") {
+        win();
+        return;
+      }
+      var to = n < line.length && !/\d/.test(here) ? game.step(state, line[n]) : null;
+      if (!to) { // drum închis, alt capăt de drum sau comenzi prea puține
+        if (n < line.length) slots.children[n].classList.add("e-gresit");
+        fail();
+        back();
+        return;
+      }
+      state = to;
+      draw();
+      J.notes("tap");
+      J.later(520, function () { follow(n + 1); });
+    }
+
+    box.appendChild(holder);
+    holder.appendChild(board);
+    var side = box.appendChild(el("div", "lab-comenzi"));
+    if (slots) side.appendChild(slots);
+    side.appendChild(keys);
+    box.appendChild(status);
+    J.area.appendChild(box);
+    fit(holder, board, columns / rows, function (width) { board.style.fontSize = width / columns * 0.7 + "px"; });
+    draw();
+    onKey = { box: box, press: function (key) {
+      var way = ["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"].indexOf(key);
+      if (way !== -1) {
+        if (steps) press(way);
+        else if (way !== 2) press(["inainte", "dreapta", "", "stanga"][way]);
+        return true;
+      }
+      if (key === "Backspace" && program) wipe.click();
+      return key === "Backspace" && program;
+    } };
   });
 
   return { add: add, knows: knows, play: play, clock: function (time) { return face(time).node; }, SIGNS: SIGNS };

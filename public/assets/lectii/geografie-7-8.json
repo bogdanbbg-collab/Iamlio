@@ -148,6 +148,30 @@
    }
   },
   {
+   "id": "europa",
+   "age": "7-8",
+   "subject": "geografie",
+   "unit": "europa",
+   "title": "Harta Europei",
+   "icon": "🗺️",
+   "scene": "lac",
+   "facts": [
+    {"pic": "@hartaromania", "teach": "Pe harta Europei, România e spre dreapta, la Marea Neagră. Unii spun că seamănă cu un pește grăsuț.", "ask": "Lio caută România pe harta Europei. Lângă ce mare se uită?", "options": ["Marea Neagră", "Marea Nordului", "Marea Baltică"]},
+    {"pic": "@hartaitalia", "teach": "Italia intră în Marea Mediterană ca o cizmă. În fața vârfului ei stă Sicilia, o insulă mare.", "ask": "Ce țară parcă dă cu piciorul într-o insulă?", "options": ["Italia", "Germania", "Polonia"]},
+    {"pic": "@hartaspania", "teach": "Spania e în sud-vestul Europei. Munții Pirinei o despart de Franța.", "ask": "Pleci din Spania și treci Munții Pirinei. În ce țară ajungi?", "options": ["Franța", "Polonia", "România"]},
+    {"pic": "@hartafranta", "teach": "Franța are plaje și la Oceanul Atlantic, și la Marea Mediterană.", "ask": "Unde poți înota și în Oceanul Atlantic, și în Marea Mediterană?", "options": ["în Franța", "în Germania", "în Polonia"]},
+    {"pic": "@hartagermania", "teach": "Germania e în mijlocul Europei și are nouă țări vecine. România are cinci.", "ask": "Ce țară are aproape de două ori mai mulți vecini decât România?", "options": ["Germania", "Spania", "Polonia"]},
+    {"pic": "@hartapolonia", "teach": "Polonia e mai la nord decât România. Ea are plaje la Marea Baltică.", "ask": "Vrei un castel de nisip la Marea Baltică. În ce țară mergi?", "options": ["în Polonia", "în România", "în Spania"]}
+   ],
+   "practica": [
+    {"mec": "scena", "scena": "europa", "loc": "romania", "say": "Găsește România pe hartă!"},
+    {"mec": "scena", "scena": "europa", "loc": "italia", "say": "Unde e cizma? Atinge Italia."},
+    {"mec": "scena", "scena": "europa", "loc": "spania", "say": "Treci Pirineii spre sud-vest. Atinge Spania!"},
+    {"mec": "scena", "scena": "europa", "loc": "germania", "say": "Atinge țara din mijloc, cu nouă vecini."},
+    {"mec": "scena", "scena": "europa", "loc": "polonia", "say": "Hai la Marea Baltică! Atinge Polonia."}
+   ]
+  },
+  {
    "id": "steaguri",
    "age": "7-8",
    "subject": "geografie",

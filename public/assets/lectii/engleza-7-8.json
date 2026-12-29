@@ -256,6 +256,31 @@
    }
   },
   {
+   "id": "en-directii",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "vorbesc-en",
+   "title": "Left and right",
+   "tts": "La stânga și la dreapta, în engleză",
+   "icon": "🚗",
+   "scene": "toamna",
+   "words": [
+    {"pic": "@sageatastanga", "en": "left", "ro": "la stânga"},
+    {"pic": "@sageatadreapta", "en": "right", "ro": "la dreapta"},
+    {"pic": "@sageatainainte", "en": "straight on", "ro": "drept înainte"},
+    {"pic": "✋", "en": "stop", "ro": "oprește-te"},
+    {"pic": "@sageataintoarcere", "en": "turn around", "ro": "întoarce-te"},
+    {"pic": "🗺️", "en": "map", "ro": "hartă"}
+   ],
+   "practica": [
+    {"mec": "labirint", "cum": "intoarceri", "harta": ["T.1", "#.#", "#S#"], "spre": "sus", "semne": {"T": "🏠", "1": "🏠"}, "cine": "masina", "en": "left", "say": "Condu mașina. La răscruce, o iei:"},
+    {"mec": "labirint", "cum": "intoarceri", "harta": ["#S#", "#.#", "T.1"], "spre": "jos", "semne": {"T": "🏠", "1": "🏠"}, "cine": "masina", "en": "right", "say": "Mașina vine spre tine. La răscruce, o ia:"},
+    {"mec": "labirint", "cum": "intoarceri", "harta": ["#T#", "#.#", "1.2", "#S#"], "spre": "sus", "semne": {"T": "🏠", "1": "🏠", "2": "🏠"}, "cine": "masina", "en": "straight on", "say": "Ascultă și condu mașina:"},
+    {"mec": "labirint", "cum": "comenzi", "harta": ["#.T#", "#.##", "#S##"], "spre": "sus", "semne": {"T": "@semnstop"}, "cine": "masina", "locuri": 6, "en": "stop", "say": "Pune săgețile în șir, apoi pornește mașina. Oprește la semnul:"},
+    {"mec": "labirint", "cum": "comenzi", "harta": ["##.T", "##.#", "S..#"], "spre": "dreapta", "semne": {"T": "@semnstop"}, "cine": "masina", "locuri": 8, "en": "stop", "say": "Un drum mai lung, cu două cotituri, până la semnul:"}
+   ]
+  },
+  {
    "id": "en-citesc",
    "age": "7-8",
    "subject": "engleza",

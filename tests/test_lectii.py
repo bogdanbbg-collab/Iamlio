@@ -199,6 +199,28 @@ class Practice(unittest.TestCase):
             self.assertTrue(wrong(good, bad), bad)
         self.assertTrue(wrong(good), "un singur ecran e prea puțin")
 
+    def test_mistakes_in_scenes_and_mazes_are_found(self):
+        import verifica_lectii
+
+        def wrong(screen):
+            return list(verifica_lectii.check_practice({"practica": [scene, screen]}))
+
+        scene = {"mec": "scena", "scena": "camera", "loc": "sub-pat", "say": "Atinge locul!"}
+        maze = {"mec": "labirint", "cum": "intoarceri", "harta": ["1.T", "#.#", "#S#"], "semne": {"T": "🏠", "1": "🌳"}, "say": "Du-l pe Lio acasă!"}
+        line = {**maze, "cum": "comenzi", "locuri": 5}  # drumul are 4 comenzi
+        for good in (scene, maze, line, {**line, "locuri": 4}, {**maze, "semne": {"T": "🏠", "1": "🏠"}, "say": "Lio o ia la dreapta."}):
+            self.assertEqual(wrong(good), [], good)
+        for bad in ({**scene, "loc": "pe-luna"}, {**scene, "scena": "luna"}, {**maze, "harta": ["1.T", "###", "#S#"]},
+                    {**maze, "harta": ["1.T", "#.#"]}, {**maze, "harta": ["1.T", "#.", "#S#"]}, {**maze, "harta": ["1.T", "#S#", "#S#"]},
+                    {**maze, "semne": {"T": "🏠"}}, {**maze, "cum": "zbor"}, {**maze, "spre": "nord"}, {**line, "locuri": 3},
+                    {**line, "locuri": 9}, {**maze, "semne": {"T": "🏠", "1": "🏠"}}, {**maze, "harta": ["S1T", "###", "###"]}):
+            self.assertTrue(wrong(bad), bad)
+
+    def test_drawings_of_the_scenes_exist(self):
+        script = (lectii.ASSETS / "js" / "mecanici.js").read_text(encoding="utf-8")
+        for name in re.findall(r'(?:img|front): "([\w-]+)"', script) + ["liosus", "masinasus"]:
+            self.assertTrue((lectii.ASSETS / "img" / "lume" / f"{name}.webp").exists(), name)
+
 
 class Versions(unittest.TestCase):
     def test_index_knows_the_version_written_in_each_file(self):
