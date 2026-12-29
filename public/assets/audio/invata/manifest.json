@@ -2693,7 +2693,7 @@
     "nume-en-familie.mp3": "1d12a0e501ee2c0becd32b439ebf3d92aa5b7908",
     "nume-en-eu.mp3": "9423b995595d831abb86c22fad2c4dcc34e3562f",
     "nume-en-emotii.mp3": "4b7173678385864cce32a5d968640cebd057edc1",
-    "nume-en-culori-2.mp3": "254fa7d43111dcd65bfd688c92b7c747ce29b4c7",
+    "nume-en-culori-2.mp3": "370aac62c9042c719596287a5608ff2a2b7e7dec",
     "nume-en-mancare.mp3": "10151b79ae0e18cec23dbf598f4a6ea93f86a025",
     "nume-en-legume.mp3": "c08c27b9e6cb6654cf3df9ed4cc2b9fff9d6c8b4",
     "nume-en-imi-place.mp3": "8bd516eb3d93913d1b5dd9d7d62e168de9eed5a0",
@@ -20527,7 +20527,7 @@
       "nume-en-culori-2.mp3": [
         [
           0.6,
-          3.33
+          3.16
         ]
       ],
       "nume-en-mancare.mp3": [
