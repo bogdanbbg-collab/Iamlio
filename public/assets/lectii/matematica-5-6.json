@@ -440,7 +440,7 @@
    "icon": "🏪",
    "scene": "toamna",
    "facts": [
-    {"pic": "@bani 1", "teach": "Banii noștri se numesc lei. Aceasta e bancnota de un leu, desenată de Lio.", "ask": "Cum se numesc banii din România?", "options": ["lei", "tigri", "urși"]},
+    {"pic": "@bani 1", "teach": "Banii noștri se numesc lei. Aceasta e bancnota de un leu, desenată de Lio.", "ask": "Care e bancnota de un leu?", "options": ["@bani 1", "@bani 5", "@bani 10"]},
     {"pic": "@bani 5", "teach": "O bancnotă de cinci lei face cât cinci bancnote de un leu.", "ask": "Câți lei sunt aici?", "options": ["3", "1", "5"], "askPic": "@bani 1 1 1"},
     {"pic": "@bani 10", "teach": "Două bancnote de cinci lei fac exact zece lei.", "ask": "Unde sunt șase lei?", "options": ["@bani 5 1", "@bani 5 5", "@bani 1 1"]},
     {"pic": "@bani 5 1 1", "teach": "Citești numărul de pe bancnotă. El îți spune câți lei valorează.", "ask": "Unde sunt cei mai mulți lei?", "options": ["@bani 10", "@bani 1 1 1", "@bani 5 1"]},

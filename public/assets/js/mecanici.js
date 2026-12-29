@@ -1080,7 +1080,9 @@ window.Mecanici = (function () {
         });
       });
       J.later(beats.length * BEAT, function () {
-        if (mine === show) clear();
+        if (mine !== show) return;
+        clear();
+        if (!at) J.replay(drums[beats[0]], "e-bate"); // toba, fără sunet: acum e rândul tău
       });
     }
 
@@ -1272,6 +1274,9 @@ window.Mecanici = (function () {
       return { up: up };
     });
     svg("path", { d: "M51 170L51 120Q51 100 71 100L217 100Q237 100 237 120L237 170Z", "class": "palma" }, all);
+    fingers.forEach(function (f, i) { // degetul ridicat crește din palmă, fără linie între ele
+      f.root = svg("path", { "class": "mana-radacina", d: i ? "M" + (5 + 48 * i) + " 94h38v30h-38z" : "" }, all);
+    });
     fingers.forEach(function (f, i) { // culcat pe palmă, i se vede unghia
       var x = 24 + 48 * i;
       f.down = svg("g", { "class": "mana-culcat" }, all);
@@ -1279,7 +1284,7 @@ window.Mecanici = (function () {
       svg("ellipse", { "class": "unghie", cx: i ? x : 32, cy: i ? 125 : 125, rx: i ? 9 : 7, ry: i ? 7.5 : 7 }, f.down);
     });
     return { node: node, set: function (i, up) {
-      fingers[i].up.style.display = up ? "" : "none";
+      fingers[i].up.style.display = fingers[i].root.style.display = up ? "" : "none";
       fingers[i].down.style.display = up ? "none" : "";
     } };
   }

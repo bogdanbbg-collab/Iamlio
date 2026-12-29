@@ -795,7 +795,7 @@ window.Joaca = (function () {
       node: node,
       grab: function () { last = performance.now(); frame = requestAnimationFrame(follow); },
       moveTo: function (x, y) { goal = { x: x, y: y }; },
-      near: function (on) { size = on ? 0.62 : 1.18; }, // lângă țintă se micșorează, ca să se vadă ce e dedesubt
+      near: function (small) { size = small || 1.18; }, // lângă țintă se micșorează, ca să se vadă ce e dedesubt
       remove: remove,
       // înapoi pe cartonașul lui
       back: function () {
@@ -883,7 +883,7 @@ window.Joaca = (function () {
       }
       ghost.moveTo(x, y);
       mark(targetAt(start.cx + x, start.cy + y));
-      if (ghost) ghost.near(near && near.id === "game-lio");
+      if (ghost) ghost.near(near && (near.id === "game-lio" ? 0.62 : near.classList.contains("taie-prieten") ? 0.4 : 0));
     });
     function release(event) {
       if (!start || event.pointerId !== start.id) return;

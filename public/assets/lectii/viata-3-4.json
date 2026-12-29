@@ -35,7 +35,7 @@
    ],
    "practica": [
     {"mec": "sufla", "say": "Furia e ca un nor mare. Trage aer pe nas, apoi suflă încet!", "forma": "nor"},
-    {"mec": "ritm", "say": "Norul a plecat! Bate încet din palme, ca Lio.", "ritm": "tt-t", "pic": "👏"}
+    {"mec": "ritm", "say": "Acum bate încet din palme, ca Lio!", "ritm": "tt-t", "pic": "👏"}
    ]
   },
   {
@@ -86,14 +86,14 @@
    "scene": "pajiste",
    "facts": [
     {"pic": "🦁 🚗 @mia", "teach": "O dată eu, o dată tu! Așa ne jucăm amândoi.", "ask": "Lio și Mia au o trotinetă. Lio s-a plimbat. Cine urmează?", "options": ["@mia Mia", "🦁 iar Lio"], "askPic": "🛴"},
-    {"pic": "🍪 | 🍪", "teach": "Doi biscuiți, doi prieteni: fiecare primește câte unul.", "ask": "Două mere, doi prieteni. Cât ia fiecare, ca să fie la fel?", "options": ["🍎 1", "🍎🍎 2"], "askPic": "🍎🍎"},
+    {"pic": "🍪 | 🍪", "teach": "Doi biscuiți, doi prieteni: fiecare primește câte unul.", "ask": "Două mere, doi prieteni. Câte mere ia fiecare?", "options": ["🍎 1", "🍎🍎 2"], "askPic": "🍎🍎"},
     {"pic": "🧸 💜", "teach": "Jucăria ta cea mai dragă poate rămâne doar la tine.", "ask": "Lio vrea să-și țină ursulețul drag. Ce îi dă Miei?", "options": ["⚽ mingea", "🧸 ursulețul"], "askPic": "🧸 ⚽"},
     {"pic": "💬 🙏", "teach": "Vrei jucăria altcuiva? Întreabă: pot să mă joc și eu?", "ask": "Pufi are cuburile. Lio le vrea și el. Ce face?", "options": ["💬 întreabă", "💨 le ia și fuge", "😠 strigă"], "askPic": "@pufi @cuburi"}
    ],
    "practica": [
     {"mec": "taie", "say": "Taie turta în două, apoi dă câte o bucată lui Lio și Miei!", "forma": "turta", "parti": 2, "prieteni": ["lio", "mia"]},
     {"mec": "taie", "say": "Sunt patru prieteni! Taie pizza în patru și dă fiecăruia câte o felie.", "forma": "pizza", "parti": 4, "prieteni": ["lio", "mia", "pufi", "hopi"]},
-    {"mec": "taie", "say": "Patru bucăți, doi prieteni: una ție, una mie, până se termină!", "forma": "turta", "parti": 4, "prieteni": ["pufi", "hopi"]}
+    {"mec": "taie", "say": "Patru bucăți, doi prieteni: una lui Pufi, una lui Hopi, până se termină!", "forma": "turta", "parti": 4, "prieteni": ["pufi", "hopi"]}
    ]
   },
   {
