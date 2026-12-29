@@ -48,6 +48,19 @@
     "unde-e-p3.mp3": "f7e7443d92fc04da1e7adf0b71681571a63d4415",
     "unde-e-p4.mp3": "c2f1880d54d5bff3e945149dff33c57a66d24775",
     "unde-e-p5.mp3": "1cdf6c213c3331be2572034dd80f2fdb1d406a15",
+    "sunete-casa-1.mp3": "50844a193c4fa8a071f0581a57bb81eebd74248f",
+    "sunete-casa-1-q.mp3": "d8d4aef36e207a0ea4d74134a4a2192d077ce58c",
+    "sunete-casa-2.mp3": "51a776ea79399fa8793e535544328f69b88f08d0",
+    "sunete-casa-2-q.mp3": "8252cc042b27e4524219ba33c368d49b30b885da",
+    "sunete-casa-3.mp3": "b2642691d8b4ea54f8fda246a003b3c6013a71e7",
+    "sunete-casa-3-q.mp3": "f8e27810f5a78a8ad9bed247f60316cedc09120f",
+    "sunete-casa-4.mp3": "cb16bfd78dada93c27b13991b9593bf94eb57974",
+    "sunete-casa-4-q.mp3": "cc525293a00c2190a645c00fd62e3da6be867838",
+    "sunete-casa-p1.mp3": "892d4af6b71842308714e59b6ff0133f9394187c",
+    "sunete-casa-p2.mp3": "c9afe562f007bf2920469eb3e1ff98a993056b02",
+    "sunete-casa-p3.mp3": "bec0e24dabb3e61e6bfc6bc1561df5d36a37213e",
+    "sunete-casa-p4.mp3": "1f0ead24d0f474da0c7461f48cb142c7a1b8d53e",
+    "sunete-casa-p5.mp3": "9fd0753630aab95a949bd7f382ce2f073aadaaad",
     "tare-incet-1.mp3": "271cd6172ed8f2591471c03a7a3be712dcf94c97",
     "tare-incet-1-q.mp3": "b217ea1f1f0ea321ae44613de4d96fa3ced7f3d4",
     "tare-incet-2.mp3": "187f14c6f35344db9ba6aefb06d56656f2cd267a",
@@ -105,6 +118,22 @@
     "poveste-ordine-4.mp3": "fee6ab0e551c9b79f8c47164647e43bf9eaaee0a",
     "poveste-ordine-4-q.mp3": "43086c439defccdc657ef32229c5435b6023be64",
     "poveste-ordine-final.mp3": "fd3f7eea99423bb300eaa6f9c3d0d143e6ced0aa",
+    "raspund-propozitie-1.mp3": "3b03fbec3467dd9933ecc347ce66a5b89ca98f86",
+    "raspund-propozitie-1-q.mp3": "de077882a5655d86b02fee612106742dbb88afd3",
+    "raspund-propozitie-2.mp3": "70849eb92705924be21a9d438a653398cd7a55ff",
+    "raspund-propozitie-2-q.mp3": "78684c0e22d162b83d4faae0b859f6adb3192369",
+    "raspund-propozitie-3.mp3": "965d831ccdaad24d1cccb21d28f2f2e0621c5259",
+    "raspund-propozitie-3-q.mp3": "f8e9d19b7736efcda351f8d27dbfc94e25e2a701",
+    "raspund-propozitie-4.mp3": "d423e9c2a8100367eafd9878656b1d9541d93841",
+    "raspund-propozitie-4-q.mp3": "a385d67bfd358369ed68115d64a66613e3cdb62e",
+    "raspund-propozitie-p1.mp3": "f6d9dfd4224fcc8df6c01f253e44d120d126c4a2",
+    "raspund-propozitie-p1-d.mp3": "ca300352f8a4b61e53bf189e0b6feb96acc91267",
+    "raspund-propozitie-p2.mp3": "e574fe24d8d9dc4198ca572a83a9112f2094fa46",
+    "raspund-propozitie-p2-d.mp3": "377a99af7f46e2aaf9bcf04ab145b58f834bf2e8",
+    "raspund-propozitie-p3.mp3": "c397b7708c78510264bd6c1aa9a4d9c94f74bc7e",
+    "raspund-propozitie-p3-d.mp3": "6e874befd3d3df4ab31c726f7964533216be6519",
+    "raspund-propozitie-p4.mp3": "a3b720dcbde6e4fea66e25126407f96c4354426b",
+    "raspund-propozitie-p4-d.mp3": "3aa67fae74aab28a132ebd34c003730cc48d97b4",
     "sunet-primul-1.mp3": "02b320cc4036403431a9a19580788099435a4cb3",
     "sunet-primul-1-q.mp3": "f2a6745d4686c13f3c20f1b8352e1b25c7ec4a4f",
     "sunet-primul-2.mp3": "bccfca8c85d361640d47555742fc2a507aba2356",
@@ -251,6 +280,92 @@
     "litere-5-p2.mp3": "61c3e675799bf5e6a2186f823734b980037382f7",
     "litere-5-p3.mp3": "af8f64f36c1c7c8d490b0c01bdf67442edb9e1c6",
     "litere-5-p4.mp3": "d6468816db80fdb196a0e579daca2ce2268aab88",
+    "citesc-doua-1.mp3": "11b8f050dbb8ae343d5efdaa0d1c21b6ebf33e0d",
+    "citesc-doua-1-q.mp3": "059a7b926183063c53e20124efd9280caabdcc15",
+    "citesc-doua-2.mp3": "142d67fc05016c43065586a8420d76792a378112",
+    "citesc-doua-2-q.mp3": "7801c132787dbc95201bd4d4a0868638cb0f1b69",
+    "citesc-doua-3.mp3": "3117721c57c3d436496787be7626729e71cd84a5",
+    "citesc-doua-3-q.mp3": "10a37917f9d782706e249fcac2bd155478a57626",
+    "citesc-doua-4.mp3": "0dccbf8f7a6bec4e3ec794dee84e89236bbb90e0",
+    "citesc-doua-4-q.mp3": "65d32d6d2a790eb93b8123918f757713fff9b185",
+    "citesc-doua-5.mp3": "2796e61670cc3d086f4113b02fc28386201826ee",
+    "citesc-doua-5-q.mp3": "bcdb93d5697165717c872a74291248502ed2f4b9",
+    "citesc-doua-6.mp3": "a2bf94e4f977ef9296e74b18d748e6d4f92779e9",
+    "citesc-doua-6-q.mp3": "56b03b64eeb9be2d4e9de259e24352b6aa7a7163",
+    "citesc-doua-p1.mp3": "3f090fbaefb1b3023921134e5673724674e233ee",
+    "citesc-doua-p1-d.mp3": "fad17c7da6fd4ed2958cfa22b1494a143708e9d9",
+    "citesc-doua-p2.mp3": "151f6b675d2545df1dc4842878f803d798bedb52",
+    "citesc-doua-p2-d.mp3": "920d0b3283132388c4c59bae2353b50c55ef35a8",
+    "citesc-doua-p3.mp3": "383c70e2c1c57d49fe486771794700bed8f060ec",
+    "citesc-doua-p3-d.mp3": "6109ac2f6e1ce0cf3f6004e49b451322759686e6",
+    "citesc-doua-p4.mp3": "f499076f42f983773d8e6653f5fd3f728266a889",
+    "citesc-doua-p4-d.mp3": "c05e6bc7c65916f19cd983de43f2d7790331d6f8",
+    "citesc-silabe-1.mp3": "7a7c1026509407c59c97be183aa5ce9caa1c11f5",
+    "citesc-silabe-1-q.mp3": "9db4c948d155fc816932ef945fbf002f9b922bad",
+    "citesc-silabe-2.mp3": "c721593bd5b005ab9936eebfec9b63e8b9f6c7ee",
+    "citesc-silabe-2-q.mp3": "1a4a9116188fc5d76da1e91c39f65b7b06da1d90",
+    "citesc-silabe-3.mp3": "7d863127b6a79c0ed107273b408d645daba9c91d",
+    "citesc-silabe-3-q.mp3": "1667cfc8375fec12bece68459201d808f2403ce1",
+    "citesc-silabe-4.mp3": "143811779ece79b280385e4549bb9e1db5b06321",
+    "citesc-silabe-4-q.mp3": "70fcafe431db264e4f0714a1299cb2768873c2e5",
+    "citesc-silabe-5.mp3": "27703a5692f7717c88381ecd99f58579826307c1",
+    "citesc-silabe-5-q.mp3": "e1a9e65f2fbdb164c2247c4571659f457653a38a",
+    "citesc-silabe-6.mp3": "48f13c4ac804648c4feb0790cd68f84504d37a86",
+    "citesc-silabe-6-q.mp3": "6a79188c21d707dca6ca230688863029b93b1f25",
+    "citesc-silabe-p1.mp3": "68186da04ed2f9583ad77110c15caddef0a947ae",
+    "citesc-silabe-p1-d.mp3": "5a076556689b8467f864bf42ec683ddf25d5bcf2",
+    "citesc-silabe-p2.mp3": "2189fa8c100e718a7c7cf4396dbb1eb9c6819857",
+    "citesc-silabe-p2-d.mp3": "cad1fef2784eff6239f9c4cef634b108142fdf5e",
+    "citesc-silabe-p3.mp3": "4f3029c4ca2f17aa3a2352fadd7b32bc19fb357b",
+    "citesc-silabe-p3-d.mp3": "6e0d94ec56a022fc66ab6ebef56432c8ddb630f0",
+    "citesc-silabe-p4.mp3": "6f6be901189feebc803f4283820c0d0bb087669a",
+    "citesc-silabe-p4-d.mp3": "953b4b0150781e41c904015d0474da975ab5543b",
+    "citesc-silabe-p5.mp3": "9c782a5f34be6362d3bbf644775cbdc8e851814b",
+    "citesc-silabe-p5-d.mp3": "5bc503ef51c323ad0470cf8815a8f4707b3bbda5",
+    "citesc-trei-1.mp3": "ec7b794e3b7647f0f48bbd66b72b834e97d293fd",
+    "citesc-trei-1-q.mp3": "7d18e216feb936ee1803a72f3cbcc10eda243a38",
+    "citesc-trei-2.mp3": "87a336cae06505f5ea55924d2f98e47bc7edb56d",
+    "citesc-trei-2-q.mp3": "0c353d293ed696a82cc47fd1f7983f6336eae5bc",
+    "citesc-trei-3.mp3": "155aa40f627438eeb2199fd7191b934166353348",
+    "citesc-trei-3-q.mp3": "b5a61ada767a85496d2dcfb0b6af944538140d5f",
+    "citesc-trei-4.mp3": "e11be10135565834b98ac9551f54cddd803ab18b",
+    "citesc-trei-4-q.mp3": "f6a442f40cb391420d303c2ef13e093807d262b4",
+    "citesc-trei-5.mp3": "59126598b9ade072a71f6d19b86e4998bb6e8ed0",
+    "citesc-trei-5-q.mp3": "175150849b467b5b395073c9ca205dbb7468d1d0",
+    "citesc-trei-6.mp3": "f662308742f192fe85808c0d858366a668d79a86",
+    "citesc-trei-6-q.mp3": "0e206e102e81f50611aeb935b32bfed9fd9a46c0",
+    "citesc-trei-p1.mp3": "67c733291e27d03faa39c517dd022e209407ae95",
+    "citesc-trei-p1-d.mp3": "397ffe577a185e03e6cc73f672fff942b30eb76d",
+    "citesc-trei-p2.mp3": "79774b92102ae2f38cb311c3ceb2356b0e9bd988",
+    "citesc-trei-p2-d.mp3": "6a73b262bc2e952f198f50a0596e38fea102923e",
+    "citesc-trei-p3.mp3": "61e32b8ce6e3cf053c4e2c85c19ea593a1ab683d",
+    "citesc-trei-p3-d.mp3": "e392eca664666abd3271b7977d0ce811931ee4a1",
+    "citesc-trei-p4.mp3": "ae170f687ba13a8333e755aad0acec005d33c20c",
+    "citesc-trei-p4-d.mp3": "14edb0e7417768e1d817d97f15814246b710f1d9",
+    "citesc-trei-p5.mp3": "cbf1127a2a00560fd6d11aec8b0bf4b3cdfe3ba1",
+    "citesc-trei-p5-d.mp3": "85f6276d6f1fc44a0720867d52ef2a124afc7dca",
+    "citesc-mama-1.mp3": "db8ae2b039728be499030c3373bb7f216b9edc00",
+    "citesc-mama-1-q.mp3": "21e79dfcafee6a96ac846b0a5d72c6882fdd5b13",
+    "citesc-mama-2.mp3": "fe60f4dfdf3e9174ecb476d0e7c8458a414bcb39",
+    "citesc-mama-2-q.mp3": "f4d01d523a3c6cc90437cdfd0765810d40a7b155",
+    "citesc-mama-3.mp3": "2a5acf46966e1058da972a0e4e0e8f4b55a018f9",
+    "citesc-mama-3-q.mp3": "6278927d7caa51e1c9147f42852d1cca5b8e32da",
+    "citesc-mama-4.mp3": "2c31daede61fb2e40bbbeea21ff8c2f9cf4c849f",
+    "citesc-mama-4-q.mp3": "cb037002f3302e59953f7d27bbb7615c4be91e86",
+    "citesc-mama-5.mp3": "1d271ee66cbd12dac88e31dad308ed16653c5cd1",
+    "citesc-mama-5-q.mp3": "bd5eaf17580b7ec6c53eff6caf7c85525bcd77b8",
+    "citesc-mama-6.mp3": "fb704e0a7b31bd24d718dba32e965cf567672122",
+    "citesc-mama-6-q.mp3": "233f76aa088d9c610a0970c8d5fd7e53cd8343cb",
+    "citesc-mama-p1.mp3": "c80e938866c31715344f54e953b07055bf078393",
+    "citesc-mama-p1-d.mp3": "82eefe751e5c01cbc050d9f658cc60729b38ffb9",
+    "citesc-mama-p2.mp3": "fd79ddbeac8ffd4a197b64753d0f7c3618e3275c",
+    "citesc-mama-p2-d.mp3": "25d1b3ab2950f2a40413905d0e53cf1d7c54209a",
+    "citesc-mama-p3.mp3": "b23504a8146560b05d1f406b8f0a5d89f40540c7",
+    "citesc-mama-p3-d.mp3": "b556ecd34f29a1c5d86034be97d82fd783108864",
+    "citesc-mama-p4.mp3": "d1d246d848f807d8f15d21a288dbbbd03c571ab2",
+    "citesc-mama-p4-d.mp3": "4bce1d63276f55563631e6f13ef25c22aee361ac",
+    "citesc-mama-p5.mp3": "47444888dc53c7202a288fa45212d2f4428e6f9f",
+    "citesc-mama-p5-d.mp3": "c535a7835185f6c0740381fa5d008e2227d0fb85",
     "unul-multe-1.mp3": "08153ea0dc760d29917ca565a657d3ea1c24202e",
     "unul-multe-1-q.mp3": "474de963ec12bfc67dd20cab11714b7e161e8403",
     "unul-multe-2.mp3": "75d87d0424ef49690dfee9ddab1fe3d979290e93",
@@ -318,6 +433,29 @@
     "b-d-p1.mp3": "9fe11213017971661a4a990becadb5f304787980",
     "b-d-p2.mp3": "39b099bb98022bb70422949334a3b74de82fc145",
     "b-d-final.mp3": "6a84e220c304cdc086ef83ec4735567bec5b1aea",
+    "b-d-cuvinte-1.mp3": "4dfa9c7aa87f0956bac51ff138ac163009b6dcbb",
+    "b-d-cuvinte-1-q.mp3": "b8f0eb8793bcbea166d6549c911b51eabc0d00e1",
+    "b-d-cuvinte-2.mp3": "ca0ae0b5f10954e8655e3354e632e1956f3c1ea2",
+    "b-d-cuvinte-2-q.mp3": "0de3083461ff11acfad97b3eac1080c44f5af174",
+    "b-d-cuvinte-3.mp3": "1e163c47d7e42a0d035b02e37ff97d0df1f7f341",
+    "b-d-cuvinte-3-q.mp3": "985868fc14b7168542f7cea8314ad31818fbbb81",
+    "b-d-cuvinte-4.mp3": "d871c8681638c258bf126fda90fcc05deb1ebd23",
+    "b-d-cuvinte-4-q.mp3": "be468ffc4fc952b3b5b80975e1caf3f21cc143f1",
+    "b-d-cuvinte-5.mp3": "f7f4dd00a9d38e2ad3c98a1162f9457cdc794388",
+    "b-d-cuvinte-5-q.mp3": "adee9bcca9556dda5f07e2cdf9b22b2b14583d68",
+    "b-d-cuvinte-6.mp3": "2b01a8e7a58d565df165dff3a6c08154492d351f",
+    "b-d-cuvinte-6-q.mp3": "884a50a5d1cdcd1e518ce54c167455ddd880aa77",
+    "b-d-cuvinte-p1.mp3": "6805a8291bc4c7163e0a44a39b14d8897216bd09",
+    "b-d-cuvinte-p1-d.mp3": "63ff259e38baaa8a39f57701120a73ee656b31e7",
+    "b-d-cuvinte-p2.mp3": "e5493182d32d9be1d0763ecf549336e294b770ce",
+    "b-d-cuvinte-p2-d.mp3": "7d4d51ecfbfb1512b2dd15859daed34dc476392f",
+    "b-d-cuvinte-p3.mp3": "ac48463ea8927a48592e584d5523706d64d2a0f4",
+    "b-d-cuvinte-p3-d.mp3": "2c5dc660473a589acfd14f0423ad24a35bbb6ae1",
+    "b-d-cuvinte-p4.mp3": "46612242b72d141186babac8d41d17f81424232b",
+    "b-d-cuvinte-p4-d.mp3": "b8397dda798d88518568702dbbd52fe4039341f8",
+    "b-d-cuvinte-p5.mp3": "6104ed01ee08538ab5d3a440b45ec8b9ad59846f",
+    "b-d-cuvinte-p5-d.mp3": "f69056bfda1510194fecf033c1208017566c0ee7",
+    "b-d-cuvinte-final.mp3": "0f1c76aa49065849a7332ff15908b2c655e09a6a",
     "alfabet-1.mp3": "6052e4ccc9a3029e8c0f340295fde549f426c731",
     "alfabet-1-q.mp3": "23ad1e83a859b3c2200942621141844b25c8c46a",
     "alfabet-2.mp3": "5a033955a1c1378b031576ba4756d74c25755d61",
@@ -1530,6 +1668,22 @@
     "cum-draw-a-star.mp3": "3eef73ae62d7a4db49d23ce2cfbd4f6145169a07",
     "cum-hands-up.mp3": "02c821a61dd57a387158a0131433f668b9942af3",
     "en-clasa-final.mp3": "a8f8494913275fe01fba5cae24a2892679420b1a",
+    "cum-monday.mp3": "4e3ca758c5d129b8a8d84ca8d8a23312d3f0049a",
+    "cum-tuesday.mp3": "de05a7f1e35cc26dc271c5c854690e322a39e117",
+    "cum-wednesday.mp3": "56f0ff724b2923e80d1c16a9e8df43394d9ef635",
+    "cum-thursday.mp3": "eee39ba0b9a638680484d4b7c88fcd5b5cc58ed4",
+    "cum-friday.mp3": "0d5a127667cd5ba8d50b05fcc8bdea89ab1838fa",
+    "cum-saturday-and-sunday.mp3": "ab32db018790d8634c2243997589badba4c352d9",
+    "en-zile-p1.mp3": "19a23bed7443ac5000355fd2ddaf4da2cd3916e6",
+    "en-zile-p2.mp3": "2a8fffb48e64e45b3c66b83a54d0cc2f7efbdab1",
+    "en-zile-final.mp3": "b1b645a6edcf82381dba0a1926671ab6058d1d8d",
+    "cum-january-and-february.mp3": "125c7bffcf6a9bb4a19c5cce5f582cdcfe6c8817",
+    "cum-march-and-april.mp3": "8c981b00f98b11b347bee2a1eefadf5cd4cdffa8",
+    "cum-may-and-june.mp3": "ccd52d3def22e134cb6c9de63759d816605a523d",
+    "cum-july-and-august.mp3": "0d565f9a34407bf06b5ddd0b414c0e3ee41aea74",
+    "cum-september-and-october.mp3": "c8487ec2c4bb90693445ffb0688a51392edfb3de",
+    "cum-november-and-december.mp3": "0deaeb12594ec146a887103baed7b90c29ea42c9",
+    "en-luni-final.mp3": "51c77b966421f9e99f5995c522abc98250316cc4",
     "cum-one-oclock.mp3": "600eea424e0395771bbf42a2df4504929847c0be",
     "cum-three-oclock.mp3": "66e63ab92edb8c60585e47f1918299aa1a125136",
     "cum-five-oclock.mp3": "34daf60b82126f9daee09a840b40aa39375f885c",
@@ -1595,6 +1749,13 @@
     "cum-bed.mp3": "b3c731b8a43386a07be12087b2751a3473fcf5f5",
     "cum-box.mp3": "1d85662f243b55fc7d221a91468ece48bc0c3321",
     "en-citesc-final.mp3": "48e9feb50568651c750c8390ac1d643fa3f0e1f5",
+    "cum-chips.mp3": "0e015579c74d60117dffbd02840e81e493cc520f",
+    "cum-tooth.mp3": "adb7c1f0112a8ffd8ad09d22a227c437265c9a89",
+    "en-sunete-p1.mp3": "0e443d2090a1d5fb9746e255675987fb3b32fc94",
+    "en-sunete-p2.mp3": "6d290d83305dfe8c86402a7c5d00eab1d269f8b8",
+    "en-sunete-p3.mp3": "8034f2fd6a626f7a7af6ced7aaacb3bab9a4bc37",
+    "en-sunete-p4.mp3": "965c80ff4323c779da0aca06500b39845ef91b63",
+    "en-sunete-final.mp3": "6f3658f638a7e338346b662a278c6e13775884ac",
     "cum-key.mp3": "d759d9d037b13e2f3e8137727d4298f8928c0976",
     "cum-night.mp3": "a40041e906db8df35485ee0abb1fd10c5c6c4822",
     "cum-light.mp3": "887cc6c13a972e40ac144d17e3880e6567cbec35",
@@ -2991,6 +3152,7 @@
     "prieten-nou-final.mp3": "84a2b4d46ebd1781a1e6cf4eeea4cd8c48442d14",
     "meniu-invata.mp3": "7aca19722142c4e09a97e4e02fbb049841e39b30",
     "en-asculta.mp3": "46cb90981fadcbe0e8d840201dd34222e1f75968",
+    "acum-alege.mp3": "348bde2b82a8674ef2991ad0fb9c330442bb9b85",
     "materie-romana.mp3": "11ae4455024bac2715d808cec3be3f1c3993d2bc",
     "materie-matematica.mp3": "22b04976ecb13e7aa8194d170e46f5e85ebee150",
     "materie-engleza.mp3": "877e532d8ff8733b45e8d777473dd89acd03a9e9",
@@ -3005,12 +3167,14 @@
     "nume-obiecte.mp3": "18dbff6f12a880b2503b502bd7a597fbf8c30b36",
     "nume-actiuni.mp3": "198af5174bf39fd3f0eb094eb6509bb995913c41",
     "nume-unde-e.mp3": "e89ce62296aaceb0576fde73cf0e5758e2109a24",
+    "nume-sunete-casa.mp3": "8a7b1eb246897838cb235c9ecd1cef13ce6139d3",
     "nume-tare-incet.mp3": "7472b4ff588ae1633018ba41dfaa27f47553318c",
     "nume-rime-1.mp3": "f69b2ce7cb044b3a4983cca7942210e87d403948",
     "nume-incep-la-fel.mp3": "324a0b0e3ac6b36874d92475ff889fa9c3400fa8",
     "nume-ce-se-potriveste.mp3": "b1d980f0a9e4793b8a7fa78d34aace4a5f6ac612",
     "nume-ghicitori.mp3": "e9c1ab1b07990440718fcaec42801ded66a8c01d",
     "nume-poveste-ordine.mp3": "e8136c473547b16f7b965cca22cac96df1e8c6c4",
+    "nume-raspund-propozitie.mp3": "38132ba41ae48be308ddbe07df298879588c8640",
     "nume-silabe.mp3": "fc64d70ca913defefef559febd6a09a803661fdf",
     "nume-silabe-lipesc.mp3": "b2591c18ec268f538d14d762397ae6a433792a42",
     "nume-silabe-prima.mp3": "de5504d54f04f8383e2a68f1bcc6e2351abed524",
@@ -3025,6 +3189,10 @@
     "nume-litere-3.mp3": "869a0a9d2f035a72e50b91a4ddfb07b3b3d6661b",
     "nume-litere-4.mp3": "32e17900020c7c5e37b024992960d808bfdc371b",
     "nume-litere-5.mp3": "7fe28a214ccf7854e61b48cafe73f56882906012",
+    "nume-citesc-doua.mp3": "776ae54569456cf2bfbeb0f1b4d6cd85114de77c",
+    "nume-citesc-silabe.mp3": "14f816c00e848dad7c18c8e17800f859bbe8a192",
+    "nume-citesc-trei.mp3": "f8827de3ba8ffe3337eb0877d49abba90a83a116",
+    "nume-citesc-mama.mp3": "21f893267a8fc56f6c8287f49282e58e0c7f52d4",
     "nume-unul-multe.mp3": "020d6e42ff5ed49190030680c7870d72b4ce103b",
     "nume-poveste-patru.mp3": "f088404d302e5707bc86a4f12a5eb0c4f357d352",
     "nume-cum-continua.mp3": "51ea86639d76060e2c65a37a984cfbb6dad51ba6",
@@ -3034,6 +3202,7 @@
     "nume-silabe-capcane.mp3": "6abe54fa5e66f05dea1572f3eaa146a2825230b1",
     "nume-silabe-rand.mp3": "e32884cad558f1320e3365c0d6797de87e1ab9d6",
     "nume-b-d.mp3": "ebf8cd2d8e6ba585d955da6a6202f5027d20db5e",
+    "nume-b-d-cuvinte.mp3": "fef8a433f4464d25de781025bf100dc148109d7d",
     "nume-alfabet.mp3": "74e8d281078f19ce42196c7356e38f5b588c52f8",
     "nume-ce-ci.mp3": "0e4cedd7e710f6b7d252ca085d939ba5fb3906d6",
     "nume-che-ghi.mp3": "70376de4b31e7cbd66152b862f462d599b52bd71",
@@ -3149,6 +3318,8 @@
     "nume-en-prezint.mp3": "554f42ab81ce0271ba20ae92808bf5bd9174c427",
     "nume-en-intrebari.mp3": "021e611dd42373b38cc311f7290917e7952eb57b",
     "nume-en-clasa.mp3": "70f2364e156ae426e1f83ee545406e8a22697003",
+    "nume-en-zile.mp3": "7aa30719d889badde7762a59a8b7929d5477c3ea",
+    "nume-en-luni.mp3": "53817c6bfee7abd0c06c6c740b4c5564f254c247",
     "nume-en-ora.mp3": "c44a3f4fe29a3a402de32d1e27657d83ae8481fb",
     "nume-en-program.mp3": "4659fd80ccadcd17ae73671cab7907589b4f5c92",
     "nume-en-numere-20.mp3": "820f9b69a8ed917b9e38cb37b14bc6d471666588",
@@ -3158,6 +3329,7 @@
     "nume-en-locuri.mp3": "94a2baec83d467fbb85ca87c2eeca202e87c86e3",
     "nume-en-directii.mp3": "de25dcdbf2c76aaf601838b55370349c909ac1b7",
     "nume-en-citesc.mp3": "55934b97f9126291d68e0314d9e29d536f4dc74e",
+    "nume-en-sunete.mp3": "2ad6039b40290a42731b00dd6c78fc662b1829db",
     "nume-en-altfel.mp3": "f6ad312214f5343216844b214833e167abd62536",
     "nume-en-cumparaturi.mp3": "eec2a9c33b325da7d1c142ee2862e31aef2c2ac0",
     "nume-en-poveste.mp3": "d727ef834fd22f9f9047eeb34696b2dec087a16c",
@@ -4856,6 +5028,84 @@
           3.72
         ]
       ],
+      "sunete-casa-1.mp3": [
+        [
+          0.6,
+          4.74
+        ]
+      ],
+      "sunete-casa-1-q.mp3": [
+        [
+          0.6,
+          3.55
+        ]
+      ],
+      "sunete-casa-2.mp3": [
+        [
+          0.6,
+          5.44
+        ]
+      ],
+      "sunete-casa-2-q.mp3": [
+        [
+          0.6,
+          3.48
+        ]
+      ],
+      "sunete-casa-3.mp3": [
+        [
+          0.6,
+          3.84
+        ]
+      ],
+      "sunete-casa-3-q.mp3": [
+        [
+          0.6,
+          2.08
+        ]
+      ],
+      "sunete-casa-4.mp3": [
+        [
+          0.6,
+          4.96
+        ]
+      ],
+      "sunete-casa-4-q.mp3": [
+        [
+          0.6,
+          4.18
+        ]
+      ],
+      "sunete-casa-p1.mp3": [
+        [
+          0.6,
+          4.13
+        ]
+      ],
+      "sunete-casa-p2.mp3": [
+        [
+          0.6,
+          4.21
+        ]
+      ],
+      "sunete-casa-p3.mp3": [
+        [
+          0.6,
+          4.07
+        ]
+      ],
+      "sunete-casa-p4.mp3": [
+        [
+          0.6,
+          3.46
+        ]
+      ],
+      "sunete-casa-p5.mp3": [
+        [
+          0.6,
+          3.67
+        ]
+      ],
       "tare-incet-1.mp3": [
         [
           0.6,
@@ -5196,6 +5446,102 @@
         [
           0.6,
           3.68
+        ]
+      ],
+      "raspund-propozitie-1.mp3": [
+        [
+          0.6,
+          4.95
+        ]
+      ],
+      "raspund-propozitie-1-q.mp3": [
+        [
+          0.6,
+          4.96
+        ]
+      ],
+      "raspund-propozitie-2.mp3": [
+        [
+          0.6,
+          5.52
+        ]
+      ],
+      "raspund-propozitie-2-q.mp3": [
+        [
+          0.6,
+          3.35
+        ]
+      ],
+      "raspund-propozitie-3.mp3": [
+        [
+          0.6,
+          5.1
+        ]
+      ],
+      "raspund-propozitie-3-q.mp3": [
+        [
+          0.6,
+          3.25
+        ]
+      ],
+      "raspund-propozitie-4.mp3": [
+        [
+          0.6,
+          5.05
+        ]
+      ],
+      "raspund-propozitie-4-q.mp3": [
+        [
+          0.6,
+          3.81
+        ]
+      ],
+      "raspund-propozitie-p1.mp3": [
+        [
+          0.6,
+          4.79
+        ]
+      ],
+      "raspund-propozitie-p1-d.mp3": [
+        [
+          0.6,
+          4.06
+        ]
+      ],
+      "raspund-propozitie-p2.mp3": [
+        [
+          0.6,
+          3.37
+        ]
+      ],
+      "raspund-propozitie-p2-d.mp3": [
+        [
+          0.6,
+          4.48
+        ]
+      ],
+      "raspund-propozitie-p3.mp3": [
+        [
+          0.6,
+          3.76
+        ]
+      ],
+      "raspund-propozitie-p3-d.mp3": [
+        [
+          0.6,
+          4.24
+        ]
+      ],
+      "raspund-propozitie-p4.mp3": [
+        [
+          0.6,
+          5.28
+        ]
+      ],
+      "raspund-propozitie-p4-d.mp3": [
+        [
+          0.6,
+          3.65
         ]
       ],
       "sunet-primul-1.mp3": [
@@ -6090,6 +6436,522 @@
           6.64
         ]
       ],
+      "citesc-doua-1.mp3": [
+        [
+          0.6,
+          7.49
+        ]
+      ],
+      "citesc-doua-1-q.mp3": [
+        [
+          0.6,
+          3.05
+        ]
+      ],
+      "citesc-doua-2.mp3": [
+        [
+          0.6,
+          7.99
+        ]
+      ],
+      "citesc-doua-2-q.mp3": [
+        [
+          0.6,
+          3.84
+        ]
+      ],
+      "citesc-doua-3.mp3": [
+        [
+          0.6,
+          7.09
+        ]
+      ],
+      "citesc-doua-3-q.mp3": [
+        [
+          0.6,
+          3.85
+        ]
+      ],
+      "citesc-doua-4.mp3": [
+        [
+          0.6,
+          6.23
+        ]
+      ],
+      "citesc-doua-4-q.mp3": [
+        [
+          0.6,
+          3.75
+        ]
+      ],
+      "citesc-doua-5.mp3": [
+        [
+          0.6,
+          6.08
+        ]
+      ],
+      "citesc-doua-5-q.mp3": [
+        [
+          0.6,
+          3.0
+        ]
+      ],
+      "citesc-doua-6.mp3": [
+        [
+          0.6,
+          6.8
+        ]
+      ],
+      "citesc-doua-6-q.mp3": [
+        [
+          0.6,
+          4.02
+        ]
+      ],
+      "citesc-doua-p1.mp3": [
+        [
+          0.6,
+          5.69
+        ]
+      ],
+      "citesc-doua-p1-d.mp3": [
+        [
+          0.6,
+          3.18
+        ]
+      ],
+      "citesc-doua-p2.mp3": [
+        [
+          0.6,
+          5.2
+        ]
+      ],
+      "citesc-doua-p2-d.mp3": [
+        [
+          0.6,
+          4.54
+        ]
+      ],
+      "citesc-doua-p3.mp3": [
+        [
+          0.6,
+          5.98
+        ]
+      ],
+      "citesc-doua-p3-d.mp3": [
+        [
+          0.6,
+          3.26
+        ]
+      ],
+      "citesc-doua-p4.mp3": [
+        [
+          0.6,
+          6.0
+        ]
+      ],
+      "citesc-doua-p4-d.mp3": [
+        [
+          0.6,
+          4.16
+        ]
+      ],
+      "citesc-silabe-1.mp3": [
+        [
+          0.6,
+          7.08
+        ]
+      ],
+      "citesc-silabe-1-q.mp3": [
+        [
+          0.6,
+          4.11
+        ]
+      ],
+      "citesc-silabe-2.mp3": [
+        [
+          0.6,
+          8.46
+        ]
+      ],
+      "citesc-silabe-2-q.mp3": [
+        [
+          0.6,
+          4.69
+        ]
+      ],
+      "citesc-silabe-3.mp3": [
+        [
+          0.6,
+          7.61
+        ]
+      ],
+      "citesc-silabe-3-q.mp3": [
+        [
+          0.6,
+          4.37
+        ]
+      ],
+      "citesc-silabe-4.mp3": [
+        [
+          0.6,
+          7.96
+        ]
+      ],
+      "citesc-silabe-4-q.mp3": [
+        [
+          0.6,
+          2.66
+        ]
+      ],
+      "citesc-silabe-5.mp3": [
+        [
+          0.6,
+          7.15
+        ]
+      ],
+      "citesc-silabe-5-q.mp3": [
+        [
+          0.6,
+          2.36
+        ]
+      ],
+      "citesc-silabe-6.mp3": [
+        [
+          0.6,
+          5.84
+        ]
+      ],
+      "citesc-silabe-6-q.mp3": [
+        [
+          0.6,
+          5.26
+        ]
+      ],
+      "citesc-silabe-p1.mp3": [
+        [
+          0.6,
+          6.22
+        ]
+      ],
+      "citesc-silabe-p1-d.mp3": [
+        [
+          0.6,
+          3.93
+        ]
+      ],
+      "citesc-silabe-p2.mp3": [
+        [
+          0.6,
+          5.23
+        ]
+      ],
+      "citesc-silabe-p2-d.mp3": [
+        [
+          0.6,
+          3.35
+        ]
+      ],
+      "citesc-silabe-p3.mp3": [
+        [
+          0.6,
+          5.16
+        ]
+      ],
+      "citesc-silabe-p3-d.mp3": [
+        [
+          0.6,
+          3.29
+        ]
+      ],
+      "citesc-silabe-p4.mp3": [
+        [
+          0.6,
+          4.96
+        ]
+      ],
+      "citesc-silabe-p4-d.mp3": [
+        [
+          0.6,
+          3.55
+        ]
+      ],
+      "citesc-silabe-p5.mp3": [
+        [
+          0.6,
+          5.03
+        ]
+      ],
+      "citesc-silabe-p5-d.mp3": [
+        [
+          0.6,
+          7.82
+        ]
+      ],
+      "citesc-trei-1.mp3": [
+        [
+          0.6,
+          7.91
+        ]
+      ],
+      "citesc-trei-1-q.mp3": [
+        [
+          0.6,
+          1.89
+        ]
+      ],
+      "citesc-trei-2.mp3": [
+        [
+          0.6,
+          7.0
+        ]
+      ],
+      "citesc-trei-2-q.mp3": [
+        [
+          0.6,
+          1.94
+        ]
+      ],
+      "citesc-trei-3.mp3": [
+        [
+          0.6,
+          7.02
+        ]
+      ],
+      "citesc-trei-3-q.mp3": [
+        [
+          0.6,
+          1.96
+        ]
+      ],
+      "citesc-trei-4.mp3": [
+        [
+          0.6,
+          6.58
+        ]
+      ],
+      "citesc-trei-4-q.mp3": [
+        [
+          0.6,
+          1.78
+        ]
+      ],
+      "citesc-trei-5.mp3": [
+        [
+          0.6,
+          6.64
+        ]
+      ],
+      "citesc-trei-5-q.mp3": [
+        [
+          0.6,
+          2.17
+        ]
+      ],
+      "citesc-trei-6.mp3": [
+        [
+          0.6,
+          7.09
+        ]
+      ],
+      "citesc-trei-6-q.mp3": [
+        [
+          0.6,
+          1.93
+        ]
+      ],
+      "citesc-trei-p1.mp3": [
+        [
+          0.6,
+          5.75
+        ]
+      ],
+      "citesc-trei-p1-d.mp3": [
+        [
+          0.6,
+          3.81
+        ]
+      ],
+      "citesc-trei-p2.mp3": [
+        [
+          0.6,
+          4.79
+        ]
+      ],
+      "citesc-trei-p2-d.mp3": [
+        [
+          0.6,
+          3.42
+        ]
+      ],
+      "citesc-trei-p3.mp3": [
+        [
+          0.6,
+          4.03
+        ]
+      ],
+      "citesc-trei-p3-d.mp3": [
+        [
+          0.6,
+          3.05
+        ]
+      ],
+      "citesc-trei-p4.mp3": [
+        [
+          0.6,
+          4.29
+        ]
+      ],
+      "citesc-trei-p4-d.mp3": [
+        [
+          0.6,
+          3.68
+        ]
+      ],
+      "citesc-trei-p5.mp3": [
+        [
+          0.6,
+          5.27
+        ]
+      ],
+      "citesc-trei-p5-d.mp3": [
+        [
+          0.6,
+          3.29
+        ]
+      ],
+      "citesc-mama-1.mp3": [
+        [
+          0.6,
+          5.54
+        ]
+      ],
+      "citesc-mama-1-q.mp3": [
+        [
+          0.6,
+          3.09
+        ]
+      ],
+      "citesc-mama-2.mp3": [
+        [
+          0.6,
+          6.56
+        ]
+      ],
+      "citesc-mama-2-q.mp3": [
+        [
+          0.6,
+          3.29
+        ]
+      ],
+      "citesc-mama-3.mp3": [
+        [
+          0.6,
+          6.75
+        ]
+      ],
+      "citesc-mama-3-q.mp3": [
+        [
+          0.6,
+          4.03
+        ]
+      ],
+      "citesc-mama-4.mp3": [
+        [
+          0.6,
+          4.79
+        ]
+      ],
+      "citesc-mama-4-q.mp3": [
+        [
+          0.6,
+          4.0
+        ]
+      ],
+      "citesc-mama-5.mp3": [
+        [
+          0.6,
+          6.1
+        ]
+      ],
+      "citesc-mama-5-q.mp3": [
+        [
+          0.6,
+          2.66
+        ]
+      ],
+      "citesc-mama-6.mp3": [
+        [
+          0.6,
+          7.3
+        ]
+      ],
+      "citesc-mama-6-q.mp3": [
+        [
+          0.6,
+          4.81
+        ]
+      ],
+      "citesc-mama-p1.mp3": [
+        [
+          0.6,
+          5.75
+        ]
+      ],
+      "citesc-mama-p1-d.mp3": [
+        [
+          0.6,
+          3.92
+        ]
+      ],
+      "citesc-mama-p2.mp3": [
+        [
+          0.6,
+          4.57
+        ]
+      ],
+      "citesc-mama-p2-d.mp3": [
+        [
+          0.6,
+          3.29
+        ]
+      ],
+      "citesc-mama-p3.mp3": [
+        [
+          0.6,
+          5.03
+        ]
+      ],
+      "citesc-mama-p3-d.mp3": [
+        [
+          0.6,
+          4.61
+        ]
+      ],
+      "citesc-mama-p4.mp3": [
+        [
+          0.6,
+          4.7
+        ]
+      ],
+      "citesc-mama-p4-d.mp3": [
+        [
+          0.6,
+          2.81
+        ]
+      ],
+      "citesc-mama-p5.mp3": [
+        [
+          0.6,
+          4.39
+        ]
+      ],
+      "citesc-mama-p5-d.mp3": [
+        [
+          0.6,
+          3.89
+        ]
+      ],
       "unul-multe-1.mp3": [
         [
           0.6,
@@ -6562,6 +7424,144 @@
         [
           0.6,
           5.75
+        ]
+      ],
+      "b-d-cuvinte-1.mp3": [
+        [
+          0.6,
+          8.63
+        ]
+      ],
+      "b-d-cuvinte-1-q.mp3": [
+        [
+          0.6,
+          3.68
+        ]
+      ],
+      "b-d-cuvinte-2.mp3": [
+        [
+          0.6,
+          5.42
+        ]
+      ],
+      "b-d-cuvinte-2-q.mp3": [
+        [
+          0.6,
+          4.72
+        ]
+      ],
+      "b-d-cuvinte-3.mp3": [
+        [
+          0.6,
+          7.29
+        ]
+      ],
+      "b-d-cuvinte-3-q.mp3": [
+        [
+          0.6,
+          4.32
+        ]
+      ],
+      "b-d-cuvinte-4.mp3": [
+        [
+          0.6,
+          6.63
+        ]
+      ],
+      "b-d-cuvinte-4-q.mp3": [
+        [
+          0.6,
+          3.72
+        ]
+      ],
+      "b-d-cuvinte-5.mp3": [
+        [
+          0.6,
+          9.01
+        ]
+      ],
+      "b-d-cuvinte-5-q.mp3": [
+        [
+          0.6,
+          3.32
+        ]
+      ],
+      "b-d-cuvinte-6.mp3": [
+        [
+          0.6,
+          8.53
+        ]
+      ],
+      "b-d-cuvinte-6-q.mp3": [
+        [
+          0.6,
+          2.72
+        ]
+      ],
+      "b-d-cuvinte-p1.mp3": [
+        [
+          0.6,
+          4.72
+        ]
+      ],
+      "b-d-cuvinte-p1-d.mp3": [
+        [
+          0.6,
+          4.69
+        ]
+      ],
+      "b-d-cuvinte-p2.mp3": [
+        [
+          0.6,
+          5.65
+        ]
+      ],
+      "b-d-cuvinte-p2-d.mp3": [
+        [
+          0.6,
+          3.74
+        ]
+      ],
+      "b-d-cuvinte-p3.mp3": [
+        [
+          0.6,
+          4.96
+        ]
+      ],
+      "b-d-cuvinte-p3-d.mp3": [
+        [
+          0.6,
+          3.55
+        ]
+      ],
+      "b-d-cuvinte-p4.mp3": [
+        [
+          0.6,
+          4.47
+        ]
+      ],
+      "b-d-cuvinte-p4-d.mp3": [
+        [
+          0.6,
+          3.93
+        ]
+      ],
+      "b-d-cuvinte-p5.mp3": [
+        [
+          0.6,
+          7.25
+        ]
+      ],
+      "b-d-cuvinte-p5-d.mp3": [
+        [
+          0.6,
+          3.3
+        ]
+      ],
+      "b-d-cuvinte-final.mp3": [
+        [
+          0.6,
+          5.67
         ]
       ],
       "alfabet-1.mp3": [
@@ -13904,6 +14904,102 @@
           4.59
         ]
       ],
+      "cum-monday.mp3": [
+        [
+          0.6,
+          3.04
+        ]
+      ],
+      "cum-tuesday.mp3": [
+        [
+          0.6,
+          3.1
+        ]
+      ],
+      "cum-wednesday.mp3": [
+        [
+          0.6,
+          2.92
+        ]
+      ],
+      "cum-thursday.mp3": [
+        [
+          0.6,
+          2.86
+        ]
+      ],
+      "cum-friday.mp3": [
+        [
+          0.6,
+          3.11
+        ]
+      ],
+      "cum-saturday-and-sunday.mp3": [
+        [
+          0.6,
+          3.93
+        ]
+      ],
+      "en-zile-p1.mp3": [
+        [
+          0.6,
+          3.74
+        ]
+      ],
+      "en-zile-p2.mp3": [
+        [
+          0.6,
+          5.59
+        ]
+      ],
+      "en-zile-final.mp3": [
+        [
+          0.6,
+          5.84
+        ]
+      ],
+      "cum-january-and-february.mp3": [
+        [
+          0.6,
+          3.93
+        ]
+      ],
+      "cum-march-and-april.mp3": [
+        [
+          0.6,
+          3.9
+        ]
+      ],
+      "cum-may-and-june.mp3": [
+        [
+          0.6,
+          3.08
+        ]
+      ],
+      "cum-july-and-august.mp3": [
+        [
+          0.6,
+          3.79
+        ]
+      ],
+      "cum-september-and-october.mp3": [
+        [
+          0.6,
+          4.4
+        ]
+      ],
+      "cum-november-and-december.mp3": [
+        [
+          0.6,
+          3.59
+        ]
+      ],
+      "en-luni-final.mp3": [
+        [
+          0.6,
+          4.16
+        ]
+      ],
       "cum-one-oclock.mp3": [
         [
           0.6,
@@ -14292,6 +15388,48 @@
         [
           0.6,
           5.61
+        ]
+      ],
+      "cum-chips.mp3": [
+        [
+          0.6,
+          3.67
+        ]
+      ],
+      "cum-tooth.mp3": [
+        [
+          0.6,
+          2.86
+        ]
+      ],
+      "en-sunete-p1.mp3": [
+        [
+          0.6,
+          3.73
+        ]
+      ],
+      "en-sunete-p2.mp3": [
+        [
+          0.6,
+          5.21
+        ]
+      ],
+      "en-sunete-p3.mp3": [
+        [
+          0.6,
+          5.26
+        ]
+      ],
+      "en-sunete-p4.mp3": [
+        [
+          0.6,
+          4.47
+        ]
+      ],
+      "en-sunete-final.mp3": [
+        [
+          0.6,
+          4.01
         ]
       ],
       "cum-key.mp3": [
@@ -23358,6 +24496,12 @@
           2.8
         ]
       ],
+      "acum-alege.mp3": [
+        [
+          0.6,
+          2.69
+        ]
+      ],
       "materie-romana.mp3": [
         [
           0.6,
@@ -23462,6 +24606,12 @@
           2.87
         ]
       ],
+      "nume-sunete-casa.mp3": [
+        [
+          0.6,
+          1.43
+        ]
+      ],
       "nume-tare-incet.mp3": [
         [
           0.6,
@@ -23496,6 +24646,12 @@
         [
           0.6,
           1.8
+        ]
+      ],
+      "nume-raspund-propozitie.mp3": [
+        [
+          0.6,
+          1.68
         ]
       ],
       "nume-silabe.mp3": [
@@ -23582,6 +24738,30 @@
           4.34
         ]
       ],
+      "nume-citesc-doua.mp3": [
+        [
+          0.6,
+          2.7
+        ]
+      ],
+      "nume-citesc-silabe.mp3": [
+        [
+          0.6,
+          1.76
+        ]
+      ],
+      "nume-citesc-trei.mp3": [
+        [
+          0.6,
+          4.4
+        ]
+      ],
+      "nume-citesc-mama.mp3": [
+        [
+          0.6,
+          2.14
+        ]
+      ],
       "nume-unul-multe.mp3": [
         [
           0.6,
@@ -23662,6 +24842,12 @@
         [
           0.6,
           2.8
+        ]
+      ],
+      "nume-b-d-cuvinte.mp3": [
+        [
+          0.6,
+          2.25
         ]
       ],
       "nume-alfabet.mp3": [
@@ -24354,6 +25540,18 @@
           2.87
         ]
       ],
+      "nume-en-zile.mp3": [
+        [
+          0.6,
+          3.04
+        ]
+      ],
+      "nume-en-luni.mp3": [
+        [
+          0.6,
+          2.77
+        ]
+      ],
       "nume-en-ora.mp3": [
         [
           0.6,
@@ -24406,6 +25604,12 @@
         [
           0.6,
           2.74
+        ]
+      ],
+      "nume-en-sunete.mp3": [
+        [
+          0.6,
+          3.96
         ]
       ],
       "nume-en-altfel.mp3": [
@@ -37338,6 +38542,19 @@
       "unde-e-p3.mp3": "chirp",
       "unde-e-p4.mp3": "chirp",
       "unde-e-p5.mp3": "chirp",
+      "sunete-casa-1.mp3": "chirp",
+      "sunete-casa-1-q.mp3": "chirp",
+      "sunete-casa-2.mp3": "chirp",
+      "sunete-casa-2-q.mp3": "chirp",
+      "sunete-casa-3.mp3": "chirp",
+      "sunete-casa-3-q.mp3": "chirp",
+      "sunete-casa-4.mp3": "chirp",
+      "sunete-casa-4-q.mp3": "chirp",
+      "sunete-casa-p1.mp3": "chirp",
+      "sunete-casa-p2.mp3": "chirp",
+      "sunete-casa-p3.mp3": "chirp",
+      "sunete-casa-p4.mp3": "chirp",
+      "sunete-casa-p5.mp3": "chirp",
       "tare-incet-1.mp3": "chirp",
       "tare-incet-1-q.mp3": "chirp",
       "tare-incet-2.mp3": "chirp",
@@ -37395,6 +38612,22 @@
       "poveste-ordine-4.mp3": "chirp",
       "poveste-ordine-4-q.mp3": "chirp",
       "poveste-ordine-final.mp3": "chirp",
+      "raspund-propozitie-1.mp3": "chirp",
+      "raspund-propozitie-1-q.mp3": "chirp",
+      "raspund-propozitie-2.mp3": "chirp",
+      "raspund-propozitie-2-q.mp3": "chirp",
+      "raspund-propozitie-3.mp3": "chirp",
+      "raspund-propozitie-3-q.mp3": "chirp",
+      "raspund-propozitie-4.mp3": "chirp",
+      "raspund-propozitie-4-q.mp3": "chirp",
+      "raspund-propozitie-p1.mp3": "chirp",
+      "raspund-propozitie-p1-d.mp3": "chirp",
+      "raspund-propozitie-p2.mp3": "chirp",
+      "raspund-propozitie-p2-d.mp3": "chirp",
+      "raspund-propozitie-p3.mp3": "chirp",
+      "raspund-propozitie-p3-d.mp3": "chirp",
+      "raspund-propozitie-p4.mp3": "chirp",
+      "raspund-propozitie-p4-d.mp3": "chirp",
       "sunet-primul-1.mp3": "chirp",
       "sunet-primul-1-q.mp3": "chirp",
       "sunet-primul-2.mp3": "chirp",
@@ -37541,6 +38774,92 @@
       "litere-5-p2.mp3": "chirp",
       "litere-5-p3.mp3": "chirp",
       "litere-5-p4.mp3": "chirp",
+      "citesc-doua-1.mp3": "chirp",
+      "citesc-doua-1-q.mp3": "chirp",
+      "citesc-doua-2.mp3": "chirp",
+      "citesc-doua-2-q.mp3": "chirp",
+      "citesc-doua-3.mp3": "chirp",
+      "citesc-doua-3-q.mp3": "chirp",
+      "citesc-doua-4.mp3": "chirp",
+      "citesc-doua-4-q.mp3": "chirp",
+      "citesc-doua-5.mp3": "chirp",
+      "citesc-doua-5-q.mp3": "chirp",
+      "citesc-doua-6.mp3": "chirp",
+      "citesc-doua-6-q.mp3": "chirp",
+      "citesc-doua-p1.mp3": "chirp",
+      "citesc-doua-p1-d.mp3": "chirp",
+      "citesc-doua-p2.mp3": "chirp",
+      "citesc-doua-p2-d.mp3": "chirp",
+      "citesc-doua-p3.mp3": "chirp",
+      "citesc-doua-p3-d.mp3": "chirp",
+      "citesc-doua-p4.mp3": "chirp",
+      "citesc-doua-p4-d.mp3": "chirp",
+      "citesc-silabe-1.mp3": "chirp",
+      "citesc-silabe-1-q.mp3": "chirp",
+      "citesc-silabe-2.mp3": "chirp",
+      "citesc-silabe-2-q.mp3": "chirp",
+      "citesc-silabe-3.mp3": "chirp",
+      "citesc-silabe-3-q.mp3": "chirp",
+      "citesc-silabe-4.mp3": "chirp",
+      "citesc-silabe-4-q.mp3": "chirp",
+      "citesc-silabe-5.mp3": "chirp",
+      "citesc-silabe-5-q.mp3": "chirp",
+      "citesc-silabe-6.mp3": "chirp",
+      "citesc-silabe-6-q.mp3": "chirp",
+      "citesc-silabe-p1.mp3": "chirp",
+      "citesc-silabe-p1-d.mp3": "chirp",
+      "citesc-silabe-p2.mp3": "chirp",
+      "citesc-silabe-p2-d.mp3": "chirp",
+      "citesc-silabe-p3.mp3": "chirp",
+      "citesc-silabe-p3-d.mp3": "chirp",
+      "citesc-silabe-p4.mp3": "chirp",
+      "citesc-silabe-p4-d.mp3": "chirp",
+      "citesc-silabe-p5.mp3": "chirp",
+      "citesc-silabe-p5-d.mp3": "chirp",
+      "citesc-trei-1.mp3": "chirp",
+      "citesc-trei-1-q.mp3": "chirp",
+      "citesc-trei-2.mp3": "chirp",
+      "citesc-trei-2-q.mp3": "chirp",
+      "citesc-trei-3.mp3": "chirp",
+      "citesc-trei-3-q.mp3": "chirp",
+      "citesc-trei-4.mp3": "chirp",
+      "citesc-trei-4-q.mp3": "chirp",
+      "citesc-trei-5.mp3": "chirp",
+      "citesc-trei-5-q.mp3": "chirp",
+      "citesc-trei-6.mp3": "chirp",
+      "citesc-trei-6-q.mp3": "chirp",
+      "citesc-trei-p1.mp3": "chirp",
+      "citesc-trei-p1-d.mp3": "chirp",
+      "citesc-trei-p2.mp3": "chirp",
+      "citesc-trei-p2-d.mp3": "chirp",
+      "citesc-trei-p3.mp3": "chirp",
+      "citesc-trei-p3-d.mp3": "chirp",
+      "citesc-trei-p4.mp3": "chirp",
+      "citesc-trei-p4-d.mp3": "chirp",
+      "citesc-trei-p5.mp3": "chirp",
+      "citesc-trei-p5-d.mp3": "chirp",
+      "citesc-mama-1.mp3": "chirp",
+      "citesc-mama-1-q.mp3": "chirp",
+      "citesc-mama-2.mp3": "chirp",
+      "citesc-mama-2-q.mp3": "chirp",
+      "citesc-mama-3.mp3": "chirp",
+      "citesc-mama-3-q.mp3": "chirp",
+      "citesc-mama-4.mp3": "chirp",
+      "citesc-mama-4-q.mp3": "chirp",
+      "citesc-mama-5.mp3": "chirp",
+      "citesc-mama-5-q.mp3": "chirp",
+      "citesc-mama-6.mp3": "chirp",
+      "citesc-mama-6-q.mp3": "chirp",
+      "citesc-mama-p1.mp3": "chirp",
+      "citesc-mama-p1-d.mp3": "chirp",
+      "citesc-mama-p2.mp3": "chirp",
+      "citesc-mama-p2-d.mp3": "chirp",
+      "citesc-mama-p3.mp3": "chirp",
+      "citesc-mama-p3-d.mp3": "chirp",
+      "citesc-mama-p4.mp3": "chirp",
+      "citesc-mama-p4-d.mp3": "chirp",
+      "citesc-mama-p5.mp3": "chirp",
+      "citesc-mama-p5-d.mp3": "chirp",
       "unul-multe-1.mp3": "chirp",
       "unul-multe-1-q.mp3": "chirp",
       "unul-multe-2.mp3": "chirp",
@@ -37608,6 +38927,29 @@
       "b-d-p1.mp3": "chirp",
       "b-d-p2.mp3": "chirp",
       "b-d-final.mp3": "chirp",
+      "b-d-cuvinte-1.mp3": "chirp",
+      "b-d-cuvinte-1-q.mp3": "chirp",
+      "b-d-cuvinte-2.mp3": "chirp",
+      "b-d-cuvinte-2-q.mp3": "chirp",
+      "b-d-cuvinte-3.mp3": "chirp",
+      "b-d-cuvinte-3-q.mp3": "chirp",
+      "b-d-cuvinte-4.mp3": "chirp",
+      "b-d-cuvinte-4-q.mp3": "chirp",
+      "b-d-cuvinte-5.mp3": "chirp",
+      "b-d-cuvinte-5-q.mp3": "chirp",
+      "b-d-cuvinte-6.mp3": "chirp",
+      "b-d-cuvinte-6-q.mp3": "chirp",
+      "b-d-cuvinte-p1.mp3": "chirp",
+      "b-d-cuvinte-p1-d.mp3": "chirp",
+      "b-d-cuvinte-p2.mp3": "chirp",
+      "b-d-cuvinte-p2-d.mp3": "chirp",
+      "b-d-cuvinte-p3.mp3": "chirp",
+      "b-d-cuvinte-p3-d.mp3": "chirp",
+      "b-d-cuvinte-p4.mp3": "chirp",
+      "b-d-cuvinte-p4-d.mp3": "chirp",
+      "b-d-cuvinte-p5.mp3": "chirp",
+      "b-d-cuvinte-p5-d.mp3": "chirp",
+      "b-d-cuvinte-final.mp3": "chirp",
       "alfabet-1.mp3": "chirp",
       "alfabet-1-q.mp3": "chirp",
       "alfabet-2.mp3": "chirp",
@@ -38820,6 +40162,22 @@
       "cum-draw-a-star.mp3": "chirp",
       "cum-hands-up.mp3": "chirp",
       "en-clasa-final.mp3": "chirp",
+      "cum-monday.mp3": "chirp",
+      "cum-tuesday.mp3": "chirp",
+      "cum-wednesday.mp3": "chirp",
+      "cum-thursday.mp3": "chirp",
+      "cum-friday.mp3": "chirp",
+      "cum-saturday-and-sunday.mp3": "chirp",
+      "en-zile-p1.mp3": "chirp",
+      "en-zile-p2.mp3": "chirp",
+      "en-zile-final.mp3": "chirp",
+      "cum-january-and-february.mp3": "chirp",
+      "cum-march-and-april.mp3": "chirp",
+      "cum-may-and-june.mp3": "chirp",
+      "cum-july-and-august.mp3": "chirp",
+      "cum-september-and-october.mp3": "chirp",
+      "cum-november-and-december.mp3": "chirp",
+      "en-luni-final.mp3": "chirp",
       "cum-one-oclock.mp3": "chirp",
       "cum-three-oclock.mp3": "chirp",
       "cum-five-oclock.mp3": "chirp",
@@ -38885,6 +40243,13 @@
       "cum-bed.mp3": "chirp",
       "cum-box.mp3": "chirp",
       "en-citesc-final.mp3": "chirp",
+      "cum-chips.mp3": "chirp",
+      "cum-tooth.mp3": "chirp",
+      "en-sunete-p1.mp3": "chirp",
+      "en-sunete-p2.mp3": "chirp",
+      "en-sunete-p3.mp3": "chirp",
+      "en-sunete-p4.mp3": "chirp",
+      "en-sunete-final.mp3": "chirp",
       "cum-key.mp3": "chirp",
       "cum-night.mp3": "chirp",
       "cum-light.mp3": "chirp",
@@ -40281,6 +41646,7 @@
       "prieten-nou-final.mp3": "chirp",
       "meniu-invata.mp3": "chirp",
       "en-asculta.mp3": "chirp",
+      "acum-alege.mp3": "chirp",
       "materie-romana.mp3": "chirp",
       "materie-matematica.mp3": "chirp",
       "materie-engleza.mp3": "chirp",
@@ -40295,12 +41661,14 @@
       "nume-obiecte.mp3": "chirp",
       "nume-actiuni.mp3": "chirp",
       "nume-unde-e.mp3": "chirp",
+      "nume-sunete-casa.mp3": "chirp",
       "nume-tare-incet.mp3": "chirp",
       "nume-rime-1.mp3": "chirp",
       "nume-incep-la-fel.mp3": "chirp",
       "nume-ce-se-potriveste.mp3": "chirp",
       "nume-ghicitori.mp3": "chirp",
       "nume-poveste-ordine.mp3": "chirp",
+      "nume-raspund-propozitie.mp3": "chirp",
       "nume-silabe.mp3": "chirp",
       "nume-silabe-lipesc.mp3": "chirp",
       "nume-silabe-prima.mp3": "chirp",
@@ -40315,6 +41683,10 @@
       "nume-litere-3.mp3": "chirp",
       "nume-litere-4.mp3": "chirp",
       "nume-litere-5.mp3": "chirp",
+      "nume-citesc-doua.mp3": "chirp",
+      "nume-citesc-silabe.mp3": "chirp",
+      "nume-citesc-trei.mp3": "chirp",
+      "nume-citesc-mama.mp3": "chirp",
       "nume-unul-multe.mp3": "chirp",
       "nume-poveste-patru.mp3": "chirp",
       "nume-cum-continua.mp3": "chirp",
@@ -40324,6 +41696,7 @@
       "nume-silabe-capcane.mp3": "chirp",
       "nume-silabe-rand.mp3": "chirp",
       "nume-b-d.mp3": "chirp",
+      "nume-b-d-cuvinte.mp3": "chirp",
       "nume-alfabet.mp3": "chirp",
       "nume-ce-ci.mp3": "chirp",
       "nume-che-ghi.mp3": "chirp",
@@ -40439,6 +41812,8 @@
       "nume-en-prezint.mp3": "chirp",
       "nume-en-intrebari.mp3": "chirp",
       "nume-en-clasa.mp3": "chirp",
+      "nume-en-zile.mp3": "chirp",
+      "nume-en-luni.mp3": "chirp",
       "nume-en-ora.mp3": "chirp",
       "nume-en-program.mp3": "chirp",
       "nume-en-numere-20.mp3": "chirp",
@@ -40448,6 +41823,7 @@
       "nume-en-locuri.mp3": "chirp",
       "nume-en-directii.mp3": "chirp",
       "nume-en-citesc.mp3": "chirp",
+      "nume-en-sunete.mp3": "chirp",
       "nume-en-altfel.mp3": "chirp",
       "nume-en-cumparaturi.mp3": "chirp",
       "nume-en-poveste.mp3": "chirp",
