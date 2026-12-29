@@ -408,3 +408,41 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
 @media (prefers-reduced-motion: reduce) {
   .piata-raft.is-wrong, .degete-maini.is-wrong { border-radius: 24px; }
 }
+
+/* ---------- DIFERENȚE ---------- */
+.dif-joc { position: relative; flex: 1; align-self: stretch; min-height: 0; display: grid; justify-content: center; align-content: center; justify-items: center; gap: 7px 12px; margin-top: 12px; }
+.dif-poza { position: relative; display: block; width: var(--lat); aspect-ratio: 3 / 2; padding: 0; border: 0; border-radius: 18px; background: #DDEBD8; cursor: pointer; touch-action: manipulation; box-shadow: 0 0 0 3px #fff, 0 8px 18px rgba(60, 40, 0, .2); -webkit-tap-highlight-color: transparent; }
+.dif-tablou, .dif-semne { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.dif-fundal { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dif-lucru, .dif-umbra, .dif-semne span, .dif-lupa { position: absolute; }
+.dif-umbra { border-radius: 50%; background: radial-gradient(closest-side, rgba(30, 22, 10, .5), rgba(30, 22, 10, .28) 55%, transparent); }
+.dif-gasit { border: 4px solid #1B7F3B; border-radius: 50%; box-shadow: 0 0 0 3px #fff, inset 0 0 0 2px #fff; animation: scena-apare .35s cubic-bezier(.3, 1.6, .6, 1); }
+.dif-nimic { border: 3px solid #fff; border-radius: 50%; background: rgba(43, 45, 66, .35); animation: dif-trece .9s ease forwards; }
+@keyframes dif-trece { 60% { opacity: 1; } to { opacity: 0; } }
+.dif-indiciu { border-radius: 50%; box-shadow: 0 0 0 4px #FFC93C, 0 0 16px 8px rgba(255, 214, 80, .9), inset 0 0 18px 6px rgba(255, 226, 120, .85); animation: dif-cheama 1.3s ease-in-out infinite; }
+@keyframes dif-cheama { 50% { opacity: .45; } }
+.dif-lupa { display: none; border: 4px solid var(--night); border-radius: 50%; box-shadow: 0 0 0 3px #fff, inset 0 0 0 2px #fff; pointer-events: none; }
+.dif-poza:focus-visible .dif-lupa { display: block; }
+.dif-cate { display: flex; gap: 8px; }
+.dif-cate span { width: 22px; height: 22px; border: 3px solid #6B6390; border-radius: 50%; background: #fff; }
+.dif-cate .is-on { border-color: #0B5B54; background: #148075; }
+.dif-joc.e-alaturi { grid-template-columns: auto auto; }
+.e-alaturi .dif-cate { grid-area: 2 / 1 / 3 / 3; }
+@media (orientation: portrait) and (max-height: 700px) { /* pozele au nevoie de loc: Lio și balonul se strâng */
+  .game:has(.dif-joc) .game-lio { width: 62px; }
+  .game:has(.dif-joc) .ask { padding: 8px 16px; font-size: 1.06rem; }
+  .game:has(.dif-joc) .ask::after { bottom: -13px; }
+  .dif-joc { margin-top: 4px; gap: 5px; }
+  .dif-cate span { width: 18px; height: 18px; }
+}
+@media (orientation: landscape) and (max-height: 520px) { /* telefon culcat: Lio, cerința și bulinele pe un rând, pozele pe toată lățimea */
+  .game:has(.dif-joc) { grid-template: auto auto 1fr / 1fr; }
+  .game:has(.dif-joc) .game-ask { flex-direction: row; justify-content: flex-start; max-width: none; min-height: 54px; padding: 2px 214px 2px 0; }
+  .game:has(.dif-joc) .game-lio { width: 46px; }
+  .game:has(.dif-joc) .game-ask .ask { flex: 0 1 auto; padding: 5px 16px; line-height: 1.15; }
+  .game:has(.dif-joc) .ask::before { left: -11px; top: 50%; margin: -10px 0 0; border: 10px solid transparent; border-right: 12px solid #fff; border-left: 0; }
+  .game:has(.dif-joc) .ask::after { bottom: calc(50% - 19px); right: -44px; }
+  .dif-joc { margin-top: 0; }
+  .dif-joc .dif-cate { grid-area: auto; position: absolute; right: 4px; bottom: calc(100% + 18px); gap: 6px; }
+  .dif-cate span { width: 18px; height: 18px; }
+}

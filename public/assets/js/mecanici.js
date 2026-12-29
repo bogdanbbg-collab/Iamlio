@@ -25,10 +25,10 @@ window.Mecanici = (function () {
   function play(screen, tools, done) { known[screen.mec](screen, tools, done); }
 
   // Lio spune replica, iar mecanica își desenează ecranul. o: { id: replica (și ce repetă Lio), say: tot ce se aude (altfel, id),
-  // text: ce scrie în balon (altfel, textul replicii), quiet: replica doar se arată, praise(): lauda, words, alike: vezi runde.js }
+  // text: ce scrie în balon (altfel, textul replicii), quiet: replica doar se arată, praise(): lauda, words, alike, scenes: vezi runde.js }
   // done(animate, line): vezi Joaca.won; fără line, lauda.
   function run(screen, o) {
-    var tools = { id: o.id, options: Imagini.options, picture: Imagini.picture, praise: o.praise || J.praise, words: o.words || {}, alike: o.alike || [] };
+    var tools = { id: o.id, options: Imagini.options, picture: Imagini.picture, praise: o.praise || J.praise, words: o.words || {}, alike: o.alike || [], scenes: o.scenes || {} };
     function heard() {
       if (tools.heard) tools.heard();
       J.rest();

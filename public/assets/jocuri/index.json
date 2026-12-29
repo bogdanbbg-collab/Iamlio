@@ -291,6 +291,16 @@
    "niveluri": 3,
    "fisier": "ureche",
    "color": "#CFE6FA"
+  },
+  {
+   "id": "diferente",
+   "age": "5-6",
+   "title": "Găsește diferențele",
+   "icon": "🔍",
+   "scene": "toamna",
+   "niveluri": 3,
+   "fisier": "diferente",
+   "color": "#FFDDB0"
   }
  ]
 }

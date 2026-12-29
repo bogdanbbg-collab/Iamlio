@@ -116,6 +116,16 @@ const only = (name) => map(Object.keys(COUNTRIES).map((n) => n === name ? "" : c
 
 // ---------- ce se desenează: nume → [lățime, înălțime, viewBox, conținut] ----------
 
+// Camera de joacă din „Găsește diferențele”, goală (600 x 400): raftul are scândura la y = 150, comoda la y = 252, podeaua de la y = 270.
+const playroom = `<rect width="600" height="400" ${f("wall")}/><g fill="#F6CF8E" opacity=".35">${[45, 135, 225, 315, 405, 495, 585].map((x) => `<rect x="${x - 14}" width="28" height="262"/>`).join("")}</g>
+  <path d="M0 268h600v132H0Z" ${f("floor")}/><rect y="256" width="600" height="14" fill="#fff" opacity=".9"/><g stroke="#C48D55" stroke-width="2.500" opacity=".45"><path d="M0 302h600M0 344h600M110 270v32M390 270v32M240 302v42M520 302v42M70 344v56M350 344v56"/></g>
+  <rect x="232" y="26" width="136" height="136" rx="14" fill="#fff"/><rect x="243" y="37" width="114" height="114" rx="7" ${f("sea")}/><path d="M243 122q30-22 58-6t56-8v36q0 7-7 7H250q-7 0-7-7Z" ${f("leaf")}/><path d="M300 37v114M243 90h114" stroke="#fff" stroke-width="7"/>
+  <path d="M214 20h172" ${s("dark", 7)}/><path d="M218 22h34q2 92-26 142-8 4-14 0 10-70 6-142ZM382 22h-34q-2 92 26 142 8 4 14 0-10-70-6-142Z" ${f("teal")}/>
+  <path d="M430 158v22h12zM566 158v22h-12z" ${f("dark")}/><rect x="408" y="150" width="180" height="11" rx="5" ${f("wood")}/><rect x="412" y="151" width="172" height="3" rx="1.500" fill="#fff" opacity=".4"/>
+  <ellipse cx="104" cy="332" rx="102" ry="9" fill="#5A3410" opacity=".22"/><rect x="16" y="316" width="16" height="16" ${f("dark")}/><rect x="172" y="316" width="16" height="16" ${f("dark")}/><rect x="10" y="258" width="184" height="62" rx="8" ${f("wood")}/><rect x="2" y="250" width="200" height="13" rx="6" ${f("wood")}/><rect x="7" y="252" width="190" height="3" rx="1.500" fill="#fff" opacity=".4"/>
+  <rect x="22" y="270" width="74" height="40" rx="6" fill="#fff" opacity=".28"/><rect x="108" y="270" width="74" height="40" rx="6" fill="#fff" opacity=".28"/><circle cx="59" cy="290" r="5" ${f("dark")}/><circle cx="145" cy="290" r="5" ${f("dark")}/>
+  <ellipse cx="372" cy="352" rx="196" ry="40" ${f("purple")}/><ellipse cx="372" cy="350" rx="176" ry="33" fill="#fff" opacity=".35"/><ellipse cx="372" cy="350" rx="140" ry="25" ${f("purple")} opacity=".75"/>`;
+
 const SCENES = {
   "scena-camera": room(window_ + all("back", bed, BOX1, chair)), "scena-camera-fata": all("front", chair, bed, BOX1),
   "scena-odaie": room(window_ + frame_ + all("back", bed, table, BOX2, BAG)), "scena-odaie-fata": all("front", bed, table, BOX2, BAG),
@@ -178,6 +188,9 @@ small("gradinita", "0 0 256 256", kindergarten);
 small("drumharta", "0 0 256 256", `<rect x="4" y="4" width="248" height="248" rx="34" ${f("leaf")}/><path d="M52 214v-72h84V62h70" fill="none" stroke="#FBE9C6" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/><path d="M52 206v-64h84V62h62" fill="none" stroke="#D2560F" stroke-width="7" stroke-dasharray="2 15" stroke-linecap="round"/>${image("iconite/1f333", 206, 86, 78)}${image("iconite/1f333", 200, 220, 64)}<g transform="translate(8 158) scale(.36)">${kindergarten}</g>${image("iconite/1f333", 58, 104, 60)}`);
 for (const name of Object.keys(COUNTRIES)) small(`harta${name}`, "0 -40 600 600", only(name));
 
+small("barcuta", "0 0 256 256", `<ellipse cx="128" cy="232" rx="112" ry="11" fill="#1D5C7A" opacity=".3"/><path d="M122 18h9v160h-9Z" ${f("dark")}/><path d="M138 26q74 70 78 138h-78Z" ${f("snow")}/><path d="M138 104h60q14 30 18 60h-78Z" ${f("red")}/><path d="M114 52q-52 56-66 112h66Z" ${f("cream")}/>
+  <path d="M18 176h220q-10 56-58 56H76q-48 0-58-56Z" ${f("wood")}/><path d="M18 176h220l-5 17H23Z" fill="#fff" opacity=".35"/><path d="M131 18l38 12-38 12Z" ${f("yellow")}/><path d="M22 234q14-8 28 0t28 0 28 0 28 0 28 0 28 0 28 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/>`);
+
 const chosen = process.argv.slice(3); // după folder, câteva nume: doar acele desene
 const browser = await chromium.launch();
 const page = await browser.newPage();
@@ -201,6 +214,7 @@ for (const [name, light, base, dark] of [["rosu", "#FF9A94", "#E5383B", "#A81E2C
     <path d="M52 112 102 138V198L52 172Z" fill="#fff" opacity=".28"/><path d="M204 112 154 138V198L204 172Z" fill="#fff" opacity=".18"/>`);
 }
 for (const [name, body] of Object.entries(SCENES)) await draw(name, 1200, 1040, "0 0 600 520", body);
+await draw("scena-joaca", 1200, 800, "0 0 600 400", playroom);
 for (const [name, body] of Object.entries(FIGURES)) await draw(name, 1000, 1000, "0 0 560 560", body);
 for (const [name, [view, body]] of Object.entries(DRAWINGS)) await draw(name, 256, 256, view, body);
 await browser.close();

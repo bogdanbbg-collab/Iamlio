@@ -84,7 +84,7 @@ async function openFresh(p, game) {
 const layoutProblems = (p) => p.evaluate(() => {
   const found = [];
   const boxes = [];
-  for (const e of document.querySelectorAll("#game button, #area .sum, #area .sum-ajutor:not(:empty), #area .sequence, #area .slots, #area .lesson-picture, #area .order-done, #area .mec-urma, #area .ceas-cadran, #area .scena-tabla, #area .lab-tabla, #area .lab-sir, #area .lab-cuvant, #area .piata-pusculita, #area .ritm-semne, #area .ritm-prieten, #area .sufla-text, #area .sufla-desen, #area .degete-mana, #area .piata-marfa, #area .piata-tejghea, #area .taie-masa, #area .mec-jos p:not(:empty), #area .opt, #area .puzzle-tabla, #area .salt-sir, #area .tren-sir, #ask, #game-title")) {
+  for (const e of document.querySelectorAll("#game button, #area .sum, #area .sum-ajutor:not(:empty), #area .sequence, #area .slots, #area .lesson-picture, #area .order-done, #area .mec-urma, #area .ceas-cadran, #area .scena-tabla, #area .lab-tabla, #area .lab-sir, #area .lab-cuvant, #area .piata-pusculita, #area .ritm-semne, #area .ritm-prieten, #area .sufla-text, #area .sufla-desen, #area .degete-mana, #area .piata-marfa, #area .piata-tejghea, #area .taie-masa, #area .mec-jos p:not(:empty), #area .opt, #area .puzzle-tabla, #area .dif-cate, #area .salt-sir, #area .tren-sir, #ask, #game-title")) {
     const r = e.getBoundingClientRect();
     if (!r.width || getComputedStyle(e).visibility === "hidden") continue;
     const name = `${e.className || e.id} ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}`;
@@ -117,7 +117,8 @@ const roundNow = (p, id) => p.evaluate(() => JSON.parse(sessionStorage.getItem("
 
 // Un „copil” care încearcă pe rând tot ce se poate atinge, până câștigă runda.
 async function playRound(p, id) {
-  await p.evaluate(async ({ r, solver, words }) => {
+  await p.evaluate(async ({ r, solver, words, scenes, spotter }) => {
+    const differenceSpots = new Function(`return ${spotter}`)();
     const all = (s) => [...document.querySelectorAll(`#area ${s}`)];
     const steps = () => document.querySelectorAll("#progress .is-on").length;
     const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -206,6 +207,12 @@ async function playRound(p, id) {
     } else if (r.mec === "taie") {
       while (all(".taie-turta").length) all(".taie-turta")[0].click();
       for (let i = 0; i < r.parti; i++) all(".taie-prieten")[i % r.prieteni.length].click();
+    } else if (r.mec === "diferente") {
+      const spots = differenceSpots(r, scenes[r.tablou]);
+      const board = all(".dif-poza")[1].getBoundingClientRect();
+      for (const [x, y] of Object.values(spots)) if (!done()) {
+        all(".dif-poza")[1].dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 1, clientX: board.left + x * board.width / 600, clientY: board.top + y * board.height / 400 }));
+      }
     } else if (r.mec === "cos") { // cât zboară un lucru spre coș, nu e nimic de luat
       const seen = () => document.querySelector(".piece-big:not(.is-gone)")?.textContent.replace(/\s/g, "");
       for (let left = r.groups.flatMap((g) => g.items).length; left; left--) {
@@ -218,7 +225,20 @@ async function playRound(p, id) {
       for (const choice of all(".choice")) if (!done()) choice.click();
     }
     all("button").forEach((b) => b.classList.add("is-old")); // și bancnotele de pe tejghea sunt ale acestei runde
-  }, { r: await roundNow(p, id), solver: mazeWay.toString(), words: FILES[id.replace(/-\d$/, "")].lucruri || {} });
+  }, { r: await roundNow(p, id), solver: mazeWay.toString(), words: FILES[id.replace(/-\d$/, "")].lucruri || {}, scenes: FILES[id.replace(/-\d$/, "")].tablouri || {}, spotter: differenceSpots.toString() });
+}
+
+// Locurile diferențelor: { lucru: [mijlocul x, y, lățimea, înălțimea] }, în unitățile tabloului (600 x 400).
+function differenceSpots(r, scene) {
+  return Object.fromEntries(Object.entries(r.altfel).map(([id, change]) => {
+    const boxes = [scene.lucruri[id], ...(change ? [{ ...scene.lucruri[id], ...change }] : [])].map((x) => {
+      const half = x.h * (x.lat || 1) / 2;
+      return [x.x - half, x.y - x.h, x.x + half, x.y];
+    });
+    const left = Math.max(0, Math.min(...boxes.map((b) => b[0]))), top = Math.max(0, Math.min(...boxes.map((b) => b[1])));
+    const right = Math.min(600, Math.max(...boxes.map((b) => b[2]))), bottom = Math.min(400, Math.max(...boxes.map((b) => b[3])));
+    return [id, [(left + right) / 2, (top + bottom) / 2, right - left, bottom - top]];
+  }));
 }
 
 // Un nivel întreg, de la prima rundă la stele.
@@ -240,7 +260,8 @@ async function playLevel(p, id, { sound = true } = {}) {
 
 for (const [name, size] of Object.entries(SCREENS)) {
   test(`jocuri, ${name}: fiecare nivel se termină și încape pe ecran`, { timeout: 600000 }, async () => {
-    await inTurn(TILES, async (g) => {
+    // DOAR=id,id: numai jocurile la care se lucrează (la publicare nu e pusă niciodată)
+    await inTurn(TILES.filter((g) => !process.env.DOAR || process.env.DOAR.split(",").includes(g.id)), async (g) => {
       for (let level = 1; level <= 3; level++) {
         const p = await page(size);
         await open(p, `${g.id}-${level}`);
@@ -328,6 +349,107 @@ test("jocuri: mâncarea se poate trage cu degetul până la Lio, iar vocea se au
   assert.deepEqual(p.problems, []);
   await p.goBack();
   await p.waitForSelector("#menu:not([hidden])");
+});
+
+// Deschide un tablou anume din „Găsește diferențele”, cu toate diferențele lui deodată (sau cu `count` dintre ele).
+async function openDifferences(size, level, r, count) {
+  const p = await page(size);
+  const content = structuredClone(FILES.diferente);
+  content.jocuri[0].niveluri[level].runde = [{ cate: 5, din: Array(5).fill({ ...r, cate: count || Object.keys(r.altfel).length }) }];
+  await p.route("**/assets/jocuri/diferente.json*", (route) => route.fulfill({ json: content }));
+  await openFresh(p, `diferente-${level + 1}`);
+  await p.waitForFunction(() => [...document.querySelectorAll(".dif-tablou img")].every((i) => i.complete && i.naturalWidth));
+  return p;
+}
+
+test("diferențe: pe cel mai mic telefon, fiecare se vede, are loc de 44 px, iar în rest pozele sunt la fel", { timeout: 300000 }, async () => {
+  const levels = FILES.diferente.jocuri[0].niveluri;
+  const wrong = [];
+  await inTurn(levels.flatMap((level, n) => roundsOf(level).map((r) => [n, r])), async ([n, r]) => {
+    for (const size of [SCREENS["telefon mic"], [568, 320]]) {
+      const where = `${r.tablou}, nivelul ${n + 1}, ${size}`;
+      const p = await openDifferences(size, n, r);
+      const width = await p.$eval(".dif-poza", (b) => b.clientWidth);
+      const spots = Object.entries(differenceSpots(r, FILES.diferente.tablouri[r.tablou])).map(([id, [x, y, w, h]]) => {
+        const least = 44 * 600 / width; // în unități: cât e un deget
+        return { id, x, y, w: Math.max(w, least) / 2, h: Math.max(h, least) / 2, shadow: Math.max(h / 2, least / 2) + 12 };
+      });
+      spots.forEach((a, i) => spots.slice(i + 1).forEach((b) => {
+        if (Math.abs(a.x - b.x) < a.w + b.w - 1 && Math.abs(a.y - b.y) < a.h + b.h - 1) wrong.push(`${where}: ${a.id} și ${b.id} se ating`);
+      }));
+      const shots = [];
+      for (const i of [0, 1]) shots.push((await p.locator(".dif-tablou").nth(i).screenshot()).toString("base64"));
+      const { seen, stray } = await p.evaluate(async ({ shots, spots }) => {
+        const [a, b] = await Promise.all(shots.map(async (data) => {
+          const image = new Image();
+          image.src = `data:image/png;base64,${data}`;
+          await image.decode();
+          const canvas = document.createElement("canvas");
+          canvas.width = 300;
+          canvas.height = 200; // cât poza de pe un telefon mic
+          const pen = canvas.getContext("2d");
+          pen.drawImage(image, 0, 0, 300, 200);
+          return pen.getImageData(0, 0, 300, 200).data;
+        }));
+        const seen = Object.fromEntries(spots.map((s) => [s.id, 0]));
+        let stray = 0;
+        for (let y = 5; y < 195; y++) for (let x = 5; x < 295; x++) { // marginea rotunjită nu contează
+          const at = 4 * (y * 300 + x);
+          if (Math.max(...[0, 1, 2].map((k) => Math.abs(a[at + k] - b[at + k]))) < 48) continue;
+          const spot = spots.find((s) => Math.abs(2 * x - s.x) <= s.w + 6 && Math.abs(2 * y - s.y) <= s.shadow);
+          if (spot) seen[spot.id]++;
+          else stray++;
+        }
+        return { seen, stray };
+      }, { shots, spots });
+      if (stray > 5) wrong.push(`${where}: ${stray} pixeli diferiți în afara diferențelor`);
+      for (const [id, pixels] of Object.entries(seen)) if (pixels < 90) wrong.push(`${where}: „${id}” abia se vede (${pixels} pixeli)`);
+      await p.context().close();
+    }
+  });
+  assert.deepEqual(wrong, []);
+});
+
+test("diferențe: atinsul greșit nu costă nimic, ajutorul vine blând, iar locul găsit se marchează în amândouă pozele", async () => {
+  const [level, r] = [1, roundsOf(FILES.diferente.jocuri[0].niveluri[1])[0]];
+  const p = await openDifferences(SCREENS.telefon, level, r);
+  const tap = (i, [x, y]) => p.locator(".dif-poza").nth(i).boundingBox().then((b) => p.mouse.click(b.x + x * b.width / 600, b.y + y * b.height / 400));
+  const spots = Object.values(differenceSpots(r, FILES.diferente.tablouri[r.tablou]));
+  await tap(0, [320, 30]);
+  assert.equal(await p.locator(".dif-indiciu").count(), 0);
+  await tap(1, [320, 30]);
+  assert.equal(await p.locator(".dif-indiciu").count(), 2, "după două căutări, locul strălucește în amândouă pozele");
+  assert.equal(await p.evaluate(() => JSON.parse(sessionStorage.getItem("iamlio-in-joc")).mistakes), 0);
+  await tap(0, spots[0]);
+  await tap(1, spots[0]); // găsită deja: nu se numără din nou
+  await tap(1, spots[1]);
+  assert.equal(await p.locator(".dif-gasit").count(), 4);
+  assert.equal(await p.locator(".dif-cate .is-on").count(), 2);
+  assert.equal(await p.locator(".dif-indiciu").count(), 0);
+  await p.click("#game-lio");
+  assert.equal(await p.locator(".dif-indiciu").count(), 2, "copilul îl întreabă pe Lio");
+  await p.context().close();
+});
+
+test("diferențe: din tastatură, cu lupa mutată din săgeți; pozele nu trădează unde sunt", async () => {
+  const [level, r] = [0, roundsOf(FILES.diferente.jocuri[0].niveluri[0])[0]];
+  const p = await openDifferences(SCREENS.calculator, level, r);
+  assert.equal(await p.locator("#area button").count(), 2);
+  await p.locator(".dif-poza").first().focus();
+  let at = [300, 200];
+  for (const [x, y] of Object.values(differenceSpots(r, FILES.diferente.tablouri[r.tablou]))) {
+    for (const [axis, goal, back, on] of [[0, x, "ArrowLeft", "ArrowRight"], [1, y, "ArrowUp", "ArrowDown"]]) {
+      while (Math.abs(goal - at[axis]) > 25) {
+        await p.keyboard.press(goal < at[axis] ? back : on);
+        at[axis] = Math.max(25, Math.min([575, 375][axis], at[axis] + (goal < at[axis] ? -50 : 50)));
+      }
+    }
+    assert.match(await p.textContent(".dif-joc .lab-spune"), /^Sub lupă: /);
+    await p.keyboard.press("Enter");
+  }
+  await p.waitForFunction(() => document.querySelectorAll("#progress .is-on").length === 1);
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
 });
 
 test("jocuri: în mână se ia doar obiectul, fără cartonaș; lăsat în altă parte, se întoarce lin acasă", async () => {

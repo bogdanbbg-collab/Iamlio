@@ -1,5 +1,5 @@
 /* Felurile de runde ale jocurilor (assets/jocuri/<joc>.json), înregistrate lângă mecanicile din mecanici.js: hraneste, alege,
-   loc, cutii, puzzle, numara, perechi, cuvant, socoteste, sir; plus cos și ordine, care sunt și provocările de la sfârșitul lecțiilor.
+   loc, cutii, puzzle, diferente, numara, perechi, cuvant, socoteste, sir; plus cos și ordine, care sunt și provocările de la sfârșitul lecțiilor.
    Lucrurile unui joc sunt scrise o singură dată, în „lucruri” (tools.words): { id: [imaginea, numele, replica lui] }, iar rundele
    le cheamă după id. Ce se confundă stă în „seamana” (tools.alike) și nu apare niciodată în aceeași rundă.
    Câmpurile fiecărui fel de rundă sunt descrise în planificare/jocuri/SPEC.md și verificate de scripts/verifica_jocuri.py. */
@@ -371,6 +371,198 @@
     game.appendChild(board);
     game.appendChild(tray);
     J.area.appendChild(game);
+  });
+
+  // ---------- DIFERENȚE: { tablou: id din „tablouri”, cate: câte diferențe, altfel: { lucru: ce se schimbă sau false = lipsește } } ----------
+
+  // Tabloul are 600 x 400 de unități: { fundal: imaginea din lume/, lucruri: { id: { pic, nume, x: mijlocul, y: jos, h: înălțimea,
+  // lat: lățimea față de înălțime (1), sus: true = zboară (fără umbră), intors, culoare: cu câte grade se rotește culoarea, rotit } } },
+  // desenate în ordinea din listă. Din `altfel` se iau `cate`, mereu altele, iar poza schimbată e când una, când alta.
+  var WIDTH = 600, HEIGHT = 400;
+  var FINGER = 48;      // cât are cel puțin, în pixeli, locul de atins al unei diferențe
+  var PATIENCE = 20000; // după atâta căutare fără spor, locul uneia începe să strălucească
+  var STEP = 50;        // cât sare lupa mutată cu săgețile
+
+  add("diferente", function (o, tools, done) {
+    var scene = tools.scenes[o.tablou];
+    var ids = Object.keys(scene.lucruri);
+    var chosen = J.shuffle(Object.keys(o.altfel)).slice(0, o.cate);
+    var changedFirst = Math.random() < 0.5;
+    var game = el("div", "dif-joc");
+    var lens = { x: WIDTH / 2, y: HEIGHT / 2 }; // unde e lupa, pentru tastatură
+    var left = o.cate;
+    var missed = 0;
+    var waiting = 0; // crește la fiecare găsire: răbdarea de dinainte nu mai contează
+
+    function changed(id) { return o.altfel[id] ? Object.assign({}, scene.lucruri[id], o.altfel[id]) : null; }
+
+    // Ce se vede într-una dintre poze: lucrurile rămase, fiecare cu locul lui.
+    function things(altered) {
+      return ids.map(function (id) { return altered && chosen.indexOf(id) !== -1 ? changed(id) : scene.lucruri[id]; }).filter(Boolean);
+    }
+
+    function boxOf(x) {
+      var half = x.h * (x.lat || 1) / 2;
+      return [x.x - half, x.y - x.h, x.x + half, x.y];
+    }
+
+    function put(node, box) {
+      node.style.left = 100 * box[0] / WIDTH + "%";
+      node.style.top = 100 * box[1] / HEIGHT + "%";
+      node.style.width = 100 * (box[2] - box[0]) / WIDTH + "%";
+      node.style.height = 100 * (box[3] - box[1]) / HEIGHT + "%";
+      return node;
+    }
+
+    function photoOf(x) {
+      var node = el("img", "dif-lucru");
+      node.src = x.pic[0] === "@" ? Iamlio.versioned("assets/img/lume/" + x.pic.slice(1) + ".webp") : Iconite.url(x.pic);
+      node.alt = "";
+      if (x.intors || x.rotit) node.style.transform = "rotate(" + (x.rotit || 0) + "deg)" + (x.intors ? " scaleX(-1)" : "");
+      if (x.culoare) node.style.filter = "hue-rotate(" + x.culoare + "deg)";
+      return put(node, boxOf(x));
+    }
+
+    function shadowOf(x) { // o pată moale sub picioare, puțin spre dreapta
+      var wide = x.h * (x.lat || 1) * 0.46, tall = Math.max(5, wide * 0.2), low = x.y - x.h * 0.045;
+      return put(el("span", "dif-umbra"), [x.x - wide * 0.94, low - tall, x.x + wide * 1.12, low + tall]);
+    }
+
+    var spots = chosen.map(function (id) { // locul unei diferențe: tot ce ocupă lucrul, și înainte, și după
+      var a = boxOf(scene.lucruri[id]), b = o.altfel[id] ? boxOf(changed(id)) : a;
+      return { box: [Math.max(0, Math.min(a[0], b[0])), Math.max(0, Math.min(a[1], b[1])), Math.min(WIDTH, Math.max(a[2], b[2])), Math.min(HEIGHT, Math.max(a[3], b[3]))] };
+    });
+
+    function middle(spot) { return { x: (spot.box[0] + spot.box[2]) / 2, y: (spot.box[1] + spot.box[3]) / 2 }; }
+
+    // Diferența de la locul p; dacă degetul e între două, cea mai apropiată.
+    function spotAt(p) {
+      var least = FINGER / 2 * WIDTH / (boards[0].node.clientWidth || WIDTH);
+      return spots.filter(function (spot) {
+        var m = middle(spot);
+        return Math.abs(p.x - m.x) <= Math.max(least, (spot.box[2] - spot.box[0]) / 2) && Math.abs(p.y - m.y) <= Math.max(least, (spot.box[3] - spot.box[1]) / 2);
+      }).sort(function (a, b) { return far(a, p) - far(b, p); })[0];
+    }
+
+    function far(spot, p) { return Math.hypot(middle(spot).x - p.x, middle(spot).y - p.y); }
+
+    // Un semn pe locul diferenței, în amândouă pozele: cu `more` unități mai mare decât ea, mereu întreg în poză.
+    function mark(spot, className, more) {
+      return boards.map(function (board) {
+        var m = middle(spot);
+        var w = Math.max(56, spot.box[2] - spot.box[0]) / 2 + more, h = Math.max(56, spot.box[3] - spot.box[1]) / 2 + more;
+        return put(board.over.appendChild(el("span", className)), [Math.max(4, m.x - w), Math.max(4, m.y - h), Math.min(WIDTH - 4, m.x + w), Math.min(HEIGHT - 4, m.y + h)]);
+      });
+    }
+
+    // quiet: fără vorbe, când Lio tocmai repetă cerința
+    function hint(quiet) {
+      if (J.isLocked() || !left || game.querySelector(".dif-indiciu")) return;
+      mark(spots.filter(function (spot) { return !spot.found; })[0], "dif-indiciu", 26);
+      tell.textContent = "Uită-te unde strălucește.";
+      if (!quiet) J.say("dif-indiciu");
+    }
+
+    function wait() {
+      var mine = ++waiting;
+      J.later(PATIENCE, function () { if (mine === waiting) hint(); });
+    }
+
+    function look(p, board) {
+      if (J.isLocked()) return;
+      var spot = spotAt(p);
+      if (spot && spot.found) return; // găsită deja
+      if (!spot) { // nu e o greșeală: un cerc mic arată unde s-a uitat, iar după două, Lio îl ajută
+        var ring = put(board.over.appendChild(el("span", "dif-nimic")), [p.x - 24, p.y - 24, p.x + 24, p.y + 24]);
+        J.later(900, function () { ring.remove(); });
+        J.notes("tap");
+        tell.textContent = "Aici e la fel.";
+        if (++missed >= HINT_AFTER) hint();
+        return;
+      }
+      spot.found = true;
+      left--;
+      missed = 0;
+      game.querySelectorAll(".dif-indiciu").forEach(function (node) { node.remove(); });
+      var rings = mark(spot, "dif-gasit", 7);
+      count.children[o.cate - left - 1].classList.add("is-on");
+      tell.textContent = "Ai găsit " + (o.cate - left) + " din " + o.cate + ".";
+      if (!left) {
+        done();
+        return;
+      }
+      rings.forEach(function (ring) { Efecte.burstAt(ring, 10, 150); });
+      J.notes(J.SOUND.good);
+      J.say("numar-" + (o.cate - left));
+      wait();
+    }
+
+    function namesAt(p, altered) {
+      return things(altered).filter(function (x) {
+        var b = boxOf(x);
+        return p.x > b[0] - 10 && p.x < b[2] + 10 && p.y > b[1] - 10 && p.y < b[3] + 10;
+      }).map(function (x) { return x.nume; }).join(", ") || "nimic";
+    }
+
+    var boards = [0, 1].map(function (n) {
+      var altered = changedFirst === (n === 0);
+      var node = button("dif-poza", undefined, (n ? "A doua" : "Prima") + " poză. Mută lupa cu săgețile, apoi apasă Enter unde e altfel.");
+      var inside = node.appendChild(el("span", "dif-tablou"));
+      var back = inside.appendChild(el("img", "dif-fundal"));
+      back.src = Iamlio.versioned("assets/img/lume/" + scene.fundal + ".webp");
+      back.alt = "";
+      things(altered).forEach(function (x) {
+        if (!x.sus) inside.appendChild(shadowOf(x));
+        inside.appendChild(photoOf(x));
+      });
+      var over = node.appendChild(el("span", "dif-semne"));
+      var glass = node.appendChild(el("span", "dif-lupa"));
+      var board = { node: node, over: over };
+
+      function aim() { put(glass, [lens.x - 32, lens.y - 32, lens.x + 32, lens.y + 32]); }
+
+      node.addEventListener("focus", aim);
+      node.addEventListener("keydown", function (event) {
+        var way = { ArrowUp: [0, -1], ArrowRight: [1, 0], ArrowDown: [0, 1], ArrowLeft: [-1, 0] }[event.key];
+        if (!way || event.altKey || event.ctrlKey || event.metaKey) return;
+        event.preventDefault();
+        lens.x = Math.max(STEP / 2, Math.min(WIDTH - STEP / 2, lens.x + way[0] * STEP));
+        lens.y = Math.max(STEP / 2, Math.min(HEIGHT - STEP / 2, lens.y + way[1] * STEP));
+        aim();
+        tell.textContent = "Sub lupă: " + namesAt(lens, altered);
+      });
+      node.addEventListener("click", function (event) {
+        if (!event.detail) { // Enter sau spațiu
+          look({ x: lens.x, y: lens.y }, board);
+          return;
+        }
+        var r = node.getBoundingClientRect();
+        look({ x: (event.clientX - r.left) * WIDTH / r.width, y: (event.clientY - r.top) * HEIGHT / r.height }, board);
+      });
+      return board;
+    });
+
+    var count = el("div", "dif-cate"); // câte s-au găsit: buline, nimic de citit
+    count.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < o.cate; i++) count.appendChild(el("span"));
+    var tell = el("p", "lab-spune");
+    tell.setAttribute("aria-live", "polite");
+    [boards[0].node, count, boards[1].node, tell].forEach(function (node) { game.appendChild(node); });
+    J.area.appendChild(game);
+
+    // Una sub alta sau alături: cum ies pozele mai mari.
+    function size() {
+      var w = game.clientWidth - 6, h = game.clientHeight - 6; // rama
+      var dots = getComputedStyle(count).position === "absolute" ? 0 : count.offsetHeight + 16; // pe telefonul culcat stau lângă cerință
+      var under = Math.min(w, (h - dots) / 2 * WIDTH / HEIGHT), beside = Math.min((w - 12) / 2, (h - dots) * WIDTH / HEIGHT);
+      game.classList.toggle("e-alaturi", beside > under);
+      game.style.setProperty("--lat", Math.floor(Math.max(under, beside)) + "px");
+    }
+    size();
+    if (window.ResizeObserver) new ResizeObserver(size).observe(game);
+    else window.addEventListener("resize", size);
+    tools.again = function () { hint(true); }; // copilul îl atinge pe Lio: îi arată unde să se uite
+    wait();
   });
 
   // ---------- NUMĂRĂ: { cate, ce: id, printre: [alt id, câte], zeci: câte cutii pline, max } ----------
