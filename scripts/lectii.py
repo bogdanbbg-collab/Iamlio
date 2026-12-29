@@ -477,6 +477,11 @@ def lesson_names(lesson):
     return names, english
 
 
+def sound_names(lesson):
+    """Sunetele adevărate ale unei lecții (`sunet`, făcute de scripts/sunete.py)."""
+    return [f"sunet-{x['sunet']}" for x in [*(lesson.get("facts") or []), *(lesson.get("practica") or [])] if "sunet" in x]
+
+
 def views():
     """Ce voci folosește fiecare fișier de conținut: {numele vederii: (invata, engleza)}."""
     index = read(LESSONS_DIR / "index.json", {"replici": {}})
@@ -526,11 +531,14 @@ def write_views(assets=ASSETS):
     folder = audio / "manifeste"
     folder.mkdir(parents=True, exist_ok=True)
     made = views()
+    sounds = read(audio / "sunete" / "manifest.json")
+    heard_in = {p.stem: [n for x in read(p)["lectii"] for n in sound_names(x)] for p in subject_files()}
     for old in folder.glob("*.json"):
         if old.stem not in made:
             old.unlink()
     for name, (mine, words) in made.items():
-        data = {"invata": view(mine, lessons, onsets), **({"engleza": view(words, english)} if words else {})}
+        data = {"invata": view(mine, lessons, onsets), **({"engleza": view(words, english)} if words else {}),
+                **({"sunete": view(heard_in[name], sounds)} if heard_in.get(name) else {})}
         (folder / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 

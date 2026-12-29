@@ -433,6 +433,8 @@ body.is-playing { overflow: hidden; }
 .opt-icon.is-many .ico { margin: .02em; }
 .answers .opt-icon.is-many { font-size: calc(var(--lat) * .62 / var(--columns, 2)); }
 .opt-text { font-size: clamp(1rem, min(4.2vw, 3.6vh), 1.5rem); font-weight: 700; line-height: 1.15; text-align: center; }
+.answers .opt-icon:has(+ .e-numar) { font-size: calc(var(--lat) * .38); }
+.answers .opt-icon + .opt-text.e-numar { font-size: calc(var(--lat) * .32); font-weight: 800; line-height: 1.15; } /* „🎂 6”: numărul e răspunsul */
 .answers { gap: clamp(8px, 2.4vw, 24px); }
 .joaca .answers .choice { width: var(--lat); min-width: 88px; padding: 4px; border-radius: 24px; }
 .piece-big .flag { margin-bottom: 8px; }
@@ -593,7 +595,7 @@ body.is-playing { overflow: hidden; }
   .lesson-picture { font-size: clamp(1rem, min(66vw / var(--em, 2), 20vh), 5rem); }
   .lesson-picture.is-teaching { font-size: clamp(1rem, min(66vw / var(--em, 2), 30vh), 8rem); }
   .lesson-picture.is-teaching:has(+ .word) { font-size: clamp(1rem, min(66vw / var(--em, 2), 21vh), 6rem); }
-  .word { font-size: min(11vh, 3rem); }
+  .word { font-size: min(11vh, 5vw, 3rem); }
   .joaca .go { min-height: 54px; }
   .order-item .opt-icon:not(.is-many), .order-slot .opt-icon:not(.is-many) { font-size: 13vh; }
   .lesson-picture.is-groups { font-size: clamp(1rem, min(66vw / var(--em, 8), 17vh), 5rem); }

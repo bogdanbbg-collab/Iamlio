@@ -147,7 +147,7 @@ window.Imagini = (function () {
       }
       node.appendChild(icon);
     }
-    if (parts.text) node.appendChild(el("span", "opt-text" + (parts.text.length < 4 ? " is-short" : ""), parts.text));
+    if (parts.text) node.appendChild(el("span", "opt-text" + (parts.text.length < 4 ? " is-short" : "") + (/^\d+$/.test(parts.text) ? " e-numar" : ""), parts.text));
     return node;
   }
 
@@ -158,11 +158,12 @@ window.Imagini = (function () {
     return known === small ? path : known;
   }
 
-  function options(list, right, onRight) {
+  // names: { varianta: numele ei } pentru cititoarele de ecran, la variantele care sunt doar o imagine; pe ecran nu se vede.
+  function options(list, right, onRight, names) {
     var texts = !list.some(function (o) { var p = parse(o); return p.icon || p.flag || p.drawing || p.clock || p.made; });
     var long = texts && list.some(function (o) { return o.length > 3; });
-    J.choices(J.shuffle(list).map(function (o) {
-      return { node: face(o), right: o === right };
+    return J.choices(J.shuffle(list).map(function (o) {
+      return { node: face(o), right: o === right, label: names && !parse(o).text ? names[o] : undefined };
     }), "answers" + (long ? " answers-long" : texts ? " answers-short" : " answers-pictures"), onRight);
   }
 

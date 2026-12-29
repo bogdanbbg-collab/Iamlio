@@ -604,6 +604,14 @@
    "unit": "cuvinte-lume"
   },
   {
+   "id": "sunete-casa",
+   "title": "Ce se aude?",
+   "icon": "🔔",
+   "age": "3-4",
+   "subject": "romana",
+   "unit": "ascult"
+  },
+  {
    "id": "tare-incet",
    "title": "Tare sau încet?",
    "icon": "🥁",
@@ -1789,6 +1797,24 @@
    "unit": "ma-prezint"
   },
   {
+   "id": "en-zile",
+   "title": "Days of the week",
+   "tts": "Zilele săptămânii, în engleză",
+   "icon": "📅",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "ziua-mea-en"
+  },
+  {
+   "id": "en-luni",
+   "title": "Months",
+   "tts": "Lunile anului, în engleză",
+   "icon": "🎄",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "ziua-mea-en"
+  },
+  {
    "id": "en-ora",
    "title": "What time is it?",
    "tts": "Cât e ceasul? Spunem în engleză.",
@@ -1865,6 +1891,15 @@
    "title": "Cat, dog, sun",
    "tts": "Citesc cuvinte scurte în engleză",
    "icon": "🐱",
+   "age": "7-8",
+   "subject": "engleza",
+   "unit": "citesc-en"
+  },
+  {
+   "id": "en-sunete",
+   "title": "Sh, ch, th",
+   "tts": "Sunete care se scriu altfel, în engleză",
+   "icon": "🚢",
    "age": "7-8",
    "subject": "engleza",
    "unit": "citesc-en"

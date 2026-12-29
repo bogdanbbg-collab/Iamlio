@@ -13,6 +13,7 @@ from itertools import combinations
 from pathlib import Path
 
 import lectii
+import sunete
 
 ICONS = lectii.ASSETS / "img" / "iconite"
 DRAWINGS = lectii.ASSETS / "img" / "lume"
@@ -281,11 +282,38 @@ def check_train(s):
         yield "replica spune chiar propoziția"
 
 
+def check_sound(name, options):
+    """Un sunet adevărat și variantele lui: „🌧️ ploaia”. Cele care se pot confunda la ureche nu stau împreună."""
+    if name not in sunete.SOUNDS:
+        yield f"sunet necunoscut: „{name}” (vezi SOUNDS din scripts/sunete.py)"
+        return
+    if not (lectii.AUDIO_DIR / "sunete" / lectii.VOICE / f"sunet-{name}.mp3").exists():
+        yield f"„{name}” nu are fișier: rulează python3 scripts/sunete.py"
+    icons = [option.split(" ")[0] for option in options]
+    if SOUND_ICONS[name] != icons[0]:
+        yield f"„{name}” se arată cu {SOUND_ICONS[name]}, prima variantă"
+    if any(name in group and SOUND_ICONS[other] in icons for group in sunete.ALIKE for other in group - {name}):
+        yield f"o variantă sună aproape ca „{name}” (ALIKE din scripts/sunete.py)"
+
+
+def check_listening(s):
+    options = s.get("variante") or []
+    if ("sunet" in s) == ("en" in s) or not 2 <= len(options) <= 4 or len(set(options)) != len(options):
+        yield "`sunet` sau `en`, nu amândouă, și 2–4 `variante` diferite (prima e cea bună)"
+    elif "sunet" in s:
+        if not all(EMOJI.match(x) and label(x) for x in options):
+            yield "la un sunet, fiecare variantă are imagine și nume"
+        yield from check_sound(s["sunet"], options)
+    elif options[0] != s["en"]:
+        yield "prima variantă e chiar cuvântul care se aude"
+
+
+SOUND_ICONS = {"ploaie": "🌧️", "sonerie": "🔔", "claxon": "🚗", "ceas": "⏰", "usa": "🚪", "toba": "🥁", "sirena": "🚒", "tren": "🚂", "pasare": "🐦"}
 FRIENDS = {"lio", "mia", "pufi", "hopi"}
 LEI = {1, 5, 10, 20, 50, 100}  # bancnotele desenate de mecanici.js; toate există (BNR, emisiunea 2026)
 PRACTICE = {"urma": check_trace, "ceas": check_clock, "scena": check_scene, "labirint": check_maze,
             "ritm": check_rhythm, "sufla": check_breath, "degete": check_fingers, "piata": check_market, "taie": check_cut,
-            "salturi": check_jumps, "tren": check_train}
+            "salturi": check_jumps, "tren": check_train, "asculta": check_listening}
 
 
 def made(text):
@@ -336,7 +364,16 @@ def check(lesson, icons):
         if lesson.get("words"):
             if not re.fullmatch(r"[A-Za-z][A-Za-z' ]*", e["en"]):
                 fail(f"{n}: „{e['en']}” poate avea doar litere, spații și apostrof")
+            shown = e.get("scris", e["en"])
+            if re.sub(r"[^a-z']", "", shown.lower()) != re.sub(r"[^a-z']", "", e["en"].lower()) or "scris" in e and shown == e["en"]:
+                fail(f"{n}: `scris` e „{e['en']}”, dar cu literă mare sau cu semnele de punctuație")
+            if e["ro"][0].isupper() and not shown[0].isupper():
+                fail(f"{n}: „{shown}” e o propoziție, deci se scrie cu literă mare (`scris`)")
             continue
+        if "sunet" in e:
+            out.extend(f"{n}: {x}" for x in check_sound(e["sunet"], e["options"]))
+            if "askPic" in e:
+                fail(f"{n}: la întrebare se ascultă, nu se arată (`askPic`)")
         pictures += [e.get("askPic", ""), *e["options"]]
         if len(e["teach"]) > TEACH[age]:
             fail(f"{n}: explicația are {len(e['teach'])} semne (cel mult {TEACH[age]})")
@@ -382,7 +419,7 @@ def check(lesson, icons):
     if final and len(final["ask"]) > 100:
         fail("provocarea are întrebarea prea lungă")
     if lesson.get("practica"):
-        pictures += [s["pic"] for s in lesson["practica"] if "pic" in s] + [m[0] for s in lesson["practica"] for m in s.get("marfa", [])]
+        pictures += [s["pic"] for s in lesson["practica"] if "pic" in s] + [x for s in lesson["practica"] if "sunet" in s for x in s["variante"]] + [m[0] for s in lesson["practica"] for m in s.get("marfa", [])]
         out.extend(check_practice(lesson))
         pictures += [sign for s in lesson["practica"] for sign in s.get("semne", {}).values()]
     elif not final and not lesson.get("words"):
