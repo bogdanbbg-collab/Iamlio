@@ -863,9 +863,18 @@
   });
 
   // ---------- COȘ: { groups: [{ name: „🌊 În apă”, items: […] }, {…}] }, câte un obiect pe rând ----------
+  // rostit: true = obiectele sunt cuvinte englezești, iar Lio îl spune pe fiecare (se sortează după cum sună)
 
   add("cos", function (o, tools) {
+    var word = "";
+    if (o.rostit) tools.heard = function () { J.say(word); }; // primul cuvânt, după replică
     J.sorting({
+      onShow: o.rostit && function (item, at) {
+        word = "en-" + Imagini.parse(item).text.toLowerCase().replace(/ /g, "-");
+        J.area.querySelector(".sort-item").setAttribute("lang", "en");
+        J.show([tools.id, word]);
+        if (at) J.say(word);
+      },
       groups: o.groups.map(function (group) {
         var name = Imagini.parse(group.name);
         return { label: (name.icon ? name.icon + " " : "") + name.text, items: group.items };
@@ -873,7 +882,7 @@
       face: Imagini.face,
       praise: tools.praise,
       inside: function (item) { var parts = Imagini.parse(item); return parts.icon || parts.text; }, // doar imaginea sau, fără ea, cuvântul
-      onTap: function () { J.say(tools.id); },
+      onTap: function () { J.say(o.rostit ? word : tools.id); },
       onWrong: function (item, tries, object, right) {
         J.wrong(object);
         right.classList.add("is-hint"); // cu două coșuri, a doua încercare e deja răspunsul
@@ -888,10 +897,24 @@
     var at = 0;
     var tries = 0;
     var slots = el("div", "order-done");
+    // Toate locurile sunt de la început cât cel mai mare lucru care poate veni (fără să spună care unde vine), deci nu se mută pe parcurs.
+    var texts = items.map(function (x) { return Imagini.parse(x); });
+    var longest = function (list) { return Math.max.apply(null, list.map(function (x) { return x.length; })); };
+    if (texts.every(function (x) { return x.text && !x.icon && !x.drawing; }) && longest(items) > 7) { // cuvinte și propoziții: coloane egale
+      var word = longest(items.join(" ").split(" "));
+      slots.classList.add("e-cuvinte");
+      slots.style.setProperty("--lung", word);
+      if (items.length === 3 && word > 9) slots.classList.add("e-unul"); // „Colosseumul”: unul sub altul, pe telefonul ținut drept
+      slots.style.setProperty("--cate", items.length === 3 ? 3 : items.length === 4 ? 2 : 3);
+    }
     // când se așază numere, un „1” scris în locul gol ar părea un răspuns: locul rămâne gol și doar se citește
     var numbers = items.some(function (x) { return /\d/.test(x); });
     items.forEach(function (x, i) {
-      var slot = el("span", "order-slot", numbers ? "" : String(i + 1));
+      var slot = el("span", "order-slot");
+      var room = slot.appendChild(el("span", "order-loc"));
+      room.setAttribute("aria-hidden", "true");
+      items.forEach(function (item) { room.appendChild(Imagini.face(item)); });
+      if (!numbers) slot.appendChild(el("span", "order-numar", String(i + 1)));
       if (numbers) {
         slot.setAttribute("role", "img");
         slot.setAttribute("aria-label", "Locul " + (i + 1));
@@ -920,7 +943,7 @@
         node.classList.add("is-gone");
         var slot = slots.children[at];
         var put = Imagini.face(item);
-        slot.textContent = "";
+        if (slot.querySelector(".order-numar")) slot.querySelector(".order-numar").style.visibility = "hidden"; // locul își păstrează măsura
         slot.removeAttribute("role");
         slot.removeAttribute("aria-label");
         slot.appendChild(put);

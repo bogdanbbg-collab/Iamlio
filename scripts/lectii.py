@@ -463,19 +463,25 @@ def voice_lines():
     return lines
 
 
+def sorted_words(lesson):
+    """Cuvintele englezești spuse de Lio la sortarea după sunet (`rostit`): „🐟 fish” → fish. Sunt cuvinte ale altor lecții, deci au voce."""
+    sort = lesson.get("sort") or {}
+    return [item.split(" ", 1)[1] for g in sort["groups"] for item in g["items"]] if sort.get("rostit") else []
+
+
 def lesson_names(lesson):
     """Fișierele de voce ale unei lecții obișnuite: (invata, engleza)."""
     names, english = [], []
     for n, fact in enumerate(lesson.get("facts") or [], 1):
         names += [f"{lesson['id']}-{n}", f"{lesson['id']}-{n}-q"] + ([f"{lesson['id']}-{n}-d"] if fact.get("gata") else [])
-    for word in lesson.get("words") or []:
-        names.append("cum-" + slug(word["en"]))
+    for n, word in enumerate(lesson.get("words") or [], 1):
+        names += ["cum-" + slug(word["en"])] + ([f"{lesson['id']}-{n}"] if word.get("nota") else [])
         english.append("en-" + slug(word["en"]))
     for n, screen in enumerate(lesson.get("practica") or [], 1):
         names += [f"{lesson['id']}-p{n}"] + ([f"{lesson['id']}-p{n}-d"] if screen.get("gata") else [])
     if lesson.get("sort") or lesson.get("order"):
         names.append(lesson["id"] + "-final")
-    return names, english
+    return names, english + ["en-" + slug(word) for word in sorted_words(lesson)]
 
 
 def sound_names(lesson):

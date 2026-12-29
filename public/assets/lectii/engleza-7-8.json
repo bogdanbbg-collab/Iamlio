@@ -95,7 +95,7 @@
     {"pic": "👀", "en": "look", "scris": "Look", "ro": "Privește"},
     {"pic": "✍️", "en": "write", "scris": "Write", "ro": "Scrie"},
     {"pic": "✏️ ⭐", "en": "draw a star", "scris": "Draw a star", "ro": "Desenează o stea"},
-    {"pic": "✋ ✋", "en": "hands up", "scris": "Hands up", "ro": "Mâinile sus"}
+    {"pic": "✋ ✋", "en": "hands up", "scris": "Hands up", "ro": "Ridicați mâinile"}
    ],
    "order": {
     "ask": "Pune cuvintele în ordine, ca să spui: Deschide cartea, te rog.",
@@ -117,11 +117,13 @@
     {"pic": "@degete 3", "en": "Wednesday", "ro": "miercuri"},
     {"pic": "@degete 4", "en": "Thursday", "ro": "joi"},
     {"pic": "@degete 5", "en": "Friday", "ro": "vineri"},
-    {"pic": "@degete 7", "en": "Saturday and Sunday", "ro": "sâmbătă și duminică"}
+    {"pic": "@degete 6", "en": "Saturday", "ro": "sâmbătă"},
+    {"pic": "@degete 7", "en": "Sunday", "ro": "duminică"}
    ],
    "practica": [
     {"mec": "asculta", "en": "Tuesday", "variante": ["Tuesday", "Thursday", "Monday"], "say": "Două zile sună cam la fel! Pe care o auzi?"},
-    {"mec": "asculta", "en": "Thursday", "variante": ["Thursday", "Tuesday", "Wednesday"], "say": "Mai ascultă o dată, cu urechi de leu. Ce zi e acum?"}
+    {"mec": "asculta", "en": "Thursday", "variante": ["Thursday", "Tuesday", "Wednesday"], "say": "Mai ascultă o dată, cu urechi de leu. Ce zi e acum?"},
+    {"mec": "asculta", "en": "Sunday", "variante": ["Sunday", "Saturday", "Friday"], "say": "Și acum, ultima! Ce zi se aude?"}
    ],
    "order": {
     "ask": "Pune zilele în ordine. Duminica, Lio se odihnește!",
@@ -138,12 +140,12 @@
    "icon": "🎄",
    "scene": "toamna",
    "words": [
-    {"pic": "⛄", "en": "January and February", "ro": "ianuarie și februarie"},
-    {"pic": "🌷", "en": "March and April", "ro": "martie și aprilie"},
-    {"pic": "🍓", "en": "May and June", "ro": "mai și iunie"},
-    {"pic": "🏖️", "en": "July and August", "ro": "iulie și august"},
-    {"pic": "🍂", "en": "September and October", "ro": "septembrie și octombrie"},
-    {"pic": "🎄", "en": "November and December", "ro": "noiembrie și decembrie"}
+    {"pic": "⛄ 1, 2", "en": "January and February", "ro": "ianuarie și februarie"},
+    {"pic": "🌷 3, 4", "en": "March and April", "ro": "martie și aprilie"},
+    {"pic": "🍓 5, 6", "en": "May and June", "ro": "mai și iunie"},
+    {"pic": "🏖️ 7, 8", "en": "July and August", "ro": "iulie și august"},
+    {"pic": "🍂 9, 10", "en": "September and October", "ro": "septembrie și octombrie"},
+    {"pic": "🎄 11, 12", "en": "November and December", "ro": "noiembrie și decembrie"}
    ],
    "order": {
     "ask": "Pune lunile în ordine. E și ziua ta în vreuna?",
@@ -360,12 +362,12 @@
    "icon": "🚢",
    "scene": "lac",
    "words": [
-    {"pic": "🚢", "en": "ship", "ro": "vapor"},
-    {"pic": "🐟", "en": "fish", "ro": "pește"},
-    {"pic": "🍟", "en": "chips", "ro": "cartofi prăjiți"},
-    {"pic": "🧀", "en": "cheese", "ro": "brânză"},
-    {"pic": "⭐⭐⭐", "en": "three", "ro": "trei"},
-    {"pic": "🦷", "en": "tooth", "ro": "dinte"}
+    {"pic": "🚢", "en": "ship", "ro": "vapor", "grup": "sh", "nota": "Primele două litere se citesc împreună, ca la șoricel."},
+    {"pic": "🐟", "en": "fish", "ro": "pește", "grup": "sh", "nota": "Ultimele două litere sună tot ca la șoricel."},
+    {"pic": "🍟", "en": "chips", "ro": "cartofi prăjiți", "grup": "ch", "nota": "Primele două litere sună ca la ciocolată."},
+    {"pic": "🧀", "en": "cheese", "ro": "brânză", "grup": "ch", "nota": "Și aici, începutul sună ca la ciocolată."},
+    {"pic": "⭐⭐⭐", "en": "three", "ro": "trei", "grup": "th", "nota": "La primele două litere, limba iese puțin între dinți."},
+    {"pic": "🦷", "en": "tooth", "ro": "dinte", "grup": "th", "nota": "La ultimele două litere, limba iese iar între dinți."}
    ],
    "practica": [
     {"mec": "asculta", "en": "ship", "variante": ["ship", "chip", "sip"], "say": "Fă urechea de leu! Ce cuvânt auzi?"},
@@ -374,8 +376,10 @@
     {"mec": "asculta", "en": "tooth", "variante": ["tooth", "two", "shoe"], "say": "Acum ascultă bine sfârșitul. Ce cuvânt e?"}
    ],
    "sort": {
-    "ask": "Spune cuvântul cu voce tare. Cu care seamănă?",
-    "groups": [{"name": "🚢 ca ship", "items": ["🐟 fish", "🐑 sheep", "🐚 shell"]}, {"name": "🧀 ca cheese", "items": ["🍟 chips", "🍒 cherry", "🍫 chocolate"]}]
+    "ask": "Ascultă cuvântul! Sună ca vaporul englezesc sau ca brânza englezească?",
+    "scris": "Auzi sh, ca în ship, sau ch, ca în cheese?",
+    "rostit": true,
+    "groups": [{"name": "🚢 ship", "items": ["🐟 fish", "🐑 sheep", "👟👟 shoes"]}, {"name": "🧀 cheese", "items": ["🍟 chips", "🍳 kitchen"]}]
    }
   },
   {
