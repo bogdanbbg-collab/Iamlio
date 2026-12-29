@@ -401,7 +401,7 @@
     }
 
     function remember() {
-      tools.remember({ tablou: o.tablou, alese: chosen, prima: changedFirst, gasite: spots.filter(function (x) { return x.found; }).map(function (x) { return x.id; }) });
+      tools.remember({ inceput: spots.some(function (x) { return x.found; }), tablou: o.tablou, alese: chosen, prima: changedFirst, gasite: spots.filter(function (x) { return x.found; }).map(function (x) { return x.id; }) });
     }
 
     function changed(id) { return o.altfel[id] ? Object.assign({}, scene.lucruri[id], o.altfel[id]) : null; }

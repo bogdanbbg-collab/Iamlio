@@ -577,7 +577,7 @@ window.Joaca = (function () {
   function kept(id) {
     try {
       var saved = JSON.parse(sessionStorage.getItem(KEPT));
-      if (saved && saved.id === id) return saved.round > 0 || (saved.more && saved.more.miez) ? saved : null;
+      if (saved && saved.id === id) return saved.round > 0 || (saved.more && saved.more.miez && saved.more.miez.stare.inceput) ? saved : null; // în prima rundă, doar dacă s-a făcut ceva
     } catch (e) { /* poate e în lista zilei */ }
     var left = config.resume && leftToday()[id];
     return left ? Object.assign({ left: true }, left) : null;
