@@ -1,0 +1,146 @@
+{
+ "jocuri": [
+  {
+   "id": "salturi",
+   "age": "7-8",
+   "title": "Săriturile lui Lio",
+   "icon": "🦘",
+   "scene": "pajiste",
+   "color": "#D9F0C4",
+   "niveluri": [
+    {
+     "titlu": "Din doi, din cinci, din zece",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "salturi", "say": "Lio sare din doi în doi, până la măr. Atinge unde ajunge!", "de": 0, "pas": 2, "pana": 10, "semn": "🍎"},
+        {"mec": "salturi", "say": "Lio sare din doi în doi, până la căpșună. Atinge unde ajunge!", "de": 0, "pas": 2, "pana": 12, "semn": "🍓"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "salturi", "say": "Acum sare din cinci în cinci, până la banană. Atinge unde ajunge!", "de": 0, "pas": 5, "pana": 20, "semn": "🍌"},
+        {"mec": "salturi", "say": "Acum sare din cinci în cinci, până la minge. Atinge unde ajunge!", "de": 0, "pas": 5, "pana": 15, "semn": "⚽"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "salturi", "say": "Salturi uriașe: din zece în zece, până la tort!", "de": 0, "pas": 10, "pana": 50, "treapta": 5, "semn": "🎂"},
+        {"mec": "salturi", "say": "Salturi uriașe: din zece în zece, până la castel!", "de": 0, "pas": 10, "pana": 40, "treapta": 5, "semn": "🏰"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "salturi", "say": "Tot din doi în doi, dar pornește de la zece. Atinge unde ajunge!", "de": 10, "pas": 2, "pana": 20, "semn": "🍐"},
+        {"mec": "salturi", "say": "Tot din doi în doi, dar pornește de la opt. Atinge unde ajunge!", "de": 8, "pas": 2, "pana": 18, "semn": "🍒"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "salturi", "say": "Din cinci în cinci, de la treizeci până la cadou!", "de": 30, "pas": 5, "pana": 50, "semn": "🎁"},
+        {"mec": "salturi", "say": "Din zece în zece, de la patruzeci până la cadou!", "de": 40, "pas": 10, "pana": 90, "treapta": 5, "semn": "🎁"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Din trei și din patru",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "salturi", "say": "Lio sare din trei în trei, până la pară. Atinge unde ajunge!", "de": 0, "pas": 3, "pana": 12, "semn": "🍐"},
+        {"mec": "salturi", "say": "Lio sare din trei în trei, până la măr. Atinge unde ajunge!", "de": 0, "pas": 3, "pana": 15, "semn": "🍎"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "salturi", "say": "Acum sare din patru în patru, până la minge. Atinge unde ajunge!", "de": 0, "pas": 4, "pana": 16, "semn": "⚽"},
+        {"mec": "salturi", "say": "Acum sare din patru în patru, până la zmeu. Atinge unde ajunge!", "de": 0, "pas": 4, "pana": 20, "semn": "🪁"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "salturi", "say": "Din trei în trei, de la doisprezece până la căpșună!", "de": 12, "pas": 3, "pana": 27, "semn": "🍓"},
+        {"mec": "salturi", "say": "Din trei în trei, de la cincisprezece până la cireșe!", "de": 15, "pas": 3, "pana": 30, "semn": "🍒"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "salturi", "say": "Din patru în patru, de la douăzeci până la tort!", "de": 20, "pas": 4, "pana": 40, "semn": "🎂"},
+        {"mec": "salturi", "say": "Din patru în patru, de la șaisprezece până la stea!", "de": 16, "pas": 4, "pana": 32, "semn": "⭐"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "salturi", "say": "Atenție, pornește de la unu! Tot din trei în trei, până la cadou.", "de": 1, "pas": 3, "pana": 16, "semn": "🎁"},
+        {"mec": "salturi", "say": "Atenție, pornește de la doi! Tot din patru în patru, până la cadou.", "de": 2, "pas": 4, "pana": 18, "semn": "🎁"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Ce număr lipsește?",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "salturi", "say": "salturi-lipsa", "de": 2, "pas": 2, "pana": 10, "lipsa": 6},
+        {"mec": "salturi", "say": "salturi-lipsa", "de": 5, "pas": 5, "pana": 25, "lipsa": 15},
+        {"mec": "salturi", "say": "salturi-lipsa", "de": 10, "pas": 10, "pana": 50, "lipsa": 30},
+        {"mec": "salturi", "say": "salturi-lipsa", "de": 0, "pas": 2, "pana": 8, "lipsa": 6}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "salturi", "say": "salturi-lipsa", "de": 3, "pas": 3, "pana": 15, "lipsa": 9},
+        {"mec": "salturi", "say": "salturi-lipsa", "de": 4, "pas": 4, "pana": 20, "lipsa": 12},
+        {"mec": "salturi", "say": "salturi-lipsa", "de": 3, "pas": 3, "pana": 15, "lipsa": 12},
+        {"mec": "salturi", "say": "salturi-lipsa", "de": 4, "pas": 4, "pana": 20, "lipsa": 16}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "salturi", "say": "salturi-lipsa", "de": 12, "pas": 3, "pana": 24, "lipsa": 18},
+        {"mec": "salturi", "say": "salturi-lipsa", "de": 16, "pas": 4, "pana": 32, "lipsa": 24},
+        {"mec": "salturi", "say": "salturi-lipsa", "de": 25, "pas": 5, "pana": 45, "lipsa": 35},
+        {"mec": "salturi", "say": "salturi-lipsa", "de": 12, "pas": 2, "pana": 20, "lipsa": 16}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "salturi", "say": "salturi-lipsa", "de": 1, "pas": 2, "pana": 9, "lipsa": 5},
+        {"mec": "salturi", "say": "salturi-lipsa", "de": 2, "pas": 3, "pana": 14, "lipsa": 8},
+        {"mec": "salturi", "say": "salturi-lipsa", "de": 1, "pas": 4, "pana": 17, "lipsa": 9},
+        {"mec": "salturi", "say": "salturi-lipsa", "de": 5, "pas": 10, "pana": 45, "lipsa": 25}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "salturi", "say": "Acum Lio sare înapoi! Ce număr lipsește?", "de": 20, "pas": -5, "pana": 0, "lipsa": 10},
+        {"mec": "salturi", "say": "Acum Lio sare înapoi! Ce număr lipsește?", "de": 15, "pas": -3, "pana": 3, "lipsa": 9},
+        {"mec": "salturi", "say": "Acum Lio sare înapoi! Ce număr lipsește?", "de": 20, "pas": -4, "pana": 4, "lipsa": 12}
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "replici": {
+  "salturi-lipsa": "Lio a sărit mereu la fel de departe. Ce număr lipsește?"
+ }
+}

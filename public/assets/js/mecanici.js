@@ -1,6 +1,6 @@
 /* Mecanicile: ecranele în care copilul face, nu doar alege. Aceleași în lecții („practica” din assets/lectii/<materie>-<vârstă>.json)
    și în jocuri (rundele din assets/jocuri/<joc>.json). Aici stau „urma” (scrie cu degetul), „ceas” (mută acele), „scena” (atinge locul cerut
-   într-o imagine mare), „labirint” (Lio merge pe un drum), „ritm”, „sufla”, „degete”, „piata” și „taie”.
+   într-o imagine mare), „labirint” (Lio merge pe un drum), „ritm”, „sufla”, „degete”, „piata”, „taie”, „salturi” și „tren”.
    O mecanică nouă: Mecanici.add("nume", function (o, tools, done) { … }) desenează în Joaca.area și cheamă done() la
    reușită. o = ecranul, tools = { options, picture, id, praise… } din run; o funcție pusă în
    tools.heard e chemată după ce Lio a spus replica. O încercare greșită: Joaca.wrong(nod). Rundele jocurilor, coșurile și
@@ -1668,6 +1668,232 @@ window.Mecanici = (function () {
     cake.addEventListener("click", function (event) { if (event.timeStamp - skipped > 400) cut(); });
 
     draw();
+  });
+
+  // ---------- SALTURI: Lio sare pe linia numerelor ----------
+  // { de, pas, pana, treapta: din cât în cât sunt pietrele (1), semn: ce îl așteaptă la capăt } sau, cu `lipsa`: se văd doar
+  // numerele pe care a sărit, iar unul lipsește.
+
+  add("salturi", function (o, tools, done) {
+    if (o.lipsa === undefined) jumpAlong(o, tools, done);
+    else missingJump(o, done);
+  });
+
+  // Lio nu e un buton: se trage cu degetul, iar din atingeri și din tastatură se alege piatra.
+  function jumper(place) {
+    var node = place.appendChild(el("div", "salt-lio"));
+    node.appendChild(J.image("lio-cap"));
+    return node;
+  }
+
+  function jumpAlong(o, tools, done) {
+    var game = el("div", "salturi");
+    var stones = [];
+    var at = o.de;
+    var mistakes = 0;
+    for (var n = o.de; n <= o.pana; n += o.treapta || 1) addStone(n);
+    game.style.setProperty("--n", stones.length);
+    J.area.appendChild(game);
+    seat(0);
+
+    function addStone(n) {
+      var place = game.appendChild(el("div", "salt-loc"));
+      var node = place.appendChild(button("salt-piatra", String(n)));
+      node.dataset.n = n;
+      node.dataset.mic = 0.6;
+      if (n === o.pana) {
+        node.setAttribute("aria-label", n + ", aici e capătul drumului");
+        place.appendChild(el("span", "salt-semn", o.semn)).setAttribute("aria-hidden", "true");
+      }
+      node.addEventListener("click", function () { land(n); });
+      stones.push({ n: n, node: node, place: place });
+    }
+
+    function lio() { return game.querySelector(".salt-lio"); }
+
+    function seat(i) {
+      var pawn = jumper(stones[i].place);
+      stones[i].node.classList.add("e-atins");
+      J.draggable(pawn, function () { return stones.filter(function (s) { return s.n !== at; }).map(function (s) { return s.node; }); },
+        function (stone, ghost) { land(Number(stone.dataset.n), ghost); }, function () { J.say(tools.id); });
+      return pawn;
+    }
+
+    function land(n, ghost) {
+      if (J.isLocked() || n <= at) { // pietrele din urmă sunt deja trecute
+        if (ghost) ghost.back();
+        return;
+      }
+      var goal = stones.filter(function (s) { return s.n === at + o.pas; })[0];
+      if (n !== goal.n) {
+        if (ghost) ghost.back();
+        J.wrong(stones.filter(function (s) { return s.n === n; })[0].node);
+        mistakes++;
+        if (mistakes >= J.HINT_AFTER) goal.node.classList.add("is-hint");
+        return;
+      }
+      mistakes = 0;
+      goal.node.classList.remove("is-hint");
+      var old = lio();
+      ghost = ghost || J.lift(old);
+      at = n;
+      var pawn = seat(stones.indexOf(goal));
+      if (at === o.pana) {
+        done(function (ready) { ghost.into(pawn, ready); });
+      } else {
+        J.notes("pop");
+        if (n <= 20) J.say("numar-" + n);
+        ghost.into(pawn);
+      }
+      old.remove();
+    }
+  }
+
+  function missingJump(o, done) {
+    var game = el("div", "salturi-sir");
+    var row = game.appendChild(el("div", "salt-sir"));
+    var tiles = game.appendChild(el("div", "salt-variante"));
+    var gap = null;
+    var missed = 0;
+    var shown = [];
+    for (var n = o.de; o.pas > 0 ? n <= o.pana : n >= o.pana; n += o.pas) shown.push(n);
+    row.style.setProperty("--n", shown.length);
+    shown.forEach(function (n) {
+      var cell = row.appendChild(el("span", "salt-numar", n === o.lipsa ? "" : String(n)));
+      if (n !== o.lipsa) return;
+      gap = cell;
+      gap.classList.add("e-gol");
+      gap.appendChild(el("span", "salt-loc-gol", "?"));
+      gap.dataset.mic = 0.7;
+    });
+    // greșelile firești: cu unu sau cu doi pe lângă; niciodată un număr care se vede deja
+    var near = J.shuffle([1, -1, 2, -2].map(function (d) { return o.lipsa + d; }).filter(function (x) { return x > 0 && shown.indexOf(x) === -1; })).slice(0, 2);
+    var right = null;
+    J.shuffle(near.concat(o.lipsa)).forEach(function (x) {
+      var node = tiles.appendChild(button("salt-varianta", String(x)));
+      if (x === o.lipsa) right = node;
+      function drop(target, ghost) {
+        if (x !== o.lipsa) {
+          if (ghost) ghost.back();
+          node.disabled = true;
+          J.wrong(node);
+          missed++;
+          if (missed >= J.HINT_AFTER) right.classList.add("is-hint");
+          return;
+        }
+        ghost = ghost || J.lift(node);
+        node.classList.add("is-gone");
+        gap.textContent = "";
+        var put = gap.appendChild(el("span", "", String(x)));
+        done(function (ready) {
+          ghost.into(put, function () {
+            gap.classList.add("is-full");
+            ready();
+          });
+        });
+      }
+      J.draggable(node, function () { return [gap]; }, drop, function () { drop(gap); });
+    });
+    J.area.appendChild(game);
+  }
+
+  // ---------- TREN: o propoziție din vagoane-cuvinte ----------
+  // { fraza: „Mia are o minge roșie.”, finaluri: ["?", "!"] = și semnul de la sfârșit se alege (fără ele, vine singur, odată cu ultimul cuvânt),
+  //   altele: alte ordini la fel de corecte, pic }
+
+  var WAGONS = ["#FFD27A", "#A9DDF5", "#C6E8A8", "#F9C0B5", "#DCCBF5"];
+
+  function wordsOf(text) { return text.slice(0, -1).split(" "); }
+
+  add("tren", function (o, tools, done) {
+    var end = o.fraza.slice(-1);
+    var orders = [o.fraza].concat(o.altele || []).map(function (text) { return wordsOf(text).concat(o.finaluri ? end : []); });
+    var words = orders[0];
+    var put = words.map(function () { return null; });
+    var mistakes = 0;
+    var game = el("div", "tren-joc");
+    var track = game.appendChild(el("div", "tren-sir"));
+    var yard = game.appendChild(el("div", "tren-gara"));
+    track.appendChild(el("div", "tren-loco")).appendChild(J.image("tren-loco"));
+    var places = words.map(function (w, i) {
+      var place = track.appendChild(el("div", "tren-loc" + (o.finaluri && i === words.length - 1 ? " e-semn" : "")));
+      place.setAttribute("role", "img");
+      place.setAttribute("aria-label", "Locul " + (i + 1));
+      place.dataset.loc = i;
+      place.dataset.mic = 0.8;
+      return place;
+    });
+
+    // Se potrivește cuvântul în locul i, cu ce e deja pus? (Poate fi mai mult de o ordine bună.)
+    function fits(word, i) {
+      return orders.some(function (order) {
+        return order[i] === word && put.every(function (w, k) { return w === null || w === order[k]; });
+      });
+    }
+
+    function wagon(text, color) {
+      var body = el("span", "tren-cuvant", text);
+      body.style.backgroundColor = color;
+      return body;
+    }
+
+    function firstFree() { return put.indexOf(null); }
+
+    function couple(node, word, i, ghost) {
+      if (put[i] !== null || !fits(word, i)) {
+        if (ghost) ghost.back();
+        if (put[i] !== null) return;
+        J.wrong(node);
+        mistakes++;
+        if (mistakes >= J.HINT_AFTER) {
+          var next = nodes.filter(function (x) { return !x.disabled && fits(x.dataset.cuvant, firstFree()); })[0];
+          nodes.forEach(function (x) { x.classList.toggle("is-hint", x === next); });
+          places.forEach(function (x, k) { x.classList.toggle("is-hint", k === firstFree()); });
+        }
+        return;
+      }
+      mistakes = 0;
+      nodes.concat(places).forEach(function (x) { x.classList.remove("is-hint"); });
+      put[i] = word;
+      ghost = ghost || J.lift(node);
+      node.disabled = true;
+      node.classList.add("is-gone");
+      var place = places[i];
+      place.removeAttribute("role");
+      place.removeAttribute("aria-label");
+      place.classList.add("is-full");
+      var landed = place.appendChild(wagon(word + (o.finaluri || i < words.length - 1 ? "" : end), node.dataset.culoare));
+      if (firstFree() === -1) {
+        var same = put.join(" ") === words.join(" ");
+        done(function (ready) {
+          ghost.into(landed, function () {
+            track.classList.add("e-gata");
+            ready();
+          });
+        }, same ? undefined : J.praise()); // lauda rundei poate spune propoziția: doar dacă e chiar aceea
+        return;
+      }
+      J.notes("pop");
+      if (document.activeElement === node || document.activeElement === document.body) {
+        nodes.filter(function (x) { return !x.disabled; })[0].focus({ preventScroll: true });
+      }
+      ghost.into(landed);
+    }
+
+    var mixed = J.shuffle(words.concat((o.finaluri || []).filter(function (s) { return s !== end; })));
+    while (mixed.join(" ").indexOf(words.slice(0, 2).join(" ")) === 0) mixed = J.shuffle(mixed);
+    var nodes = mixed.map(function (word, i) {
+      var sign = /^[.?!]$/.test(word);
+      var node = yard.appendChild(button("tren-vagon" + (sign ? " e-semn" : ""), undefined, { ".": "punct", "?": "semnul întrebării", "!": "semnul mirării" }[word]));
+      node.dataset.cuvant = word;
+      node.dataset.culoare = WAGONS[i % WAGONS.length];
+      node.appendChild(wagon(word, node.dataset.culoare));
+      J.draggable(node, function () { return places.filter(function (x, i) { return put[i] === null; }); },
+        function (place, ghost) { couple(node, word, Number(place.dataset.loc), ghost); }, function () { couple(node, word, firstFree()); });
+      return node;
+    });
+    if (o.pic) tools.picture(o.pic);
+    J.area.appendChild(game);
   });
 
   return { add: add, knows: knows, play: play, run: run, clock: function (time) { return face(time).node; }, money: moneyPicture, hands: handsPicture, SIGNS: SIGNS };

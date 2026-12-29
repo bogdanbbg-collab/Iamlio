@@ -126,7 +126,10 @@
 
   function ordinary(g, id, rounds, file) {
     return { id: id, nameId: g.id, title: g.title, color: g.color, scene: g.scene, rounds: rounds.length,
-      prepare: function () { Iconite.preload(JSON.stringify([rounds, file.lucruri])); }, // imaginile sunt gata înainte de runda lor
+      prepare: function () { // imaginile sunt gata înainte de runda lor
+        Iconite.preload(JSON.stringify([rounds, file.lucruri]));
+        rounds.forEach(function (r) { if (r.poza) new Image().src = Imagini.story(r.poza); });
+      },
       play: function (n) {
         var r = rounds[n];
         J.area.classList.add("joc-" + r.mec, "de-" + g.age);

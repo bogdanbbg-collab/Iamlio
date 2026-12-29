@@ -1037,6 +1037,14 @@ def add_image_versions(files, versions):
             file.write_text(new, encoding="utf-8")
 
 
+def puzzle_versions(site):
+    """Imaginile de poveste din puzzle-uri: varianta lor mică (făcută de version_story_assets), cu aceeași adresă ca în povești."""
+    names = {name for file in (site / "assets" / "jocuri").glob("*.json")
+             for name in re.findall(r'"(stories/[a-z0-9-]+/images/[a-z0-9-]+)\.\w+"', file.read_text(encoding="utf-8"))}
+    small = [site / f"{name}-mic.webp" for name in sorted(names)]
+    return {f.relative_to(site).as_posix(): hashlib.sha1(f.read_bytes()).hexdigest()[:10] for f in small if f.is_file()}
+
+
 def add_asset_versions(site):
     """style.css → style.css?v=<amprentă>: după o actualizare, browserele iau sigur fișierele noi, toate odată."""
     versions = image_versions(site)
@@ -1045,6 +1053,7 @@ def add_asset_versions(site):
     common = site / "assets" / "js" / "iamlio.js"
     if common.is_file():  # pentru adresele compuse în JS: Iamlio.versioned("assets/img/lume/" + nume + ".webp")
         dynamic = {path: v for path, v in versions.items() if path.startswith("assets/img/lume/") or path.endswith("/")}
+        dynamic.update(puzzle_versions(site))
         common.write_text(common.read_text(encoding="utf-8").replace(
             "var IMAGE_VERSIONS = {};", f"var IMAGE_VERSIONS = {json.dumps(dynamic, sort_keys=True)};", 1), encoding="utf-8")
     for page in [*site.glob("*.html"), *site.glob("*/index.html"), *site.glob("metoda/*/index.html")]:  # subpaginile au <base>

@@ -209,12 +209,62 @@ body.is-playing { overflow: hidden; }
 .nest > .shape { position: absolute; inset: 8%; width: 84%; height: 84%; }
 .nest > .e-umbra { color: #C9C3DA; }
 .nest > .piesa-poza { position: absolute; }
-.piesa-poza.e-umbra { filter: brightness(0); opacity: .3; }
 .nest.is-full > .e-umbra { visibility: hidden; }
 .homes.cu-4, .pieces.cu-4 { gap: clamp(6px, 2vw, 24px); }
 .cu-4 > .nest, .cu-4 > .piece { width: min(22vw, 22vh, 180px); min-width: 0; font-size: min(14vw, 14vh, 7rem); }
 .basket { width: 84%; height: 52%; margin-top: 34%; border-radius: 8px 8px 40% 40%; background: currentColor; border-top: 10px solid rgba(255, 255, 255, .45); }
 .nest.is-full .basket + .shape { inset: 2% 25% auto; width: 50%; height: 50%; }
+
+/* umbre: lucrul de deasupra și variantele de sub el */
+.piesa-poza.e-umbra, .lesson-picture.e-umbra .ico { filter: brightness(0); opacity: .62; }
+.joc-loc .piesa-poza { font-size: 1.24em; }
+.cu-umbra .lesson-picture { font-size: min(40vw, 20vh, 200px); }
+.cu-umbra .lesson-picture + .choices .choice { width: min(28vw, 19vh, 200px); font-size: min(19vw, 13vh, 140px); }
+.cu-umbra .lesson-picture + .cu-4 .choice { width: min(36vw, 17vh, 200px); font-size: min(26vw, 12.5vh, 140px); }
+@media (min-width: 700px) { .cu-umbra .lesson-picture + .cu-4 { grid-template-columns: repeat(4, auto); } .cu-umbra .lesson-picture + .cu-4 .choice { width: min(21vw, 24vh, 200px); } }
+
+/* cutiile cu jucării */
+.cutii-podea { --buc: min(26vw, 14vh, 130px); display: grid; grid-template-columns: repeat(var(--n, 3), var(--buc)); justify-content: center; gap: 4px clamp(8px, 3vw, 30px); padding: 6px 14px; border-radius: 40px; background: rgba(255, 255, 255, .45); }
+.jucarie { display: grid; place-items: center; width: var(--buc); aspect-ratio: 1; padding: 0; border: 0; border-radius: 28%; background: none; font-size: calc(var(--buc) * .78); line-height: 1; cursor: pointer; }
+.jucarie:nth-child(3n + 1) .piesa-poza { rotate: -9deg; }
+.jucarie:nth-child(3n) .piesa-poza { rotate: 8deg; }
+.jucarie.is-selected { background: #fff; box-shadow: 0 0 0 5px var(--gold); }
+.joaca .jucarie.is-lifted { background: none; box-shadow: none; }
+.cutii-rand { --lat: min(42vw, 27vh, 250px); display: flex; justify-content: center; gap: clamp(8px, 3vw, 30px); width: 100%; }
+.cutii-rand.cu-3 { --lat: min(30vw, 25vh, 230px); }
+.cu-3 .lada-fata { height: calc(var(--lat) * .62); }
+.cu-3 .lada-semn { width: calc(var(--lat) * .5); font-size: calc(var(--lat) * .4); }
+.lada { display: flex; flex-direction: column; width: var(--lat); padding: 0; border: 0; border-radius: 20px; background: none; cursor: pointer; transition: transform .2s ease; }
+.lada.is-near { transform: scale(1.06); }
+.lada-in { display: flex; justify-content: center; align-items: flex-end; width: 100%; height: calc(var(--lat) * .36); padding: 0 6%; font-size: calc(var(--lat) * .26); line-height: 1; border-radius: 14px 14px 0 0; background: linear-gradient(rgba(110, 66, 24, .18), rgba(110, 66, 24, .55)); }
+.lada-in .piesa-poza { margin: 0 -.03em; }
+.lada-fata { --cutie: #D9A066; display: grid; place-items: center; width: 100%; height: calc(var(--lat) * .52); border-radius: 6px 6px 20px 20px; background: linear-gradient(rgba(255, 255, 255, .28) 0 14%, transparent 14%), var(--cutie); box-shadow: 0 6px 0 rgba(43, 45, 66, .2); }
+.lada-semn { display: grid; place-items: center; width: calc(var(--lat) * .42); aspect-ratio: 1; border-radius: 26%; background: #fff; font-size: calc(var(--lat) * .32); line-height: 1; }
+
+/* puzzle: piesele de sub tablă sunt mai mici decât locurile lor, ca să încapă toate; cresc când ajung la loc */
+.puzzle { --lat: min(100%, 47vh, 520px); --bucata: min(26vw, 13vh); display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 14px; flex: 1; width: 100%; min-height: 0; }
+.puzzle-tabla { flex: 0 0 auto; display: grid; grid-template: repeat(var(--r), 1fr) / repeat(var(--c), 1fr); width: var(--lat); aspect-ratio: 3 / 2; border: 5px solid #B07A3A; border-radius: 14px; background: #FFF8EA; overflow: hidden; }
+.puzzle-loc { position: relative; min-width: 0; min-height: 0; padding: 0; border: 1px dashed #8B86A6; border-radius: 0; background: none; cursor: pointer; }
+.puzzle-loc.is-near { background: #FFE9A8; }
+.puzzle-loc.is-near .e-model { opacity: .75; }
+.joaca .puzzle-loc.is-hint { z-index: 1; animation: none; box-shadow: inset 0 0 0 6px var(--gold); }
+.puzzle-parte { display: block; width: 100%; height: 100%; background-size: calc(var(--c) * 100%) calc(var(--r) * 100%); background-repeat: no-repeat; }
+.puzzle-loc .puzzle-parte { position: absolute; inset: 0; }
+.puzzle-parte.e-model { opacity: .3; }
+.cu-model .e-model { visibility: hidden; }
+.cu-ajutor .e-model { visibility: visible; }
+.puzzle-loc.is-full { border-color: transparent; }
+.puzzle.e-gata .puzzle-loc { border-width: 0; }
+.puzzle-piese { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.are-3 .puzzle-piese { max-width: calc(3 * var(--bucata) + 30px); }
+.puzzle-piesa { width: var(--bucata); aspect-ratio: calc(3 * var(--r)) / calc(2 * var(--c)); padding: 0; border: 0; border-radius: 8px; background: none; overflow: hidden; cursor: pointer; box-shadow: 0 0 0 3px #fff, 0 6px 8px rgba(43, 45, 66, .35); }
+.puzzle-piesa.is-selected { box-shadow: 0 0 0 5px var(--gold); }
+.joaca .puzzle-piesa.is-lifted { box-shadow: none; }
+.puzzle.cu-model { --lat: max(214px, min(64vw, 40vh, 500px)); display: grid; grid-template: auto auto / auto auto; place-content: space-evenly center; place-items: center; }
+.cu-model .puzzle-piese { grid-column: 1 / 3; }
+.puzzle.are-2.pe-2 { --bucata: min(31vw, 16vh); }
+.are-2.pe-2 .puzzle-piese { max-width: calc(2 * var(--bucata) + 12px); }
+.puzzle-model { width: min(100vw - 34px - var(--lat), 22vh, 240px); min-height: 44px; padding: 0; cursor: pointer; aspect-ratio: 3 / 2; border: 4px solid #fff; border-radius: 12px; background-size: 100% 100%; box-shadow: 0 4px 8px rgba(43, 45, 66, .3); rotate: -2deg; }
 
 /* numărat */
 .count-box { --size: clamp(58px, min(17vw, 14vh), 110px); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: calc(5 * var(--size) + 24px); }
@@ -278,6 +328,19 @@ body.is-playing { overflow: hidden; }
 .card.is-open .card-face { visibility: visible; }
 .card.is-pair { background: #CFF0C9; }
 @keyframes flip { from { transform: scaleX(.1); } }
+
+/* perechi care se aud: cu numele sub imagine; „pe față”: se văd toate de la început */
+.cu-nume .card-face { display: flex; flex-direction: column; align-items: center; gap: .1em; font-size: .95em; }
+.cu-nume small { font-size: clamp(.8rem, min(3.7vw, 2.6vh), 1.3rem); font-weight: 700; line-height: 1; }
+.cu-nume.cards-3 .card, .cu-nume.cards-2 .card { width: min(29vw, 20vh, 180px); }
+@media (orientation: portrait) { /* opt cartonașe: 3 + 3 + 2, ca numele să se citească */
+  .cu-nume.cards-4 { display: flex; flex-wrap: wrap; justify-content: center; max-width: 560px; }
+  .cu-nume.cards-4 .card { width: min(29vw, 17vh, 170px); }
+}
+.joaca .pe-fata .card { background: #fff; box-shadow: 0 5px 0 rgba(43, 45, 66, .14); }
+.pe-fata .card-face { visibility: visible; }
+.joaca .pe-fata .card.is-open { animation: none; box-shadow: 0 0 0 5px var(--gold); }
+.joaca .pe-fata .card.is-pair { background: #CFF0C9; box-shadow: 0 0 0 4px var(--teal); }
 
 /* cuvinte, socoteli, șiruri */
 .slots, .letters, .sequence { display: flex; justify-content: center; flex-wrap: wrap; gap: clamp(5px, 1.5vw, 12px); }
@@ -491,8 +554,26 @@ body.is-playing { overflow: hidden; }
   .choices.cu-4 .choice { width: min(38vh, 16.5vw); }
   .choices-text.cu-4 .choice { width: min(28vh, 15vw); }
   .homes.cu-4 > .nest, .pieces.cu-4 > .piece { width: min(32vh, 15vw); }
+  .cu-umbra .lesson-picture { font-size: min(16vw, 34vh); }
+  .cu-umbra .lesson-picture + .choices .choice { width: min(16vw, 38vh); font-size: min(11vw, 26vh); }
+  .area.joc-cutii, .area.cu-umbra:has(.lesson-picture) { flex-direction: row; justify-content: space-evenly; }
+  .area.cu-umbra:has(.lesson-picture) .choices { width: auto; flex-wrap: nowrap; }
+  .cu-umbra .lesson-picture + .cu-3 { gap: 12px; }
+  .cu-umbra .lesson-picture + .cu-3 .choice { width: min(12.4vw, 36vh); font-size: min(8.8vw, 25vh); }
+  .area.cu-umbra .lesson-picture + .cu-4 { grid-template-columns: auto auto; }
+  .cutii-podea { --buc: min(23vh, 11vw); grid-template-columns: repeat(2, var(--buc)); padding: 4px 10px; }
+  .cutii-rand { --lat: min(19vw, 46vh); width: auto; }
+  .cutii-rand.cu-3 { --lat: min(13.5vw, 46vh); gap: 8px; }
+  .puzzle, .puzzle.are-2.pe-2 { --lat: min(36vw, 84vh); --bucata: max(68px, min(12vw, 26vh)); flex-direction: row; gap: 16px; }
+  .puzzle-piese { flex: 0 1 auto; }
+  .puzzle.are-3 { --bucata: max(56px, min(9.4vw, 23vh)); }
+  .puzzle.cu-model, .puzzle.cu-model.are-2.pe-2 { --lat: max(214px, min(34vw, 80vh)); --bucata: max(66px, min(9vw, 19vh)); grid-template: auto auto / auto auto; place-content: space-evenly center; }
+  .cu-model .puzzle-tabla { grid-area: 1 / 1 / 3 / 2; }
+  .cu-model .puzzle-model { width: min(16vw, 30vh); }
+  .cu-model .puzzle-piese { grid-area: 2 / 2; }
   .cards-3 { --cols: 3; }
   .cards-6 { --cols: 6; }
+  .cards.cu-nume .card { width: min(33vh, 13vw); }
   .cards .card { width: min(28vh, 10vw); min-width: 60px; font-size: 2.4rem; }
   .sum { font-size: min(9.4vw, 22vh); }
   .sequence { font-size: clamp(1.2rem, min((74vw - 80px) / var(--n, 6) / 1.45, 16vh), 4rem); }

@@ -1,0 +1,139 @@
+{
+ "jocuri": [
+  {
+   "id": "trenul-frazei",
+   "age": "7-8",
+   "title": "Trenul propoziției",
+   "icon": "🚂",
+   "scene": "toamna",
+   "color": "#FFDCC8",
+   "niveluri": [
+    {
+     "titlu": "Trei cuvinte",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "tren", "say": "tren-ordine", "fraza": "Mia bea lapte.", "pic": "🥛", "gata": "Mia bea lapte. Bravo!"},
+        {"mec": "tren", "say": "tren-ordine", "fraza": "Lio citește povești.", "pic": "📖", "gata": "Lio citește povești. Bravo!"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "tren", "say": "tren-ordine", "fraza": "Albina adună polen.", "pic": "🐝", "gata": "Albina adună polen. Bravo!"},
+        {"mec": "tren", "say": "tren-ordine", "fraza": "Pisica urmărește fluturele.", "pic": "🦋", "gata": "Pisica urmărește fluturele. Bravo!"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "tren", "say": "tren-ordine", "fraza": "Iepurele ronțăie morcovi.", "pic": "🥕", "gata": "Iepurele ronțăie morcovi. Bravo!"},
+        {"mec": "tren", "say": "tren-ordine", "fraza": "Bunica coace plăcinte.", "pic": "🥧", "gata": "Bunica coace plăcinte. Bravo!"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "tren", "say": "tren-ordine", "fraza": "Câinele păzește casa.", "pic": "🐕", "gata": "Câinele păzește casa. Bravo!"},
+        {"mec": "tren", "say": "tren-ordine", "fraza": "Ploaia udă florile.", "pic": "🌧️", "gata": "Ploaia udă florile. Bravo!"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "tren", "say": "tren-ordine", "fraza": "Vântul mișcă frunzele.", "pic": "🍃", "gata": "Vântul mișcă frunzele. Bravo!"},
+        {"mec": "tren", "say": "tren-ordine", "fraza": "Cocoșul trezește satul.", "pic": "🐓", "gata": "Cocoșul trezește satul. Bravo!"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Cinci cuvinte și punct",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "tren", "say": "tren-punct", "fraza": "Mia are o minge roșie.", "finaluri": ["."], "gata": "Mia are o minge roșie. Bravo!"},
+        {"mec": "tren", "say": "tren-punct", "fraza": "Lio desenează un soare galben.", "finaluri": ["."], "gata": "Lio desenează un soare galben. Bravo!"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "tren", "say": "tren-punct", "fraza": "Bunicul a plantat un măr.", "finaluri": ["."], "gata": "Bunicul a plantat un măr. Bravo!"},
+        {"mec": "tren", "say": "tren-punct", "fraza": "Ursul a găsit un fagure.", "finaluri": ["."], "gata": "Ursul a găsit un fagure. Bravo!"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "tren", "say": "tren-punct", "fraza": "Eu am doi pantofi albaștri.", "finaluri": ["."], "gata": "Eu am doi pantofi albaștri. Bravo!"},
+        {"mec": "tren", "say": "tren-punct", "fraza": "Noi avem o casă galbenă.", "finaluri": ["."], "gata": "Noi avem o casă galbenă. Bravo!"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "tren", "say": "tren-punct", "fraza": "Norul a udat iarba uscată.", "finaluri": ["."], "gata": "Norul a udat iarba uscată. Bravo!"},
+        {"mec": "tren", "say": "tren-punct", "fraza": "Hopi sare peste o piatră.", "finaluri": ["."], "gata": "Hopi sare peste o piatră. Bravo!"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "tren", "say": "tren-punct", "fraza": "Veverița a ascuns o alună.", "finaluri": ["."], "gata": "Veverița a ascuns o alună. Bravo!"},
+        {"mec": "tren", "say": "tren-punct", "fraza": "Vulpea are o coadă roșcată.", "finaluri": ["."], "gata": "Vulpea are o coadă roșcată. Bravo!"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Întrebare sau mirare?",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "tren", "say": "tren-semn", "fraza": "Cine a stins lumina?", "finaluri": ["?", "!"], "gata": "Cine a stins lumina? Bravo!"},
+        {"mec": "tren", "say": "tren-semn", "fraza": "Cine vrea o plăcintă caldă?", "finaluri": ["?", "!"], "gata": "Cine vrea o plăcintă caldă? Bravo!"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "tren", "say": "tren-semn", "fraza": "Ce frumos este curcubeul!", "finaluri": ["?", "!"], "gata": "Ce frumos este curcubeul! Bravo!"},
+        {"mec": "tren", "say": "tren-semn", "fraza": "Ce mare este elefantul!", "finaluri": ["?", "!"], "gata": "Ce mare este elefantul! Bravo!"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "tren", "say": "tren-semn", "fraza": "Câte mere ai cules?", "finaluri": ["?", "!"], "gata": "Câte mere ai cules? Bravo!"},
+        {"mec": "tren", "say": "tren-semn", "fraza": "Unde este umbrela mea?", "finaluri": ["?", "!"], "gata": "Unde este umbrela mea? Bravo!"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "tren", "say": "tren-semn", "fraza": "La mulți ani, Lio!", "finaluri": ["?", "!"], "gata": "La mulți ani, Lio! Bravo!"},
+        {"mec": "tren", "say": "tren-semn", "fraza": "Vai, ce frig este!", "finaluri": ["?", "!"], "gata": "Vai, ce frig este! Bravo!"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "tren", "say": "tren-semn", "fraza": "Cine a ascuns ghiozdanul meu?", "finaluri": ["?", "!"], "gata": "Cine a ascuns ghiozdanul meu? Bravo!"},
+        {"mec": "tren", "say": "tren-semn", "fraza": "Ce bine îmi pare!", "finaluri": ["?", "!"], "gata": "Ce bine îmi pare! Bravo!"}
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "replici": {
+  "tren-ordine": "Pune vagoanele în ordine, ca să iasă o propoziție!",
+  "tren-punct": "Pune cuvintele în ordine, iar la sfârșit, punctul!",
+  "tren-semn": "Pune cuvintele în ordine și alege semnul de la sfârșit!"
+ }
+}

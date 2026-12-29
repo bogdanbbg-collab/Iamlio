@@ -854,10 +854,16 @@ window.Joaca = (function () {
     node.classList.add("drag");
 
     function targetAt(x, y) {
-      return targets().filter(function (target) {
+      var best = null, least = Infinity; // locurile lipite unul de altul: cel mai apropiat
+      targets().forEach(function (target) {
         var t = target.getBoundingClientRect();
-        return x > t.left - 24 && x < t.right + 24 && y > t.top - 24 && y < t.bottom + 24;
-      })[0] || null;
+        var far = Math.hypot(x - (t.left + t.right) / 2, y - (t.top + t.bottom) / 2);
+        if (far < least && x > t.left - 24 && x < t.right + 24 && y > t.top - 24 && y < t.bottom + 24) {
+          best = target;
+          least = far;
+        }
+      });
+      return best;
     }
 
     function mark(target) {
@@ -886,7 +892,7 @@ window.Joaca = (function () {
       }
       ghost.moveTo(x, y);
       mark(targetAt(start.cx + x, start.cy + y));
-      if (ghost) ghost.near(near && (near.id === "game-lio" ? 0.62 : near.classList.contains("taie-prieten") ? 0.4 : 0));
+      if (ghost) ghost.near(near && (near.id === "game-lio" ? 0.62 : near.classList.contains("taie-prieten") ? 0.4 : Number(near.dataset.mic) || 0));
     });
     function release(event) {
       if (!start || event.pointerId !== start.id) return;

@@ -285,3 +285,59 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
   .taie-fata { height: 15vh; }
   .taie-farfurie { height: clamp(36px, 13vh, 60px); }
 }
+
+/* ---------- SALTURI ---------- */
+.salturi { --col: 7; --mare: min((100vw - 24px) / var(--col), 9.6vh, 84px); display: grid; grid-template-columns: repeat(var(--col), var(--mare)); justify-content: center; row-gap: calc(var(--mare) * .56); width: 100%; padding-top: calc(var(--mare) * .5); }
+.salt-loc { position: relative; height: var(--mare); }
+.salt-loc::before { content: ""; position: absolute; left: 0; right: 0; bottom: 22%; height: 6px; background: #C9A565; } /* linia numerelor */
+.salt-loc:first-child::before { left: 50%; }
+.salt-loc:last-child::before { right: 50%; }
+.salt-piatra { position: relative; display: grid; place-items: center; width: calc(100% - 2px); min-width: 44px; height: 100%; min-height: 44px; margin: 0; padding: 0; border: 4px solid #C9BFA9; border-radius: 46% 46% 40% 40%; background: #fff; color: var(--ink); font: 800 calc(var(--mare) * .46)/1 var(--font); cursor: pointer; }
+.salt-piatra.e-atins { border-color: var(--teal); background: #CFF0E6; }
+.salt-piatra.is-near { background: #FFE9A8; }
+.joaca .salt-piatra.is-hint { z-index: 1; }
+.salt-lio { position: absolute; z-index: 3; left: 4%; bottom: 74%; width: 92%; aspect-ratio: 1; }
+.salt-lio img, .luat img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.salt-semn { position: absolute; z-index: 2; left: 0; right: 0; bottom: 84%; font-size: calc(var(--mare) * .62); line-height: 1; text-align: center; pointer-events: none; }
+.salt-loc:has(.salt-lio) .salt-semn { opacity: 0; }
+@media (min-width: 700px) { .salturi { --col: min(var(--n), 11); --mare: min((100vw - 60px) / var(--col), 13vh, 84px); } }
+
+.salturi-sir { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 20px; flex: 1; width: 100%; }
+.salt-sir { --mare: min((100vw - 30px) / var(--n) - 8px, 13vh, 104px); display: flex; justify-content: center; gap: 8px; padding-top: calc(var(--mare) * .7); }
+.salt-numar { position: relative; display: grid; place-items: center; width: var(--mare); height: var(--mare); border: 4px solid var(--teal); border-radius: 46% 46% 40% 40%; background: #CFF0E6; font: 800 calc(var(--mare) * .46)/1 var(--font); }
+.salt-numar + .salt-numar::before { content: ""; position: absolute; right: 50%; bottom: calc(100% + 6px); width: calc(100% + 16px); height: calc(var(--mare) * .5); border: 4px dashed #B4702E; border-bottom: 0; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+.salt-numar.e-gol { border: 4px dashed #8B86A6; background: #fff; }
+.salt-numar.is-near { background: #FFE9A8; }
+.salt-numar.is-full { border: 4px solid var(--teal); background: #CFF0E6; }
+.salt-variante { display: flex; justify-content: center; gap: clamp(12px, 5vw, 40px); }
+.salt-varianta { width: clamp(76px, min(25vw, 16vh), 140px); aspect-ratio: 1; padding: 0; border: 0; border-radius: 28%; background: #fff; color: var(--ink); font: 800 clamp(2.2rem, min(11vw, 8vh), 4.2rem)/1 var(--font); cursor: pointer; box-shadow: 0 6px 0 rgba(43, 45, 66, .14); }
+.salt-varianta:disabled { opacity: .35; }
+
+/* ---------- TREN ---------- */
+.tren-joc { --litera: clamp(1.15rem, min(5.6vw, 4vh), 2.1rem); display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 14px; flex: 1; width: 100%; max-width: 860px; }
+.tren-sir, .tren-gara { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 14px 8px; }
+.tren-loco img { display: block; height: calc(var(--litera) * 4.4); width: auto; }
+.tren-loc, .tren-vagon { position: relative; display: block; min-width: calc(var(--litera) * 3.3); height: max(54px, calc(var(--litera) * 2.5)); padding: 0 0 9px; border: 0; border-radius: 12px; background: none; color: var(--ink); font: 700 var(--litera)/1 var(--font); }
+.tren-loc.e-semn, .tren-vagon.e-semn { min-width: 48px; }
+.tren-loc:not(.is-full) { height: max(45px, calc(var(--litera) * 2.5 - 9px)); margin-bottom: 9px; border: 3px dashed #8B86A6; background: rgba(255, 255, 255, .6); }
+.tren-loc.is-near { background: #FFE9A8; }
+.tren-cuvant { display: grid; place-items: center; height: 100%; padding: 0 .5em; border-radius: 12px; background: #FFD27A linear-gradient(rgba(255, 255, 255, .4) 0 16%, transparent 16%); box-shadow: inset 0 -4px 0 rgba(43, 45, 66, .14); }
+.tren-loc.is-full::after, .tren-vagon::after { content: ""; position: absolute; left: 14%; right: 14%; bottom: 0; height: 12px; background: radial-gradient(circle, #4A4458 0 5px, transparent 5.6px) 0 0 / 12px 12px no-repeat, radial-gradient(circle, #4A4458 0 5px, transparent 5.6px) 100% 0 / 12px 12px no-repeat; }
+.e-semn > .tren-cuvant { font-size: 1.5em; }
+.tren-vagon { cursor: pointer; }
+.joaca .tren-vagon.is-lifted { background: none; box-shadow: none; }
+.tren-vagon.is-lifted::after { visibility: hidden; }
+.luat .tren-cuvant { width: 100%; height: calc(100% - 9px); align-self: start; }
+.area:has(> .tren-joc) .lesson-picture { font-size: min(13vh, 120px); }
+.tren-sir.e-gata { animation: tren-pleaca .8s ease; }
+@keyframes tren-pleaca { 50% { transform: translateX(-14px); } }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .salturi { --col: 8; --mare: min((76vw - 40px) / var(--col), 17vh); row-gap: calc(var(--mare) * .5); }
+  .salt-sir { --mare: min((74vw - 30px) / var(--n) - 8px, 22vh); }
+  .salt-varianta { width: min(26vh, 14vw); }
+  .tren-joc { --litera: clamp(1.1rem, 5.6vh, 1.6rem); gap: 4px; }
+  .tren-sir, .tren-gara { gap: 5px 8px; }
+  .tren-loco img { height: calc(var(--litera) * 3.4); }
+  .area:has(> .tren-joc) .lesson-picture { font-size: 15vh; }
+}
