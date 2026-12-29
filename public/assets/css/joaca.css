@@ -477,9 +477,15 @@ body.is-playing { overflow: hidden; }
 .order-slot.is-full { border: 3px solid var(--teal); background: #fff; }
 .order-slot > *, .order-loc > * { grid-area: 1 / 1; } /* ce vine în loc stă peste măsura lui, nevăzută */
 .order-loc { display: grid; place-items: center; visibility: hidden; }
-.order-done.e-cuvinte { --w: min(92vw, 640px); display: grid; grid-template-columns: repeat(3, auto); gap: 8px; }
-.e-cuvinte .order-slot { min-width: 0; min-height: clamp(38px, 8vh, 84px); padding: 4px; }
-.order-done.e-cuvinte .opt-text:only-child { font-size: min(1.9rem, 4.6vh + .2rem, (var(--w) - 58px) / 3 / var(--lung) / .6); }
+.order-done.e-cuvinte { --w: min(92vw, var(--cate) * 230px); display: grid; grid-template-columns: repeat(var(--cate), minmax(0, 1fr)); gap: 8px; width: var(--w); }
+.e-cuvinte .order-slot { min-width: 0; min-height: clamp(38px, 8vh, 84px); padding: 3px 5px; }
+.order-done.e-cuvinte .opt-text:only-child { font-size: min(1.5rem, 1rem + 1vh, ((var(--w) + 8px) / var(--cate) - 26px) / var(--lung) / .58); line-height: 1.1; }
+@media (orientation: portrait) and (max-width: 480px) { .order-done.e-unul { --cate: 1 !important; } }
+/* pe telefon, în loc rămâne doar imaginea (numele s-a citit pe bucata atinsă și îl spun cititoarele de ecran): altfel, ultimele bucăți ar ieși din ecran */
+@media (orientation: portrait) and (max-width: 480px), (orientation: landscape) and (max-height: 520px) {
+  .order-slot .opt-icon + .opt-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .order-slot { min-height: clamp(48px, 9vh, 80px); padding: 4px 8px; }
+}
 .order-item { border: 0; background: #fff; cursor: pointer; box-shadow: 0 5px 0 rgba(43, 45, 66, .14); }
 .order-item .opt-icon, .order-slot .opt-icon { font-size: clamp(1.7rem, min(10vw, 6.4vh), 4rem); }
 .order-item .is-many, .order-slot .is-many { font-size: clamp(1.15rem, min(7vw, 4.6vh), 2.6rem); }
@@ -605,7 +611,7 @@ body.is-playing { overflow: hidden; }
   .lesson-picture.is-teaching { font-size: clamp(1rem, min(66vw / var(--em, 2), 30vh), 8rem); }
   .lesson-picture.is-teaching:has(+ .word, + .sunet-iar:not([hidden])) { font-size: clamp(1rem, min(66vw / var(--em, 2), 21vh), 6rem); }
   .word { font-size: min(11vh, 5vw, 3rem); }
-  .order-done.e-cuvinte { --w: min(64vw, 560px); gap: 6px; }
+  .order-done.e-cuvinte { --w: min(64vw, var(--cate) * 190px); gap: 6px; }
   .joaca .go { min-height: 54px; }
   .order-item .opt-icon:not(.is-many), .order-slot .opt-icon:not(.is-many) { font-size: 13vh; }
   .lesson-picture.is-groups { font-size: clamp(1rem, min(66vw / var(--em, 8), 17vh), 5rem); }
@@ -625,7 +631,8 @@ body.is-playing { overflow: hidden; }
   .joaca .final-btn { padding: 0 14px; font-size: 1.1rem; }
 }
 @media (orientation: landscape) and (max-height: 340px) {
-  .order-slot .opt-icon + .opt-text { display: none; } /* în loc rămâne imaginea; numele s-a citit pe bucata atinsă */
+  .order-item .opt-icon:not(.is-many), .order-slot .opt-icon:not(.is-many) { font-size: 9vh; }
+  .order-slot { min-height: 40px; }
 }
 /* ecran foarte scund: se poate derula, nu se taie nimic */
 @media (max-height: 300px) {

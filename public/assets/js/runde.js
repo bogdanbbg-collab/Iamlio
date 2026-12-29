@@ -876,8 +876,14 @@
     var slots = el("div", "order-done");
     // Toate locurile sunt de la început cât cel mai mare lucru care poate veni (fără să spună care unde vine), deci nu se mută pe parcurs.
     var texts = items.map(function (x) { return Imagini.parse(x); });
-    slots.style.setProperty("--lung", Math.max.apply(null, texts.map(function (x) { return x.text.length; })));
-    if (items.length > 5 && texts.every(function (x) { return x.text && !x.icon && !x.drawing; })) slots.classList.add("e-cuvinte");
+    var longest = function (list) { return Math.max.apply(null, list.map(function (x) { return x.length; })); };
+    if (texts.every(function (x) { return x.text && !x.icon && !x.drawing; }) && longest(items) > 7) { // cuvinte și propoziții: coloane egale
+      var word = longest(items.join(" ").split(" "));
+      slots.classList.add("e-cuvinte");
+      slots.style.setProperty("--lung", word);
+      if (items.length === 3 && word > 9) slots.classList.add("e-unul"); // „Colosseumul”: unul sub altul, pe telefonul ținut drept
+      slots.style.setProperty("--cate", items.length === 3 ? 3 : items.length === 4 ? 2 : 3);
+    }
     // când se așază numere, un „1” scris în locul gol ar părea un răspuns: locul rămâne gol și doar se citește
     var numbers = items.some(function (x) { return /\d/.test(x); });
     items.forEach(function (x, i) {

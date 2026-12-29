@@ -1090,7 +1090,7 @@ test("sunetul se poate opri și din joc: același buton, mutat în bară", async
 test("ordinea numerelor: locurile goale nu arată cifre, dar se pot citi", async () => {
   const p = await page(SCREENS.telefon);
   await openAt(p, "adunare", 12, "invata"); // ultimul pas al lecției
-  const slots = () => p.$$eval(".order-slot", (s) => s.map((x) => [x.textContent, x.getAttribute("aria-label")]));
+  const slots = () => p.$$eval(".order-slot", (s) => s.map((x) => [x.innerText.trim(), x.getAttribute("aria-label")]));
   assert.deepEqual(await slots(), [["", "Locul 1"], ["", "Locul 2"], ["", "Locul 3"], ["", "Locul 4"]]);
   await p.click('.order-item[data-item="2"]');
   await p.waitForSelector(".order-slot.is-full");
@@ -2724,7 +2724,7 @@ test("lecții: conținut complet pentru fiecare materie și vârstă, cu voce pe
   const audio = (folder, id) => existsSync(join(BUILT, "assets/audio", folder, "feminin", `${id}.mp3`));
   const missing = [];
   for (const l of CONTENT.obisnuite) {
-    assert.ok([6, ...(l.age === "3-4" ? [4] : [])].includes((l.facts || l.words).length), l.id);
+    assert.ok([6, ...(l.age === "3-4" ? [4] : []), ...(l.id === "en-zile" ? [7] : [])].includes((l.facts || l.words).length), l.id);
     for (const f of l.facts || []) assert.equal(new Set(f.options).size, f.options.length, `${l.id}: ${f.ask}`);
     if (l.sort) {
       const items = l.sort.groups.flatMap((g) => g.items);
@@ -2732,6 +2732,8 @@ test("lecții: conținut complet pentru fiecare materie și vârstă, cu voce pe
     }
     (l.facts || []).forEach((_, i) => { for (const id of [`${l.id}-${i + 1}`, `${l.id}-${i + 1}-q`]) if (!audio("invata", id)) missing.push(id); });
     (l.words || []).forEach((w) => { const id = w.en.toLowerCase().replace(/'/g, "").replace(/ /g, "-"); if (!audio("engleza", `en-${id}`)) missing.push(`en-${id}`); if (!audio("invata", `cum-${id}`)) missing.push(`cum-${id}`); });
+    (l.words || []).forEach((w, i) => { if (w.nota && !audio("invata", `${l.id}-${i + 1}`)) missing.push(`${l.id}-${i + 1}`); });
+    for (const x of [...(l.facts || []), ...(l.practica || [])]) if (x.sunet && !audio("sunete", `sunet-${x.sunet}`)) missing.push(`sunet-${x.sunet}`);
     (l.practica || []).forEach((s, i) => { for (const id of [`${l.id}-p${i + 1}`, ...(s.gata ? [`${l.id}-p${i + 1}-d`] : [])]) if (!audio("invata", id)) missing.push(id); });
     if ((l.sort || l.order) && !audio("invata", `${l.id}-final`)) missing.push(`${l.id}-final`);
   }
