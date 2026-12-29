@@ -262,7 +262,7 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
   .ritm-toba.e-mica { width: min(17vw, 28vh); font-size: 16vh; }
   .ritm-prieten, .ritm-prieten img { width: min(20vw, 34vh); height: 34vh; font-size: 26vh; }
   .sufla-joc { display: grid; grid-template: 1fr auto auto 1fr / auto auto; place-content: center; place-items: center; gap: 10px clamp(16px, 5vw, 56px); }
-  .sufla-desen { grid-area: 1 / 1 / 5 / 2; height: min(100%, 64vh); }
+  .sufla-desen { grid-area: 1 / 1 / 5 / 2; width: min(60vh, 40vw); height: auto; max-height: 100%; }
   .sufla-text { grid-area: 1 / 2; align-self: end; min-width: 9.5em; text-align: center; }
   .sufla-pasi { grid-area: 2 / 2; }
   .sufla-gata { grid-area: 3 / 2; }

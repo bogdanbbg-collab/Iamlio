@@ -711,21 +711,24 @@ test("urmă: litera se scrie cu un deget tremurat, ridicat la mijloc și pus la 
 
 test("urmă: fiecare semn din lecții se poate scrie dintr-o mișcare iute pe fiecare trăsătură, și două câte două", async () => {
   await Promise.all(["telefon mic", "calculator"].map(async (size) => {
-    const p = await page(SCREENS[size]);
     for (const lesson of CONTENT.obisnuite) for (const [i, screen] of (lesson.practica || []).entries()) {
       if (screen.mec !== "urma") continue;
+      const p = await page(SCREENS[size]); // pagină nouă: după zeci de deschideri la rând, WebKit-ul de test cade
       await openPractice(p, lesson.id, i + 1);
       const before = await barOf(p);
       const count = await p.locator(".urma-drum path").count();
       for (let k = 0; k < count; k++) {
         assert.ok(await filled(p, k) < 0.2, `${screen.semn}, linia ${k + 1}: încă nescrisă`); // la L, colțul e al amândurora
         await drag(p, (await pathOf(p, k, 4)).filter((_, n) => n % 3 === 0 || n === 59)); // un deget iute lasă puncte rare
-        if (k < count - 1) assert.equal(await filled(p, k), 1, `${size}: ${screen.semn}, linia ${k + 1}`);
+        if (k < count - 1) { // Firefox duce mișcările mouse-ului în pagină cu puțină întârziere
+          for (let i = 0; i < 20 && await filled(p, k) < 1; i++) await p.waitForTimeout(50);
+          assert.equal(await filled(p, k), 1, `${size}: ${screen.semn}, linia ${k + 1}`);
+        }
       }
       await stepAfter(p, before).catch(() => assert.fail(`${size}: ${screen.semn} nu s-a terminat`));
+      assert.deepEqual(p.problems, []);
+      await p.context().close();
     }
-    assert.deepEqual(p.problems, []);
-    await p.context().close();
   }));
 });
 
@@ -1008,9 +1011,9 @@ test("scenă: atingerea greșită nu termină, la a doua locul bun pulsează, ia
 
 test("scenă: fiecare loc cerut e chiar sub deget, se poate atinge pe ecrane mici și merge și din tastatură", async () => {
   for (const size of ["telefon mic", "telefon culcat, scund"]) {
-    const p = await page(SCREENS[size]);
     for (const lesson of CONTENT.obisnuite) for (const [i, screen] of (lesson.practica || []).entries()) {
       if (screen.mec !== "scena") continue;
+      const p = await page(SCREENS[size]);
       await openScreen(p, lesson.id, i + 1);
       const spots = await p.$$eval(".scena-loc", (nodes) => nodes.map((n) => {
         const r = n.getBoundingClientRect();
@@ -1022,9 +1025,9 @@ test("scenă: fiecare loc cerut e chiar sub deget, se poate atinge pe ecrane mic
       await p.locator(`[data-loc="${screen.loc}"]`).last().focus();
       await p.keyboard.press(i % 2 ? "Enter" : "Space");
       await stepAfter(p, before);
+      assert.deepEqual(p.problems, []);
+      await p.context().close();
     }
-    assert.deepEqual(p.problems, []);
-    await p.context().close();
   }
 });
 

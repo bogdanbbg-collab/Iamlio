@@ -312,7 +312,7 @@ window.Mecanici = (function () {
       finger = { id: event.pointerId, last: p, from: p, moved: false, trail: [p], off: true, fresh: true, stray: 0, before: p, home: null, back: event.timeStamp };
       try { box.setPointerCapture(event.pointerId); } catch (e) { /* degetul s-a ridicat deja */ }
     });
-    box.addEventListener("pointermove", function (event) {
+    function follow(event) {
       if (!finger || event.pointerId !== finger.id || J.isLocked()) return;
       var p = where(event);
       var k = scale();
@@ -326,9 +326,11 @@ window.Mecanici = (function () {
         finger.before = q;
       }
       finger.last = p;
-    });
+    }
+    box.addEventListener("pointermove", follow);
     function up(event) {
       if (!finger || event.pointerId !== finger.id) return;
+      if (event.type === "pointerup") follow(event); // la un deget iute, ultimul loc vine uneori doar odată cu ridicarea
       var mine = finger;
       finger = null;
       box.classList.remove("e-asteapta");
