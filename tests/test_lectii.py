@@ -180,7 +180,7 @@ class Practice(unittest.TestCase):
     def test_letters_and_digits_of_the_curriculum_can_be_traced(self):
         import verifica_lectii
         self.assertEqual(verifica_lectii.signs(), set("AMINEUROLTSCPDĂÎVȘFBbd0123456789"))
-        traced = [sign for x in self.LESSONS.values() for s in x["practica"] for sign in s.get("semn", "")]
+        traced = [sign for x in self.LESSONS.values() for s in x["practica"] if s["mec"] == "urma" for sign in s.get("semn", "")]
         self.assertEqual(sorted(traced), sorted(verifica_lectii.signs()), "fiecare se scrie o singură dată")
 
     def test_mistakes_are_found(self):
@@ -237,6 +237,19 @@ class Practice(unittest.TestCase):
                           ({**market, "platit": 10}, [{"platit": 7}]),
                           (cake, [{"parti": 3}, {"prieteni": ["lio"]}, {"prieteni": ["lio", "lio"]}, {"prieteni": ["lio", "mia", "pufi"]}, {"forma": "tort"}])):
             check = verifica_lectii.PRACTICE[good["mec"]]
+            self.assertEqual(list(check(good)), [], good)
+            for change in bad:
+                self.assertTrue(list(check({**good, **change})), {**good, **change})
+
+    def test_mistakes_are_found_in_pairs_scales_and_the_mouth(self):
+        import verifica_lectii as v
+        pairs = [["@semntrecere", "Pe aici trecem", "triunghi alb"], ["@semncopii", "Copii prin apropiere", "doi copii"]]
+        scale = {"mec": "cantar", "greu": ["🍉", "pepenele"], "usor": ["_🍓", "căpșuna"]}
+        mouth = {"mec": "urma", "drum": "coltunu", "cine": "@periuta"}
+        for check, good, bad in ((v.BORROWED["perechi"], {"intelesuri": pairs}, [{"intelesuri": pairs[:1]}, {"intelesuri": [pairs[0], pairs[0]]}, {"intelesuri": [pairs[0], ["@semncopii", "", "doi copii"]]},
+                                                                                {"intelesuri": [pairs[0], ["@semncopii", "Copii", "doi copii"]]}]),
+                                 (v.PRACTICE["cantar"], scale, [{"greu": ["🍉"]}, {"usor": scale["greu"]}, {"usor": []}]),
+                                 (v.PRACTICE["urma"], mouth, [{"spre": "🍓"}, {"cine": None}, {"drum": "coltcinci"}])):
             self.assertEqual(list(check(good)), [], good)
             for change in bad:
                 self.assertTrue(list(check({**good, **change})), {**good, **change})

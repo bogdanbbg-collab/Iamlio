@@ -317,7 +317,13 @@ test("jocuri: fiecare replică folosită are text; ce era înregistrat are și v
   const shared = new Set(Object.values(moods).flatMap((lines) => Object.keys(lines)));
   const code = ["jocuri.js", "runde.js", "mecanici.js"].map((f) => readFileSync(join(BUILT, "assets/js", f), "utf-8")).join("\n");
   const used = [...Array.from({ length: 20 }, (_, i) => `numar-${i + 1}`), ...[...code.matchAll(/\bJ\.(?:ask|show|say)\("([a-z-]+)"\)/g)].map((m) => m[1])];
-  assert.deepEqual(used.filter((id) => !shared.has(id)), [], "în cod");
+  // replica unui singur fel de rundă stă în fișierul fiecărui joc care are asemenea runde
+  const own = { "dif-indiciu": "diferente" };
+  assert.deepEqual(used.filter((id) => !shared.has(id) && !own[id]), [], "în cod");
+  for (const [id, mec] of Object.entries(own)) {
+    const games = TILES.filter((g) => FILES[g.id].jocuri[0].niveluri.flatMap(roundsOf).some((r) => (r.mec || g.id) === mec));
+    assert.ok(games.length && games.every((g) => FILES[g.id].replici?.[id]), id);
+  }
   for (const id of shared) assert.ok(existsSync(join(BUILT, `assets/audio/jocuri/feminin/${id}.mp3`)), id);
   for (const g of TILES) {
     const file = FILES[g.id];
@@ -2367,8 +2373,9 @@ test("taie: pe linie cu degetul sau dintr-o atingere; nimeni nu primește două 
 test("mecanici: ecranul de acum rămâne după reîncărcare, iar accesibilitatea e bună (axe)", async () => {
   const p = await page(SCREENS.telefon);
   for (const [id, n] of [["litere-1", 2], ["ceas-fix", 1], ["ceas-fix", 3], ["en-ora", 1],
-    ["tare-incet", 2], ["astept-randul", 1], ["furios-respir", 1], ["respir-leu", 1], ["zece-degete", 1], ["bani-1", 3], ["bani-rest", 4], ["impart", 2]]) {
-    await openPractice(p, id, n);
+    ["tare-incet", 2], ["astept-randul", 1], ["furios-respir", 1], ["respir-leu", 1], ["zece-degete", 1], ["bani-1", 3], ["bani-rest", 4], ["impart", 2],
+    ["spal-dinti", 2], ["semne-rutiere", 1], ["greu-usor", 1], ["doi-cate-doi", 1], ["tabla-2", 2], ["semne", 1]]) {
+    await openScreen(p, id, n);
     const before = [await barOf(p), await p.textContent("#ask")];
     await p.reload();
     await p.waitForSelector("#area:not(.is-new) button");

@@ -47,7 +47,7 @@ def check_practice(lesson):
     if not 2 <= len(screens) <= 5:
         yield f"practica: {len(screens)} ecrane (2–5)"
     for n, s in enumerate(screens, 1):
-        check = PRACTICE.get(s.get("mec"))
+        check = {**PRACTICE, **BORROWED}.get(s.get("mec"))
         if not check:
             yield f"practica {n}: mecanică necunoscută „{s.get('mec')}”"
             continue
@@ -297,7 +297,9 @@ def check_scale(s):
         yield "`greu` și `usor` = [imaginea (cu „_” în față: desenată mai mică), numele articulat]"
 
 
-PRACTICE = {"cantar": check_scale, "perechi": check_pairs, "urma": check_trace, "ceas": check_clock, "scena": check_scene, "labirint": check_maze,
+# felurile de runde ale jocurilor (runde.js) folosite și ca ecran de lecție; în jocuri au regulile lor, în verifica_jocuri.py
+BORROWED = {"perechi": check_pairs}
+PRACTICE = {"cantar": check_scale, "urma": check_trace, "ceas": check_clock, "scena": check_scene, "labirint": check_maze,
             "ritm": check_rhythm, "sufla": check_breath, "degete": check_fingers, "piata": check_market, "taie": check_cut,
             "salturi": check_jumps, "tren": check_train}
 
