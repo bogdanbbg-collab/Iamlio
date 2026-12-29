@@ -1,7 +1,7 @@
 // Pilotul „silabe”: tehnicile (bate, tren, punte, coș, alege, perechi), ritualul, poteca din meniu, progresul, cartonașul pentru
 // părinți și pagina /metoda/silabe/.
 // Rulare: python3 scripts/stories.py stage && node --test tests/e2e/silabe.test.mjs
-import { test, before, after } from "node:test";
+import { before, after } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -9,6 +9,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { CRASH, crashed, crashes, test, watch } from "./cadere.mjs";
 import { json, readContent } from "./continut.mjs";
 
 const require = createRequire(import.meta.url);
@@ -28,8 +29,6 @@ const WORDS = { ...CONTENT.cuvinte, ...GAMES.cuvinte };
 const AT_ONCE = NAME === "chromium" ? 6 : 3; // câte pagini deodată: celelalte browsere sunt mai lente pe mașina de test
 const NOISE = ['[JavaScript Error: "InvalidStateError: Navigated away from page"]', "Failed to load resource: WebKit encountered an internal error"];
 
-const CRASH = /WebKit encountered an internal error/; // i-a căzut procesul de rețea, care ține și ce a salvat pagina
-let crashes = 0;
 
 let server, browser, site;
 
@@ -56,7 +55,7 @@ async function page([width, height], { fast = 10, motion = "reduce", clips = fal
   const p = await context.newPage();
   p.problems = [];
   p.on("pageerror", (e) => p.problems.push(e.message));
-  p.on("requestfailed", (q) => { if (CRASH.test(q.failure()?.errorText)) crashes++; });
+  watch(p);
   // Mesajele excluse sunt ale browserelor de test înseși (fără fișier și linie), nu ale paginii.
   p.on("console", (m) => { if (m.type() === "error" && !NOISE.includes(m.text())) p.problems.push(m.text()); });
   await p.addInitScript(([k, real]) => {
@@ -188,7 +187,7 @@ const watchCalm = (p) => p.evaluate(() => {
 });
 
 // WebKit-ul de test cade uneori singur la schimbarea paginii („internal error”); orice altă eroare rămâne eroare.
-const go = (p, url) => p.goto(url).catch((e) => { if (!CRASH.test(e.message)) throw e; crashes++; return p.goto(url); });
+const go = (p, url) => p.goto(url).catch((e) => { if (!CRASH.test(e.message)) throw e; crashed(); return p.goto(url); });
 
 async function open(p, address) {
   await go(p, `${BASE}/${address}`);
@@ -248,8 +247,8 @@ async function inParallel(list, count, run) {
   const failed = []; // toate greșelile odată, nu doar prima
   await Promise.all(Array.from({ length: count }, async () => {
     for (let x = queue.shift(); x; x = queue.shift()) {
-      const before = crashes;
-      await run(x).catch((e) => { if (crashes === before) throw e; return run(x); }).catch((e) => failed.push(e.message)); // încă o dată doar după o cădere a browserului
+      const before = crashes();
+      await run(x).catch((e) => { if (crashes() === before) throw e; return run(x); }).catch((e) => failed.push(e.message)); // încă o dată doar după o cădere a browserului
     }
   }));
   assert.deepEqual(failed, []);

@@ -1,6 +1,6 @@
 // Prima pagină, jocurile (/jocuri/) și lecțiile (/invata/): totul se poate termina, încape pe ecran, are voce și e accesibil.
 // Rulare: python3 scripts/stories.py stage && node --test tests/e2e/jocuri.test.mjs
-import { test, before, after } from "node:test";
+import { before, after } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
@@ -8,6 +8,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { test, watch } from "./cadere.mjs";
 import { readContent } from "./continut.mjs";
 
 const require = createRequire(import.meta.url);
@@ -43,6 +44,7 @@ async function page([width, height], quick = true) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce", bypassCSP: true });
   const p = await context.newPage();
   p.problems = [];
+  watch(p);
   p.on("pageerror", (e) => p.problems.push(e.message));
   if (quick) {
     await p.addInitScript(() => {
@@ -59,12 +61,8 @@ async function page([width, height], quick = true) {
   return p;
 }
 
-// Browserului de test (WebKit pe Linux) îi cade uneori procesul de rețea; doar atunci adresa se cere încă o dată, ca la silabe.
-const CRASH = /WebKit encountered an internal error/;
-const go = (p, url) => p.goto(url).catch((e) => { if (!CRASH.test(e.message)) throw e; return p.goto(url); });
-
 async function open(p, game, section = "jocuri") {
-  await go(p, `${BASE}/${section}/#${game}`);
+  await p.goto(`${BASE}/${section}/#${game}`);
   await p.waitForSelector("#area:not(.is-new) button"); // la început, atingerile duble nu se iau în seamă
 }
 
