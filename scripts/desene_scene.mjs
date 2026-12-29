@@ -1,4 +1,4 @@
-// Desenele mecanicilor SCENĂ și LABIRINT (public/assets/js/mecanici.js): camerele, copilul, Lio din spate și de sus, harta Europei și
+// Desenele mecanicilor SCENĂ și LABIRINT (public/assets/js/mecanici.js): camerele, curtea, copilul, Lio din spate și de sus, harta Europei și
 // micile imagini din lecțiile lor („@liosubmasa”). Rulare: node scripts/desene_scene.mjs <folder> (PNG); apoi webp, sub același nume,
 // în public/assets/img/lume. Locurile de atins din scene sunt în mecanici.js (SCENES), în unitățile desenului de aici.
 // Webp: calitate 82 (scenele) și 85 (imaginile mici), cu pillow.
@@ -47,6 +47,21 @@ const tree = (x, y) => `${shadow(x, y, 76)}<path d="M${x - 20} ${y - 130}h40l12 
 const room = (more) => `<rect width="600" height="520" ${f("wall")}/><path d="M0 300h600v220H0Z" ${f("floor")}/><rect y="292" width="600" height="14" fill="#fff" opacity=".8"/><g stroke="#C48D55" stroke-width="3" opacity=".45"><path d="M0 356h600M0 420h600M0 488h600M120 306v50M420 306v50M250 356v64M530 356v64M60 420v68M330 420v68"/></g>${more}`;
 const window_ = `<rect x="226" y="34" width="120" height="118" rx="12" fill="#fff"/><rect x="236" y="44" width="100" height="98" rx="6" ${f("sea")}/><circle cx="310" cy="70" r="15" ${f("yellow")}/><path d="M286 44v98M236 93h100" stroke="#fff" stroke-width="7"/>`;
 const frame_ = `<rect x="430" y="60" width="74" height="60" rx="8" ${f("wood")}/><rect x="439" y="69" width="56" height="42" rx="4" ${f("leaf")}/><circle cx="480" cy="84" r="7" ${f("yellow")}/>`;
+
+// curtea: copacul, banca, piatra și coșul de nuiele
+const bench = {
+  back: `${shadow(452, 346, 128)}<path d="M356 150h192v22H356ZM356 184h192v22H356Z" ${f("wood")}/><path d="M368 140h16v110h-16ZM520 140h16v110h-16Z" ${f("dark")}/><path d="M372 250h14v82h-14ZM518 250h14v82h-14Z" ${f("dark")}/>`,
+  front: `<path d="M348 250h20v96h-20ZM536 250h20v96h-20Z" ${f("wood")}/><rect x="334" y="232" width="236" height="26" rx="10" ${f("wood")}/><rect x="342" y="235" width="220" height="7" rx="3" fill="#fff" opacity=".35"/>`,
+};
+const rock = (x, y) => ({ back: shadow(x, y, 88), front: `<path d="M${x - 82} ${y}q-10-34 16-52 12-30 46-30 30-10 52 14 34 8 42 38 12 14 6 30Z" ${f("grey")}/><path d="M${x - 50} ${y - 48}q14-22 40-20" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".35"/><path d="M${x + 20} ${y - 30}q14 6 28 2M${x - 30} ${y - 18}q12 6 24 0" fill="none" stroke="#454A5C" stroke-width="5" stroke-linecap="round" opacity=".5"/>` });
+const basket = (x, y) => ({
+  back: `${shadow(x, y, 74)}<ellipse cx="${x}" cy="${y - 62}" rx="66" ry="16" fill="#7A4A25"/>`,
+  front: `<path d="M${x - 66} ${y - 62}q66 30 132 0l-14 56q-2 8-12 8h-80q-10 0-12-8Z" ${f("soil")}/><path d="M${x - 58} ${y - 34}q58 22 116 0M${x - 52} ${y - 14}q52 18 104 0M${x - 36} ${y - 50}l8 50M${x} ${y - 46}v46M${x + 36} ${y - 50}l-8 50" fill="none" stroke="#7F5530" stroke-width="5" stroke-linecap="round" opacity=".7"/><path d="M${x - 66} ${y - 62}q66 30 132 0" ${s("wood", 12)}/>`,
+});
+const yard = (more) => `<rect width="600" height="520" ${f("sea")}/><circle cx="312" cy="66" r="32" ${f("yellow")}/><g fill="#fff" opacity=".9"><circle cx="400" cy="62" r="20"/><circle cx="428" cy="52" r="26"/><circle cx="458" cy="64" r="20"/><rect x="398" y="62" width="62" height="22" rx="11"/></g>
+  <path d="M0 236q150-50 300-16t300-14v314H0Z" ${f("leaf")}/><path d="M0 372q300-44 600 0v148H0Z" fill="#fff" opacity=".13"/>
+  ${[[236, 292, "red"], [270, 360, "yellow"], [566, 402, "red"], [214, 500, "yellow"], [540, 500, "blue"]].map(([x, y, c]) => `<g ${f(c)}>${[0, 72, 144, 216, 288].map((a) => `<circle cx="${x + 7 * Math.cos(a / 57.3)}" cy="${y + 7 * Math.sin(a / 57.3)}" r="5"/>`).join("")}</g><circle cx="${x}" cy="${y}" r="4" fill="#fff"/>`).join("")}${more}`;
+const TREE = { back: shadow(120, 336, 76), front: tree(120, 332).replace(/^<ellipse[^>]*>/, "") }, ROCK = rock(110, 494), BASKET = basket(300, 498);
 
 const BOX1 = box(385, 492), BOX2 = box(140, 498), BAG = bag(290, 498);
 const all = (part, ...things) => things.map((t) => t[part]).join("");
@@ -104,6 +119,7 @@ const only = (name) => map(Object.keys(COUNTRIES).map((n) => n === name ? "" : c
 const SCENES = {
   "scena-camera": room(window_ + all("back", bed, BOX1, chair)), "scena-camera-fata": all("front", chair, bed, BOX1),
   "scena-odaie": room(window_ + frame_ + all("back", bed, table, BOX2, BAG)), "scena-odaie-fata": all("front", bed, table, BOX2, BAG),
+  "scena-curte": yard(all("back", TREE, bench, ROCK, BASKET)), "scena-curte-fata": all("front", TREE, bench, ROCK, BASKET),
   "scena-europa": map(Object.keys(COUNTRIES).map((n) => country(n, COUNTRIES[n])).join("")),
 };
 const ground = `<ellipse cx="280" cy="520" rx="250" ry="34" ${f("leaf")}/>`;
@@ -162,10 +178,12 @@ small("gradinita", "0 0 256 256", kindergarten);
 small("drumharta", "0 0 256 256", `<rect x="4" y="4" width="248" height="248" rx="34" ${f("leaf")}/><path d="M52 214v-72h84V62h70" fill="none" stroke="#FBE9C6" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"/><path d="M52 206v-64h84V62h62" fill="none" stroke="#D2560F" stroke-width="7" stroke-dasharray="2 15" stroke-linecap="round"/>${image("iconite/1f333", 206, 86, 78)}${image("iconite/1f333", 200, 220, 64)}<g transform="translate(8 158) scale(.36)">${kindergarten}</g>${image("iconite/1f333", 58, 104, 60)}`);
 for (const name of Object.keys(COUNTRIES)) small(`harta${name}`, "0 -40 600 600", only(name));
 
+const chosen = process.argv.slice(3); // după folder, câteva nume: doar acele desene
 const browser = await chromium.launch();
 const page = await browser.newPage();
 const defs = Object.entries(G).map(([n, [a, b]]) => `<linearGradient id="${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join("");
 async function draw(name, width, height, view, body) {
+  if (chosen.length && !chosen.includes(name)) return;
   await page.setViewportSize({ width, height });
   await page.setContent(`<body style="margin:0;background:none"><svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${view}"><defs>${defs}</defs>${body}</svg>`);
   await page.waitForFunction(() => [...document.querySelectorAll("image")].every((i) => i.getBBox().width));

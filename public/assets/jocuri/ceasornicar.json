@@ -1,0 +1,62 @@
+{
+ "jocuri": [
+  {
+   "id": "ceasornicar",
+   "age": "7-8",
+   "title": "Ceasornicarul",
+   "icon": "⏰",
+   "scene": "iarna",
+   "color": "#D6E6FA",
+   "niveluri": [
+    {
+     "titlu": "Ora fixă",
+     "runde": [
+      {"mec": "ceas", "say": "Ceasul din turn s-a oprit! Pune-l la patru fix.", "ora": "4:00", "start": "3:30", "pas": 15},
+      {"mec": "ceas", "say": "Un ceas de bucătărie, reparat. Ce oră arată?", "ora": "9:00", "variante": ["ora 9", "ora 12", "ora 10"]},
+      {"mec": "ceas", "say": "Cocoșul cântă la șase fix. Pregătește-i ceasul!", "ora": "6:00", "start": "5:30", "pas": 15},
+      {"mec": "ceas", "say": "Pe masă sunt trei ceasuri. Care arată ora două fix?", "ceasuri": ["2:00", "12:10", "10:00"]},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "ceas", "say": "Clopoțelul sună la zece fix. Pune ceasul!", "ora": "10:00", "start": "9:30", "pas": 15},
+        {"mec": "ceas", "say": "Trenulețul pleacă la ora unu fix. Pune ceasul!", "ora": "1:00", "start": "12:30", "pas": 15}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Jumătate și sfert",
+     "runde": [
+      {"mec": "ceas", "say": "Ceasul lui Hopi trebuie să arate două și jumătate.", "ora": "2:30", "start": "2:00", "pas": 15},
+      {"mec": "ceas", "say": "Care ceas arată patru și jumătate?", "ceasuri": ["4:30", "5:30", "6:20"]},
+      {"mec": "ceas", "say": "La cinci și un sfert vin musafirii. Potrivește ceasul!", "ora": "5:15", "start": "4:45", "pas": 15},
+      {"mec": "ceas", "say": "Lio a găsit un ceas vechi. Ce oră arată?", "ora": "10:45", "variante": ["11 fără un sfert", "10 și un sfert", "11 și un sfert"]},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "ceas", "say": "Spectacolul începe la șapte fără un sfert. Potrivește ceasul!", "ora": "6:45", "start": "6:15", "pas": 15},
+        {"mec": "ceas", "say": "Care ceas arată opt și un sfert?", "ceasuri": ["8:15", "3:40", "7:45"]}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Peste câteva minute",
+     "runde": [
+      {"mec": "ceas", "say": "Acum e ora două. Prăjitura e gata peste douăzeci de minute. Arată ora aceea!", "ora": "2:20", "start": "2:00", "pas": 5, "gata": "La două și douăzeci mâncăm prăjitură!"},
+      {"mec": "ceas", "say": "Acum e ora de pe ceas. Ce oră va fi peste o jumătate de oră?", "ora": "1:15", "variante": ["2 fără un sfert", "1 și jumătate", "2 și un sfert"]},
+      {"mec": "ceas", "say": "Acum e ora de pe ceas. Mia vine peste zece minute. Pune ora ei!", "ora": "4:05", "start": "3:55", "pas": 5, "gata": "Mia vine la patru și cinci!"},
+      {"mec": "ceas", "say": "Pufi a ajuns acum o oră. Ceasul arată ora de acum. La ce oră a ajuns?", "ora": "5:00", "variante": ["ora 4", "ora 6", "ora 5"]},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "ceas", "say": "Filmul începe peste douăzeci și cinci de minute. Pune ceasul la ora aceea!", "ora": "6:55", "start": "6:30", "pas": 5, "gata": "La șapte fără cinci începe filmul!"},
+        {"mec": "ceas", "say": "Ceasul a rămas în urmă cu un sfert de oră. Dă-l înainte!", "ora": "12:05", "start": "11:50", "pas": 5, "gata": "Acum merge bine: douăsprezece și cinci!"}
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

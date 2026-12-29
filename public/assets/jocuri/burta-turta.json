@@ -1,0 +1,59 @@
+{
+ "jocuri": [
+  {
+   "id": "burta-turta",
+   "age": "7-8",
+   "title": "Burtă sau turtă?",
+   "icon": "🥨",
+   "scene": "pajiste",
+   "color": "#FBE3B4",
+   "niveluri": [
+    {
+     "titlu": "Doar literele",
+     "runde": [
+      {"mec": "urma", "say": "Scrie b: întâi bățul, apoi burta plină, în față.", "semn": "b", "ajutor": "punct"},
+      {"mec": "alege", "say": "O literă s-a rătăcit printre celelalte. Care?", "pic": "b b d b", "buna": "d", "rele": ["b", "p"], "cate": 3},
+      {"mec": "urma", "say": "Scrie d: întâi turta, în spate, apoi bățul.", "semn": "d", "ajutor": "punct"},
+      {"mec": "alege", "say": "Privește bine! Ce literă nu e la fel ca restul?", "pic": "d d d b d", "buna": "b", "rele": ["d", "p"], "cate": 3},
+      {"mec": "urma", "say": "Acum amândouă: b, apoi d. Burta și turta stau față în față!", "semn": "bd", "ajutor": "punct"}
+     ]
+    },
+    {
+     "titlu": "În cuvinte",
+     "runde": [
+      {"mec": "alege", "say": "Care cuvânt e scris corect?", "pic": "🍬", "buna": "bomboană", "rele": ["domboană", "bomdoană"], "cate": 3},
+      {"mec": "alege", "say": "Litera se ascunde în mijlocul cuvântului. Care e scris corect?", "pic": "🌂", "buna": "umbrelă", "rele": ["umdrelă", "umprelă"], "cate": 3},
+      {"mec": "cos", "say": "Prima literă a fugit iar! Cuvântul începe cu b sau cu d?", "groups": [{"name": "b, burta în față", "items": ["🦉 _ufniță", "🐋 _alenă", "🥦 _roccoli"]}, {"name": "d, turta în spate", "items": ["🐉 _ragon", "🚿 _uș", "🖐️ _egete"]}]},
+      {"mec": "alege", "say": "Ursul alb cu ochelari negri! Care cuvânt e scris corect?", "pic": "🐼", "buna": "panda", "rele": ["panba", "panpa"], "cate": 3},
+      {"mec": "alege", "say": "Pe el trecem râul. Care cuvânt e scris corect?", "pic": "🌉", "buna": "pod", "rele": ["pob", "bod"], "cate": 3}
+     ]
+    },
+    {
+     "titlu": "În propoziții",
+     "runde": [
+      {"mec": "alege", "say": "fraza", "pic": "Mia are … ochi.", "buna": "doi", "rele": ["boi", "poi"], "cate": 3},
+      {"mec": "alege", "say": "fraza", "pic": "Sticla are un …", "buna": "dop", "rele": ["bob", "pop"], "cate": 3},
+      {"mec": "alege", "say": "fraza", "pic": "Hopi sare în …", "buna": "baltă", "rele": ["daltă", "paltă"], "cate": 3},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "alege", "say": "fraza", "pic": "Vântul … în geam.", "buna": "bate", "rele": ["date", "pate"], "cate": 3},
+        {"mec": "alege", "say": "fraza", "pic": "Lio … toba tare.", "buna": "bate", "rele": ["date", "pate"], "cate": 3}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "alege", "say": "fraza", "pic": "Merele sunt …", "buna": "bune", "rele": ["dune", "pune"], "cate": 3},
+        {"mec": "alege", "say": "fraza", "pic": "Ghiozdanul stă pe …", "buna": "bancă", "rele": ["dancă", "pancă"], "cate": 3}
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "replici": {
+  "fraza": "Citește propoziția. Care cuvânt se potrivește?"
+ }
+}

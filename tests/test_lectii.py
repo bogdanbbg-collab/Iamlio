@@ -241,12 +241,32 @@ class Practice(unittest.TestCase):
             for change in bad:
                 self.assertTrue(list(check({**good, **change})), {**good, **change})
 
+    def test_mistakes_are_found_in_roads_letters_to_gather_plans_and_budgets(self):
+        import verifica_lectii
+        road = {"mec": "urma", "drum": "spirala", "cine": "🐌", "spre": "🍓"}
+        gather = {"mec": "labirint", "cum": "pasi", "cine": "pufi", "harta": ["S.l", "#.#", "i.T"], "aduna": "LI", "semne": {"T": "⭐"}}
+        plan = {"mec": "labirint", "cum": "comenzi", "locuri": 5, "harta": ["#.T", "#.#", "#S#"], "semne": {"T": "⭐"}, "plan": ["inainte", "inainte", "stanga"]}
+        shop = {"mec": "piata", "buget": 10, "cate": 2, "marfa": [["🥕", 3, "morcovi"], ["🍋", 4, "lămâi"], ["🍐", 6, "pere"]]}
+        for good, bad in ((road, [{"drum": "luna"}, {"semn": "A"}, {"cine": None}, {"ajutor": "punct"}]),
+                          ({"mec": "urma", "semn": "A", "ajutor": "memorie"}, [{"ajutor": "deloc"}]),
+                          ({"mec": "ceas", "ceasuri": ["2:00", "12:10"]}, [{"ceasuri": ["2:00"]}, {"ceasuri": ["2:00", "2:00"]}, {"ceasuri": ["2:00", "14:00"]}]),
+                          ({"mec": "scena", "scena": "curte", "loc": "in-cos", "cine": "mia"}, [{"cine": "ion"}, {"scena": "copil", "loc": "cap"}]),
+                          (gather, [{"aduna": "LO"}, {"aduna": "LL"}, {"aduna": None}, {"cine": "masina"}, {"harta": ["S.l", "#.#", "i#T"]}, {"harta": ["STl", "#.#", "i.#"]}]),
+                          (plan, [{"plan": ["inainte", "inainte", "dreapta", "inainte"]}, {"plan": ["sari"]}, {"plan": []}, {"plan": ["inainte"] * 6}, {"cum": "intoarceri"}]),
+                          (shop, [{"buget": 11}, {"cate": 3}, {"marfa": [["🥕", 3], ["🍋", 4], ["🍐", 6]]},
+                                  {"marfa": [["🥕", 4, "morcovi"], ["🍋", 4, "lămâi"], ["🍐", 6, "pere"]]}])):
+            check = verifica_lectii.PRACTICE[good["mec"]]
+            self.assertEqual(list(check(good)), [], good)
+            for change in bad:
+                changed = {k: x for k, x in {**good, **change}.items() if x is not None}
+                self.assertTrue(list(check(changed)), changed)
+
     def test_the_drawn_notes_are_the_ones_checked(self):
         import verifica_lectii
         script = (lectii.ASSETS / "js" / "mecanici.js").read_text(encoding="utf-8")
         drawn = {int(x) for x in re.findall(r"(\d+): \[\"#", script.split("var NOTES = {")[1].split("};")[0])}
         self.assertEqual(drawn, verifica_lectii.LEI)
-        for good in ("@bani 5 1", "@degete 10", "@ceas 3:30"):
+        for good in ("@bani 5 1", "@degete 10", "@degete 7 ascunse", "@ceas 3:30"):
             self.assertTrue(verifica_lectii.made(good))
         for bad in ("@bani 2", "@bani 5 1 1 1 1", "@degete 11", "@bani "):
             self.assertFalse(verifica_lectii.made(bad))

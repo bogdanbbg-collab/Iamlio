@@ -1,0 +1,56 @@
+{
+ "jocuri": [
+  {
+   "id": "piata",
+   "age": "7-8",
+   "title": "La piață cu Lio",
+   "icon": "🧺",
+   "scene": "gradina",
+   "color": "#D8F0D0",
+   "niveluri": [
+    {
+     "titlu": "Suma exactă",
+     "runde": [
+      {"mec": "piata", "say": "Brânza costă opt lei. Pune pe tejghea exact atât!", "marfa": [["🧀", 8]], "bani": [1, 5, 10]},
+      {"mec": "piata", "say": "Pepenele e mare: doisprezece lei. Cum îi plătești?", "marfa": [["🍉", 12]], "bani": [1, 5, 10]},
+      {"mec": "piata", "say": "O roșie uriașă și un castravete. Adună prețurile, apoi plătește!", "marfa": [["🍅", 7], ["🥒", 2]], "bani": [1, 5, 10]},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "piata", "say": "Mierea costă douăzeci și cinci de lei. Pune suma exactă!", "marfa": [["🍯", 25]], "bani": [1, 5, 10, 20]},
+        {"mec": "piata", "say": "Coșul costă douăzeci și unu de lei. Pune suma exactă!", "marfa": [["🧺", 21]], "bani": [1, 5, 10, 20]}
+       ]
+      },
+      {"mec": "piata", "say": "Struguri și pere pentru toți prietenii. Cât plătești cu totul?", "marfa": [["🍇", 14], ["🍐", 9]], "bani": [1, 5, 10, 20]}
+     ]
+    },
+    {
+     "titlu": "Restul",
+     "runde": [
+      {"mec": "piata", "say": "Acum vinzi tu! Mia cumpără un covrig și dă cinci lei. Dă-i restul!", "marfa": [["🥨", 3]], "bani": [1, 5], "platit": 5},
+      {"mec": "piata", "say": "Lio ia un fursec și plătește cu zece lei. Cât îi dai înapoi?", "marfa": [["🍪", 4]], "bani": [1, 5, 10], "platit": 10},
+      {"mec": "piata", "say": "Hopi cumpără cărți și dă cincizeci de lei. Pune-i restul!", "marfa": [["📚", 35]], "bani": [1, 5, 10, 20], "platit": 50},
+      {"mec": "piata", "say": "Pufi ia lapte și pâine și dă douăzeci de lei. Adună, apoi dă-i restul!", "marfa": [["🥛", 8], ["🥖", 6]], "bani": [1, 5, 10], "platit": 20},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "piata", "say": "Bunica ia un tort și dă o sută de lei. Pune-i restul!", "marfa": [["🎂", 70]], "bani": [5, 10, 20, 50], "platit": 100},
+        {"mec": "piata", "say": "Bunicul ia o plantă și dă o sută de lei. Pune-i restul!", "marfa": [["🪴", 55]], "bani": [5, 10, 20, 50], "platit": 100}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Atât și nimic mai mult",
+     "runde": [
+      {"mec": "piata", "say": "Alege două lucruri care costă, împreună, exact zece lei!", "buget": 10, "cate": 2, "marfa": [["🥕", 3, "morcovi"], ["🍋", 4, "lămâi"], ["🍐", 6, "pere"], ["🍍", 8, "ananas"]]},
+      {"mec": "piata", "say": "Ai douăzeci de lei și vrei să-i cheltui pe toți. Ce două lucruri iei?", "buget": 20, "cate": 2, "marfa": [["🍎", 8, "mere"], ["🍇", 12, "struguri"], ["🥖", 5, "o baghetă"], ["🧀", 11, "brânză"]]},
+      {"mec": "piata", "say": "Acum treizeci de lei, tot pe două lucruri. Care merg împreună?", "buget": 30, "cate": 2, "marfa": [["🪁", 18, "un zmeu"], ["⚽", 14, "o minge"], ["📕", 16, "o carte"], ["🧩", 11, "un puzzle"]]},
+      {"mec": "piata", "say": "Pentru picnic, alege trei lucruri de exact douăzeci și cinci de lei!", "buget": 25, "cate": 3, "marfa": [["🍞", 6, "pâine"], ["🥛", 9, "lapte"], ["🍯", 14, "miere"], ["🧀", 10, "brânză"]]},
+      {"mec": "piata", "say": "Cadouri de cincizeci de lei! Care două costă, împreună, exact atât?", "buget": 50, "cate": 2, "marfa": [["🧸", 28, "un ursuleț"], ["🎒", 35, "un ghiozdan"], ["🎨", 22, "culori"], ["🧣", 19, "un fular"]]}
+     ]
+    }
+   ]
+  }
+ ]
+}

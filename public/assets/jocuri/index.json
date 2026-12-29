@@ -141,6 +141,96 @@
    "fisier": "urmeaza",
    "color": "#CFEAF7",
    "vechi": true
+  },
+  {
+   "id": "ascunselea",
+   "age": "3-4",
+   "title": "Unde s-a ascuns Mia?",
+   "icon": "🙈",
+   "scene": "gradina",
+   "niveluri": 3,
+   "fisier": "ascunselea",
+   "color": "#FFD9E4"
+  },
+  {
+   "id": "burta-turta",
+   "age": "7-8",
+   "title": "Burtă sau turtă?",
+   "icon": "🥨",
+   "scene": "pajiste",
+   "niveluri": 3,
+   "fisier": "burta-turta",
+   "color": "#FBE3B4"
+  },
+  {
+   "id": "capitan",
+   "age": "7-8",
+   "title": "Căpitanul Lio",
+   "icon": "🚢",
+   "scene": "lac",
+   "niveluri": 3,
+   "fisier": "capitan",
+   "color": "#CDEBF7"
+  },
+  {
+   "id": "ceasornicar",
+   "age": "7-8",
+   "title": "Ceasornicarul",
+   "icon": "⏰",
+   "scene": "iarna",
+   "niveluri": 3,
+   "fisier": "ceasornicar",
+   "color": "#D6E6FA"
+  },
+  {
+   "id": "drumulet",
+   "age": "3-4",
+   "title": "Drumul cu degetul",
+   "icon": "🐾",
+   "scene": "gradina",
+   "niveluri": 3,
+   "fisier": "drumulet",
+   "color": "#D9F0C4"
+  },
+  {
+   "id": "labirint",
+   "age": "5-6",
+   "title": "Labirintul lui Pufi",
+   "icon": "🧭",
+   "scene": "padure",
+   "niveluri": 3,
+   "fisier": "labirint",
+   "color": "#CFE8FF"
+  },
+  {
+   "id": "piata",
+   "age": "7-8",
+   "title": "La piață cu Lio",
+   "icon": "🧺",
+   "scene": "gradina",
+   "niveluri": 3,
+   "fisier": "piata",
+   "color": "#D8F0D0"
+  },
+  {
+   "id": "urme-litere",
+   "age": "5-6",
+   "title": "Scriu cu degetul",
+   "icon": "✍️",
+   "scene": "toamna",
+   "niveluri": 3,
+   "fisier": "urme-litere",
+   "color": "#FFE3C2"
+  },
+  {
+   "id": "zece",
+   "age": "5-6",
+   "title": "Prietenii lui zece",
+   "icon": "🖐️",
+   "scene": "apus",
+   "niveluri": 3,
+   "fisier": "zece",
+   "color": "#FFE0B8"
   }
  ]
 }

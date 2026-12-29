@@ -9,6 +9,7 @@ variantele. Nu poate judeca dacă o afirmație e adevărată; asta o fac verific
 import re
 import sys
 from collections import Counter
+from itertools import combinations
 from pathlib import Path
 
 import lectii
@@ -58,12 +59,28 @@ def check_practice(lesson):
             yield f"practica {n}: {problem}"
 
 
+def roads():
+    """Drumurile fără litere ale mecanicii „urma” (`drum`)."""
+    text = (lectii.ASSETS / "js" / "mecanici.js").read_text(encoding="utf-8")
+    return set(re.findall(r'^    "([a-z]+)": ', text.split("var ROADS = {")[1].split("};")[0], re.M))
+
+
 def check_trace(s):
+    if s.get("ajutor") not in (None, "punct", "memorie"):
+        yield "`ajutor` e punct sau memorie; fără el, se văd săgeata și punctele"
+    if "drum" in s:
+        if s["drum"] not in roads() or "semn" in s or "ajutor" in s or not s.get("cine") or not s.get("spre"):
+            yield "un drum: `drum` din ROADS (mecanici.js), `cine` merge și `spre` ce, fără `semn` și `ajutor`"
+        return
     if not 1 <= len(s.get("semn", "")) <= 2 or set(s["semn"]) - signs():
         yield f"„{s.get('semn')}” nu se poate scrie cu degetul (unul sau două semne din mecanici.js)"
 
 
 def check_clock(s):
+    if "ceasuri" in s:
+        if not 2 <= len(s["ceasuri"]) <= 4 or len(set(s["ceasuri"])) != len(s["ceasuri"]) or not all(CLOCK.fullmatch(f"@ceas {x}") for x in s["ceasuri"]):
+            yield "`ceasuri`: 2–4 ore diferite, scrise ca 3:30 (prima e cea bună)"
+        return
     if not CLOCK.fullmatch(f"@ceas {s.get('ora')}"):
         yield f"ora „{s.get('ora')}” nu e scrisă ca 3:30"
         return
@@ -89,31 +106,52 @@ def spots():
 def check_scene(s):
     if s.get("loc") not in spots().get(s.get("scena"), ()):
         yield f"locul „{s.get('loc')}” nu e în scena „{s.get('scena')}” (vezi SCENES din mecanici.js)"
+    if "cine" in s and (s["cine"] not in FRIENDS or s.get("scena") not in ("camera", "odaie", "curte")):
+        yield "`cine` (lio, mia, pufi, hopi) se ascunde doar în camera, odaie sau curte"
 
 
-ROAD = re.compile(r"[.ST\d]")
 WAYS = {"sus": (0, -1), "dreapta": (1, 0), "jos": (0, 1), "stanga": (-1, 0)}
 
 
-def shortest(rows, way, turning):
+def move(rows, state, command, wanted=""):
+    """Unde ajunge după o comandă (inainte, stanga, dreapta sau, la „pasi”, o direcție 0–3); None = drum închis. Starea: x, y, direcția, câte
+    litere din `wanted` a strâns; sosirea se deschide după ultima."""
+    x, y, way, got = state
+    if command in ("stanga", "dreapta"):
+        return x, y, (way + (3 if command == "stanga" else 1)) % 4, got
+    way = way if command == "inainte" else command
+    x, y = x + list(WAYS.values())[way][0], y + list(WAYS.values())[way][1]
+    here = rows[y][x] if 0 <= y < len(rows) and 0 <= x < len(rows[0]) else "#"
+    got += got < len(wanted) and here == wanted[got]
+    return (x, y, way, got) if re.fullmatch(r"[.STa-z\d]", here) and (here != "T" or got == len(wanted)) else None
+
+
+def start_of(rows, way):
+    return next((x, y, list(WAYS).index(way), 0) for y, row in enumerate(rows) for x, c in enumerate(row) if c == "S")
+
+
+def shortest(rows, way, turning, wanted=""):
     """Câte comenzi are cel mai scurt drum de la S la T, fără capetele greșite (cifrele); None dacă nu se poate ajunge."""
-    ways = list(WAYS.values())
-    start = next((x, y) for y, row in enumerate(rows) for x, c in enumerate(row) if c == "S")
-    now, seen, count = {(*start, list(WAYS).index(way))}, set(), 0
+    now, seen, count = {start_of(rows, way)}, set(), 0
     while now:
-        if any(rows[y][x] == "T" for x, y, _ in now):
+        if any(rows[y][x] == "T" for x, y, *_ in now):
             return count
         seen |= now
-        after = set()
-        for x, y, w in now:
-            turned = {(w + 3) % 4, (w + 1) % 4} if turning else set()
-            after |= {(x, y, t) for t in turned}
-            for t in ({w} if turning else range(4)):
-                to = (x + ways[t][0], y + ways[t][1])
-                if 0 <= to[0] < len(rows[0]) and 0 <= to[1] < len(rows) and rows[to[1]][to[0]] in ".ST":
-                    after.add((*to, t))
-        now, count = after - seen, count + 1
+        after = {move(rows, state, c, wanted) for state in now for c in (("inainte", "stanga", "dreapta") if turning else range(4))}
+        now, count = {t for t in after if t and not rows[t[1]][t[0]].isdigit()} - seen, count + 1
     return None
+
+
+def arrives(rows, way, plan):
+    """Ajunge șirul acesta de comenzi la T? Lio se oprește la primul drum închis, iar la T, chiar dacă au mai rămas comenzi."""
+    state = start_of(rows, way)
+    for command in plan:
+        state = move(rows, state, command)
+        if not state or rows[state[1]][state[0]].isdigit():
+            return False
+        if rows[state[1]][state[0]] == "T":
+            return True
+    return False
 
 
 def check_maze(s):
@@ -122,19 +160,28 @@ def check_maze(s):
         yield "harta are 3–5 rânduri egale, de 3–5 pătrate"
         return
     text = "".join(rows)
-    if text.count("S") != 1 or text.count("T") != 1 or not re.fullmatch(r"[.#A-Z\d]+", text):
+    if text.count("S") != 1 or text.count("T") != 1 or not re.fullmatch(r"[.#A-Za-z\d]+", text):
         yield "harta are o singură plecare (S), o singură sosire (T) și doar semnele . # A–Z 0–9"
         return
-    if set(re.sub(r"[.#S]", "", text)) != set(signs_):
+    if set(re.sub(r"[.#Sa-z]", "", text)) != set(signs_):
         yield "fiecare literă și cifră de pe hartă (în afară de S) are imaginea ei în `semne`, și nimic în plus"
-    if s.get("cum") not in ("pasi", "intoarceri", "comenzi") or s.get("spre", "sus") not in WAYS or s.get("cine", "lio") not in ("lio", "masina"):
-        yield "`cum` = pasi, intoarceri sau comenzi; `spre` = sus, dreapta, jos, stanga; `cine` = lio sau masina"
+    seen_from_above = s.get("cum") != "pasi"
+    if s.get("cum") not in ("pasi", "intoarceri", "comenzi") or s.get("spre", "sus") not in WAYS or \
+            s.get("cine", "lio") not in ({"lio", "masina"} if seen_from_above else FRIENDS):
+        yield "`cum` = pasi, intoarceri sau comenzi; `spre` = sus, dreapta, jos, stanga; `cine` = lio sau masina (la pasi: lio, mia, pufi, hopi)"
         return
-    way = shortest(rows, s.get("spre", "sus"), s["cum"] != "pasi")
+    wanted = s.get("aduna", "").lower()
+    if sorted(re.sub(r"[^a-z]", "", text)) != sorted(wanted) or len(set(wanted)) != len(wanted) or "aduna" in s and not 2 <= len(wanted) <= 5:
+        yield "`aduna`: 2–5 litere diferite, fiecare o singură dată pe hartă, scrisă mic"
+        return
+    way = shortest(rows, s.get("spre", "sus"), seen_from_above, wanted)
     if way is None:
         yield "nu există drum de la S la T"
     elif s["cum"] == "comenzi" and not way <= s.get("locuri", 0) <= 8:
         yield f"`locuri` trebuie să fie între {way} (drumul cel mai scurt) și 8"
+    if "plan" in s and (s["cum"] != "comenzi" or not 1 <= len(s["plan"]) <= s.get("locuri", 0) or set(s["plan"]) - {"inainte", "stanga", "dreapta"}
+                        or arrives(rows, s.get("spre", "sus"), s["plan"])):
+        yield "`plan`: comenzi care încap în șir, dar nu ajung la sosire (copilul le repară)"
     same = [c for c in signs_ if c.isdigit() and signs_[c] == signs_.get("T")]
     if same and not re.search(r"stâng|drea?pt", s.get("say", "")) and "en" not in s:
         yield "capetele de drum arată la fel, deci replica trebuie să spună încotro"
@@ -161,6 +208,13 @@ def check_fingers(s):
 
 
 def check_market(s):
+    if "buget" in s:
+        prices = [m[1] for m in s.get("marfa") or [] if len(m) == 3 and m[2] and EMOJI.fullmatch(m[0]) and type(m[1]) is int and m[1] > 0]
+        if not 3 <= len(prices) <= 4 or len(prices) != len(s["marfa"]) or not 2 <= s.get("cate", 0) < len(prices):
+            yield "la `buget`: 3–4 produse [emoji, preț, nume], din care se aleg `cate` (cel puțin două, nu toate)"
+        elif sum(sum(c) == s["buget"] for c in combinations(prices, s["cate"])) != 1:
+            yield f"trebuie exact o alegere de {s['cate']} produse care costă {s['buget']} lei"
+        return
     goods, notes = s.get("marfa") or [], s.get("bani") or []
     if not 1 <= len(goods) <= 2 or any(not EMOJI.fullmatch(icon) or type(price) is not int or price < 1 for icon, price in goods):
         yield "`marfa`: unul sau două produse, [emoji, preț în lei întregi]"
@@ -198,7 +252,7 @@ def made(text):
     if text.startswith("@bani "):
         values = text[6:].split(" ")
         return len(values) <= 4 and all(v.isdigit() and int(v) in LEI for v in values)
-    return bool(CLOCK.fullmatch(text) or re.fullmatch(r"@degete (\d|10)", text)
+    return bool(CLOCK.fullmatch(text) or re.fullmatch(r"@degete (\d|10)( ascunse)?", text)
                 or re.fullmatch(r"@forma (cerc|patrat|triunghi|stea|inima)( rosu| galben| albastru| verde| mov)?( mic| mijlociu)?", text))
 
 

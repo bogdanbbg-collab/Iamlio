@@ -86,6 +86,24 @@ window.Mecanici = (function () {
     "9": ["M80 32C80 -11 18 -11 18 32C18 72 80 72 80 32C80 68 68 94 38 100"]
   };
 
+  // Drumurile fără litere (o.drum): cineva merge pe ele până la ce caută. Spiralele au 32 de unități între ture, ca degetul să nu sară
+  // de pe una pe alta.
+  var ROADS = {
+    "drept": "M0 0L135 0",
+    "cade": "M0 0L0 130",
+    "coboara": "M0 0L125 110",
+    "urca": "M0 110L125 0",
+    "pod": "M0 95C10 -28 130 -28 140 95",
+    "vale": "M0 0C10 125 105 140 145 45",
+    "cotit": "M15 0C130 0 125 65 65 65C5 65 0 130 115 130",
+    "ocol": "M120 0C-35 0 -35 125 120 125",
+    "val": "M0 45C15 0 35 0 50 45C65 90 85 90 100 45C115 0 135 0 150 45",
+    "bucla": "M0 110C70 110 125 90 125 45C125 -10 45 -10 45 45C45 90 100 110 170 110",
+    "valuri": "M50 0C-5 14 -5 28 50 42C105 56 105 70 50 84C-5 98 -5 112 50 126C105 140 105 154 50 168",
+    "spirala": "M150 75A75 75 0 0 0 0 75A59 59 0 0 0 118 75A43 43 0 0 0 32 75A27 27 0 0 0 86 75",
+    "desfasurata": "M64 75A27 27 0 0 1 118 75A43 43 0 0 1 32 75A59 59 0 0 1 150 75A75 75 0 0 1 0 75"
+  };
+
   var STEP = 2;    // la câte unități se măsoară drumul
   var AHEAD = 28;  // cât poate sări degetul înainte pe drum, dintr-o mișcare
   var BACK = 14;   // cât de aproape de punctul verde se reia urma, după ce degetul a ieșit din drum
@@ -112,18 +130,21 @@ window.Mecanici = (function () {
     return dots;
   }
 
+  // Ce scrie copilul: o.semn (una sau două litere ori cifre) sau o.drum (din ROADS), pe care o.cine merge până la o.spre.
+  // o.ajutor: fără el, se văd săgeata și punctele; „punct” = doar punctul de pornire; „memorie” = litera se ascunde când începe
+  // scrisul. După două încercări fără spor, trăsătura de acum primește tot ajutorul.
   add("urma", function (o, tools, done) {
     var strokes = []; // { path, fill, points, length, dots, color }
     var box = el("div", "mec-urma");
     var board = svg("svg", { "aria-hidden": "true" }, box);
-    var layers = ["drum", "umplut", "semne"].map(function (name) { return svg("g", { "class": "urma-" + name }, board); });
+    var layers = ["drum", "umplut", "semne", "calator"].map(function (name) { return svg("g", { "class": "urma-" + name }, board); });
     var next = button("urma-punct"); // peste punctul numerotat care urmează: pentru atingere, tastatură și cititoare de ecran
     box.appendChild(next);
     J.area.appendChild(box);
 
     var frame = [Infinity, Infinity, -Infinity, -Infinity];
-    Array.from(o.semn).forEach(function (sign, n) {
-      SIGNS[sign].forEach(function (d, i) {
+    (o.drum ? [o.drum] : Array.from(o.semn)).forEach(function (sign, n) {
+      (o.drum ? [ROADS[sign]] : SIGNS[sign]).forEach(function (d, i) {
         var move = { transform: "translate(" + n * 112 + " 0)", d: d };
         var path = svg("path", move, layers[0]);
         var stroke = { fill: svg("path", move, layers[1]), length: path.getTotalLength(), points: [], sign: sign, color: COLORS[i % 4] };
@@ -139,7 +160,7 @@ window.Mecanici = (function () {
         strokes.push(stroke);
       });
     });
-    var MARGIN = 17;
+    var MARGIN = o.drum ? 26 : 17;
     var view = [frame[0] - MARGIN, frame[1] - MARGIN, frame[2] - frame[0] + 2 * MARGIN, frame[3] - frame[1] + 2 * MARGIN];
     board.setAttribute("viewBox", view.join(" "));
 
@@ -147,6 +168,32 @@ window.Mecanici = (function () {
     var at = 0;      // până unde a ajuns pe ea (câte puncte măsurate)
     var started = false; // punctul verde a fost atins
     var over = false;
+    var fails = 0;       // încercări fără spor la trăsătura de acum
+    var peek = false;    // litera ascunsă se mai arată o dată, după ce Lio a repetat cerința
+    var traveller = null, target = null;
+
+    function helped() { return !o.ajutor || fails >= J.HINT_AFTER; }
+
+    // Cine merge pe drum și ce caută, desenați peste el, cu mijlocul în locul p.
+    function figure(what, size) {
+      var node = svg("image", { width: size, height: size }, layers[3]);
+      node.setAttribute("href", what[0] === "@" ? Iamlio.versioned("assets/img/lume/" + what.slice(1) + ".webp") : Iconite.url(what));
+      return { node: node, size: size };
+    }
+
+    function stand(who, p, dx, dy) {
+      var flip = who === traveller && o.intors; // iconița privește spre stânga, iar drumul merge spre dreapta
+      who.node.setAttribute("x", (flip ? -1 : 1) * (p.x + (dx || 0)) - who.size / 2);
+      who.node.setAttribute("y", p.y + (dy || 0) - who.size / 2);
+      if (flip) who.node.setAttribute("transform", "scale(-1 1)");
+    }
+
+    if (o.drum) {
+      box.classList.add("e-drum", "drum-" + (o.lat ? "lat" : "ingust"));
+      target = figure(o.spre, 40);
+      stand(target, strokes[0].points[strokes[0].points.length - 1]);
+      traveller = figure(o.cine, 36);
+    } else if (o.ajutor) box.classList.add("cu-" + o.ajutor);
 
     function stroke() { return strokes[now]; }
 
@@ -183,17 +230,22 @@ window.Mecanici = (function () {
       fill(s, at / (s.points.length - 1));
       layers[2].textContent = "";
       var points = s.points;
-      svg("polyline", { "class": "urma-linie", points: points.slice(at).map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ") }, layers[2]);
+      var help = helped();
+      box.classList.toggle("e-ascuns", o.ajutor === "memorie" && !help && !peek && (started || now > 0));
+      if (traveller) stand(traveller, points[at]);
+      if (help) svg("polyline", { "class": "urma-linie", points: points.slice(at).map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ") }, layers[2]);
       var goal = dot();
       // se văd doar următoarele trei puncte (unde linia se întoarce peste ea, celelalte ar încurca), cel verde deasupra
       for (var n = Math.min(goal + 2, s.dots.length - 1); n >= goal; n--) {
         var p = points[s.dots[n]];
-        svg("circle", { cx: p.x, cy: p.y, r: 7.5, "class": n ? (n === goal ? "e-urmatorul" : "") : "e-start" }, layers[2]);
-        svg("text", { x: p.x, y: p.y, dy: ".35em" }, layers[2]).textContent = n + 1;
+        if (n && (!help || traveller && n === s.dots.length - 1)) continue; // la capăt e chiar ce caută
+        svg("circle", { cx: p.x, cy: p.y, r: traveller ? 5 : 7.5, "class": n ? (n === goal ? "e-urmatorul" : "") : "e-start" }, layers[2]);
+        if (help && !traveller) svg("text", { x: p.x, y: p.y, dy: ".35em" }, layers[2]).textContent = n + 1; // la drumuri, nimic de citit
       }
       if (started) svg("circle", { cx: points[at].x, cy: points[at].y, r: 7.5, "class": "e-start" }, layers[2]);
-      if (points.length - at > 14) { // săgeata, chiar în fața degetului
-        var from = points[at + 5], to = points[at + 13];
+      var front = traveller ? 12 : 5; // săgeata, chiar în fața degetului sau a celui care merge
+      if (help && points.length - at > front + (traveller ? 18 : 9)) {
+        var from = points[at + front], to = points[at + front + 8];
         var turn = "translate(" + (from.x + to.x) / 2 + " " + (from.y + to.y) / 2 + ") rotate(" + Math.atan2(to.y - from.y, to.x - from.x) * 180 / Math.PI + ")";
         ["urma-sageata e-contur", "urma-sageata"].forEach(function (name) {
           svg("path", { "class": name, d: "M-8 0L7 0M1 -6.5L7.5 0L1 6.5", transform: turn }, layers[2]);
@@ -206,13 +258,21 @@ window.Mecanici = (function () {
 
     function advance(to) {
       at = to;
+      peek = false;
       if (at >= stroke().points.length - 5) { // capătul se iartă
         fill(stroke(), 1);
         now++;
         at = 0;
         started = false;
+        fails = 0;
         if (now === strokes.length) {
           over = true;
+          box.classList.remove("e-ascuns");
+          if (traveller) { // au ajuns unul lângă altul
+            var last = strokes[now - 1].points;
+            stand(traveller, last[last.length - 1], -13, -5);
+            stand(target, last[last.length - 1], 13, 5);
+          }
           layers[2].textContent = "";
           next.remove();
           box.classList.add("e-gata");
@@ -247,6 +307,10 @@ window.Mecanici = (function () {
           if (gap > Math.max(BACK, reach * BACK / 22)) finger.home = null;
           else if (finger.home === null) finger.home = time;
           var tired = finger.stray > STRAY;
+          if (tired && !finger.tired) {
+            finger.tired = true;
+            missed();
+          }
           box.classList.toggle("e-asteapta", tired);
           if (finger.home === null) return;
           if (time - finger.home < DWELL) {
@@ -295,6 +359,13 @@ window.Mecanici = (function () {
       return out;
     }
 
+    // O încercare fără spor nu e o greșeală: doar aduce mai repede ajutorul.
+    function missed() {
+      if (!o.ajutor) return;
+      fails++;
+      if (fails === J.HINT_AFTER) draw();
+    }
+
     function tap() {
       if (J.isLocked() || over) return;
       var goal = stroke().dots[dot()];
@@ -324,7 +395,7 @@ window.Mecanici = (function () {
       if (finger || J.isLocked() || over) return;
       var p = where(event);
       // off: în afara drumului (urma se reia de lângă punctul verde); fresh: abia pus pe ecran, se iartă mai mult
-      finger = { id: event.pointerId, last: p, from: p, moved: false, trail: [p], off: true, fresh: true, stray: 0, before: p, home: null, back: event.timeStamp };
+      finger = { id: event.pointerId, last: p, from: p, now: now, at: at, moved: false, trail: [p], off: true, fresh: true, stray: 0, before: p, home: null, back: event.timeStamp };
       try { box.setPointerCapture(event.pointerId); } catch (e) { /* degetul s-a ridicat deja */ }
     });
     function follow(event) {
@@ -350,6 +421,7 @@ window.Mecanici = (function () {
       finger = null;
       box.classList.remove("e-asteapta");
       lifted = event.timeStamp;
+      if (mine.moved && !mine.tired && mine.now === now && at - mine.at < 5 && event.type === "pointerup") missed();
       if (mine.moved || event.type === "pointercancel" || over) return;
       if (away(mine.last, stroke().points[stroke().dots[dot()]]) < Math.max(18, 30 / scale())) tap();
     }
@@ -362,6 +434,14 @@ window.Mecanici = (function () {
     strokes.forEach(function (s) { fill(s, 0); });
     draw();
     if (window.ResizeObserver) new ResizeObserver(place).observe(box);
+    var told = false;
+    tools.heard = function () { // Lio, atins, repetă cerința, iar litera ascunsă se mai vede până se scrie iar
+      if (told && !over && o.ajutor === "memorie") {
+        peek = true;
+        draw();
+      }
+      told = true;
+    };
   });
 
   // ---------- CEAS ----------
@@ -418,6 +498,10 @@ window.Mecanici = (function () {
   }
 
   add("ceas", function (o, tools, done) {
+    if (o.ceasuri) { // găsește ceasul: primul e cel bun
+      tools.options(o.ceasuri.map(function (time) { return "@ceas " + time; }), "@ceas " + o.ceasuri[0], function () { done(); });
+      return;
+    }
     if (o.variante) { // citește ceasul
       tools.picture("@ceas " + o.ora);
       tools.options(o.variante, o.variante[0], function () { done(); });
@@ -555,6 +639,14 @@ window.Mecanici = (function () {
       "in-cutie": [140, 446, 92, "în cutie", [140, 470, 118, true, [140, 478]]],
       "in-geanta": [290, 446, 92, "în geantă", [290, 462, 118, true, [290, 478]]]
     } },
+    curte: { w: 600, h: 520, img: "scena-curte", front: "scena-curte-fata", who: "lio", ratio: 428 / 636, spots: {
+      "spate-copac": [120, 262, 92, "în spatele copacului", [152, 322, 126, true]],
+      "pe-banca": [452, 168, 92, "pe bancă", [452, 238, 128]],
+      "sub-banca": [452, 300, 92, "sub bancă", [452, 342, 88, true]],
+      "spate-piatra": [110, 402, 92, "în spatele pietrei", [110, 462, 122, true]],
+      "in-cos": [300, 440, 92, "în coș", [300, 480, 142, true]],
+      "langa-cos": [430, 440, 92, "lângă coș", [430, 494, 128]]
+    } },
     copil: { w: 560, h: 560, img: "scena-copil", spots: {
       "cap": [280, 60, 100, "capul", "pe"],
       "umar": [[208, 352], 214, 94, "umărul", "afara"],
@@ -599,6 +691,9 @@ window.Mecanici = (function () {
       "polonia": [397, 196, 92, "Polonia", "sus"]
     } }
   };
+
+  // Cine se ascunde în locul celui din scenă (o.cine): lățimea lui față de înălțime.
+  var WIDE = { lio: 426 / 633, mia: 312 / 380, pufi: 408 / 300, hopi: 560 / 378 };
 
   function layer(name, className) {
     var node = el("img", className);
@@ -649,8 +744,10 @@ window.Mecanici = (function () {
         return;
       }
       var place = spot[4];
-      var who = layer(scene.who, "scena-cine" + (place[3] ? " e-ascuns" : ""));
-      put(who, place[0] - place[2] * scene.ratio / 2, place[1] - place[2], place[2] * scene.ratio, place[2]);
+      var who = layer(o.cine || scene.who, "scena-cine" + (place[3] ? " e-ascuns" : ""));
+      var ratio = o.cine ? WIDE[o.cine] : scene.ratio;
+      var tall = place[2] * Math.min(1, (o.loc.indexOf("in-") ? 1.25 : 1) / ratio); // cine e lat stă mai mic, ca să rămână la locul lui, iar dintr-un coș să nu-i iasă picioarele
+      put(who, place[0] - tall * ratio / 2, place[1] - tall, tall * ratio, tall);
       if (o.en) write(o.en, place[4][0], place[4][1], 0, 0, "pe");
     }
 
@@ -690,6 +787,8 @@ window.Mecanici = (function () {
   // celelalte litere = clădiri (nu se trece prin ele). `semne`: ce imagine are fiecare literă sau cifră.
   // cum: „pasi” = săgeți sau atins pătratul vecin; „intoarceri” = la stânga, înainte, la dreapta, din perspectiva lui Lio (la stânga
   // înseamnă că se întoarce pe loc); „comenzi” = aceleași, puse întâi în șir (`locuri` = câte încap), apoi pornite.
+  // aduna: „LIO” = literele de strâns pe drum, în ordine; pe hartă sunt scrise mic. Sosirea se deschide după ultima.
+  // plan: la „comenzi”, un șir gata scris, cu o greșeală de găsit și de reparat.
   var WAYS = [[0, -1], [1, 0], [0, 1], [-1, 0]]; // sus, dreapta, jos, stânga
   var NAMES = ["sus", "dreapta", "jos", "stanga"];
   var SHOWN = ["în sus", "spre dreapta hărții", "în jos", "spre stânga hărții"];
@@ -700,21 +799,26 @@ window.Mecanici = (function () {
     "dreapta": ["la dreapta", "right", "M14 50V34q0-10 10-10h21M35 12l12 12-12 12"]
   };
 
+  var ROAD = /[.STa-z\d]/;
+
   function maze(o) {
     var rows = o.harta;
     var start = null;
     rows.forEach(function (row, y) {
-      if (row.indexOf("S") !== -1) start = { x: row.indexOf("S"), y: y, way: NAMES.indexOf(o.spre || "sus") };
+      if (row.indexOf("S") !== -1) start = { x: row.indexOf("S"), y: y, way: NAMES.indexOf(o.spre || "sus"), got: 0 };
     });
+    var wanted = (o.aduna || "").toLowerCase();
 
     function at(x, y) { return (rows[y] || "")[x] || "#"; }
 
     // Unde ajunge după o comandă; null = drum închis. Comenzile „pasi” sunt direcții de pe hartă, 0–3.
     function step(from, command) {
       var way = typeof command === "number" ? command : from.way;
-      if (command === "stanga" || command === "dreapta") return { x: from.x, y: from.y, way: (way + (command === "stanga" ? 3 : 1)) % 4 };
-      var to = { x: from.x + WAYS[way][0], y: from.y + WAYS[way][1], way: way };
-      return /[.ST\d]/.test(at(to.x, to.y)) ? to : null;
+      if (command === "stanga" || command === "dreapta") return { x: from.x, y: from.y, way: (way + (command === "stanga" ? 3 : 1)) % 4, got: from.got };
+      var to = { x: from.x + WAYS[way][0], y: from.y + WAYS[way][1], way: way, got: from.got };
+      var here = at(to.x, to.y);
+      if (to.got < wanted.length && here === wanted[to.got]) to.got++;
+      return ROAD.test(here) && (here !== "T" || to.got === wanted.length) ? to : null;
     }
 
     // Cel mai scurt șir de comenzi până la sosire, fără capetele greșite.
@@ -726,7 +830,7 @@ window.Mecanici = (function () {
         if (at(now.state.x, now.state.y) === "T") return now.path;
         for (var i = 0; i < commands.length; i++) {
           var to = step(now.state, commands[i]);
-          var key = to && [to.x, to.y, typeof commands[i] === "number" ? "" : to.way].join();
+          var key = to && [to.x, to.y, to.got, typeof commands[i] === "number" ? "" : to.way].join();
           if (!to || seen[key] || /\d/.test(at(to.x, to.y))) continue;
           seen[key] = true;
           queue.push({ state: to, path: now.path.concat(commands[i]) });
@@ -769,6 +873,7 @@ window.Mecanici = (function () {
     var secret = Object.keys(signs).some(function (c) { return /\d/.test(c) && signs[c] === signs.T; }); // capete la fel: Lio spune care e
     var tries = 0;
     var line = [];     // șirul de comenzi
+    var planned = (o.plan || []).join(); // încă nereparat: prima pornire arată unde e greșeala, fără să fie una a copilului
     var busy = false;  // se plimbă singur, după șirul de comenzi, sau se întoarce la plecare
 
     var box = el("div", "mec-labirint" + (program ? " cu-comenzi" : ""));
@@ -778,10 +883,12 @@ window.Mecanici = (function () {
     board.style.setProperty("--lab-n", columns);
     o.harta.forEach(function (row, y) {
       Array.from(row).forEach(function (char, x) {
-        var road = /[.ST\d]/.test(char);
+        var road = ROAD.test(char);
         var cell = road && steps ? button("lab-patrat e-drum", undefined, "Drum, rândul " + (y + 1) + ", coloana " + (x + 1)) : el("span", "lab-patrat" + (road ? " e-drum" : ""));
+        var letter = /[a-z]/.test(char);
+        if (letter) cell.classList.add("e-litera");
         if (char !== "S" && char !== ".") {
-          var picture = cell.appendChild(sign(signs[char] || TREES[(x * 2 + y * 3) % TREES.length]));
+          var picture = cell.appendChild(sign(letter ? char.toUpperCase() : signs[char] || TREES[(x * 2 + y * 3) % TREES.length]));
           picture.setAttribute("aria-hidden", "true");
           if (char === "T" && !secret) cell.classList.add("e-tinta");
         }
@@ -796,7 +903,7 @@ window.Mecanici = (function () {
     var pawn = board.appendChild(el("div", "lab-pion"));
     pawn.style.width = 100 / columns + "%";
     pawn.style.height = 100 / rows + "%";
-    var figure = pawn.appendChild(layer(steps ? "lio" : car ? "masinasus" : "liosus"));
+    var figure = pawn.appendChild(layer(steps ? o.cine || "lio" : car ? "masinasus" : "liosus"));
     if (!steps) { // după o greșeală, părțile lui Lio au culoarea butoanelor lor
       figure = el("div", "lab-intors");
       figure.appendChild(pawn.firstChild);
@@ -820,6 +927,12 @@ window.Mecanici = (function () {
       buttons[command] = node;
       keys.appendChild(node);
     });
+    var word = null; // literele de strâns: șterse până le găsește
+    if (o.aduna) {
+      word = el("div", "lab-cuvant");
+      word.setAttribute("role", "img");
+      Array.from(o.aduna).forEach(function (letter) { word.appendChild(el("span", "", letter)); });
+    }
     var slots = null, wipe = null, run = null;
     if (program) {
       slots = el("ol", "lab-sir");
@@ -847,7 +960,17 @@ window.Mecanici = (function () {
       var turn = (state.way * 90 - angle) % 360;
       angle += turn > 180 ? turn - 360 : turn < -180 ? turn + 360 : turn;
       if (!steps) figure.style.transform = "rotate(" + angle + "deg)";
-      status.textContent = (car ? "Mașina" : "Lio") + " e pe rândul " + (state.y + 1) + ", coloana " + (state.x + 1) +
+      if (word) {
+        Array.prototype.forEach.call(word.children, function (node, n) { node.classList.toggle("e-gasita", n < state.got); });
+        word.setAttribute("aria-label", "De strâns, pe rând: " + Array.from(o.aduna).join(", ") + ". Strânse: " + state.got);
+        o.harta.forEach(function (row, y) {
+          Array.from(row).forEach(function (char, x) {
+            var n = o.aduna.toLowerCase().indexOf(char);
+            if (n !== -1) cells[x + "," + y].classList.toggle("e-luata", n < state.got);
+          });
+        });
+      }
+      status.textContent = (car ? "Mașina" : FRIENDS[o.cine || "lio"]) + " e pe rândul " + (state.y + 1) + ", coloana " + (state.x + 1) +
         (steps ? "." : ", cu fața " + SHOWN[state.way] + ". În față " + (game.step(state, "inainte") ? "e drum." : "e închis.")) + goal();
       pawn.classList.remove("is-wrong");
       var shown = box.querySelector(".is-hint");
@@ -886,6 +1009,12 @@ window.Mecanici = (function () {
     }
 
     function fail() {
+      if (planned && line.join() === planned) { // planul altcuiva: se vede unde se oprește, apoi se repară
+        planned = "";
+        J.replay(pawn, "is-wrong");
+        J.notes("boing");
+        return;
+      }
       tries++;
       J.wrong(pawn);
       if (!steps) {
@@ -926,14 +1055,16 @@ window.Mecanici = (function () {
         fail();
         return;
       }
+      var more = to.got > state.got;
       state = to;
       draw();
       var here = game.at(state.x, state.y);
+      if (more) J.notes("pop");
       if (here === "T") win();
       else if (/\d/.test(here)) {
         fail();
         back();
-      } else J.notes("tap");
+      } else if (!more) J.notes("tap");
     }
 
     function walkTo(x, y) {
@@ -988,6 +1119,7 @@ window.Mecanici = (function () {
 
     box.appendChild(holder);
     holder.appendChild(board);
+    if (word) box.insertBefore(word, holder);
     var side = box.appendChild(el("div", "lab-comenzi"));
     if (slots) side.appendChild(slots);
     side.appendChild(keys);
@@ -995,6 +1127,10 @@ window.Mecanici = (function () {
     J.area.appendChild(box);
     fit(holder, board, columns / rows, function (width) { board.style.fontSize = width / columns * 0.7 + "px"; });
     draw();
+    if (o.plan) {
+      line = o.plan.slice();
+      drawLine();
+    }
     onKey = { box: box, press: function (key) {
       var way = ["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"].indexOf(key);
       if (way !== -1) {
@@ -1276,7 +1412,7 @@ window.Mecanici = (function () {
   var TOPS = [0, 22, 8, 16, 38];
 
   // O palmă privită ca palma ta: la stânga, degetul mare e în stânga. set(i, sus) ridică sau culcă degetul i.
-  function hand(right) {
+  function hand(right, hidden) {
     var node = svg("svg", { viewBox: "-6 0 252 156", "class": "mana", "aria-hidden": "true" });
     var all = svg("g", right ? { transform: "translate(240 0) scale(-1 1)" } : {}, node);
     function capsule(d, parent) { // un deget, cu marginea lui
@@ -1300,19 +1436,26 @@ window.Mecanici = (function () {
     });
     return { node: node, set: function (i, up) {
       fingers[i].up.style.display = fingers[i].root.style.display = up ? "" : "none";
-      fingers[i].down.style.display = up ? "none" : "";
+      fingers[i].down.style.display = up || hidden ? "none" : "";
     } };
   }
 
-  // Imaginea „@degete 7”, pentru explicații și întrebări.
-  function handsPicture(count) {
+  // Imaginea „@degete 7”, pentru explicații și întrebări; „@degete 7 ascunse”: cele culcate nu se văd, le acoperă o păturică.
+  function handsPicture(value) {
+    var count = parseInt(value, 10);
+    var hidden = / ascunse$/.test(value);
     var node = el("span", "maini-poza");
     node.dataset.degete = count;
     node.setAttribute("role", "img"); // spune ce se vede la fiecare mână, nu cât fac împreună
-    node.setAttribute("aria-label", "Degete ridicate: " + Math.min(5, count) + " la o mână, " + Math.max(0, count - 5) + " la cealaltă");
+    node.setAttribute("aria-label", "Degete ridicate: " + Math.min(5, count) + " la o mână, " + Math.max(0, count - 5) + " la cealaltă" +
+      (hidden ? "; celelalte sunt ascunse" : ""));
     [false, true].forEach(function (right) {
-      var one = hand(right);
+      var one = hand(right, hidden);
       for (var i = 0; i < 5; i++) one.set(i, i + (right ? 5 : 0) < count);
+      if (hidden) {
+        svg("path", { "class": "paturica", d: "M-6 100Q12 84 36 96T78 96T120 96T162 96T204 96T246 90L246 156L-6 156Z" }, one.node);
+        [30, 78, 126, 174, 222].forEach(function (x) { svg("circle", { "class": "paturica-bulina", cx: x, cy: 126, r: 6 }, one.node); });
+      }
       node.appendChild(one.node);
     });
     return node;
@@ -1422,7 +1565,77 @@ window.Mecanici = (function () {
   var ROOM = 8; // câte bancnote încap pe tejghea
 
   // o.marfa: [["🍎", 3], …]; o.bani: ce bancnote sunt în portofel. Copilul pune prețul întreg sau, cu o.platit, restul.
+  // Cu o.buget: se aleg o.cate produse care costă, împreună, exact atât.
+  function shopping(o, done) {
+    var tries = 0;
+    var game = el("div", "piata-joc piata-buget");
+    var purse = el("p", "piata-pusculita", "Ai " + lei(o.buget));
+    var shelf = el("div", "piata-raft");
+    var nodes = o.marfa.map(function (m) {
+      var node = button("piata-produs piata-alege", undefined, m[2] + ", " + lei(m[1]));
+      node.dataset.lei = m[1];
+      node.setAttribute("aria-pressed", "false");
+      node.appendChild(portrait(m[0]));
+      node.appendChild(el("span", "piata-pret", lei(m[1])));
+      node.addEventListener("click", function () {
+        if (J.isLocked()) return;
+        var on = node.getAttribute("aria-pressed") === "true";
+        if (!on && chosen().length === o.cate) { // coșul e plin: întâi se pune ceva înapoi
+          chosen().forEach(function (n) { J.replay(n, "e-puls"); });
+          return;
+        }
+        node.setAttribute("aria-pressed", on ? "false" : "true");
+        J.notes(on ? "tap" : "pop");
+        write();
+      });
+      shelf.appendChild(node);
+      return node;
+    });
+    var tell = el("p", "piata-suma");
+    tell.setAttribute("aria-live", "polite");
+
+    function price(node) { return Number(node.dataset.lei); }
+    function chosen() { return nodes.filter(function (n) { return n.getAttribute("aria-pressed") === "true"; }); }
+    function sum(list) { return list.reduce(function (total, n) { return total + price(n); }, 0); }
+    function write() { if (tries) tell.textContent = "Ai ales de " + lei(sum(chosen())); }
+
+    // Singura alegere bună: `count` produse, de la al from-lea încolo, care costă `left`.
+    function solve(from, count, left) {
+      if (!count) return left ? null : [];
+      for (var i = from; i < nodes.length; i++) {
+        var rest = solve(i + 1, count - 1, left - price(nodes[i]));
+        if (rest) return [nodes[i]].concat(rest);
+      }
+      return null;
+    }
+
+    var ready = button("pill mec-gata", "Gata!");
+    ready.addEventListener("click", function () {
+      if (J.isLocked()) return;
+      if (chosen().length === o.cate && sum(chosen()) === o.buget) {
+        game.classList.add("e-bun");
+        done();
+        return;
+      }
+      tries++;
+      J.wrong(shelf);
+      write();
+      if (tries < J.HINT_AFTER) return;
+      var good = solve(0, o.cate, o.buget);
+      nodes.forEach(function (n) { n.classList.toggle("is-hint", good.indexOf(n) !== -1); });
+    });
+    var foot = el("div", "mec-jos");
+    foot.appendChild(tell);
+    foot.appendChild(ready);
+    [purse, shelf, foot].forEach(function (node) { game.appendChild(node); });
+    J.area.appendChild(game);
+  }
+
   add("piata", function (o, tools, done) {
+    if (o.buget) {
+      shopping(o, done);
+      return;
+    }
     var price = o.marfa.reduce(function (sum, m) { return sum + m[1]; }, 0);
     var goal = o.platit ? o.platit - price : price;
     var tries = 0;
@@ -1670,5 +1883,5 @@ window.Mecanici = (function () {
     draw();
   });
 
-  return { add: add, knows: knows, play: play, run: run, clock: function (time) { return face(time).node; }, money: moneyPicture, hands: handsPicture, SIGNS: SIGNS };
+  return { add: add, knows: knows, play: play, run: run, clock: function (time) { return face(time).node; }, money: moneyPicture, hands: handsPicture, SIGNS: SIGNS, ROADS: ROADS };
 })();

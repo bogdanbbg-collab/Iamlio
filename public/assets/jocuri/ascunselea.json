@@ -1,0 +1,82 @@
+{
+ "jocuri": [
+  {
+   "id": "ascunselea",
+   "age": "3-4",
+   "title": "Unde s-a ascuns Mia?",
+   "icon": "🙈",
+   "scene": "gradina",
+   "color": "#FFD9E4",
+   "niveluri": [
+    {
+     "titlu": "În și pe",
+     "runde": [
+      {"mec": "scena", "say": "Mia s-a pitit în cutie. Găsește-o!", "scena": "camera", "loc": "in-cutie", "cine": "mia"},
+      {"mec": "scena", "say": "Cine s-a cocoțat pe masă? Mia! Atinge locul ei.", "scena": "odaie", "loc": "pe-masa", "cine": "mia"},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "scena", "say": "Mia sare pe pat. Hop, hop! Unde e?", "scena": "camera", "loc": "pe-pat", "cine": "mia"},
+        {"mec": "scena", "say": "Mia s-a făcut comodă pe fotoliu. Unde e?", "scena": "camera", "loc": "pe-fotoliu", "cine": "mia"}
+       ]
+      },
+      {"mec": "scena", "say": "Mia s-a băgat în geantă! Unde o cauți?", "scena": "odaie", "loc": "in-geanta", "cine": "mia"},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "scena", "say": "Am ieșit afară! Mia e pe bancă. Atinge locul!", "scena": "curte", "loc": "pe-banca", "cine": "mia"},
+        {"mec": "scena", "say": "Am ieșit afară! Mia s-a pitit în coș. Atinge locul!", "scena": "curte", "loc": "in-cos", "cine": "mia"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Sub, lângă, în spatele",
+     "runde": [
+      {"mec": "scena", "say": "Mia s-a strecurat sub masă. Hai s-o găsim!", "scena": "odaie", "loc": "sub-masa", "cine": "mia"},
+      {"mec": "scena", "say": "Mia stă lângă coș. Unde te uiți?", "scena": "curte", "loc": "langa-cos", "cine": "mia"},
+      {"mec": "scena", "say": "Mia s-a pitit în spatele copacului. Caut-o acolo!", "scena": "curte", "loc": "spate-copac", "cine": "mia"},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "scena", "say": "Mia doarme sub pat. Șșș! Unde e?", "scena": "camera", "loc": "sub-pat", "cine": "mia"},
+        {"mec": "scena", "say": "Mia s-a vârât sub bancă. Unde e?", "scena": "curte", "loc": "sub-banca", "cine": "mia"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "scena", "say": "Mia râde în spatele pietrei. O auzi? Găsește-o!", "scena": "curte", "loc": "spate-piatra", "cine": "mia"},
+        {"mec": "scena", "say": "Mia s-a ascuns în spatele fotoliului. Găsește-o!", "scena": "camera", "loc": "spate-fotoliu", "cine": "mia"},
+        {"mec": "scena", "say": "Mia așteaptă lângă cutie. Găsește-o!", "scena": "camera", "loc": "langa-cutie", "cine": "mia"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Acum Hopi, cu două indicii",
+     "runde": [
+      {"mec": "scena", "say": "Acum se ascunde Hopi! E în ceva mov, cu mâner.", "scena": "odaie", "loc": "in-geanta", "cine": "hopi"},
+      {"mec": "scena", "say": "Hopi nu e pe bancă. E chiar sub ea!", "scena": "curte", "loc": "sub-banca", "cine": "hopi"},
+      {"mec": "scena", "say": "Caută ceva înalt, cu frunze verzi. Hopi e în spatele lui!", "scena": "curte", "loc": "spate-copac", "cine": "hopi"},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "scena", "say": "Vezi ceva roșu și moale? Hopi nu stă pe el, ci în spatele lui!", "scena": "camera", "loc": "spate-fotoliu", "cine": "hopi"},
+        {"mec": "scena", "say": "Vezi ceva cu o pernă? Hopi nu e pe el, ci sub el!", "scena": "camera", "loc": "sub-pat", "cine": "hopi"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "scena", "say": "Hopi nu a intrat în cutie. E pe podea, chiar lângă ea!", "scena": "camera", "loc": "langa-cutie", "cine": "hopi"},
+        {"mec": "scena", "say": "Hopi nu stă lângă coș. A sărit în el!", "scena": "curte", "loc": "in-cos", "cine": "hopi"},
+        {"mec": "scena", "say": "Hopi e sub ceva din lemn. Și nu e patul!", "scena": "odaie", "loc": "sub-masa", "cine": "hopi"}
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

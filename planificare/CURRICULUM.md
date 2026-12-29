@@ -722,7 +722,7 @@ Materie nouă: emoții, igienă, siguranță, bune maniere. 14 lecții.
 
 ## 4. Jocurile
 
-Au câte trei niveluri: cele 9 jocuri dintâi (✅), `toba` și cele trei cu silabe. Cum se adaugă un joc: `jocuri/SPEC.md`. La început: 9 jocuri × 5 runde = **45 de runde**. Ținta: 30 de jocuri × 3 niveluri × 5 runde = **450 de runde**, adică exact de zece ori mai mult. Toate nivelurile sunt deschise; copilul alege oricând. Id-urile celor 9 jocuri rămân (✅).
+Au câte trei niveluri: cele 9 jocuri dintâi (✅), `toba`, cele trei cu silabe și cele nouă din mecanici (`drumulet`, `ascunselea`, `labirint`, `zece`, `urme-litere`, `burta-turta`, `ceasornicar`, `piata`, `capitan`). Cum se adaugă un joc: `jocuri/SPEC.md`. La început: 9 jocuri × 5 runde = **45 de runde**. Ținta: 30 de jocuri × 3 niveluri × 5 runde = **450 de runde**, adică exact de zece ori mai mult. Toate nivelurile sunt deschise; copilul alege oricând. Id-urile celor 9 jocuri rămân (✅).
 
 ### Jocuri, 3–4 ani
 
@@ -734,9 +734,9 @@ Au câte trei niveluri: cele 9 jocuri dintâi (✅), `toba` și cele trei cu sil
 | `bate` | Bate din labe! | Lio bate, copilul repetă | copilul bate singur | două cuvinte: care e mai lung? | BATE | de făcut (pilot) | mediu | 1 | Bat din labe |
 | `toba` ✅ | Toba lui Lio | repetă 2 bătăi | 3–4 bătăi, tare și încet | ritm cu pauză | RITM | gata | mic | 2 |  |
 | `umbre` | A cui e umbra? | 3 umbre foarte diferite | 4 umbre | umbre apropiate (câine, vulpe, lup) | LOCUL | piesele există; umbra se face din imagine | mic | 4 |  |
-| `ascunselea` | Unde s-a ascuns Mia? | „în” și „pe” | „sub”, „lângă”, „în spatele” | două indicii | SCENĂ | de făcut | mediu | 4 |  |
+| `ascunselea` ✅ | Unde s-a ascuns Mia? | „în” și „pe” | „sub”, „lângă”, „în spatele” | două indicii; se ascunde Hopi | SCENĂ | gata | mediu | 4 |  |
 | `curatenie` | Strânge jucăriile | 2 cutii | 3 cutii | se schimbă regula: culoare, apoi fel | COȘ | gata; de extins la 3 coșuri | mic | 4 |  |
-| `drumulet` | Drumul cu degetul | linie dreaptă, lată | linie curbă | val și spirală | URMĂ | de făcut | mediu | 2 |  |
+| `drumulet` ✅ | Drumul cu degetul | linie dreaptă, lată | drumuri cotite, late | valuri, o buclă și spirale | URMĂ | gata | mediu | 2 |  |
 | `puzzle` | Puzzle din povești | 2–3 piese | 4–6 piese | 9 piese | LOCUL | tăierea imaginii e de făcut | mic | 4 |  |
 
 ### Jocuri, 5–6 ani
@@ -748,11 +748,11 @@ Au câte trei niveluri: cele 9 jocuri dintâi (✅), `toba` și cele trei cu sil
 | `perechi` ✅ | Găsește perechile | 2–3 perechi | 4–6 perechi | imagine cu prima literă | PERECHI | gata | mic | 3 |  |
 | `silabe-tren` | Trenul silabelor | lipește 2 silabe | 3 silabe, vagoane amestecate | un vagon în plus | BATE, TREN | de făcut (pilot) | mediu | 1 | Bat din labe |
 | `ureche` | Memorie cu sunete | perechi de sunete | cuvinte care rimează | cuvinte cu același prim sunet | ASCULTĂ, PERECHI | de făcut | mic | 3 | Urechea de leu |
-| `labirint` | Labirintul lui Pufi | drum scurt | fundături | adună literele numelui LIO pe drum | LABIRINT | de făcut | mediu | 3 |  |
-| `zece` | Prietenii lui zece | cu degete la vedere | degetele ascunse | contra ceasului de nisip, fără pedeapsă | DEGETE | de făcut | mediu | 2 | Prietenii lui zece |
+| `labirint` ✅ | Labirintul lui Pufi | drum scurt | fundături | adună literele unui cuvânt (LIO, MIA…) pe drum | LABIRINT | gata | mediu | 3 |  |
+| `zece` ✅ | Prietenii lui zece | cu degete la vedere | degetele ascunse sub păturică | fără degete: perechi, trei prieteni, „care nu fac zece?” (în loc de ceasul de nisip) | DEGETE | gata | mediu | 2 | Prietenii lui zece |
 | `diferente` | Găsește diferențele | 3 diferențe mari | 5 diferențe | 7 diferențe mici | DIFERENȚE | de făcut; imagini de pregătit | mediu | 3 |  |
 | `strada` | Traversează cu Lio | semafor | trecere fără semafor | capcane: minge, mașină parcată | STRADA | de făcut | mare | 2 | Ochi de far |
-| `urme-litere` | Scriu cu degetul | cu punct de pornire și săgeți | doar cu punct | din memorie | URMĂ | de făcut | mare | 3 | Cânt vocala |
+| `urme-litere` ✅ | Scriu cu degetul | cu punct de pornire și săgeți | doar cu punct | din memorie: litera se ascunde | URMĂ | gata | mare | 3 | Cânt vocala |
 
 ### Jocuri, 7–8 ani
 
@@ -762,11 +762,11 @@ Au câte trei niveluri: cele 9 jocuri dintâi (✅), `toba` și cele trei cu sil
 | `socoteste` ✅ | Socotește | până la 10–20 | până la 100 | înmulțiri | ALEGE | gata | mic | 5 | Salturile |
 | `urmeaza` ✅ | Ce urmează? | imagini | numere din 2 în 2, din 5 în 5 | două reguli deodată | ȘIR | gata | mic | 5 |  |
 | `liniuta` | Liniuța la locul ei | cuvinte de 2 silabe | consoane alăturate | capcane: oa, ea, capăt de rând | PUNTE | de făcut (pilot) | mic | 1 | Bat din labe |
-| `burta-turta` | Burtă sau turtă? | doar b și d, mari | în cuvinte | în propoziții scurte | URMĂ, COȘ | după URMĂ, rămân piesele | mic | 2 | Burtă și turtă |
-| `ceasornicar` | Ceasornicarul | ora fixă | jumătate și sfert | „peste 20 de minute e…” | CEAS | de făcut | mediu | 5 | Brațele-ceas |
-| `piata` | La piață cu Lio | plătește suma exactă | calculează restul | listă cu buget | PIAȚA | de făcut | mare | 5 |  |
+| `burta-turta` ✅ | Burtă sau turtă? | doar b și d, mari | în cuvinte | în propoziții scurte: „Hopi sare în …” baltă, daltă | URMĂ, COȘ | gata | mic | 2 | Burtă și turtă |
+| `ceasornicar` ✅ | Ceasornicarul | ora fixă | jumătate și sfert | „peste 20 de minute e…” | CEAS | gata | mediu | 5 | Brațele-ceas |
+| `piata` ✅ | La piață cu Lio | plătește suma exactă | calculează restul | alege produsele care costă exact cât bugetul | PIAȚA | gata | mare | 5 |  |
 | `salturi` | Săriturile lui Lio | din 2 în 2, din 5 în 5, din 10 în 10 | din 3 în 3, din 4 în 4 | găsește numărul care lipsește | SALTURI | de făcut | mediu | 5 | Salturile |
-| `capitan` | Căpitanul Lio | 3 comenzi: înainte, stânga, dreapta | ocolește obstacole | „repetă de 3 ori” | LABIRINT | după labirint, comenzile | mediu | 7 | Ochi de far |
+| `capitan` ✅ | Căpitanul Lio | 3 comenzi: înainte, stânga, dreapta | ocolește obstacole | repară un plan greșit (în loc de „repetă de 3 ori”) | LABIRINT | gata | mediu | 7 | Ochi de far |
 | `trenul-frazei` | Trenul propoziției | 3 cuvinte | 5 cuvinte și punct | întrebare sau mirare | TREN | după TREN, rămân textele | mic | 5 | Trenul sunetelor |
 
 

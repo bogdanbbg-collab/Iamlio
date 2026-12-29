@@ -1,0 +1,56 @@
+{
+ "jocuri": [
+  {
+   "id": "drumulet",
+   "age": "3-4",
+   "title": "Drumul cu degetul",
+   "icon": "🐾",
+   "scene": "gradina",
+   "color": "#D9F0C4",
+   "niveluri": [
+    {
+     "titlu": "Drumuri drepte",
+     "runde": [
+      {"mec": "urma", "say": "Pune degetul pe albină și du-o la floare!", "drum": "drept", "cine": "🐝", "spre": "🌸", "intors": true, "lat": true},
+      {"mec": "urma", "say": "Pic! Picătura de ploaie cade pe plantă. Arată-i drumul!", "drum": "cade", "cine": "💧", "spre": "🌱", "lat": true},
+      {"mec": "urma", "say": "Iepurașul coboară dealul, până la morcov.", "drum": "coboara", "cine": "🐰", "spre": "🥕", "lat": true},
+      {"mec": "urma", "say": "Racheta urcă la lună. Trei, doi, unu, start!", "drum": "urca", "cine": "🚀", "spre": "🌙", "lat": true},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "urma", "say": "Cățelul fuge drept la os. Du-l cu degetul!", "drum": "drept", "cine": "🐶", "spre": "🦴", "lat": true},
+        {"mec": "urma", "say": "Pisica merge drept la lapte. Du-o cu degetul!", "drum": "drept", "cine": "🐱", "spre": "🥛", "lat": true}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Drumuri cu cotituri",
+     "runde": [
+      {"mec": "urma", "say": "Broscuța sare pe nufăr. Fă-i săritura cu degetul!", "drum": "pod", "cine": "🐸", "spre": "🪷", "lat": true},
+      {"mec": "urma", "say": "Sania coboară, coboară, apoi urcă la omul de zăpadă.", "drum": "vale", "cine": "🛷", "spre": "⛄", "intors": true, "lat": true},
+      {"mec": "urma", "say": "Fluturele ocolește și ajunge la floarea-soarelui.", "drum": "ocol", "cine": "🦋", "spre": "🌻", "lat": true},
+      {"mec": "urma", "say": "Drumul omidei face două cotituri. Du-o la frunză!", "drum": "cotit", "cine": "🐛", "spre": "🍃", "intors": true, "lat": true},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "urma", "say": "Mingea zboară pe sus, tocmai în coș. Arunc-o cu degetul!", "drum": "pod", "cine": "🏀", "spre": "🧺", "lat": true},
+        {"mec": "urma", "say": "Rățușca lunecă la vale, apoi urcă la puișor.", "drum": "vale", "cine": "🦆", "spre": "🐥", "intors": true, "lat": true}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Valuri și melci",
+     "runde": [
+      {"mec": "urma", "say": "Peștele urcă și coboară pe valuri, până la scoică.", "drum": "val", "cine": "🐟", "spre": "🐚", "intors": true},
+      {"mec": "urma", "say": "Melcul se învârte și se tot învârte, până în mijloc, la căpșună.", "drum": "spirala", "cine": "🐌", "spre": "🍓"},
+      {"mec": "urma", "say": "Avionul face o tumbă pe cer, apoi ajunge la nor.", "drum": "bucla", "cine": "✈️", "spre": "☁️"},
+      {"mec": "urma", "say": "Șarpele șerpuiește încolo și încoace, până la umbra copacului.", "drum": "valuri", "cine": "🐍", "spre": "🌳"},
+      {"mec": "urma", "say": "Furnica pornește din mijloc și se tot învârte, până iese la fursec.", "drum": "desfasurata", "cine": "🐜", "spre": "🍪"}
+     ]
+    }
+   ]
+  }
+ ]
+}

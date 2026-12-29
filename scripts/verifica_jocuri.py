@@ -200,7 +200,7 @@ KINDS = {"hraneste": check_feed, "alege": check_choose, "loc": check_place, "num
 
 
 def pictures_of(r):
-    yield from (r[k] for k in ("pic", "prieten") if k in r)
+    yield from (r[k] for k in ("pic", "prieten", *(("cine", "spre") if "drum" in r else ())) if k in r)
     yield from (m[0] for m in r.get("marfa", []))
     yield from r.get("semne", {}).values()
     yield from (x for g in r.get("groups", []) for x in (g["name"], *g["items"]))

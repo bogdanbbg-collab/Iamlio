@@ -31,7 +31,7 @@ Id-ul, titlul și nivelurile sunt în `../CURRICULUM.md` §4; id-ul e definitiv 
 | `mec` | Câmpuri |
 |---|---|
 | `hraneste` | `vrea`: unul sau două lucruri, `cate`: câte se văd; la două, `apoi` = ce spune Lio între ele |
-| `alege` | `buna`, `cate`, `rele` (fără ea, celelalte lucruri), `pic` = imaginea de sus. Variantele: lucruri sau texte scurte |
+| `alege` | `buna`, `cate`, `rele` (fără ea, celelalte lucruri), `pic` = imaginea de sus. Variantele: lucruri sau texte scurte (cele de peste 3 semne se așază unul sub altul) |
 | `loc` | `piese`: 2–4 lucruri, `casa`: `umbra` sau `cos` (coșul de culoarea piesei) |
 | `numara` | `ce`, `cate`, `printre`: [alt lucru, câte], `zeci`: câte cutii pline, `min`, `max` |
 | `perechi` | `din`, `cate` perechi (2–6), `litere: true` = imaginea cu prima ei literă |
@@ -49,5 +49,6 @@ Un fel nou de rundă se înregistrează în `assets/js/runde.js` (sau `mecanici.
 - Un singur răspuns bun: niciun alt lucru din variante nu se potrivește cu cerința („Ne dă lapte” nu merge cu oaia alături).
 - Greșeala nu pedepsește; după două, răspunsul bun strălucește (o fac deja toate felurile de runde).
 - Nivelul 3 e **altfel**, nu doar mai mult: o regulă nouă, două reguli deodată, ceva de ținut minte.
+- Stânga și dreapta sunt ale lui Lio, iar iconița care merge pe un drum privește încotro merge (`intors`).
 - `animale`, nivelul 3: curriculumul cerea „numai sunetul”. Nu avem sunete adevărate de animale și nu inventăm unele, așa că nivelul e
   din ghicitori („Toarce când o mângâi. Cine e?”). Când vom avea înregistrări, se pot adăuga.

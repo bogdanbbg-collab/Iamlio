@@ -7,7 +7,7 @@ window.Imagini = (function () {
   var el = J.el;
 
   // „🐱 pisică” → { icon, text }; „@ro România” → steag; „@ceas 3:30” → un ceas cu ace; „carte” → doar text.
-  // „@bani 5 1” → bancnotele lui Lio; „@degete 7” → două palme cu șapte degete sus: made = [cum se desenează, ce, câte „em”].
+  // „@bani 5 1” → bancnotele lui Lio; „@degete 7” → două palme cu șapte degete sus („@degete 7 ascunse”: fără cele culcate): made = [cum se desenează, ce, câte „em”].
   // „@forma stea galben mic” → o formă colorată (culoarea: fără ea, cea din jur; mărimea: mic, mijlociu sau, fără ea, mare).
   var FLAGS = { ro: ["v", "#002B7F", "#FCD116", "#CE1126"], fr: ["v", "#0055A4", "#FFFFFF", "#EF4135"],
     it: ["v", "#009246", "#FFFFFF", "#CE2B37"], de: ["h", "#000000", "#DD0000", "#FFCE00"],
@@ -19,7 +19,7 @@ window.Imagini = (function () {
     if (first === "@ceas") return { clock: value.slice(at + 1), text: "" };
     if (first === "@bani") return { made: [Mecanici.money, value.slice(6), 1.7 * (value.split(" ").length - 1) + 0.6], text: "" };
     if (first === "@forma") return { made: [shape, value.slice(7), 1.2], text: "" };
-    if (first === "@degete") return { made: [Mecanici.hands, Number(value.slice(8)), 4.3], text: "" };
+    if (first === "@degete") return { made: [Mecanici.hands, value.slice(8), 4.3], text: "" };
     if (first[0] === "@") {
       var rest = { text: at === -1 ? "" : value.slice(at + 1) };
       rest[FLAGS[first.slice(1)] ? "flag" : "drawing"] = first.slice(1);

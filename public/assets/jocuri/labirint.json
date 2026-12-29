@@ -1,0 +1,62 @@
+{
+ "jocuri": [
+  {
+   "id": "labirint",
+   "age": "5-6",
+   "title": "Labirintul lui Pufi",
+   "icon": "🧭",
+   "scene": "padure",
+   "color": "#CFE8FF",
+   "niveluri": [
+    {
+     "titlu": "Drum scurt",
+     "runde": [
+      {"mec": "labirint", "say": "Pufi vrea să ude laleaua. Apasă pe săgeți sau pe drum!", "cum": "pasi", "cine": "pufi", "harta": ["#T##", "#..#", "##.#", "##S#"], "semne": {"T": "🌷"}},
+      {"mec": "labirint", "say": "Hai la curcubeu! Drumul o ia și într-o parte, și în jos.", "cum": "pasi", "cine": "pufi", "harta": ["S..#", "##.#", "##.T"], "semne": {"T": "🌈"}},
+      {"mec": "labirint", "say": "E tare cald! Pufi vrea să facă umbră la cort.", "cum": "pasi", "cine": "pufi", "harta": ["T..#", "##.#", "##.S"], "semne": {"T": "⛺"}},
+      {"mec": "labirint", "say": "Broscuța cere ploaie! Du-l pe Pufi pe scări, până la ea.", "cum": "pasi", "cine": "pufi", "harta": ["S###", "..##", "#..#", "##.T"], "semne": {"T": "🐸"}},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "labirint", "say": "Pufi cască. Du-l la lună, la culcare!", "cum": "pasi", "cine": "pufi", "harta": ["#..T", "#.##", "#..#", "##S#"], "semne": {"T": "🌙"}},
+        {"mec": "labirint", "say": "Bună dimineața, Pufi! Hai la soare!", "cum": "pasi", "cine": "pufi", "harta": ["T..#", "##.#", "#..#", "#S##"], "semne": {"T": "☀️"}}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Drumuri înfundate",
+     "runde": [
+      {"mec": "labirint", "say": "Aici un drum se termină în copaci. Care duce la ciupercă?", "cum": "pasi", "cine": "pufi", "harta": ["#.#T", "#.#.", "#...", "#S#."], "semne": {"T": "🍄"}},
+      {"mec": "labirint", "say": "Întâi privește, apoi pornește! Pufi și-a uitat umbrela.", "cum": "pasi", "cine": "pufi", "harta": ["T...#", "###.#", "..#.#", "#...#", ".S###"], "semne": {"T": "🌂"}},
+      {"mec": "labirint", "say": "Vântul i-a luat zmeul lui Pufi. Pe unde ajunge la el?", "cum": "pasi", "cine": "pufi", "harta": ["S.#..", "#..#.", "##...", "###.#", "##..T"], "semne": {"T": "🪁"}},
+      {"mec": "labirint", "say": "De aici pornesc două drumuri. Doar unul ajunge la plantă!", "cum": "pasi", "cine": "pufi", "harta": ["..#T.", "#.##.", "#S...", "####.", "####."], "semne": {"T": "🌱"}},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "labirint", "say": "Un labirint cât o grădină! Pufi vrea la fluture.", "cum": "pasi", "cine": "pufi", "harta": ["S.#.T", "#...#", "..#.#", "#.#..", "#.##."], "semne": {"T": "🦋"}},
+        {"mec": "labirint", "say": "Un labirint cât o pădure! Pufi vrea la veveriță.", "cum": "pasi", "cine": "pufi", "harta": ["T.#..", "#...#", "#.#.#", "..#.#", "###.S"], "semne": {"T": "🐿️"}}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Strânge literele",
+     "runde": [
+      {"mec": "labirint", "say": "Strânge pe rând literele lui Lio, apoi du-l pe Pufi la steluță!", "cum": "pasi", "cine": "pufi", "harta": ["S.l#", "#.##", "i..o", "##T#"], "semne": {"T": "⭐"}, "aduna": "LIO"},
+      {"mec": "labirint", "say": "Acum strânge literele Miei, tot pe rând. La capăt e o floare!", "cum": "pasi", "cine": "pufi", "harta": ["m..i", "#.##", "#S.a", "###T"], "semne": {"T": "🌸"}, "aduna": "MIA"},
+      {"mec": "labirint", "say": "Cum face ploaia? Pic, pic! Strânge literele, apoi mergi la picătură.", "cum": "pasi", "cine": "pufi", "harta": ["#p#i#", "S...#", "#.###", "#..c#", "##T##"], "semne": {"T": "💧"}, "aduna": "PIC"},
+      {"mec": "labirint", "say": "Pufi locuiește pe cer. Strânge literele, apoi du-l la soare!", "cum": "pasi", "cine": "pufi", "harta": ["c.S.r", "#.###", "#.e##", "#.###", "#T###"], "semne": {"T": "☀️"}, "aduna": "CER"},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "labirint", "say": "Ce este Pufi? Un nor! Strânge literele, apoi du-l la lună.", "cum": "pasi", "cine": "pufi", "harta": ["n.#.r", "#...#", "#.#..", "o.#.T", "#S###"], "semne": {"T": "🌙"}, "aduna": "NOR"},
+        {"mec": "labirint", "say": "Rățușca așteaptă pe lac. Strânge literele, apoi du-l la ea!", "cum": "pasi", "cine": "pufi", "harta": ["..l#a", "S#...", "..#.#", ".....", "c##T#"], "semne": {"T": "🦆"}, "aduna": "LAC"}
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -114,7 +114,12 @@
 
   add("alege", function (o, tools, done) {
     if (o.pic) pictureOf(tools, o.pic);
-    var options = company(tools, [o.buna], o.rele, o.cate).map(function (id) {
+    var chosen = company(tools, [o.buna], o.rele, o.cate);
+    if (chosen.every(function (id) { return isText(id, tools) && id.length > 3; })) { // cuvinte și adunări: unul sub altul
+      tools.options(chosen, o.buna, function () { done(); });
+      return;
+    }
+    var options = chosen.map(function (id) {
       var x = thing(tools, id);
       return { node: face(x.pic), label: x.name, right: id === o.buna };
     });

@@ -20,13 +20,19 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
   (cel mult 95 de semne) primește voce ca `<lecție>-p<n>`. Mecanicile sunt în `public/assets/js/mecanici.js` (cum se adaugă una: comentariul
   de la început), iar câmpurile lor le verifică `PRACTICE` din `scripts/verifica_lectii.py`:
   - `urma`: `semn` = o literă sau o cifră de scris cu degetul (ori două, una lângă alta). Trăsăturile sunt în `SIGNS`.
+    `ajutor` (opțional): `punct` = fără săgeată și puncte, doar cel verde, de pornire; `memorie` = litera se ascunde când începe scrisul și se mai arată
+    când Lio, atins, repetă cerința. După două încercări fără spor, trăsătura de acum primește tot ajutorul.
+    În loc de `semn`, un drum: `drum` (drept, cade, coboara, urca, pod, vale, cotit, ocol, val, valuri, bucla, spirala, desfasurata; vezi `ROADS`), `cine`
+    merge pe el și `spre` ce; `lat`: true = drum mai lat; `intors`: true = iconița privește spre stânga și se întoarce.
   - `ceas`, de potrivit: `ora` „3:30”, `start` „3:00” (cu cel mult 30 de minute înainte), `pas` 5 sau 15; `en` = un cuvânt din `words`, auzit după replică.
-  - `ceas`, de citit: `ora` și `variante` (prima e cea bună).
-  - `scena`: `scena` = imaginea mare, `loc` = locul de atins (amândouă din `SCENES`); `en` ca la ceas. Scenele: camera, odaie, copil, copil-en,
-    lio, lio-fata, lio-spate, europa. Desenele lor: `scripts/desene_scene.mjs`.
+  - `ceas`, de citit: `ora` și `variante` (prima e cea bună). `ceas`, de găsit: `ceasuri` = 2–4 ore scrise ca 3:30 (prima e cea cerută), fiecare pe ceasul ei.
+  - `scena`: `scena` = imaginea mare, `loc` = locul de atins (amândouă din `SCENES`); `en` ca la ceas. Scenele: camera, odaie, curte, copil, copil-en,
+    lio, lio-fata, lio-spate, europa. În camera, odaie și curte, `cine` = cine se ascunde (lio, mia, pufi, hopi). Desenele lor: `scripts/desene_scene.mjs`.
   - `labirint`: `harta` = 3–5 rânduri de semne („.” drum, „#” copac, S plecarea, T sosirea, cifre = capete de drum greșite, alte litere mari =
-    clădiri), `semne` = imaginea fiecărei litere și cifre, `spre` = încotro privește la început, `cine` = lio sau masina. `cum`: `pasi` (săgeți sau
+    clădiri), `semne` = imaginea fiecărei litere și cifre, `spre` = încotro privește la început, `cine` = lio sau masina (la `pasi`: lio, mia, pufi, hopi). `cum`: `pasi` (săgeți sau
     atins pătratul vecin), `intoarceri` (la stânga, înainte, la dreapta, din perspectiva lui Lio), `comenzi` (întâi șirul, apoi pornește; `locuri`).
+    `aduna`: „LIO” = 2–5 litere diferite, de strâns în ordine; pe hartă sunt scrise mic (l, i, o), iar sosirea se deschide după ultima.
+    `plan` (la `comenzi`): un șir gata scris, care nu ajunge la sosire: copilul îl pornește, vede unde se oprește și îl repară.
     Dacă sosirea și un capăt greșit au aceeași imagine, replica (sau `en`) spune încotro.
   - `ritm`: `ritm` = 1–10 bătăi: `T` tare, `t` încet, `-` pauză, `.` bate prietenul din `prieten` („@mia”), iar copilul așteaptă. `numar`: true =
     Lio numără; `pic` = ce se atinge în loc de tobă. Nu se măsoară viteza și nimic nu e greșit; `say` spune ce face copilul.
@@ -34,8 +40,9 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
   - `degete`: `tinta` = câte degete să fie sus, `start` = câte sunt la început (diferit de `tinta`).
   - `piata`: `marfa` [["🍎", 3]] (1–2 produse, lei întregi), `bani` = 2–4 bancnote din portofel, crescător. Cu `platit` (o bancnotă), copilul e
     vânzătorul și pune restul. Suma trebuie să iasă din cel mult 5 bancnote. Se folosesc doar 1, 5, 10, 20, 50, 100 de lei; monede de un leu nu există.
+    Cu `buget`: `marfa` are 3–4 produse [["🍎", 8, "mere"], …], iar copilul alege `cate` dintre ele, care costă împreună exact bugetul (o singură alegere bună).
   - `taie`: `forma` „turta” sau „pizza”, `parti` 2 sau 4, `prieteni` = 2–4 dintre lio, mia, pufi, hopi, ca fiecare să primească la fel.
-- `"@bani 5 1 1"` (cel mult 4 bancnote, desenate de noi) și `"@degete 7"` (două palme) pot sta și ele oriunde stă o imagine.
+- `"@bani 5 1 1"` (cel mult 4 bancnote, desenate de noi) și `"@degete 7"` (două palme; `"@degete 7 ascunse"`: cele culcate stau sub o păturică) pot sta și ele oriunde stă o imagine.
 - Un ceas cu ace poate sta oriunde stă o imagine: `"@ceas 3:30"` în `pic`, `askPic` sau `options`.
 - `scene`: apus, gradina, iarna, lac, padure, toamna, pajiste.
 - Imagini: numai emoji cu iconiță 3D în site (`verifica_lectii.py` le știe), pătrate/cercuri colorate, text și cifre în `pic`/`askPic`, steaguri `@ro @fr @it @de

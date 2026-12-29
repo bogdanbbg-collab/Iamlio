@@ -1,0 +1,98 @@
+{
+ "jocuri": [
+  {
+   "id": "urme-litere",
+   "age": "5-6",
+   "title": "Scriu cu degetul",
+   "icon": "✍️",
+   "scene": "toamna",
+   "color": "#FFE3C2",
+   "niveluri": [
+    {
+     "titlu": "Cu săgeți",
+     "runde": [
+      {"mec": "urma", "say": "L de la Lio! Coboară, apoi fuge la dreapta.", "semn": "L"},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "urma", "say": "Litera C e un corn din care a mușcat Pufi. Scrie-o!", "semn": "C"},
+        {"mec": "urma", "say": "Litera O e rotundă ca o portocală. Scrie-o!", "semn": "O"}
+       ]
+      },
+      {"mec": "urma", "say": "M de la Mia! Două vârfuri, ca două urechi.", "semn": "M"},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "urma", "say": "Litera V e un con de înghețată. Scrie-o!", "semn": "V"},
+        {"mec": "urma", "say": "Litera U e o cană goală. Scrie-o!", "semn": "U"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "urma", "say": "Litera S e un șarpe care dansează. Scrie-o!", "semn": "S"},
+        {"mec": "urma", "say": "Litera Ș e un șarpe cu codiță. Scrie-o!", "semn": "Ș"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Doar punctul verde",
+     "runde": [
+      {"mec": "urma", "say": "Săgețile au plecat la plimbare. Scrie T, pornind de la punctul verde!", "semn": "T", "ajutor": "punct"},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "urma", "say": "Litera E e un pieptene cu trei dinți. Scrie-o!", "semn": "E", "ajutor": "punct"},
+        {"mec": "urma", "say": "Litera F a pierdut un dinte. Scrie-o!", "semn": "F", "ajutor": "punct"}
+       ]
+      },
+      {"mec": "urma", "say": "P de la Pufi! Un băț și un norișor.", "semn": "P", "ajutor": "punct"},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "urma", "say": "Litera N e un fulger între două bețe. Scrie-o!", "semn": "N", "ajutor": "punct"},
+        {"mec": "urma", "say": "Litera A e un cort cu o scândură. Scrie-o!", "semn": "A", "ajutor": "punct"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "urma", "say": "Litera R e un P care a făcut un pas. Scrie-o!", "semn": "R", "ajutor": "punct"},
+        {"mec": "urma", "say": "Litera B poartă două rucsacuri. Scrie-o!", "semn": "B", "ajutor": "punct"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Din memorie",
+     "runde": [
+      {"mec": "urma", "say": "Privește bine litera! Când începi s-o scrii, se ascunde.", "semn": "L", "ajutor": "memorie"},
+      {"mec": "urma", "say": "Cu litera asta începe tobogan. Privește-o, apoi scrie-o din memorie!", "semn": "T", "ajutor": "memorie"},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "urma", "say": "Cu litera asta începe oaie. Privește-o, apoi scrie-o din memorie!", "semn": "O", "ajutor": "memorie"},
+        {"mec": "urma", "say": "Cu litera asta începe urs. Privește-o, apoi scrie-o din memorie!", "semn": "U", "ajutor": "memorie"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "urma", "say": "Cu litera asta începe vulpe. Privește-o, apoi scrie-o din memorie!", "semn": "V", "ajutor": "memorie"},
+        {"mec": "urma", "say": "Cu litera asta începe nas. Privește-o, apoi scrie-o din memorie!", "semn": "N", "ajutor": "memorie"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "urma", "say": "Cu litera asta începe pisică. Privește-o, apoi scrie-o din memorie!", "semn": "P", "ajutor": "memorie"},
+        {"mec": "urma", "say": "Cu litera asta începe dop. Privește-o, apoi scrie-o din memorie!", "semn": "D", "ajutor": "memorie"}
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "jocuri": [
+  {
+   "id": "zece",
+   "age": "5-6",
+   "title": "Prietenii lui zece",
+   "icon": "🖐️",
+   "scene": "apus",
+   "color": "#FFE0B8",
+   "niveluri": [
+    {
+     "titlu": "Cu degete la vedere",
+     "runde": [
+      {"mec": "alege", "say": "Nouă degete stau sus. Câte s-au culcat?", "pic": "@degete 9", "buna": "1", "rele": ["2", "3"], "cate": 3, "gata": "Nouă și cu unu fac zece!"},
+      {"mec": "degete", "say": "Opt degete s-au trezit. Trezește-le și pe celelalte!", "start": 8, "tinta": 10, "gata": "Opt și cu doi fac zece!"},
+      {"mec": "alege", "say": "O mână e sus, iar cealaltă doarme. Câte degete dorm?", "pic": "@degete 5", "buna": "5", "rele": ["4", "6"], "cate": 3, "gata": "Cinci și cu cinci fac zece!"},
+      {"mec": "alege", "say": "Numără degetele culcate. Câte sunt?", "pic": "@degete 6", "buna": "4", "rele": ["3", "5"], "cate": 3, "gata": "Șase și cu patru fac zece!"},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "alege", "say": "Șapte degete dansează. Câte se odihnesc?", "pic": "@degete 7", "buna": "3", "rele": ["2", "4"], "cate": 3, "gata": "Șapte și cu trei fac zece!"},
+        {"mec": "alege", "say": "Trei degete dansează. Câte se odihnesc?", "pic": "@degete 3", "buna": "7", "rele": ["6", "8"], "cate": 3, "gata": "Trei și cu șapte fac zece!"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Degete sub păturică",
+     "runde": [
+      {"mec": "alege", "say": "Sunt zece degete. Unele s-au ascuns sub păturică! Câte?", "pic": "@degete 8 ascunse", "buna": "2", "rele": ["1", "3"], "cate": 3, "gata": "Opt și cu doi fac zece!"},
+      {"mec": "alege", "say": "Numără degetele treze. Câte mai dorm sub păturică?", "pic": "@degete 7 ascunse", "buna": "3", "rele": ["2", "4"], "cate": 3, "gata": "Șapte și cu trei fac zece!"},
+      {"mec": "degete", "say": "Culcă exact patru degete, iar pe celelalte ține-le sus!", "start": 10, "tinta": 6, "gata": "Șase și cu patru fac zece!"},
+      {"mec": "alege", "say": "Doar patru degete se văd. Câte dorm sub păturică?", "pic": "@degete 4 ascunse", "buna": "6", "rele": ["5", "7"], "cate": 3, "gata": "Patru și cu șase fac zece!"},
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "alege", "say": "Un singur deget e treaz! Câte dorm sub păturică?", "pic": "@degete 1 ascunse", "buna": "9", "rele": ["8", "7"], "cate": 3, "gata": "Unu și cu nouă fac zece!"},
+        {"mec": "alege", "say": "Două degete sunt treze. Câte dorm sub păturică?", "pic": "@degete 2 ascunse", "buna": "8", "rele": ["7", "9"], "cate": 3, "gata": "Doi și cu opt fac zece!"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Fără degete",
+     "runde": [
+      {"mec": "alege", "say": "Care doi prieteni fac zece?", "pic": "10", "buna": "6 + 4", "rele": ["6 + 3", "5 + 4"], "cate": 3},
+      {"mec": "cos", "say": "Cât face fiecare adunare: zece sau nouă? Pune-o la locul ei!", "groups": [{"name": "Fac 10", "items": ["7 + 3", "8 + 2", "1 + 9"]}, {"name": "Fac 9", "items": ["7 + 2", "4 + 5", "8 + 1"]}]},
+      {"mec": "alege", "say": "Vrem zece fructe. Câte mai trebuie în cutia goală?", "pic": "🍎🍎🍎🍎🍎 | 🍐🍐🍐 | ?", "buna": "2", "rele": ["1", "3"], "cate": 3, "gata": "Cinci, trei și încă doi fac zece!"},
+      {"mec": "alege", "say": "Trei prieteni fac zece. Cine lipsește?", "pic": "4 + 4 + ?", "buna": "2", "rele": ["3", "4"], "cate": 3, "gata": "Patru, patru și doi fac zece!"},
+      {"mec": "alege", "say": "Atenție, întrebare pe dos! Care doi nu fac zece?", "buna": "8 + 3", "rele": ["9 + 1", "5 + 5", "3 + 7"], "cate": 4}
+     ]
+    }
+   ]
+  }
+ ]
+}

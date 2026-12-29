@@ -82,7 +82,7 @@ async function openFresh(p, game) {
 const layoutProblems = (p) => p.evaluate(() => {
   const found = [];
   const boxes = [];
-  for (const e of document.querySelectorAll("#game button, #area .sum, #area .sum-ajutor:not(:empty), #area .sequence, #area .slots, #area .lesson-picture, #area .order-done, #area .mec-urma, #area .ceas-cadran, #area .scena-tabla, #area .lab-tabla, #area .lab-sir, #area .ritm-semne, #area .ritm-prieten, #area .sufla-text, #area .sufla-desen, #area .degete-mana, #area .piata-marfa, #area .piata-tejghea, #area .taie-masa, #area .mec-jos p:not(:empty), #area .opt, #ask, #game-title")) {
+  for (const e of document.querySelectorAll("#game button, #area .sum, #area .sum-ajutor:not(:empty), #area .sequence, #area .slots, #area .lesson-picture, #area .order-done, #area .mec-urma, #area .ceas-cadran, #area .scena-tabla, #area .lab-tabla, #area .lab-sir, #area .lab-cuvant, #area .piata-pusculita, #area .ritm-semne, #area .ritm-prieten, #area .sufla-text, #area .sufla-desen, #area .degete-mana, #area .piata-marfa, #area .piata-tejghea, #area .taie-masa, #area .mec-jos p:not(:empty), #area .opt, #ask, #game-title")) {
     const r = e.getBoundingClientRect();
     if (!r.width || getComputedStyle(e).visibility === "hidden") continue;
     const name = `${e.className || e.id} ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}`;
@@ -143,12 +143,13 @@ async function playRound(p, id) {
       while (!done()) for (const node of all(".letter")) if (!node.disabled) node.click();
     } else if (r.mec === "urma") {
       for (let dot, i = 0; (dot = document.querySelector("#area .urma-punct")) && i < 80; i++) dot.click();
-    } else if (r.mec === "ceas" && !r.variante) {
+    } else if (r.mec === "ceas" && !r.variante && !r.ceasuri) {
       for (let i = 0; i < 12 && document.querySelector(".ceas-cadran [data-ceas], .ceas-cadran[data-ceas]")?.dataset.ceas !== r.ora; i++) all(".ceas-pas")[1].click();
       document.querySelector(".ceas-gata").click();
     } else if (r.mec === "scena") {
       document.querySelector(`#area [data-loc="${r.loc}"]`).click();
     } else if (r.mec === "labirint") {
+      for (const _ of r.plan || []) all(".lab-sterge")[0].click();
       for (const c of new Function(`return ${solver}`)()(r)) document.querySelector(`#area [data-comanda="${c}"]`).click();
       document.querySelector("#area .lab-porneste")?.click();
     } else if (r.mec === "ritm") {
@@ -158,6 +159,14 @@ async function playRound(p, id) {
       while (up() < r.tinta) all('.deget-buton[aria-pressed="false"]')[0].click();
       while (up() > r.tinta) all('.deget-buton[aria-pressed="true"]')[0].click();
       all(".mec-gata")[0].click();
+    } else if (r.mec === "piata" && r.buget) {
+      const goods = all(".piata-alege");
+      const pick = (from, count, left) => !count ? (left ? null : []) : goods.slice(from).reduce((found, node, i) => {
+        const rest = found || pick(from + i + 1, count - 1, left - node.dataset.lei);
+        return found || rest && [node, ...rest];
+      }, null);
+      pick(0, r.cate, r.buget).forEach((node) => node.click());
+      all(".mec-gata")[0].click();
     } else if (r.mec === "piata") {
       let left = Math.abs((r.platit || 0) - r.marfa.reduce((sum, [, lei]) => sum + lei, 0));
       for (const value of [...r.bani].reverse()) for (; left >= value; left -= value) all(`.piata-portofel [data-lei="${value}"]`)[0].click();
@@ -165,6 +174,13 @@ async function playRound(p, id) {
     } else if (r.mec === "taie") {
       while (all(".taie-turta").length) all(".taie-turta")[0].click();
       for (let i = 0; i < r.parti; i++) all(".taie-prieten")[i % r.prieteni.length].click();
+    } else if (r.mec === "cos") { // cât zboară un lucru spre coș, nu e nimic de luat
+      const seen = () => document.querySelector(".piece-big:not(.is-gone)")?.textContent.replace(/\s/g, "");
+      for (let left = r.groups.flatMap((g) => g.items).length; left; left--) {
+        while (!seen()) await wait(20);
+        const side = r.groups.findIndex((g) => g.items.some((x) => seen().endsWith(Imagini.parse(x).text.replace(/\s/g, ""))));
+        all(".bin")[side].click();
+      }
     } else {
       if (r.mec === "numara") all(".count-zece, .count-item").forEach((e) => e.click());
       for (const choice of all(".choice")) if (!done()) choice.click();
@@ -323,7 +339,7 @@ test("jocuri: vârsta aleasă se ține minte, iar de pe prima pagină se ajunge 
   await p.waitForSelector(".tile");
   await p.click('.age[data-age="7-8"]');
   await p.reload();
-  assert.deepEqual(await p.$$eval(".tile", (t) => t.map((x) => x.dataset.game)), ["liniuta", "cuvinte", "socoteste", "urmeaza"]);
+  assert.deepEqual(await p.$$eval(".tile", (t) => t.map((x) => x.dataset.game)), ["liniuta", ...TILES.filter((g) => g.age === "7-8").map((g) => g.id)]);
 });
 
 test("jocuri: accesibilitate (axe, WCAG 2.1 AA)", async () => {
@@ -757,20 +773,23 @@ const CONTENT = readContent(BUILT); // lecțiile cu silabe (cele cu „ecrane”
 
 // Cel mai scurt șir de comenzi pentru un ecran „labirint”, socotit separat de codul paginii. „pasi”: 0–3 = sus, dreapta, jos,
 // stânga pe hartă; altfel „stanga”/„dreapta” = se întoarce pe loc spre partea LUI, „inainte” = un pătrat.
-function mazeWay({ harta, cum, spre = "sus" }) {
+function mazeWay({ harta, cum, spre = "sus", aduna = "" }) {
+  const wanted = aduna.toLowerCase();
   const at = (x, y) => harta[y]?.[x] ?? "#";
   const y0 = harta.findIndex((row) => row.includes("S"));
-  const queue = [[harta[y0].indexOf("S"), y0, { sus: [0, -1], dreapta: [1, 0], jos: [0, 1], stanga: [-1, 0] }[spre], []]];
+  const queue = [[harta[y0].indexOf("S"), y0, { sus: [0, -1], dreapta: [1, 0], jos: [0, 1], stanga: [-1, 0] }[spre], [], 0]];
   const seen = new Set();
-  for (const [x, y, [dx, dy], path] of queue) {
+  for (const [x, y, [dx, dy], path, had] of queue) {
+    const got = had + (had < wanted.length && at(x, y) === wanted[had] ? 1 : 0); // literele strânse, în ordine
     if (at(x, y) === "T") return path;
-    if (seen.has(`${x},${y},${dx},${dy}`)) continue;
-    seen.add(`${x},${y},${dx},${dy}`);
-    const go = (d, name) => { if (".ST".includes(at(x + d[0], y + d[1]))) queue.push([x + d[0], y + d[1], d, [...path, name]]); };
+    if (seen.has(`${x},${y},${dx},${dy},${got}`)) continue;
+    seen.add(`${x},${y},${dx},${dy},${got}`);
+    const open = (c) => c === "T" ? got === wanted.length : /[.Sa-z]/.test(c);
+    const go = (d, name) => { if (open(at(x + d[0], y + d[1]))) queue.push([x + d[0], y + d[1], d, [...path, name], got]); };
     if (cum === "pasi") [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach((d, i) => go(d, i));
     else { // y crește în jos: la dreapta lui, (dx, dy) devine (-dy, dx)
       go([dx, dy], "inainte");
-      queue.push([x, y, [-dy, dx], [...path, "dreapta"]], [x, y, [dy, -dx], [...path, "stanga"]]);
+      queue.push([x, y, [-dy, dx], [...path, "dreapta"], got], [x, y, [dy, -dx], [...path, "stanga"], got]);
     }
   }
 }
@@ -1115,6 +1134,117 @@ test("urmă: orice trăsătură oprită oriunde, mai ales la colț sau puțin î
   }
 });
 
+// O mecanică singură, pe o pagină de joc, fără runde: `won` spune dacă s-a terminat.
+async function alone(size, screen) {
+  const p = await page(size);
+  await open(p, "drumulet-1");
+  await p.evaluate((r) => {
+    Joaca.area.textContent = "";
+    window.won = false;
+    window.tools = { options: Imagini.options, picture: Imagini.picture };
+    Mecanici.play(r, window.tools, () => { window.won = true; });
+  }, screen);
+  await settled(p);
+  return p;
+}
+const won = (p) => p.evaluate(() => window.won);
+
+test("drumuri: fiecare se parcurge dintr-o mișcare de deget, iar cine merge ajunge la capăt", async () => {
+  for (const size of ["telefon mic", "tabletă"]) {
+    const p = await alone(SCREENS[size], { mec: "urma", drum: "drept", cine: "🐝", spre: "🌸" });
+    const roads = await p.evaluate(() => Object.keys(Mecanici.ROADS));
+    await p.context().close();
+    for (const drum of roads) for (const lat of [true, false]) {
+      const p = await alone(SCREENS[size], { mec: "urma", drum, lat, cine: "🐝", spre: "🌸", intors: true });
+      assert.equal(await p.locator("#area text").count(), 0, "la drumuri nu e nimic de citit");
+      await drag(p, (await pathOf(p, 0, 5)).filter((_, n) => n % 2 === 0 || n === 59));
+      assert.ok(await won(p), `${size}: ${drum}`);
+      assert.deepEqual(p.problems, []);
+      await p.context().close();
+    }
+  }
+});
+
+test("urmă, din memorie: litera se ascunde la scris, iar după două încercări fără spor se arată cu tot ajutorul", async () => {
+  const p = await alone(SCREENS.telefon, { mec: "urma", semn: "L", ajutor: "memorie" });
+  const hidden = () => p.locator(".mec-urma.e-ascuns").count();
+  assert.equal(await p.locator("#area .urma-sageata, #area text").count(), 0, "fără săgeată și numere");
+  assert.equal(await hidden(), 0, "la început, litera se vede");
+  const stem = await pathOf(p, 0);
+  await drag(p, stem.slice(0, 25));
+  assert.equal(await hidden(), 1);
+  await p.evaluate(() => { window.tools.heard(); window.tools.heard(); }); // Lio a repetat cerința
+  assert.equal(await hidden(), 0, "se mai uită o dată");
+  await drag(p, stem.slice(23, 40));
+  assert.equal(await hidden(), 1);
+  const away = [[60, 700], [120, 690], [180, 700]];
+  await drag(p, away);
+  assert.equal(await hidden(), 1);
+  await drag(p, away);
+  assert.equal(await hidden(), 0, "a doua oară, litera se arată");
+  assert.ok(await p.locator("#area .urma-sageata").count(), "cu săgeată");
+  assert.equal(await p.locator("#area .is-wrong").count(), 0, "fără reproș");
+  await drag(p, stem.slice(37));
+  assert.equal(await hidden(), 1, "a doua trăsătură, iar din memorie");
+  await drag(p, await pathOf(p, 1));
+  assert.ok(await won(p));
+  await p.context().close();
+});
+
+test("labirint: sosirea se deschide abia după literele strânse în ordine", async () => {
+  const p = await alone(SCREENS.telefon, { mec: "labirint", cum: "pasi", cine: "pufi", harta: ["l.i", "#S#", "#T#"], semne: { T: "⭐" }, aduna: "LI" });
+  const go = async (...ways) => { for (const way of ways) await p.click(`[data-comanda="${way}"]`); };
+  const got = () => p.locator(".lab-cuvant .e-gasita").count();
+  await go(2);
+  assert.equal(await won(p), false, "încă închisă");
+  assert.equal(await p.locator(".lab-pion").getAttribute("data-loc"), "1,1");
+  await go(0, 1);
+  assert.equal(await got(), 0, "I vine după L");
+  await go(3, 3);
+  assert.equal(await got(), 1);
+  await go(1, 1, 3, 2, 2);
+  assert.ok(await won(p));
+  await p.context().close();
+});
+
+test("labirint: planul greșit se pornește fără să fie o greșeală a copilului, apoi se repară", async () => {
+  const p = await alone(SCREENS.telefon, { mec: "labirint", cum: "comenzi", spre: "sus", harta: ["#.T", "#S#", "###"], semne: { T: "⭐" }, locuri: 4, plan: ["inainte", "stanga", "inainte"] });
+  const slots = () => p.locator(".lab-sir .e-plin").count();
+  assert.equal(await slots(), 3);
+  await p.click(".lab-porneste");
+  await p.waitForSelector(".lab-sir .e-gresit");
+  assert.equal(await p.evaluate(() => [...document.querySelectorAll(".lab-sir li")].findIndex((n) => n.classList.contains("e-gresit"))), 2, "unde s-a oprit");
+  assert.equal(await p.evaluate(() => window.spoken.some((s) => s.includes("incearca"))), false);
+  await p.waitForFunction(() => document.querySelector(".lab-pion").dataset.loc === "1,1,sus");
+  await p.waitForTimeout(150);
+  await p.click(".lab-sterge");
+  await p.click(".lab-sterge");
+  assert.equal(await slots(), 1);
+  await p.click('[data-comanda="dreapta"]');
+  await p.click('[data-comanda="inainte"]');
+  await p.click(".lab-porneste");
+  await p.waitForFunction(() => window.won);
+  await p.context().close();
+});
+
+test("piața cu buget: coșul plin nu mai primește, suma se vede după o greșeală, iar indiciul arată produsele bune", async () => {
+  const p = await alone(SCREENS["telefon mic"], { mec: "piata", buget: 10, cate: 2, marfa: [["🥕", 3, "morcovi"], ["🍋", 4, "lămâi"], ["🍐", 6, "pere"], ["🍍", 8, "ananas"]] });
+  const good = (n) => p.locator(".piata-alege").nth(n);
+  assert.equal(await good(0).getAttribute("aria-label"), "morcovi, 3 lei");
+  for (const n of [0, 1, 3]) await good(n).click();
+  assert.equal(await p.locator('.piata-alege[aria-pressed="true"]').count(), 2, "al treilea nu mai încape");
+  await p.click(".mec-gata");
+  assert.equal(await p.textContent(".piata-suma"), "Ai ales de 7 lei");
+  await p.click(".mec-gata");
+  assert.deepEqual(await p.$$eval(".piata-alege", (all) => all.map((n) => n.classList.contains("is-hint"))), [false, true, true, false]);
+  assert.deepEqual(await layoutProblems(p), []);
+  await good(0).click();
+  await good(2).click();
+  await p.click(".mec-gata");
+  assert.ok(await won(p));
+  await p.context().close();
+});
+
 test("urmă: un deget lent care iese din drum și se întoarce termină linia fără să fie ridicat", async () => {
   const p = await page(SCREENS["telefon cu bare"]);
   const [id, n] = CONTENT.obisnuite.flatMap((l) => (l.practica || []).map((s, i) => [s.semn, l.id, i + 1])).find(([s]) => s === "I").slice(1);
@@ -1324,7 +1454,7 @@ test("scenă: numele apare pe locul găsit sau lipit de inelul lui, întreg în 
     Object.assign(json.lectii.find((l) => l.id === "stanga-dreapta").practica[0], { scena: now[0], loc: now[1] });
     await route.fulfill({ json });
   });
-  for (now of SPOTS.filter(([scene]) => !["camera", "odaie"].includes(scene))) {
+  for (now of SPOTS.filter(([scene]) => !["camera", "odaie", "curte"].includes(scene))) {
     await openScreen(p, "stanga-dreapta", 1);
     for (const n of (await p.$$(`[data-loc="${now[1]}"]`)).keys()) {
       if (n) await openScreen(p, "stanga-dreapta", 1);
