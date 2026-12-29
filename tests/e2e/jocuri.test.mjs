@@ -1237,6 +1237,10 @@ async function playLesson(p, lesson, mistakes) {
         for (const w of [...screen.fraza.slice(0, -1).split(" "), ...(screen.finaluri ? [screen.fraza.slice(-1)] : [])]) all(".tren-vagon:not(:disabled)").find((b) => b.dataset.cuvant === w).click();
         return;
       }
+      if (screen?.mec === "perechi") { // indicatorul, apoi înțelesul lui
+        const card = (name) => all(".card").find((b) => b.getAttribute("aria-label") === name);
+        return screen.intelesuri.forEach(([, meaning, look]) => { card(look).click(); card(meaning).click(); });
+      }
       if (screen?.mec === "taie") {
         while (all(".taie-turta").length) all(".taie-turta")[0].click();
         for (let i = 0; i < screen.parti; i++) all(".taie-prieten")[i % screen.prieteni.length].click();
@@ -1794,6 +1798,51 @@ test("ceas: după o atingere pe cadran, acul mare vine acolo; în engleză se au
   assert.equal(screens, 13);
   await openPractice(p, "en-ora", 1);
   assert.match(await p.textContent("#ask"), /„three o'clock”$/);
+  await p.context().close();
+});
+
+test("dinții: periuța lasă spumă pe unde trece, colțurile curate rămân cu spumă, iar cele patru fac ocolul gurii", async () => {
+  const lesson = CONTENT.lectii.find((l) => l.id === "spal-dinti");
+  assert.deepEqual(lesson.practica.map((s) => s.drum), ["coltunu", "coltdoi", "colttrei", "coltpatru"]);
+  for (const size of [[320, 568], [568, 320]]) for (const [n, screen] of lesson.practica.entries()) {
+    const p = await alone(size, screen);
+    const foam = () => p.locator(".urma-bula:not(.e-ascunsa)").count();
+    assert.equal(await foam(), n * 14, "colțurile dinainte au spumă, cel de acum nu");
+    const way = await pathOf(p, 0, 4);
+    await drag(p, way.slice(0, 30));
+    const half = await foam();
+    assert.ok(half > n * 14 + 3 && half < n * 14 + 12, `pe la jumătate: ${half}`);
+    await drag(p, way.slice(28));
+    assert.ok(await won(p), `${size} ${screen.drum}`);
+    assert.equal(await foam(), n * 14 + 14);
+    assert.equal(await p.locator(".mec-urma text").count(), 0, "nimic de citit");
+    assert.deepEqual(p.problems, []);
+    await p.context().close();
+  }
+});
+
+test("indicatoarele: perechea greșită nu costă nimic, la a doua cea bună strălucește; merge și din tastatură, iar numele nu dă răspunsul", async () => {
+  const screen = CONTENT.lectii.find((l) => l.id === "semne-rutiere").practica[0];
+  const p = await alone(SCREENS["telefon mic"], screen);
+  const card = (name) => p.locator(`.card[aria-label="${name}"]`);
+  const [first, second] = screen.intelesuri;
+  assert.equal(await p.locator(".card .card-face .ico").count(), 3, "trei indicatoare desenate");
+  assert.equal((await card(first[2]).textContent()).trim(), "", "sub indicator nu scrie ce înseamnă");
+  for (let i = 0; i < 2; i++) {
+    await card(first[2]).click();
+    await card(second[1]).click();
+    await p.waitForFunction(() => !document.querySelector(".card.is-open"));
+  }
+  assert.equal(await won(p), false);
+  await card(first[2]).click();
+  assert.equal(await p.locator(".card.is-hint").getAttribute("aria-label"), first[1]);
+  await card(first[1]).click();
+  for (const [, meaning, look] of screen.intelesuri.slice(1)) for (const name of [look, meaning]) {
+    await card(name).focus();
+    await p.keyboard.press("Enter");
+  }
+  assert.ok(await won(p));
+  assert.deepEqual(p.problems, []);
   await p.context().close();
 });
 

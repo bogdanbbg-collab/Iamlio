@@ -193,6 +193,31 @@
    }
   },
   {
+   "id": "spal-dinti",
+   "age": "3-4",
+   "subject": "viata",
+   "unit": "grija-de-mine",
+   "title": "Mă spăl pe dinți",
+   "icon": "🦷",
+   "scene": "iarna",
+   "facts": [
+    {"pic": "☀️ @periuta 🌙", "teach": "Dinții se spală de două ori: dimineața și seara, la culcare.", "ask": "Lio e în pijama. Ce mai face înainte de somn?", "options": ["@liospala se spală pe dinți", "🍬 ia o bomboană", "⚽ joacă fotbal"], "askPic": "🌙 🛏️"},
+    {"pic": "@bobmazare ➡️ @periutapasta", "teach": "Pe periuță punem puțină pastă, cât un bob de mazăre.", "ask": "Ce e mic, cât pasta de pe periuță?", "options": ["@bobmazare mazărea", "🍎 mărul", "🍉 pepenele"], "askPic": "@periutapasta"},
+    {"pic": "👩 @liospala", "teach": "Un om mare ne ajută să ajungem la toți dinții.", "ask": "Lio nu ajunge la dinții din spate. Pe cine cheamă?", "options": ["👩 pe mama", "🧸 pe ursuleț", "🐟 pe peștișor"], "askPic": "🦁 🦷"},
+    {"pic": "@chiuveta", "teach": "După ce am frecat bine, scuipăm spuma în chiuvetă.", "ask": "Lio are gura plină de spumă. Unde o scuipă?", "options": ["@chiuveta în chiuvetă", "🎩 în pălărie", "👟 în pantof"], "askPic": "@liospala"}
+   ],
+   "practica": [
+    {"mec": "urma", "say": "Gura are patru colțuri. Plimbă periuța pe dinții din primul colț, sus!", "drum": "coltunu", "cine": "@periuta", "lat": true},
+    {"mec": "urma", "say": "Ce spumă! Acum colțul de alături, tot sus.", "drum": "coltdoi", "cine": "@periuta", "lat": true},
+    {"mec": "urma", "say": "Coborâm la dinții de jos. Freacă, freacă!", "drum": "colttrei", "cine": "@periuta", "lat": true},
+    {"mec": "urma", "say": "A rămas ultimul colț, tot jos. Hai până la capăt!", "drum": "coltpatru", "cine": "@periuta", "lat": true}
+   ],
+   "order": {
+    "ask": "Cum ne spălăm pe dinți? Începe cu pasta.",
+    "items": ["@periutapasta punem pastă", "@liospala frecăm", "@chiuveta scuipăm", "@paharperiuta periuța la loc"]
+   }
+  },
+  {
    "id": "la-culcare",
    "age": "3-4",
    "subject": "viata",

@@ -29,6 +29,16 @@
 .drum-lat .urma-umplut path { stroke-width: 28; }
 .e-drum .urma-drum path { stroke: #F3DDB0; }
 .e-drum .urma-linie { stroke: #A97848; }
+/* indicatorul și ce înseamnă el, pe cartonașe întoarse cu fața */
+.cu-inteles .card-face { justify-content: center; height: 100%; padding: 4px; }
+.cu-inteles small { font-size: clamp(.84rem, min(4vw, 2.9vh), 1.35rem); line-height: 1.12; text-wrap: balance; }
+.cu-inteles .ico { width: 82%; height: 82%; margin: 0; background-size: contain; background-position: center; }
+/* gura cu cele patru colțuri: drumul se vede peste dinți, iar periuța lasă spumă */
+.e-gura .urma-drum path { stroke: rgba(47, 125, 225, .38); }
+.e-gura .urma-umplut path { stroke: #fff !important; opacity: .55; }
+.e-gura .urma-linie { stroke: #1B51A8; }
+.urma-bula { fill: #fff; stroke: #8FBCE6; stroke-width: 1.5; transform-box: fill-box; transform-origin: center; transition: transform .25s ease-out; }
+.e-ascunsa { transform: scale(0); }
 .urma-drum { transition: opacity .3s; }
 .e-ascuns .urma-drum { opacity: 0; }
 

@@ -612,10 +612,12 @@
   });
 
   // ---------- PERECHI: { din: [id, …], cate: perechi, litere: true = imaginea cu prima ei literă,
-  //   sunet: true = cuvântul spus de Lio cu imaginea lui, legate: [[id, id], …] = perechile (rime, același sunet), fata: true = se văd } ----------
+  //   sunet: true = cuvântul spus de Lio cu imaginea lui, legate: [[id, id], …] = perechile (rime, același sunet), fata: true = se văd,
+  //   intelesuri: [[imaginea, ce înseamnă, ce se vede (pentru cititorul de ecran)], …] = imaginea cu textul ei, pe față (indicatoarele) } ----------
 
   add("perechi", function (o, tools, done) {
-    var things = o.legate ? J.shuffle(o.legate).slice(0, o.cate) : company(tools, [], o.din, o.cate).map(function (id) { return thing(tools, id); });
+    if (o.intelesuri) o = { fata: true, intelesuri: o.intelesuri };
+    var things = o.intelesuri ? J.shuffle(o.intelesuri) : o.legate ? J.shuffle(o.legate).slice(0, o.cate) : company(tools, [], o.din, o.cate).map(function (id) { return thing(tools, id); });
     var cards = [];
     var openCard = null;
     var busy = false;
@@ -677,6 +679,13 @@
     }
 
     things.forEach(function (x) {
+      if (o.intelesuri) {
+        var sign = { pic: x[0], name: x[2] }, words = { name: x[1], text: true };
+        sign.twin = words;
+        words.twin = sign;
+        cards.push(sign, words);
+        return;
+      }
       if (o.legate) {
         var a = thing(tools, x[0]), b = thing(tools, x[1]);
         a.twin = b;
@@ -693,13 +702,14 @@
       cards.push(one, two);
     });
     cards = J.shuffle(cards);
-    var box = el("div", "cards cards-" + things.length + (o.fata ? " pe-fata" : "") + (o.legate || o.sunet ? " cu-nume" : ""));
+    var box = el("div", "cards cards-" + things.length + (o.fata ? " pe-fata" : "") + (o.legate || o.sunet || o.intelesuri ? " cu-nume" : "") + (o.intelesuri ? " cu-inteles" : ""));
     cards.forEach(function (card, i) {
       card.missed = 0;
       card.label = !o.fata ? "Cartonașul " + (i + 1) : card.mute ? "Difuzor" : card.name;
       card.node = button("card", undefined, card.label);
       var front = card.node.appendChild(el("span", "card-face"));
-      if (o.legate || o.sunet) {
+      if (o.intelesuri) front.appendChild(card.text ? el("small", "", card.name) : face(card.pic));
+      else if (o.legate || o.sunet) {
         front.appendChild(el("span", "card-poza", card.pic));
         if (o.legate || card.mute && !o.fata) front.appendChild(el("small", "", card.name));
       } else front.textContent = card.pic;

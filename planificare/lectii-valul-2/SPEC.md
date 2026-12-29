@@ -24,6 +24,8 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
     când copilul îl atinge pe Lio (nu și când Lio repetă singur, din liniște: exercițiul rămâne din memorie). După două încercări fără spor, trăsătura de acum primește tot ajutorul.
     În loc de `semn`, un drum: `drum` (drept, cade, coboara, urca, pod, vale, cotit, ocol, val, valuri, bucla, spirala, desfasurata; vezi `ROADS`), `cine`
     merge pe el și `spre` ce; `lat`: true = drum mai lat; `intors`: true = iconița privește spre stânga și se întoarce.
+    Colțurile gurii (`coltunu`, `coltdoi`, `colttrei`, `coltpatru`, fără `spre`) se desenează peste gura mare, iar pe unde a trecut periuța rămâne spumă.
+  - `perechi`: `intelesuri` = 2 sau 3 perechi [imaginea, ce înseamnă, ce se vede în ea (pentru cititorul de ecran, fără răspuns)], pe cartonașe cu fața în sus.
   - `ceas`, de potrivit: `ora` „3:30”, `start` „3:00” (cu cel mult 30 de minute înainte), `pas` 5 sau 15; `en` = un cuvânt din `words`, auzit după replică.
   - `ceas`, de citit: `ora` și `variante` (prima e cea bună). `ceas`, de găsit: `ceasuri` = 2–4 ore scrise ca 3:30 (prima e cea cerută), fiecare pe ceasul ei.
   - `scena`: `scena` = imaginea mare, `loc` = locul de atins (amândouă din `SCENES`); `en` ca la ceas. Scenele: camera, odaie, curte, copil, copil-en,
@@ -73,6 +75,6 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
 
 - Lecțiile a căror esență e o mecanică încă neconstruită: BATE, STRADA.
 - Lecțiile sensibile, care trebuie citite întâi de un specialist: `corpul-meu`, `ma-pierd`, `sun-112`, `foc-cutremur`, `ecrane`; iar `nu-ating`, `masina`, `bicicleta` sunt scrise în `asteapta-specialist.json`.
-- Cele la care curriculumul cere LOCUL, ASCULTĂ, PERECHI sau NUMĂRĂ se fac **numai dacă** ies bune și cinstite cu piesele de acum.
+- Cele la care curriculumul cere LOCUL, ASCULTĂ sau NUMĂRĂ se fac **numai dacă** ies bune și cinstite cu piesele de acum.
 
 Verificare: `python3 scripts/verifica_lectii.py <materie>` trebuie să afișeze `[OK]`.

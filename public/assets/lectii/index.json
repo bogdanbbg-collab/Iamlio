@@ -534,6 +534,14 @@
    "name": "Cu ceilalți",
    "sticker": ["🎷", "saxofon"],
    "rec": "rec-cu-ceilalti"
+  },
+  {
+   "id": "mai-independent",
+   "subject": "viata",
+   "age": "7-8",
+   "name": "Mai independent",
+   "sticker": ["🛴", "trotinetă"],
+   "rec": "rec-mai-independent"
   }
  ],
  "lectii": [
@@ -2668,6 +2676,14 @@
    "unit": "grija-de-mine"
   },
   {
+   "id": "spal-dinti",
+   "title": "Mă spăl pe dinți",
+   "icon": "🦷",
+   "age": "3-4",
+   "subject": "viata",
+   "unit": "grija-de-mine"
+  },
+  {
    "id": "la-culcare",
    "title": "Noapte bună, Lio",
    "icon": "🌙",
@@ -2762,6 +2778,14 @@
    "age": "7-8",
    "subject": "viata",
    "unit": "cu-ceilalti"
+  },
+  {
+   "id": "semne-rutiere",
+   "title": "Semne pentru pietoni",
+   "icon": "🚶",
+   "age": "7-8",
+   "subject": "viata",
+   "unit": "mai-independent"
   }
  ]
 }
