@@ -102,7 +102,7 @@
        "cate": 1,
        "din": [
         {"mec": "tren", "say": "tren-semn", "fraza": "Ce frumos este curcubeul!", "finaluri": ["?", "!"], "gata": "Ce frumos este curcubeul! Bravo!"},
-        {"mec": "tren", "say": "tren-semn", "fraza": "Ce mare este elefantul!", "finaluri": ["?", "!"], "gata": "Ce mare este elefantul! Bravo!"}
+        {"mec": "tren", "say": "tren-semn", "fraza": "Ce mare e elefantul acesta!", "finaluri": ["?", "!"], "gata": "Ce mare e elefantul acesta! Bravo!"}
        ]
       },
       {

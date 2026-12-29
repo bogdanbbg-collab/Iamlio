@@ -335,6 +335,7 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
 .salt-piatra.is-near { background: #FFE9A8; }
 .joaca .salt-piatra.is-hint { z-index: 1; }
 .salt-lio { position: absolute; z-index: 3; left: 4%; bottom: 74%; width: 92%; aspect-ratio: 1; }
+.joaca .salt-lio.is-lifted { background: none; box-shadow: none; }
 .salt-lio img, .luat img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .salt-semn { position: absolute; z-index: 2; left: 0; right: 0; bottom: 84%; font-size: calc(var(--mare) * .62); line-height: 1; text-align: center; pointer-events: none; }
 .salt-loc:has(.salt-lio) .salt-semn { opacity: 0; }

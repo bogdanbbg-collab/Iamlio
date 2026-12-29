@@ -190,6 +190,16 @@ async function draw(name, width, height, view, body) {
   await page.waitForTimeout(60);
   await page.screenshot({ path: `${process.argv[2]}/${name}.png`, omitBackground: true });
 }
+// Jucăriile din jocul „curatenie”: mingi și cuburi în trei culori.
+for (const [name, light, base, dark] of [["rosu", "#FF9A94", "#E5383B", "#A81E2C"], ["albastru", "#9CCBFF", "#2F7DE1", "#1B51A8"], ["galben", "#FFF0A0", "#FFC62B", "#DB8F0C"]]) {
+  const she = { rosu: "rosie", albastru: "albastra", galben: "galbena" }[name];
+  await draw(`minge${she}`, 256, 256, "0 0 256 256", `<radialGradient id="m" cx=".36" cy=".28" r=".8"><stop offset="0" stop-color="${light}"/><stop offset=".45" stop-color="${base}"/><stop offset="1" stop-color="${dark}"/></radialGradient>
+    <clipPath id="c"><circle cx="128" cy="128" r="112"/></clipPath><circle cx="128" cy="128" r="112" fill="url(#m)"/>
+    <g clip-path="url(#c)"><path d="M4 150C70 196 186 196 252 150V118C186 164 70 164 4 118Z" fill="#fff" opacity=".9"/><circle cx="128" cy="128" r="112" fill="url(#m)" opacity=".16"/></g>
+    <ellipse cx="90" cy="68" rx="30" ry="18" fill="#fff" opacity=".6" transform="rotate(-32 90 68)"/>`);
+  await draw(`cub${name}`, 256, 256, "0 0 256 256", `<g stroke-linejoin="round" stroke-width="16"><path d="M128 26 222 74 128 122 34 74Z" fill="${light}" stroke="${light}"/><path d="M34 82 120 126V230L34 184Z" fill="${base}" stroke="${base}"/><path d="M222 82 136 126V230L222 184Z" fill="${dark}" stroke="${dark}"/></g>
+    <path d="M52 112 102 138V198L52 172Z" fill="#fff" opacity=".28"/><path d="M204 112 154 138V198L204 172Z" fill="#fff" opacity=".18"/>`);
+}
 for (const [name, body] of Object.entries(SCENES)) await draw(name, 1200, 1040, "0 0 600 520", body);
 for (const [name, body] of Object.entries(FIGURES)) await draw(name, 1000, 1000, "0 0 560 560", body);
 for (const [name, [view, body]] of Object.entries(DRAWINGS)) await draw(name, 256, 256, view, body);

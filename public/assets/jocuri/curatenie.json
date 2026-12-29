@@ -95,35 +95,35 @@
        "cate": 1,
        "din": [
         {"mec": "cutii", "say": "Întâi după culoare: roșu la roșu, albastru la albastru!", "cutii": [{"culoare": "rosu", "ce": ["bila-rosie", "masina-rosie"]}, {"culoare": "albastru", "ce": ["bila-albastra", "masina-albastra"]}], "altfel": [{"semn": "minge", "ce": ["bila-rosie", "bila-albastra"]}, {"semn": "camion", "ce": ["masina-rosie", "masina-albastra"]}], "apoi": "Acum altfel! Mingile la mingi, mașinile la mașini."},
-        {"mec": "cutii", "say": "Întâi după culoare: roșu la roșu, galben la galben!", "cutii": [{"culoare": "rosu", "ce": ["bila-rosie", "cub-rosu"]}, {"culoare": "galben", "ce": ["bila-galbena", "cub-galben"]}], "altfel": [{"semn": "minge", "ce": ["bila-rosie", "bila-galbena"]}, {"semn": "zar", "ce": ["cub-rosu", "cub-galben"]}], "apoi": "Acum altfel! Mingile la mingi, cuburile la cuburi."}
+        {"mec": "cutii", "say": "Întâi după culoare: roșu la roșu, galben la galben!", "cutii": [{"culoare": "rosu", "ce": ["bila-rosie", "cub-rosu"]}, {"culoare": "galben", "ce": ["bila-galbena", "cub-galben"]}], "altfel": [{"semn": "minge", "ce": ["bila-rosie", "bila-galbena"]}, {"semn": "cuburi", "ce": ["cub-rosu", "cub-galben"]}], "apoi": "Acum altfel! Mingile la mingi, cuburile la cuburi."}
        ]
       },
       {
        "cate": 1,
        "din": [
-        {"mec": "cutii", "say": "Întâi după culoare: albastru la albastru, galben la galben!", "cutii": [{"culoare": "albastru", "ce": ["masina-albastra", "cub-albastru"]}, {"culoare": "galben", "ce": ["masina-galbena", "cub-galben"]}], "altfel": [{"semn": "camion", "ce": ["masina-albastra", "masina-galbena"]}, {"semn": "zar", "ce": ["cub-albastru", "cub-galben"]}], "apoi": "Acum altfel! Mașinile la mașini, cuburile la cuburi."},
+        {"mec": "cutii", "say": "Întâi după culoare: albastru la albastru, galben la galben!", "cutii": [{"culoare": "albastru", "ce": ["masina-albastra", "cub-albastru"]}, {"culoare": "galben", "ce": ["masina-galbena", "cub-galben"]}], "altfel": [{"semn": "camion", "ce": ["masina-albastra", "masina-galbena"]}, {"semn": "cuburi", "ce": ["cub-albastru", "cub-galben"]}], "apoi": "Acum altfel! Mașinile la mașini, cuburile la cuburi."},
         {"mec": "cutii", "say": "Întâi după culoare: galben la galben, roșu la roșu!", "cutii": [{"culoare": "galben", "ce": ["bila-galbena", "masina-galbena"]}, {"culoare": "rosu", "ce": ["bila-rosie", "masina-rosie"]}], "altfel": [{"semn": "minge", "ce": ["bila-galbena", "bila-rosie"]}, {"semn": "camion", "ce": ["masina-galbena", "masina-rosie"]}], "apoi": "Acum altfel! Mașinile la mașini, mingile la mingi."}
        ]
       },
       {
        "cate": 1,
        "din": [
-        {"mec": "cutii", "say": "Întâi mingile la mingi și cuburile la cuburi!", "cutii": [{"semn": "minge", "ce": ["bila-rosie", "bila-albastra"]}, {"semn": "zar", "ce": ["cub-rosu", "cub-albastru"]}], "altfel": [{"culoare": "rosu", "ce": ["bila-rosie", "cub-rosu"]}, {"culoare": "albastru", "ce": ["bila-albastra", "cub-albastru"]}], "apoi": "Acum altfel! Roșu la roșu, albastru la albastru."},
-        {"mec": "cutii", "say": "Întâi mașinile la mașini și cuburile la cuburi!", "cutii": [{"semn": "camion", "ce": ["masina-rosie", "masina-galbena"]}, {"semn": "zar", "ce": ["cub-rosu", "cub-galben"]}], "altfel": [{"culoare": "rosu", "ce": ["masina-rosie", "cub-rosu"]}, {"culoare": "galben", "ce": ["masina-galbena", "cub-galben"]}], "apoi": "Acum altfel! Roșu la roșu, galben la galben."}
+        {"mec": "cutii", "say": "Întâi mingile la mingi și cuburile la cuburi!", "cutii": [{"semn": "minge", "ce": ["bila-rosie", "bila-albastra"]}, {"semn": "cuburi", "ce": ["cub-rosu", "cub-albastru"]}], "altfel": [{"culoare": "rosu", "ce": ["bila-rosie", "cub-rosu"]}, {"culoare": "albastru", "ce": ["bila-albastra", "cub-albastru"]}], "apoi": "Acum altfel! Roșu la roșu, albastru la albastru."},
+        {"mec": "cutii", "say": "Întâi mașinile la mașini și cuburile la cuburi!", "cutii": [{"semn": "camion", "ce": ["masina-rosie", "masina-galbena"]}, {"semn": "cuburi", "ce": ["cub-rosu", "cub-galben"]}], "altfel": [{"culoare": "rosu", "ce": ["masina-rosie", "cub-rosu"]}, {"culoare": "galben", "ce": ["masina-galbena", "cub-galben"]}], "apoi": "Acum altfel! Roșu la roșu, galben la galben."}
        ]
       },
       {
        "cate": 1,
        "din": [
         {"mec": "cutii", "say": "Trei culori! Fiecare jucărie, la culoarea ei.", "cutii": [{"culoare": "rosu", "ce": ["bila-rosie", "masina-rosie"]}, {"culoare": "albastru", "ce": ["bila-albastra", "masina-albastra"]}, {"culoare": "galben", "ce": ["bila-galbena", "masina-galbena"]}], "altfel": [{"semn": "minge", "ce": ["bila-rosie", "bila-albastra", "bila-galbena"]}, {"semn": "camion", "ce": ["masina-rosie", "masina-albastra", "masina-galbena"]}], "apoi": "Acum altfel! Mingile la mingi, mașinile la mașini."},
-        {"mec": "cutii", "say": "Trei culori! Fiecare jucărie, la culoarea ei.", "cutii": [{"culoare": "rosu", "ce": ["bila-rosie", "cub-rosu"]}, {"culoare": "albastru", "ce": ["bila-albastra", "cub-albastru"]}, {"culoare": "galben", "ce": ["bila-galbena", "cub-galben"]}], "altfel": [{"semn": "minge", "ce": ["bila-rosie", "bila-albastra", "bila-galbena"]}, {"semn": "zar", "ce": ["cub-rosu", "cub-albastru", "cub-galben"]}], "apoi": "Acum altfel! Mingile la mingi, cuburile la cuburi."}
+        {"mec": "cutii", "say": "Trei culori! Fiecare jucărie, la culoarea ei.", "cutii": [{"culoare": "rosu", "ce": ["bila-rosie", "cub-rosu"]}, {"culoare": "albastru", "ce": ["bila-albastra", "cub-albastru"]}, {"culoare": "galben", "ce": ["bila-galbena", "cub-galben"]}], "altfel": [{"semn": "minge", "ce": ["bila-rosie", "bila-albastra", "bila-galbena"]}, {"semn": "cuburi", "ce": ["cub-rosu", "cub-albastru", "cub-galben"]}], "apoi": "Acum altfel! Mingile la mingi, cuburile la cuburi."}
        ]
       },
       {
        "cate": 1,
        "din": [
-        {"mec": "cutii", "say": "Ultima dată! Roșu la roșu, albastru la albastru.", "cutii": [{"culoare": "rosu", "ce": ["bila-rosie", "masina-rosie", "cub-rosu"]}, {"culoare": "albastru", "ce": ["bila-albastra", "masina-albastra", "cub-albastru"]}], "altfel": [{"semn": "minge", "ce": ["bila-rosie", "bila-albastra"]}, {"semn": "camion", "ce": ["masina-rosie", "masina-albastra"]}, {"semn": "zar", "ce": ["cub-rosu", "cub-albastru"]}], "apoi": "Acum altfel! Mingi, mașini, cuburi: fiecare la felul ei."},
-        {"mec": "cutii", "say": "Ultima dată! Galben la galben, albastru la albastru.", "cutii": [{"culoare": "galben", "ce": ["bila-galbena", "masina-galbena", "cub-galben"]}, {"culoare": "albastru", "ce": ["bila-albastra", "masina-albastra", "cub-albastru"]}], "altfel": [{"semn": "minge", "ce": ["bila-galbena", "bila-albastra"]}, {"semn": "camion", "ce": ["masina-galbena", "masina-albastra"]}, {"semn": "zar", "ce": ["cub-galben", "cub-albastru"]}], "apoi": "Acum altfel! Mingi, mașini, cuburi: fiecare la felul ei."}
+        {"mec": "cutii", "say": "Ultima dată! Roșu la roșu, albastru la albastru.", "cutii": [{"culoare": "rosu", "ce": ["bila-rosie", "masina-rosie", "cub-rosu"]}, {"culoare": "albastru", "ce": ["bila-albastra", "masina-albastra", "cub-albastru"]}], "altfel": [{"semn": "minge", "ce": ["bila-rosie", "bila-albastra"]}, {"semn": "camion", "ce": ["masina-rosie", "masina-albastra"]}, {"semn": "cuburi", "ce": ["cub-rosu", "cub-albastru"]}], "apoi": "Acum altfel! Mingi, mașini, cuburi: fiecare la felul ei."},
+        {"mec": "cutii", "say": "Ultima dată! Galben la galben, albastru la albastru.", "cutii": [{"culoare": "galben", "ce": ["bila-galbena", "masina-galbena", "cub-galben"]}, {"culoare": "albastru", "ce": ["bila-albastra", "masina-albastra", "cub-albastru"]}], "altfel": [{"semn": "minge", "ce": ["bila-galbena", "bila-albastra"]}, {"semn": "camion", "ce": ["masina-galbena", "masina-albastra"]}, {"semn": "cuburi", "ce": ["cub-galben", "cub-albastru"]}], "apoi": "Acum altfel! Mingi, mașini, cuburi: fiecare la felul ei."}
        ]
       }
      ]
@@ -134,18 +134,18 @@
  "lucruri": {
   "minge": ["⚽", "mingea"],
   "baschet": ["🏀", "mingea de baschet"],
-  "bila-rosie": ["🔴", "mingea roșie"],
-  "bila-albastra": ["🔵", "mingea albastră"],
-  "bila-galbena": ["🟡", "mingea galbenă"],
+  "bila-rosie": ["@mingerosie", "mingea roșie"],
+  "bila-albastra": ["@mingealbastra", "mingea albastră"],
+  "bila-galbena": ["@mingegalbena", "mingea galbenă"],
   "masina-rosie": ["🚗", "mașina roșie"],
   "masina-albastra": ["🚙", "mașina albastră"],
   "masina-galbena": ["🚕", "mașina galbenă"],
   "camion": ["🚚", "camionul"],
   "pompieri": ["🚒", "mașina de pompieri"],
-  "cub-rosu": ["🟥", "cubul roșu"],
-  "cub-albastru": ["🟦", "cubul albastru"],
-  "cub-galben": ["🟨", "cubul galben"],
-  "zar": ["🎲", "zarul"],
+  "cub-rosu": ["@cubrosu", "cubul roșu"],
+  "cub-albastru": ["@cubalbastru", "cubul albastru"],
+  "cub-galben": ["@cubgalben", "cubul galben"],
+  "cuburi": ["@cuburi", "cuburile"],
   "toba": ["🥁", "toba"],
   "trompeta": ["🎺", "trompeta"],
   "chitara": ["🎸", "chitara"],

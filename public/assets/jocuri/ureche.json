@@ -11,11 +11,11 @@
     {
      "titlu": "Ce spune difuzorul?",
      "runde": [
-      {"mec": "perechi", "say": "ureche-asculta", "din": ["leu", "mar", "tren", "peste", "luna"], "cate": 2, "sunet": true},
-      {"mec": "perechi", "say": "ureche-asculta", "din": ["pisica", "avion", "ou", "tractor", "capsuna", "zar"], "cate": 3, "sunet": true},
-      {"mec": "perechi", "say": "ureche-asculta", "din": ["broasca", "ceas", "balon", "caine", "umbrela", "tort"], "cate": 3, "sunet": true},
-      {"mec": "perechi", "say": "ureche-asculta", "din": ["soare", "racheta", "melc", "cheie", "zebra", "morcov", "nor"], "cate": 4, "sunet": true},
-      {"mec": "perechi", "say": "ureche-asculta", "din": ["veverita", "dovleac", "castel", "albina", "banana", "urs", "dar", "nas"], "cate": 4, "sunet": true}
+      {"mec": "perechi", "say": "ureche-asculta", "din": ["leu", "mar", "tren", "peste", "luna"], "cate": 2, "sunet": true, "fata": true},
+      {"mec": "perechi", "say": "ureche-asculta", "din": ["pisica", "avion", "ou", "tractor", "capsuna", "zar"], "cate": 3, "sunet": true, "fata": true},
+      {"mec": "perechi", "say": "ureche-asculta", "din": ["broasca", "ceas", "balon", "caine", "umbrela", "tort"], "cate": 3, "sunet": true, "fata": true},
+      {"mec": "perechi", "say": "ureche-intoarce", "din": ["soare", "racheta", "melc", "cheie", "zebra", "morcov", "nor"], "cate": 4, "sunet": true},
+      {"mec": "perechi", "say": "ureche-intoarce", "din": ["veverita", "dovleac", "castel", "albina", "banana", "urs", "dar", "nas"], "cate": 4, "sunet": true}
      ]
     },
     {
@@ -98,6 +98,7 @@
  },
  "replici": {
   "ureche-asculta": "Atinge un difuzor, ascultă cuvântul și caută-i imaginea!",
+  "ureche-intoarce": "Acum sunt ascunse! Găsește cuvântul și imaginea lui.",
   "ureche-rima": "Care rimează? Atinge două cuvinte care se termină la fel!",
   "ureche-rima-ascuns": "Acum sunt ascunse! Găsește perechile care rimează.",
   "ureche-sunet": "Atinge două cuvinte care încep cu același sunet!",

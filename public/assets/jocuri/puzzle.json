@@ -95,7 +95,7 @@
        "cate": 1,
        "din": [
         {"mec": "puzzle", "say": "puzzle-model", "poza": "stories/lio-si-omul-de-zapada/images/pagina-02.webp", "coloane": 2, "randuri": 2, "model": true},
-        {"mec": "puzzle", "say": "puzzle-model", "poza": "stories/lio-si-steluta-cazatoare/images/coperta.webp", "coloane": 2, "randuri": 2, "model": true}
+        {"mec": "puzzle", "say": "puzzle-model", "poza": "stories/lio-si-steluta-cazatoare/images/pagina-04.webp", "coloane": 2, "randuri": 2, "model": true}
        ]
       },
       {
@@ -116,7 +116,7 @@
        "cate": 1,
        "din": [
         {"mec": "puzzle", "say": "puzzle-model", "poza": "stories/matei-si-limonada-fermecata/images/coperta.webp", "coloane": 3, "randuri": 3, "model": true},
-        {"mec": "puzzle", "say": "puzzle-model", "poza": "stories/lio-si-pensula-toamnei/images/pagina-03.webp", "coloane": 3, "randuri": 3, "model": true}
+        {"mec": "puzzle", "say": "puzzle-model", "poza": "stories/supa-de-piatra-a-lui-lio/images/pagina-03.webp", "coloane": 3, "randuri": 3, "model": true}
        ]
       },
       {

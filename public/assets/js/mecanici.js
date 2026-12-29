@@ -1972,7 +1972,7 @@ window.Mecanici = (function () {
         done(function (ready) { ghost.into(pawn, ready); });
       } else {
         J.notes("pop");
-        if (n <= 20) J.say("numar-" + n);
+        J.say("numar-" + n);
         ghost.into(pawn);
       }
       old.remove();

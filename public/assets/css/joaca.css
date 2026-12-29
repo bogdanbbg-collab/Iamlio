@@ -340,6 +340,7 @@ body.is-playing { overflow: hidden; }
 }
 .joaca .pe-fata .card { background: #fff; box-shadow: 0 5px 0 rgba(43, 45, 66, .14); }
 .pe-fata .card-face { visibility: visible; }
+.pe-fata .card::before { display: none; } /* spatele cartonașului */
 .joaca .pe-fata .card.is-open { animation: none; box-shadow: 0 0 0 5px var(--gold); }
 .joaca .pe-fata .card.is-pair { background: #CFF0C9; box-shadow: 0 0 0 4px var(--teal); }
 

@@ -265,6 +265,7 @@
         var sign = box.semn && thing(tools, box.semn);
         var home = row.appendChild(button("lada", undefined, sign ? "Cutia cu " + sign.name : "Cutia " + FEM[box.culoare]));
         home.dataset.key = box.ce.join(" ");
+        home.dataset.mic = 0.6; // jucăria se micșorează deasupra cutiei: semnul se vede
         home.appendChild(el("span", "lada-in"));
         var front = home.appendChild(el("span", "lada-fata"));
         if (sign) front.appendChild(el("span", "lada-semn")).appendChild(face(sign.pic));
@@ -490,13 +491,14 @@
     var box = el("div", "cards cards-" + things.length + (o.fata ? " pe-fata" : "") + (o.legate || o.sunet ? " cu-nume" : ""));
     cards.forEach(function (card, i) {
       card.missed = 0;
-      card.label = o.fata ? card.name : "Cartonașul " + (i + 1);
+      card.label = !o.fata ? "Cartonașul " + (i + 1) : card.mute ? "Difuzor" : card.name;
       card.node = button("card", undefined, card.label);
       var front = card.node.appendChild(el("span", "card-face"));
       if (o.legate || o.sunet) {
         front.appendChild(el("span", "card-poza", card.pic));
         if (o.legate || card.mute) front.appendChild(el("small", "", card.name));
       } else front.textContent = card.pic;
+      hush(card);
       card.node.addEventListener("click", function () { tap(card); });
       box.appendChild(card.node);
     });
