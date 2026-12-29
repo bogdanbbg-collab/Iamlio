@@ -2614,6 +2614,39 @@ test("lecțiile de citit încap întregi și pe telefonul mic culcat (568 × 320
   }
 });
 
+test("telefon culcat: orice explicație, întrebare sau replică a unei lecții încape în balon, cu difuzorul lui, sub bara de sus", async () => {
+  const lines = CONTENT.lectii.flatMap((l) => [
+    ...(l.facts || []).flatMap((f, i) => [[`${l.id}-${i + 1}`, f.teach], [`${l.id}-${i + 1}-q`, f.ask], [`${l.id}-${i + 1}-d`, f.gata]]),
+    ...(l.practica || []).flatMap((s, i) => [[`${l.id}-p${i + 1}`, s.say], [`${l.id}-p${i + 1}-d`, s.gata]]),
+  ]).filter(([, text]) => text);
+  assert.ok(lines.length > 1000, `doar ${lines.length} replici`);
+  const wrong = [];
+  for (const size of [[568, 320], [640, 360], SCREENS["telefon culcat"], [664, 390], SCREENS["telefon culcat, scund"]]) {
+    const p = await page(size);
+    await open(p, "ferma", "invata");
+    await settled(p);
+    wrong.push(...await p.evaluate(async (all) => {
+      const ask = document.querySelector("#ask");
+      const lio = document.querySelector(".game-lio");
+      const bar = document.querySelector(".game-bar").getBoundingClientRect().bottom;
+      const found = [];
+      for (const [id, text] of all) {
+        ask.textContent = text;
+        ask.classList.toggle("ask-long", text.length > 95); // ca în joaca.js
+        const below = ask.getBoundingClientRect().bottom - Math.min(0, parseFloat(getComputedStyle(ask, "::after").bottom)) - innerHeight;
+        const face = lio.getBoundingClientRect();
+        if (below > 0) found.push(`${innerWidth}: ${id} e tăiat jos cu ${Math.round(below)} px`);
+        if (face.top < bar - 1) found.push(`${innerWidth}: ${id} îl urcă pe Lio peste bară`);
+        if (face.height < 40) found.push(`${innerWidth}: ${id} îl face pe Lio de ${Math.round(face.height)} px`);
+        if (document.querySelector("#game").scrollHeight > innerHeight + 1) found.push(`${innerWidth}: ${id} face pagina mai înaltă decât ecranul`);
+      }
+      return found;
+    }, lines));
+    await p.context().close();
+  }
+  assert.deepEqual(wrong, []);
+});
+
 test("citește: după o greșeală, Lio confirmă cuvântul ales, nu explică altul; fără `gata`, explicația se aude din nou", async () => {
   for (const [id, n, line] of [["citesc-doua", 1, /^Un! /], ["citesc-mama", 0, /tobă! /], ["b-d-cuvinte", 1, /^Duș! /], ["ferma", 1, null]]) {
     const lesson = CONTENT.lectii.find((l) => l.id === id);

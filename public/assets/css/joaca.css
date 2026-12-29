@@ -559,6 +559,9 @@ body.is-playing { overflow: hidden; }
   .game-lio { width: 100px; }
   .ask { padding: 8px 12px; font-size: 1rem; text-align: center; }
   .game-ask:has(.ask-long) .game-lio { width: 64px; }
+  /* balonul și difuzorul lui încap mereu întregi: Lio se face mai mic cât trebuie (testul „telefon culcat: orice explicație”) */
+  .game:not(.tehnici, :has(.dif-joc)) > .game-ask { height: calc(100dvh - 82px); padding: 4px 0 20px; box-sizing: border-box; }
+  .game:not(.tehnici, :has(.dif-joc)) > .game-ask .game-lio { flex: 0 1 92px; width: auto; min-height: 40px; }
   .ask-long { font-size: .94rem; line-height: 1.3; }
   .choice, .nest, .piece { width: min(24vh, 17vw); min-width: 76px; }
   .homes > .nest, .pieces > .piece { width: min(32vh, 17vw); }
@@ -616,11 +619,9 @@ body.is-playing { overflow: hidden; }
   .final-sticker { font-size: 20vh; }
   .joaca .final-btn { min-height: 52px; padding: 4px 16px; line-height: 1.15; }
 }
-/* telefon mic, culcat (568 × 320): balonul de cinci-șase rânduri, cu difuzorul lui, și „Continuă” încap întregi; Lio se face mai mic cât trebuie */
+/* telefon mic, culcat (568 × 320): balonul de cinci-șase rânduri și „Continuă” încap întregi */
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 640px) {
   .ask { font-size: .94rem; line-height: 1.2; }
-  .game:not(.tehnici, :has(.dif-joc)) > .game-ask { height: calc(100dvh - 82px); padding: 4px 0 20px; box-sizing: border-box; }
-  .game:not(.tehnici, :has(.dif-joc)) > .game-ask .game-lio { flex: 0 1 92px; width: auto; min-height: 40px; }
   .joaca .final-btn { padding: 0 14px; font-size: 1.1rem; }
 }
 /* ecran foarte scund: se poate derula, nu se taie nimic */
