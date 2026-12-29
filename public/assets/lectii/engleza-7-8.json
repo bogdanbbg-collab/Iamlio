@@ -120,11 +120,11 @@
     {"pic": "@degete 7", "en": "Saturday and Sunday", "ro": "sâmbătă și duminică"}
    ],
    "practica": [
-    {"mec": "asculta", "en": "Tuesday", "variante": ["Tuesday", "Thursday", "Monday"], "say": "Două zile seamănă tare! Ascultă și alege ziua pe care o auzi:"},
+    {"mec": "asculta", "en": "Tuesday", "variante": ["Tuesday", "Thursday", "Monday"], "say": "Două zile sună cam la fel! Pe care o auzi?"},
     {"mec": "asculta", "en": "Thursday", "variante": ["Thursday", "Tuesday", "Wednesday"], "say": "Mai ascultă o dată, cu urechi de leu. Ce zi e acum?"}
    ],
    "order": {
-    "ask": "Pune zilele în ordine, de luni până sâmbătă. Duminica, Lio se odihnește!",
+    "ask": "Pune zilele în ordine. Duminica, Lio se odihnește!",
     "items": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
    }
   },
@@ -146,7 +146,7 @@
     {"pic": "🎄", "en": "November and December", "ro": "noiembrie și decembrie"}
    ],
    "order": {
-    "ask": "Pune în ordine primele șase luni ale anului. E și luna zilei tale printre ele?",
+    "ask": "Pune lunile în ordine. E și ziua ta în vreuna?",
     "items": ["January", "February", "March", "April", "May", "June"]
    }
   },
@@ -374,7 +374,7 @@
     {"mec": "asculta", "en": "tooth", "variante": ["tooth", "two", "shoe"], "say": "Acum ascultă bine sfârșitul. Ce cuvânt e?"}
    ],
    "sort": {
-    "ask": "Citește cuvintele cu voce tare. Lângă care se potrivesc, după sunet?",
+    "ask": "Spune cuvântul cu voce tare. Cu care seamănă?",
     "groups": [{"name": "🚢 ca ship", "items": ["🐟 fish", "🐑 sheep", "🐚 shell"]}, {"name": "🧀 ca cheese", "items": ["🍟 chips", "🍒 cherry", "🍫 chocolate"]}]
    }
   },

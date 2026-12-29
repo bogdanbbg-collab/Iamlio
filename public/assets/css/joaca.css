@@ -433,8 +433,8 @@ body.is-playing { overflow: hidden; }
 .opt-icon.is-many .ico { margin: .02em; }
 .answers .opt-icon.is-many { font-size: calc(var(--lat) * .62 / var(--columns, 2)); }
 .opt-text { font-size: clamp(1rem, min(4.2vw, 3.6vh), 1.5rem); font-weight: 700; line-height: 1.15; text-align: center; }
-.answers .opt-icon:has(+ .e-numar) { font-size: calc(var(--lat) * .38); }
-.answers .opt-icon + .opt-text.e-numar { font-size: calc(var(--lat) * .32); font-weight: 800; line-height: 1.15; } /* „🎂 6”: numărul e răspunsul */
+.answers .opt-icon:not(.is-many):has(+ .e-numar) { font-size: calc(var(--lat) * .38); }
+.answers .opt-icon:not(.is-many) + .opt-text.e-numar { font-size: calc(var(--lat) * .32); font-weight: 800; line-height: 1.15; } /* „🎂 6”: numărul e răspunsul */
 .answers { gap: clamp(8px, 2.4vw, 24px); }
 .joaca .answers .choice { width: var(--lat); min-width: 88px; padding: 4px; border-radius: 24px; }
 .piece-big .flag { margin-bottom: 8px; }
@@ -607,7 +607,7 @@ body.is-playing { overflow: hidden; }
   .piece-big .opt-icon { font-size: 18vh; }
   .final-stars { --stea: min(13vw, 20vh); }
   .final-sticker { font-size: 20vh; }
-  .joaca .final-btn { min-height: 52px; }
+  .joaca .final-btn { min-height: 52px; padding: 4px 16px; line-height: 1.15; }
 }
 /* ecran foarte scund: se poate derula, nu se taie nimic */
 @media (max-height: 300px) {
