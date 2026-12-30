@@ -412,6 +412,18 @@ jobs:
             exit 0
           fi
           python scripts/stories.py abonament build/site --secrete
+          # Înainte ca serverul să aibă vreun cont: api/data/ de pe site-ul de acum e închis? (Serverul se verifică și singur.)
+          if [ -f build/site/api/data/abonament-pornit ]; then
+            for private in admin-info.json citiri.json; do
+              code=$(curl -s --max-time 20 -o privat.txt -w "%{http_code}" "$SITE_URL/api/data/$private") || code=000
+              if [ "$code" = 200 ] && python -c "import json; assert isinstance(json.load(open('privat.txt')), dict)" 2>/dev/null; then
+                echo "::error::api/data/$private se vede pe internet: serverul nu respectă .htaccess, deci conturile nu se publică"
+                exit 1
+              fi
+              case "$code" in 403|404) ;; *) echo "::warning::api/data/$private: nu s-a putut verifica (HTTP $code); serverul verifică singur înainte de primul cont" ;; esac
+            done
+            rm -f privat.txt
+          fi
 
       - name: Salvează reparațiile, imaginile, vocea, biblioteca și rapoartele în repository
         if: env.NORMAL == 'true'
@@ -466,9 +478,11 @@ jobs:
             api/data/*-stricat-*.json
             api/data/*.tmp
             api/data/copii/**
-            api/data/conturi.sqlite
-            api/data/conturi.sqlite-*
+            api/data/seif.php
+            api/data/seif-*/**
             api/data/intretinere.json
+            api/data/verificat.json
+            api/data/stripe-pauza.txt
 
       - name: Verifică site-ul live
         run: |
@@ -517,7 +531,7 @@ jobs:
             fetch "stories/$first/audio/manifest.json" | diff -q - "build/site/stories/$first/audio/manifest.json"
           fi
           for private in citiri.json cheie.txt parola.json admin-info.json vizite.json erori.json pareri.json sesiuni.json \
-            abonament.json abonament-pornit secrete.php conturi.sqlite conturi.sqlite-wal intretinere.json continut/ copii/; do
+            abonament.json abonament-pornit secrete.php seif.php intretinere.json verificat.json continut/ copii/; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "$SITE_URL/api/data/$private")
             [ "$code" = "403" ] || [ "$code" = "404" ] || { echo "::error::api/data/$private este accesibil public (HTTP $code)"; exit 1; }
           done
@@ -539,7 +553,7 @@ jobs:
               esac
               code=$(curl -s -o /dev/null -w "%{http_code}" "$SITE_URL/api/data/continut/$locked")
               [ "$code" = "403" ] || [ "$code" = "404" ] || { echo "::error::api/data/continut/$locked este accesibil public (HTTP $code)"; exit 1; }
-            done < <(python -c "import json; [print(f) for f in json.load(open('build/site/api/data/abonament.json'))['incuiate'][::10]]")
+            done < <(python -c "import json; [print(f) for f in json.load(open('build/site/api/data/abonament.json'))['incuiate']]")
           fi
           # .htaccess: fișierele ascunse blocate, antetele de securitate prezente, http:// trimis pe https://
           code=$(curl -s -o /dev/null -w "%{http_code}" "$SITE_URL/.htaccess")

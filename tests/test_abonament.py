@@ -155,9 +155,30 @@ class AbonamentTest(unittest.TestCase):
             self.assertIn("abonament build/site --secrete", holders[0])
         self.assertLess(workflow.index("node --test $(ls"), workflow.index("abonament build/site --secrete"))
         self.assertLess(workflow.index("abonament build/site --secrete"), workflow.index("FTP-Deploy-Action"))
-        for name in ("conturi.sqlite", "conturi.sqlite-*", "intretinere.json", "copii/**", "cheie.txt", "*.lock"):
+        for name in ("seif.php", "seif-*/**", "verificat.json", "intretinere.json", "cheie.txt", "*.lock"):
             self.assertIn(f"\n            api/data/{name}\n", workflow)
         self.assertNotIn("build/site", "".join(s for s in steps if "upload-artifact" in s))
+        # api/data/ de pe site se verifică înainte de urcare, iar după ea se încearcă fiecare fișier încuiat
+        self.assertLess(workflow.index("se vede pe internet"), workflow.index("FTP-Deploy-Action"))
+        self.assertNotIn("['incuiate'][::", workflow)
+        self.assertIn("['incuiate']", workflow)
+
+    def test_locked_files_never_depend_on_what_is_on_the_server(self):
+        prepare(self.site, "pornit")
+        rules = (self.site / ".htaccess").read_text(encoding="utf-8")
+        ours = rules[rules.index("# conținutul cu abonament"):].split("api/continut.php")[0]
+        self.assertNotIn("REQUEST_FILENAME", ours)
+        direct = re.compile(re.search(r"RewriteRule (\S+) - \[L\]", ours).group(1))
+        locked = json.loads((self.site / "api/data/abonament.json").read_text(encoding="utf-8"))["incuiate"]
+        self.assertFalse([name for name in locked if direct.search(name)])
+        for name in ("stories/lio-si-steluta-cazatoare/story.json", "assets/lectii/index.json", "assets/jocuri/index.json", "assets/lectii/comune.json"):
+            self.assertTrue(direct.search(name), name)
+
+    def test_progress_ids(self):
+        ids = abonament.progress_ids(self.site)
+        for name in ("hraneste", "hraneste-3", "poveste-lio-si-steluta-cazatoare", "lectie-silabe-doua", "lectie-rec-romana-3-4-3"):
+            self.assertIn(name, ids["activitati"])
+        self.assertIn("bat-din-labe", ids["unitati"])
 
 
 if __name__ == "__main__":

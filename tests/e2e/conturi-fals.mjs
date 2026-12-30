@@ -3,11 +3,11 @@
 // pleacă în afară, iar cheile sunt inventate.
 import { execFile, execFileSync, spawn } from "node:child_process";
 import { createHmac, randomBytes } from "node:crypto";
-import { cpSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import http from "node:http";
 import net from "node:net";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
@@ -37,7 +37,7 @@ function parseForm(text) {
 
 export async function fakeStripe(key = "sk_test_fals") {
   const s = { key, requests: [], products: {}, prices: {}, portals: {}, webhooks: {}, customers: {}, sessions: {}, subscriptions: {}, invoices: {},
-    payments: [], refunds: [], replies: {}, down: false, delay: 0 };
+    payments: [], refunds: [], replies: {}, charges: {}, down: false, delay: 0, before: null };
 
   const fail = (code, error) => { throw { code, body: { error: { type: "invalid_request_error", ...error } } }; };
   const get = (kind, name) => s[kind][name] || fail(404, { code: "resource_missing", message: `No such ${kind}: '${name}'` });
@@ -86,7 +86,13 @@ export async function fakeStripe(key = "sk_test_fals") {
       const made = { id: id("cus"), object: "customer", email: form.email, livemode: false, metadata: form.metadata || {} };
       return s.customers[made.id] = made;
     }
+    if (kind === "charges") return get("charges", name);
     if (kind === "checkout") {
+      if (method === "GET" && action) return get("sessions", action);
+      if (method === "GET") {
+        const open = Object.values(s.sessions).filter((x) => (!form.customer || x.customer === form.customer) && (!form.status || x.status === form.status));
+        return list("/v1/checkout/sessions", open.reverse());
+      }
       if (path[3] === "expire") {
         const session = get("sessions", action);
         if (session.status !== "open") fail(400, { message: "Only Checkout Sessions with a status in [\"open\"] can be expired." });
@@ -135,6 +141,7 @@ export async function fakeStripe(key = "sk_test_fals") {
       const idem = req.headers["idempotency-key"];
       s.requests.push({ method: req.method, path: path.join("/"), form, version: req.headers["stripe-version"], idem });
       if (s.delay) await new Promise((r) => setTimeout(r, s.delay));
+      if (s.before) await s.before(req.method, path.join("/")); // ce se întâmplă între timp, în altă filă
       const send = (code, body) => { res.writeHead(code, { "Content-Type": "application/json" }); res.end(JSON.stringify(body)); };
       if (s.down) return send(503, { error: { type: "api_error", message: "down" } });
       if (req.headers.authorization !== `Bearer ${s.key}`) return send(401, { error: { type: "invalid_request_error", message: "Invalid API Key provided" } });
@@ -246,14 +253,16 @@ function readMail(raw) {
   const parts = [...raw.matchAll(/Content-Type: text\/(plain|html)[^\r]*\r\nContent-Transfer-Encoding: base64\r\n\r\n([A-Za-z0-9+/=\r\n]+)/g)];
   const text = Object.fromEntries(parts.map((p) => [p[1], Buffer.from(p[2], "base64").toString()]));
   const subject = Buffer.from(/^Subject: =\?UTF-8\?B\?(.+)\?=/m.exec(head)[1], "base64").toString();
-  return { to: /^To: <(.+)>/m.exec(head)[1], subject, head, text: text.plain, html: text.html, code: /#(?:confirmare|parola-noua|email-nou)=([a-f0-9]{64})/.exec(text.plain)?.[1] };
+  return { to: /^To: <(.+)>/m.exec(head)[1], subject, head, text: text.plain, html: text.html, code: /#(?:confirmare|parola-noua|email-nou|opreste-email)=([a-f0-9]{64})/.exec(text.plain)?.[1] };
 }
 
 // ---------- site-ul ----------
 
 // O copie a lui build/site cu abonamentul pus. more: { images: true } păstrează imaginile și vocile (pentru teste în browser).
 export function prepareSite(mode, base, { images = false, env = {} } = {}) {
-  const site = mkdtempSync(join(tmpdir(), "iamlio-cont-"));
+  // într-un folder al lui: seiful conturilor se face lângă site
+  const site = join(mkdtempSync(join(tmpdir(), "iamlio-cont-")), "site");
+  mkdirSync(site);
   cpSync(join(ROOT, "build/site"), site, { recursive: true, filter: (path) => images || !/\.(mp3|webp)$/.test(path) });
   if (mode !== "oprit") {
     execFileSync("python3", [join(ROOT, "scripts/stories.py"), "abonament", site],
@@ -276,10 +285,10 @@ export function freePort() {
   });
 }
 
-export async function startPhp(site, port) {
+export async function startPhp(site, port, { args = [], env = {} } = {}) {
   // fără opcache: testele schimbă fișierul de secrete și îl vor citit pe loc
-  const server = spawn("php", ["-d", "opcache.enable=0", "-S", `127.0.0.1:${port}`, "-t", site, join(ROOT, "tests/e2e/ruter.php")],
-    { stdio: "ignore", env: { ...process.env, PHP_CLI_SERVER_WORKERS: "4" }, detached: true });
+  const server = spawn("php", [...args, "-d", "opcache.enable=0", "-S", `127.0.0.1:${port}`, "-t", site, join(ROOT, "tests/e2e/ruter.php")],
+    { stdio: "ignore", env: { ...process.env, PHP_CLI_SERVER_WORKERS: "6", ...env }, detached: true });
   for (let i = 0; i < 100; i++) {
     try { const r = await fetch(`http://127.0.0.1:${port}/robots.txt`); await r.arrayBuffer(); if (r.ok) break; } catch { /* încă pornește */ }
     await new Promise((r) => setTimeout(r, 50));
@@ -289,8 +298,8 @@ export async function startPhp(site, port) {
 
 // SQL direct în baza site-ului (SQLite sau MySQL), prin baza.php.
 export function sql(site, text, values = []) {
-  const out = execFileSync("php", ["-r", `require $argv[1] . '/api/conturi.php'; $c = interogare($argv[2], json_decode($argv[3], true));
-    echo json_encode($c->columnCount() ? $c->fetchAll() : $c->rowCount());`, "--", site, text, JSON.stringify(values)]);
+  const out = execFileSync("php", ["-r", `require $argv[1] . '/api/conturi.php'; $v = json_decode($argv[3], true);
+    echo json_encode(preg_match('/^\\s*SELECT/i', $argv[2]) ? randuri($argv[2], $v) : interogare($argv[2], $v)->rowCount());`, "--", site, text, JSON.stringify(values)]);
   return JSON.parse(out.toString());
 }
 
@@ -299,7 +308,13 @@ export async function runPhp(site, code) {
   return (await promisify(execFile)("php", ["-r", `require $argv[1] . '/api/intretinere.php'; ${code}`, "--", site])).stdout;
 }
 
-export const cleanup = (site) => site && rmSync(site, { recursive: true, force: true });
+export const cleanup = (site) => {
+  if (site && basename(dirname(site)).startsWith("iamlio-cont-")) rmSync(dirname(site), { recursive: true, force: true });
+};
+
+// Folderul cu baza SQLite, cheia și copiile (lângă site sau, dacă acolo nu se poate scrie, în api/data).
+export const safeOf = (site) => [dirname(site), join(site, "api/data")].flatMap((dir) =>
+  readdirSync(dir).filter((f) => f.startsWith(dir.endsWith("data") ? "seif-" : "iamlio-seif-")).map((f) => join(dir, f)))[0];
 
 // Un vizitator cu cookie-urile lui.
 export function visitor(base) {

@@ -10,6 +10,7 @@ const PROBA_COOKIE_SECUNDE = 2592000;
 const RAGAZ_PLATA = 604800;      // o plată eșuată: 7 zile în care totul rămâne deschis
 const RAGAZ_VESTI = 259200;      // abonament care se reînnoiește, dar Stripe încă nu ne-a spus: 3 zile
 const RETRAGERE_ZILE = 14;
+const PROBA_TINUTA = 63072000;   // 24 de luni
 
 // ---------- modul și secretele (scrise la publicare de scripts/abonament.py) ----------
 
@@ -59,7 +60,7 @@ function pune_cookie($nume, $valoare, $expira, $ascuns = true, $samesite = 'Lax'
 
 function semnatura_proba($expira)
 {
-    return hash_hmac('sha256', 'proba-abonament|' . $expira . '|' . admin_password_id(), secret_key());
+    return hash_hmac('sha256', 'proba-abonament|' . $expira . '|' . admin_password_id(), cheie_conturi());
 }
 
 function in_proba()
@@ -135,7 +136,11 @@ function eroare($cod, $eroare, $mesaj, $camp = '')
 // În panoul de administrare ajung felul erorii și locul, nu textul ei: ar putea avea date despre server sau despre cineva.
 function noteaza_eroare($e)
 {
-    $fel = $e instanceof EroareStripe ? 'Stripe: ' . $e->cod : get_class($e) . ' ' . $e->getCode();
+    if ($e instanceof EroareSeif) {
+        $fel = 'Conturi: ' . $e->getMessage();
+    } else {
+        $fel = $e instanceof EroareStripe ? 'Stripe: ' . $e->cod : get_class($e) . ' ' . $e->getCode();
+    }
     record_error('server', $fel, basename($e->getFile()), $e->getLine(), $_SERVER['SCRIPT_NAME'] ?? '');
 }
 
@@ -153,7 +158,8 @@ class EroareStripe extends RuntimeException
 }
 
 // Începutul fiecărui fișier din API: erorile nu ajung la vizitator, iar în `oprit` nu există nimic aici.
-function porneste_api($cu_proba = true)
+// $cu_baza = false: merge și când serverului îi lipsește ceva pentru conturi (partea gratuită nu depinde de ele).
+function porneste_api($cu_proba = true, $cu_baza = true)
 {
     ini_set('display_errors', '0');
     ob_start();
@@ -173,7 +179,7 @@ function porneste_api($cu_proba = true)
     if ($cu_proba ? !conturi_active() : mod_abonament() === 'oprit') {
         eroare(404, 'oprit', 'Conturile nu sunt pornite.');
     }
-    $lipsa = lipsuri_server();
+    $lipsa = $cu_baza ? lipsuri_server() : '';
     if ($lipsa !== '') {
         record_error('server', 'conturi: pe server lipsește ' . $lipsa, 'conturi.php', 0);
         eroare(503, 'indisponibil', 'Conturile nu sunt disponibile acum.');
@@ -182,7 +188,8 @@ function porneste_api($cu_proba = true)
 
 // Datele unei cereri care schimbă ceva. O altă pagină web nu poate trimite antetul X-Iamlio fără voia noastră, iar
 // browserul spune singur, în Origin, de pe ce site vine cererea.
-function cerere_json($maxim = 20000)
+// De obicei în trei pași, ca o cerere respinsă să coste cât mai puțin: cerere_buna(), limita pe rețea, corp_json().
+function cerere_buna()
 {
     if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
         header('Allow: POST');
@@ -195,6 +202,13 @@ function cerere_json($maxim = 20000)
         || strcasecmp($gazda, (string) ($_SERVER['HTTP_HOST'] ?? '')) !== 0) {
         eroare(403, 'origine', 'Cererea nu vine de pe site.');
     }
+}
+
+function corp_json($maxim = 4000)
+{
+    if ((int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > $maxim) {
+        eroare(413, 'prea-mare', 'Prea multe date.');
+    }
     $corp = file_get_contents('php://input', false, null, 0, $maxim + 1);
     if (strlen((string) $corp) > $maxim) {
         eroare(413, 'prea-mare', 'Prea multe date.');
@@ -204,6 +218,12 @@ function cerere_json($maxim = 20000)
         eroare(400, 'date-gresite', 'Cererea nu poate fi citită.');
     }
     return $date;
+}
+
+function cerere_json($maxim = 4000)
+{
+    cerere_buna();
+    return corp_json($maxim);
 }
 
 function camp($date, $nume, $maxim = 500)
@@ -219,6 +239,11 @@ function asteapta_pana_la($inceput, $secunde)
     if ($ramas > 0) {
         usleep((int) ($ramas * 1000000));
     }
+}
+
+function retea_curenta()
+{
+    return network_of((string) ($_SERVER['REMOTE_ADDR'] ?? ''));
 }
 
 function limita_sau_429($nume, $cine, $maxim, $secunde)
@@ -252,6 +277,39 @@ function sesiune_noua($utilizator)
     adauga('sesiuni', ['amprenta' => hash('sha256', $cod), 'utilizator' => $utilizator, 'creat' => $acum, 'vazut' => $acum,
         'expira' => $acum + SESIUNE_SECUNDE, 'dispozitiv' => browser_family()]);
     pune_cookie(nume_cookie(), $cod, $acum + SESIUNE_SECUNDE);
+    tine_minte_dispozitivul($utilizator);
+}
+
+// ---------- dispozitivele cunoscute ----------
+// Un browser din care s-a mai intrat în cont primește un semn (fără date despre om). Limitele de parole greșite ale altora, de
+// pe aceeași rețea sau pe aceeași adresă, nu îl pot opri: are limita lui.
+
+function semn_cont($utilizator)
+{
+    return substr(hash('sha256', 'cont|' . $utilizator), 0, 16);
+}
+
+function nume_cookie_dispozitiv()
+{
+    return pe_https() ? '__Host-iamlio-stiut' : 'iamlio_stiut';
+}
+
+// [semnul contului, semnul dispozitivului] sau null
+function dispozitiv_stiut()
+{
+    if (!preg_match('/^([a-f0-9]{16})\.([a-f0-9]{32})\.([a-f0-9]{64})$/D', text_param($_COOKIE, nume_cookie_dispozitiv()), $m)) {
+        return null;
+    }
+    return hash_equals(hash_hmac('sha256', 'dispozitiv|' . $m[1] . '|' . $m[2], cheie_conturi()), $m[3]) ? [$m[1], $m[2]] : null;
+}
+
+function tine_minte_dispozitivul($utilizator)
+{
+    $stiut = dispozitiv_stiut();
+    $semn = semn_cont($utilizator);
+    $dispozitiv = $stiut && $stiut[0] === $semn ? $stiut[1] : bin2hex(random_bytes(16));
+    pune_cookie(nume_cookie_dispozitiv(), $semn . '.' . $dispozitiv . '.' . hash_hmac('sha256', 'dispozitiv|' . $semn . '|' . $dispozitiv, cheie_conturi()),
+        time() + 31536000);
 }
 
 // Contul din sesiune sau null. Fără cookie nu se deschide nici baza de date.
@@ -354,8 +412,34 @@ function are_acces($utilizator)
 
 function proba_disponibila($utilizator)
 {
+    if (!$utilizator) {
+        return true;
+    }
     // o probă făcută cu carduri de test nu se pune la socoteală după pornirea adevărată
-    return !$utilizator || $utilizator['proba_folosita'] === null || (int) $utilizator['stripe_live'] !== mod_live();
+    if ($utilizator['proba_folosita'] !== null && (int) $utilizator['stripe_live'] === mod_live()) {
+        return false;
+    }
+    return valoare('SELECT timp FROM probe_folosite WHERE amprenta = ? AND timp > ?', [amprenta_proba($utilizator['email']), time() - PROBA_TINUTA]) === false;
+}
+
+// Proba e una de familie: după ștergerea contului rămâne, 24 de luni, o amprentă a adresei (nu adresa) și ziua probei.
+// „nume+ceva@” și punctele de la Gmail duc la aceeași căsuță.
+function amprenta_proba($email)
+{
+    list($nume, $domeniu) = array_pad(explode('@', strtolower($email), 2), 2, '');
+    $nume = explode('+', $nume)[0];
+    if (in_array($domeniu, ['gmail.com', 'googlemail.com'], true)) {
+        $nume = str_replace('.', '', $nume);
+        $domeniu = 'gmail.com';
+    }
+    return hash_hmac('sha256', 'proba|' . mod_live() . '|' . $nume . '@' . $domeniu, cheie_conturi());
+}
+
+function noteaza_proba($email, $timp)
+{
+    $amprenta = amprenta_proba($email);
+    interogare('DELETE FROM probe_folosite WHERE amprenta = ?', [$amprenta]);
+    adauga('probe_folosite', ['amprenta' => $amprenta, 'timp' => $timp]);
 }
 
 function data_iso($timp)

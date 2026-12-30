@@ -3,10 +3,10 @@
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import http from "node:http";
-import { join } from "node:path";
-import { ADMIN, ROOT, cleanup, freePort, prepareSite, visitor, writeSecrets } from "./conturi-fals.mjs";
+import { dirname, join } from "node:path";
+import { ADMIN, ROOT, cleanup, freePort, prepareSite, safeOf, visitor, writeSecrets } from "./conturi-fals.mjs";
 
 const APACHE = ["/usr/sbin/apache2", "/usr/sbin/httpd"].find((p) => existsSync(p));
 const MODULES = ["/usr/lib/apache2/modules", "/usr/lib64/httpd/modules"].find((p) => existsSync(p));
@@ -25,7 +25,10 @@ async function start(mode) {
   mkdirSync(dir);
   writeSecrets(site, {});
   const root = process.getuid?.() === 0;
+  // `pornit`: ca pe hosting, folderul de lângă site e al aceluiași utilizator; `proba`: acolo nu se poate scrie
   if (root) execFileSync("chmod", ["-R", "a+rwX", site, dir]);
+  if (root) execFileSync("chmod", ["a+rx", dirname(site)]);
+  if (root && mode === "pornit") execFileSync("chown", ["www-data", dirname(site)]);
   writeFileSync(join(dir, "apache.conf"), [
     `ServerRoot "${dir}"`, `Listen 127.0.0.1:${port}`, "ServerName 127.0.0.1", `PidFile "${dir}/apache.pid"`, `ErrorLog "${dir}/error.log"`,
     ...["mpm_prefork", "authz_core", "mime", "dir", "rewrite", "headers", "filter", "deflate", "env", "setenvif"].map((m) => `LoadModule ${m}_module "${MODULES}/mod_${m}.so"`),
@@ -86,11 +89,15 @@ test("pornit: nicio scriere a adresei nu ocolește încuietoarea, iar fișierele
     assert.ok(res.status < 500 && !res.text.includes(secret), `${path}: ${res.status}`);
   }
   const boss = visitor(sites.pornit.base);
-  await boss.cont("stare"); // face baza de date
-  for (const file of ["abonament.json", "abonament-pornit", "secrete.php", "conturi.sqlite", "conturi.sqlite-wal", "parola.json", "copii/", "continut/", `continut/${NAME}`]) {
+  await boss.cont("intrare", { email: "nimeni@exemplu.ro", parola: "parola gresita rau" }); // face baza de date
+  for (const file of ["abonament.json", "abonament-pornit", "secrete.php", "seif.php", "verificat.json", "parola.json", "continut/", `continut/${NAME}`]) {
     assert.ok([403, 404].includes((await raw(port, `/api/data/${file}`)).status), file);
   }
   assert.ok(existsSync(join(site, "api/data/continut", NAME)));
+  assert.equal(dirname(safeOf(site)), dirname(site));
+  // un fișier întreg rămas de la o publicare veche
+  copyFileSync(join(ROOT, "build/site", NAME), join(site, NAME));
+  try { assert.equal((await boss.fetch(NAME)).status, 402); } finally { rmSync(join(site, NAME)); }
 });
 
 test("pornit: API-ul și sesiunea merg prin Apache", { skip: SKIP }, async () => {
@@ -109,6 +116,12 @@ test("proba: fără cookie totul e static; cu el, prin PHP", { skip: SKIP }, asy
   const boss = visitor(sites.proba.base);
   assert.equal((await boss.admin("intrare", { parola: ADMIN })).status, 200);
   assert.equal((await boss.admin("proba-intra")).status, 200);
+  assert.equal((await boss.cont("intrare", { email: "nimeni@exemplu.ro", parola: "parola gresita rau" })).status, 401);
+  if (process.getuid?.() === 0) {
+    const safe = safeOf(sites.proba.site);
+    assert.match(safe, /api\/data\/seif-[a-f0-9]{32}$/, "fără voie lângă site: în api/data, cu nume aleator");
+    for (const file of ["conturi.sqlite", "cheie.txt", ""]) assert.ok([403, 404].includes((await raw(sites.proba.port, safe.slice(sites.proba.site.length) + "/" + file)).status), file);
+  }
   assert.equal((await boss.fetch(NAME)).status, 402);
   assert.equal((await boss.fetch(LESSONS)).data.lectii.length, 1);
   assert.equal((await boss.fetch("stories/lio-si-steluta-cazatoare/story.json")).status, 200);

@@ -493,6 +493,9 @@
     var problems = [state.lipsa && "Pe server lipsește: " + state.lipsa, state.problema, stripe.problema,
       !stripe.problema && state.baza && !(stripe.pregatit && stripe.webhook) && "Stripe nu e încă pregătit: apasă „Pregătește Stripe”.",
       state.mod === "pornit" && state.baza === "SQLite" && "Conturile stau în SQLite: înainte de mulți clienți, pune o bază MySQL (DB_DSN).",
+      mails.limita && mails.limita.length && "S-a atins azi limita de mailuri (" + mails.limita.join(", ") + "): poate cineva cere mailuri în serie.",
+      stripe.dispute && stripe.dispute.length && "Plată contestată la bancă (" + stripe.dispute.map(function (d) { return d.client + ", " + timeLabel(d.timp * 1000); }).join("; ") +
+        "): reînnoirea s-a oprit; răspunde în panoul Stripe, la Disputes.",
       mails.esuate && plural(mails.esuate, "mail nu a putut fi trimis", "mailuri nu au putut fi trimise", "mailuri nu au putut fi trimise") + "."].filter(Boolean);
     problems.forEach(function (text) {
       var item = el("div", "admin-todo is-problem");

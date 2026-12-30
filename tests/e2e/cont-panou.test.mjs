@@ -62,9 +62,13 @@ test("panoul: proba, „Pregătește Stripe”, mailul de probă și cererile de
   page.once("dialog", (d) => d.accept("proprietar@exemplu.ro"));
   await card.getByRole("button", { name: "Trimite un mail de probă" }).click();
   await smtp.wait("proprietar@exemplu.ro", /Mail de probă/);
-  sql(site, "INSERT INTO retrageri (id, nume, email, live, stripe_abonament, din_cont, creat, stare) VALUES ('AB12CD34', '<b>X</b>', 'client@exemplu.ro', 0, NULL, 0, ?, 'noua')", [Math.floor(Date.now() / 1000)]);
+  sql(site, "INSERT INTO retrageri (id, nume, email, live, abonamente, din_cont, creat, stare) VALUES ('AB12CD34', '<b>X</b>', 'client@exemplu.ro', 0, NULL, 0, ?, 'noua')", [Math.floor(Date.now() / 1000)]);
+  sql(site, "INSERT INTO setari (cheie, valoare) VALUES ('mail_limita_resetare', ?), ('dispute_0', ?)",
+    [String(Math.floor(Date.now() / 1000)), JSON.stringify([{ timp: Math.floor(Date.now() / 1000), client: "cus_contestat" }])]);
   await page.reload();
   await card.getByText("AB12CD34").waitFor();
+  await card.getByText("limita de mailuri (resetare)").waitFor();
+  await card.getByText("cus_contestat").waitFor();
   assert.ok(!(await card.innerText()).includes("client@exemplu.ro"));
   const width = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(width <= 0, `pagina iese din ecran cu ${width}px`);

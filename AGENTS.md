@@ -105,7 +105,7 @@ confirmă; cercul se repetă până nu mai rămâne nimic grav. Agenții sunt î
   - `admin.html` + `assets/js/admin.js` + `api/admin.php` — panoul de administrare (vizite, citiri, erori, consum și cote; parola
     `ADMIN_PASSWORD`); `api/vizita.php` și `api/erori.php` primesc vizitele și erorile (doar totaluri, fără date personale)
   - `api/previzualizare.php` — previzualizarea poveștilor personalizate neaprobate, cu aceeași parolă (`comun.php`: funcții comune)
-  - `api/cont.php`, `api/abonament.php`, `api/stripe.php`, `api/continut.php` (și ajutoarele lor: `baza`, `conturi`, `stripe-client`, `mailuri`, `progres`,
+  - `api/cont.php`, `api/abonament.php`, `api/stripe.php`, `api/continut.php` (și ajutoarele lor: `seif`, `baza`, `conturi`, `stripe-client`, `mailuri`, `progres`,
     `intretinere`, `admin-conturi`) — conturile și abonamentul; contractul: `planificare/conturi/SPEC.md`. Oprite cât timp variabila `ABONAMENT` nu e
     `proba` sau `pornit`
   - `.htaccess` — setările serverului Apache: securitate, HTTPS, cache, compresie (testat în `tests/e2e/apache.test.mjs`)

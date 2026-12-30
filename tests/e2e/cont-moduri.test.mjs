@@ -3,19 +3,19 @@
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
-import { ADMIN, ROOT, cleanup, fakeSmtp, fakeStripe, freePort, prepareSite, startPhp, visitor, writeSecrets } from "./conturi-fals.mjs";
+import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { ADMIN, ROOT, cleanup, fakeSmtp, fakeStripe, freePort, prepareSite, safeOf, startPhp, visitor, writeSecrets } from "./conturi-fals.mjs";
 
 const LOCKED_STORY = "stories/lio-si-omul-de-zapada/story.json";
 const API = ["api/cont.php?f=stare", "api/abonament.php?f=porneste", "api/stripe.php", `api/continut.php?f=${LOCKED_STORY}`];
 const open = [];
 
-async function start(mode, options) {
+async function start(mode, options, server) {
   const port = await freePort();
   const base = `http://127.0.0.1:${port}`;
   const site = prepareSite(mode, base, options);
-  const php = await startPhp(site, port);
+  const php = await startPhp(site, port, server);
   open.push(() => { php.stop(); cleanup(site); });
   return { base, site };
 }
@@ -81,8 +81,8 @@ test("proba: lumea vede site-ul de azi; administratorul intră în probă și ve
   assert.equal((await boss.admin("stripe-pregateste")).status, 200);
 
   const email = "tester@exemplu.ro";
-  await boss.cont("inregistrare", { email, parola: "trei cuvinte la rand", termeni: true });
-  await boss.cont("confirmare", { cod: (await smtp.wait(email, /Confirmă/)).code });
+  await boss.cont("inregistrare", { email, termeni: true });
+  await boss.cont("confirmare", { cod: (await smtp.wait(email, /Confirmă/)).code, parola: "trei cuvinte la rand" });
   assert.match((await boss.plan("porneste")).data.adresa, /checkout/);
   stripe.complete(Object.values(stripe.sessions).at(-1));
   const body = JSON.stringify(stripe.event("checkout.session.completed", Object.values(stripe.sessions).at(-1)));
@@ -108,10 +108,59 @@ test("PROBA_CARD=optional: proba pornește fără card și se oprește singură"
   await boss.admin("intrare", { parola: ADMIN });
   await boss.admin("proba-intra");
   await boss.admin("stripe-pregateste");
-  await boss.cont("inregistrare", { email: "faracard@exemplu.ro", parola: "trei cuvinte la rand", termeni: true });
-  await boss.cont("confirmare", { cod: (await smtp.wait("faracard@exemplu.ro", /Confirmă/)).code });
+  await boss.cont("inregistrare", { email: "faracard@exemplu.ro", termeni: true });
+  await boss.cont("confirmare", { cod: (await smtp.wait("faracard@exemplu.ro", /Confirmă/)).code, parola: "trei cuvinte la rand" });
   await boss.plan("porneste");
   const { form } = Object.values(stripe.sessions).at(-1);
   assert.equal(form.payment_method_collection, "if_required");
   assert.equal(form.subscription_data.trial_settings.end_behavior.missing_payment_method, "cancel");
+});
+
+test("api/data vizibil pe internet (server care nu respectă .htaccess): conturile refuză înainte de a scrie ceva", async () => {
+  const { base, site } = await start("pornit", {}, { env: { FARA_HTACCESS: "1" } });
+  writeSecrets(site, { STRIPE_SECRET_KEY: "sk_live_fals", STRIPE_API: stripe.url });
+  const guest = visitor(base);
+  assert.equal((await guest.fetch("api/data/abonament.json")).status, 200, "chiar se vede");
+  assert.equal((await guest.cont("inregistrare", { email: "x@exemplu.ro", termeni: true })).status, 503);
+  const files = [...readdirSync(dirname(site)), ...readdirSync(join(site, "api/data"))];
+  assert.deepEqual(files.filter((f) => /sqlite|seif-|seif\.php|^cheie/.test(f)), []);
+  assert.equal((await guest.fetch("stories/lio-si-steluta-cazatoare/story.json")).status, 200, "partea gratuită merge");
+  const boss = visitor(base);
+  await boss.admin("intrare", { parola: ADMIN });
+  assert.match((await boss.fetch("api/admin.php")).data.conturi.problema, /api\/data se vede pe internet/);
+});
+
+test("seiful: lângă site, cu nume aleator; pierdut, refuză în loc să facă o bază goală; mutat împreună cu site-ul, se regăsește", async () => {
+  const { base, site } = await start("pornit");
+  writeSecrets(site, {});
+  const guest = visitor(base);
+  // o cerere care are nevoie de bază: 401 când merge
+  const works = async () => (await guest.cont("intrare", { email: "nimeni@exemplu.ro", parola: "parola gresita rau" })).status;
+  assert.equal(await works(), 401);
+  const safe = safeOf(site), sign = join(site, "api/data/seif.php");
+  assert.equal(dirname(safe), dirname(site), "în afara rădăcinii web");
+  assert.match(safe, /iamlio-seif-[a-f0-9]{32}$/);
+  assert.ok(existsSync(join(safe, "conturi.sqlite")) && !existsSync(join(site, "api/data/conturi.sqlite")));
+  const key = readFileSync(join(safe, "cheie.txt"), "utf-8");
+  rmSync(sign); // semnul pierdut: îl găsește și îl scrie la loc
+  assert.equal(await works(), 401);
+  assert.ok(readFileSync(sign, "utf-8").includes(safe));
+  assert.equal(readFileSync(join(safeOf(site), "cheie.txt"), "utf-8"), key);
+  writeFileSync(sign, "<?php return '/nu/mai/exista';\n"); // server mutat: altă cale
+  assert.equal(await works(), 401);
+  assert.ok(readFileSync(sign, "utf-8").includes(safe));
+  rmSync(safe, { recursive: true });
+  assert.equal(await works(), 503);
+  assert.equal(safeOf(site), undefined, "nicio bază nouă, goală");
+});
+
+test("fără interfața conturilor, abonamentul nu se poate pune", () => {
+  const site = prepareSite("oprit", "http://x");
+  try {
+    if (existsSync(join(ROOT, "scripts/interfata.py"))) return;
+    for (const mode of ["proba", "pornit"]) {
+      assert.throws(() => execFileSync("python3", [join(ROOT, "scripts/stories.py"), "abonament", site], { env: { ...process.env, ABONAMENT: mode, ABONAMENT_TEST: "" }, stdio: "pipe" }), /interfața conturilor/);
+    }
+    assert.ok(!existsSync(join(site, "api/data/abonament.json")));
+  } finally { cleanup(site); }
 });

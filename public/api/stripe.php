@@ -72,9 +72,15 @@ if (!$vechi) {
 }
 
 $client = id_stripe($obiect['customer'] ?? '');
+if ($fel === 'charge.dispute.created' && id_stripe($obiect['charge'] ?? '') !== '') { // contestația nu spune clientul, doar plata
+    $client = id_stripe(stripe('GET', 'charges/' . id_stripe($obiect['charge']))['customer'] ?? '');
+}
 $utilizator = $client === '' ? null : un_rand('SELECT id FROM utilizatori WHERE stripe_client = ? AND stripe_live = ?', [$client, mod_live()]);
 if ($utilizator) {
     sincronizeaza_sigur($utilizator['id']); // dacă Stripe nu răspunde: 503, iar evenimentul vine din nou
+    if ($fel === 'charge.dispute.created') {
+        opreste_reinnoirea($utilizator['id']);
+    }
     if ($fel === 'customer.subscription.trial_will_end') {
         anunta_sfarsitul_probei($utilizator['id'], id_stripe($obiect['id'] ?? ''));
     }
@@ -82,8 +88,26 @@ if ($utilizator) {
     // de verificat de om: nu oprim singuri abonamente pe care nu le recunoaștem
     record_error('server', 'Stripe: abonament activ fără cont pe site, client ' . $client, 'stripe.php', 0);
 }
+if ($fel === 'charge.dispute.created') {
+    $toate = json_decode(setare('dispute_' . mod_live()), true) ?: [];
+    pune_setare('dispute_' . mod_live(), json_encode(array_slice(array_merge([['timp' => time(), 'client' => $client]], $toate), 0, 20)));
+}
 interogare('UPDATE evenimente_stripe SET tratat = ? WHERE id = ?', [time(), $id]);
 raspunde(200, ['primit' => true, 'folosit' => (bool) $utilizator], function () { trimite_mailurile(); intretinere(); });
+
+// O plată contestată la bancă: nu se mai ia nicio lună, dar cea plătită rămâne deschisă până la capăt.
+function opreste_reinnoirea($utilizator)
+{
+    $lacat = lacat_stripe($utilizator);
+    $cont = utilizator_dupa_id($utilizator);
+    if ($cont) {
+        foreach (abonamente_vii($utilizator) as $a) {
+            anuleaza_reinnoirea($a);
+        }
+        sincronizeaza($cont);
+    }
+    fclose($lacat);
+}
 
 // O singură dată pe abonament și doar dacă urmează într-adevăr o plată.
 function anunta_sfarsitul_probei($utilizator, $abonament)

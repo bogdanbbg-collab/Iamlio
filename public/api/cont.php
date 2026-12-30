@@ -4,8 +4,6 @@
 require __DIR__ . '/intretinere.php';
 require __DIR__ . '/progres.php';
 
-const MAILURI_PE_ORA = 3; // către aceeași adresă, la cererea oricui
-
 porneste_api();
 $inceput = microtime(true);
 $functie = text_param($_GET, 'f');
@@ -18,14 +16,8 @@ function raspuns_neutru($inceput, $dupa)
     raspunde(200, ['ok' => true], $dupa);
 }
 
-function retea_curenta()
-{
-    return network_of((string) ($_SERVER['REMOTE_ADDR'] ?? ''));
-}
-
 function cere_parola($utilizator, $parola)
 {
-    limita_sau_429('parola-cont', $utilizator['id'], 10, 3600);
     if (!parola_buna($parola, $utilizator['parola'])) {
         eroare(400, 'parola-gresita', 'Parola nu e cea a contului.', 'parola');
     }
@@ -38,6 +30,7 @@ function profil($utilizator)
 
 function salveaza_progres($utilizator, $date)
 {
+    $date = doar_de_pe_site($date);
     return tranzactie(function () use ($utilizator, $date) {
         $profil = profil($utilizator);
         $vechi = $profil ? (json_decode($profil['progres'], true) ?: []) : [];
@@ -57,19 +50,20 @@ function salveaza_progres($utilizator, $date)
     });
 }
 
-// Un cod din mail, folosit o singură dată: din două cereri deodată, una singură îl primește.
-function foloseste_cod($cod, $feluri)
+// Un cod din mail încă bun (fără să-l folosească: o parolă respinsă nu îl consumă).
+function cod_bun($cod, $feluri)
 {
-    if (!preg_match('/^[a-f0-9]{64}$/', $cod)) {
+    if (!preg_match('/^[a-f0-9]{64}$/D', $cod)) {
         return null;
     }
-    $amprenta = hash('sha256', $cod);
-    $rand = un_rand('SELECT * FROM coduri WHERE amprenta = ?', [$amprenta]);
-    if (!$rand || !in_array($rand['fel'], $feluri, true)
-        || interogare('UPDATE coduri SET folosit = ? WHERE amprenta = ? AND folosit IS NULL AND expira > ?', [time(), $amprenta, time()])->rowCount() !== 1) {
-        return null;
-    }
-    return $rand;
+    $rand = un_rand('SELECT * FROM coduri WHERE amprenta = ? AND folosit IS NULL AND expira > ?', [hash('sha256', $cod), time()]);
+    return $rand && in_array($rand['fel'], $feluri, true) ? $rand : null;
+}
+
+// O singură dată: din două cereri deodată, una singură îl primește. Se cheamă în cu_contul().
+function consuma_cod($rand)
+{
+    return interogare('UPDATE coduri SET folosit = ? WHERE amprenta = ? AND folosit IS NULL AND expira > ?', [time(), $rand['amprenta'], time()])->rowCount() === 1;
 }
 
 function cod_gresit()
@@ -77,20 +71,51 @@ function cod_gresit()
     eroare(400, 'cod-gresit', 'Legătura nu mai e valabilă: a expirat sau a fost deja folosită. Cere una nouă.');
 }
 
-function fara_coduri($utilizator, $fel)
+// O înregistrare neterminată pe adresa asta (făcută de oricine) nu ține locul celui care chiar are căsuța.
+function elibereaza_adresa($email)
 {
-    interogare('DELETE FROM coduri WHERE utilizator = ? AND fel = ?', [$utilizator, $fel]);
+    $rezervat = un_rand('SELECT id FROM utilizatori WHERE email = ? AND email_confirmat IS NULL', [$email]);
+    if ($rezervat) {
+        sterge_datele($rezervat['id']);
+    }
+}
+
+// Pune adresa; false dacă o are alt cont.
+function muta_emailul($utilizator, $email)
+{
+    try {
+        interogare('UPDATE utilizatori SET email = ? WHERE id = ?', [$email, $utilizator]);
+        return true;
+    } catch (PDOException $e) {
+        if (!e_dublura($e)) {
+            throw $e;
+        }
+        return false;
+    }
+}
+
+function email_in_stripe($id)
+{
+    $utilizator = utilizator_dupa_id($id);
+    if ($utilizator && $utilizator['stripe_client'] !== null && (int) $utilizator['stripe_live'] === mod_live() && problema_stripe() === '') {
+        try {
+            stripe('POST', 'customers/' . $utilizator['stripe_client'], ['email' => $utilizator['email']]);
+        } catch (EroareStripe $e) {
+            noteaza_eroare($e);
+        }
+    }
 }
 
 switch ($functie) {
     case 'stare':
         $utilizator = utilizator_curent();
-        // tocmai s-a întors de la plată, iar webhook-ul poate întârzia: se întreabă direct Stripe, cel mult o dată la 10 secunde
-        $plata = $utilizator ? json_decode((string) $utilizator['stripe_plata'], true) : null;
-        if (is_array($plata) && time() - (int) ($plata['creat'] ?? 0) < 1800 && time() - (int) $utilizator['stripe_citit'] >= 10
-            && problema_stripe() === '' && !are_acces($utilizator)) {
+        // tocmai s-a întors de la plată, iar webhook-ul poate întârzia: se întreabă direct Stripe, cel mult o dată la 10 secunde.
+        // Citirea se notează înainte (una singură din mai multe file o face), fără așteptări lungi: pagina întreabă oricum din nou.
+        if ($utilizator && time() - (int) $utilizator['plata_creata'] < 1800 && problema_stripe() === '' && !stripe_in_pauza() && !are_acces($utilizator)
+            && interogare('UPDATE utilizatori SET stripe_citit = ? WHERE id = ? AND stripe_citit <= ?', [time(), $utilizator['id'], time() - 10])->rowCount() === 1) {
+            stripe_rapid(true);
             try {
-                sincronizeaza_sigur($utilizator['id']);
+                sincronizeaza_sigur($utilizator['id'], 0);
                 $utilizator = utilizator_dupa_id($utilizator['id']);
             } catch (EroareStripe $e) {
                 noteaza_eroare($e);
@@ -98,149 +123,193 @@ switch ($functie) {
         }
         $stare = stare_cont($utilizator);
         // un semn al contului, ca progresul să nu se amestece pe un dispozitiv cu două conturi (rămâne la schimbarea adresei)
-        $stare['cont'] = $utilizator ? substr(hash('sha256', 'cont|' . $utilizator['id']), 0, 16) : null;
+        $stare['cont'] = $utilizator ? semn_cont($utilizator['id']) : null;
         raspunde(200, $stare, $utilizator ? 'intretinere' : null);
 
+    // Doar adresa. Parola o alege cine deschide mailul (la `confirmare`): cine scrie adresa altuia nu rămâne cu nimic.
     case 'inregistrare':
-        $date = cerere_json(PROGRES_MAXIM);
-        limita_sau_429('inregistrare', retea_curenta(), 20, 3600);
+        cerere_buna();
+        limita_sau_429('inregistrare', retea_curenta(), 60, 3600);
+        $date = corp_json();
         $email = email_curat(camp($date, 'email'));
-        $parola = camp($date, 'parola');
         if ($email === '') {
             eroare(400, 'email-gresit', 'Adresa de mail nu pare scrisă corect.', 'email');
-        }
-        if (($problema = problema_parola($parola, $email)) !== '') {
-            eroare(400, 'parola-slaba', $problema, 'parola');
         }
         if (($date['termeni'] ?? null) !== true) {
             eroare(400, 'termeni', 'Ca să faci contul, trebuie să fii de acord cu termenii.', 'termeni');
         }
-        $hash = parola_hash($parola); // și când adresa are deja cont: altfel s-ar vedea din durată
-        $voie = sub_limita('mail', $email, MAILURI_PE_ORA, 3600);
-        $progres = isset($date['progres']) && is_array($date['progres']) ? $date['progres'] : null;
-        $acum = time();
-        $existent = un_rand('SELECT * FROM utilizatori WHERE email = ?', [$email]);
+        if (!loc_pentru_inregistrare()) { // înainte de a căuta adresa: răspunsul e la fel pentru oricine
+            eroare(503, 'indisponibil', 'Sunt prea multe înregistrări acum. Mai încearcă peste câteva ore.');
+        }
+        $existent = un_rand('SELECT id, email_confirmat FROM utilizatori WHERE email = ?', [$email]);
         if ($existent && $existent['email_confirmat'] !== null) {
-            if ($voie) {
+            if (voie_mail('ai-deja-cont', $email)) {
                 pune_mail($email, 'ai-deja-cont', [], $existent['id']);
             }
-            raspuns_neutru($inceput, $dupa);
-        }
-        if ($existent && !$voie) {
-            raspuns_neutru($inceput, $dupa); // nici parola nu se schimbă: codul deja trimis rămâne al ei
-        }
-        if ($existent) {
-            // încă neconfirmat: contează ultima înregistrare, iar codurile celor dinainte nu mai merg. Altfel cineva ar putea
-            // „rezerva” adresa altcuiva cu parola lui și ar aștepta confirmarea.
-            $id = $existent['id'];
-            fara_coduri($id, 'confirmare');
-            interogare("DELETE FROM mailuri WHERE utilizator = ? AND stare = 'asteapta'", [$id]);
-            interogare('DELETE FROM profiluri WHERE utilizator = ?', [$id]);
-            interogare('UPDATE utilizatori SET parola = ?, acord_versiune = ?, acord_timp = ?, creat = ? WHERE id = ? AND email_confirmat IS NULL',
-                [$hash, versiune_termeni($date), $acum, $acum, $id]);
-        } else {
-            $id = id_nou();
+        } elseif (voie_mail('confirmare', $email)) {
+            $id = $existent ? $existent['id'] : id_nou();
             try {
-                adauga('utilizatori', ['id' => $id, 'email' => $email, 'parola' => $hash, 'creat' => $acum,
-                    'acord_versiune' => versiune_termeni($date), 'acord_timp' => $acum, 'stare' => 'activ']);
+                if (!$existent) {
+                    adauga('utilizatori', ['id' => $id, 'email' => $email, 'parola' => '', 'creat' => time(),
+                        'acord_versiune' => versiune_termeni($date), 'acord_timp' => time(), 'stare' => 'activ']);
+                }
+                pune_mail($email, 'confirmare', [], $id);
             } catch (PDOException $e) {
-                if (!e_dublura($e)) {
+                if (!e_dublura($e)) { // același formular trimis de două ori deodată
                     throw $e;
                 }
-                raspuns_neutru($inceput, $dupa); // același formular trimis de două ori deodată
             }
-        }
-        if ($progres !== null) {
-            salveaza_progres($id, $progres);
-        }
-        if ($voie) {
-            pune_mail($email, 'confirmare', [], $id);
         }
         raspuns_neutru($inceput, $dupa);
 
     case 'retrimite':
-        $date = cerere_json();
-        limita_sau_429('retrimite', retea_curenta(), 10, 3600);
-        $email = email_curat(camp($date, 'email'));
+        cerere_buna();
+        limita_sau_429('retrimite', retea_curenta(), 60, 3600);
+        $email = email_curat(camp(corp_json(), 'email'));
         $gasit = $email === '' ? null : un_rand('SELECT id FROM utilizatori WHERE email = ? AND email_confirmat IS NULL', [$email]);
-        if ($email !== '' && sub_limita('mail', $email, MAILURI_PE_ORA, 3600) && $gasit) {
+        if ($gasit && voie_mail('confirmare', $email)) {
             pune_mail($email, 'confirmare', [], $gasit['id']);
         }
         raspuns_neutru($inceput, $dupa);
 
     case 'confirmare':
-        $date = cerere_json();
-        limita_sau_429('cod', retea_curenta(), 30, 3600);
-        $rand = foloseste_cod(camp($date, 'cod'), ['confirmare', 'email-nou']);
-        $utilizator = $rand ? utilizator_dupa_id($rand['utilizator']) : null;
-        if (!$utilizator) {
+        cerere_buna();
+        limita_sau_429('cod', retea_curenta(), 300, 3600);
+        $date = corp_json();
+        $rand = cod_bun(camp($date, 'cod'), ['confirmare', 'email-nou']);
+        $cont = $rand ? utilizator_dupa_id($rand['utilizator']) : null;
+        if (!$cont) {
             cod_gresit();
         }
-        if ($rand['fel'] === 'email-nou') {
-            $vechi = $utilizator['email'];
-            // cine a deschis mailul are căsuța: un cont neconfirmat „rezervat” pe adresa asta de altcineva dispare
-            $rezervat = un_rand('SELECT id FROM utilizatori WHERE email = ? AND email_confirmat IS NULL', [$rand['date']]);
-            if ($rezervat) {
-                sterge_datele($rezervat['id']);
+        if ($rand['fel'] === 'confirmare') {
+            $parola = camp($date, 'parola');
+            if (($problema = problema_parola($parola, $cont['email'])) !== '') {
+                eroare(400, 'parola-slaba', $problema, 'parola');
             }
-            try {
-                interogare('UPDATE utilizatori SET email = ? WHERE id = ?', [$rand['date'], $utilizator['id']]);
-            } catch (PDOException $e) {
-                if (!e_dublura($e)) {
-                    throw $e;
+            $hash = parola_hash($parola);
+            $facut = cu_contul($cont['id'], function ($u) use ($rand, $hash, $date) {
+                if ($u['email_confirmat'] !== null || !consuma_cod($rand)) {
+                    return false;
                 }
-                eroare(409, 'email-folosit', 'Adresa aceasta are deja alt cont.');
-            }
-            fara_coduri($utilizator['id'], 'email-nou');
-            fara_coduri($utilizator['id'], 'resetare'); // cele trimise pe adresa veche
-            jurnal($utilizator['id'], 'email-schimbat');
-            pune_mail($vechi, 'email-schimbat', [], $utilizator['id']);
-            // fără sesiune nouă: adresa putea fi scrisă greșit, iar cine primește mailul nu trebuie să ajungă în contul altcuiva
-            $curent = utilizator_curent();
-            raspunde(200, ['ok' => true, 'stare' => stare_cont($curent ? utilizator_dupa_id($curent['id']) : null)], function () use ($dupa, $utilizator, $rand) {
-                if ($utilizator['stripe_client'] !== null && (int) $utilizator['stripe_live'] === mod_live() && problema_stripe() === '') {
-                    try {
-                        stripe('POST', 'customers/' . $utilizator['stripe_client'], ['email' => $rand['date']]);
-                    } catch (EroareStripe $e) {
-                        noteaza_eroare($e);
-                    }
-                }
-                $dupa();
+                // acordul e al celui care termină înregistrarea
+                interogare('UPDATE utilizatori SET parola = ?, email_confirmat = ?, acord_versiune = ?, acord_timp = ? WHERE id = ?',
+                    [$hash, time(), isset($date['versiune_termeni']) ? versiune_termeni($date) : $u['acord_versiune'], time(), $u['id']]);
+                anuleaza_coduri($u['id']);
+                jurnal($u['id'], 'confirmare');
+                pune_mail($u['email'], 'bun-venit', [], $u['id']);
+                sesiune_noua($u['id']);
+                return true;
             });
+            if (!$facut) {
+                cod_gresit();
+            }
+            raspunde(200, ['ok' => true, 'stare' => stare_cont(utilizator_dupa_id($cont['id']))], $dupa);
         }
-        interogare('UPDATE utilizatori SET email_confirmat = ? WHERE id = ? AND email_confirmat IS NULL', [time(), $utilizator['id']]);
-        fara_coduri($utilizator['id'], 'confirmare');
-        jurnal($utilizator['id'], 'confirmare');
-        pune_mail($utilizator['email'], 'bun-venit', [], $utilizator['id']);
-        sesiune_noua($utilizator['id']);
-        raspunde(200, ['ok' => true, 'stare' => stare_cont(utilizator_dupa_id($utilizator['id']))], $dupa);
+        $nou = (string) $rand['date'];
+        elibereaza_adresa($nou);
+        $curent = utilizator_curent(); // citit înainte ca sesiunile să se închidă
+        $facut = cu_contul($cont['id'], function ($u) use ($rand, $nou, $curent) {
+            if (!consuma_cod($rand)) {
+                return 'cod';
+            }
+            if (!muta_emailul($u['id'], $nou)) {
+                return 'folosit';
+            }
+            anuleaza_coduri($u['id']);
+            // rămâne doar browserul din care se confirmă, dacă e deja în cont. Nicio sesiune nouă: adresa putea fi scrisă greșit,
+            // iar cine primește mailul nu trebuie să ajungă în contul altcuiva
+            interogare('DELETE FROM sesiuni WHERE utilizator = ? AND amprenta <> ?', [$u['id'], $curent && $curent['id'] === $u['id'] ? hash('sha256', cod_sesiune()) : '']);
+            jurnal($u['id'], 'email-schimbat');
+            pune_mail($u['email'], 'email-schimbat', [], $u['id']);
+            return 'gata';
+        });
+        if ($facut === 'folosit') {
+            eroare(409, 'email-folosit', 'Adresa aceasta are deja alt cont.');
+        }
+        if ($facut !== 'gata') {
+            cod_gresit();
+        }
+        raspunde(200, ['ok' => true, 'stare' => stare_cont($curent ? utilizator_dupa_id($curent['id']) : null)], function () use ($dupa, $cont) {
+            email_in_stripe($cont['id']);
+            $dupa();
+        });
+
+    // „Nu eu am cerut asta”, din mailul de pe adresa veche: merge și după ce adresa s-a schimbat deja.
+    case 'opreste-email':
+        cerere_buna();
+        limita_sau_429('cod', retea_curenta(), 300, 3600);
+        $rand = cod_bun(camp(corp_json(), 'cod'), ['oprire-email']);
+        if (!$rand) {
+            cod_gresit();
+        }
+        $vechi = (string) (json_decode((string) $rand['date'], true)['vechi'] ?? '');
+        elibereaza_adresa($vechi);
+        $facut = cu_contul($rand['utilizator'], function ($u) use ($rand, $vechi) {
+            if (!consuma_cod($rand) || !muta_emailul($u['id'], $vechi)) {
+                return false;
+            }
+            // cine a cerut schimbarea știa parola: nici ea nu mai merge
+            interogare("UPDATE utilizatori SET parola = '' WHERE id = ?", [$u['id']]);
+            interogare('DELETE FROM sesiuni WHERE utilizator = ?', [$u['id']]);
+            anuleaza_coduri($u['id']);
+            interogare('DELETE FROM coduri WHERE utilizator = ?', [$u['id']]);
+            jurnal($u['id'], 'email-oprit');
+            pune_mail($vechi, 'resetare', [], $u['id']);
+            return true;
+        });
+        if (!$facut) {
+            cod_gresit();
+        }
+        raspunde(200, ['ok' => true], function () use ($dupa, $rand) {
+            email_in_stripe($rand['utilizator']);
+            $dupa();
+        });
 
     case 'intrare':
-        $date = cerere_json();
+        cerere_buna();
+        $stiut = dispozitiv_stiut();
+        if (!$stiut) {
+            limita_sau_429('intrare-cereri', retea_curenta(), 3000, 3600);
+        }
+        $date = corp_json();
         $email = email_curat(camp($date, 'email'));
         $parola = camp($date, 'parola');
-        // pe rețea și adresă împreună (cine greșește des nu blochează contul altcuiva), plus o limită largă pe fiecare în parte
-        limita_sau_429('intrare', retea_curenta(), 60, 3600);
-        limita_sau_429('intrare-email', $email . '|' . retea_curenta(), 10, 3600);
-        limita_sau_429('intrare-total', $email, 200, 3600);
-        $utilizator = $email === '' ? null : un_rand('SELECT * FROM utilizatori WHERE email = ? AND sters IS NULL', [$email]);
-        $buna = parola_buna($parola, $utilizator ? $utilizator['parola'] : parola_falsa());
-        if (!$utilizator || !$buna) {
+        $utilizator = $email === '' ? null : un_rand('SELECT * FROM utilizatori WHERE email = ? AND email_confirmat IS NOT NULL AND sters IS NULL', [$email]);
+        // Se numără doar parolele greșite. Un dispozitiv din care s-a mai intrat în contul acesta are numai limita lui, deci nimeni
+        // nu poate bloca intrarea altcuiva; pe unul nou blocat, resetarea parolei îl face cunoscut.
+        $limite = $utilizator && $stiut && $stiut[0] === semn_cont($utilizator['id'])
+            ? [['intrare-dispozitiv', implode('|', $stiut), 10]]
+            : [['intrare-email', $email . '|' . retea_curenta(), 10], ['intrare', retea_curenta(), 300], ['intrare-total', $email, 1000]];
+        foreach ($limite as $l) { // numărate înainte: o sută de încercări deodată nu trec împreună
+            limita_sau_429($l[0], $l[1], $l[2], 3600);
+        }
+        $hash = $utilizator && $utilizator['parola'] !== '' ? $utilizator['parola'] : parola_falsa();
+        $buna = parola_buna($parola, $hash) && $utilizator && $hash === $utilizator['parola'];
+        if ($buna) {
+            $nou = password_needs_rehash($hash, defined('PASSWORD_ARGON2ID') ? PASSWORD_ARGON2ID : PASSWORD_BCRYPT,
+                defined('PASSWORD_ARGON2ID') ? ['memory_cost' => 19456, 'time_cost' => 2, 'threads' => 1] : ['cost' => 12]) ? parola_hash($parola) : $hash;
+            $buna = cu_contul($utilizator['id'], function ($u) use ($hash, $nou) {
+                if ($u['parola'] !== $hash) {
+                    return false; // parola s-a schimbat chiar acum
+                }
+                if ($nou !== $hash) {
+                    interogare('UPDATE utilizatori SET parola = ? WHERE id = ?', [$nou, $u['id']]);
+                }
+                sesiune_noua($u['id']);
+                jurnal($u['id'], 'intrare');
+                return true;
+            });
+        }
+        if (!$buna) {
             if ($utilizator) {
                 jurnal($utilizator['id'], 'intrare-gresita');
             }
             asteapta_pana_la($inceput, 0.6);
             eroare(401, 'intrare-gresita', 'Adresa sau parola nu se potrivesc.');
         }
-        if ($utilizator['email_confirmat'] === null) { // se află doar cu parola bună
-            eroare(403, 'neconfirmat', 'Mai întâi confirmă adresa, din mailul pe care ți l-am trimis.');
+        foreach ($limite as $l) {
+            da_inapoi($l[0], $l[1], 3600);
         }
-        if (password_needs_rehash($utilizator['parola'], defined('PASSWORD_ARGON2ID') ? PASSWORD_ARGON2ID : PASSWORD_BCRYPT,
-            defined('PASSWORD_ARGON2ID') ? ['memory_cost' => 19456, 'time_cost' => 2, 'threads' => 1] : ['cost' => 12])) {
-            interogare('UPDATE utilizatori SET parola = ? WHERE id = ?', [parola_hash($parola), $utilizator['id']]);
-        }
-        sesiune_noua($utilizator['id']);
-        jurnal($utilizator['id'], 'intrare');
         raspunde(200, ['ok' => true, 'stare' => stare_cont($utilizator)], $dupa);
 
     case 'iesire':
@@ -254,84 +323,110 @@ switch ($functie) {
     case 'iesire-peste-tot':
         cerere_json();
         $utilizator = cere_cont();
-        interogare('DELETE FROM sesiuni WHERE utilizator = ?', [$utilizator['id']]);
+        cu_contul($utilizator['id'], function ($u) {
+            interogare('DELETE FROM sesiuni WHERE utilizator = ?', [$u['id']]);
+            anuleaza_coduri($u['id']);
+            jurnal($u['id'], 'iesire-peste-tot');
+        });
         pune_cookie(nume_cookie(), '', time() - 3600);
-        jurnal($utilizator['id'], 'iesire-peste-tot');
         raspunde(200, ['ok' => true]);
 
     case 'parola-uitata':
-        $date = cerere_json();
-        limita_sau_429('parola-uitata', retea_curenta(), 10, 3600);
-        $email = email_curat(camp($date, 'email'));
-        $gasit = $email === '' ? null : un_rand('SELECT id FROM utilizatori WHERE email = ? AND sters IS NULL', [$email]);
-        if ($email !== '' && sub_limita('mail', $email, MAILURI_PE_ORA, 3600) && $gasit) {
-            pune_mail($email, 'resetare', [], $gasit['id']);
+        cerere_buna();
+        limita_sau_429('parola-uitata', retea_curenta(), 60, 3600);
+        $email = email_curat(camp(corp_json(), 'email'));
+        $gasit = $email === '' ? null : un_rand('SELECT id, email_confirmat FROM utilizatori WHERE email = ? AND sters IS NULL', [$email]);
+        // o înregistrare neterminată nu are încă parolă: primește din nou legătura de confirmare, unde o alege
+        $fel = $gasit && $gasit['email_confirmat'] === null ? 'confirmare' : 'resetare';
+        if ($gasit && voie_mail($fel, $email)) {
+            pune_mail($email, $fel, [], $gasit['id']);
         }
         raspuns_neutru($inceput, $dupa);
 
     case 'parola-noua':
-        $date = cerere_json();
-        limita_sau_429('cod', retea_curenta(), 30, 3600);
-        $parola = camp($date, 'parola');
-        $cod = camp($date, 'cod');
-        // întâi parola: una respinsă nu consumă codul
-        $rand = preg_match('/^[a-f0-9]{64}$/', $cod) ? un_rand('SELECT u.email FROM coduri c JOIN utilizatori u ON u.id = c.utilizator
-            WHERE c.amprenta = ? AND c.fel = ? AND c.folosit IS NULL AND c.expira > ?', [hash('sha256', $cod), 'resetare', time()]) : null;
-        if (!$rand) {
+        cerere_buna();
+        limita_sau_429('cod', retea_curenta(), 300, 3600);
+        $date = corp_json();
+        $rand = cod_bun(camp($date, 'cod'), ['resetare']);
+        $cont = $rand ? utilizator_dupa_id($rand['utilizator']) : null;
+        if (!$cont) {
             cod_gresit();
         }
-        if (($problema = problema_parola($parola, $rand['email'])) !== '') {
+        if (($problema = problema_parola(camp($date, 'parola'), $cont['email'])) !== '') {
             eroare(400, 'parola-slaba', $problema, 'parola');
         }
-        $rand = foloseste_cod($cod, ['resetare']);
-        if (!$rand) {
+        $hash = parola_hash(camp($date, 'parola'));
+        $facut = cu_contul($cont['id'], function ($u) use ($rand, $hash) {
+            if (!consuma_cod($rand)) {
+                return false;
+            }
+            interogare('UPDATE utilizatori SET parola = ? WHERE id = ?', [$hash, $u['id']]);
+            interogare('DELETE FROM sesiuni WHERE utilizator = ?', [$u['id']]);
+            anuleaza_coduri($u['id']);
+            jurnal($u['id'], 'parola-resetata');
+            pune_mail($u['email'], 'parola-schimbata', [], $u['id']);
+            return true;
+        });
+        if (!$facut) {
             cod_gresit();
         }
-        $utilizator = utilizator_dupa_id($rand['utilizator']);
-        // cine deschide mailul are căsuța, deci adresa e și confirmată
-        interogare('UPDATE utilizatori SET parola = ?, email_confirmat = COALESCE(email_confirmat, ?) WHERE id = ?', [parola_hash($parola), time(), $utilizator['id']]);
-        foreach (['resetare', 'confirmare', 'email-nou'] as $fel) {
-            fara_coduri($utilizator['id'], $fel);
-        }
-        interogare('DELETE FROM sesiuni WHERE utilizator = ?', [$utilizator['id']]);
-        jurnal($utilizator['id'], 'parola-resetata');
-        pune_mail($utilizator['email'], 'parola-schimbata', [], $utilizator['id']);
+        tine_minte_dispozitivul($cont['id']); // aici se intră imediat, chiar dacă altcineva a umplut limita de încercări
         raspunde(200, ['ok' => true], $dupa);
 
     case 'schimba-parola':
-        $date = cerere_json();
+        cerere_buna();
         $utilizator = cere_cont();
         limita_sau_429('parola-cont', $utilizator['id'], 10, 3600);
+        $date = corp_json();
         if (!parola_buna(camp($date, 'veche'), $utilizator['parola'])) {
             eroare(400, 'parola-gresita', 'Parola veche nu e cea a contului.', 'veche');
         }
         if (($problema = problema_parola(camp($date, 'noua'), $utilizator['email'])) !== '') {
             eroare(400, 'parola-slaba', $problema, 'noua');
         }
-        interogare('UPDATE utilizatori SET parola = ? WHERE id = ?', [parola_hash(camp($date, 'noua')), $utilizator['id']]);
-        interogare('DELETE FROM sesiuni WHERE utilizator = ?', [$utilizator['id']]);
-        fara_coduri($utilizator['id'], 'resetare');
-        sesiune_noua($utilizator['id']); // dispozitivul acesta rămâne în cont, cu un cod nou
-        jurnal($utilizator['id'], 'parola-schimbata');
-        pune_mail($utilizator['email'], 'parola-schimbata', [], $utilizator['id']);
+        $hash = parola_hash(camp($date, 'noua'));
+        $facut = cu_contul($utilizator['id'], function ($u) use ($utilizator, $hash) {
+            if ($u['parola'] !== $utilizator['parola']) {
+                return false;
+            }
+            interogare('UPDATE utilizatori SET parola = ? WHERE id = ?', [$hash, $u['id']]);
+            interogare('DELETE FROM sesiuni WHERE utilizator = ?', [$u['id']]);
+            anuleaza_coduri($u['id']);
+            sesiune_noua($u['id']); // dispozitivul acesta rămâne în cont, cu un cod nou
+            jurnal($u['id'], 'parola-schimbata');
+            pune_mail($u['email'], 'parola-schimbata', [], $u['id']);
+            return true;
+        });
+        if (!$facut) {
+            eroare(400, 'parola-gresita', 'Parola veche nu e cea a contului.', 'veche');
+        }
         raspunde(200, ['ok' => true], $dupa);
 
     case 'schimba-email':
-        $date = cerere_json();
+        cerere_buna();
         $utilizator = cere_cont();
+        limita_sau_429('parola-cont', $utilizator['id'], 10, 3600);
+        $date = corp_json();
         $email = email_curat(camp($date, 'email'));
         if ($email === '' || $email === $utilizator['email']) {
             eroare(400, 'email-gresit', $email === '' ? 'Adresa de mail nu pare scrisă corect.' : 'E chiar adresa de acum.', 'email');
         }
         cere_parola($utilizator, camp($date, 'parola'));
-        if (sub_limita('mail', $email, MAILURI_PE_ORA, 3600)) {
+        if (voie_mail('email-nou', $email)) {
             $altul = un_rand('SELECT id FROM utilizatori WHERE email = ? AND email_confirmat IS NOT NULL', [$email]);
-            fara_coduri($utilizator['id'], 'email-nou');
-            if ($altul) {
-                pune_mail($email, 'ai-deja-cont', [], $altul['id']);
-            } else {
-                pune_mail($email, 'email-nou', ['email' => $email], $utilizator['id']);
-            }
+            cu_contul($utilizator['id'], function ($u) use ($utilizator, $email, $altul) {
+                if ($u['parola'] !== $utilizator['parola'] || !un_rand('SELECT amprenta FROM sesiuni WHERE amprenta = ?', [hash('sha256', cod_sesiune())])) {
+                    return; // parola s-a schimbat sau sesiunea s-a închis chiar acum
+                }
+                interogare("DELETE FROM coduri WHERE utilizator = ? AND fel = 'email-nou'", [$u['id']]);
+                interogare("DELETE FROM mailuri WHERE utilizator = ? AND stare = 'asteapta' AND sablon = 'email-nou'", [$u['id']]);
+                if ($altul) {
+                    pune_mail($email, 'ai-deja-cont', [], $altul['id']);
+                } else {
+                    pune_mail($email, 'email-nou', ['email' => $email], $u['id']);
+                }
+                pune_mail($u['email'], 'email-cerut', ['vechi' => $u['email']], $u['id']);
+            });
         }
         raspuns_neutru($inceput, $dupa);
 
@@ -342,9 +437,10 @@ switch ($functie) {
             raspunde(200, ['versiune' => $profil ? (int) $profil['versiune'] : 0,
                 'date' => uneste_progres([], $profil ? json_decode($profil['progres'], true) : [])]);
         }
-        $date = cerere_json(PROGRES_MAXIM);
+        cerere_buna();
         $utilizator = cere_cont();
         limita_sau_429('progres', $utilizator['id'], 900, 3600);
+        $date = corp_json(PROGRES_MAXIM);
         if (!isset($date['date']) || !is_array($date['date'])) {
             eroare(400, 'date-gresite', 'Lipsește progresul.');
         }
@@ -367,6 +463,14 @@ switch ($functie) {
             'abonamente' => array_map(function ($a) {
                 return ['id' => $a['stripe_abonament'], 'stare' => $a['stare'], 'inceput' => data_iso($a['creat']), 'pana_la' => data_iso($a['perioada_sfarsit'])];
             }, abonamente_utilizator($utilizator['id'])),
+            'retrageri' => array_map(function ($r) {
+                return ['numar' => $r['id'], 'nume' => $r['nume'], 'email' => $r['email'], 'primita' => data_iso($r['creat']), 'stare' => $r['stare'],
+                    'rezolvata' => data_iso($r['rezolvat']), 'suma_returnata' => $r['suma'] === null ? null : (int) $r['suma']];
+            }, randuri('SELECT * FROM retrageri WHERE utilizator = ? OR email = ? ORDER BY creat DESC', [$utilizator['id'], $utilizator['email']])),
+            'mailuri' => array_map(function ($m) {
+                return ['fel' => $m['sablon'], 'catre' => $m['catre'], 'cerut' => data_iso($m['creat']), 'stare' => $m['stare']];
+            }, randuri('SELECT * FROM mailuri WHERE utilizator = ? OR catre = ? ORDER BY creat DESC', [$utilizator['id'], $utilizator['email']])),
+            'proba_folosita' => data_iso($utilizator['proba_folosita']),
             'jurnal' => array_map(function ($j) {
                 return ['fapt' => $j['fapt'], 'timp' => data_iso($j['creat'])];
             }, randuri('SELECT fapt, creat FROM jurnal WHERE utilizator = ? ORDER BY creat DESC', [$utilizator['id']])),
@@ -374,28 +478,30 @@ switch ($functie) {
         ]);
 
     case 'sterge':
-        $date = cerere_json();
+        cerere_buna();
         $utilizator = cere_cont();
-        cere_parola($utilizator, camp($date, 'parola'));
+        limita_sau_429('parola-cont', $utilizator['id'], 10, 3600);
+        cere_parola($utilizator, camp(corp_json(), 'parola'));
+        // blocat de la început: o plată pornită în aceeași clipă din altă filă așteaptă și apoi nu mai găsește contul
+        $lacat = lacat_stripe($utilizator['id']);
+        $utilizator = utilizator_dupa_id($utilizator['id']);
+        if (!$utilizator) {
+            eroare(401, 'neautentificat', 'Contul a fost deja șters.');
+        }
         // întâi plățile: dacă Stripe nu răspunde, contul rămâne (altfel cineva ar plăti pentru un cont care nu mai există)
         if ($utilizator['stripe_client'] !== null && (int) $utilizator['stripe_live'] === mod_live()) {
             cere_stripe_bun();
-            $lacat = lacat_stripe($utilizator['id']);
-            $utilizator = utilizator_dupa_id($utilizator['id']);
-            inchide_plata($utilizator);
+            inchide_platile($utilizator);
             sincronizeaza($utilizator);
-            foreach (abonamente_utilizator($utilizator['id']) as $a) {
-                if (se_poate_opri($a['stare'])) {
-                    opreste_acum($a['stripe_abonament']);
-                }
+            foreach (abonamente_vii($utilizator['id']) as $a) {
+                opreste_acum($a['stripe_abonament']);
             }
-            sterge_datele($utilizator['id']);
-            fclose($lacat);
-        } else {
-            sterge_datele($utilizator['id']);
         }
+        sterge_datele($utilizator['id']);
+        fclose($lacat);
         pune_mail($utilizator['email'], 'cont-sters');
         pune_cookie(nume_cookie(), '', time() - 3600);
+        pune_cookie(nume_cookie_dispozitiv(), '', time() - 3600);
         raspunde(200, ['ok' => true], $dupa);
 }
 eroare(404, 'necunoscut', 'Nu există așa ceva.');

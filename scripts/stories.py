@@ -938,6 +938,9 @@ def cmd_abonament(site, secrets=False):
     if wanted == "oprit":
         print("[abonament] oprit: site-ul rămâne neschimbat")
         return 0
+    if not interfata and os.environ.get("ABONAMENT_TEST") != "1":
+        raise SystemExit("Abonamentul nu poate fi pus: lipsește interfața conturilor (scripts/interfata.py). Site-ul ar avea încuietori fără nicio "
+                         "pagină în care să se deschidă.")
     free = abonament.prepare(site, wanted)
     if interfata:
         interfata.prepare(site, wanted)

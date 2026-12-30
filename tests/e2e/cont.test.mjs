@@ -4,9 +4,9 @@
 import { after, before, beforeEach, test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
-import { join } from "node:path";
-import { ADMIN, ROOT, VERSION, cleanup, fakeSmtp, fakeStripe, freePort, prepareSite, runPhp, sql, startPhp, visitor, writeSecrets } from "./conturi-fals.mjs";
+import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { basename, join } from "node:path";
+import { ADMIN, ROOT, VERSION, cleanup, fakeSmtp, fakeStripe, freePort, prepareSite, runPhp, safeOf, sql, startPhp, visitor, writeSecrets } from "./conturi-fals.mjs";
 
 const PASSWORD = "trei cuvinte la rand";
 const LOCKED_STORY = "stories/lio-si-omul-de-zapada/story.json";
@@ -30,6 +30,7 @@ before(async () => {
     SMTP_USER: "u", SMTP_PASSWORD: "p", SMTP_FROM: "contact@iamlio.ro",
     ...(process.env.TEST_DB_DSN ? { DB_DSN: process.env.TEST_DB_DSN, DB_USER: process.env.TEST_DB_USER || "", DB_PASSWORD: process.env.TEST_DB_PASSWORD || "" } : {}) };
   stripe.key = secrets.STRIPE_SECRET_KEY;
+  IDS = JSON.parse(readFileSync(join(site, "api/data/abonament.json"), "utf-8")).iduri;
   writeSecrets(site, secrets);
   php = await startPhp(site, port);
   if (process.env.TEST_DB_DSN) for (const { t } of db("SELECT table_name AS t FROM information_schema.tables WHERE table_schema = DATABASE()")) if (t !== "setari") db(`DELETE FROM ${t}`);
@@ -45,9 +46,28 @@ after(() => {
   cleanup(site);
 });
 
-beforeEach(() => db("DELETE FROM limite")); // toate testele vin de la aceeași adresă
+beforeEach(() => { // toate testele vin de la aceeași adresă
+  db("DELETE FROM limite");
+  wakeStripe();
+});
 
 // ---------- ajutoare ----------
+
+// După o cădere, site-ul nu mai întreabă Stripe câteva secunde; testele nu așteaptă.
+const wakeStripe = () => { stripe.down = false; stripe.before = null; stripe.delay = 0; rmSync(join(site, "api/data/stripe-pauza.txt"), { force: true }); };
+const until = async (check, message) => {
+  for (let i = 0; i < 80; i++) { if (await check()) return; await new Promise((r) => setTimeout(r, 50)); }
+  assert.fail(message);
+};
+const codeFor = async (to, subject, except = []) => {
+  await until(() => smtp.mails.some((m) => m.to === to && subject.test(m.subject) && !except.includes(m.code)), `niciun mail „${subject}”`);
+  return smtp.mails.findLast((m) => m.to === to && subject.test(m.subject) && !except.includes(m.code)).code;
+};
+const login = async (email, parola = PASSWORD) => {
+  const v = visitor(base);
+  const res = await v.cont("intrare", { email, parola });
+  return Object.assign(v, { email, res });
+};
 
 async function admin() {
   const v = visitor(base);
@@ -58,15 +78,15 @@ async function admin() {
 
 async function register(email = newEmail(), more = {}) {
   const v = visitor(base);
-  const res = await v.cont("inregistrare", { email, parola: PASSWORD, termeni: true, ...more });
+  const res = await v.cont("inregistrare", { email, termeni: true, ...more });
   assert.equal(res.status, 200, res.text);
   return { v, email, res };
 }
 
-async function account(more) {
-  const { v, email } = await register(undefined, more);
+async function account(address) {
+  const { v, email } = await register(address);
   const mail = await smtp.wait(email, /Confirmă/);
-  const res = await v.cont("confirmare", { cod: mail.code });
+  const res = await v.cont("confirmare", { cod: mail.code, parola: PASSWORD });
   assert.equal(res.status, 200, res.text);
   v.email = email;
   v.id = db("SELECT id FROM utilizatori WHERE email = ?", [email])[0].id;
@@ -99,11 +119,11 @@ const plan = async (v) => { const { data } = await v.cont("stare"); return { ...
 test("de la înregistrare la probă, plată, anulare și expirare; accesul vine numai de la Stripe", async () => {
   const { v, email } = await register();
   assert.equal((await v.cont("stare")).data.autentificat, false, "cont abia după confirmare");
-  assert.equal((await v.cont("intrare", { email, parola: PASSWORD })).data.eroare, "neconfirmat");
+  assert.equal((await v.cont("intrare", { email, parola: PASSWORD })).data.eroare, "intrare-gresita", "nu are încă nicio parolă");
   const mail = await smtp.wait(email, /Confirmă/);
   assert.match(mail.text, new RegExp(`${base}/cont/#confirmare=`), "codul stă după #, iar adresa e a site-ului");
   assert.match(mail.head, /^From: Lio <contact@iamlio\.ro>/m);
-  const confirmed = await v.cont("confirmare", { cod: mail.code });
+  const confirmed = await v.cont("confirmare", { cod: mail.code, parola: PASSWORD });
   assert.equal(confirmed.data.stare.acces, "gratuit");
   await smtp.wait(email, /Bine ai venit/);
   v.id = db("SELECT id FROM utilizatori WHERE email = ?", [email])[0].id;
@@ -213,6 +233,139 @@ test("un webhook pierdut nu lasă accesul deschis la nesfârșit; întreținerea
   assert.deepEqual([(await plan(v)).stare, (await plan(v)).acces], ["activ", "tot"]);
 });
 
+test("două plăți în aceeași clipă: a doua pagină nu se mai deschide, iar „Anulează” și ștergerea le opresc pe toate", async () => {
+  const v = await account();
+  await v.plan("porneste");
+  // plătește în prima filă exact când a doua o închide
+  stripe.before = (method, path) => { if (/expire$/.test(path) && session(v).status === "open") stripe.complete(session(v)).livemode = true; };
+  const second = await v.plan("porneste");
+  assert.deepEqual([second.status, second.data.eroare], [409, "ai-deja"]);
+  assert.equal(Object.values(stripe.sessions).filter((x) => x.client_reference_id === v.id).length, 1);
+  wakeStripe();
+  // două, din orice motiv
+  const twin = async (x) => {
+    const s = Object.values(stripe.subscriptions).filter((y) => y.customer === session(x).customer);
+    const copy = structuredClone(s[0]);
+    copy.id += "b";
+    stripe.subscriptions[copy.id] = copy;
+    return [s[0], copy];
+  };
+  let both = await twin(v);
+  assert.equal((await v.plan("anuleaza")).status, 200);
+  assert.deepEqual(both.map((x) => x.cancel_at_period_end), [true, true]);
+  assert.equal((await v.plan("reia")).status, 200);
+  assert.equal(both.filter((x) => !x.cancel_at_period_end).length, 1, "se reia unul singur");
+  assert.equal((await v.cont("sterge", { parola: PASSWORD })).status, 200);
+  assert.deepEqual(both.map((x) => x.status), ["canceled", "canceled"]);
+
+  const w = await subscriber();
+  both = await twin(w);
+  stripe.renew(both[0]);
+  stripe.renew(both[1]);
+  const done = await w.plan("retragere", { nume: "X", email: w.email, confirmare: true });
+  assert.equal(done.data.oprit, true, done.text);
+  assert.deepEqual(both.map((x) => x.status), ["canceled", "canceled"]);
+  const refunds = stripe.refunds.length;
+  assert.equal((await (await admin()).admin("retragere-returneaza", { id: done.data.numar })).status, 200);
+  assert.equal(stripe.refunds.length - refunds, 2);
+});
+
+test("o pagină de plată care nu se poate închide oprește deschiderea alteia", async () => {
+  const v = await account();
+  await v.plan("porneste");
+  stripe.before = (method, path) => { if (/expire$/.test(path)) stripe.down = true; };
+  assert.equal((await v.plan("porneste")).status, 503);
+  assert.equal(Object.values(stripe.sessions).filter((x) => x.client_reference_id === v.id).length, 1);
+});
+
+test("fără webhook pregătit nu se pornește nicio plată; una începută și uitată o găsește întreținerea", async () => {
+  const v = await account();
+  const [saved] = db("SELECT valoare FROM setari WHERE cheie = 'stripe_webhook_1'");
+  db("DELETE FROM setari WHERE cheie = 'stripe_webhook_1'");
+  const calls = stripe.requests.length;
+  try { assert.deepEqual([(await v.plan("porneste")).data.eroare, stripe.requests.length], ["stripe-nepregatit", calls]); }
+  finally { db("INSERT INTO setari (cheie, valoare) VALUES ('stripe_webhook_1', ?)", [saved.valoare]); }
+  await v.plan("porneste");
+  stripe.complete(session(v)).livemode = true; // webhook-ul nu vine, iar omul nu se mai întoarce pe site
+  db("UPDATE utilizatori SET stripe_citit = 0 WHERE id = ?", [v.id]);
+  await runPhp(site, "verifica_abonamentele();");
+  assert.equal(db("SELECT stare FROM abonamente WHERE utilizator = ?", [v.id])[0]?.stare, "trialing");
+});
+
+test("Stripe lent: o singură cerere îl așteaptă, restul site-ului răspunde, apoi nimeni nu-l mai întreabă o vreme", async () => {
+  const v = await account();
+  await v.plan("porneste");
+  db("UPDATE utilizatori SET stripe_citit = 0 WHERE id = ?", [v.id]);
+  stripe.delay = 9000;
+  const calls = stripe.requests.length;
+  const start = performance.now();
+  const many = await Promise.all(Array.from({ length: 12 }, () => v.cont("stare").then((r) => [r.status, performance.now() - start])));
+  assert.ok(many.every(([status]) => status === 200));
+  assert.equal(stripe.requests.length - calls, 1, "din 12 cereri, una singură întreabă, fără repetare");
+  assert.ok(Math.max(...many.map((x) => x[1])) < 6500, JSON.stringify(many));
+  db("UPDATE utilizatori SET stripe_citit = 0 WHERE id = ?", [v.id]);
+  const again = performance.now();
+  await v.cont("stare");
+  assert.equal((await v.plan("porneste")).status, 503);
+  assert.ok(performance.now() - again < 1000, "în pauză");
+  assert.equal(stripe.requests.length - calls, 1);
+});
+
+test("proba a doua oară, după ștergerea contului: nu, nici cu altă scriere a adresei", async () => {
+  const start = async (address) => {
+    const v = await account(address);
+    await v.plan("porneste");
+    return Object.assign(v, { trial: session(v).form.subscription_data.trial_period_days });
+  };
+  const v = await start("un.parinte+iamlio@gmail.com");
+  assert.equal(v.trial, "7");
+  stripe.complete(session(v)).livemode = true;
+  await send("checkout.session.completed", session(v));
+  assert.equal((await v.cont("sterge", { parola: PASSWORD })).status, 200);
+  const [mark] = db("SELECT * FROM probe_folosite ORDER BY timp DESC LIMIT 1");
+  assert.match(mark.amprenta, /^[a-f0-9]{64}$/);
+  const again = await start("unparinte@googlemail.com");
+  assert.equal(again.trial, undefined);
+  assert.equal((await again.cont("stare")).data.abonament.proba_disponibila, false);
+  assert.equal((await start("alt.parinte@gmail.com")).trial, "7");
+  db("UPDATE probe_folosite SET timp = ? WHERE amprenta = ?", [now() - 731 * DAY, mark.amprenta]);
+  await runPhp(site, "curata_baza();");
+  assert.deepEqual(db("SELECT * FROM probe_folosite WHERE amprenta = ?", [mark.amprenta]), [], "după 24 de luni se șterge");
+  assert.equal((await again.cont("stare")).data.abonament.proba_disponibila, true);
+});
+
+test("„porneste” în timpul ștergerii contului: 401 și nicio plată; fără client nu se întreabă nimic la Stripe", async () => {
+  const v = await subscriber();
+  const twin = visitor(base);
+  Object.assign(twin.jar, v.jar);
+  let racing;
+  stripe.before = async (method, path) => {
+    if (method === "DELETE" && !racing) { racing = twin.plan("porneste"); await new Promise((r) => setTimeout(r, 400)); }
+  };
+  assert.equal((await v.cont("sterge", { parola: PASSWORD })).status, 200);
+  assert.equal((await racing).status, 401);
+  const calls = stripe.requests.length;
+  const out = await runPhp(site, `foreach (['', null] as $c) { foreach ([function () use ($c) { sincronizeaza(['id' => 'x', 'stripe_client' => $c]); },
+    function () use ($c) { stripe('GET', 'subscriptions', ['customer' => $c, 'status' => 'all']); }, function () use ($c) { inchide_platile(['stripe_client' => $c]); }] as $pas) {
+    try { $pas(); echo 'PERICOL'; } catch (EroareStripe $e) { echo $e->cod, ';'; } } }`);
+  assert.equal(out, "client lipsa;".repeat(6));
+  assert.equal(stripe.requests.length, calls);
+});
+
+test("o plată contestată la bancă: abonamentul nu se mai reînnoiește, accesul plătit rămâne, panoul o arată", async () => {
+  const v = await subscriber();
+  stripe.renew(v.sub);
+  await send("invoice.paid", { id: "in_d", customer: v.sub.customer });
+  stripe.charges.ch_contestat = { id: "ch_contestat", object: "charge", customer: v.sub.customer };
+  const dispute = { id: "dp_1", object: "dispute", charge: "ch_contestat", payment_intent: "pi_x", status: "needs_response" };
+  assert.equal((await send("charge.dispute.created", dispute)).data.folosit, true);
+  assert.equal(v.sub.cancel_at_period_end, true);
+  const state = await plan(v);
+  assert.deepEqual([state.stare, state.acces], ["anulat", "tot"]);
+  const { dispute: shown } = (await (await admin()).fetch("api/admin.php")).data.conturi.stripe;
+  assert.deepEqual(shown.map((d) => d.client), [v.sub.customer]);
+});
+
 // ---------- webhook ----------
 
 test("webhook: semnătură greșită, veche, lipsă sau de alt fel → 400 și nimic schimbat", async () => {
@@ -267,7 +420,7 @@ test("webhook: dacă Stripe nu răspunde, evenimentul nu se pierde; cel de test 
   db("UPDATE utilizatori SET stripe_citit = ? WHERE id = ?", [now() + 1000, v.id]);
   const event = { event: { id: "evt_reluat" } };
   stripe.down = true;
-  try { assert.equal((await send("checkout.session.completed", session(v), event)).status, 503); } finally { stripe.down = false; }
+  try { assert.equal((await send("checkout.session.completed", session(v), event)).status, 503); } finally { wakeStripe(); }
   assert.equal((await plan(v)).acces, "gratuit");
   assert.equal((await send("checkout.session.completed", session(v), { event: { livemode: false } })).data.folosit, false);
   assert.equal((await plan(v)).acces, "gratuit");
@@ -303,13 +456,16 @@ test("codurile din mail merg o singură dată și expiră; parola nouă închide
 
 test("parolele ușor de ghicit sunt refuzate, iar cele bune nu apar nicăieri în clar", async () => {
   const v = visitor(base);
-  for (const parola of ["1234567890", "parola1234", "Password123!", "aaaaaaaaaaaa", "qwertyuiop", "maria.pop2024", "scurta"]) {
-    const res = await v.cont("inregistrare", { email: "maria.pop@exemplu.ro", parola, termeni: true });
+  await v.cont("inregistrare", { email: "maria.pop@exemplu.ro", termeni: true });
+  const { code } = await smtp.wait("maria.pop@exemplu.ro", /Confirmă/);
+  for (const parola of ["","1234567890", "parola1234", "Password123!", "aaaaaaaaaaaa", "qwertyuiop", "maria.pop2024", "scurta"]) {
+    const res = await v.cont("confirmare", { cod: code, parola });
     assert.deepEqual([res.status, res.data.camp], [400, "parola"], parola);
   }
-  assert.equal((await v.cont("inregistrare", { email: "nu e email", parola: PASSWORD, termeni: true })).data.camp, "email");
-  assert.equal((await v.cont("inregistrare", { email: "x@exemplu.ro\r\nBcc: y@exemplu.ro", parola: PASSWORD, termeni: true })).data.camp, "email");
-  assert.equal((await v.cont("inregistrare", { email: newEmail(), parola: PASSWORD })).data.camp, "termeni");
+  assert.equal((await v.cont("inregistrare", { email: "nu e email", termeni: true })).data.camp, "email");
+  assert.equal((await v.cont("inregistrare", { email: "x@exemplu.ro\r\nBcc: y@exemplu.ro", termeni: true })).data.camp, "email");
+  assert.equal((await v.cont("inregistrare", { email: newEmail() })).data.camp, "termeni");
+  assert.equal((await v.cont("confirmare", { cod: code, parola: PASSWORD })).status, 200, "o parolă respinsă nu consumă codul");
   const a = await account();
   assert.match(db("SELECT parola FROM utilizatori WHERE id = ?", [a.id])[0].parola, /^\$(argon2id|2y)\$/);
 });
@@ -321,7 +477,7 @@ test("nu se poate afla dacă o adresă are cont: același răspuns, același cod
     const res = await visitor(base).cont(action, body);
     return { ms: performance.now() - start, same: JSON.stringify([res.status, res.data]) };
   };
-  for (const [action, body] of [["inregistrare", { parola: PASSWORD, termeni: true }], ["parola-uitata", {}], ["retrimite", {}], ["intrare", { parola: "alta parola gresita" }]]) {
+  for (const [action, body] of [["inregistrare", { termeni: true }], ["parola-uitata", {}], ["retrimite", {}], ["intrare", { parola: "alta parola gresita" }]]) {
     const times = { yes: [], no: [] };
     for (let i = 0; i < 3; i++) {
       const yes = await time(action, { ...body, email: v.email });
@@ -337,18 +493,151 @@ test("nu se poate afla dacă o adresă are cont: același răspuns, același cod
   await smtp.wait(v.email, /Ai deja un cont/);
 });
 
-test("cine „rezervă” adresa altcuiva nu-i poate lua contul: contează ultima înregistrare", async () => {
-  const email = newEmail();
-  await register(email, { parola: "parola hotului rau" });
-  const first = (await smtp.wait(email, /Confirmă/)).code;
-  await register(email);
-  for (let i = 0; i < 40 && smtp.mails.findLast((m) => m.to === email).code === first; i++) await new Promise((r) => setTimeout(r, 50));
-  const second = smtp.mails.findLast((m) => m.to === email).code;
-  const v = visitor(base);
-  assert.equal((await v.cont("confirmare", { cod: first })).status, 400, "codul primei înregistrări nu mai merge");
-  assert.equal((await v.cont("confirmare", { cod: second })).status, 200);
-  assert.equal((await visitor(base).cont("intrare", { email, parola: "parola hotului rau" })).status, 401);
-  assert.equal((await visitor(base).cont("intrare", { email, parola: PASSWORD })).status, 200);
+test("cine înregistrează adresa altcuiva nu rămâne cu nimic: parola o alege cine deschide mailul", async () => {
+  for (const victimFirst of [false, true]) {
+    const email = newEmail();
+    const thief = () => visitor(base).cont("inregistrare", { email, parola: "parola hotului rau", termeni: true, progres: { v: 1, progres: { v: 1, a: { bate: { s: 3 } } } } });
+    if (victimFirst) await register(email);
+    for (const r of await Promise.all([1, 2, 3, 4, 5].map(thief))) assert.equal(r.status, 200); // consumă și limita de mailuri
+    if (!victimFirst) await register(email);
+    const first = await codeFor(email, /Confirmă/);
+    assert.equal(db("SELECT parola FROM utilizatori WHERE email = ?", [email])[0].parola, "");
+    const v = visitor(base);
+    assert.deepEqual([(await v.cont("confirmare", { cod: first })).data.camp, (await v.cont("stare")).data.autentificat], ["parola", false]);
+    assert.equal((await v.cont("confirmare", { cod: first, parola: PASSWORD })).data.stare.autentificat, true);
+    assert.equal((await login(email, "parola hotului rau")).res.status, 401);
+    assert.equal((await login(email, "")).res.status, 401);
+    assert.equal((await login(email)).res.status, 200);
+    assert.deepEqual((await v.cont("progres")).data.date?.progres?.a ?? {}, {}, "nici progresul nu e al altcuiva");
+    for (const m of smtp.mails.filter((x) => x.to === email && x.code)) assert.equal((await visitor(base).cont("confirmare", { cod: m.code, parola: "parola hotului rau" })).status, 400);
+  }
+});
+
+test("parola schimbată, resetată sau „ieși de peste tot” anulează toate codurile, și pe cele din mailurile neplecate", async () => {
+  const change = {
+    "schimba-parola": async (v) => (await v.cont("schimba-parola", { veche: PASSWORD, noua: "o parola noua noua" })).status,
+    "iesire-peste-tot": async (v) => (await v.cont("iesire-peste-tot", {})).status,
+    "parola-noua": async (v) => {
+      await v.cont("parola-uitata", { email: v.email });
+      return (await visitor(base).cont("parola-noua", { cod: await codeFor(v.email, /Parolă nouă/), parola: "o parola noua noua" })).status;
+    },
+  };
+  for (const [name, run] of Object.entries(change)) {
+    const v = await account();
+    const thief = await login(v.email);
+    const target = newEmail();
+    assert.equal((await thief.cont("schimba-email", { parola: PASSWORD, email: target })).status, 200);
+    const code = await codeFor(target, /noua adresă/);
+    // și unul care încă așteaptă la poștă
+    const late = newEmail();
+    db("INSERT INTO mailuri (id, catre, sablon, date, utilizator, incercari, urmatoarea, stare, creat) VALUES (?, ?, 'email-nou', ?, ?, 0, ?, 'asteapta', ?)",
+      [`${count}`.padStart(32, "0"), late, JSON.stringify({ email: late }), v.id, now() + 9999, now()]);
+    assert.equal(await run(v), 200, name);
+    assert.equal((await thief.cont("confirmare", { cod: code })).data.eroare, "cod-gresit", name);
+    assert.deepEqual(db("SELECT id FROM mailuri WHERE catre = ?", [late]), [], name);
+    assert.equal(db("SELECT email FROM utilizatori WHERE id = ?", [v.id])[0].email, v.email);
+  }
+});
+
+test("schimbarea adresei: cea veche află imediat și poate opri, și înainte, și după confirmare", async () => {
+  for (const confirmedFirst of [false, true]) {
+    const v = await account();
+    const thief = await login(v.email);
+    const target = newEmail();
+    await thief.cont("schimba-email", { parola: PASSWORD, email: target });
+    const stop = await codeFor(v.email, /vrea să schimbe adresa/);
+    const code = await codeFor(target, /noua adresă/);
+    if (confirmedFirst) {
+      assert.equal((await thief.cont("confirmare", { cod: code })).status, 200);
+      assert.equal((await thief.cont("stare")).data.email, target);
+      assert.equal((await v.cont("stare")).data.autentificat, false, "celelalte sesiuni se închid");
+      await thief.cont("schimba-parola", { veche: PASSWORD, noua: "parola hotului rau" }); // nu poate șterge oprirea
+    }
+    assert.equal((await visitor(base).cont("confirmare", { cod: stop })).status, 400, "codul de oprire nu confirmă nimic");
+    assert.equal((await visitor(base).cont("opreste-email", { cod: code })).status, 400);
+    const stopped = await visitor(base).cont("opreste-email", { cod: stop });
+    assert.deepEqual([stopped.status, stopped.data], [200, { ok: true }]);
+    assert.equal((await visitor(base).cont("opreste-email", { cod: stop })).status, 400, "o singură dată");
+    assert.equal(db("SELECT email FROM utilizatori WHERE id = ?", [v.id])[0].email, v.email);
+    assert.equal((await thief.cont("stare")).data.autentificat, false);
+    assert.equal((await thief.cont("confirmare", { cod: code })).status, 400);
+    for (const p of [PASSWORD, "parola hotului rau", ""]) assert.equal((await login(v.email, p)).res.status, 401, "nici parola știută de hoț");
+    const fresh = await codeFor(v.email, /Parolă nouă/);
+    assert.equal((await v.cont("parola-noua", { cod: fresh, parola: "alta parola a mea" })).status, 200);
+    assert.equal((await login(v.email, "alta parola a mea")).res.status, 200);
+  }
+});
+
+test("limitele de mailuri: pe fel și numai când pleacă unul; nimeni nu blochează resetarea altcuiva", async () => {
+  const v = await account();
+  await Promise.all(Array.from({ length: 6 }, (_, i) => visitor(base).cont(i % 2 ? "inregistrare" : "retrimite", { email: v.email, termeni: true })));
+  await v.cont("parola-uitata", { email: v.email });
+  assert.ok(await codeFor(v.email, /Parolă nouă/));
+  // de pe altă rețea merge și după ce una și-a consumat încercările; o adresă fără cont nu consumă nimic
+  const limits = `require_once $argv[1] . '/api/mailuri.php'; $go = function ($net, $n) { $_SERVER['REMOTE_ADDR'] = $net; $ok = 0;
+    for ($i = 0; $i < $n; $i++) { $ok += voie_mail('resetare', 'cineva@exemplu.ro') ? 1 : 0; } return $ok; };
+    echo json_encode([$go('203.0.113.5', 50), $go('198.51.100.7', 2)]);`;
+  assert.deepEqual(JSON.parse(await runPhp(site, limits)), [3, 2]);
+  const nobody = newEmail();
+  const before = db("SELECT COUNT(*) AS n FROM limite")[0].n;
+  await visitor(base).cont("parola-uitata", { email: nobody });
+  assert.equal(db("SELECT COUNT(*) AS n FROM limite")[0].n - before, 0, "numai limita rețelei, care exista deja");
+});
+
+test("limita de mailuri pe zi: se oprește și apare în panou", async () => {
+  const [last] = JSON.parse(await runPhp(site, `require_once $argv[1] . '/api/mailuri.php'; $_SERVER['REMOTE_ADDR'] = '203.0.113.9'; $ok = 0;
+    for ($i = 0; $i < 301; $i++) { $ok += voie_mail('ai-deja-cont', "om$i@exemplu.ro") ? 1 : 0; } echo json_encode([$ok]);`));
+  assert.equal(last, 300);
+  const boss = await admin();
+  const state = (await boss.fetch("api/admin.php")).data;
+  assert.deepEqual(state.conturi.mailuri.limita, ["ai-deja-cont"]);
+  const v = await account();
+  await v.cont("parola-uitata", { email: v.email });
+  assert.ok(await codeFor(v.email, /Parolă nouă/), "celelalte feluri merg");
+  db("DELETE FROM setari WHERE cheie = 'mail_limita_ai-deja-cont'");
+});
+
+test("prea multe înregistrări neconfirmate: cele vechi fac loc, altfel se așteaptă; conturile bune nu se ating", async () => {
+  const fill = (created) => runPhp(site, `tranzactie(function () { for ($i = 0; $i < 3000; $i++) { adauga('utilizatori', ['id' => id_nou(), 'email' => "gol${created}-$i@exemplu.ro", 'parola' => '',
+    'creat' => ${created}, 'acord_versiune' => 'x', 'acord_timp' => 1, 'stare' => 'activ']); } });`);
+  const v = await account();
+  try {
+    await fill(now());
+    for (const email of [newEmail(), v.email]) assert.equal((await visitor(base).cont("inregistrare", { email, termeni: true })).status, 503, "la fel cu și fără cont");
+    assert.equal((await login(v.email)).res.status, 200);
+    db("UPDATE utilizatori SET creat = ? WHERE email LIKE 'gol%'", [now() - 2 * DAY]);
+    assert.equal((await visitor(base).cont("inregistrare", { email: newEmail(), termeni: true })).status, 200);
+  } finally { db("DELETE FROM utilizatori WHERE email LIKE 'gol%'"); }
+});
+
+test("intrarea: greșelile altora nu îl opresc pe cel care a mai intrat de pe acest dispozitiv; reușitele nu se numără", async () => {
+  const v = await account();
+  await Promise.all(Array.from({ length: 12 }, () => login(v.email, "parola gresita rau")));
+  assert.equal((await login(v.email)).res.status, 429, "un dispozitiv nou, de pe aceeași rețea, așteaptă");
+  await v.cont("iesire", {});
+  assert.equal((await v.cont("intrare", { email: v.email, parola: PASSWORD })).status, 200);
+  const other = visitor(base); // semnul altui cont sau unul inventat nu ajută
+  Object.assign(other.jar, (await account()).jar);
+  assert.equal((await other.cont("intrare", { email: v.email, parola: PASSWORD })).status, 429);
+  other.jar.iamlio_stiut = v.jar.iamlio_stiut.replace(/.$/, (c) => (c === "0" ? "1" : "0"));
+  assert.equal((await other.cont("intrare", { email: v.email, parola: PASSWORD })).status, 429);
+  // resetarea parolei deschide dispozitivul nou
+  await other.cont("parola-uitata", { email: v.email });
+  await other.cont("parola-noua", { cod: await codeFor(v.email, /Parolă nouă/), parola: "alta parola a mea" });
+  assert.equal((await other.cont("intrare", { email: v.email, parola: "alta parola a mea" })).status, 200);
+  const codes = [];
+  for (let i = 0; i < 12; i++) codes.push((await other.cont("intrare", { email: v.email, parola: "parola gresita rau" })).status);
+  assert.equal(codes.at(-1), 429, "și dispozitivul cunoscut are o limită");
+  db("DELETE FROM limite");
+  for (let i = 0; i < 15; i++) assert.equal((await login(v.email, "alta parola a mea")).res.status, 200);
+});
+
+test("corpul cererii: mare → 413 și fără să coste nimic; limita rețelei vine înaintea lui", async () => {
+  const big = JSON.stringify({ email: "x".repeat(6000) });
+  for (const f of ["inregistrare", "intrare", "parola-uitata", "confirmare", "retrimite"]) assert.equal((await visitor(base).post(`api/cont.php?f=${f}`, big)).status, 413, f);
+  assert.equal((await visitor(base).plan("retragere", { nume: "x".repeat(6000) })).status, 413);
+  await Promise.all(Array.from({ length: 60 }, () => visitor(base).cont("retrimite", { email: "x" })));
+  assert.equal((await visitor(base).post("api/cont.php?f=retrimite", big)).status, 429);
 });
 
 test("limitele: după 10 parole greșite, 429 (și pentru o adresă fără cont); cel mult 3 mailuri pe oră la o adresă", async () => {
@@ -398,8 +687,10 @@ test("schimbarea parolei și a adresei: codul sesiunii se schimbă, adresa nouă
   const stranger = visitor(base);
   assert.equal((await stranger.cont("confirmare", { cod: mail.code })).status, 200);
   assert.equal((await stranger.cont("stare")).data.autentificat, false, "cine deschide mailul nu intră în contul altcuiva");
-  assert.equal((await v.cont("stare")).data.email, fresh);
+  assert.equal((await v.cont("stare")).data.autentificat, false, "confirmată din alt browser: toate celelalte ies din cont");
+  assert.equal((await v.cont("intrare", { email: fresh, parola: "o parola noua noua" })).status, 200);
   await smtp.wait(v.email, /Adresa contului tău s-a schimbat/);
+  assert.equal((await login(fresh, "o parola noua noua")).res.status, 200);
   const everywhere = visitor(base);
   await everywhere.cont("intrare", { email: fresh, parola: "o parola noua noua" });
   assert.equal((await v.cont("iesire-peste-tot", {})).status, 200);
@@ -408,42 +699,53 @@ test("schimbarea parolei și a adresei: codul sesiunii se schimbă, adresa nouă
 
 // ---------- progresul ----------
 
+const STORY = "lio-si-steluta-cazatoare";
+let IDS;
 const progress = (a, more = {}) => ({ v: 1, progres: { v: 1, a }, unitati: [], favorite: {}, pagini: {}, ...more });
 
 test("progresul: se unește fără să piardă o stea, în orice ordine, și de pe două dispozitive deodată", async () => {
-  const v = await account({ progres: progress({ hraneste: { s: 2, p: "2026-10-01", u: "2026-10-02" } }) });
+  const v = await account();
+  await v.cont("progres", { date: progress({ hraneste: { s: 2, p: "2026-10-01", u: "2026-10-02" } }) });
   const first = await v.cont("progres");
   assert.deepEqual(first.data.date.progres.a, { hraneste: { s: 2, p: "2026-10-01", u: "2026-10-02" } });
-  const a = progress({ hraneste: { s: 1, n: 3, p: "2026-09-01", u: "2026-09-01" }, piata: { s: 3 } }, { unitati: ["b", "a"], favorite: { x: [1, 100] }, pagini: { x: [4, 50] } });
-  const b = progress({ piata: { s: 1 } }, { unitati: ["c"], favorite: { x: [0, 200] }, pagini: { x: [9, 40] } });
+  const a = progress({ hraneste: { s: 1, n: 3, p: "2026-09-01", u: "2026-09-01" }, piata: { s: 3 } }, { unitati: ["cuvinte-lume", "bat-din-labe"], favorite: { [STORY]: [1, 100] }, pagini: { [STORY]: [4, 50] } });
+  const b = progress({ piata: { s: 1 } }, { unitati: ["ascult"], favorite: { [STORY]: [0, 200] }, pagini: { [STORY]: [9, 40] } });
   await Promise.all([v.cont("progres", { date: a }), v.cont("progres", { date: b })]);
   const { data } = await v.cont("progres");
-  assert.deepEqual(data.date, { v: 1, progres: { v: 1, a: { hraneste: { s: 2, n: 3, p: "2026-09-01", u: "2026-10-02" }, piata: { s: 3 } } }, unitati: ["a", "b", "c"],
-    favorite: { x: [0, 200] }, pagini: { x: [4, 50] } });
+  assert.deepEqual(data.date, { v: 1, progres: { v: 1, a: { hraneste: { s: 2, n: 3, p: "2026-09-01", u: "2026-10-02" }, piata: { s: 3 } } }, unitati: ["ascult", "bat-din-labe", "cuvinte-lume"],
+    favorite: { [STORY]: [0, 200] }, pagini: { [STORY]: [4, 50] } });
   assert.equal(data.versiune, 3);
   const again = await v.cont("progres", { date: a });
   assert.equal(again.data.versiune, 3, "nimic nou → aceeași versiune");
   assert.equal((await v.cont("stare")).data.progres_versiune, 3);
-  const many = await Promise.all(Array.from({ length: 12 }, (_, i) => v.cont("progres", { date: progress({ [`joc-${i}`]: { s: 1 } }) })));
+  const many = await Promise.all(Array.from({ length: 12 }, (_, i) => v.cont("progres", { date: progress({ [IDS.activitati.filter((x) => !/^(hraneste|piata)$/.test(x))[i]]: { s: 1 } }) })));
   assert.ok(many.every((r) => r.status === 200), many.map((r) => r.status).join());
   assert.equal(Object.keys((await v.cont("progres")).data.date.progres.a).length, 14, "douăsprezece deodată: niciuna pierdută");
 });
 
 test("progresul: date stricate sau uriașe nu strică nimic", async () => {
   const v = await account();
-  await v.cont("progres", { date: progress({ bun: { s: 2 } }) });
-  const bad = { v: 99, progres: { v: 9, a: { "../../etc": { s: 3 }, "<img>": { s: 3 }, bun: { s: "x", n: -4, p: "2026-13-45", u: "9999-01-01" }, mult: { s: 1e99, n: 1e99 }, lista: [1], text: "x" } },
-    unitati: [1, null, "ok", { a: 1 }, "ok"], favorite: { x: "y", z: [1], w: [7, 1e30] }, pagini: "nimic", altceva: { mare: 1 } };
+  await v.cont("progres", { date: progress({ bate: { s: 2 } }) });
+  const bad = { v: 99, progres: { v: 9, a: { "../../etc": { s: 3 }, "<img>": { s: 3 }, bate: { s: "x", n: -4, p: "2026-13-45", u: "9999-01-01" }, "bate-1": { s: 1e99, n: 1e99 }, "bate-2": [1], "bate-3": "x" } },
+    unitati: [1, null, "bat-din-labe", { a: 1 }, "bat-din-labe"], favorite: { x: "y", z: [1], [STORY]: [7, 1e30] }, pagini: "nimic", altceva: { mare: 1 } };
   const res = await v.cont("progres", { date: bad });
   assert.equal(res.status, 200, res.text);
-  assert.deepEqual(res.data.date.progres.a, { bun: { s: 2 }, lista: { s: 0 }, mult: { s: 3, n: 99 } });
-  assert.deepEqual([res.data.date.unitati, res.data.date.pagini, Object.keys(res.data.date.favorite)], [["ok"], {}, ["w"]]);
+  assert.deepEqual(res.data.date.progres.a, { bate: { s: 2 }, "bate-1": { s: 3, n: 99 }, "bate-2": { s: 0 } });
+  assert.deepEqual([res.data.date.unitati, res.data.date.pagini, Object.keys(res.data.date.favorite)], [["bat-din-labe"], {}, [STORY]]);
   assert.ok(!res.text.includes("altceva"));
   assert.equal((await v.cont("progres", { date: "text" })).status, 400);
   assert.equal((await v.post("api/cont.php?f=progres", "{stricat")).status, 400);
   assert.equal((await v.cont("progres", { date: { x: "y".repeat(400000) } })).status, 413);
-  const huge = progress(Object.fromEntries(Array.from({ length: 9000 }, (_, i) => [`j${i}`, { s: 1 }])));
-  assert.ok(Object.keys((await v.cont("progres", { date: huge })).data.date.progres.a).length <= 3000);
+  // tot ce se poate termina pe site încape; nume inventate nu se salvează deloc
+  const full = { v: 1, progres: { v: 1, a: Object.fromEntries(IDS.activitati.map((x) => [x, { s: 3, n: 12, p: "2026-10-01", u: "2026-12-30" }])) },
+    unitati: IDS.unitati, favorite: Object.fromEntries(IDS.povesti.map((x) => [x, [1, 1798600000]])), pagini: Object.fromEntries(IDS.povesti.map((x) => [x, [12, 1798600000]])) };
+  const whole = await v.cont("progres", { date: full });
+  assert.deepEqual([whole.status, Object.keys(whole.data.date.progres.a).length, Object.keys(whole.data.date.favorite).length], [200, IDS.activitati.length, IDS.povesti.length]);
+  assert.ok(JSON.stringify(full).length < 60000, "limita de mărime are loc de creștere");
+  const size = () => db("SELECT LENGTH(progres) AS n FROM profiluri WHERE utilizator = ?", [v.id])[0].n;
+  const before = size();
+  await v.cont("progres", { date: progress(Object.fromEntries(Array.from({ length: 900 }, (_, i) => [`fisier-ascuns-${i}`, { s: 1 }])), { unitati: ["orice"], favorite: { "text-lung": [1, 5] } }) });
+  assert.equal(size(), before, "contul nu e un loc de ținut date");
   assert.equal((await visitor(base).cont("progres", { date: progress({}) })).status, 401);
 });
 
@@ -481,7 +783,7 @@ test("conținutul: nicio cale ocolitoare și niciun text întreg în partea publ
     f(`..%2fapi%2fdata%2fcontinut%2f${name}/story.json`), f(`%252e%252e/api/data/continut/${name}/story.json`), f(`${FREE_STORY}&f=${name}/story.json`),
     `api/continut.php?f[]=${name}/story.json`, f("../data/secrete.php"), f("api/data/secrete.php"), f("api/data/conturi.sqlite"), f("stories/index.json"), f("assets/cont.json"),
     `${name}/story.json/`, `${name}/story.json?x=1`, `${name}/%73tory.json`, `${name}/story%2ejson`, `${name}/Story.json`, `${name.replace("stories", "Stories")}/story.json`, `${name}/./story.json`,
-    `api/data/continut/${name}/story.json`, `api/data/secrete.php`, `api/data/conturi.sqlite`];
+    `api/data/continut/${name}/story.json`, `api/data/secrete.php`, `api/data/conturi.sqlite`, "api/data/seif.php", `api/data/${basename(safeOf(site))}/conturi.sqlite`];
   for (const path of paths) {
     const res = await guest.fetch(path);
     assert.ok([400, 402, 403, 404].includes(res.status) || (res.status === 200 && !res.text.includes(secret) && !/sk_live|replici/.test(res.text)), `${path}: ${res.status} ${res.text.slice(0, 80)}`);
@@ -525,7 +827,7 @@ test("datele mele și ștergerea contului: abonamentul se oprește întâi; dac�
   assert.ok(!/argon2|\$2y\$/.test(JSON.stringify(mine)), "fără parolă");
   assert.equal((await v.cont("sterge", { parola: "gresita rau tare" })).status, 400);
   stripe.down = true;
-  try { assert.equal((await v.cont("sterge", { parola: PASSWORD })).status, 503); } finally { stripe.down = false; }
+  try { assert.equal((await v.cont("sterge", { parola: PASSWORD })).status, 503); } finally { wakeStripe(); }
   assert.equal((await v.cont("stare")).data.autentificat, true);
   assert.equal(v.sub.status, "trialing");
   assert.equal((await v.cont("sterge", { parola: PASSWORD })).status, 200);
@@ -573,6 +875,27 @@ test("retragerea fără intrare în cont se înregistrează, dar nu oprește sin
   assert.equal((await v.plan("retragere", { nume: "X", email: v.email, confirmare: true })).data.eroare, "termen-depasit");
 });
 
+test("retragerile false nu ascund una adevărată; toate primesc confirmare, intră în „datele mele” și se șterg după 3 ani", async () => {
+  const v = await subscriber();
+  const real = await v.plan("retragere", { nume: "Un Părinte", email: v.email, confirmare: true });
+  await runPhp(site, `for ($i = 0; $i < 80; $i++) { adauga('retrageri', ['id' => 'FALS' . $i, 'nume' => 'x', 'email' => "f$i@exemplu.ro", 'live' => 1, 'din_cont' => 0, 'creat' => time() + 5, 'stare' => 'noua']); }`);
+  const list = (await (await admin()).fetch("api/admin.php")).data.conturi.retrageri;
+  assert.equal(list[0].id, real.data.numar);
+  assert.ok(list.length >= 81);
+  const stranger = newEmail();
+  await visitor(base).plan("retragere", { nume: "X", email: stranger, confirmare: true });
+  await smtp.wait(stranger, /cererea ta de retragere/);
+
+  const mine = (await v.cont("date")).data;
+  assert.deepEqual(mine.retrageri.map((r) => r.numar), [real.data.numar]);
+  assert.ok(mine.mailuri.some((m) => m.fel === "retragere" && m.catre === v.email));
+  assert.ok(!/"cod|amprenta/.test(JSON.stringify(mine.mailuri)));
+  db("UPDATE retrageri SET creat = ? WHERE id LIKE 'FALS%'", [now() - 1097 * DAY]);
+  await runPhp(site, "curata_baza();");
+  assert.equal(db("SELECT COUNT(*) AS n FROM retrageri WHERE id LIKE 'FALS%'")[0].n, 0);
+  assert.equal(db("SELECT COUNT(*) AS n FROM retrageri WHERE id = ?", [real.data.numar])[0].n, 1);
+});
+
 // ---------- administrarea și întreținerea ----------
 
 test("„Pregătește Stripe”: de oricâte ori, fără dubluri; panoul arată starea fără nicio cheie", async () => {
@@ -582,7 +905,7 @@ test("„Pregătește Stripe”: de oricâte ori, fără dubluri; panoul arată 
   assert.equal((await boss.admin("stripe-pregateste")).status, 200);
   assert.deepEqual(counts(), [1, 1, 1, 1]);
   const [hook] = Object.values(stripe.webhooks);
-  assert.deepEqual([hook.url, hook.api_version, hook.enabled_events.length], [`${base}/api/stripe.php`, VERSION, 8]);
+  assert.deepEqual([hook.url, hook.api_version, hook.enabled_events.length], [`${base}/api/stripe.php`, VERSION, 9]);
   // secretul pierdut (bază nouă): webhook-ul se face din nou, cel vechi dispare
   db("DELETE FROM setari WHERE cheie = 'stripe_webhook_1'");
   assert.match((await boss.admin("stripe-pregateste")).data.mesaj, /refăcut/);
@@ -635,12 +958,36 @@ test("întreținerea: șterge ce a expirat și copiază baza SQLite o dată pe z
   assert.deepEqual(db("SELECT id FROM utilizatori WHERE email = ?", [email]), [], "contul neconfirmat de 8 zile");
   assert.deepEqual(db("SELECT * FROM sesiuni WHERE utilizator = ?", [v.id]), []);
   if (process.env.TEST_DB_DSN) return;
-  const copy = () => readdirSync(join(site, "api/data/copii")).find((f) => /^conturi-\d{4}-\d\d-\d\d\.sqlite$/.test(f));
-  for (let i = 0; i < 60 && !(existsSync(join(site, "api/data/copii")) && copy()); i++) await new Promise((r) => setTimeout(r, 50));
-  const file = join(site, "api/data/copii", copy());
+  const copy = () => readdirSync(join(safeOf(site), "copii")).find((f) => /^conturi-\d{4}-\d\d-\d\d\.sqlite$/.test(f));
+  for (let i = 0; i < 60 && !(existsSync(join(safeOf(site), "copii")) && copy()); i++) await new Promise((r) => setTimeout(r, 50));
+  const file = join(safeOf(site), "copii", copy());
   assert.equal(statSync(file).mode & 0o777, 0o600);
-  assert.equal(statSync(join(site, "api/data/conturi.sqlite")).mode & 0o777, 0o600);
+  assert.equal(statSync(join(safeOf(site), "conturi.sqlite")).mode & 0o777, 0o600);
   assert.ok(Number(execFileSync("php", ["-r", "echo (new PDO('sqlite:' . $argv[1]))->query('SELECT COUNT(*) FROM utilizatori')->fetchColumn();", "--", file])) > 0);
+});
+
+test("un fișier întreg rămas de la o publicare veche nu ocolește încuietoarea", async () => {
+  writeFileSync(join(site, LOCKED_STORY), readFileSync(join(ROOT, "build/site", LOCKED_STORY)));
+  writeFileSync(join(site, LESSONS), readFileSync(join(ROOT, "build/site", LESSONS)));
+  try {
+    const guest = visitor(base);
+    assert.equal((await guest.fetch(LOCKED_STORY)).status, 402);
+    assert.equal((await guest.fetch(LESSONS)).data.lectii.length, 1);
+  } finally { [LOCKED_STORY, LESSONS].forEach((f) => rmSync(join(site, f))); }
+});
+
+test("fără extensiile pentru conturi, partea gratuită merge", async () => {
+  const other = await freePort();
+  const bare = await startPhp(site, other, { args: ["-n"] });
+  try {
+    const guest = visitor(`http://127.0.0.1:${other}`);
+    assert.equal((await guest.cont("stare")).status, 503, "chiar lipsește ceva");
+    assert.equal((await guest.fetch(LESSONS)).data.lectii.length, 1);
+    assert.equal((await guest.fetch(LOCKED_STORY)).status, 402);
+    guest.jar.iamlio_sesiune = "a".repeat(64);
+    assert.equal((await guest.fetch(LESSONS)).data.lectii.length, 1);
+    assert.equal((await guest.fetch(LOCKED_STORY)).status, 503);
+  } finally { bare.stop(); }
 });
 
 test("serverul fără o extensie sau cu baza căzută: mesaj clar, nicio cheie, partea gratuită merge", async () => {

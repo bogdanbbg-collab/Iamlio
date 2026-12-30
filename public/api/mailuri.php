@@ -7,6 +7,35 @@ const MAIL_REINCERCARI = [60, 300, 1800, 7200, 21600, 43200]; // după atâtea s
 const MAIL_PE_RUNDA = 10;
 const COD_CONFIRMARE = 86400;
 const COD_RESETARE = 3600;
+const COD_OPRIRE = 259200; // „nu eu am cerut”, pe adresa veche: 3 zile
+
+// Mailurile pe care le poate cere oricine: [pe oră pentru o adresă, de pe aceeași rețea; pe oră pentru o adresă, de oriunde;
+// pe zi, în total]. Fiecare fel are limitele lui: cine cere multe înregistrări pe adresa cuiva nu îi blochează resetarea parolei.
+const MAILURI_LIMITE = ['confirmare' => [3, 12, 500], 'ai-deja-cont' => [3, 6, 300], 'resetare' => [3, 12, 300],
+    'email-nou' => [3, 12, 200], 'retragere' => [3, 12, 300]];
+
+// Se cheamă doar când mailul chiar ar pleca. Limita largă crește doar după cea îngustă: o singură rețea nu o poate umple.
+function voie_mail($fel, $email)
+{
+    list($retea, $adresa, $zi) = MAILURI_LIMITE[$fel];
+    if (!sub_limita('mail-' . $fel, $email . '|' . retea_curenta(), $retea, 3600) || !sub_limita('mail-' . $fel . '-total', $email, $adresa, 3600)) {
+        return false;
+    }
+    if (!sub_limita('mail-zi', $fel, $zi, 86400)) {
+        pune_setare('mail_limita_' . $fel, (string) time()); // semnalul din panou
+        record_error('server', 'Mail: s-a atins limita pe zi pentru „' . $fel . '” (' . $zi . '); poate cere cineva mailuri în serie', 'mailuri.php', 0);
+        return false;
+    }
+    return true;
+}
+
+// Codurile trimise până acum, și cele din mailurile care încă așteaptă, nu mai merg. Rămâne doar „nu eu am cerut” de pe adresa
+// veche: altfel un intrus l-ar șterge schimbând parola.
+function anuleaza_coduri($utilizator)
+{
+    interogare("DELETE FROM mailuri WHERE utilizator = ? AND stare = 'asteapta' AND sablon IN ('confirmare', 'resetare', 'email-nou')", [$utilizator]);
+    interogare("DELETE FROM coduri WHERE utilizator = ? AND fel <> 'oprire-email'", [$utilizator]);
+}
 
 // Codul din legătură nu se scrie în coadă: se face abia când pleacă mailul, iar în bază rămâne doar amprenta lui.
 function pune_mail($catre, $sablon, $date = [], $utilizator = null)
@@ -43,7 +72,15 @@ function trimite_mailurile()
                 interogare('DELETE FROM mailuri WHERE id = ?', [$m['id']]); // contul s-a șters între timp
                 continue;
             }
-            livreaza($m['catre'], mail_scris($m['sablon'], $date, (string) $m['utilizator']));
+            // codul se face doar dacă mailul nu a fost anulat între timp (parolă schimbată, cont confirmat)
+            $scris = tranzactie(function () use ($m, $date) {
+                return un_rand('SELECT id FROM mailuri WHERE id = ?' . (pe_mysql() ? ' FOR UPDATE' : ''), [$m['id']])
+                    ? mail_scris($m['sablon'], $date, (string) $m['utilizator']) : null;
+            });
+            if (!$scris) {
+                continue;
+            }
+            livreaza($m['catre'], $scris);
             interogare("UPDATE mailuri SET stare = 'trimis', date = '{}' WHERE id = ?", [$m['id']]);
         } catch (Throwable $e) {
             if ($incercari >= count(MAIL_REINCERCARI)) {
@@ -82,8 +119,8 @@ function mail_scris($sablon, $d, $utilizator)
     switch ($sablon) {
         case 'confirmare':
             return ['Confirmă adresa ta de mail', 'Încă un pas și contul e gata',
-                ['Ai cerut un cont pe Iamlio. Apasă butonul ca să confirmi că adresa e a ta.', 'Legătura e valabilă 24 de ore.'],
-                ['Confirmă adresa', $cont . '#confirmare=' . cod_nou($utilizator, 'confirmare', COD_CONFIRMARE)],
+                ['Ai cerut un cont pe Iamlio. Apasă butonul și alege parola: așa confirmi că adresa e a ta.', 'Legătura e valabilă 24 de ore.'],
+                ['Confirmă și alege parola', $cont . '#confirmare=' . cod_nou($utilizator, 'confirmare', COD_CONFIRMARE)],
                 'Dacă nu ai cerut tu un cont, nu apăsa butonul: fără confirmare, contul se șterge singur.'];
         case 'ai-deja-cont':
             return ['Ai deja un cont pe Iamlio', 'Ai deja un cont',
@@ -108,10 +145,17 @@ function mail_scris($sablon, $d, $utilizator)
             return ['Confirmă noua adresă de mail', 'Confirmă noua adresă',
                 ['Ai cerut ca această adresă să fie cea a contului tău Iamlio. Apasă butonul ca să confirmi. Legătura e valabilă 24 de ore.'],
                 ['Confirmă adresa nouă', $cont . '#email-nou=' . cod_nou($utilizator, 'email-nou', COD_CONFIRMARE, (string) ($d['email'] ?? ''))], $nuEu];
+        case 'email-cerut':
+            return ['Cineva vrea să schimbe adresa contului tău', 'S-a cerut altă adresă pentru cont',
+                ['Din contul tău Iamlio s-a cerut mutarea pe altă adresă de mail. Dacă ai cerut-o tu, nu trebuie să faci nimic.',
+                    'Dacă nu, apasă butonul: adresa rămâne aceasta (sau revine la ea), toate dispozitivele ies din cont și îți trimitem o legătură pentru o '
+                        . 'parolă nouă. Butonul merge 3 zile.'],
+                ['Nu eu am cerut asta', $cont . '#opreste-email=' . cod_nou($utilizator, 'oprire-email', COD_OPRIRE, json_encode($d))],
+                'Ai o întrebare? Scrie-ne la contact@iamlio.ro.'];
         case 'email-schimbat':
             return ['Adresa contului tău s-a schimbat', 'Contul are altă adresă',
                 ['Contul tău Iamlio folosește de acum altă adresă de mail. La aceasta nu mai primești mesaje despre cont.'],
-                null, 'Nu ai schimbat-o tu? Scrie-ne imediat la contact@iamlio.ro.'];
+                null, 'Nu ai schimbat-o tu? Apasă „Nu eu am cerut asta” din mailul de dinainte sau scrie-ne imediat la contact@iamlio.ro.'];
         case 'proba-a-inceput':
             $plata = !empty($d['card'])
                 ? 'Prima plată, de ' . $pret . ', se face pe ' . data_ro($d['prima_plata'] ?? 0) . ', apoi în fiecare lună, până anulezi. '

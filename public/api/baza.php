@@ -1,7 +1,7 @@
 <?php
-// Baza de date a conturilor (PDO): MySQL/MariaDB când secretele au DB_DSN, altfel SQLite în api/data/conturi.sqlite.
+// Baza de date a conturilor (PDO): MySQL/MariaDB când secretele au DB_DSN, altfel SQLite în seif (seif.php).
 // SQL-ul e scris ca să meargă la fel pe amândouă. Numai interogări pregătite. Timpul: secunde UTC.
-require_once __DIR__ . '/comun.php';
+require_once __DIR__ . '/seif.php';
 
 const SQLITE_FILE = 'conturi.sqlite';
 
@@ -15,7 +15,7 @@ function migrari()
             'CREATE TABLE IF NOT EXISTS utilizatori (
                 id VARCHAR(32) NOT NULL PRIMARY KEY, email VARCHAR(190) NOT NULL, parola VARCHAR(255) NOT NULL,
                 email_confirmat BIGINT NULL, creat BIGINT NOT NULL, acord_versiune VARCHAR(20) NOT NULL, acord_timp BIGINT NOT NULL,
-                stripe_client VARCHAR(80) NULL, stripe_live INT NOT NULL DEFAULT 0, stripe_plata TEXT NULL,
+                stripe_client VARCHAR(80) NULL, stripe_live INT NOT NULL DEFAULT 0, plata_creata BIGINT NULL,
                 stripe_citit BIGINT NOT NULL DEFAULT 0, proba_folosita BIGINT NULL, stare VARCHAR(20) NOT NULL, sters BIGINT NULL,
                 CONSTRAINT u_email UNIQUE (email), CONSTRAINT u_client UNIQUE (stripe_client))',
             'CREATE TABLE IF NOT EXISTS sesiuni (
@@ -44,12 +44,13 @@ function migrari()
                 retea VARCHAR(16) NOT NULL, creat BIGINT NOT NULL)',
             'CREATE TABLE IF NOT EXISTS retrageri (
                 id VARCHAR(12) NOT NULL PRIMARY KEY, utilizator VARCHAR(32) NULL, nume VARCHAR(120) NOT NULL, email VARCHAR(190) NOT NULL,
-                live INT NOT NULL, stripe_abonament VARCHAR(80) NULL, din_cont INT NOT NULL, creat BIGINT NOT NULL,
+                live INT NOT NULL, abonamente TEXT NULL, din_cont INT NOT NULL, creat BIGINT NOT NULL,
                 stare VARCHAR(20) NOT NULL, suma INT NULL, rezolvat BIGINT NULL)',
+            'CREATE TABLE IF NOT EXISTS probe_folosite (amprenta VARCHAR(64) NOT NULL PRIMARY KEY, timp BIGINT NOT NULL)',
         ],
         2 => [
             'INDEX sesiuni utilizator', 'INDEX coduri utilizator', 'INDEX abonamente utilizator', 'INDEX profiluri utilizator',
-            'INDEX mailuri urmatoarea', 'INDEX jurnal creat',
+            'INDEX mailuri urmatoarea', 'INDEX jurnal creat', 'INDEX utilizatori email_confirmat', 'INDEX utilizatori plata_creata', 'INDEX retrageri stare',
         ],
     ];
 }
@@ -81,6 +82,7 @@ function baza()
     if ($db !== null) {
         return $db;
     }
+    cere_date_inchise(); // înainte de orice scriere
     $dsn = (string) secret('DB_DSN');
     $optiuni = [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES => false, PDO::ATTR_TIMEOUT => 5];
@@ -92,7 +94,7 @@ function baza()
         $nou = new PDO($dsn, (string) secret('DB_USER'), (string) secret('DB_PASSWORD'), $optiuni);
         $nou->exec("SET SESSION sql_mode = 'STRICT_ALL_TABLES,NO_ENGINE_SUBSTITUTION', innodb_lock_wait_timeout = 10");
     } else {
-        $fisier = data_path(SQLITE_FILE);
+        $fisier = seif(SQLITE_FILE);
         $nou = new PDO('sqlite:' . $fisier, null, null, $optiuni);
         $nou->exec('PRAGMA busy_timeout = 5000');
         $nou->exec('PRAGMA journal_mode = WAL');
@@ -149,24 +151,50 @@ function migreaza($db)
 function interogare($sql, $valori = [])
 {
     $cerere = baza()->prepare($sql);
-    $cerere->execute($valori);
+    // numerele merg ca numere: SQLite pune orice text după orice număr, deci COALESCE(a, b) < '5' ar fi mereu adevărat
+    foreach (array_values($valori) as $nr => $v) {
+        $cerere->bindValue($nr + 1, $v, is_int($v) ? PDO::PARAM_INT : ($v === null ? PDO::PARAM_NULL : PDO::PARAM_STR));
+    }
+    $cerere->execute();
     return $cerere;
 }
 
 function un_rand($sql, $valori = [])
 {
-    $rand = interogare($sql, $valori)->fetch();
-    return $rand === false ? null : $rand;
+    return rand_citit(interogare($sql, $valori));
+}
+
+// Rândul următor, cu numerele ca numere: înainte de PHP 8.1, SQLite le întoarce ca text ('1' în loc de 1).
+function rand_citit($cerere)
+{
+    $rand = $cerere->fetch();
+    if ($rand === false) {
+        return null;
+    }
+    if (PHP_VERSION_ID < 80100 && !pe_mysql()) {
+        foreach (array_keys($rand) as $nr => $coloana) {
+            if ($rand[$coloana] !== null && ($cerere->getColumnMeta($nr)['native_type'] ?? '') === 'integer') {
+                $rand[$coloana] = (int) $rand[$coloana];
+            }
+        }
+    }
+    return $rand;
 }
 
 function randuri($sql, $valori = [])
 {
-    return interogare($sql, $valori)->fetchAll();
+    $cerere = interogare($sql, $valori);
+    $toate = [];
+    while (($rand = rand_citit($cerere)) !== null) {
+        $toate[] = $rand;
+    }
+    return $toate;
 }
 
 function valoare($sql, $valori = [])
 {
-    return interogare($sql, $valori)->fetchColumn();
+    $rand = un_rand($sql, $valori);
+    return $rand === null ? false : reset($rand);
 }
 
 function adauga($tabela, $rand)
@@ -206,6 +234,16 @@ function tranzactie($pasi)
     }
 }
 
+// Citește contul și îl ține blocat până la capăt: o parolă schimbată și un cod folosit în aceeași clipă nu se pot încăleca.
+// Întoarce null dacă nu mai există.
+function cu_contul($id, $pasi)
+{
+    return tranzactie(function () use ($id, $pasi) {
+        $utilizator = un_rand('SELECT * FROM utilizatori WHERE id = ? AND sters IS NULL' . (pe_mysql() ? ' FOR UPDATE' : ''), [$id]);
+        return $utilizator ? $pasi($utilizator) : null;
+    });
+}
+
 function setare($cheie)
 {
     $valoare = valoare('SELECT valoare FROM setari WHERE cheie = ?', [$cheie]);
@@ -228,11 +266,22 @@ function id_nou()
     return bin2hex(random_bytes(16));
 }
 
+function cheie_limita($nume, $cine, $secunde)
+{
+    return hash_hmac('sha256', "limita|$nume|$cine", cheie_conturi()) . '-' . base_convert((string) intdiv(time(), $secunde), 10, 36);
+}
+
+// Încercarea a fost bună: nu se mai numără.
+function da_inapoi($nume, $cine, $secunde)
+{
+    interogare('UPDATE limite SET numar = numar - 1 WHERE cheie = ? AND numar > 0', [cheie_limita($nume, $cine, $secunde)]);
+}
+
 // Numără o încercare în fereastra de timp și spune dacă mai e voie. În bază stă doar amprenta (IP sau email), nu valoarea.
 function sub_limita($nume, $cine, $maxim, $secunde)
 {
     $acum = time();
-    $cheie = hash_hmac('sha256', "limita|$nume|$cine", secret_key()) . '-' . base_convert((string) intdiv($acum, $secunde), 10, 36);
+    $cheie = cheie_limita($nume, $cine, $secunde);
     $creste = function () use ($cheie) {
         return interogare('UPDATE limite SET numar = numar + 1 WHERE cheie = ?', [$cheie])->rowCount() > 0;
     };
@@ -248,7 +297,7 @@ function sub_limita($nume, $cine, $maxim, $secunde)
 
 function amprenta_retea()
 {
-    return hash_hmac('sha256', 'retea|' . network_of((string) ($_SERVER['REMOTE_ADDR'] ?? '')), secret_key());
+    return hash_hmac('sha256', 'retea|' . network_of((string) ($_SERVER['REMOTE_ADDR'] ?? '')), cheie_conturi());
 }
 
 // Fapte de securitate (intrări, parole schimbate), păstrate 90 de zile; din adresă rămâne doar o amprentă scurtă.

@@ -13,7 +13,6 @@ ABONAMENT e „proba” sau „pornit”, `python3 scripts/stories.py abonament 
 
 import json
 import os
-import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -68,6 +67,17 @@ def numbers(site):
     return {"povesti": len(read(site / "stories/index.json")["stories"]), "jocuri": len(games),
             "niveluri": sum(g["niveluri"] for g in games), "lectii": len(lessons["lectii"]),
             "materii": len(lessons["materii"]), "varste": len({x["age"] for x in lessons["lectii"]})}
+
+
+def progress_ids(site):
+    """Numele sub care se ține progresul (iamlio.js, jocuri.js, invata.js): serverul nu salvează altceva în cont."""
+    stories = [s["id"] for s in read(site / "stories/index.json")["stories"]]
+    lessons = read(site / "assets/lectii/index.json")
+    games = [name for g in read(site / "assets/jocuri/index.json")["jocuri"]
+             for name in (g["id"], *(f"{g['id']}-{level}" for level in range(1, g["niveluri"] + 1)))]
+    return {"povesti": stories, "unitati": [u["id"] for u in lessons["unitati"]],
+            "activitati": [*games, *(f"poveste-{s}" for s in stories), *(f"lectie-{x['id']}" for x in lessons["lectii"]),
+                           *(f"lectie-{u['rec']}" for u in lessons["unitati"] if u.get("rec"))]}
 
 
 # ---------- ce e încuiat ----------
@@ -129,11 +139,15 @@ def locked_files(site, free):
     return out
 
 
-def htaccess_rule(wanted):
+def htaccess_rule(wanted, open_files=()):
+    if wanted == "pornit":
+        # și un fișier întreg rămas de la o publicare veche trece prin continut.php: nu contează dacă există
+        names = "|".join(name.replace(".", r"\.") for name in open_files)
+        return ("  # conținutul cu abonament (scris de scripts/abonament.py); cel gratuit în întregime rămâne servit direct\n"
+                f"  RewriteRule ^(?:{names})$ - [L]\n"
+                f"  RewriteRule {CONTENT} api/continut.php?f=$1 [L]\n")
     who = ("  # doar în browserul administratorului intrat în probă\n"
-           "  RewriteCond %{HTTP_COOKIE} (?:^|;\\s*)iamlio_proba=\\d\n") if wanted == "proba" else (
-           "  # fișierele încuiate nu mai sunt la locul lor (sunt în api/data/continut/)\n"
-           "  RewriteCond %{REQUEST_FILENAME} !-f\n")
+           "  RewriteCond %{HTTP_COOKIE} (?:^|;\\s*)iamlio_proba=\\d\n")
     return ("  # conținutul cu abonament (scris de scripts/abonament.py)\n" + who
             + f"  RewriteRule {CONTENT} api/continut.php?f=$1 [L]\n")
 
@@ -148,6 +162,8 @@ def prepare(site, wanted):
     config = {"mod": wanted, "pret": PRICE, "proba_zile": TRIAL_DAYS, "gratuit": free, "cifre": numbers(site)}
     write(site / "assets" / "cont.json", config)
     locked = locked_files(site, free)
+    open_files = sorted({f"stories/{s}/story.json" for s in free["povesti"]}
+                        | {f"assets/{k}/{p.name}" for k in ("jocuri", "lectii") for p in (site / "assets" / k).glob("*.json")} - set(locked))
     for name, part in locked.items():
         source, target = site / name, data / "continut" / name
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -159,13 +175,13 @@ def prepare(site, wanted):
             write(data / "continut" / "gratuit" / name, part)
     card = "optional" if (os.environ.get("PROBA_CARD") or "").strip().lower() == "optional" else "mereu"
     write(data / "abonament.json", {"mod": wanted, "site": (os.environ.get("SITE_URL") or "https://iamlio.ro").rstrip("/"),
-                                    "pret": PRICE, "proba_zile": TRIAL_DAYS, "proba_card": card, "incuiate": sorted(locked)})
+                                    "pret": PRICE, "proba_zile": TRIAL_DAYS, "proba_card": card, "incuiate": sorted(locked), "iduri": progress_ids(site)})
     (data / "abonament-pornit").write_text(wanted + "\n", encoding="utf-8")
     htaccess = site / ".htaccess"
     text = htaccess.read_text(encoding="utf-8")
     if text.count(HTACCESS_ANCHOR) != 1:
         raise SystemExit("public/.htaccess: nu găsesc locul regulii pentru conținutul cu abonament")
-    htaccess.write_text(text.replace(HTACCESS_ANCHOR, HTACCESS_ANCHOR + htaccess_rule(wanted)), encoding="utf-8")
+    htaccess.write_text(text.replace(HTACCESS_ANCHOR, HTACCESS_ANCHOR + htaccess_rule(wanted, open_files)), encoding="utf-8")
     print(f"[abonament] mod „{wanted}”: {len(locked)} fișiere cu abonament, gratuite: {sum(len(v) for v in free.values())} activități")
     return free
 

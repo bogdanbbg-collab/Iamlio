@@ -6,7 +6,7 @@
 // { v, progres: { v, a: { id: { s: stele 0–3, n: nivel, p: prima zi, u: ultima zi } } }, unitati: [id],
 //   favorite: { id: [0|1, timp] }, pagini: { id: [pagina, timp] } }
 
-const PROGRES_MAXIM = 300000; // octeți primiți
+const PROGRES_MAXIM = 100000; // octeți primiți (tot conținutul de azi, terminat, are sub 40 000)
 const PROGRES_ACTIVITATI = 3000;
 const PROGRES_LISTE = 1500;
 
@@ -29,6 +29,19 @@ function zi_buna($zi)
 function lista_din($date, $cheie)
 {
     return is_array($date) && isset($date[$cheie]) && is_array($date[$cheie]) ? $date[$cheie] : [];
+}
+
+// Din ce trimite browserul rămân doar activitățile care există pe site (lista o scrie publicarea): altfel contul ar fi un loc
+// gratuit de ținut orice. Ce e deja în cont nu se atinge, chiar dacă o activitate a dispărut între timp de pe site.
+function doar_de_pe_site($date)
+{
+    $iduri = configuratie()['iduri'] ?? [];
+    $cunoscute = function ($fel) use ($iduri) { return array_flip(is_array($iduri[$fel] ?? null) ? $iduri[$fel] : []); };
+    $povesti = $cunoscute('povesti');
+    return ['progres' => ['a' => array_intersect_key(lista_din(lista_din($date, 'progres'), 'a'), $cunoscute('activitati'))],
+        'unitati' => array_values(array_intersect(array_filter(lista_din($date, 'unitati'), 'is_string'), $iduri['unitati'] ?? [])),
+        'favorite' => array_intersect_key(lista_din($date, 'favorite'), $povesti),
+        'pagini' => array_intersect_key(lista_din($date, 'pagini'), $povesti)];
 }
 
 function curata_progres($date)

@@ -35,13 +35,13 @@ Cont fără abonament = tot partea gratuită, plus progresul salvat. Probă sau 
 
 ## 4. Baza de date (`api/baza.php`, PDO, pregătit pentru MySQL și SQLite)
 
-`DB_DSN`/`DB_USER`/`DB_PASSWORD` din secrete → MySQL (utf8mb4, InnoDB). Fără ele → SQLite în `api/data/conturi.sqlite` (WAL): bun pentru
+`DB_DSN`/`DB_USER`/`DB_PASSWORD` din secrete → MySQL (utf8mb4, InnoDB). Fără ele → SQLite în seif (secțiunea 10; WAL): bun pentru
 probă și teste. Migrări numerotate, aplicate sub blocare. Numai interogări pregătite. Timpul în secunde UTC.
 
 - `utilizatori`: id (aleator, 128 biți, text), email (normalizat, unic), parola (hash), email_confirmat, creat, acord_termeni (versiune + timp),
   stripe_client, proba_folosita (timp), stare, sters
 - `sesiuni`: amprenta (sha256 a codului), utilizator, creat, vazut, expira, dispozitiv („Safari · telefon”)
-- `coduri`: amprenta, utilizator, fel (confirmare, resetare, email-nou, stergere), date, expira, folosit
+- `coduri`: amprenta, utilizator, fel (confirmare, resetare, email-nou, oprire-email), date, expira, folosit
 - `abonamente`: utilizator, stripe_abonament, stare, perioada_sfarsit, proba_sfarsit, anulat_la_sfarsit, actualizat (timpul evenimentului Stripe)
 - `profiluri`: id, utilizator, porecla („Copilul meu” implicit), progres (JSON), versiune, actualizat. Interfața de acum folosește un singur
   profil; tabela e gata pentru mai mulți copii. **Fără nume real, dată de naștere sau fotografie.**
@@ -55,12 +55,16 @@ Erori: `{"eroare": "<cod>", "mesaj": "<pentru om>", "camp": "<opțional>"}`.
 
 `api/cont.php?f=`
 - `stare` (GET) → `{autentificat, email, confirmat, acces: "gratuit"|"tot", abonament: {stare: "fara"|"proba"|"activ"|"plata-esuata"|"anulat"|"expirat", pana_la, se_reinnoieste, proba_disponibila}, progres_versiune}`
-- `inregistrare` {email, parola, termeni: true, progres?} → 200 mereu la fel, fie că emailul există sau nu (dacă există, primește un mail
-  „ai deja cont”); trimite confirmarea; intră în cont doar după confirmare
-- `confirmare` {cod} → cont confirmat și sesiune · `retrimite` {email}
+- `inregistrare` {email, termeni: true, versiune_termeni} → 200 mereu la fel, fie că emailul există sau nu (dacă există, primește un mail
+  „ai deja cont”); trimite confirmarea. **Fără parolă și fără progres**: cine scrie adresa altuia nu alege nimic în contul lui
+- `confirmare` {cod, parola, versiune_termeni?} → alege parola, confirmă și deschide sesiunea (legătura `cont/#confirmare=<cod>`). O parolă slabă
+  (400 `parola-slaba`, camp `parola`) nu consumă codul. Progresul de pe dispozitiv se trimite după, prin `progres`. Pentru o adresă nouă
+  (`cont/#email-nou=<cod>`): {cod}, fără parolă · `retrimite` {email}
+- `opreste-email` {cod} → {ok}: „nu eu am cerut asta”, din mailul de pe adresa veche (`cont/#opreste-email=<cod>`, 3 zile). Adresa rămâne sau revine
+  la cea veche, toate sesiunile se închid, parola nu mai merge, iar pe adresa veche pleacă legătura pentru una nouă
 - `intrare` {email, parola} · `iesire` · `iesire-peste-tot`
 - `parola-uitata` {email} (răspuns mereu la fel) · `parola-noua` {cod, parola} (închide toate sesiunile)
-- `schimba-parola` {veche, noua} · `schimba-email` {parola, email} (se confirmă pe adresa nouă, anunț pe cea veche)
+- `schimba-parola` {veche, noua} · `schimba-email` {parola, email} (se confirmă pe adresa nouă, mail cu oprire pe cea veche)
 - `progres` GET → {versiune, date} · POST {date} → unirea pe server, întoarce rezultatul unit
 - `date` (GET, descărcarea datelor mele) · `sterge` {parola} (anulează abonamentul în Stripe imediat, șterge tot; facturile rămân la Stripe)
 
@@ -74,7 +78,8 @@ Erori: `{"eroare": "<cod>", "mesaj": "<pentru om>", "camp": "<opțional>"}`.
 
 `api/stripe.php` — webhook: semnătură HMAC verificată pe corpul brut (toleranță 5 min, mai multe `v1`), fiecare eveniment o singură dată,
 ordinea nu contează (la orice eveniment se citește abonamentul din nou din Stripe). `checkout.session.completed`,
-`customer.subscription.created|updated|deleted|trial_will_end`, `invoice.paid|payment_failed`, `charge.refunded`.
+`customer.subscription.created|updated|deleted|trial_will_end`, `invoice.paid|payment_failed`, `charge.refunded`, `charge.dispute.created`
+(contestație la bancă: reînnoirea se oprește, accesul plătit rămâne până la capăt, semnal în panou).
 Accesul se dă **numai** din starea citită de pe serverul Stripe, niciodată din adresa de întoarcere. `past_due`: 7 zile de răgaz, cu mail.
 
 Stripe prin cURL, fără biblioteci (`api/stripe-client.php`), versiune de API fixată. „Pregătește Stripe” din panoul de administrare creează singur,
@@ -84,14 +89,16 @@ de câte ori e apăsat, fără dubluri: produsul, prețul (9,99 lei/lună, `look
 
 SMTP autentificat, TLS verificat (`SMTP_HOST/PORT/USER/PASSWORD/FROM`); fără ele, `mail()` al hostului. HTML simplu + text, în română, cu Lio.
 Prin coadă, cu reîncercări; o cădere a mailului nu strică înregistrarea. Șabloane: confirmare, ai-deja-cont, bun-venit, resetare,
-parola-schimbata, email-nou, email-schimbat, proba-a-inceput (data primei plăți, suma, cum anulezi), proba-se-termina (la `trial_will_end`),
+parola-schimbata, email-nou, email-cerut (pe adresa veche, cu oprire), email-schimbat, proba-a-inceput (data primei plăți, suma, cum anulezi), proba-se-termina (la `trial_will_end`),
 abonament-activ, plata-esuata, anulare, retragere, cont-sters. Cele de serviciu nu cer acord; **nu** trimitem mail publicitar fără acord separat.
 
 ## 7. Securitate
 
 - `password_hash` (Argon2id dacă există, altfel bcrypt cost 12, cu parola trecută întâi prin sha384+base64), minimum 10 caractere, listă de parole foarte folosite.
 - Cookie `__Host-iamlio` (pe http local: `iamlio_sesiune`): 256 biți aleatori, HttpOnly, Secure, SameSite=Lax, 30 de zile, cod nou la fiecare intrare.
-- Limite pe adresă IP (amprentă HMAC, IPv6 /64) și pe email: intrare, înregistrare, resetare, retrimitere. Timp de răspuns egal.
+- Limite pe adresă IP (amprentă HMAC, IPv6 /64) și pe email: intrare, înregistrare, resetare, retrimitere (cifrele: secțiunea 10). Timp de răspuns egal.
+- Parola schimbată sau resetată și „ieși de peste tot” anulează toate codurile, inclusiv cele din mailurile care încă așteaptă. La confirmarea unei adrese
+  noi se închid toate celelalte sesiuni.
 - Codurile din mail: o singură folosire, amprentă în bază, 24 h confirmare, 1 h resetare; codul stă după `#` în adresă (nu ajunge în jurnale)
   și se folosește doar la apăsarea unui buton (scanerele de mail deschid singure linkurile).
 - Datele cardului nu trec niciodată pe la noi. Cheile Stripe nu ajung în browser, în jurnal sau în mesaje de eroare.
@@ -125,15 +132,17 @@ textele legale citite de un avocat, facturarea stabilită cu contabilul, reposit
   înainte de urcare, cu `--secrete`: doar el primește cheile și scrie `api/data/secrete.php`. Testele rulează fără nicio cheie.
   La `oprit` nu există nici `assets/cont.json`. `stage` cheamă `interfata.prepare(site, "oprit")`; restul interfeței îl cheamă comanda `abonament`.
 - **Conținutul încuiat iese din partea publică** (mai strict decât secțiunea 3): la `pornit`, fișierele se mută în `api/data/continut/`, iar variantele
-  filtrate stau gata făcute în `api/data/continut/gratuit/`. Dacă `.htaccess` ar fi ignorat, s-ar vedea 404, nu povestea. La `proba` rămân și la
+  filtrate stau gata făcute în `api/data/continut/gratuit/`. **Fără `.htaccess` nu mai e apărat nimic**: și `api/data/` s-ar vedea. De aceea se
+  verifică înainte (vezi „Seiful”). Fișierele încuiate trec prin PHP chiar dacă pe server a rămas unul întreg de la o publicare veche. La `proba` rămân și la
   locul lor, pentru toată lumea. Regula din `.htaccess` o scrie comanda, deci la `oprit` fișierul e exact cel din `public/`; semnul
   `abonament-pornit` rămâne pentru PHP. Poveștile gratuite și fișierele de joc gratuite în întregime vin direct, fără PHP.
 - Fișierele filtrate au `"incuiat": true`, doar lecțiile sau jocurile gratuite, fără recapitulări, și doar replicile și cuvintele folosite de ele.
 - **Stripe**: versiunea `2026-12-16.endive`. Perioada se citește din `items.data[0]`; anularea, din `cancel_at_period_end` sau `cancel_at`.
   `actualizat` = momentul citirii noastre, fiindcă Stripe spune că ordinea evenimentelor nu e garantată. Întreținerea recitește singură abonamentele a căror
   perioadă s-a încheiat, deci un webhook pierdut nu lasă nimic deschis sau închis greșit (3 zile de așteptare a veștii).
-- **Tabele în plus**: `setari` (codul webhook-ului, prețul, cheia de semnare) și `retrageri`. Datele de test și cele adevărate nu se amestecă (`live`).
+- **Tabele în plus**: `setari` (codul webhook-ului, prețul), `retrageri` și `probe_folosite`. Datele de test și cele adevărate nu se amestecă (`live`).
 - **Răspunsuri**: `stare.cont`; `date` are și `dispozitive`; `retragere` → `{ok, numar, primit, oprit}`; confirmarea unui email nou nu deschide sesiune.
+  Contul neconfirmat răspunde la `intrare` cu `intrare-gresita` (încă nu are parolă); `neconfirmat` vine doar de la `porneste`.
   Coduri: 400 `email-gresit`, `parola-slaba`, `parola-gresita`, `termeni`, `cod-gresit`, `nume`, `confirmare`, `date-gresite`; 401 `neautentificat`, `intrare-gresita`;
   403 `neconfirmat`, `origine`; 404 `oprit`, `necunoscut`; 409 `email-folosit`, `ai-deja`, `fara-abonament`, `termen-depasit`; 413 `prea-mare`;
   429 `prea-multe`; 503 `stripe-nepregatit`, `stripe`, `indisponibil`.
@@ -142,6 +151,33 @@ textele legale citite de un avocat, facturarea stabilită cu contabilul, reposit
 - Anularea la `plata-esuata` oprește abonamentul pe loc. Conturile neconfirmate se șterg după 7 zile.
 - **Acordul** (`incepere_imediata`, `versiune_termeni`) se păstrează în metadatele abonamentului din Stripe.
 - **Întreținerea** (`api/intretinere.php`): cel mult o dată pe minut, după răspunsul unei cereri obișnuite: coada de mail, curățenia, abonamentele, copia zilnică
-  SQLite (`api/data/copii/`, 14 zile). Un cont șters mai rămâne în copii până la 14 zile. La MySQL, copia e treaba hostului.
+  SQLite (în seif, `copii/`, 14 zile). Un cont șters mai rămâne în copii până la 14 zile. La MySQL, copia e treaba hostului.
 - **Întoarcerea la `oprit`** cu abonamente plătite: Stripe încasează mai departe. Abonamentele se opresc întâi din Stripe.
 - **Teste**: `tests/test_abonament.py`, `tests/e2e/cont*.test.mjs` (Stripe și mail false, pe calculatorul de test); pe MySQL cu `TEST_DB_DSN`, `TEST_DB_USER`, `TEST_DB_PASSWORD`.
+
+### După verificarea independentă de securitate
+
+- **Seiful** (`api/seif.php`): baza SQLite, cheia conturilor (`cheie.txt`, alta decât cea din `api/data/`) și copiile stau în `iamlio-seif-<aleator>/`, lângă
+  site, în afara rădăcinii web, dacă serverul lasă; altfel în `api/data/seif-<aleator>/`. Locul e scris în `api/data/seif.php`, care cerut din browser nu
+  arată nimic. Dacă semnul se pierde sau site-ul se mută cu tot cu seif, îl regăsește; dacă seiful lipsește, conturile refuză (503), nu fac o bază goală.
+  **La mutarea pe alt host se copiază și folderul seifului.** Fișierele de dinainte din `api/data/` rămân la locul lor.
+- **`api/data/` închis**: înainte de a scrie ceva, serverul își cere singur `api/data/abonament.json`; dacă îl primește, conturile nu pornesc (503, motivul în
+  panou). Se ține minte 48 h, se verifică din nou zilnic și după fiecare publicare. Dacă hostul nu se poate chema singur, rămâne verificarea din publicare:
+  înainte de urcare, `api/data/admin-info.json` și `citiri.json` de pe site-ul de acum nu trebuie să se vadă.
+- **Dezvoltare locală**: `php -S` nu citește `.htaccess`, deci cu abonamentul pus se pornește cu `tests/e2e/ruter.php` (altfel serverul refuză) și cu
+  `PHP_CLI_SERVER_WORKERS=4` (își trimite singur o cerere).
+- **Limite pe oră**. Mailuri, separat pe fel și numărate doar când pleacă unul: 3 pe adresă de mail și rețea, 12 pe adresă de mail de oriunde (6 la „ai deja cont”).
+  Pe zi, în total: confirmare 500, celelalte 200–300; atinsă, apare în panou. Pe rețea: înregistrare, retrimitere și resetare câte 60, coduri 300, retragere 30.
+  Intrare: se numără doar parolele greșite, 10 pe adresă de mail și rețea, 300 pe rețea, 1000 pe adresă de mail de oriunde.
+- **Dispozitiv cunoscut**: cookie `__Host-iamlio-stiut` (HttpOnly, un an, amprente semnate, fără date despre om), pus la intrare, confirmare și resetare. De pe el
+  contează doar limita lui (10 greșeli pe oră), deci nimeni nu poate bloca intrarea altcuiva.
+- **Cel mult 3000 de înregistrări neconfirmate**; cele mai vechi de o zi fac loc, altfel `inregistrare` răspunde 503 la fel pentru oricine.
+- **Progresul**: serverul primește doar id-urile din `abonament.json` → `iduri` (activități, unități, povești, scrise la publicare), cel mult 100 KB. Restul cererilor: 4 KB.
+  Poveștile personalizate nu sunt pe listă: progresul lor rămâne pe dispozitiv.
+- **Un singur abonament**: `porneste` închide întâi paginile de plată deschise, apoi recitește abonamentele. `anuleaza`, `retragere` și `sterge` se aplică tuturor celor vii;
+  `reia`, unuia singur. Fără webhook pregătit, `porneste` → `stripe-nepregatit`. Întreținerea caută la 10 minute plățile începute în ultimele două zile.
+- **Stripe lent**: `stare` întreabă cel mult o dată la 10 secunde, o singură cerere, cel mult 4 s, fără reîncercare; după o cădere, 20 de secunde nimeni nu-l mai întreabă.
+- **Proba o singură dată**: amprenta HMAC a emailului (fără „+ceva”; fără puncte la Gmail) și data probei rămân 24 de luni, și după ștergerea contului.
+- **Retragerile** se păstrează 3 ani de la rezolvare. `date` are și `retrageri`, `mailuri`, `proba_folosita`.
+- `abonament` refuză `proba` și `pornit` dacă lipsește `scripts/interfata.py` (testele serverului: `ABONAMENT_TEST=1`).
+- Încercat și pe PHP 7.4, unde SQLite întoarce numerele ca text: `baza.php` le face numere.

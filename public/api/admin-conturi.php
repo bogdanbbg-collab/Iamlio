@@ -16,7 +16,12 @@ function stare_conturi()
     if ($mod === 'oprit') {
         return ['mod' => 'oprit'];
     }
-    $stare = ['mod' => $mod, 'in_proba' => in_proba(), 'lipsa' => lipsuri_server(), 'pret' => configuratie()['pret']['text'] ?? '',
+    try {
+        $in_proba = in_proba();
+    } catch (Throwable $e) {
+        $in_proba = false; // seiful nu merge: motivul apare mai jos, la „problema”
+    }
+    $stare = ['mod' => $mod, 'in_proba' => $in_proba, 'lipsa' => lipsuri_server(), 'pret' => configuratie()['pret']['text'] ?? '',
         'mail' => secret('SMTP_HOST') !== '' ? 'SMTP' : 'funcția mail() a hostului',
         'stripe' => ['fel' => strpos(secret('STRIPE_SECRET_KEY'), '_live_') ? 'live' : (secret('STRIPE_SECRET_KEY') !== '' ? 'test' : 'lipsește'),
             'problema' => problema_stripe()]];
@@ -41,14 +46,22 @@ function stare_conturi()
         }
         $stare['totaluri'] = $total;
         $stare['mailuri'] = ['asteapta' => (int) valoare("SELECT COUNT(*) FROM mailuri WHERE stare = 'asteapta'"),
-            'esuate' => (int) valoare("SELECT COUNT(*) FROM mailuri WHERE stare = 'esuat'")];
+            'esuate' => (int) valoare("SELECT COUNT(*) FROM mailuri WHERE stare = 'esuat'"),
+            'limita' => array_values(array_filter(array_keys(MAILURI_LIMITE), function ($fel) use ($acum) {
+                return $acum - (int) setare('mail_limita_' . $fel) < 86400;
+            }))];
+        $stare['stripe']['dispute'] = array_values(array_filter(json_decode(setare('dispute_' . $live), true) ?: [], function ($d) use ($acum) {
+            return $acum - (int) $d['timp'] < 60 * 86400;
+        }));
         $stare['retrageri'] = array_map(function ($r) {
             return ['id' => $r['id'], 'email' => email_ascuns($r['email']), 'din_cont' => (bool) $r['din_cont'], 'creat' => (int) $r['creat'],
-                'stare' => $r['stare'], 'abonament' => $r['stripe_abonament'], 'suma' => $r['suma'] === null ? null : (int) $r['suma']];
-        }, randuri('SELECT * FROM retrageri WHERE live = ? ORDER BY creat DESC LIMIT 50', [$live]));
+                'stare' => $r['stare'], 'abonament' => $r['abonamente'] !== null, 'suma' => $r['suma'] === null ? null : (int) $r['suma']];
+        }, array_merge( // toate cele nerezolvate, întâi cele sigure: multe cereri false nu pot ascunde una adevărată
+            randuri("SELECT * FROM retrageri WHERE live = ? AND stare = 'noua' ORDER BY din_cont DESC, CASE WHEN abonamente IS NULL THEN 1 ELSE 0 END, creat", [$live]),
+            randuri("SELECT * FROM retrageri WHERE live = ? AND stare <> 'noua' ORDER BY rezolvat DESC LIMIT 30", [$live])));
     } catch (Throwable $e) {
         noteaza_eroare($e);
-        $stare['problema'] = 'Baza de date nu răspunde (' . get_class($e) . ' ' . $e->getCode() . ').';
+        $stare['problema'] = $e instanceof EroareSeif ? 'Conturile sunt oprite: ' . $e->getMessage() . '.' : 'Baza de date nu răspunde (' . get_class($e) . ' ' . $e->getCode() . ').';
     }
     return $stare;
 }
@@ -65,6 +78,9 @@ function admin_conturi($actiune)
     }
     if (mod_abonament() === 'oprit') {
         send_json(409, ['error' => 'Abonamentul e oprit: pune variabila ABONAMENT pe „proba” și publică site-ul.']);
+    }
+    if ($actiune === 'proba-intra' && date_inchise(true) === 'public') {
+        send_json(409, ['error' => 'Folderul api/data se vede pe internet: serverul nu respectă .htaccess. Conturile nu pornesc până nu e închis.']);
     }
     if ($actiune === 'proba-intra') {
         if (mod_abonament() !== 'proba') {
@@ -118,11 +134,14 @@ function rezolva_retragerea($actiune, $id)
         if (problema_stripe() !== '') {
             send_json(409, ['error' => problema_stripe()]);
         }
-        if ($r['stripe_abonament'] === null) {
+        if ($r['abonamente'] === null) {
             send_json(409, ['error' => 'Cererea nu are un abonament găsit după adresă. Caută clientul în panoul Stripe, apoi închide cererea.']);
         }
-        opreste_retras($r['stripe_abonament']);
-        $suma = returneaza_plata($r['stripe_abonament'], 'retragere-' . $r['id']);
+        $suma = 0;
+        foreach (explode(',', $r['abonamente']) as $abonament) {
+            opreste_retras($abonament);
+            $suma += returneaza_plata($abonament, 'retragere-' . $r['id']);
+        }
     }
     interogare('UPDATE retrageri SET stare = ?, suma = ?, rezolvat = ? WHERE id = ?',
         [$suma === null ? 'inchisa' : ($suma > 0 ? 'returnata' : 'fara-plata'), $suma, time(), $r['id']]);

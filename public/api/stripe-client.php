@@ -9,7 +9,9 @@ const STRIPE_VERSIUNE = '2026-12-16.endive'; // versiunea API-ului pentru care e
 const STRIPE_PRET = 'iamlio_lunar';          // lookup_key
 const STRIPE_PRODUS = 'iamlio_abonament';
 const STRIPE_EVENIMENTE = ['checkout.session.completed', 'customer.subscription.created', 'customer.subscription.updated',
-    'customer.subscription.deleted', 'customer.subscription.trial_will_end', 'invoice.paid', 'invoice.payment_failed', 'charge.refunded'];
+    'customer.subscription.deleted', 'customer.subscription.trial_will_end', 'invoice.paid', 'invoice.payment_failed', 'charge.refunded',
+    'charge.dispute.created'];
+const STRIPE_PAUZA = 20; // secunde fără nicio cerere, după una la care Stripe nu a răspuns
 
 // De ce nu se poate lua bani acum ('' = se poate). O cheie adevărată în probă ar lua bani adevărați; una de test, după
 // pornire, ar da abonamente pe gratis.
@@ -31,6 +33,35 @@ function problema_stripe()
     return '';
 }
 
+// Plata pornește doar dacă Stripe ne poate anunța: altfel cineva ar plăti fără să i se deschidă nimic.
+function cere_plati_pregatite()
+{
+    cere_stripe_bun();
+    $webhook = json_decode(setare('stripe_webhook_' . mod_live()), true);
+    if (!is_array($webhook) || ($webhook['secret'] ?? '') === '') {
+        record_error('server', 'Stripe: nu e pregătit webhook-ul; apasă „Pregătește Stripe” în panoul de administrare', 'stripe-client.php', 0);
+        eroare(503, 'stripe-nepregatit', 'Abonamentele nu sunt disponibile acum. Partea gratuită merge ca de obicei.');
+    }
+}
+
+// Stripe căzut sau lent: câteva secunde nimeni nu-l mai întreabă, ca toate procesele PHP să nu stea după el.
+function stripe_in_pauza($pune = false)
+{
+    $semn = data_path('stripe-pauza.txt');
+    if ($pune) {
+        @touch($semn);
+    }
+    clearstatcache(true, $semn);
+    return is_file($semn) && time() - filemtime($semn) < STRIPE_PAUZA;
+}
+
+// Cererile făcute doar ca să arătăm o pagină nu așteaptă mult și nu se repetă.
+function stripe_rapid($pune = false)
+{
+    static $rapid = false;
+    return $rapid = $rapid || $pune;
+}
+
 function cere_stripe_bun()
 {
     if (problema_stripe() !== '') {
@@ -41,6 +72,12 @@ function cere_stripe_bun()
 // O cerere către Stripe. Întoarce răspunsul ca listă; aruncă EroareStripe (doar codul erorii, fără chei sau date).
 function stripe($metoda, $cale, $campuri = [], $idempotenta = '')
 {
+    if (array_key_exists('customer', $campuri) && id_stripe($campuri['customer']) === '') {
+        throw new EroareStripe('client lipsa', 0); // fără client, listele Stripe ar fi ale tuturor clienților
+    }
+    if (stripe_in_pauza()) {
+        throw new EroareStripe('pauza', 0);
+    }
     // adresa se poate schimba numai din fișierul de secrete (testele au un Stripe fals), niciodată din cerere
     $baza = secret('STRIPE_API') !== '' ? secret('STRIPE_API') : 'https://api.stripe.com';
     $text = http_build_query($campuri, '', '&', PHP_QUERY_RFC3986);
@@ -51,7 +88,7 @@ function stripe($metoda, $cale, $campuri = [], $idempotenta = '')
     for ($incercare = 1; ; $incercare++) {
         $curl = curl_init($baza . '/v1/' . $cale . ($metoda !== 'POST' && $text !== '' ? '?' . $text : ''));
         $optiuni = [CURLOPT_RETURNTRANSFER => true, CURLOPT_CUSTOMREQUEST => $metoda, CURLOPT_HTTPHEADER => $antete,
-            CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 20, CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_CONNECTTIMEOUT => stripe_rapid() ? 2 : 4, CURLOPT_TIMEOUT => stripe_rapid() ? 4 : 12, CURLOPT_FOLLOWLOCATION => false,
             CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2];
         if ($metoda === 'POST') {
             $optiuni[CURLOPT_POSTFIELDS] = $text;
@@ -62,11 +99,14 @@ function stripe($metoda, $cale, $campuri = [], $idempotenta = '')
         unset($curl);
         $trecator = $raspuns === false || $http === 409 || $http === 429 || $http >= 500;
         // se repetă doar ce nu poate face același lucru de două ori
-        if ($trecator && $incercare < 2 && ($metoda !== 'POST' || $idempotenta !== '')) {
+        if ($trecator && $incercare < 2 && !stripe_rapid() && ($metoda !== 'POST' || $idempotenta !== '')) {
             usleep(400000);
             continue;
         }
         break;
+    }
+    if ($raspuns === false || $http >= 500) {
+        stripe_in_pauza(true);
     }
     $date = $raspuns === false ? null : json_decode((string) $raspuns, true);
     if ($http < 200 || $http >= 300 || !is_array($date)) {
@@ -84,9 +124,17 @@ function id_stripe($valoare)
 }
 
 // Două citiri ale aceluiași cont nu se pot încăleca: altfel cea mai veche s-ar putea scrie ultima.
-function lacat_stripe($utilizator)
+// Nu se așteaptă la nesfârșit după altă cerere a aceluiași cont.
+function lacat_stripe($utilizator, $asteapta = 8)
 {
-    return lock_resource('stripe-' . substr(hash('sha256', $utilizator), 0, 1));
+    $pana = microtime(true) + $asteapta;
+    while (!($lacat = lock_resource('stripe-' . substr(hash('sha256', $utilizator), 0, 2), false))) {
+        if (microtime(true) >= $pana) {
+            throw new EroareStripe('ocupat', 0);
+        }
+        usleep(50000);
+    }
+    return $lacat;
 }
 
 // ---------- citirea abonamentelor ----------
@@ -118,6 +166,9 @@ function rand_abonament($s, $utilizator)
 // Citește din Stripe toate abonamentele clientului și le scrie la noi. Se cheamă cu lacat_stripe luat.
 function sincronizeaza($utilizator)
 {
+    if (id_stripe($utilizator['stripe_client']) === '') {
+        throw new EroareStripe('client lipsa', 0);
+    }
     $lista = stripe('GET', 'subscriptions', ['customer' => $utilizator['stripe_client'], 'status' => 'all', 'limit' => 100]);
     $vii = 0;
     foreach (array_reverse($lista['data'] ?? []) as $s) {
@@ -137,6 +188,9 @@ function sincronizeaza($utilizator)
             }
             if (timp_sau_null($s['trial_start'] ?? null) !== null) {
                 interogare('UPDATE utilizatori SET proba_folosita = ? WHERE id = ? AND proba_folosita IS NULL', [$s['trial_start'], $utilizator['id']]);
+                if (!$vechi) {
+                    noteaza_proba($utilizator['email'], $s['trial_start']);
+                }
             }
             anunta_schimbarea($utilizator, $vechi, $nou, $s);
         });
@@ -176,9 +230,9 @@ function utilizator_dupa_id($id)
 }
 
 // Sincronizare sub blocare, cu datele contului recitite după ce blocarea e a noastră.
-function sincronizeaza_sigur($id)
+function sincronizeaza_sigur($id, $asteapta = 8)
 {
-    $lacat = lacat_stripe($id);
+    $lacat = lacat_stripe($id, $asteapta);
     try {
         $utilizator = utilizator_dupa_id($id);
         if ($utilizator && $utilizator['stripe_client'] !== null && (int) $utilizator['stripe_live'] === mod_live()) {
@@ -203,6 +257,19 @@ function opreste_acum($abonament)
     }
 }
 
+// Nu se mai reînnoiește; ce s-a plătit rămâne deschis până la capăt. O lună neplătită se oprește de tot, ca banca să nu mai fie
+// întrebată.
+function anuleaza_reinnoirea($a)
+{
+    if (in_array($a['stare'], ['trialing', 'active'], true)) {
+        if ((int) $a['anulat_la_sfarsit'] !== 1) {
+            stripe('POST', 'subscriptions/' . $a['stripe_abonament'], ['cancel_at_period_end' => 'true']);
+        }
+    } else {
+        opreste_acum($a['stripe_abonament']);
+    }
+}
+
 // La o retragere pleacă mailul ei, nu și cel de anulare: rândul nostru se închide înainte de următoarea citire din Stripe.
 function opreste_retras($abonament)
 {
@@ -211,22 +278,34 @@ function opreste_retras($abonament)
         [time(), time(), $abonament]);
 }
 
+// Toate abonamentele care ar mai putea lua bani. De obicei unul; două doar dacă s-au plătit două pagini în aceeași clipă.
+function abonamente_vii($id)
+{
+    return array_values(array_filter(abonamente_utilizator($id), function ($a) { return se_poate_opri($a['stare']); }));
+}
+
 function se_poate_opri($stare)
 {
     return in_array($stare, ['trialing', 'active', 'past_due', 'unpaid', 'paused', 'incomplete'], true);
 }
 
-// O pagină de plată rămasă deschisă într-o altă filă nu mai poate porni un al doilea abonament.
-function inchide_plata($utilizator)
+// Închide toate paginile de plată rămase deschise (alte file, alte dispozitive). Una care între timp s-a plătit nu se mai
+// poate închide, dar abonamentul ei apare la următoarea citire: de aceea se cheamă mereu înainte de sincronizeaza().
+function inchide_platile($utilizator)
 {
-    $plata = json_decode((string) $utilizator['stripe_plata'], true);
-    if (is_array($plata) && id_stripe($plata['id'] ?? '') !== '') {
+    $deschise = stripe('GET', 'checkout/sessions', ['customer' => $utilizator['stripe_client'], 'status' => 'open', 'limit' => 100]);
+    foreach ($deschise['data'] ?? [] as $plata) {
+        $id = id_stripe($plata['id'] ?? '');
+        if ($id === '') {
+            continue;
+        }
         try {
-            stripe('POST', 'checkout/sessions/' . $plata['id'] . '/expire');
+            stripe('POST', 'checkout/sessions/' . $id . '/expire');
         } catch (EroareStripe $e) {
-            if ($e->http === 0 || $e->http >= 500 || $e->http === 429) {
+            // plătită sau expirată chiar acum e bine; orice altceva oprește (altfel ar rămâne deschisă)
+            if ($e->http !== 400 || (stripe('GET', 'checkout/sessions/' . $id)['status'] ?? 'open') === 'open') {
                 throw $e;
-            } // altfel: deja folosită sau expirată
+            }
         }
     }
 }
