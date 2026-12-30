@@ -4,8 +4,14 @@
 // POST actiune=intrare, parola=…  → autentificare (sesiune de 12 ore)
 // POST actiune=iesire             → deconectare
 // POST actiune=sterge-erori       → golește lista de erori (după ce au fost rezolvate)
+// POST actiune=proba-intra | proba-iesi      → conturile și abonamentul, doar pentru acest browser (modul „proba”)
+// POST actiune=stripe-pregateste             → produsul, prețul, portalul și webhook-ul din Stripe (de oricâte ori)
+// POST actiune=mail-proba, catre=…           → un mail de probă
+// POST actiune=retragere-returneaza, id=…    → oprește abonamentul și returnează ultima plată
+// POST actiune=retragere-inchide, id=…       → cererea e rezolvată altfel
 // GET                             → toate datele panoului: poveștile, citirile, părerile, vizitele, erorile, starea serverului
 require __DIR__ . '/comun.php';
+require __DIR__ . '/admin-conturi.php';
 
 header('X-Robots-Tag: noindex, nofollow');
 
@@ -25,6 +31,9 @@ if ($method === 'POST' && $action === 'sterge-erori') {
     $lock = lock_resource('erori');
     write_json_atomic(data_path('erori.json'), ['grupuri' => (object) [], 'zi' => date('Y-m-d'), 'azi' => 0]);
     send_json(200, ['sters' => true]);
+}
+if ($method === 'POST') {
+    admin_conturi($action);
 }
 if ($method !== 'GET') {
     header('Allow: GET, POST');
@@ -50,6 +59,8 @@ send_json(200, [
     'vizite' => (object) (isset($visits['zile']) && is_array($visits['zile']) ? $visits['zile'] : []),
     // „Ți-a plăcut povestea?”: pe poveste, câte voturi 1 (😐), 2 (🙂), 3 (😍)
     'pareri' => (object) (isset($likes['totaluri']) && is_array($likes['totaluri']) ? $likes['totaluri'] : []),
+    // conturile și abonamentul: numai totaluri, fără adrese de mail
+    'conturi' => stare_conturi(),
     'erori' => array_values(isset($errors['grupuri']) && is_array($errors['grupuri']) ? $errors['grupuri'] : []),
     'server' => [
         'php' => PHP_VERSION,

@@ -83,9 +83,10 @@
       });
   });
 
-  function post(action) {
+  function post(action, fields) {
     var data = new FormData();
     data.append("actiune", action);
+    Object.keys(fields || {}).forEach(function (name) { data.append(name, fields[name]); });
     return fetch(API, { method: "POST", body: data, credentials: "same-origin" });
   }
 
@@ -164,6 +165,7 @@
     renderErrors(data.erori || []);
     renderSystem(data, site);
     renderUsage(site.consum, data.acum);
+    renderAccounts(data.conturi || {});
   }
 
   function renderTiles(tiles) {
@@ -452,6 +454,117 @@
       if (notes.length) item.appendChild(el("p", "admin-usage-note", notes.join(" ")));
       box.appendChild(item);
     });
+  }
+
+  // ---------- conturile și abonamentul (ascunse cât timp ABONAMENT e „oprit”) ----------
+
+  var MODES = { proba: "Probă: doar tu, după „Intră în proba abonamentului”", pornit: "Pornit pentru toată lumea" };
+  var WITHDRAWALS = { noua: "de rezolvat", returnata: "bani returnați", "fara-plata": "oprit, fără plată", inchisa: "închisă" };
+
+  function secondsLabel(time) { return time ? timeLabel(time * 1000) : "niciodată"; }
+
+  // Un buton care cere ceva serverului și arată răspunsul lui, apoi reîmprospătează panoul.
+  function actionButton(text, action, fields, question) {
+    var button = el("button", "admin-btn", text);
+    button.type = "button";
+    button.addEventListener("click", function () {
+      var message = document.getElementById("accounts-message");
+      var sent = fields ? fields() : {};
+      if (!sent || (question && !window.confirm(question))) return;
+      button.disabled = true;
+      message.textContent = "Se lucrează…";
+      post(action, sent).then(function (res) {
+        if (res.status === 401) return showLogin("Sesiunea a expirat. Intră din nou.");
+        return res.json().then(function (answer) {
+          message.textContent = answer.mesaj || answer.error || "Nu a mers. Încearcă din nou.";
+          load();
+        });
+      }).catch(function () { message.textContent = "Serverul nu răspunde. Mai încearcă."; }).then(function () { button.disabled = false; });
+    });
+    return button;
+  }
+
+  function renderAccounts(state) {
+    var box = document.getElementById("accounts");
+    box.textContent = "";
+    document.getElementById("accounts-card").hidden = !MODES[state.mod];
+    if (!MODES[state.mod]) return;
+    var stripe = state.stripe || {}, total = state.totaluri || {}, mails = state.mailuri || {};
+    var problems = [state.lipsa && "Pe server lipsește: " + state.lipsa, state.problema, stripe.problema,
+      !stripe.problema && state.baza && !(stripe.pregatit && stripe.webhook) && "Stripe nu e încă pregătit: apasă „Pregătește Stripe”.",
+      state.mod === "pornit" && state.baza === "SQLite" && "Conturile stau în SQLite: înainte de mulți clienți, pune o bază MySQL (DB_DSN).",
+      mails.esuate && plural(mails.esuate, "mail nu a putut fi trimis", "mailuri nu au putut fi trimise", "mailuri nu au putut fi trimise") + "."].filter(Boolean);
+    problems.forEach(function (text) {
+      var item = el("div", "admin-todo is-problem");
+      item.appendChild(el("strong", null, text));
+      box.appendChild(item);
+    });
+
+    var list = el("dl", "admin-facts");
+    function fact(label, value) {
+      list.appendChild(el("dt", null, label));
+      list.appendChild(el("dd", null, value));
+    }
+    fact("Modul", MODES[state.mod] + (state.in_proba ? " (acest browser e în probă)" : ""));
+    fact("Prețul", state.pret + " pe lună");
+    if (state.totaluri) {
+      fact("Conturi", number(total.conturi) + " (" + number(total.neconfirmate) + " neconfirmate)");
+      fact("În proba gratuită", number(total.proba));
+      fact("Abonamente active", number(total.activ));
+      fact("Anulate, încă deschise", number(total.anulat));
+      fact("Cu plata eșuată", number(total["plata-esuata"]));
+      fact("Încheiate", number(total.expirat));
+    }
+    fact("Baza de date", state.baza || "—");
+    fact("Mailuri", state.mail + (mails.asteapta ? " · " + number(mails.asteapta) + " în așteptare" : ""));
+    fact("Stripe", stripe.fel === "live" ? "cheie adevărată (live)" : stripe.fel === "test" ? "cheie de test" : "fără cheie");
+    fact("Stripe pregătit", secondsLabel(stripe.pregatit));
+    fact("Ultimul mesaj de la Stripe (webhook)", secondsLabel(stripe.webhook_ultim));
+    box.appendChild(list);
+
+    var buttons = el("p", "admin-actions");
+    if (state.mod === "proba") {
+      buttons.appendChild(state.in_proba ? actionButton("Ieși din proba abonamentului", "proba-iesi") : actionButton("Intră în proba abonamentului", "proba-intra"));
+    }
+    buttons.appendChild(actionButton("Pregătește Stripe", "stripe-pregateste"));
+    buttons.appendChild(actionButton("Trimite un mail de probă", "mail-proba", function () {
+      var to = window.prompt("Către ce adresă?");
+      return to ? { catre: to } : null;
+    }));
+    box.appendChild(buttons);
+    renderWithdrawals(box, state.retrageri || []);
+  }
+
+  function renderWithdrawals(box, rows) {
+    box.appendChild(el("h3", null, "Cereri de retragere"));
+    if (!rows.length) {
+      box.appendChild(el("p", "admin-muted", "Nicio cerere."));
+      return;
+    }
+    var table = el("table", "admin-table");
+    var head = table.createTHead().insertRow();
+    ["Numărul", "Primită", "Clientul", "Starea", "Ce faci"].forEach(function (h) { head.appendChild(el("th", null, h)); });
+    var body = table.createTBody();
+    rows.forEach(function (r) {
+      var row = body.insertRow();
+      row.appendChild(el("td", null, r.id));
+      row.appendChild(el("td", null, secondsLabel(r.creat)));
+      row.appendChild(el("td", null, r.email + (r.din_cont ? "" : " (fără intrare în cont: verifică întâi că e chiar clientul)")));
+      row.appendChild(el("td", null, (WITHDRAWALS[r.stare] || r.stare) + (r.suma ? ": " + (r.suma / 100).toFixed(2).replace(".", ",") + " lei" : "")));
+      var cell = el("td");
+      if (r.stare === "noua") {
+        var id = function () { return { id: r.id }; };
+        if (r.abonament) {
+          cell.appendChild(actionButton("Returnează banii", "retragere-returneaza", id,
+            "Se oprește abonamentul și se întoarce pe card ultima plată a cererii " + r.id + ". Continui?"));
+        }
+        cell.appendChild(actionButton("Închide cererea", "retragere-inchide", id, "Închizi cererea " + r.id + " fără să returnezi bani?"));
+      }
+      row.appendChild(cell);
+    });
+    var wrap = el("div", "admin-table-wrap");
+    wrap.appendChild(table);
+    box.appendChild(wrap);
   }
 
   function renderSystem(data, site) {
