@@ -369,13 +369,13 @@ test("mailul deschis pe alt dispozitiv: progresul de pe cel vechi ajunge în con
 test("emailul nou se confirmă și schimbarea se poate opri, și fără intrare în cont", async () => {
   on.coduri["cod-email"] = ["email-nou", NOU];
   on.coduri["cod-stop"] = ["opreste-email", NOU];
-  for (const [hash, label, text] of [["email-nou=cod-email", "Confirmă emailul", "Emailul e schimbat."], ["opreste-email=cod-stop", "Oprește schimbarea", "Am oprit schimbarea"]]) {
+  for (const [hash, label, text] of [["email-nou=cod-email", "Confirmă emailul", "Emailul e schimbat."], ["opreste-email=cod-stop", "Nu eu am cerut asta", "ți-am trimis un link"]]) {
     const p = await open(`/cont/#${hash}`);
     await audit(p, hash);
     assert.ok(on.coduri[hash.split("=")[1]], "linkul singur nu face nimic");
     await p.getByRole("button", { name: label }).click();
     await p.getByText(text).waitFor();
-    await heading(p, "Intră în cont");
+    await heading(p, label.startsWith("Nu eu") ? "Contul rămâne al tău" : "Intră în cont");
     assert.ok(!p.url().includes("cod-"));
   }
   await closeAll();

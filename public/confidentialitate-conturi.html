@@ -60,8 +60,8 @@
         <tr><td>Accesul complet: starea lui, datele perioadelor și codul de client de la Stripe</td><td>ca să știu ce e deschis (contract)</td><td>cât ai cont</td></tr>
         <tr><td>Dispozitivele de pe care ești intrat („Safari · telefon”) și ultima folosire</td><td>ca să rămâi intrat și să poți ieși de peste tot (contract)</td><td>cel mult 30 de zile de la ultima folosire</td></tr>
         <tr><td>Fapte de securitate, de exemplu „parola a fost schimbată”, fără adresa de internet întreagă</td><td>ca să apăr contul (interes legitim)</td><td>90 de zile</td></tr>
-        <tr><td>După ștergerea contului: o amprentă a emailului (din care adresa nu se poate citi) și data probei gratuite</td><td>ca proba gratuită să nu se repete (interes legitim)</td><td>24 de luni</td></tr>
-        <tr><td>Cererile de retragere: numele, emailul, data și ora</td><td>ca dovadă a cererii (obligație legală)</td><td>3 ani</td></tr>
+        <tr><td>Dacă ai folosit zilele gratuite: o amprentă a emailului, calculată cu o cheie secretă, și data la care au început</td><td>ca ele să se dea o singură dată (interes legitim)</td><td>24 de luni de la începutul lor, chiar dacă ștergi contul</td></tr>
+        <tr><td>Cererile de retragere: numele, emailul, data și ora</td><td>ca dovadă a cererii (obligație legală)</td><td>3 ani de la rezolvare</td></tr>
         <tr><td>Facturile</td><td>obligație legală</td><td>[DE COMPLETAT: termenul stabilit cu contabilul]</td></tr>
       </tbody>
     </table></div>
@@ -75,7 +75,12 @@
     </ul>
 
     <h2>Cookie-uri și ce rămâne pe dispozitiv</h2>
-    <p>Când intri în cont, primești un singur cookie, care ține minte că ești intrat. Dispare când ieși sau după 30 de zile. E strict necesar, deci nu îți cer acordul pentru el. Fără cont nu primești niciun cookie. (Administratorul site-ului are cookie-urile lui, pentru panoul de administrare.) Pe pagina Stripe se aplică regulile Stripe.</p>
+    <p>Când intri în cont, primești două cookie-uri strict necesare, pentru care nu e nevoie de acordul tău:</p>
+    <ul>
+      <li>unul ține minte că ești intrat; dispare când ieși sau după 30 de zile;</li>
+      <li><code>__Host-iamlio-stiut</code> ține minte, un an, că de pe dispozitivul acesta s-a mai intrat în cont. Așa nu te poate bloca cineva care încearcă parole de pe alt dispozitiv. Nu spune cine ești.</li>
+    </ul>
+    <p>Fără cont nu primești niciun cookie. (Administratorul site-ului are cookie-urile lui, pentru panoul de administrare.) Pe pagina Stripe se aplică regulile Stripe.</p>
     <p>Browserul ține minte, doar pe dispozitivul tău, câteva lucruri: viteza vocii, dacă Lio întoarce singur paginile, dacă sunetul e pornit, modul de culcare, vârsta și materia alese, când ai văzut ultima dată fereastra pentru părinți, plus progresul copilului. Dacă ieși din cont, ești întrebat dacă progresul rămâne pe dispozitiv. Le poți șterge oricând din setările browserului.</p>
 
     <h2>Contorul „citită de X ori”</h2>
@@ -96,7 +101,7 @@
 
     <h2>Drepturile tale</h2>
     <p>Poți cere oricând să vezi datele, să le corectezi, să le ștergi, să le muți în altă parte, să limitezi folosirea lor sau să te opui. Cele mai multe le faci singur, din <a href="cont/">pagina contului</a>: „Descarcă datele” și „Șterge contul”. Pentru restul, scrie-mi la <a href="mailto:contact@iamlio.ro">contact@iamlio.ro</a>. Îți răspund în cel mult o lună.</p>
-    <p>Când ștergi contul, plata lunară se oprește imediat, iar emailul, progresul și sesiunile se șterg. Rămân doar facturile, cererile de retragere și amprenta pentru proba gratuită, cu termenele din tabelul de mai sus. Din copiile de siguranță, datele dispar în cel mult [DE COMPLETAT: câte zile țin copiile de siguranță].</p>
+    <p>Când ștergi contul, plata lunară se oprește imediat, iar emailul, progresul și sesiunile se șterg. Rămân doar facturile, cererile de retragere și amprenta pentru proba gratuită, cu termenele din tabelul de mai sus. În copiile zilnice de siguranță, un cont șters mai rămâne cel mult 14 zile.</p>
     <p>Dacă ești de părere că greșesc, poți depune o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (<a href="https://www.dataprotection.ro" rel="noopener">dataprotection.ro</a>).</p>
 
     <h2>Dacă schimb ceva</h2>

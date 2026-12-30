@@ -242,6 +242,7 @@
       field({ name: "parola", label: "Parola", type: "password", auto: "current-password" })
     ], "Intră", function (v) { return C.api("cont", "intrare", { email: v.email, parola: v.parola }); }, function () { enter(); }),
     p("cont-legaturi", goLink("parola-uitata", "Am uitat parola")),
+    p("cont-legaturi", "Abia ți-ai făcut cont? ", goLink("retrimite", "Nu am primit mailul")),
     p("cont-legaturi", "Nu ai cont? ", goLink("inregistrare", "Fă-ți unul"))], "lio-cap");
   }
 
@@ -295,13 +296,28 @@
   function confirm(code) {
     show("Mai e un pas", [p("", "Alege-ți parola și contul e gata."), form([
       field({ name: "parola", label: "Parola", type: "password", auto: "new-password", hint: "Cel puțin " + MIN + " caractere. Trei-patru cuvinte la întâmplare sunt o parolă bună." })
-    ], "Gata, fă-mi contul", function (v) { return C.api("cont", "confirmare", { cod: code, parola: v.parola }); }, function () { enter("Contul e gata. Bine ai venit!"); }),
+    ], "Gata, fă-mi contul", function (v) { return C.api("cont", "confirmare", { cod: code, parola: v.parola, versiune_termeni: TERMS }); }, function () { enter("Contul e gata. Bine ai venit!"); }),
     p("cont-legaturi", "Linkul nu mai merge? ", goLink("retrimite", "Cere altul"))], "lio-arata");
   }
 
   // Emailul nou, confirmat sau oprit: cine apasă poate să nu fie intrat în cont pe acest dispozitiv.
-  function emailLink(call, code, title, text, label, note) {
-    show(title, [p("", text), action("pill", label, function () { return C.api("cont", call, { cod: code }); }, function () { enter(note); })], "lio-arata");
+  function newEmail(code) {
+    show("Emailul nou", [p("", "Apasă butonul ca să folosim de acum adresa aceasta."), action("pill", "Confirmă emailul", function () {
+      return C.api("cont", "confirmare", { cod: code });
+    }, function () { enter("Emailul e schimbat."); })], "lio-arata");
+  }
+
+  function stopEmail(code) {
+    show("Oprești schimbarea emailului?", [p("", "Cineva a cerut ca acest cont să treacă pe altă adresă. Dacă nu ai fost tu, oprește schimbarea."),
+      action("pill", "Nu eu am cerut asta", function () { return C.api("cont", "opreste-email", { cod: code }); }, function () {
+        clean("intrare");
+        C.refresh().then(function () {
+          show("Contul rămâne al tău", [p("", "Adresa ta de email a rămas cea dinainte."),
+            p("", "Cine a cerut schimbarea știa parola, așa că ea nu mai merge, iar contul s-a închis pe toate dispozitivele."),
+            p("", strong("Uită-te în mail:"), " ți-am trimis un link cu care îți alegi o parolă nouă. Merge o oră."),
+            p("cont-legaturi", "Nu a venit? ", goLink("parola-uitata", "Cere altul"))], "lio-cap");
+        });
+      }), p("cont-legaturi", "Tu ai cerut-o? Nu trebuie să faci nimic.")], "lio-arata");
   }
 
   function resend() {
@@ -555,8 +571,8 @@
     var inside = C.state().autentificat;
     if (code) {
       if (code[1] === "confirmare") confirm(code[2]);
-      else if (code[1] === "opreste-email") emailLink("opreste-email", code[2], "Oprești schimbarea emailului?", "Cineva a cerut ca acest cont să treacă pe altă adresă. Dacă nu ai fost tu, oprește schimbarea.", "Oprește schimbarea", "Am oprit schimbarea: contul rămâne pe adresa ta. Dacă nu tu ai cerut-o, schimbă-ți și parola.");
-      else if (code[1] === "email-nou") emailLink("confirmare", code[2], "Emailul nou", "Apasă butonul ca să folosim de acum adresa aceasta.", "Confirmă emailul", "Emailul e schimbat.");
+      else if (code[1] === "opreste-email") stopEmail(code[2]);
+      else if (code[1] === "email-nou") newEmail(code[2]);
       else newPassword(code[2]);
     } else if (back && inside) {
       if (back[1] === "gata") waitForStripe();

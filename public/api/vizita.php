@@ -51,4 +51,8 @@ fclose($lock);
 if (($stored['azi'] ?? '') !== $today) {
     clean_old_data();
 }
+if (is_file(DATA_DIR . '/abonament-pornit')) { // conturile pornite: mailurile și curățenia, după ce răspunsul a plecat
+    require __DIR__ . '/intretinere.php';
+    raspunde(200, ['numarat' => true], 'intretinere');
+}
 send_json(200, ['numarat' => true]);
