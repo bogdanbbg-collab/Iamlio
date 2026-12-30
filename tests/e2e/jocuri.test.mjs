@@ -903,6 +903,21 @@ test("umbre: umbra e chiar iconița, fără culori; numele ei nu dă răspunsul,
   await p.context().close();
 });
 
+test("ordinea numerelor: „10” e scris cât „5”, iar „I” cât celelalte cuvinte", async () => {
+  for (const [id, size] of [["pana10", "telefon mic"], ["pana10", "telefon mic culcat"], ["pana31", "telefon mic"], ["pana31", "telefon mic culcat"], ["pana31", "tabletă"], ["en-cumparaturi", "telefon"]]) {
+    const p = await page(SCREENS[size]);
+    await openAt(p, id, 1, "invata");
+    const sizes = await p.evaluate((lesson) => {
+      document.querySelector("#area").innerHTML = "";
+      Mecanici.run({ mec: "ordine", ask: lesson.order.ask, items: lesson.order.items }, { id: `${lesson.id}-final` });
+      return [...document.querySelectorAll(".order-item .opt-text, .order-loc .opt-text")].map((x) => getComputedStyle(x).fontSize);
+    }, CONTENT.lectii.find((l) => l.id === id));
+    assert.deepEqual(await layoutProblems(p), []);
+    assert.ok(sizes.length > 5 && new Set(sizes).size === 1, `${id}, ${size}: ${[...new Set(sizes)]}`);
+    await p.context().close();
+  }
+});
+
 test("puzzle: piesa se trage la locul ei, după două greșeli locul bun se vede, iar poza mică se poate arăta pe tablă", async () => {
   for (const size of ["telefon mic", "telefon culcat, scund", "tabletă"]) {
     const p = await page(SCREENS[size]);
