@@ -69,6 +69,13 @@ async function page([width, height], quick = true) {
   return p;
 }
 
+// Pagina goală nu ține de site; Firefox rămâne uneori agățat la deschiderea ei, deci se mai încearcă de două ori.
+async function blank(p) {
+  for (let left = 2; ; left--) {
+    try { return await p.goto(`${BASE}/gol.html`, { timeout: 10000 }); } catch (e) { if (!left || e.name !== "TimeoutError") throw e; }
+  }
+}
+
 async function open(p, game, section = "jocuri") {
   await p.goto(`${BASE}/${section}/#${game}`);
   await p.waitForSelector("#area:not(.is-new) button"); // la început, atingerile duble nu se iau în seamă
@@ -76,7 +83,7 @@ async function open(p, game, section = "jocuri") {
 
 // La fel, pornind de pe altă pagină: jocul de dinainte nu se mai vede deloc.
 async function openFresh(p, game) {
-  await p.goto(`${BASE}/gol.html`);
+  await blank(p);
   await open(p, game);
 }
 
@@ -316,7 +323,7 @@ for (const name of ["telefon mic", "telefon cu bare", "telefon culcat, scund", "
     for (const n of [1, 2, 3]) {
       await open(p, `proba-${n}`);
       await playLevel(p, `proba-${n}`);
-      if (n < 3) await p.goto(`${BASE}/gol.html`);
+      if (n < 3) await blank(p);
     }
     assert.deepEqual(await p.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("iamlio-stele"))).sort()), ["proba-1", "proba-2", "proba-3"]);
     await p.context().close();
@@ -594,7 +601,7 @@ test("jocuri: accesibilitate (axe, WCAG 2.1 AA)", async () => {
 
 // Deschide direct o anumită rundă, ca după o reîncărcare a paginii.
 async function openAt(p, id, round, section = "jocuri") {
-  await p.goto(`${BASE}/gol.html`);
+  await blank(p);
   await p.evaluate(([game, n]) => sessionStorage.setItem("iamlio-in-joc", JSON.stringify({ id: game, round: n, mistakes: 0,
     more: { order: [[0, 1, 2], [3, 4, 5]], again: [] } })), [id, round]);
   await open(p, id, section);
@@ -666,7 +673,7 @@ test("stelele dinaintea nivelurilor sunt ale nivelului 1: nu se pierd și nu se 
   const p = await page(SCREENS.telefon);
   const old = { hraneste: 3, animale: 2, forme: 1, litere: 3, numara: 2, perechi: 3, cuvinte: 1, socoteste: 2, urmeaza: 3 };
   const total = Object.values(old).reduce((a, b) => a + b);
-  await p.goto(`${BASE}/gol.html`);
+  await blank(p);
   await p.evaluate((stars) => localStorage.setItem("iamlio-stele", JSON.stringify(stars)), old);
   const album = async () => {
     await p.goto(`${BASE}/`);
@@ -688,7 +695,7 @@ test("stelele dinaintea nivelurilor sunt ale nivelului 1: nu se pierd și nu se 
   }
   // nivelul 1 jucat din nou, mai slab: rămân stelele de atunci; mai bine: cresc, sub același nume
   for (const [mistakes, stars] of [[9, 2], [0, 3]]) {
-    await p.goto(`${BASE}/gol.html`);
+    await blank(p);
     await p.evaluate((n) => sessionStorage.setItem("iamlio-in-joc", JSON.stringify({ id: "animale-1", round: 4, mistakes: n, more: { runde: [0, 1, 2, 3, 4] } })), mistakes);
     await open(p, "animale-1");
     await p.click(await rightAnimal(p));
@@ -696,7 +703,7 @@ test("stelele dinaintea nivelurilor sunt ale nivelului 1: nu se pierd și nu se 
     assert.deepEqual(await p.evaluate(() => JSON.parse(localStorage.getItem("iamlio-stele"))), { ...old, animale: stars });
   }
   // nivelul 2 are stelele lui, care se adaugă
-  await p.goto(`${BASE}/gol.html`);
+  await blank(p);
   await open(p, "animale-2");
   await playLevel(p, "animale-2");
   const now = await p.evaluate(() => JSON.parse(localStorage.getItem("iamlio-stele")));
@@ -840,7 +847,7 @@ test("jocuri: fiecare joc merge până la capăt și cu sunetul oprit", async ()
 
 // O anumită rundă (a câta din fișier), cu fereastra ei; sunetul e pornit, dar vocile se termină imediat.
 async function openRound(p, id, n) {
-  await p.goto(`${BASE}/gol.html`);
+  await blank(p);
   await p.evaluate(([key, k]) => sessionStorage.setItem("iamlio-in-joc", JSON.stringify({ id: key, round: 1, mistakes: 0, more: { runde: [0, k, 0, 0, 0] } })), [id, n]);
   await open(p, id);
   return roundsOf(contentOf(id))[n];
@@ -2024,7 +2031,7 @@ async function openScreen(p, id, n) {
   const count = (lesson.facts || lesson.words).length;
   const half = Math.ceil(count / 2);
   const all = Array.from({ length: count }, (_, i) => i);
-  await p.goto(`${BASE}/gol.html`);
+  await blank(p);
   await p.evaluate(([lessonId, round, order]) => sessionStorage.setItem("iamlio-in-joc", JSON.stringify({ id: lessonId, round, mistakes: 0, more: { order, again: [] } })),
     [id, 2 * count + n - 1, [all.slice(0, half), all.slice(half)]]);
   await open(p, id, "invata");
@@ -2689,7 +2696,7 @@ test("ascultă: vocea și sunetul adevărat nu se suprapun (un singur element au
 
 test("sunete: fiecare fișier se aude, nu e distorsionat și diferă clar de celelalte", async () => {
   const p = await page(SCREENS.telefon);
-  await p.goto(`${BASE}/gol.html`);
+  await blank(p);
   const files = readdirSync(join(BUILT, "assets/audio/sunete/feminin"));
   assert.ok(files.length >= 9);
   const heard = await p.evaluate(async (names) => {
@@ -2706,7 +2713,7 @@ test("sunete: fiecare fișier se aude, nu e distorsionat și diferă clar de cel
         return (await context.startRendering()).getChannelData(0);
       };
       const rms = (x, a = 0, b = x.length) => { let s = 0; for (let i = a; i < b; i++) s += x[i] * x[i]; return Math.sqrt(s / (b - a)); };
-      const x = sound.getChannelData(0);
+      const x = sound.getChannelData(0).slice(); // copie: Firefox ia datele înapoi când sunetul pornește
       const step = 441 * 2;
       const levels = Array.from({ length: Math.floor(x.length / step) }, (_, i) => rms(x, i * step, (i + 1) * step));
       const top = Math.max(...levels);
@@ -2858,7 +2865,7 @@ test("citește: după o greșeală, Lio confirmă cuvântul ales, nu explică al
     const fact = lesson.facts[n];
     for (const mistake of [true, false]) {
       const p = await page(SCREENS.telefon);
-      await p.goto(`${BASE}/gol.html`);
+      await blank(p);
       const order = [[n, ...[0, 1, 2].filter((x) => x !== n)], [3, 4, 5]];
       await p.evaluate(([game, o]) => sessionStorage.setItem("iamlio-in-joc", JSON.stringify({ id: game, round: 3, mistakes: 0, more: { order: o, again: [] } })), [id, order]);
       await open(p, id, "invata");
