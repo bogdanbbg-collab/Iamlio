@@ -62,30 +62,24 @@
     },
     "5cc727705a4c14727528bfca4bc422354a6553d1": {
       "fisier": "acasa/feminin/replica-01.mp3",
-      "incercari": 2,
-      "zi": "2026-12-29",
-      "motiv": "se aude „Bună! Eu sunt Leo. Hai să citim o poveste”"
+      "incercari": 3,
+      "zi": "2026-12-30",
+      "motiv": "se aude „Bună, eu sunt Lio. Hai să citim o poveste”"
     },
     "0b1a7e91dd1348e0ae18616a8def7fb48ee14cc4": {
       "fisier": "acasa/feminin/replica-02.mp3",
-      "incercari": 2,
-      "zi": "2026-12-29",
+      "incercari": 3,
+      "zi": "2026-12-30",
       "motiv": "se aude „împreună. Mă gâdilă. Alege o poveste și ți-o citesc eu.”"
     },
     "2802cb448e0d8ce229fe42991b2f4c6d772b27b9": {
       "fisier": "acasa/feminin/replica-05.mp3",
-      "incercari": 2,
-      "zi": "2026-12-29",
+      "incercari": 3,
+      "zi": "2026-12-30",
       "motiv": "se aude „Nu te speria, așa râd eu. Hai la o poveste.”"
-    },
-    "a4a33e9e6c6510137c721a10728e0c8fd9b1acbd": {
-      "fisier": "jocuri/feminin/cine-albina.mp3",
-      "incercari": 2,
-      "zi": "2026-12-29",
-      "motiv": "se aude „Cine face bzzz?”"
     }
   },
   "respinse": {
-    "2026-12-29": 2
+    "2026-12-30": 1
   }
 }

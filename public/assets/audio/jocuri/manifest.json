@@ -22,7 +22,7 @@
     "cine-cocos.mp3": "4bc7f0e3ada4657681d38c3a7dc68e6f7bdf5a8a",
     "cine-porc.mp3": "3474cedc5cbb9e153b5fe12bd579c3835c6519cf",
     "cine-broasca.mp3": "b57dc1491bf8e5576ee9f4e0edf9f537b7cb03ef",
-    "cine-albina.mp3": "6b537f2bd3f08681297af3d7606adc487a6a84cd",
+    "cine-albina.mp3": "a4a33e9e6c6510137c721a10728e0c8fd9b1acbd",
     "cine-bufnita.mp3": "2d8678d034e8295636829bbd151246e5641b3c97",
     "litera-avion.mp3": "821b5e6ff59e77ece4ca96f21c68e593fc2b1e5e",
     "litera-balon.mp3": "f1b729bc9e137ab5994eaef3d0d878d29c68b313",
@@ -273,7 +273,7 @@
       "cine-albina.mp3": [
         [
           0.6,
-          1.84
+          2.65
         ]
       ],
       "cine-bufnita.mp3": [
@@ -974,7 +974,7 @@
       "cine-cocos.mp3": "gemini",
       "cine-porc.mp3": "gemini",
       "cine-broasca.mp3": "gemini",
-      "cine-albina.mp3": "chirp",
+      "cine-albina.mp3": "gemini",
       "cine-bufnita.mp3": "gemini",
       "litera-avion.mp3": "gemini",
       "litera-balon.mp3": "gemini",
