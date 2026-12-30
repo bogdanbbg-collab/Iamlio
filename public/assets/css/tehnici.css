@@ -295,6 +295,16 @@
   .materie { min-height: 104px; }
 }
 
+/* șase opriri sau mai multe pe un ecran îngust: opriri mai mici, ca să încapă toate pe un rând în cartonaș */
+@media (min-width: 600px) and (max-width: 779px) {
+  .poteca li:first-child:nth-last-child(n+6), .poteca li:first-child:nth-last-child(n+6) ~ li { min-width: 0; }
+  .poteca li:first-child:nth-last-child(n+6) .lesson-icon, .poteca li:first-child:nth-last-child(n+6) ~ li .lesson-icon { width: 66px; height: 66px; font-size: 2.3rem; }
+  .poteca li:first-child:nth-last-child(n+6) .lesson-title, .poteca li:first-child:nth-last-child(n+6) ~ li .lesson-title { padding: 2px 3px; font-size: .88rem; }
+  .poteca li:first-child:nth-last-child(n+6) .stars, .poteca li:first-child:nth-last-child(n+6) ~ li .stars { font-size: 1.1rem; }
+  .poteca li:first-child:nth-last-child(n+6):not(:last-child)::after, .poteca li:first-child:nth-last-child(n+6) ~ li:not(:last-child)::after { left: calc(50% + 38px); top: 32px; width: calc(100% - 76px); height: 28px; }
+  .poteca li:first-child:nth-last-child(n+6) .lio-pe-poteca, .poteca li:first-child:nth-last-child(n+6) ~ li .lio-pe-poteca { right: calc(50% + 25px); height: 54px; }
+}
+
 /* ---------- tabletă și calculator: obiectele cresc odată cu ecranul ---------- */
 
 @media (min-width: 700px) and (min-height: 600px) {

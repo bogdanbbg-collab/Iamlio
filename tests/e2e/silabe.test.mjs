@@ -21,6 +21,8 @@ const PORT = 9190 + Math.floor(Math.random() * 100);
 const BASE = `http://127.0.0.1:${PORT}`;
 const SCREENS = { "telefon mic": [320, 568], telefon: [390, 664], "telefon culcat": [667, 375], "tabletă": [820, 1180], calculator: [1440, 900] };
 const PHONE = SCREENS.telefon;
+// celelalte ecrane din jocuri.test.mjs și cele la care ieșeau opririle din cartonaș
+const MENU_SCREENS = [[390, 844], [844, 340], [844, 390], [1280, 800], [568, 320], [600, 960], [700, 900], [1180, 820]];
 const CONTENT = readContent(BUILT);
 const GAMES = json(BUILT, "assets/jocuri/silabe.json");
 const COMMON = json(BUILT, "assets/lectii/comune.json");
@@ -513,6 +515,36 @@ test("meniul: vârstă → materie → potecă; fiecare materie e plină, nimic 
   assert.deepEqual(p.problems, []);
 });
 
+test("meniul: la orice vârstă și materie, fiecare oprire și numele ei stau în cartonașul lor și nu se ating", async () => {
+  const p = await page(PHONE);
+  await p.goto(`${BASE}/invata/`);
+  await p.waitForSelector(".poteca .lesson");
+  const wrong = [];
+  for (const [width, height] of [...MENU_SCREENS, ...Object.values(SCREENS)]) {
+    await p.setViewportSize({ width, height });
+    for (const age of ["3-4", "5-6", "7-8"]) {
+      await p.click(`[data-age="${age}"]`);
+      for (const subject of CONTENT.materii) {
+        await p.click(`[data-materie=${subject.id}]`);
+        wrong.push(...await p.evaluate((where) => [...document.querySelectorAll(".unitate")].flatMap((card) => {
+          const c = card.getBoundingClientRect(), out = [];
+          const names = [...card.querySelectorAll(".lesson-title")].map((n) => { const r = document.createRange(); r.selectNodeContents(n); return [n.textContent, r.getBoundingClientRect()]; });
+          const parts = [...card.querySelectorAll(".lesson, .lesson-icon, .stars")].map((n) => [n.className, n.getBoundingClientRect()]);
+          for (const [name, r] of [...names, ...parts]) if (r.left < c.left || r.right > c.right || r.top < c.top || r.bottom > c.bottom) out.push(`${where} ${card.dataset.unitate}: „${name}” iese din cartonaș`);
+          names.forEach(([name, a], i) => names.slice(i + 1).forEach(([other, b]) => {
+            if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) out.push(`${where} ${card.dataset.unitate}: „${name}” peste „${other}”`);
+          }));
+          const way = document.querySelector("#traseu").getBoundingClientRect();
+          if (Math.abs(c.width - way.width) > 1) out.push(`${where} ${card.dataset.unitate}: cartonașul nu e cât poteca`);
+          return out;
+        }), `${width}x${height} ${age} ${subject.id}`));
+      }
+    }
+  }
+  assert.deepEqual(wrong, []);
+  assert.deepEqual(p.problems, []);
+});
+
 test("meniul: conținutul unei materii se descarcă abia la deschidere; fără internet, o atingere nouă încearcă iar", async () => {
   const p = await page(PHONE);
   const got = [];
@@ -624,6 +656,50 @@ test("abțibildul unității: apare la final după ultima oprire și rămâne î
   await p.goto(`${BASE}/`);
   await p.waitForSelector("#album-unitati .is-mine");
   assert.equal(await p.getAttribute("#album-unitati .is-mine button", "aria-label").then((s) => s.includes(unit.sticker[1])), true);
+  assert.deepEqual(p.problems, []);
+});
+
+test("abțibildul câștigat rămâne câștigat când unitatea primește lecții noi, iar „Continuă” duce la ele", async () => {
+  const done = (ids) => JSON.stringify(Object.fromEntries(ids.map((id) => [`lectie-${id}`, 2])));
+  const strada = CONTENT.unitati.find((u) => u.id === "strada"), citesc = CONTENT.unitati.find((u) => u.id === "citesc-cuvant");
+  const own = { "iamlio-varsta": "5-6", "iamlio-materie": "viata" };
+  const see = async (saved, path = "") => {
+    const p = await page(PHONE);
+    await p.addInitScript((s) => { if (!localStorage.length) Object.entries(s).forEach(([k, v]) => localStorage.setItem(k, v)); }, saved);
+    await p.goto(`${BASE}/${path}`);
+    await p.waitForSelector(path ? ".poteca .lesson" : "#album-unitati .sticker");
+    return p;
+  };
+  const mine = (p) => p.$$eval("#album-unitati .is-mine button", (n) => n.map((x) => x.getAttribute("aria-label")));
+  // înainte de lecțiile din 30 decembrie, „Strada” avea o singură lecție și recapitularea; unitatea de dinaintea ei e făcută toată
+  const first = CONTENT.unitati.find((u) => u.id === "emotiile-mele");
+  const before = { ...own, "iamlio-stele": done(["stanga-dreapta", strada.rec, first.rec, ...CONTENT.lectii.filter((l) => l.unit === first.id).map((l) => l.id)]) };
+  let p = await see(before);
+  assert.equal((await mine(p)).length, 2);
+  assert.ok((await mine(p)).some((x) => x.includes(strada.sticker[1])));
+  await p.goto(`${BASE}/invata/`);
+  await p.waitForSelector(".poteca .lesson");
+  assert.equal(await p.locator("[data-unitate=strada].e-gata .unitate-abtibild:not(.e-umbra)").count(), 1);
+  assert.equal(await p.locator(".unitate.e-gata").count(), 2);
+  assert.equal(await p.locator(".continua-text span").textContent(), CONTENT.lectii.find((l) => l.id === "semafor").title);
+  assert.deepEqual(p.problems, []);
+  // invers: întâi meniul lecțiilor, apoi albumul
+  p = await see(before, "invata/");
+  assert.equal(await p.locator("[data-unitate=strada].e-gata").count(), 1);
+  // orice lecție adăugată de acum încolo: unitatea ținută minte rămâne, chiar dacă nu mai sunt toate stelele
+  p = await see({ ...own, "iamlio-unitati": '["corpul-meu"]', "iamlio-stele": "{}" });
+  assert.equal((await mine(p)).length, 1);
+  // nu se dă nimic în plus: fără recapitulare, unitate făcută numai din lecții noi, sau după prima încărcare
+  for (const saved of [{ "iamlio-stele": done(["stanga-dreapta"]) }, { "iamlio-stele": done([citesc.rec]) }, { "iamlio-unitati": "[]", "iamlio-stele": done(["stanga-dreapta", strada.rec]) }]) {
+    p = await see({ ...own, ...saved });
+    assert.deepEqual(await mine(p), [], JSON.stringify(saved));
+  }
+  // fără stocare: pagina merge și nu e câștigat nimic
+  p = await page(PHONE);
+  await p.addInitScript(() => Object.defineProperty(window, "localStorage", { get() { throw new Error("fără stocare"); } }));
+  await p.goto(`${BASE}/`);
+  await p.waitForSelector("#album-unitati .sticker");
+  assert.deepEqual(await mine(p), []);
   assert.deepEqual(p.problems, []);
 });
 

@@ -1564,6 +1564,11 @@ async function playLesson(p, lesson, mistakes) {
           const side = content.sort.groups.findIndex((g) => g.items.some((x) => flat(x) === item.replace(/ /g, "")));
           all(".bin")[side].click();
         }
+        // în coș rămân imaginile, și cele desenate („@medicamente sirop”), nu cuvintele lor
+        for (const x of content.sort.groups.flatMap((g) => g.items).filter((i) => i.startsWith("@"))) {
+          const word = x.split(" ").slice(1).join(" ");
+          if (word && all(".bin-items > span").some((n) => n.textContent === word)) throw new Error(`„${word}” e scris în coș, nu desenat`);
+        }
         return;
       }
       if (all(".order-item").length) {
@@ -1620,7 +1625,7 @@ for (const [name, size] of PLAYED) {
 
 test("lecțiile de siguranță: „Faceți lecția împreună” la final, cu numerele scrise, nu de apăsat", async () => {
   const safe = CONTENT.lectii.filter((l) => l.parinti);
-  assert.deepEqual(safe.map((l) => l.id).sort(), ["corpul-meu", "ecrane", "foc-cutremur", "ma-pierd", "sun-112"]);
+  assert.deepEqual(safe.map((l) => l.id).sort(), ["capcane-strada", "corpul-meu", "ecrane", "foc-cutremur", "ma-pierd", "semafor", "strada-mana", "sun-112", "trecere"]);
   for (const [id, size] of [["corpul-meu", SCREENS["telefon mic"]], ["sun-112", SCREENS["telefon mic culcat"]]]) {
     const p = await page(size);
     await playLesson(p, CONTENT.lectii.find((l) => l.id === id), false);

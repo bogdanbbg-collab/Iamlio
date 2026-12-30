@@ -539,7 +539,7 @@ body.ratacit { min-height: 100vh; background: url("../img/lume/pajiste-scena.web
   .joaca:not(.acasa) .ages { flex: 0 1 330px; margin: 0; }
   .joaca .age { min-height: 52px; font-size: .95rem; }
   .joaca .age strong { font-size: 1.35rem; }
-  .tiles, .subjects { width: 100%; }
+  .tiles { width: 100%; }
   .tiles { gap: 14px; }
   .tile { min-height: min(190px, 48vh); padding-bottom: 8px; }
   .tile-icon { font-size: 4rem; }

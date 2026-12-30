@@ -77,7 +77,7 @@
     {"pic": "😨 👪", "teach": "Dacă vezi ceva care te sperie, lași ecranul deoparte și chemi un adult. Nu ai greșit cu nimic.", "ask": "A apărut un filmuleț care te neliniștește. Cui îi spui?", "options": ["unui adult de încredere", "nimănui, ca să uit", "doar ursulețului"], "askPic": "🎬"},
     {"pic": "⏰ 🏃", "teach": "Pauzele de la ecran le hotărâm împreună cu ai noștri. În pauză ne mișcăm și ne jucăm.", "ask": "S-a terminat timpul de joc, dar e tare palpitant. Ce faci?", "options": ["continui altă dată", "mai joci pe ascuns", "te cerți cu ceasul"], "askPic": "🎮 ⏰"},
     {"pic": "🌙 @telefon", "teach": "Seara, înainte de culcare, punem ecranele deoparte. Noaptea, ele stau în altă cameră.", "ask": "E ora de culcare. Unde lași tableta?", "options": ["pe masa din sufragerie", "sub pernă", "lângă pat"], "askPic": "🌙 🛏️"},
-    {"pic": "🎨 💬", "teach": "O poză cu cineva se trimite numai dacă acel om e de acord.", "ask": "Ai o poză haioasă cu un coleg. Ce faci înainte să o trimiți?", "options": ["îl întrebi dacă vrea", "îi desenezi o mustață", "alegi doar trei prieteni"], "askPic": "😄"}
+    {"pic": "@telefonpoza", "teach": "O poză cu cineva se trimite numai dacă acel om e de acord.", "ask": "Ai o poză haioasă cu un coleg. Ce faci înainte să o trimiți?", "options": ["îl întrebi dacă vrea", "îi desenezi o mustață", "alegi doar trei prieteni"], "askPic": "😄"}
    ],
    "sort": {
     "ask": "Ce poți spune într-un joc pe internet și ce nu scrii acolo?",
@@ -215,7 +215,7 @@
     {"pic": "🔥 @iesire", "teach": "Dacă e foc, strigi „Foc!” și ieși imediat. Lucrurile rămân acolo, iar tu nu te mai întorci după nimic.", "ask": "Alarma de fum sună, iar ghiozdanul e în cameră. Ce faci?", "options": ["ieși fără el", "îl iei repede", "îl cauți puțin"], "askPic": "🔔 🎒"},
     {"pic": "💨 @iesire", "teach": "Fumul se adună sus, sub tavan. Dacă a ajuns la tine, mergi în patru labe, cu capul jos, spre o ieșire fără fum.", "ask": "În cameră a intrat fum, dar pe hol aerul e curat. Cum mergi spre ieșire?", "options": ["în patru labe", "pe vârfuri", "cu pași mari"], "askPic": "💨 🚪"},
     {"pic": "🚪 🚒", "teach": "E fum după ușă? N-o deschizi. Suni la unu, unu, doi și faci semne de la fereastră, fără să te apleci. Nu te ascunzi.", "ask": "E fum după ușă și nu poți ieși. Unde te văd cel mai ușor pompierii?", "options": ["la fereastră", "sub pat", "în dulap"], "askPic": "🚒"},
-    {"pic": "@liosubmasa", "teach": "La cutremur rămâi înăuntru. Te așezi sub o masă solidă, te ții de piciorul ei și îți aperi capul cu brațul.", "ask": "Ești în clasă și începe un cutremur. Unde te adăpostești?", "options": ["sub bancă", "pe scări", "lângă geam"], "askPic": "🏫"},
+    {"pic": "@lioghemuit", "teach": "La cutremur rămâi înăuntru. Te așezi sub o masă solidă, te ții de piciorul ei și îți aperi capul cu brațul.", "ask": "Ești în clasă și începe un cutremur. Unde te adăpostești?", "options": ["sub bancă", "pe scări", "lângă geam"], "askPic": "🏫"},
     {"pic": "@lioapara", "teach": "Nu e nicio masă? Te ghemuiești lângă un perete din interior, departe de geamuri, și îți acoperi capul și gâtul.", "ask": "Ești pe hol, la cutremur, și nu ai nicio masă. Ce faci cu mâinile?", "options": ["îmi apăr capul și gâtul", "le țin în buzunare", "mă țin de geam"], "askPic": "🖐️"},
     {"pic": "👪 🏢", "teach": "După cutremur nu fugi afară și nu iei liftul. Stai lângă adultul tău: el verifică dacă scările sunt sigure.", "ask": "Cutremurul s-a oprit. Ce faci?", "options": ["stau lângă adultul meu", "cobor repede cu liftul", "alerg pe scări"], "askPic": "🏢"}
    ],

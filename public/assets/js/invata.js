@@ -453,9 +453,7 @@
     J.versioned(index.versiuni);
     subjects = index.materii || [];
     lessons = index.lectii || [];
-    units = (index.unitati || []).map(function (u) {
-      return Object.assign({}, u, { lessons: lessons.filter(function (l) { return l.unit === u.id; }).map(function (l) { return l.id; }) });
-    });
+    units = Iamlio.unitsOf(index);
     var lines = { "nume-recapitulare": "Recapitulare!" };
     subjects.forEach(function (s) { lines["materie-" + s.id] = s.name + "!"; });
     lessons.forEach(function (l) { lines["nume-" + l.id] = l.tts ? { text: l.title, tts: l.tts } : l.title; });

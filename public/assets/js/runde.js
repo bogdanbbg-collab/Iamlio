@@ -882,7 +882,7 @@
       }),
       face: Imagini.face,
       praise: tools.praise,
-      inside: function (item) { var parts = Imagini.parse(item); return parts.icon || parts.text; }, // doar imaginea sau, fără ea, cuvântul
+      inside: function (item) { var parts = Imagini.parse(item); return parts.drawing ? Imagini.drawing(parts.drawing) : parts.icon || parts.text; }, // doar imaginea sau, fără ea, cuvântul
       onTap: function () { J.say(o.rostit ? word : tools.id); },
       onWrong: function (item, tries, object, right) {
         J.wrong(object);

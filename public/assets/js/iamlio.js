@@ -249,9 +249,44 @@ window.Iamlio = (function () {
   // Ziua în care a fost terminată prima dată; "" dacă a fost înainte să se țină datele.
   function firstDay(id) { return cleanEntry(storedProgress().a[id]).p || ""; }
 
-  // O unitate e terminată când fiecare lecție a ei și recapitularea au cel puțin o stea. unit: { lessons: [id], rec }
+  // ---------- abțibildurile unităților ----------
+  // O unitate e terminată când fiecare lecție a ei și recapitularea au cel puțin o stea. Abțibildul câștigat rămâne câștigat:
+  // „iamlio-unitati” ține unitățile terminate, ca lecțiile adăugate mai târziu să nu-l ia înapoi.
+  var UNITS_KEY = "iamlio-unitati";
+  // Adăugate pe 30 decembrie 2026, când „iamlio-unitati” încă nu exista: nu se cer celor care terminaseră deja unitatea.
+  var ADDED = ("spal-dinti sunete-casa citesc-doua citesc-silabe citesc-trei citesc-mama b-d-cuvinte raspund-propozitie semne-rutiere en-zile en-luni " +
+    "en-sunete strada-mana nu-ating semafor trecere masina corpul-meu ma-pierd capcane-strada bicicleta sun-112 foc-cutremur ecrane").split(" ");
+
+  function wonUnits() {
+    try {
+      var ids = JSON.parse(readSetting(UNITS_KEY, "null"));
+      return Array.isArray(ids) ? ids : null;
+    } catch (e) { return null; }
+  }
+
+  function allDone(unit, lessons) {
+    return lessons.length > 0 && lessons.concat(unit.rec).every(function (id) { return starsFor("lectie-" + id) > 0; });
+  }
+
+  // Unitățile din assets/lectii/index.json, fiecare cu lecțiile ei: { id, rec, lessons: [id] … }.
+  function unitsOf(index) {
+    var units = (index.unitati || []).map(function (u) {
+      return Object.assign({}, u, { lessons: index.lectii.filter(function (l) { return l.unit === u.id; }).map(function (l) { return l.id; }) });
+    });
+    if (!wonUnits()) { // prima dată pe acest dispozitiv
+      writeSetting(UNITS_KEY, JSON.stringify(units.filter(function (u) {
+        return allDone(u, u.lessons.filter(function (id) { return ADDED.indexOf(id) < 0; }));
+      }).map(function (u) { return u.id; })));
+    }
+    return units;
+  }
+
   function unitDone(unit) {
-    return unit.lessons.length > 0 && unit.lessons.concat(unit.rec).every(function (id) { return starsFor("lectie-" + id) > 0; });
+    var won = wonUnits() || [];
+    if (won.indexOf(unit.id) >= 0) return true;
+    if (!allDone(unit, unit.lessons)) return false;
+    writeSetting(UNITS_KEY, JSON.stringify(won.concat(unit.id)));
+    return true;
   }
 
   function starsFor(id) { return Math.max(0, Math.min(3, Number(readStars()[id]) || 0)); }
@@ -367,6 +402,7 @@ window.Iamlio = (function () {
     mergeProgress: mergeProgress,
     today: today,
     firstDay: firstDay,
+    unitsOf: unitsOf,
     unitDone: unitDone
   };
 })();

@@ -221,9 +221,7 @@
   // Câte un abțibild pentru fiecare unitate terminată la /invata/: cele de la vârsta aleasă și cele deja câștigate.
   J.json("assets/lectii/index.json").then(function (index) {
     var age = J.currentAge();
-    var units = (index.unitati || []).map(function (u) {
-      return Object.assign({}, u, { lessons: index.lectii.filter(function (l) { return l.unit === u.id; }).map(function (l) { return l.id; }) });
-    }).filter(function (u) { return u.age === age || Iamlio.unitDone(u); });
+    var units = Iamlio.unitsOf(index).filter(function (u) { return u.age === age || Iamlio.unitDone(u); });
     if (!units.length) return;
     var box = $("album-unitati");
     units.forEach(function (u) {

@@ -175,7 +175,7 @@
     {"pic": "👩 @scaunauto", "teach": "Un adult ne prinde centura și verifică să stea bine.", "ask": "Toți sunt gata, dar centura lui Lio nu e prinsă. Ce face șoferul?", "options": ["așteaptă", "pornește încet", "pornește repede"], "askPic": "🚗 🦁"},
     {"pic": "🚗 ✋", "teach": "Centura rămâne prinsă până la capătul drumului, când un adult ne spune că e gata.", "ask": "Mașina așteaptă la semafor. Ce faci cu centura?", "options": ["o las prinsă", "o desfac puțin", "o scot de tot"], "askPic": "🔴 🚗"},
     {"pic": "👵 🚗", "teach": "În orice mașină, regulile rămân aceleași: locul din spate, scaunul și centura.", "ask": "Azi Lio merge cu mașina bunicii. Are nevoie de scaunul lui?", "options": ["da, și aici", "nu, e altă mașină", "doar la drum lung"], "askPic": "👵 🚗"},
-    {"pic": "🔊 🚗", "teach": "Șoferul trebuie să fie atent la drum. Noi îl ajutăm cu puțină liniște.", "ask": "Lio vrea să cânte în mașină. Cum cântă?", "options": ["încetișor", "cât poate de tare", "la urechea șoferului"], "askPic": "🎵 🦁"},
+    {"pic": "@lioliniste 🚗", "teach": "Șoferul trebuie să fie atent la drum. Noi îl ajutăm cu puțină liniște.", "ask": "Lio vrea să cânte în mașină. Cum cântă?", "options": ["încetișor", "cât poate de tare", "la urechea șoferului"], "askPic": "🎵 🦁"},
     {"pic": "🚪 👩", "teach": "Un adult ne deschide ușa și coborâm lângă el, pe partea cu trotuarul.", "ask": "Mașina a parcat. Cum coboară Lio?", "options": ["spre trotuar, cu tata", "spre stradă, cu tata", "singur, pe unde vrea"], "askPic": "🚗 🏡"}
    ],
    "order": {
@@ -256,11 +256,11 @@
    "subject": "viata",
    "unit": "ma-descurc",
    "title": "Dacă mă pierd",
-   "icon": "🏬",
+   "icon": "🏪",
    "scene": "pajiste",
    "facts": [
-    {"pic": "✋ 🦁", "teach": "Dacă nu îl mai vezi pe adultul tău, te oprești și rămâi pe loc. El vine să te caute acolo.", "ask": "Lio s-a uitat la jucării și nu o mai vede pe mama. Ce face întâi?", "options": ["se oprește", "o caută printre rafturi", "iese din magazin"], "askPic": "🧸 🏬"},
-    {"pic": "🏪 👩", "teach": "Într-un magazin te ajută oamenii care lucrează acolo: la casă, la informații sau la pază.", "ask": "Lio s-a pierdut în magazin. Cui îi cere ajutor?", "options": ["vânzătoarei de la casă", "cuiva care tocmai pleacă", "unui iepuraș de pluș"], "askPic": "🏬"},
+    {"pic": "✋ 🦁", "teach": "Dacă nu îl mai vezi pe adultul tău, te oprești și rămâi pe loc. El vine să te caute acolo.", "ask": "Lio s-a uitat la jucării și nu o mai vede pe mama. Ce face întâi?", "options": ["se oprește", "o caută printre rafturi", "iese din magazin"], "askPic": "🧸 @magazin"},
+    {"pic": "@magazin 👩", "teach": "Într-un magazin te ajută oamenii care lucrează acolo: la casă, la informații sau la pază.", "ask": "Lio s-a pierdut în magazin. Cui îi cere ajutor?", "options": ["vânzătoarei de la casă", "cuiva care tocmai pleacă", "unui iepuraș de pluș"], "askPic": "@magazin"},
     {"pic": "🚓 👪", "teach": "În parc poți cere ajutorul unui polițist sau al unei familii cu copii.", "ask": "Lio s-a pierdut în parc și nu vede niciun polițist. Cui îi cere ajutor?", "options": ["unei familii cu copii", "unei veverițe", "cuiva care se grăbește"], "askPic": "@parc"},
     {"pic": "✋ 💬", "teach": "Cât aștepți, nu ieși cu nimeni din magazin sau din parc. Familia ta te caută acolo.", "ask": "Cineva îi spune: hai afară cu mine, te duc eu la mama. Ce răspunde Lio?", "options": ["nu plec, aștept aici", "bine, hai", "bine, dar repede"], "askPic": "🦁"},
     {"pic": "💬 🧒", "teach": "Când îți spui numele întreg, ești găsit mai ușor.", "ask": "Ce îi spui polițistului, ca să îți găsească familia?", "options": ["cum mă cheamă", "ce culoare îmi place", "o ghicitoare"], "askPic": "🚓"},
@@ -268,7 +268,7 @@
    ],
    "order": {
     "ask": "Lio nu îl mai vede pe tata în magazin. Pune în ordine ce face.",
-    "items": ["✋ se oprește", "🏪 cere ajutor", "💬 își spune numele", "⏳ așteaptă acolo", "🤗 iată-l pe tata!"]
+    "items": ["✋ se oprește", "👩 cere ajutor", "💬 își spune numele", "⏳ așteaptă acolo", "🤗 iată-l pe tata!"]
    },
    "parinti": {
     "vorbiti": ["Învățați împreună numele întreg al copilului și un număr de telefon al vostru, ca pe un cântec.", "Când ajungeți într-un loc aglomerat, arătați-i cine lucrează acolo și alegeți un loc de întâlnire."],

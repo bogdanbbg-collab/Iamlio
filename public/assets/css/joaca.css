@@ -386,7 +386,6 @@ body.is-playing { overflow: hidden; }
 .progress.is-bar i { display: block; height: 100%; border-radius: 99px; background: #148075; transition: width .4s; }
 
 /* lecții: meniul */
-.subjects { display: grid; gap: 16px; }
 .subject { padding: 12px 14px 16px; border-radius: 26px; background: var(--tint); }
 .subject h2 { margin: 0 0 8px 4px; font-size: 1.4rem; line-height: 1.2; }
 .lessons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -531,8 +530,6 @@ body.is-playing { overflow: hidden; }
   .doors { grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .door { flex-direction: column; justify-content: center; min-height: 270px; text-align: center; }
   .door-icon { font-size: 7rem; }
-  .subjects { grid-template-columns: 1fr 1fr; }
-  .subject:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 8px); justify-self: center; }
 }
 
 /* reacții */

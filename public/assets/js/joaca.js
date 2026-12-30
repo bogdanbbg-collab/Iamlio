@@ -979,7 +979,8 @@ window.Joaca = (function () {
       tries = 0;
       if (o.onRight) o.onRight(item);
       nodes.forEach(function (b) { b.classList.remove("is-hint"); });
-      var place = el("span", "", o.inside(item));
+      var place = el("span");
+      place.append(o.inside(item)); // text sau un desen
       ghost = ghost || lift(object);
       object.classList.add("is-gone");
       object = null; // până ajunge în coș

@@ -1,5 +1,5 @@
 // Desenele mecanicii STRADA (public/assets/js/mecanici.js): strada, Lio de mână cu Bunicul Urs (din „Lio și Tobi la semafor”), văzuți din spate,
-// omulețul semaforului și lucrurile din capcane. Rulare: node scripts/desene_strada.mjs <folder> [nume…] (PNG), apoi
+// omulețul semaforului și lucrurile din capcane; Lio din lecțiile de siguranță (@lioghemuit, @lioapara…). Rulare: node scripts/desene_strada.mjs <folder> [nume…] (PNG), apoi
 // webp cu pillow, calitate 85, sub același nume, în public/assets/img/lume.
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -101,6 +101,29 @@ const phone = `<g transform="rotate(14 128 128)"><rect x="68" y="18" width="120"
 // căștile peste coama lui Lio, văzute din spate
 const phones = `<path d="M34 150Q28 28 128 26t94 124" fill="none" stroke="#A81E2C" stroke-width="22" stroke-linecap="round"/><path d="M38 146Q34 34 128 32t90 114" fill="none" stroke="#FF6F6B" stroke-width="10" stroke-linecap="round"/><rect x="8" y="126" width="48" height="84" rx="23" ${f("band")}/><rect x="200" y="126" width="48" height="84" rx="23" ${f("band")}/>`;
 
+// ---------- Lio în lecțiile de siguranță: ghemuit la cutremur, spune unui adult, cere liniște ----------
+
+const YELLOW = "#EFB036";
+const ringOf = (r, k) => Array.from({ length: 15 }, (_, i) => `<circle cx="${(r * Math.cos(i * Math.PI / 7.5)).toFixed(1)}" cy="${(r * .92 * Math.sin(i * Math.PI / 7.5)).toFixed(1)}" r="${k}"/>`).join("");
+// capul din față, liniștit, cu mijlocul în 0,0
+const faceFront = `${fur(`<g ${f("mane")}>${ringOf(47, 18)}</g><ellipse rx="58" ry="54" ${f("mane")}/>`)}${fur(`<path d="M-6-54q-4-20 12-20 12 2 6 11-6 5-9-1 0 8-3 10Z" ${f("mane")}/>`)}
+  <circle cx="-40" cy="-24" r="16" ${f("fur")}/><circle cx="40" cy="-24" r="16" ${f("fur")}/><circle cx="-40" cy="-23" r="9" ${f("pink")}/><circle cx="40" cy="-23" r="9" ${f("pink")}/><ellipse cy="9" rx="43" ry="39" ${f("fur")}/>
+  <ellipse cy="27" rx="23" ry="16" ${f("lap")}/><path d="M-10 15q10-5 20 0 0 10-10 12-10-2-10-12Z" fill="#7A3D28"/><path d="M0 27v5M-8 34q8 4 16 0" fill="none" stroke="#8A4A33" stroke-width="3" stroke-linecap="round"/>${eye(-19, 4, 10)}${eye(19, 4, 10)}
+  <path d="M-30-10q8-8 18-4M30-10q-8-8-18-4" fill="none" stroke="#95561C" stroke-width="4.500" stroke-linecap="round"/><ellipse cx="-32" cy="21" rx="8" ry="6" fill="#F08A6A" opacity=".45"/><ellipse cx="32" cy="21" rx="8" ry="6" fill="#F08A6A" opacity=".45"/>`;
+// un braț: marginea închisă îl desparte de blana de sub el; laba are degetele spre `a`
+const arm = (d, w = 24) => down(limb(d, w + 5, "#B9781C") + limb(d, w, YELLOW));
+const paw = (x, y, a, r = 17) => `<g transform="translate(${x} ${y}) rotate(${a})">${down(`<ellipse rx="${r + 2}" ry="${r - 1}" fill="#B9781C"/><ellipse rx="${r}" ry="${r - 3}" ${f("fur")}/>`)}<path d="M${r - 9}-5h7M${r - 8} 1h7M${r - 9} 7h7" stroke="#9A5F14" stroke-width="2.500" stroke-linecap="round"/></g>`;
+const squat = `${down(`${limb("M170 224q42 4 46-20", 10, "#D99A2B")}<circle cx="217" cy="200" r="12" ${f("mane")}/><ellipse cx="128" cy="196" rx="54" ry="42" ${f("fur")}/>`)}`;
+const thighs = [80, 176].map((x) => down(`<ellipse cx="${x}" cy="207" rx="31" ry="28" fill="#B9781C"/><ellipse cx="${x}" cy="206" rx="29" ry="26" ${f("fur")}/><ellipse cx="${x + (x < 128 ? -4 : 4)}" cy="232" rx="28" ry="12" fill="#B9781C"/><ellipse cx="${x + (x < 128 ? -4 : 4)}" cy="231" rx="26" ry="10" ${f("fur")}/>`)).join("");
+const WOOD = `<linearGradient id="lemn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A06B"/><stop offset="1" stop-color="#A36A3D"/></linearGradient>`;
+const underTable = `${WOOD}${shadow(128, 240, 116, 9)}<rect x="36" y="40" width="14" height="178" fill="#7E4F2C"/><rect x="206" y="40" width="14" height="178" fill="#7E4F2C"/>
+  <g transform="translate(-1 24) scale(.9)">${squat}<ellipse cx="128" cy="208" rx="30" ry="27" ${f("lap")}/>${thighs}<path d="M84 172q44 26 88 0l-8 20-24 6-12 18-12-18-24-6Z" ${f("scarf")}/><g transform="translate(128 124)">${faceFront}</g>${arm("M80 180Q30 152 46 106T100 62")}${paw(112, 62, 0)}${arm("M176 178Q208 172 228 140", 22)}</g>
+  <rect x="8" y="36" width="25" height="204" rx="5" fill="url(#lemn)"/><rect x="212" y="36" width="25" height="204" rx="5" fill="url(#lemn)"/><rect y="14" width="256" height="32" rx="12" fill="url(#lemn)"/><path d="M12 22h232" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".4"/>${paw(219, 146, 0, 19)}`;
+const byWall = `<rect width="256" height="226" rx="16" fill="#FFEBC6"/><g stroke="#E7BE7C" stroke-width="3" opacity=".8"><path d="M0 52h256M0 104h256M0 156h256M64 0v52M192 0v52M128 52v52M64 104v52M192 104v52"/></g><rect y="206" width="256" height="18" fill="#fff"/><rect y="222" width="256" height="34" rx="10" fill="#DDAA6E"/>${shadow(128, 243, 92, 8)}
+  <g transform="translate(0 2)">${squat}${thighs}<path d="M80 172q48 24 96 0l-4 18q-44 20-88 0Z" ${f("scarf")}/><g transform="translate(128 122)">${lioHead(0)}</g>${arm("M80 186Q14 182 32 142T104 138")}${arm("M176 186Q242 182 224 144T150 152")}${paw(144, 154, 180)}${paw(112, 138, 0)}</g>`;
+const tells = `${shadow(78, 306, 50, 9)}${shadow(226, 306, 68, 11)}${bearBody(226, 306, -1)}${lioBody(76, 306, 1)}<path d="M36 14h72q18 0 18 18v18q0 18-18 18h-8l4 20-24-20H36q-18 0-18-18V32q0-18 18-18Z" fill="#fff" stroke="#8A90A3" stroke-width="4" stroke-linejoin="round"/><g fill="#D2661B"><circle cx="48" cy="41" r="7"/><circle cx="72" cy="41" r="7"/><circle cx="96" cy="41" r="7"/></g>`;
+const hush = `<g transform="translate(128 112) scale(1.5)">${faceFront}</g>${arm("M196 250Q176 214 142 206", 38)}<g>${down(`${limb("M129 208V158", 24, "#B9781C")}<ellipse cx="136" cy="214" rx="29" ry="25" fill="#B9781C"/><ellipse cx="136" cy="214" rx="26" ry="22" ${f("fur")}/>${limb("M129 208V159", 18, "#FFCF5C")}`)}<path d="M146 202q9 3 10 10M143 214q9 3 10 10" fill="none" stroke="#9A5F14" stroke-width="3" stroke-linecap="round"/></g>`;
+
 const HEAD = "0 0 256 256";
 const DRAWINGS = {
   "strada-fundal": [1200, 1080, "0 0 600 540", street],
@@ -111,6 +134,7 @@ const DRAWINGS = {
   omuletrosu: [256, 256, HEAD, signal(true, false)], omuletverde: [256, 256, HEAD, signal(false, true)], omuletclipeste: [256, 256, HEAD, signal(false, true, rays)],
   "strada-telefon": [256, 256, HEAD, phone], "strada-casti": [256, 256, HEAD, phones],
   manainmana: [256, 256, "8 6 304 304", pair(0)],
+  lioghemuit: [256, 256, HEAD, underTable], lioapara: [256, 256, HEAD, byWall], liospune: [256, 256, "0 0 320 320", tells], lioliniste: [256, 256, HEAD, hush],
   zebra: [256, 256, HEAD, `<rect x="8" y="8" width="240" height="240" rx="34" ${f("road")}/>${[0, 1, 2, 3, 4].map((i) => `<rect x="42" y="${28 + i * 42}" width="172" height="25" rx="3" fill="#fff"/>`).join("")}`],
 };
 
