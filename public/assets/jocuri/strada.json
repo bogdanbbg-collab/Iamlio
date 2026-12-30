@@ -68,7 +68,7 @@
       {
        "cate": 1,
        "din": [
-        {"mec": "strada", "say": "Mașina lasă pe toată lumea să treacă, dar când e oprită de tot?", "vine": "dreapta", "cum": "incetineste", "masina": "🚙", "spre": "🏡"},
+        {"mec": "strada", "say": "Mașina încetinește la trecere. Când e oprită de tot?", "vine": "dreapta", "cum": "incetineste", "masina": "🚙", "spre": "🏡"},
         {"mec": "strada", "say": "Un autobuz se apropie de trecere. Când e oprit de tot?", "vine": "stanga", "cum": "incetineste", "masina": "🚌", "spre": "🌳"}
        ]
       },
@@ -115,7 +115,7 @@
       {
        "cate": 1,
        "din": [
-        {"mec": "strada", "say": "Lio ascultă muzică în căști. Cum aude mașinile?", "capcana": "casti", "spre": "🏠"},
+        {"mec": "strada", "say": "Lio ascultă muzică în căști. Ce facem înainte de trecere?", "capcana": "casti", "spre": "🏠"},
         {"mec": "strada", "say": "Lio cântă cu căștile pe urechi. Ce facem înainte de trecere?", "capcana": "casti", "vine": "dreapta", "masina": "🚐", "spre": "🎡"}
        ]
       },

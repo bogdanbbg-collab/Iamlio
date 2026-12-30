@@ -142,8 +142,8 @@
     {"pic": "@telefon", "teach": "Cu ochii în telefon nu vezi mașina care vine. Lângă stradă, telefonul stă în buzunar.", "ask": "Lio primește un mesaj chiar lângă trecere. Ce face?", "options": ["îl citește mai târziu", "îl citește din mers", "răspunde foarte repede"], "askPic": "🦁 @telefon"},
     {"pic": "🎧 👂", "teach": "Uneori urechile aud mașina înainte să o vadă ochii. Cu căștile pe urechi, pierzi acest ajutor.", "ask": "Lio ascultă muzică și ajunge cu tata la trecere. Ce face?", "options": ["își scoate căștile", "dă muzica mai încet", "se bazează doar pe ochi"], "askPic": "🦁 🎧"},
     {"pic": "⚽ 🚗", "teach": "Ți-a fugit mingea în stradă? Te oprești pe trotuar și chemi un adult. O minge se poate înlocui.", "ask": "Vântul îi ia lui Lio desenul și îl duce în stradă. Ce face Lio?", "options": ["stă și cheamă un adult", "fuge repede după el", "intră doar câțiva pași"]},
-    {"pic": "🚙 🚚", "teach": "Dintre mașinile parcate nu vezi strada, iar șoferii nu te văd pe tine. Traversezi unde se vede bine.", "ask": "O camionetă parcată acoperă strada. De unde traversează Lio și tata?", "options": ["de unde se vede bine", "chiar din spatele ei", "chiar din fața ei"], "askPic": "🚚"},
-    {"pic": "🚌", "teach": "Autobuzul oprit în stație ascunde mașinile care vin. Nu trecem prin fața lui și nici prin spatele lui.", "ask": "Lio și mama coboară din autobuz și vor pe partea cealaltă. Ce fac?", "options": ["caută trecerea de pietoni", "trec prin fața lui", "trec prin spatele lui"], "askPic": "🚌"},
+    {"pic": "🚙 🚚", "teach": "Dintre mașinile parcate nu vezi strada, iar șoferii nu te văd. Mergem cu un adult la trecere, unde se vede bine.", "ask": "O camionetă parcată acoperă strada. De unde traversează Lio și tata?", "options": ["de pe trecere, unde se vede", "chiar din spatele ei", "chiar din fața ei"], "askPic": "🚚"},
+    {"pic": "🚌", "teach": "Autobuzul oprit ascunde mașinile. Nu trecem prin fața sau prin spatele lui. Așteptăm să plece, apoi mergem la trecere.", "ask": "Lio și mama coboară din autobuz și vor pe partea cealaltă. Ce fac?", "options": ["așteaptă să plece", "trec prin fața lui", "trec prin spatele lui"], "askPic": "🚌"},
     {"pic": "🏃", "teach": "Graba e și ea o capcană: cine aleargă observă mai puțin. Trecem la pas, cu un adult.", "ask": "Un prieten îl strigă pe Lio de peste drum: hai repede! Ce face Lio?", "options": ["trece la pas, cu tata", "aleargă la el", "trece, dar foarte atent"]}
    ],
    "practica": [
@@ -151,7 +151,10 @@
     {"mec": "strada", "say": "Găsește capcana! Apoi ajută-i să treacă.", "capcana": "telefon", "vine": "stanga", "cum": "incetineste", "masina": "🚗", "spre": "🏫"},
     {"mec": "strada", "say": "De aici nu se vede tot drumul. Ce fac Lio și bunicul?", "capcana": "parcata", "vine": "iar", "masina": "🚙", "spre": "🏪"},
     {"mec": "strada", "say": "Două lucruri de rezolvat: unul pe urechi, unul la semafor.", "semafor": "clipeste", "capcana": "casti", "spre": "🎡"}
-   ]
+   ],
+   "parinti": {
+    "vorbiti": ["Pe drumul spre școală, căutați împreună capcanele: mașini parcate, autobuzul din stație, telefonul din mână.", "Dacă îi fuge ceva în stradă, copilul se oprește și vă cheamă. Repetați asta ca pe un joc."]
+   }
   },
   {
    "id": "bicicleta",

@@ -39,3 +39,11 @@ Textele nu au fost citite de un specialist în educație rutieră; e de dorit î
 - **Mingea fugită în stradă:** nicio sursă oficială cu un sfat anume. Sfatul nostru (stai și chemi un adult) urmează din „strada nu e loc de joacă” și „nu fugi”.
 - **„De mână”**, cu aceste cuvinte: nu apare în sursele de mai sus, care spun „nu singuri”, cu un adult. E alegerea noastră, mai prudentă.
 - Nu spunem nicăieri că telefonul sau căștile la traversare sunt interzise de lege: nu am găsit o confirmare.
+
+## Adăugate după citirea independentă
+
+Din Ghidul de educație rutieră pentru primar (Ministerul Educației și MAI, https://isj.vs.edu.ro/download/Ghid_educatie_rutiera_primar_compressed.pdf):
+- autobuzul: „Traversarea străzii se face numai după plecarea vehiculului din stație, prin locurile marcate” (p. 53–54);
+- mașina parcată: traversăm numai prin locurile permise (p. 18);
+- verdele care clipește când suntem pe trecere: pietonul „trebuie să grăbească trecerea”, iar pe refugiu așteaptă (HG 1391/2006, art. 59 alin. 2, redat la p. 18); refugiul e doar în cartonașul părinților;
+- unde nu e trotuar: pe partea stângă a drumului, cât mai aproape de margine (p. 39).

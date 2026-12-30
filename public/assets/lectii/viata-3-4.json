@@ -254,7 +254,10 @@
     {"mec": "strada", "say": "Lio vrea la plimbare. Du-l la bunicul, să îl ia de mână!", "mana": true, "numai": true, "spre": "🌳"},
     {"mec": "strada", "say": "Acum merg în parc. Întâi mâna, apoi ne uităm!", "mana": true, "ajutor": true, "spre": "🎠"},
     {"mec": "strada", "say": "Mergem acasă! Ne oprim și ne uităm cu ochi de far.", "ajutor": true, "vine": "stanga", "masina": "🚗", "spre": "🏡"}
-   ]
+   ],
+   "parinti": {
+    "vorbiti": ["Pe stradă, țineți-l mereu de mână și arătați-i de fiecare dată cum vă opriți și vă uitați.", "Unde nu e trotuar, mergeți pe partea stângă a drumului, cât mai aproape de margine."]
+   }
   },
   {
    "id": "nu-ating",
