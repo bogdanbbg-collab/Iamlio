@@ -15,7 +15,7 @@ const require = createRequire(import.meta.url);
 const engine = require("playwright")[process.env.BROWSER || "chromium"];
 const AXE = require.resolve("axe-core/axe.min.js");
 const BUILT = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "build/site");
-const PORT = 8990 + Math.floor(Math.random() * 100);
+const PORT = 9290 + 100 * Number(process.env.LECTII || 0) + Math.floor(Math.random() * 100); // fiecare parte pe porturile ei: la publicare rulează două deodată
 const BASE = `http://127.0.0.1:${PORT}`;
 const GAMES = ["hraneste", "animale", "forme", "litere", "numara", "perechi", "cuvinte", "socoteste", "urmeaza"]; // dinaintea nivelurilor: adresele și stelele lor rămân
 const read = (path) => JSON.parse(readFileSync(join(BUILT, path), "utf-8"));

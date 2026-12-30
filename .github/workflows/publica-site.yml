@@ -362,10 +362,23 @@ jobs:
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           scripts/instaleaza_browser.sh chromium
-          BROWSER=chromium node --test $(ls tests/e2e/*.test.mjs | grep -v capturi)
+          # în două șiruri deodată: lecțiile, jucate toate pe fiecare ecran (LECTII, vezi jocuri.test.mjs), și toate celelalte teste
+          export BROWSER=chromium
+          lectii() {
+            local rau=0
+            for parte in 1 2 3; do LECTII=$parte node --test --test-name-pattern="^lecții, " tests/e2e/jocuri.test.mjs || rau=1; done
+            return $rau
+          }
+          lectii > lectii.txt 2>&1 & sir=$!
+          rau=0
+          LECTII=0 node --test $(ls tests/e2e/*.test.mjs | grep -v capturi) || rau=1
+          wait $sir || rau=1
+          cat lectii.txt
+          rm lectii.txt
+          exit $rau
 
       # Imaginile și vocile s-au pregătit în același timp cu testele din browser; nimic nu se urcă și nimic nu se
-      # salvează în repository până nu trec toate trei (Chromium, Firefox, WebKit).
+      # salvează în repository până nu trec toate cele 18 (Chromium, Firefox, WebKit × șase părți).
       - name: Așteaptă testele din Chromium, Firefox și WebKit
         if: env.NORMAL == 'true' && needs.verifica.outputs.cod == 'true'
         timeout-minutes: 30
@@ -381,7 +394,7 @@ jobs:
               echo "::error::Testele din browser nu au trecut; nu se publică nimic."
               exit 1
             fi
-            if [ "$(grep -c 'completed success$' browsere.txt)" -ge 15 ]; then
+            if [ "$(grep -c 'completed success$' browsere.txt)" -ge 18 ]; then
               cat browsere.txt
               echo "Toate testele din browser au trecut."
               break
