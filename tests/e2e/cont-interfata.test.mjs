@@ -345,7 +345,7 @@ test("înregistrare → mail → confirmare la apăsarea butonului; progresul de
 });
 
 test("mailul deschis pe alt dispozitiv: progresul de pe cel vechi ajunge în cont la prima intrare de acolo", async () => {
-  const stars = { "joc-hraneste-1": 3 };
+  const stars = { "hraneste-1": 3 };
   const old = await open("/cont/#inregistrare", { keep: { "iamlio-stele": JSON.stringify(stars), "iamlio-progres": progress(stars) } });
   await old.fill("[name=email]", "telefon@exemplu.ro");
   await old.check("[name=termeni]");
@@ -362,7 +362,7 @@ test("mailul deschis pe alt dispozitiv: progresul de pe cel vechi ajunge în con
   await old.press("[name=parola]", "Enter");
   await heading(old, "Contul tău");
   await old.waitForFunction(() => localStorage.getItem("iamlio-cont-trimis"));
-  assert.equal(on.conturi["telefon@exemplu.ro"].date.progres.a["joc-hraneste-1"].s, 3);
+  assert.equal(on.conturi["telefon@exemplu.ro"].date.progres.a["hraneste-1"].s, 3);
   await closeAll();
 });
 
@@ -521,12 +521,12 @@ test("retragerea se găsește din subsolul fiecărei pagini", async () => {
 
 test("sincronizare: două dispozitive adună, nimic nu se pierde", async () => {
   on.cont("doi@exemplu.ro");
-  const a = { "joc-hraneste-1": 3 }, b = { "joc-hraneste-1": 1, "joc-hraneste-2": 2 };
+  const a = { "hraneste-1": 3 }, b = { "hraneste-1": 1, "hraneste-2": 2 };
   const one = await open("/jocuri/", { who: "doi@exemplu.ro", keep: { "iamlio-stele": JSON.stringify(a), "iamlio-progres": progress(a), "iamlio-favorite": '["supa-de-piatra-a-lui-lio"]' } });
   await one.waitForFunction(() => localStorage.getItem("iamlio-cont-trimis"));
   const two = await open("/jocuri/", { who: "doi@exemplu.ro", keep: { "iamlio-stele": JSON.stringify(b), "iamlio-progres": progress(b) } });
   await two.waitForFunction(() => localStorage.getItem("iamlio-cont-trimis"));
-  assert.deepEqual(JSON.parse(await stored(two, "iamlio-stele")), { "joc-hraneste-1": 3, "joc-hraneste-2": 2 });
+  assert.deepEqual(JSON.parse(await stored(two, "iamlio-stele")), { "hraneste-1": 3, "hraneste-2": 2 });
   assert.deepEqual(JSON.parse(await stored(two, "iamlio-favorite")), ["supa-de-piatra-a-lui-lio"]);
   await one.reload();
   await one.waitForFunction(() => (localStorage.getItem("iamlio-stele") || "").includes("hraneste-2"));
@@ -544,13 +544,13 @@ test("sincronizare: fără internet progresul rămâne, apoi pleacă singur", as
   const p = await open("/jocuri/", { who: "tren@exemplu.ro" });
   await p.waitForFunction(() => localStorage.getItem("iamlio-cont-trimis"));
   await p.context().setOffline(true);
-  const stars = { "joc-hraneste-1": 3 };
+  const stars = { "hraneste-1": 3 };
   await p.evaluate(async ([s, g]) => { Iamlio.writeSetting("iamlio-stele", s); Iamlio.writeSetting("iamlio-progres", g); await Cont.push(); }, [JSON.stringify(stars), progress(stars)]);
   assert.deepEqual(on.conturi["tren@exemplu.ro"].date.progres.a, {});
   await p.context().setOffline(false);
   await p.evaluate(() => window.dispatchEvent(new Event("online")));
-  for (let i = 0; i < 40 && !on.conturi["tren@exemplu.ro"].date.progres.a["joc-hraneste-1"]; i++) await p.waitForTimeout(100);
-  assert.equal(on.conturi["tren@exemplu.ro"].date.progres.a["joc-hraneste-1"].s, 3);
+  for (let i = 0; i < 40 && !on.conturi["tren@exemplu.ro"].date.progres.a["hraneste-1"]; i++) await p.waitForTimeout(100);
+  assert.equal(on.conturi["tren@exemplu.ro"].date.progres.a["hraneste-1"].s, 3);
   await closeAll();
 });
 
@@ -560,18 +560,18 @@ test("sincronizare: două file deschise nu își șterg stelele", async () => {
   await one.waitForFunction(() => localStorage.getItem("iamlio-cont-trimis"));
   const two = await open("/jocuri/", { context: one.context() });
   const set = (id) => ([s, g]) => { Iamlio.writeSetting("iamlio-stele", s); Iamlio.writeSetting("iamlio-progres", g); };
-  const x = { "joc-hraneste-1": 1 }, y = { "joc-hraneste-1": 1, "joc-hraneste-2": 3 };
+  const x = { "hraneste-1": 1 }, y = { "hraneste-1": 1, "hraneste-2": 3 };
   await one.evaluate(set(), [JSON.stringify(x), progress(x)]);
   await two.evaluate(set(), [JSON.stringify(y), progress(y)]);
   await Promise.all([one.evaluate(() => Cont.push()), two.evaluate(() => Cont.push())]);
   assert.deepEqual(JSON.parse(await stored(one, "iamlio-stele")), y);
-  assert.equal(on.conturi["file@exemplu.ro"].date.progres.a["joc-hraneste-2"].s, 3);
+  assert.equal(on.conturi["file@exemplu.ro"].date.progres.a["hraneste-2"].s, 3);
   await closeAll();
 });
 
 test("alt cont pe același dispozitiv: întreabă, nu amestecă, și nu pierde nimic", async () => {
   on.cont("bunica@exemplu.ro");
-  const theirs = { "joc-hraneste-1": 3 };
+  const theirs = { "hraneste-1": 3 };
   const p = await open("/cont/", { who: "bunica@exemplu.ro", keep: { "iamlio-stele": JSON.stringify(theirs), "iamlio-progres": progress(theirs), "iamlio-cont-al": "cont-vechi" } });
   await p.getByText("Al cui e progresul de pe acest dispozitiv?").waitFor();
   await audit(p, "al cui e progresul");
@@ -579,12 +579,12 @@ test("alt cont pe același dispozitiv: întreabă, nu amestecă, și nu pierde n
   await p.getByRole("button", { name: "Arată doar progresul contului meu" }).click();
   await p.getByText("pus deoparte").waitFor();
   assert.deepEqual(on.conturi["bunica@exemplu.ro"].date.progres.a, {});
-  assert.equal(JSON.parse(await stored(p, "iamlio-cont-pus-cont-vechi")).progres.a["joc-hraneste-1"].s, 3);
+  assert.equal(JSON.parse(await stored(p, "iamlio-cont-pus-cont-vechi")).progres.a["hraneste-1"].s, 3);
   await closeAll();
 });
 
 test("ieșirea întreabă dacă progresul rămâne pe dispozitiv", async () => {
-  const stars = { "joc-hraneste-1": 3 };
+  const stars = { "hraneste-1": 3 };
   for (const [label, left] of [["Da, rămâne aici", stars], ["Nu, șterge-l de aici", null]]) {
     const who = `iese${left ? 1 : 2}@exemplu.ro`;
     on.cont(who);
@@ -595,14 +595,14 @@ test("ieșirea întreabă dacă progresul rămâne pe dispozitiv", async () => {
     await p.getByText("Ai ieșit din cont.").waitFor();
     assert.deepEqual(JSON.parse(await stored(p, "iamlio-stele")), left);
     assert.equal(await stored(p, "iamlio-viteza"), "0.9", "preferințele rămân");
-    assert.equal(on.conturi[who].date.progres.a["joc-hraneste-1"].s, 3, "în cont e salvat");
+    assert.equal(on.conturi[who].date.progres.a["hraneste-1"].s, 3, "în cont e salvat");
   }
   await closeAll();
 });
 
 test("fără localStorage: contul merge, progresul vine de pe server", async () => {
   on.cont("privat@exemplu.ro");
-  on.conturi["privat@exemplu.ro"].date.progres.a["joc-hraneste-1"] = { s: 2 };
+  on.conturi["privat@exemplu.ro"].date.progres.a["hraneste-1"] = { s: 2 };
   on.conturi["privat@exemplu.ro"].versiune = 1;
   const p = await open("/jocuri/", { who: "privat@exemplu.ro", init: () => {
     for (const name of ["getItem", "setItem", "removeItem", "key"]) Storage.prototype[name] = () => { throw new Error("blocat"); };
