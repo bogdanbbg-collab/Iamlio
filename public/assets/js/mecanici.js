@@ -2367,7 +2367,8 @@ window.Mecanici = (function () {
   var LIGHTS = { rosu: "omuletrosu", verde: "omuletverde", clipeste: "omuletclipeste" };
   var LIGHT_NAMES = { rosu: "omulețul roșu, care stă", verde: "omulețul verde, care merge", clipeste: "omulețul verde, care clipește" };
   var TRAPS = { telefon: "Telefonul lui Lio. Dă-l bunicului!", casti: "Căștile lui Lio. Dă-le bunicului!", minge: "Mingea a fugit în stradă", parcata: "Locul de unde se vede bine strada" };
-  var NEAR = 500, FAR = 212, PAIR = 240; // unde stau tălpile: pe trotuarul nostru, pe celălalt; cât de mare e perechea
+  var NEAR = 500, FAR = 212, PAIR = 240, ASIDE = 474; // ASIDE: lângă mașina parcată
+  // NEAR, FAR: unde stau tălpile: pe trotuarul nostru, pe celălalt; cât de mare e perechea
 
   add("strada", function (o, tools, done) {
     var game = el("div", "strada-joc");
@@ -2416,7 +2417,7 @@ window.Mecanici = (function () {
     var marks = board.appendChild(el("div", "strada-pasi"));
     ORDER.forEach(function (side) { marks.appendChild(el("i", "e-" + side)); });
     if (trap === "parcata") thing("div", "strada-masina e-stanga e-parcata", 500, 402, 206).appendChild(icon("🚙"));
-    var pair = thing("div", "strada-pereche", trap === "parcata" ? 505 : 300, 532, PAIR);
+    var pair = thing("div", "strada-pereche", trap === "parcata" ? ASIDE : 300, 532, PAIR);
     var figure = pair.appendChild(J.image("strada-spate"));
     figure.draggable = false;
     var grandpa = thing("div", "strada-bunic", 0, 0, 100, 150); // peste bunic: aici ajung mâna lui Lio, telefonul și căștile
@@ -2440,7 +2441,7 @@ window.Mecanici = (function () {
     // Căștile stau pe urechile lui Lio, iar telefonul în laba lui liberă, oriunde ar fi el. feet = unde îi sunt tălpile
     function carry(feet) {
       if (trap === "casti") at(trouble, 237, feet - 53, 133, 133);
-      else if (trap === "telefon") at(trouble, 196, feet + 21, 124, 124);
+      else if (trap === "telefon") at(trouble, 178, feet - 8, 124, 124);
     }
 
     function pose(name) { figure.src = Iamlio.versioned("assets/img/lume/strada-" + name + ".webp"); }
@@ -2448,6 +2449,7 @@ window.Mecanici = (function () {
     function show() {
       if (light) {
         head.textContent = "";
+        head.appendChild(J.image("strada-stins")); // cutia rămâne pe loc; clipește numai omulețul de deasupra
         head.appendChild(J.image(LIGHTS[light]));
         head.setAttribute("role", "img");
         head.setAttribute("aria-label", "Semaforul pentru pietoni: " + LIGHT_NAMES[light]);
@@ -2493,6 +2495,13 @@ window.Mecanici = (function () {
       mistakes++;
       J.miss(node);
       hint();
+      tell(id);
+    }
+
+    // Încă o apăsare care nu ajută acum, dar nu e greșeală: după două, strălucește ce urmează.
+    function nudge(id) {
+      mistakes++;
+      show();
       tell(id);
     }
 
@@ -2547,10 +2556,10 @@ window.Mecanici = (function () {
 
     function stay() {
       if (!free()) return;
-      if (!hand) { tell("strada-nu-mana"); return; }
+      if (!hand) { nudge("strada-nu-mana"); return; }
       if (!stopped) {
         stopped = true;
-        stand(trap === "parcata" ? 505 : 300, NEAR, PAIR);
+        stand(trap === "parcata" ? ASIDE : 300, NEAR, PAIR);
         carry(NEAR);
         if (trap === "minge") { // mingea ajunge singură pe trotuarul celălalt
           trap = "";
@@ -2560,7 +2569,7 @@ window.Mecanici = (function () {
           if (document.activeElement === trouble) keys.stai.focus();
           good("strada-minge-gata");
         } else good(trap ? "strada-nu-" + trap : light === "rosu" ? "strada-nu-rosu" : light === "clipeste" ? "strada-nu-clipeste" : "strada-stau");
-      } else if (trap) tell("strada-nu-" + trap);
+      } else if (trap) nudge("strada-nu-" + trap);
       else if (light === "clipeste" || light === "rosu") {
         light = light === "rosu" ? "verde" : "rosu";
         good(light === "verde" ? "strada-verde" : "strada-s-a-rosit");
@@ -2570,7 +2579,7 @@ window.Mecanici = (function () {
 
     function look(side) {
       if (!free() || blocked(keys[side])) return;
-      if (light === "rosu" || light === "clipeste") { tell("strada-nu-" + light); return; }
+      if (light === "rosu" || light === "clipeste") { nudge("strada-nu-" + light); return; }
       if (side === "dreapta" && !looks && !last) { oops(keys.dreapta, "strada-nu-dreapta"); return; }
       var next = looks < 3 && ORDER[looks] === side;
       var again = next && looks === 2;
@@ -2580,7 +2589,7 @@ window.Mecanici = (function () {
       var comes = next && !car && (o.vine === "iar" ? again : o.vine === side && !again);
       if (comes) arrive(side);
       var here = car && car.side === side && car.state !== "plecat";
-      good(!here ? again && !moving() ? "strada-iar-liber" : "strada-" + side + "-liber" : car.state === "oprit" ? "strada-sta" :
+      (next ? good : nudge)(!here ? again && !moving() ? "strada-iar-liber" : "strada-" + side + "-liber" : car.state === "oprit" ? "strada-sta" :
         car.state === "incet" ? "strada-incet" : o.vine === "iar" ? "strada-iar-vine" : "strada-" + side + "-vine");
     }
 
@@ -2616,6 +2625,7 @@ window.Mecanici = (function () {
     function solve() { // telefonul, căștile și locul de lângă mașina parcată
       var id = "strada-" + trap + "-gata";
       if (trap === "parcata") stand(300, stopped ? NEAR : 518, PAIR);
+      if (trap === "telefon") pose("spate");
       if (document.activeElement === trouble) keys.stai.focus({ preventScroll: true });
       trouble.remove();
       trap = "";
@@ -2644,14 +2654,21 @@ window.Mecanici = (function () {
 
     // ---------- așezarea ----------
 
-    stand(trap === "parcata" ? 505 : 300, 518, PAIR);
+    stand(trap === "parcata" ? ASIDE : 300, 518, PAIR);
     if (!hand) {
       pose("urs");
       pair.classList.add("e-singur");
       lio = board.appendChild(button("strada-lio", undefined, "Lio. Dă-i mâna bunicului!"));
       at(lio, 118, 530, 144, 177);
       lio.appendChild(J.image("strada-lio"));
-      J.draggable(lio, function () { return [grandpa]; }, function (home, ghost) { ghost.remove(); holdHands(); }, holdHands);
+      J.draggable(lio, function () { return [grandpa]; }, function (home, ghost) { ghost.remove(); holdHands(); }, holdHands, {
+        // Lio nu iese nicio clipă de pe trotuar: tras în sus, se oprește înainte de bordură. Mâna bunicului se prinde doar acolo.
+        path: function (dx, dy) {
+          var unit = board.clientWidth / 600, x = 118 + dx / unit, y = dy / unit;
+          return { x: (Math.max(78, Math.min(522, x)) - 118) * unit, y: Math.max(-20, Math.min(4, y)) * unit, hit: x > 165 && x < 440 && y > -42 };
+        },
+        miss: function () { nudge("strada-nu-mana"); }
+      });
     }
     if (trap === "parcata") {
       trouble = board.appendChild(button("strada-loc", undefined, TRAPS.parcata));
@@ -2666,6 +2683,7 @@ window.Mecanici = (function () {
         trouble.addEventListener("click", function () { if (free()) oops(trouble, "strada-nu-minge"); });
       } else {
         carry(518);
+        if (trap === "telefon") pose("citeste");
         J.draggable(trouble, function () { return [grandpa]; }, function (home, ghost) { ghost.remove(); solve(); }, solve);
       }
     }

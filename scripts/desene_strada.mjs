@@ -73,6 +73,9 @@ function bearBody(x, y, look, step, hand) {
 
 const HAND = [138, 214];
 const paws = `${fur(`<circle cx="${HAND[0] + 3}" cy="${HAND[1]}" r="19" ${f("bear")}/>`)}<circle cx="${HAND[0] - 7}" cy="${HAND[1] + 3}" r="12" ${f("fur")}/>${limb(`M${HAND[0] - 12} ${HAND[1] - 12}q14-6 22 4M${HAND[0] - 14} ${HAND[1]}q14-5 22 5`, 3, "#4A2816")}`;
+// Lio cu ochii în telefon: capul aplecat în profil, pleoapele lăsate, laba ridicată (telefonul e desenul lui, peste laba aceasta)
+const reading = () => `${shadow(78, 306, 50, 9)}${shadow(212, 306, 68, 11)}${bearBody(212, 306, 0, 0, HAND)}${lioBody(76, 306, -1, 0, HAND, [-60, -84]).replace("translate(76 168)", "translate(80 170) rotate(-17)")
+  .replace(/(<path d="M-44-22)/, `<path d="M-41-9a8.500 10.500 0 0 1 16 0Z" fill="#E9A62C"/><path d="M-41-9h16" stroke="#7A4A10" stroke-width="2.500" stroke-linecap="round"/>$1`)}${paws}`;
 const pair = (look, step) => `${shadow(78, 306, 50, 9)}${shadow(212, 306, 68, 11)}${bearBody(212, 306, look, step, HAND)}${lioBody(76, 306, look, step, HAND)}${paws}`;
 
 // ---------- strada: 600 x 540; bordura de la noi e la y = 402, cea de dincolo la y = 214 ----------
@@ -128,6 +131,7 @@ const HEAD = "0 0 256 256";
 const DRAWINGS = {
   "strada-fundal": [1200, 1080, "0 0 600 540", street],
   "strada-spate": [480, 480, "0 0 320 320", pair(0)], "strada-stanga": [480, 480, "0 0 320 320", pair(-1)], "strada-dreapta": [480, 480, "0 0 320 320", pair(1)],
+  "strada-citeste": [480, 480, "0 0 320 320", reading()], "strada-stins": [256, 256, HEAD, signal(false, false)],
   "strada-pas-1": [480, 480, "0 0 320 320", pair(0, 1)], "strada-pas-2": [480, 480, "0 0 320 320", pair(0, 2)],
   "strada-lio": [288, 354, "-14 84 192 236", shadow(76, 306, 50, 9) + lioBody(76, 306, 0)],
   "strada-urs": [330, 480, "110 0 220 320", shadow(212, 306, 68, 11) + bearBody(212, 306, 0, 0, HAND) + fur(`<circle cx="${HAND[0] + 1}" cy="${HAND[1]}" r="18" ${f("bear")}/>`)],
@@ -135,7 +139,7 @@ const DRAWINGS = {
   "strada-telefon": [256, 256, HEAD, phone], "strada-casti": [256, 256, HEAD, phones],
   manainmana: [256, 256, "8 6 304 304", pair(0)],
   lioghemuit: [256, 256, HEAD, underTable], lioapara: [256, 256, HEAD, byWall], liospune: [256, 256, "0 0 320 320", tells], lioliniste: [256, 256, HEAD, hush],
-  zebra: [256, 256, HEAD, `<rect x="8" y="8" width="240" height="240" rx="34" ${f("road")}/>${[0, 1, 2, 3, 4].map((i) => `<rect x="42" y="${28 + i * 42}" width="172" height="25" rx="3" fill="#fff"/>`).join("")}`],
+  zebra: [256, 256, HEAD, `<clipPath id="colt"><rect x="6" y="6" width="244" height="244" rx="32"/></clipPath><g clip-path="url(#colt)"><g transform="translate(6 6) scale(.678) translate(-120 -146)">${street}</g></g><rect x="6" y="6" width="244" height="244" rx="32" fill="none" stroke="#fff" stroke-width="5"/>`],
 };
 
 const chosen = process.argv.slice(3);

@@ -1178,6 +1178,66 @@ test("strada: capcanele se rezolvă tras și atins; după minge nu se fuge", asy
   await p.context().close();
 });
 
+test("strada: Lio, lăsat din mână deasupra străzii, nu ajunge niciodată pe ea și nu e o reușită; lângă bunic, pe trotuar, da", async () => {
+  const lesson = CONTENT.obisnuite.find((l) => l.id === "strada-mana");
+  for (const [name, size] of Object.entries(SCREENS)) for (const n of [0, 1]) {
+    FILES.proba = { jocuri: [{ ...FAKE, niveluri: [{ titlu: "Unu", runde: Array(5).fill(lesson.practica[n]) }] }] };
+    const p = await page(size);
+    const index = read("assets/jocuri/index.json");
+    index.jocuri.push({ ...FAKE, niveluri: 3, fisier: "proba" });
+    await p.route("**/assets/jocuri/index.json*", (r) => r.fulfill({ json: index }));
+    await p.route("**/assets/jocuri/proba.json*", (r) => r.fulfill({ json: { jocuri: [{ ...FAKE, niveluri: [...FILES.proba.jocuri[0].niveluri, ...FAKE.niveluri.slice(1)] }] } }));
+    await p.route("**/manifeste/joc-proba.json*", (r) => r.fulfill({ json: { invata: {} } }));
+    await open(p, "proba-1");
+    const board = await p.locator(".strada-tabla").boundingBox();
+    const unit = board.width / 600;
+    const drop = async (x, y) => { // în unitățile tablei; întoarce unde a ajuns de jos Lio, cât e în mână
+      const b = await p.locator(".strada-lio").boundingBox();
+      await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+      await p.mouse.down();
+      await p.mouse.move(board.x + x * unit, board.y + y * unit, { steps: 6 });
+      await p.waitForTimeout(250);
+      const feet = await p.$eval(".luat", (g) => g.getBoundingClientRect().bottom);
+      await p.mouse.up();
+      return (feet - board.y) / unit;
+    };
+    for (const [x, y] of [[200, 300], [300, 300], [350, 300], [400, 300], [300, 240], [340, 240], [340, 390], [250, 390], [500, 350], [30, 380], [340, 100]]) {
+      const at = `${name}, ${n}: ${x},${y}`;
+      assert.ok(await drop(x, y) > 480, `${at}: Lio a ieșit de pe trotuar`);
+      await p.waitForFunction(() => !document.querySelector(".luat"));
+      assert.equal(await p.locator(".strada-lio").count(), 1, at);
+      assert.equal(await p.locator("#ask").textContent(), "Întâi îi dăm mâna bunicului.", at);
+      assert.equal(await stepsOf(p), 0, at);
+    }
+    assert.match(await p.getAttribute(".strada-lio", "class"), /is-hint/);
+    await drop(250, 440);
+    await p.waitForSelector(".strada-lio", { state: "detached" });
+    if (n === 0) await p.waitForFunction(() => document.querySelectorAll("#progress .is-on").length === 1);
+    assert.deepEqual(p.problems, []);
+    await p.context().close();
+  }
+});
+
+test("strada: cine apasă iar și iar săgețile când trebuie așteptat vede strălucind palma", async () => {
+  const p = await page(SCREENS.telefon);
+  const { press } = crossing;
+  const palm = () => p.$eval(".strada-stai", (n) => n.classList.contains("is-hint"));
+  for (const color of ["rosu", "clipeste"]) {
+    await openRound(p, "strada", roundWith("strada", { semafor: color }));
+    await press(p, "stai", "stanga");
+    assert.equal(await palm(), false, color);
+    await press(p, "dreapta");
+    assert.equal(await palm(), true, color);
+    await press(p, "stai");
+    assert.equal(await palm(), false, color);
+  }
+  await openRound(p, "strada-2", roundWith("strada-2", { vine: "stanga" })); // la fel când vine o mașină
+  await press(p, "stai", "stanga", "stanga", "stanga");
+  assert.equal(await palm(), true);
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
 test("strada: merge numai din tastatură și numai tras", async () => {
   const p = await page(SCREENS.calculator);
   await openRound(p, "strada-2", 0);

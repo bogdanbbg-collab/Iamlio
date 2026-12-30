@@ -872,7 +872,9 @@ window.Joaca = (function () {
 
   // Obiect care se trage cu degetul spre una dintre ținte: onDrop(ținta, obiectul din aer) hotărăște ce se întâmplă cu el
   // (.into, .eat sau .back); o simplă atingere cheamă onTap.
-  function draggable(node, targets, onDrop, onTap) {
+  // rule (opțional): cât de departe poate fi dus și ce înseamnă „la locul lui”. rule.path(x, y) = { x, y, hit } din mutarea degetului,
+  // iar rule.miss() se cheamă când a fost lăsat în altă parte.
+  function draggable(node, targets, onDrop, onTap, rule) {
     var start = null;
     var moved = false;
     var ghost = null;
@@ -917,20 +919,23 @@ window.Joaca = (function () {
         ghost = lift(node);
         ghost.grab();
       }
-      ghost.moveTo(x, y);
-      mark(targetAt(start.cx + x, start.cy + y));
+      var path = rule && rule.path(x, y);
+      ghost.moveTo(path ? path.x : x, path ? path.y : y);
+      mark(path ? (path.hit ? targets()[0] : null) : targetAt(start.cx + x, start.cy + y));
       if (ghost) ghost.near(near && (near.id === "game-lio" ? 0.62 : near.classList.contains("taie-prieten") ? 0.4 : Number(near.dataset.mic) || 0));
     });
     function release(event) {
       if (!start || event.pointerId !== start.id) return;
-      var hit = moved && targetAt(start.cx + event.clientX - start.x, start.cy + event.clientY - start.y);
+      var x = event.clientX - start.x, y = event.clientY - start.y;
+      var hit = moved && (rule ? rule.path(x, y).hit && targets()[0] : targetAt(start.cx + x, start.cy + y));
       start = null;
       mark(null);
       if (!moved) return;
       var mine = ghost;
       ghost = null;
-      if (event.type === "pointercancel" || locked || !hit) mine.back();
-      else onDrop(hit, mine);
+      if (event.type !== "pointercancel" && !locked && hit) { onDrop(hit, mine); return; }
+      mine.back();
+      if (rule && event.type !== "pointercancel" && !locked) rule.miss();
     }
     node.addEventListener("pointerup", release);
     node.addEventListener("pointercancel", release);

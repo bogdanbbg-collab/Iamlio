@@ -173,6 +173,7 @@ body.is-playing { overflow: hidden; }
 .choices-text .shape { width: 62%; height: 62%; }
 .choice:disabled { opacity: .35; }
 .choice.is-right { background: #CFF0C9; transform: scale(1.1); }
+.choices .choice.is-right:first-child { transform-origin: 0 50%; } /* crește spre joc, nu peste balon */
 
 .drag { touch-action: none; cursor: grab; }
 /* obiectul luat în mână (fără cartonașul lui) și cartonașul rămas gol; vezi lift() în joaca.js */
@@ -575,7 +576,7 @@ body.is-playing { overflow: hidden; }
   .game { display: grid; grid-template: auto 1fr / minmax(150px, 24vw) 1fr; column-gap: 12px; }
   .game-bar { grid-column: 1 / -1; }
   .exit-btn { min-height: 46px; }
-  .game-ask { flex-direction: column; justify-content: center; }
+  .game-ask { flex-direction: column; justify-content: center; position: relative; z-index: 2; } /* difuzorul balonului rămâne deasupra jocului */
   .game-lio { width: 100px; }
   .ask { padding: 8px 12px; font-size: 1rem; text-align: center; }
   .game-ask:has(.ask-long) .game-lio { width: 64px; }

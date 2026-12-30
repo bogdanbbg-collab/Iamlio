@@ -559,22 +559,23 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
 
 /* ---------- STRADA: tabla (600 x 540), perechea de mână, mașinile și cele patru butoane ---------- */
 .strada-joc { --buton: clamp(64px, min(20vw, 13vh), 116px); flex: 1; align-self: stretch; min-height: 0; display: grid; grid-template: auto auto / repeat(4, auto); gap: 14px clamp(8px, 2.4vw, 22px); place-content: center; place-items: center; padding: 14px 0 8px; container-type: size; }
-.strada-tabla { grid-column: 1 / -1; position: relative; width: min(100cqw, (100cqh - var(--buton) - 40px) * 10 / 9); aspect-ratio: 10 / 9; overflow: hidden; border-radius: 26px; background: #C6E8FA; box-shadow: 0 0 0 5px #fff, 0 10px 26px rgba(60, 40, 0, .22); }
+.strada-tabla { grid-column: 1 / -1; position: relative; --w: min(100cqw, (100cqh - var(--buton) - 40px) * 10 / 9); width: var(--w); aspect-ratio: 10 / 9; overflow: hidden; border-radius: 26px; background: #C6E8FA; box-shadow: 0 0 0 5px #fff, 0 10px 26px rgba(60, 40, 0, .22); }
 .strada-tabla > div, .strada-tabla > i, .strada-lucru, .strada-lio, .strada-loc { position: absolute; }
 .strada-tabla img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
 .strada-casa img { object-position: 50% 100%; }
 .strada-stalp { border-radius: 5px; background: linear-gradient(90deg, #A9B1C4, #5B6277); }
 .strada-semn img { filter: drop-shadow(0 2px 2px rgba(30, 40, 60, .3)); }
-.strada-semafor.e-clipeste img { animation: strada-clipeste 1.4s steps(1) infinite; }
-@keyframes strada-clipeste { 55% { opacity: .45; } }
+.strada-semafor img { position: absolute; inset: 0; }
+.strada-semafor.e-clipeste img:last-child { animation: strada-clipeste 1.4s steps(1) infinite; }
+@keyframes strada-clipeste { 55% { opacity: 0; } }
 /* unde nu s-a uitat încă, nu știe ce e: partea aceea stă în umbră, iar ochii de far o luminează */
-.strada-umbra { z-index: 3; top: 36%; bottom: 25%; width: 34%; display: grid; place-items: center; background: linear-gradient(90deg, rgba(28, 32, 66, .82) 45%, transparent); transition: opacity .35s; pointer-events: none; }
+.strada-umbra { z-index: 3; top: 40.6%; bottom: 26.4%; width: 34%; display: grid; place-items: center; background: linear-gradient(90deg, rgba(28, 32, 66, .82) 45%, transparent); transition: opacity .35s; pointer-events: none; }
 .strada-umbra.e-stanga { left: 0; }
 .strada-umbra.e-dreapta { right: 0; background: linear-gradient(-90deg, rgba(28, 32, 66, .82) 45%, transparent); }
-.strada-umbra b { margin-right: 34%; color: #FFE9A8; font: 800 clamp(1.5rem, 9cqw, 3.6rem)/1 var(--font); }
+.strada-umbra b { margin-right: 34%; color: #FFE9A8; font: 800 calc(var(--w) * .09)/1 var(--font); }
 .strada-umbra.e-dreapta b { margin: 0 0 0 34%; }
 .strada-umbra.e-ridicata, .strada-faruri { opacity: 0; }
-.strada-faruri { z-index: 1; top: 34%; bottom: 23%; width: 46%; background: linear-gradient(-90deg, rgba(255, 233, 130, .85), rgba(255, 240, 170, .5)); transition: opacity .35s; pointer-events: none; }
+.strada-faruri { z-index: 1; top: 40.6%; bottom: 26.4%; width: 46%; background: linear-gradient(-90deg, rgba(255, 233, 130, .85), rgba(255, 240, 170, .5)); transition: opacity .35s; pointer-events: none; }
 .strada-faruri.e-stanga { left: 0; clip-path: polygon(0 0, 100% 84%, 100% 92%, 0 100%); }
 .strada-faruri.e-dreapta { right: 0; background: linear-gradient(90deg, rgba(255, 233, 130, .85), rgba(255, 240, 170, .5)); clip-path: polygon(100% 0, 0 84%, 0 92%, 100% 100%); }
 .strada-faruri.e-aprinse { opacity: 1; }
@@ -598,19 +599,19 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
 .strada-lio { z-index: 6; border-radius: 28%; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; }
 .strada-lucru { z-index: 7; padding: 0; border: 0; border-radius: 34%; background: none; cursor: grab; touch-action: none; transition: left .5s ease, top .5s ease; }
 .strada-lucru img { filter: drop-shadow(0 2px 2px rgba(30, 30, 50, .35)); }
-.strada-lucru.e-telefon img { width: 50%; height: 50%; margin: 25%; }
+.strada-lucru.e-telefon img { width: 46%; height: 46%; margin: 27%; }
 .strada-lucru.e-minge { cursor: pointer; }
 .strada-lucru.e-minge img { width: 52%; height: 52%; margin: 24%; }
 .strada-lucru.e-dincolo { z-index: 1; }
 .strada-lucru.e-dincolo img { width: 38%; height: 38%; margin: 31%; }
 .joaca .strada-lio.is-lifted, .joaca .strada-lucru.is-lifted { background: none; box-shadow: none; }
-.luat img[src*="telefon"] { width: 50%; height: 50%; margin: 25%; }
+.luat img[src*="telefon"] { width: 46%; height: 46%; margin: 27%; }
 .strada-loc { z-index: 4; display: grid; grid-template-columns: 34% 34%; place-content: center; align-items: center; gap: 3%; padding: 0; border: 4px dashed #1B7F3B; border-radius: 50%; background: rgba(255, 255, 255, .72); cursor: pointer; }
 .strada-loc svg { display: block; width: 100%; height: auto; fill: #1B7F3B; }
 .strada-loc svg:first-child { margin-top: 40%; }
 /* stânga, dreapta, stânga iar: săgețile se umplu pe rând */
-.strada-pasi { z-index: 3; top: 3%; left: 38%; display: flex; gap: clamp(3px, 1cqw, 6px); padding: clamp(3px, 1cqw, 5px) clamp(6px, 2cqw, 10px); border-radius: 99px; background: rgba(255, 255, 255, .88); transform: translateX(-50%); }
-.strada-pasi i, .strada-sageata { display: block; width: clamp(12px, 4.6cqw, 30px); aspect-ratio: 1; background: #B9B4CC; clip-path: polygon(0 50%, 56% 4%, 56% 32%, 100% 32%, 100% 68%, 56% 68%, 56% 96%); }
+.strada-pasi { z-index: 3; top: 3%; left: 47%; display: flex; gap: calc(var(--w) * .01); padding: calc(var(--w) * .01) calc(var(--w) * .02); border-radius: 99px; background: rgba(255, 255, 255, .88); transform: translateX(-50%); }
+.strada-pasi i, .strada-sageata { display: block; width: calc(var(--w) * .046); aspect-ratio: 1; background: #B9B4CC; clip-path: polygon(0 50%, 56% 4%, 56% 32%, 100% 32%, 100% 68%, 56% 68%, 56% 96%); }
 .strada-pasi .e-dreapta, .strada-dreapta .strada-sageata { transform: scaleX(-1); }
 .strada-pasi .e-facut { background: #C2480A; }
 .strada-buton { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: var(--buton); height: var(--buton); padding: 0; border: 4px solid #fff; border-radius: 26%; background: #fff; font-size: calc(var(--buton) * .6); line-height: 1; cursor: pointer; touch-action: manipulation; box-shadow: 0 5px 0 rgba(43, 45, 66, .16); }
@@ -623,7 +624,7 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
 .strada-joc.e-numai { --buton: 0px; }
 @media (orientation: landscape) and (max-height: 520px) { /* telefon culcat: butoanele stau de o parte și de alta a străzii */
   .strada-joc { --buton: clamp(52px, min(26vh, 11vw), 84px); grid-template: 1fr 1fr / auto auto auto; gap: 10px 12px; padding: 6px 4px 6px 0; align-content: center; }
-  .strada-tabla { grid-area: 1 / 2 / 3 / 3; width: min(100cqw - 2 * var(--buton) - 32px, (100cqh - 22px) * 10 / 9); }
+  .strada-tabla { grid-area: 1 / 2 / 3 / 3; --w: min(100cqw - 2 * var(--buton) - 32px, (100cqh - 22px) * 10 / 9); }
   .strada-stanga { grid-area: 1 / 1; }
   .strada-dreapta { grid-area: 1 / 3; }
   .strada-stai { grid-area: 2 / 1; }
