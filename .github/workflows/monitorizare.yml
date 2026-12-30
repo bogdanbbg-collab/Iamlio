@@ -72,8 +72,11 @@ jobs:
             grep -Eq "Lumea lui Lio|Lio îți citește o poveste" "$dir/home" || problems="$problems\n- pagina principală nu are conținutul așteptat"
           fi
           story=""
+          # cu abonamentul pornit, prima poveste din bibliotecă poate fi încuiată: se verifică una gratuită
+          free=$(curl -fsS --max-time 20 "$SITE_URL/assets/cont.json" 2>/dev/null \
+            | python3 -c "import json,sys; print(json.load(sys.stdin)['gratuit']['povesti'][0])" 2>/dev/null) || free=""
           if fetch index "stories/index.json" "application/json"; then
-            story=$(python3 -c "import json,sys; s=json.load(open(sys.argv[1]))['stories']; print(s[0]['id'] if s else '')" "$dir/index" 2>/dev/null) \
+            story=$(python3 -c "import json,sys; s=json.load(open(sys.argv[1]))['stories']; print(sys.argv[2] or (s[0]['id'] if s else ''))" "$dir/index" "$free" 2>/dev/null) \
               || problems="$problems\n- biblioteca nu e JSON valid"
             [ -n "$story" ] || problems="$problems\n- biblioteca e goală"
           fi
@@ -99,10 +102,13 @@ jobs:
           [ "$code" = "401" ] || problems="$problems\n- previzualizarea fără parolă răspunde cu HTTP $code (trebuia 401)"
           code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "$SITE_URL/api/admin.php")
           [ "$code" = "401" ] || problems="$problems\n- panoul de administrare răspunde fără parolă (HTTP $code; trebuia 401)"
-          for private in citiri.json cheie.txt parola.json admin-info.json vizite.json erori.json pareri.json sesiuni.json; do
+          for private in citiri.json cheie.txt parola.json admin-info.json vizite.json erori.json pareri.json sesiuni.json \
+            abonament.json abonament-pornit secrete.php conturi.sqlite conturi.sqlite-wal intretinere.json continut/ copii/; do
             code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "$SITE_URL/api/data/$private")
             [ "$code" = "403" ] || [ "$code" = "404" ] || problems="$problems\n- api/data/$private e accesibil public (HTTP $code)"
           done
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "$SITE_URL/api/cont.php?f=stare") # 404 = abonament oprit sau în probă
+          [ "$code" = "200" ] || [ "$code" = "404" ] || problems="$problems\n- conturile nu răspund (api/cont.php: HTTP $code)"
           if [ -n "$problems" ]; then
             printf "Probleme găsite la %s:%b\n" "$(date -u '+%Y-%m-%d %H:%M UTC')" "$problems" | tee /tmp/probleme.md
             echo "ok=false" >> "$GITHUB_OUTPUT"

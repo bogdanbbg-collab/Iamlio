@@ -390,6 +390,29 @@ jobs:
             sleep 15
           done
 
+      # Conturile și abonamentul (planificare/conturi/SPEC.md): se pun abia acum, după teste, pe site-ul deja verificat. Cheile
+      # există doar în acest pas și ajung doar în api/data/secrete.php; în jurnal apar numai numele lor. Cu ABONAMENT nepus
+      # sau „oprit” nu se schimbă niciun fișier.
+      - name: Pune conturile și abonamentul (variabila ABONAMENT)
+        env:
+          ABONAMENT: ${{ vars.ABONAMENT }} # oprit | proba | pornit
+          PROBA_CARD: ${{ vars.PROBA_CARD }} # mereu | optional
+          STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+          DB_DSN: ${{ secrets.DB_DSN }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+        run: |
+          if [ ! -f scripts/abonament.py ]; then # la revenirea la o versiune de dinainte de conturi
+            [ -z "$ABONAMENT" ] || [ "$ABONAMENT" = "oprit" ] || echo "::warning::versiunea aleasă nu are conturi; site-ul se urcă fără ele"
+            exit 0
+          fi
+          python scripts/stories.py abonament build/site --secrete
+
       - name: Salvează reparațiile, imaginile, vocea, biblioteca și rapoartele în repository
         if: env.NORMAL == 'true'
         env:
@@ -443,6 +466,9 @@ jobs:
             api/data/*-stricat-*.json
             api/data/*.tmp
             api/data/copii/**
+            api/data/conturi.sqlite
+            api/data/conturi.sqlite-*
+            api/data/intretinere.json
 
       - name: Verifică site-ul live
         run: |
@@ -490,10 +516,31 @@ jobs:
             fetch "p/$first.html" | diff -q - "build/site/p/$first.html"
             fetch "stories/$first/audio/manifest.json" | diff -q - "build/site/stories/$first/audio/manifest.json"
           fi
-          for private in citiri.json cheie.txt parola.json admin-info.json vizite.json erori.json pareri.json sesiuni.json; do
+          for private in citiri.json cheie.txt parola.json admin-info.json vizite.json erori.json pareri.json sesiuni.json \
+            abonament.json abonament-pornit secrete.php conturi.sqlite conturi.sqlite-wal intretinere.json continut/ copii/; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "$SITE_URL/api/data/$private")
             [ "$code" = "403" ] || [ "$code" = "404" ] || { echo "::error::api/data/$private este accesibil public (HTTP $code)"; exit 1; }
           done
+          # abonamentul: starea cerută de variabilă e cea de pe server, iar conținutul încuiat chiar e încuiat
+          mod=$(cat build/site/api/data/abonament-pornit 2>/dev/null || echo oprit)
+          code=$(curl -s -o /dev/null -w "%{http_code}" "$SITE_URL/api/cont.php?f=stare")
+          case "$mod $code" in
+            "pornit 200"|"proba 404"|"oprit 404") ;;
+            "pornit 503") echo "::error::conturile nu merg pe server (HTTP 503): vezi „Conturi și abonament” în panoul de administrare"; exit 1 ;;
+            *) echo "::error::api/cont.php răspunde cu HTTP $code în modul „$mod”"; exit 1 ;;
+          esac
+          if [ "$mod" = pornit ]; then
+            while read -r locked; do
+              code=$(curl -s -o incuiat.txt -w "%{http_code}" "$SITE_URL/$locked")
+              case "$locked $code" in
+                stories/*\ 402) ;;
+                assets/*\ 200) grep -q '"incuiat":true' incuiat.txt || { echo "::error::$locked se vede întreg fără abonament"; exit 1; } ;;
+                *) echo "::error::$locked răspunde cu HTTP $code fără abonament"; exit 1 ;;
+              esac
+              code=$(curl -s -o /dev/null -w "%{http_code}" "$SITE_URL/api/data/continut/$locked")
+              [ "$code" = "403" ] || [ "$code" = "404" ] || { echo "::error::api/data/continut/$locked este accesibil public (HTTP $code)"; exit 1; }
+            done < <(python -c "import json; [print(f) for f in json.load(open('build/site/api/data/abonament.json'))['incuiate'][::10]]")
+          fi
           # .htaccess: fișierele ascunse blocate, antetele de securitate prezente, http:// trimis pe https://
           code=$(curl -s -o /dev/null -w "%{http_code}" "$SITE_URL/.htaccess")
           [ "$code" = "403" ] || [ "$code" = "404" ] || { echo "::error::.htaccess este accesibil public (HTTP $code)"; exit 1; }

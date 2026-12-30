@@ -91,6 +91,28 @@ def file_changed(rel, fallback=None):
     return fallback
 
 
+PREVIEW_PAGES = 2  # cât se vede dintr-o poveste cu abonament, în pagina ei și în llms-full.txt
+
+
+def write_locked(site, free, private):
+    """Cu abonamentul pornit: poveștile care nu sunt în `free` rămân în pagina lor și în llms-full.txt cu rezumatul, ce învață
+    copilul și primele două pagini. Textul lor întreg e în `private` (api/data/continut), nu în partea publică."""
+    site = Path(site)
+    base = base_url()
+    entries = json.loads((site / "stories" / "index.json").read_text(encoding="utf-8"))["stories"]
+    by_id = {}
+    for entry in entries:
+        path = Path("stories") / entry["id"] / "story.json"
+        by_id[entry["id"]] = json.loads((site / path if (site / path).is_file() else private / path).read_text(encoding="utf-8"))
+        entry["lastmod"] = last_changed(entry["id"], entry.get("published") or entry.get("created"))
+    write_story_pages(site, entries, by_id, base, free)
+    write_llms(site, entries, by_id, base, write_category_pages(site, entries, by_id, base, free), free)
+
+
+def is_free(sid, free):
+    return free is None or sid in free
+
+
 def write_all(site, entries, stories):
     """entries: intrările din stories/index.json (cu minutes, published, cover); stories: story.json publicate."""
     site = Path(site)
@@ -143,7 +165,7 @@ def write_thumbnails(site, entries):
 
 # ---------- paginile statice ale poveștilor ----------
 
-def write_story_pages(site, entries, by_id, base):
+def write_story_pages(site, entries, by_id, base, free=None):
     from PIL import Image, ImageOps
 
     folder = site / "p"
@@ -155,13 +177,14 @@ def write_story_pages(site, entries, by_id, base):
         sid = story["id"]
         cover_rel = story["cover"]["image"]
         cover = site / "stories" / sid / plain_image(cover_rel)
-        with Image.open(cover) as image:
-            card = ImageOps.fit(image.convert("RGB"), (1200, 630), Image.LANCZOS, centering=(0.5, 0.4))
-            card.save(folder / f"{sid}.jpg", "JPEG", quality=82, optimize=True, progressive=True)
+        if free is None:  # a doua oară (write_locked) imaginile sunt deja făcute
+            with Image.open(cover) as image:
+                card = ImageOps.fit(image.convert("RGB"), (1200, 630), Image.LANCZOS, centering=(0.5, 0.4))
+                card.save(folder / f"{sid}.jpg", "JPEG", quality=82, optimize=True, progressive=True)
         card_version = hashlib.sha1((folder / f"{sid}.jpg").read_bytes()).hexdigest()[:10]
         others = [e for e in entries if e["id"] != sid]
         (folder / f"{sid}.html").write_text(
-            story_page(story, entry, others, base, css_version, card_version), encoding="utf-8")
+            story_page(story, entry, others, base, css_version, card_version, not is_free(sid, free)), encoding="utf-8")
 
 
 def site_header(root=""):
@@ -185,7 +208,7 @@ def dialogue_lines(text):
     return re.split(r"(?<=[.!?…:”\"]) +(?=— )", text.strip())
 
 
-def story_page(story, entry, others, base, css_version, card_version):
+def story_page(story, entry, others, base, css_version, card_version, locked=False):
     sid = story["id"]
     url = story_url(base, sid)
     title, summary = escape(story["title"]), escape(story.get("summary") or "")
@@ -217,16 +240,22 @@ def story_page(story, entry, others, base, css_version, card_version):
     }
     if story.get("moral"):
         data["abstract"] = story["moral"]
+    if locked:  # așa recunosc motoarele de căutare un text cu abonament (nu o pagină care ascunde ceva)
+        data["isAccessibleForFree"] = False
+        data["hasPart"] = {"@type": "WebPageElement", "isAccessibleForFree": False, "cssSelector": ".cu-abonament"}
     # „</” nu are voie să apară în <script>: o poveste nu poate închide blocul de date
     json_ld = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     pages = "\n".join("      <p>" + "<br>\n      ".join(escape(line) for line in dialogue_lines(p.get("text") or "")) + "</p>"
-                      for p in story.get("pages") or [])
+                      for p in (story.get("pages") or [])[:PREVIEW_PAGES if locked else None])
     learn = "".join(f"<li>{escape(x)}</li>" for x in learning)
     facts = " · ".join([f"~{minutes} minute"] + [
         f'<a href="../{CATEGORY_PAGES[c][0]}.html">{escape(canon.CATEGORIES[c][0])}</a>'
         for c in story.get("categories") or [] if c in CATEGORY_PAGES and c in canon.CATEGORIES])
     more = "\n".join(f'      <li><a href="{escape(e["id"])}.html">{escape(e["title"])}</a></li>' for e in others)
     moral = f'\n      <p class="moral">{escape(story["moral"])}</p>' if story.get("moral") else ""
+    if locked:
+        moral = ('\n      <p class="moral cu-abonament">Povestea continuă în cartea lui Lio, cu imagini și cu voce. '
+                 'Se deschide cu abonamentul Iamlio.</p>')
     return f"""<!doctype html>
 <html lang="ro">
 <head>
@@ -287,7 +316,7 @@ def story_page(story, entry, others, base, css_version, card_version):
 
 # ---------- paginile pe categorii ----------
 
-def write_category_pages(site, entries, by_id, base):
+def write_category_pages(site, entries, by_id, base, free=None):
     """<adresă>.html pentru fiecare categorie cu povești (ex. povesti-de-culcare.html). Întoarce [(categorie, povești)]."""
     css = site / "assets" / "css" / "pagina.css"
     css_version = hashlib.sha1(css.read_bytes()).hexdigest()[:10] if css.exists() else "1"
@@ -299,11 +328,11 @@ def write_category_pages(site, entries, by_id, base):
     for category, members in pages:
         others = [c for c, _ in pages if c != category]
         (site / f"{CATEGORY_PAGES[category][0]}.html").write_text(
-            category_page(category, members, others, base, css_version), encoding="utf-8")
+            category_page(category, members, others, base, css_version, free is not None), encoding="utf-8")
     return pages
 
 
-def category_page(category, members, others, base, css_version):
+def category_page(category, members, others, base, css_version, paid=False):
     slug, heading, intro = CATEGORY_PAGES[category]
     url = category_url(base, category)
     emoji = canon.CATEGORIES.get(category, ("", ""))[1]
@@ -332,7 +361,7 @@ def category_page(category, members, others, base, css_version):
         <p class="facts">~{e.get("minutes") or 5} minute · <a class="listen" href="poveste.html?id={escape(e["id"])}">▶ Citește cu Lio</a></p>
       </li>""")
     more = "".join(f'<li><a href="{CATEGORY_PAGES[c][0]}.html">{escape(CATEGORY_PAGES[c][1])}</a></li>' for c in others)
-    description = escape(f"{intro} {len(members)} povești gratuite, citite cu voce de Lio.")
+    description = escape(f"{intro} {len(members)} povești{'' if paid else ' gratuite'}, citite cu voce de Lio.")
     return f"""<!doctype html>
 <html lang="ro">
 <head>
@@ -427,7 +456,7 @@ def write_robots(site, base):
 
 # ---------- llms.txt pentru asistenții AI ----------
 
-def write_llms(site, entries, by_id, base, categories=()):
+def write_llms(site, entries, by_id, base, categories=(), free=None):
     lines = [f"# {SITE_NAME}", "",
              f"> {SITE_NAME} ({base}) este o bibliotecă gratuită de povești ilustrate pentru copii, în limba română. "
              "Fiecare poveste este citită cu voce caldă de Lio, un pui de leu, iar paginile "
@@ -471,6 +500,10 @@ def write_llms(site, entries, by_id, base, categories=()):
         learning = [x for x in story.get("learning") or [] if isinstance(x, str)]
         if learning:
             full += ["Ce învață copilul:", *[f"- {x}" for x in learning], ""]
+        if not is_free(story["id"], free):
+            full += [p.get("text") or "" for p in (story.get("pages") or [])[:PREVIEW_PAGES]]
+            full += ["", "(Începutul poveștii. Restul se citește pe site, cu abonamentul Iamlio.)", ""]
+            continue
         full += [p.get("text") or "" for p in story.get("pages") or []]
         if story.get("moral"):
             full += ["", f"Morala: {story['moral']}"]

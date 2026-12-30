@@ -5,6 +5,8 @@ Comenzi:
   prepare   repară automat poveștile, generează imaginile lipsă (dacă e configurat), optimizează, verifică
             și scrie rapoartele din rapoarte/ (folosit la publicare)
   stage     copiază în build/site doar ce se publică (poveștile care trec verificarea)
+  abonament <folder> [--secrete]  pune conturile și abonamentul (variabila ABONAMENT: proba | pornit) pe un site pregătit de
+            „stage”; --secrete scrie și cheile, doar chiar înainte de urcarea pe host
   status    iese cu eroare dacă vreo poveste nu trece verificarea
   new "Titlu"   creează o poveste nouă din șablon (public/stories/<id>/)
   template  regenerează sablon/story.json din scripts/canon.py
@@ -26,6 +28,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
+import abonament
 import canon
 import consum
 import imagini
@@ -34,6 +37,11 @@ import loturi
 import pregatire
 import seo
 import voce
+
+try:
+    import interfata  # paginile și scripturile conturilor (planificare/conturi/SPEC.md, secțiunea 8)
+except ImportError:
+    interfata = None
 
 ROOT = Path(__file__).resolve().parent.parent
 STORIES_DIR = ROOT / "public" / "stories"
@@ -911,16 +919,41 @@ def cmd_stage():
     stage_previews(previews)
     lectii.write_views(BUILD_DIR / "assets")
     lectii.write_versions(BUILD_DIR / "assets")
+    if interfata:
+        interfata.prepare(BUILD_DIR, "oprit")  # paginile de cont se pun abia de cmd_abonament
     add_asset_versions(BUILD_DIR)
     library = json.loads((BUILD_DIR / "stories" / "index.json").read_text(encoding="utf-8"))
     seo.write_all(BUILD_DIR, library.get("stories") or [], published)
     # la final, ca să prindă și paginile făcute de seo.py (p/, categoriile) și manifestul aplicației
-    add_image_versions([*BUILD_DIR.glob("*.html"), *BUILD_DIR.glob("*/*.html"), *BUILD_DIR.glob("metoda/*/*.html"),
-                        BUILD_DIR / "manifest.webmanifest"],
-                       image_versions(BUILD_DIR))
+    add_image_versions(html_files(BUILD_DIR), image_versions(BUILD_DIR))
     write_admin_info(entries, personal, invalid, waiting)  # la final, ca mărimea site-ului să includă tot
     print(f"Pregătit pentru publicare: {BUILD_DIR} ({len(entries)} povești pe site)")
+    return cmd_abonament(BUILD_DIR)
+
+
+def cmd_abonament(site, secrets=False):
+    """Pune conturile și abonamentul (variabila ABONAMENT: proba | pornit) pe un site gata pregătit; la „oprit” nu schimbă nimic."""
+    site = Path(site)
+    wanted = abonament.mode()
+    if wanted == "oprit":
+        print("[abonament] oprit: site-ul rămâne neschimbat")
+        return 0
+    free = abonament.prepare(site, wanted)
+    if interfata:
+        interfata.prepare(site, wanted)
+    add_asset_versions(site)  # paginile și scripturile noi primesc și ele ?v=…
+    if wanted == "pornit":
+        seo.write_locked(site, set(free["povesti"]), site / "api" / "data" / "continut")
+    add_image_versions(html_files(site), image_versions(site))
+    if interfata:
+        interfata.finish(site, wanted)
+    if secrets:
+        abonament.write_secrets(site)
     return 0
+
+
+def html_files(site):
+    return [*site.glob("*.html"), *site.glob("*/*.html"), *site.glob("metoda/*/*.html"), site / "manifest.webmanifest"]
 
 
 def admin_password():
@@ -1049,8 +1082,9 @@ def add_asset_versions(site):
     """style.css → style.css?v=<amprentă>: după o actualizare, browserele iau sigur fișierele noi, toate odată."""
     versions = image_versions(site)
     # întâi imaginile din CSS și JS (le schimbă conținutul, deci și amprenta), apoi CSS-ul și JS-ul din pagini
-    add_image_versions([f for f in (site / "assets").rglob("*") if f.suffix in (".css", ".js")], versions)
     common = site / "assets" / "js" / "iamlio.js"
+    done = common.is_file() and "var IMAGE_VERSIONS = {};" not in common.read_text(encoding="utf-8")  # a doua oară (cmd_abonament)
+    add_image_versions([f for f in (site / "assets").rglob("*") if f.suffix in (".css", ".js") and not (done and f == common)], versions)
     if common.is_file():  # pentru adresele compuse în JS: Iamlio.versioned("assets/img/lume/" + nume + ".webp")
         dynamic = {path: v for path, v in versions.items() if path.startswith("assets/img/lume/") or path.endswith("/")}
         dynamic.update(puzzle_versions(site))
@@ -1766,6 +1800,8 @@ def main():
         return cmd_prepare()
     if command == "stage":
         return cmd_stage()
+    if command == "abonament" and len(sys.argv) > 2:
+        return cmd_abonament(sys.argv[2], "--secrete" in sys.argv[3:])
     if command == "status":
         return cmd_status()
     if command == "optimize":
