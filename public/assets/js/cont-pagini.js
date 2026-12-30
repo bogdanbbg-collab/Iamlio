@@ -1,6 +1,6 @@
 /* Paginile părintelui: contul (cont/), butoanele din abonament/ și funcția de retragere (retragere.html).
    Starea, cererile și progresul sunt în cont.js; aici e doar ce se vede. Ecranele contului, după ce e în adresă:
-   #intrare, #inregistrare, #parola-uitata; din mailuri #confirmare=<cod>, #parola-noua=<cod>, #email-nou=<cod> (codul se folosește doar la
+   #intrare, #inregistrare, #parola-uitata; din mailuri #confirmare=<cod>, #parola-noua=<cod>, #email-nou=<cod>, #opreste-email=<cod> (codul se folosește doar la
    apăsarea butonului); la întoarcerea de la Stripe ?abonare=gata sau ?abonare=renuntat. */
 (function () {
   "use strict";
@@ -247,13 +247,12 @@
 
   function register() {
     show("Fă-ți un cont", [
-      p("", "Contul e al tău, al părintelui. Ne trebuie doar o adresă de email. Nu te întrebăm nimic despre copil."),
+      p("", "Ne trebuie doar emailul tău, al părintelui. Parola ți-o alegi din mailul pe care îl primești. Nu te întrebăm nimic despre copil."),
       form([
         field({ name: "email", label: "Email", type: "email", auto: "username" }),
-        field({ name: "parola", label: "Alege o parolă", type: "password", auto: "new-password", hint: "Cel puțin " + MIN + " caractere. Trei-patru cuvinte la întâmplare sunt o parolă bună." }),
         check("termeni", ["Am cel puțin 18 ani și sunt de acord cu ", newTab("termeni.html", "termenii"), ". Am citit ", newTab("confidentialitate.html", "ce date păstrați"), "."])
       ], "Fă-mi cont", function (v) {
-        return C.api("cont", "inregistrare", { email: v.email, parola: v.parola, termeni: v.termeni, versiune_termeni: TERMS, progres: C.collect() });
+        return C.api("cont", "inregistrare", { email: v.email, termeni: v.termeni, versiune_termeni: TERMS });
       }, function (answer, v) { checkMail(v.email); }),
       p("cont-legaturi", "Contul e gratuit. Proba o pornești tu, după aceea."),
       p("cont-legaturi", "Ai deja cont? ", goLink("intrare", "Intră"))], "lio-cap");
@@ -268,7 +267,8 @@
 
   function checkMail(email) {
     show("Uită-te în mail", [
-      p("", "Am trimis un mesaj la ", strong(email), ". Deschide-l și apasă butonul din el, apoi contul e gata."),
+      p("", "Am trimis un mesaj la ", strong(email), ". Apasă butonul din el, alege-ți parola și contul e gata."),
+      p("", "Stelele copilului de pe acest dispozitiv nu se pierd: ajung în cont când intri de aici."),
       p("cont-mic", "Nu a venit în câteva minute? Uită-te și în „Spam” sau „Promoții”. Linkul merge 24 de ore."),
       again(email),
       p("cont-legaturi", "Adresa e greșită? ", goLink("inregistrare", "Scrie-o din nou"))], "lio-arata");
@@ -292,10 +292,16 @@
   }
 
   // Codurile din mail se folosesc doar la apăsarea butonului: programele care verifică mailurile deschid singure linkurile.
-  function confirm(code, title, text, label, note) {
-    show(title, [p("", text), action("pill", label, function () { return C.api("cont", "confirmare", { cod: code }); }, function () {
-      enter(note);
-    }), p("cont-legaturi", "Linkul nu mai merge? ", goLink("retrimite", "Cere altul"))], "lio-arata");
+  function confirm(code) {
+    show("Mai e un pas", [p("", "Alege-ți parola și contul e gata."), form([
+      field({ name: "parola", label: "Parola", type: "password", auto: "new-password", hint: "Cel puțin " + MIN + " caractere. Trei-patru cuvinte la întâmplare sunt o parolă bună." })
+    ], "Gata, fă-mi contul", function (v) { return C.api("cont", "confirmare", { cod: code, parola: v.parola }); }, function () { enter("Contul e gata. Bine ai venit!"); }),
+    p("cont-legaturi", "Linkul nu mai merge? ", goLink("retrimite", "Cere altul"))], "lio-arata");
+  }
+
+  // Emailul nou, confirmat sau oprit: cine apasă poate să nu fie intrat în cont pe acest dispozitiv.
+  function emailLink(call, code, title, text, label, note) {
+    show(title, [p("", text), action("pill", label, function () { return C.api("cont", call, { cod: code }); }, function () { enter(note); })], "lio-arata");
   }
 
   function resend() {
@@ -341,7 +347,7 @@
 
   function account(note) {
     var state = C.state();
-    if (!state.autentificat) { login(state.necunoscut && "Nu am ajuns la server. Verifică internetul și mai încearcă."); return; }
+    if (!state.autentificat) { login(note || (state.necunoscut && "Nu am ajuns la server. Verifică internetul și mai încearcă.")); return; }
     show("Contul tău", [
       note && p("cont-nota", note),
       C.conflict() && whose(),
@@ -405,12 +411,12 @@
     return action(className || "pill pill-alt", text, function () { return C.api("abonament", "portal", {}).then(stripeOnly); }, toStripe);
   }
 
-  function cancel(until, trial) {
+  function cancel(until, trial, now) {
     var box = el("div", "cont-fapta");
     var first = button("pill pill-alt", "Anulează abonamentul", function () {
       first.hidden = true;
       var ask = el("div", "cont-sigur");
-      ask.appendChild(p("", trial ? "Nu plătești nimic. " : "Nu mai plătești nimic. ", until ? "Totul rămâne deschis până pe " + until + "." : "Totul rămâne deschis până la sfârșitul perioadei."));
+      ask.appendChild(p("", trial ? "Nu plătești nimic. " : "Nu mai plătești nimic. ", now ? "Abonamentul se oprește pe loc și rămâne partea gratuită." : until ? "Totul rămâne deschis până pe " + until + "." : "Totul rămâne deschis până la sfârșitul perioadei."));
       var yes = action("pill", "Da, anulează", function () { return C.api("abonament", "anuleaza", {}); }, function () {
         C.refresh().then(function () { account("Abonamentul e anulat. Ți-am trimis și un mail."); });
       });
@@ -426,7 +432,7 @@
     });
   }
 
-  function withdraw() { return p("cont-mic", "Ești în primele 14 zile și vrei banii înapoi? ", link("retragere.html", "Retrage-te din contract aici")); }
+  function withdraw() { return p("cont-mic", "Au trecut cel mult 14 zile de la prima plată și vrei banii înapoi? ", link("retragere.html", "Retrage-te din contract aici")); }
 
   function status(kind, text) { return add(el("p", "cont-eticheta e-" + kind), document.createTextNode(text)); }
 
@@ -436,7 +442,7 @@
     if (s.stare === "plata-esuata") {
       return [status("atent", "Plata nu a trecut"),
         p("", "Se mai întâmplă: card expirat sau fără bani destui. ", until ? "Totul rămâne deschis până pe " + until + "." : "Totul rămâne deschis câteva zile.", " Verifică metoda de plată."),
-        portal("Schimbă cardul", "pill"), cancel(until), withdraw()];
+        portal("Schimbă cardul", "pill"), cancel(until, false, true), withdraw()];
     }
     if (s.stare === "anulat" || ((s.stare === "proba" || s.stare === "activ") && s.se_reinnoieste === false)) {
       if (state.acces !== "tot") return [status("oprit", "Încheiat")].concat(start(state));
@@ -484,7 +490,7 @@
   function emailForm() {
     return form([field({ name: "email", label: "Emailul nou", type: "email", auto: "email" }), field({ name: "parola", label: "Parola de acum", type: "password", auto: "current-password" })],
       "Schimbă emailul", function (v) { return C.api("cont", "schimba-email", { parola: v.parola, email: v.email }); }, function (answer, v) {
-        account("Am trimis un mail la " + v.email + ". Emailul se schimbă după ce apeși butonul din el.");
+        account("Am trimis un mail la " + v.email + ". Emailul se schimbă după ce apeși butonul din el. Pe adresa veche ajunge un link cu care poți opri schimbarea.");
       });
   }
 
@@ -541,12 +547,13 @@
 
   function route() {
     var hash = location.hash.slice(1);
-    var code = /^(confirmare|parola-noua|resetare|email-nou)=([A-Za-z0-9_-]+)$/.exec(hash);
+    var code = /^(confirmare|parola-noua|resetare|email-nou|opreste-email)=([A-Za-z0-9_-]+)$/.exec(hash);
     var back = /[?&]abonare=(gata|renuntat)/.exec(location.search);
     var inside = C.state().autentificat;
     if (code) {
-      if (code[1] === "confirmare") confirm(code[2], "Mai e un pas", "Apasă butonul și contul tău e gata.", "Confirmă contul", "Contul e gata. Bine ai venit!");
-      else if (code[1] === "email-nou") confirm(code[2], "Emailul nou", "Apasă butonul ca să folosim de acum adresa aceasta.", "Confirmă emailul", "Emailul e schimbat.");
+      if (code[1] === "confirmare") confirm(code[2]);
+      else if (code[1] === "opreste-email") emailLink("opreste-email", code[2], "Oprești schimbarea emailului?", "Cineva a cerut ca acest cont să treacă pe altă adresă. Dacă nu ai fost tu, oprește schimbarea.", "Oprește schimbarea", "Am oprit schimbarea: contul rămâne pe adresa ta. Dacă nu tu ai cerut-o, schimbă-ți și parola.");
+      else if (code[1] === "email-nou") emailLink("confirmare", code[2], "Emailul nou", "Apasă butonul ca să folosim de acum adresa aceasta.", "Confirmă emailul", "Emailul e schimbat.");
       else newPassword(code[2]);
     } else if (back && inside) {
       if (back[1] === "gata") waitForStripe();
@@ -607,6 +614,8 @@
       head.tabIndex = -1;
       add(node, head,
         p("", "Înregistrată pe ", strong(day(when.toISOString()) + ", ora " + when.toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit" })), "."),
+        answer.data.numar && p("", "Numărul cererii: ", strong(answer.data.numar), "."),
+        p("", answer.data.oprit ? "Abonamentul s-a oprit. Dacă ai plătit, banii se întorc pe card în cel mult 14 zile." : "Verificăm cererea și îți răspundem pe mail. Dacă ai plătit, banii se întorc pe card în cel mult 14 zile."),
         p("", "Îți trimitem confirmarea la ", strong(kept.email), ". Dacă nu vine în câteva minute, uită-te în „Spam” sau scrie-ne la ", link("mailto:contact@iamlio.ro", "contact@iamlio.ro"), "."));
       place(node);
       head.focus();

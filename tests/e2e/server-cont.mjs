@@ -71,24 +71,31 @@ export async function start(folder, site, { cookie = "iamlio_sesiune" } = {}) {
           : { autentificat: false, email: null, confirmat: false, acces: "gratuit", abonament: { stare: "fara", pana_la: null, se_reinnoieste: false, proba_disponibila: true }, progres_versiune: 0 }];
       }
       if (f === "inregistrare") {
-        if ((body.parola || "").length < 10) return bad(422, "parola-scurta", "Parola are nevoie de cel puțin 10 caractere.", "parola");
-        if (body.parola === "parola12345") return bad(422, "parola-cunoscuta", "Parola asta e folosită de prea mulți. Alege alta.", "parola");
-        if (!body.termeni) return bad(422, "termeni", "Bifează acordul.", "termeni");
-        if (!s.conturi[body.email]) { s.cont(body.email, { parola: body.parola, confirmat: false, date: merge(EMPTY(), body.progres || EMPTY()), versiune: 1 }); s.coduri["cod-" + body.email.split("@")[0]] = ["confirmare", body.email]; }
+        if (body.parola || body.progres) return bad(400, "date-gresite", "Doar emailul și termenii.");
+        if (!body.termeni) return bad(400, "termeni", "Bifează acordul.", "termeni");
+        if (!s.conturi[body.email]) { s.cont(body.email, { parola: null, confirmat: false }); s.coduri["cod-" + body.email.split("@")[0]] = ["confirmare", body.email]; }
         return [200, { ok: true }];
       }
       if (f === "retrimite" || f === "parola-uitata") { if (s.conturi[body.email]) s.coduri["alt-cod"] = [f === "retrimite" ? "confirmare" : "resetare", body.email]; return [200, { ok: true }]; }
       if (f === "confirmare" || f === "parola-noua") {
         const found = s.coduri[body.cod];
         if (!found || (f === "parola-noua") !== (found[0] === "resetare")) return bad(400, "cod-gresit", "Linkul a expirat sau a fost deja folosit.");
+        if (found[0] === "confirmare" && body.parola === "parola12345") return bad(400, "parola-slaba", "Parola asta e folosită de prea mulți. Alege alta.", "parola");
+        if (found[0] === "confirmare" && (body.parola || "").length < 10) return bad(400, "parola-slaba", "Parola are nevoie de cel puțin 10 caractere.", "parola");
         delete s.coduri[body.cod];
+        if (found[0] === "email-nou") return [200, { ok: true }]; // fără sesiune
         if (f === "parola-noua") {
           s.conturi[found[1]].parola = body.parola;
           for (const [code, email] of Object.entries(s.sesiuni)) if (email === found[1]) delete s.sesiuni[code];
           return [200, { ok: true }];
         }
-        s.conturi[found[1]].confirmat = true;
+        Object.assign(s.conturi[found[1]], { confirmat: true, parola: body.parola });
         return enter(found[1]);
+      }
+      if (f === "opreste-email") {
+        if (!s.coduri[body.cod] || s.coduri[body.cod][0] !== "opreste-email") return bad(400, "cod-gresit", "Linkul a expirat sau a fost deja folosit.");
+        delete s.coduri[body.cod];
+        return [200, { ok: true }];
       }
       if (f === "intrare") {
         const a = s.conturi[body.email];
@@ -107,7 +114,7 @@ export async function start(folder, site, { cookie = "iamlio_sesiune" } = {}) {
       }
     }
     if (file === "abonament") {
-      if (f === "retragere") { s.retrageri.push(body); return [200, { ok: true, primit: now() }]; }
+      if (f === "retragere") { s.retrageri.push(body); return [200, { ok: true, numar: "A1B2C3D4", primit: new Date().toISOString(), oprit: !!me }]; }
       if (!mine()) return bad(401, "neautentificat", "Intră în cont.");
       if (f === "porneste") return [200, { adresa: "https://checkout.stripe.com/c/pay/cs_test_1" }];
       if (f === "portal") return [200, { adresa: "https://billing.stripe.com/p/session/1" }];

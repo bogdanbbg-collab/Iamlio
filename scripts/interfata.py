@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Interfața conturilor și a abonamentului, la publicare (planificare/conturi/SPEC.md, secțiunile 1 și 8).
 
-`stories.py stage` o cheamă de două ori: prepare(site, mod) înainte de amprentele fișierelor și finish(site, mod) după
-paginile făcute de seo.py. Modul vine din variabila ABONAMENT:
+`stories.py stage` cheamă prepare(site, "oprit"), iar `stories.py abonament` pune modul din variabila ABONAMENT peste site-ul gata
+pregătit: prepare(site, mod) înainte de amprentele fișierelor și finish(site, mod) la sfârșit:
 - oprit (implicit): paginile, scripturile și stilul conturilor se scot din ce se publică; restul rămâne neatins;
 - proba: paginile există, dar conținutul lor stă într-un <template>, arătat de cont.js doar cu cookie-ul de probă; noindex;
 - pornit: se văd pentru toată lumea; textele „gratuit, fără cont” se schimbă după planificare/conturi/texte.json.

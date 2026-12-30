@@ -29,7 +29,6 @@ from pathlib import Path
 import canon
 import consum
 import imagini
-import interfata
 import lectii
 import loturi
 import pregatire
@@ -912,11 +911,9 @@ def cmd_stage():
     stage_previews(previews)
     lectii.write_views(BUILD_DIR / "assets")
     lectii.write_versions(BUILD_DIR / "assets")
-    interfata.prepare(BUILD_DIR)  # paginile de cont și abonament, după modul din ABONAMENT
     add_asset_versions(BUILD_DIR)
     library = json.loads((BUILD_DIR / "stories" / "index.json").read_text(encoding="utf-8"))
     seo.write_all(BUILD_DIR, library.get("stories") or [], published)
-    interfata.finish(BUILD_DIR)
     # la final, ca să prindă și paginile făcute de seo.py (p/, categoriile) și manifestul aplicației
     add_image_versions([*BUILD_DIR.glob("*.html"), *BUILD_DIR.glob("*/*.html"), *BUILD_DIR.glob("metoda/*/*.html"),
                         BUILD_DIR / "manifest.webmanifest"],

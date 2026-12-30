@@ -317,28 +317,67 @@ test("înregistrare → mail → confirmare la apăsarea butonului; progresul de
   const p = await open("/cont/#inregistrare", { keep: { "iamlio-stele": JSON.stringify(stars), "iamlio-progres": progress(stars) } });
   await heading(p, "Fă-ți un cont");
   await p.locator("form .pill").click();
-  assert.equal(await p.locator('[aria-invalid="true"]').count(), 3);
+  assert.equal(await p.locator('[aria-invalid="true"]').count(), 2);
+  assert.equal(await p.locator("form input[type=password]").count(), 0, "un singur câmp: emailul");
   assert.equal(await p.evaluate(() => document.activeElement.name), "email");
   await p.fill("[name=email]", "mara@exemplu.ro");
-  await p.fill("[name=parola]", "parola12345");
   await p.check("[name=termeni]");
-  await p.press("[name=parola]", "Enter");
-  await p.getByText("Alege alta").waitFor();
-  assert.equal(await p.evaluate(() => document.activeElement.name), "parola");
-  await p.fill("[name=parola]", "trei leneși la soare");
-  await p.press("[name=parola]", "Enter");
+  await p.press("[name=email]", "Enter");
   await heading(p, "Uită-te în mail");
   assert.ok((await p.locator("main").innerText()).includes("mara@exemplu.ro"));
+  assert.deepEqual(on.cereri.find((c) => c.f === "inregistrare").corp, { email: "mara@exemplu.ro", termeni: true, versiune_termeni: "1" });
 
   await p.goto(`${on.adresa}/cont/#confirmare=cod-mara`);
   await p.reload();
   await heading(p, "Mai e un pas");
   assert.equal(on.conturi["mara@exemplu.ro"].confirmat, false, "linkul singur nu confirmă nimic");
-  await p.getByRole("button", { name: "Confirmă contul" }).click();
+  await p.fill("[name=parola]", "parola12345");
+  await p.press("[name=parola]", "Enter");
+  await p.getByText("Alege alta").waitFor();
+  assert.equal(await p.evaluate(() => document.activeElement.name), "parola");
+  await p.fill("[name=parola]", "trei leneși la soare");
+  await p.press("[name=parola]", "Enter");
   await heading(p, "Contul tău");
   assert.ok(!p.url().includes("cod-mara"), "codul nu rămâne în adresă");
   await p.waitForFunction(() => localStorage.getItem("iamlio-cont-trimis"));
   assert.equal(on.conturi["mara@exemplu.ro"].date.progres.a["lectie-silabe-doua"].s, 2);
+  await closeAll();
+});
+
+test("mailul deschis pe alt dispozitiv: progresul de pe cel vechi ajunge în cont la prima intrare de acolo", async () => {
+  const stars = { "joc-hraneste-1": 3 };
+  const old = await open("/cont/#inregistrare", { keep: { "iamlio-stele": JSON.stringify(stars), "iamlio-progres": progress(stars) } });
+  await old.fill("[name=email]", "telefon@exemplu.ro");
+  await old.check("[name=termeni]");
+  await old.press("[name=email]", "Enter");
+  await heading(old, "Uită-te în mail");
+  const other = await open("/cont/#confirmare=cod-telefon");
+  await other.fill("[name=parola]", PASSWORD);
+  await other.press("[name=parola]", "Enter");
+  await heading(other, "Contul tău");
+  assert.deepEqual(on.conturi["telefon@exemplu.ro"].date.progres.a, {});
+  await old.goto(`${on.adresa}/cont/#intrare`);
+  await old.fill("[name=email]", "telefon@exemplu.ro");
+  await old.fill("[name=parola]", PASSWORD);
+  await old.press("[name=parola]", "Enter");
+  await heading(old, "Contul tău");
+  await old.waitForFunction(() => localStorage.getItem("iamlio-cont-trimis"));
+  assert.equal(on.conturi["telefon@exemplu.ro"].date.progres.a["joc-hraneste-1"].s, 3);
+  await closeAll();
+});
+
+test("emailul nou se confirmă și schimbarea se poate opri, și fără intrare în cont", async () => {
+  on.coduri["cod-email"] = ["email-nou", NOU];
+  on.coduri["cod-stop"] = ["opreste-email", NOU];
+  for (const [hash, label, text] of [["email-nou=cod-email", "Confirmă emailul", "Emailul e schimbat."], ["opreste-email=cod-stop", "Oprește schimbarea", "Am oprit schimbarea"]]) {
+    const p = await open(`/cont/#${hash}`);
+    await audit(p, hash);
+    assert.ok(on.coduri[hash.split("=")[1]], "linkul singur nu face nimic");
+    await p.getByRole("button", { name: label }).click();
+    await p.getByText(text).waitFor();
+    await heading(p, "Intră în cont");
+    assert.ok(!p.url().includes("cod-"));
+  }
   await closeAll();
 });
 
@@ -464,6 +503,8 @@ test("retragerea: fără cont, întâi declarația, apoi „Confirmă retragerea
   await audit(p, "retragere, pasul al doilea");
   await p.getByRole("button", { name: "Confirmă retragerea" }).click();
   await p.getByText("Am primit retragerea ta").waitFor();
+  await p.getByText("A1B2C3D4").waitFor();
+  await p.getByText("Verificăm cererea").waitFor();
   assert.deepEqual(on.retrageri, [{ nume: "Ana Pop", email: ANA, confirmare: true }]);
   await closeAll();
 });

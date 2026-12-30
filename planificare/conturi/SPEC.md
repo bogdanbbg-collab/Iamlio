@@ -55,9 +55,9 @@ Erori: `{"eroare": "<cod>", "mesaj": "<pentru om>", "camp": "<opțional>"}`.
 
 `api/cont.php?f=`
 - `stare` (GET) → `{autentificat, email, confirmat, acces: "gratuit"|"tot", abonament: {stare: "fara"|"proba"|"activ"|"plata-esuata"|"anulat"|"expirat", pana_la, se_reinnoieste, proba_disponibila}, progres_versiune}`
-- `inregistrare` {email, parola, termeni: true, progres?} → 200 mereu la fel, fie că emailul există sau nu (dacă există, primește un mail
+- `inregistrare` {email, termeni: true, versiune_termeni} → 200 mereu la fel, fie că emailul există sau nu (dacă există, primește un mail
   „ai deja cont”); trimite confirmarea; intră în cont doar după confirmare
-- `confirmare` {cod} → cont confirmat și sesiune · `retrimite` {email}
+- `confirmare` {cod, parola} → cont confirmat și sesiune · `retrimite` {email}
 - `intrare` {email, parola} · `iesire` · `iesire-peste-tot`
 - `parola-uitata` {email} (răspuns mereu la fel) · `parola-noua` {cod, parola} (închide toate sesiunile)
 - `schimba-parola` {veche, noua} · `schimba-email` {parola, email} (se confirmă pe adresa nouă, anunț pe cea veche)
@@ -115,7 +115,7 @@ abonament-activ, plata-esuata, anulare, retragere, cont-sters. Cele de serviciu 
 
 ### Precizări din construirea interfeței (completează secțiunile 1, 5 și 8)
 
-- **Stage**: `scripts/interfata.py`, chemat de două ori din `cmd_stage` (`prepare` înainte de amprente, `finish` după `seo.py`). La `oprit` scoate
+- **Publicarea**: `scripts/interfata.py`; `stage` cheamă `prepare(site, "oprit")`, iar comanda `abonament` cheamă `prepare` și `finish`. La `oprit` scoate
   paginile noi, `cont.js`, `cont-pagini.js` și `cont.css`. Altfel pune `<script … cont.js data-mod="…">` după `iamlio.js`, scrie cifrele și
   completează `assets/cont.json` (ce a scris deja serverul rămâne). La `proba`, conținutul paginilor noi stă în `<template id="proba">`, cu noindex.
   La `pornit` schimbă textele după `texte.json`, pune legăturile în subsol și în sitemap, iar `confidentialitate-conturi.html` ia locul paginii vechi.
@@ -126,10 +126,17 @@ abonament-activ, plata-esuata, anulare, retragere, cont-sters. Cele de serviciu 
   `anulat` sau `proba`/`activ` cu `se_reinnoieste: false`; interfața le arată la fel.
 - `progres`, câmpul `date`: `{v: 1, progres: {v, a}, unitati: [id], favorite: {id: [1 sau 0, secunde]}, pagini: {id: [pagina, secunde]}}`. Unirea: `progres` ca
   `Iamlio.mergeProgress`, `unitati` adunate, la `favorite` și `pagini` câștigă timpul mai mare (la egalitate, valoarea mai mare). Serverul face aceeași unire.
-- Adresele din mailuri: `cont/#confirmare=<cod>`, `cont/#parola-noua=<cod>`, `cont/#email-nou=<cod>` (ultimul se trimite tot la `confirmare`).
+- Adresele din mailuri: `cont/#confirmare=<cod>`, `cont/#parola-noua=<cod>`, `cont/#email-nou=<cod>` (se trimite tot la `confirmare`, fără parolă),
+  `cont/#opreste-email=<cod>`.
+- **Înscrierea cere doar emailul**: `inregistrare` {email, termeni: true, versiune_termeni}. Parola se alege din mail: `confirmare` {cod, parola} → cont
+  confirmat + sesiune. O parolă slabă (400, `camp: "parola"`) **nu** folosește codul, ca părintele să poată încerca alta. Progresul pleacă prin `progres`, după
+  confirmare sau la prima intrare de pe dispozitivul vechi.
+- **`opreste-email` {cod}** (fără intrare în cont): din mailul trimis pe adresa veche la `schimba-email`; anulează schimbarea sau, dacă s-a făcut
+  deja, pune adresa veche la loc și închide sesiunile. Răspunde 200 `{ok: true}` sau 400 `cod-gresit`.
 - Întoarcerea de la Stripe: `cont/?abonare=gata` și `cont/?abonare=renuntat`.
-- `inregistrare` și `porneste` primesc și `versiune_termeni`; `porneste` primește și `incepere_imediata: true` (acordul bifat, de păstrat ca dovadă).
+- `porneste` primește `versiune_termeni` și `incepere_imediata: true` (acordul bifat, de păstrat ca dovadă).
 - `retragere` poate răspunde cu `primit` (data și ora înregistrării), arătat în pagină. Merge fără intrare în cont.
+- După ștergerea contului rămân 24 de luni amprenta emailului și data probei; cererile de retragere, 3 ani (scrise în confidențialitate).
 - Retragerea înseamnă **toți banii înapoi**: nu folosim excepția pentru conținut digital (vezi `SURSE-LEGALE.md`).
 - Lista dispozitivelor nu are cerere în API: pagina are doar „Ieși din cont” și „Ieși de pe toate dispozitivele”.
 - Fișierele filtrate de jocuri și lecții păstrează restul câmpurilor (`versiune`, replicile). O poveste personalizată aprobată, deschisă cu linkul ei,
