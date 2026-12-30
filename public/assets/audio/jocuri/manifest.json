@@ -99,6 +99,25 @@
     "verde.mp3": "9a835d7f6a074b9f4543544a0ce215b5964236b1",
     "mov.mp3": "2d32be526d68a35bd03ed23ae58d2d3f25820df4",
     "lumea.mp3": "962b07c9f54d46912ccc9b38ad4f096d2d7fe9ad",
+    "strada-mana.mp3": "9d4842f17e25fa54504a1a1f891f4ba29032d0e0",
+    "strada-stau.mp3": "19ac949a64b3e76a3caa5439667ca60ec40f8c9d",
+    "strada-stanga-liber.mp3": "143916a58487169d6ef35e97839b36ab54e8ec7f",
+    "strada-dreapta-liber.mp3": "a1c17d7852c4bdbf0ce9b2dbceea66e03973b76b",
+    "strada-iar-liber.mp3": "e1ab6a90082ac0a5d687e81b06cb47b1899083be",
+    "strada-stanga-vine.mp3": "3ff718c241d37d03d025a4304337172caef133d4",
+    "strada-dreapta-vine.mp3": "f3c7e1cbf094d7d697d89c76af3c6436044bcd9a",
+    "strada-iar-vine.mp3": "069185f8cfee9d98f58ef1ad6bf89210ea2f6ee7",
+    "strada-incet.mp3": "fa78a0356f912a16151b95d75e3da8d150b2e8a7",
+    "strada-oprit.mp3": "642deaea87c7d0b82dda3721e7d8abc19099394e",
+    "strada-sta.mp3": "34e33b05daa421f68b09b4aec5d4ce8886c7249c",
+    "strada-trece.mp3": "f6b5ae9b73cc2050dc2c6664f36d70e74ea71ec5",
+    "strada-verde.mp3": "88a708f2960c69adb1e0c154f0d9769825881fda",
+    "strada-s-a-rosit.mp3": "9aa97752e00fe9f9b236c9da951292e84268f547",
+    "strada-trecem.mp3": "4e311fe3df274e244a1377cd7e5db9dd000204b5",
+    "strada-minge-gata.mp3": "f6a9855712e516fc1e8a14bbe63410ab43f78fbd",
+    "strada-telefon-gata.mp3": "fff70e09cb43f1f82258f8e033f2af10493aab9a",
+    "strada-casti-gata.mp3": "939f26686ef538281db6b7a46f607bd8cfd5e140",
+    "strada-parcata-gata.mp3": "f4816516a91ea69fe9601b1d08e9a0c1cf164648",
     "bravo-1.mp3": "5b659cc62af28462a724354d1e6da06863d8621a",
     "bravo-2.mp3": "05f3f759cf37194743723b6f50de72159ab2e50f",
     "bravo-3.mp3": "fa5e3b99daeb04a3c299b90561020085a1a6e3ca",
@@ -132,9 +151,23 @@
     "final-1.mp3": "e226eec2a00e656432c8951e7476eb11ed0f657a",
     "final-2.mp3": "d81a1dfec2101a0de3559647f63cf6d485559f31",
     "abtibild.mp3": "93cd2ba91ba078886be8222e875c0d4be4f3950d",
+    "strada-gata.mp3": "65d0739770f22be0dd50d4bf1a459b38d1c46ee6",
     "incearca-1.mp3": "d7fc2461cbd6df38ce8a8ec55120c7037a7053cc",
     "incearca-2.mp3": "e20f634da2052b816b28ce50a709e971016f81f3",
-    "incearca-3.mp3": "eadff62709c908d1bef274eb5125851d0f236b65"
+    "incearca-3.mp3": "eadff62709c908d1bef274eb5125851d0f236b65",
+    "strada-rabdare.mp3": "488c52db0bbd168de55fbcbf7c4abdede7498ddf",
+    "strada-nu-mana.mp3": "25105324c3e6c94393710d73f8007f015e8aa89f",
+    "strada-nu-stau.mp3": "6ac04d57f9c2c401107a71d719b9b8025c392427",
+    "strada-nu-uitat.mp3": "1383fedb39dd2590cceed29e1b186685c56dda07",
+    "strada-nu-dreapta.mp3": "8d68766a9042be7029a04903f31fd4d840a2c6f7",
+    "strada-nu-vine.mp3": "35a0074805f59d1f5b13822d3e88e3118a5c1e5f",
+    "strada-nu-incet.mp3": "7c1ece35d9ee1d19fde4b70111eb3990f6ffa3d1",
+    "strada-nu-rosu.mp3": "4e15d8098d615d9490f15b97a58e178a18d62625",
+    "strada-nu-clipeste.mp3": "83818c93696e29aa94170c0c4103af05223e1084",
+    "strada-nu-minge.mp3": "bef1acf7a25efb0f9cdc2104c0ef6a71bc1c28a6",
+    "strada-nu-telefon.mp3": "322e184605ed1cb8449b6ec9c76bdd38aabd9498",
+    "strada-nu-casti.mp3": "62d2f00a905ae56583a35fe6721e91e286e65d5a",
+    "strada-nu-parcata.mp3": "415cdd31a872d3387342c871b700002d1344f0d2"
   },
   "timing": {
     "feminin": {
@@ -732,6 +765,120 @@
           6.86
         ]
       ],
+      "strada-mana.mp3": [
+        [
+          0.6,
+          5.1
+        ]
+      ],
+      "strada-stau.mp3": [
+        [
+          0.6,
+          3.21
+        ]
+      ],
+      "strada-stanga-liber.mp3": [
+        [
+          0.6,
+          2.1
+        ]
+      ],
+      "strada-dreapta-liber.mp3": [
+        [
+          0.6,
+          2.27
+        ]
+      ],
+      "strada-iar-liber.mp3": [
+        [
+          0.6,
+          4.11
+        ]
+      ],
+      "strada-stanga-vine.mp3": [
+        [
+          0.6,
+          2.39
+        ]
+      ],
+      "strada-dreapta-vine.mp3": [
+        [
+          0.6,
+          2.56
+        ]
+      ],
+      "strada-iar-vine.mp3": [
+        [
+          0.6,
+          4.41
+        ]
+      ],
+      "strada-incet.mp3": [
+        [
+          0.6,
+          3.12
+        ]
+      ],
+      "strada-oprit.mp3": [
+        [
+          0.6,
+          4.01
+        ]
+      ],
+      "strada-sta.mp3": [
+        [
+          0.6,
+          3.8
+        ]
+      ],
+      "strada-trece.mp3": [
+        [
+          0.6,
+          4.93
+        ]
+      ],
+      "strada-verde.mp3": [
+        [
+          0.6,
+          7.09
+        ]
+      ],
+      "strada-s-a-rosit.mp3": [
+        [
+          0.6,
+          4.24
+        ]
+      ],
+      "strada-trecem.mp3": [
+        [
+          0.6,
+          5.1
+        ]
+      ],
+      "strada-minge-gata.mp3": [
+        [
+          0.6,
+          5.33
+        ]
+      ],
+      "strada-telefon-gata.mp3": [
+        [
+          0.6,
+          4.68
+        ]
+      ],
+      "strada-casti-gata.mp3": [
+        [
+          0.6,
+          4.55
+        ]
+      ],
+      "strada-parcata-gata.mp3": [
+        [
+          0.6,
+          2.69
+        ]
+      ],
       "bravo-1.mp3": [
         [
           0.6,
@@ -930,6 +1077,12 @@
           4.02
         ]
       ],
+      "strada-gata.mp3": [
+        [
+          0.6,
+          3.29
+        ]
+      ],
       "incearca-1.mp3": [
         [
           0.6,
@@ -946,6 +1099,84 @@
         [
           0.6,
           2.39
+        ]
+      ],
+      "strada-rabdare.mp3": [
+        [
+          0.6,
+          4.76
+        ]
+      ],
+      "strada-nu-mana.mp3": [
+        [
+          0.6,
+          2.95
+        ]
+      ],
+      "strada-nu-stau.mp3": [
+        [
+          0.6,
+          4.06
+        ]
+      ],
+      "strada-nu-uitat.mp3": [
+        [
+          0.6,
+          4.54
+        ]
+      ],
+      "strada-nu-dreapta.mp3": [
+        [
+          0.6,
+          5.28
+        ]
+      ],
+      "strada-nu-vine.mp3": [
+        [
+          0.6,
+          3.73
+        ]
+      ],
+      "strada-nu-incet.mp3": [
+        [
+          0.6,
+          5.24
+        ]
+      ],
+      "strada-nu-rosu.mp3": [
+        [
+          0.6,
+          3.91
+        ]
+      ],
+      "strada-nu-clipeste.mp3": [
+        [
+          0.6,
+          4.37
+        ]
+      ],
+      "strada-nu-minge.mp3": [
+        [
+          0.6,
+          4.59
+        ]
+      ],
+      "strada-nu-telefon.mp3": [
+        [
+          0.6,
+          4.35
+        ]
+      ],
+      "strada-nu-casti.mp3": [
+        [
+          0.6,
+          4.93
+        ]
+      ],
+      "strada-nu-parcata.mp3": [
+        [
+          0.6,
+          6.28
         ]
       ]
     }
@@ -1051,6 +1282,25 @@
       "verde.mp3": "chirp",
       "mov.mp3": "chirp",
       "lumea.mp3": "chirp",
+      "strada-mana.mp3": "chirp",
+      "strada-stau.mp3": "chirp",
+      "strada-stanga-liber.mp3": "chirp",
+      "strada-dreapta-liber.mp3": "chirp",
+      "strada-iar-liber.mp3": "chirp",
+      "strada-stanga-vine.mp3": "chirp",
+      "strada-dreapta-vine.mp3": "chirp",
+      "strada-iar-vine.mp3": "chirp",
+      "strada-incet.mp3": "chirp",
+      "strada-oprit.mp3": "chirp",
+      "strada-sta.mp3": "chirp",
+      "strada-trece.mp3": "chirp",
+      "strada-verde.mp3": "chirp",
+      "strada-s-a-rosit.mp3": "chirp",
+      "strada-trecem.mp3": "chirp",
+      "strada-minge-gata.mp3": "chirp",
+      "strada-telefon-gata.mp3": "chirp",
+      "strada-casti-gata.mp3": "chirp",
+      "strada-parcata-gata.mp3": "chirp",
       "bravo-1.mp3": "chirp",
       "bravo-2.mp3": "gemini",
       "bravo-3.mp3": "gemini",
@@ -1084,9 +1334,23 @@
       "final-1.mp3": "gemini",
       "final-2.mp3": "gemini",
       "abtibild.mp3": "gemini",
+      "strada-gata.mp3": "chirp",
       "incearca-1.mp3": "gemini",
       "incearca-2.mp3": "gemini",
-      "incearca-3.mp3": "gemini"
+      "incearca-3.mp3": "gemini",
+      "strada-rabdare.mp3": "chirp",
+      "strada-nu-mana.mp3": "chirp",
+      "strada-nu-stau.mp3": "chirp",
+      "strada-nu-uitat.mp3": "chirp",
+      "strada-nu-dreapta.mp3": "chirp",
+      "strada-nu-vine.mp3": "chirp",
+      "strada-nu-incet.mp3": "chirp",
+      "strada-nu-rosu.mp3": "chirp",
+      "strada-nu-clipeste.mp3": "chirp",
+      "strada-nu-minge.mp3": "chirp",
+      "strada-nu-telefon.mp3": "chirp",
+      "strada-nu-casti.mp3": "chirp",
+      "strada-nu-parcata.mp3": "chirp"
     }
   }
 }

@@ -3076,6 +3076,17 @@
     "la-culcare-4.mp3": "5cd690f503690c6a30b01ec209d5f3ce8809f3ef",
     "la-culcare-4-q.mp3": "991491b0c247bbb7b867328f6cbd5d6eb0c9a7af",
     "la-culcare-final.mp3": "e3fddb13e03fa795b6cb3c2f00a9b6d6d9bc9392",
+    "strada-mana-1.mp3": "87b2ddb88be40c904073673fdafb3048c86dc860",
+    "strada-mana-1-q.mp3": "c154149449c38043e4d23ab55fb84a5f18d5127b",
+    "strada-mana-2.mp3": "a98eb39a4478959c46c9f6c23318fd5ad350a423",
+    "strada-mana-2-q.mp3": "a5d8ab6f3d354c05d2f846f9bae9831848a1fc8a",
+    "strada-mana-3.mp3": "f23a80ba79025c89a735cdf4c135715e1f657c32",
+    "strada-mana-3-q.mp3": "dc5496d129225da143826d579dae043ddaf05eaa",
+    "strada-mana-4.mp3": "e92829788a7d7a65ad0bb4e36f8fe257a30ae3fd",
+    "strada-mana-4-q.mp3": "0c0957d82cc3119fcfa8b964bcc420ba317228c2",
+    "strada-mana-p1.mp3": "3b4cd2e607711323d6791f93c144b499547e9a07",
+    "strada-mana-p2.mp3": "d6ca8ec47c281f99976281f511a1d1a9a46abc9d",
+    "strada-mana-p3.mp3": "876ad0a8aec124c2744d2b6207d93918ce0e9225",
     "nu-ating-1.mp3": "7bd17635172362e741bd429f1d16a347f40ed4df",
     "nu-ating-1-q.mp3": "89b9eca9d6eec646f48597ee12bac1db21deef9a",
     "nu-ating-2.mp3": "6bfbba73cc4d54b5e3b442601a718af000a52e05",
@@ -3160,6 +3171,36 @@
     "stanga-dreapta-p3.mp3": "dd232e7e9b06d540311f36eea6826410a3aa70dd",
     "stanga-dreapta-p4.mp3": "e793338f7fbadc20d31dd0fbf57f21047c2bab93",
     "stanga-dreapta-p5.mp3": "027a0e0366a6bfc7ebb64f3985390a1e7bf719be",
+    "semafor-1.mp3": "7dedcc54d553d98372b70cca0bec1377fc6841ba",
+    "semafor-1-q.mp3": "8716f5eb3c5758b761ebf87fd44e348c7658eddd",
+    "semafor-2.mp3": "79d3b868dd12ea82e61f0920c119f57a1a504094",
+    "semafor-2-q.mp3": "8b5797dc53adffa3e0a035a448f7c356aca96428",
+    "semafor-3.mp3": "1e1e48e71377e5925e98c70283795ac4cbb442b0",
+    "semafor-3-q.mp3": "b8ddf6a78cb6afcc1b0fbf22b9d865c9c6277947",
+    "semafor-4.mp3": "a1c92d94be2036a03325a718b953cc555259c20d",
+    "semafor-4-q.mp3": "fa95381651648483c8b0590e9ebfe1adc107a477",
+    "semafor-5.mp3": "11f2e6caa1f92532e4ab404edd8fb267e47b739b",
+    "semafor-5-q.mp3": "88e3b7318800fd0ca893f6abba0ec12bd4be8cb8",
+    "semafor-6.mp3": "d0e3ee11640089dde711edf3601a532acf0d59ef",
+    "semafor-6-q.mp3": "a65a4575f7873d0b55dc1f17af06dd13ffa3d7d1",
+    "semafor-p1.mp3": "93a27ae7b69fcb6c7348ecbae398982ca11818dc",
+    "semafor-p2.mp3": "22dfd40e43446ea39194a8781b65a3e9e352e715",
+    "semafor-p3.mp3": "5ac140d07ef57d7350f2795b86d9a32d18d4a1ca",
+    "trecere-1.mp3": "b96c0327dd456cb72b0d8abb4207e48a90100b2b",
+    "trecere-1-q.mp3": "98db1c70824ae83a4f1fd40970c1cea7233544c7",
+    "trecere-2.mp3": "fb8775093d4caf6db03a6468916f7374a6e6f47c",
+    "trecere-2-q.mp3": "7ea56c1b96ce24f829ab7176dd8a4e3ac2d5513b",
+    "trecere-3.mp3": "57ece8cf0469987a74b7e81049cc5034855fc7f6",
+    "trecere-3-q.mp3": "9993e007418f05d92785bf41652b5016634a17dc",
+    "trecere-4.mp3": "f47beb9c5704463d48deecb5149483a4cbd6e898",
+    "trecere-4-q.mp3": "670cd06cd0962c0d83dc3d0ad6976391a395cb01",
+    "trecere-5.mp3": "a7f22eca537aa1df0e92ba7ae2cf0c115554e34f",
+    "trecere-5-q.mp3": "5c8327f36a42eff44046e1be715c868b6b782316",
+    "trecere-6.mp3": "85b88005c80148a76849b3dfadaab724e7a64d5b",
+    "trecere-6-q.mp3": "cb42ddec0a169e986d77a64aec72566605f7d6d1",
+    "trecere-p1.mp3": "f643785b2b9fa1f723238454a817ae5ff241f9fe",
+    "trecere-p2.mp3": "254120a4b456aa5c99f02b73dd097b7aa37d6ec4",
+    "trecere-p3.mp3": "2b9f43256ff5d8b3655eae0c35878422790f3be9",
     "masina-1.mp3": "4f1ebf808b824f5164b493c5d54858d9a355da88",
     "masina-1-q.mp3": "f682f3ee767a25953a79b5bb7642082c057d1a8f",
     "masina-2.mp3": "ce899b3eaa9287984c14a7091ca9edf11f08f377",
@@ -3304,6 +3345,22 @@
     "semne-rutiere-6-q.mp3": "bd974b69fad4283f6ebe604cd57a47a7fc4ca20c",
     "semne-rutiere-p1.mp3": "a3bb623091b17844dd548b836e70316073c34b27",
     "semne-rutiere-p2.mp3": "8774118e410d0e5e768001d86a8031fba134262a",
+    "capcane-strada-1.mp3": "ee63887daabf259fb0ec9beee2e3d928f44fc421",
+    "capcane-strada-1-q.mp3": "5d3907e728a1b6ed451795c5563a43d9c8b4771f",
+    "capcane-strada-2.mp3": "00ca811ed618b98280b95ffaac3bececeee15d84",
+    "capcane-strada-2-q.mp3": "4bbfa183d056e17b57ba91b58d8933c4109447dd",
+    "capcane-strada-3.mp3": "6d4920ad0767db3fe54c2e694f724c04b7846b10",
+    "capcane-strada-3-q.mp3": "8778eb4e6613da2523527b3feae3808c452b4ec5",
+    "capcane-strada-4.mp3": "b60f540ec920f2eac4e15bb22de3033734a83bee",
+    "capcane-strada-4-q.mp3": "6ad6e9256fd8445e853d2cc5a6008cefc2e7f3b2",
+    "capcane-strada-5.mp3": "9a6d3f809eca392b3164c01a7523a5de3983cef7",
+    "capcane-strada-5-q.mp3": "14c3481375d3f9c3a7b4af6fe06cc791286c7ec3",
+    "capcane-strada-6.mp3": "d8b6833cc54be83beeb081537e4286bc83ec4677",
+    "capcane-strada-6-q.mp3": "c65f8f60860a01a1df934841b2016ef5dd059db9",
+    "capcane-strada-p1.mp3": "2d3ccbd2391a688e383e75473a64a74f30fb9833",
+    "capcane-strada-p2.mp3": "4ebee84990fcf0203372561bd68d06af3443f592",
+    "capcane-strada-p3.mp3": "49a163aaa8d9cfe93fe89b880efa1588814d8078",
+    "capcane-strada-p4.mp3": "fcfafd5625c824bc331ea55a26a2b059beb5b44e",
     "bicicleta-1.mp3": "b2a254c1b893b46f8830e7119e885de19d6196f8",
     "bicicleta-1-q.mp3": "22a1ba8fa0a0888eec36564c11545889974aad8d",
     "bicicleta-2.mp3": "12dda20e5bc6fd41e321be5af6464321a022c943",
@@ -3628,12 +3685,15 @@
     "nume-spal-maini.mp3": "351f265234529d735306a558230f120dc2881e78",
     "nume-spal-dinti.mp3": "7c444f07fc545ecccda890e7fc2615e90b3d619f",
     "nume-la-culcare.mp3": "31f309c3213b1d2b2a5d4acdea9a6f0161c91863",
+    "nume-strada-mana.mp3": "77e987f3d27c2a7dbb6e7880f7e93113af897de1",
     "nume-nu-ating.mp3": "5a2ffeec84bd67c17f14c6f4b1c61319d19920c9",
     "nume-emotii-fata.mp3": "91133fef736bb134bdcfb158a75f5a1b826b4ff3",
     "nume-respir-leu.mp3": "6a3bcfee249d1cc27ce8f67952a9a5687064ca62",
     "nume-spun-ce-simt.mp3": "475416000dae4de683e1916d1fe3713da985d189",
     "nume-ajut-prieten.mp3": "c087cc327762ccc17de4796c00980a6bf10983ac",
     "nume-stanga-dreapta.mp3": "1868e2bba866799adb9d5a584bb9f72438235f80",
+    "nume-semafor.mp3": "4b3f6e4ec7d6ed4f79cc9ee0c47a1271301e7947",
+    "nume-trecere.mp3": "840b5b0aeb92c33dc348e6dd72edaab0d8d8fbe0",
     "nume-masina.mp3": "a4d2ca81551ae876a4269bc64851dd881e70b12f",
     "nume-maini-20.mp3": "b2ef5da6bdf03167241cd736d5f9e46b4313c55c",
     "nume-reguli-casa.mp3": "88a664065395e51d90818e0cd1ec4d7d9e977002",
@@ -3645,6 +3705,7 @@
     "nume-ecrane.mp3": "a322592071351cde70ab689f73b990e087d22410",
     "nume-prieten-nou.mp3": "d0ab4980c3eb1fb1bda4239b7c6c936b1f5edb17",
     "nume-semne-rutiere.mp3": "35e3579244371661740fe8025913921bcee1b329",
+    "nume-capcane-strada.mp3": "8da34ff2fb6ac53264ac1a9aa22852311a73d1d4",
     "nume-bicicleta.mp3": "84919f2c6d3f4b804606e46bd5212b26765ba42c",
     "nume-sun-112.mp3": "eeaf116cd0346afd84ae8a694a964e4c33ff2479",
     "nume-foc-cutremur.mp3": "57666942ec167bcb093004c0748aff3f7984ec40",
@@ -4735,6 +4796,37 @@
     "salturi-n3-19.mp3": "70fc3d213c87d8fb78cc5eaff43af20cbb5d1ed2",
     "socoteste-inmultiri.mp3": "9685c29789083ed70a50084d3a4aee7fa481d1ed",
     "nume-socoteste.mp3": "a094f2442aba274c2c82e6a4996d78f53a490105",
+    "nume-strada.mp3": "b638c205f8e657be18c4a05c97ac95ea5c5224dd",
+    "strada-n1-1.mp3": "dc1deb130e11c4fe50d3d4a5519518857dee57b4",
+    "strada-n1-2.mp3": "580249f8138019e2491c36a6913b869ac68d3e0f",
+    "strada-n1-3.mp3": "a08fe3ec4cbd4bb6d8278fbd0cdc607bf3aaaa9e",
+    "strada-n1-4.mp3": "236cf5a6c99869fd8004e87cffd8da1eb6950297",
+    "strada-n1-5.mp3": "8322397532324b8335eaafcca618096ffbc5b133",
+    "strada-n1-6.mp3": "b2d019fd70576a3c159adce7ee85e683d19a65a8",
+    "strada-n1-7.mp3": "f243f68feed8b67179dd0c46dbb11199d88a12ee",
+    "strada-n1-8.mp3": "c4cf33836f56aaf39d5ec694b2eb7c2e78ab51f4",
+    "strada-n1-9.mp3": "c9bbf256cb5973c96745db4f3b76aaf04909b7cd",
+    "strada-n1-10.mp3": "9d1aa18ceb43c2add8e0262bf7aa20ff9b7ee402",
+    "strada-n2-1.mp3": "94abedc473b3ac24aba507e0a49b5e54e5c5f347",
+    "strada-n2-2.mp3": "421f411aa800027d1e19009ddfd87f69b193a3a5",
+    "strada-n2-3.mp3": "28b9041876ff74f965e5dbc853ab5a0c7e1a2096",
+    "strada-n2-4.mp3": "167f333813b82feff5b379aaeb6968bfbb796c63",
+    "strada-n2-5.mp3": "3aa5c142f5d5f7ec593025d66e4ade74997a2593",
+    "strada-n2-6.mp3": "82e5ace21adad83fd2d3ac1de99e2b9c1b04a406",
+    "strada-n2-7.mp3": "3e0bbd0e1f9c1a2db5331a188c73c75d4bb2da9f",
+    "strada-n2-8.mp3": "60e952d08754b96b77c3d72cf02c2aa8c97ce5a1",
+    "strada-n2-9.mp3": "dbee9960d4d7270fd95cfabcf34967a0446b36c9",
+    "strada-n2-10.mp3": "10fe744fe9ce1e5953dcd5306d6c5121a27d1975",
+    "strada-n3-1.mp3": "de63daceda3319616fd54abf2b6a3623cee480f3",
+    "strada-n3-2.mp3": "b80ebac679fedcce0993bd3bf2c02417c79df201",
+    "strada-n3-3.mp3": "3f02ff68bc5660c1ec2c24aa1f558e742ec9b585",
+    "strada-n3-4.mp3": "b92435ed9ad9b2012fe052739baaf862615d626d",
+    "strada-n3-5.mp3": "e3b8630940d7b87829253b0d0e819681b2670dc8",
+    "strada-n3-6.mp3": "f4e7353652ba1953cb3b83c37f8c3ffbf1cf03c3",
+    "strada-n3-7.mp3": "2f19e7529910b376398b2405bf6d3e8ad93dae2b",
+    "strada-n3-8.mp3": "763568d2d1d6bfd3fa02f2e5d534b3e9eee78102",
+    "strada-n3-9.mp3": "7462e84b7b1cf6bf479d1ec736e7f50f452b93b1",
+    "strada-n3-10.mp3": "163278638dfc2f4ad852f6eb389fb780fbc77d88",
     "nume-toba.mp3": "f6c89d63fbb67f2f37497503daa9897cb8ecdb8b",
     "toba-n1-1.mp3": "f35cba3c5eea74edc30650ef9ea7bbff74744863",
     "toba-n1-2.mp3": "b7a5b89799e39a94eb16a056ced3b4d419dbb1af",
@@ -24088,6 +24180,72 @@
           4.81
         ]
       ],
+      "strada-mana-1.mp3": [
+        [
+          0.6,
+          3.73
+        ]
+      ],
+      "strada-mana-1-q.mp3": [
+        [
+          0.6,
+          5.47
+        ]
+      ],
+      "strada-mana-2.mp3": [
+        [
+          0.6,
+          5.36
+        ]
+      ],
+      "strada-mana-2-q.mp3": [
+        [
+          0.6,
+          3.13
+        ]
+      ],
+      "strada-mana-3.mp3": [
+        [
+          0.6,
+          4.87
+        ]
+      ],
+      "strada-mana-3-q.mp3": [
+        [
+          0.6,
+          5.73
+        ]
+      ],
+      "strada-mana-4.mp3": [
+        [
+          0.6,
+          4.7
+        ]
+      ],
+      "strada-mana-4-q.mp3": [
+        [
+          0.6,
+          5.39
+        ]
+      ],
+      "strada-mana-p1.mp3": [
+        [
+          0.6,
+          5.29
+        ]
+      ],
+      "strada-mana-p2.mp3": [
+        [
+          0.6,
+          4.38
+        ]
+      ],
+      "strada-mana-p3.mp3": [
+        [
+          0.6,
+          4.8
+        ]
+      ],
       "nu-ating-1.mp3": [
         [
           0.6,
@@ -24702,6 +24860,230 @@
         [
           0.6,
           5.4
+        ]
+      ],
+      "semafor-1.mp3": [
+        [
+          0.6,
+          5.61
+        ]
+      ],
+      "semafor-1-q.mp3": [
+        [
+          0.6,
+          5.35
+        ],
+        [
+          5.65,
+          9.85
+        ]
+      ],
+      "semafor-2.mp3": [
+        [
+          0.6,
+          5.11
+        ]
+      ],
+      "semafor-2-q.mp3": [
+        [
+          0.6,
+          3.56
+        ]
+      ],
+      "semafor-3.mp3": [
+        [
+          0.6,
+          6.44
+        ]
+      ],
+      "semafor-3-q.mp3": [
+        [
+          0.6,
+          3.93
+        ],
+        [
+          4.23,
+          8.99
+        ]
+      ],
+      "semafor-4.mp3": [
+        [
+          0.6,
+          5.84
+        ]
+      ],
+      "semafor-4-q.mp3": [
+        [
+          0.6,
+          6.26
+        ],
+        [
+          6.56,
+          12.98
+        ]
+      ],
+      "semafor-5.mp3": [
+        [
+          0.6,
+          8.16
+        ]
+      ],
+      "semafor-5-q.mp3": [
+        [
+          0.6,
+          6.26
+        ],
+        [
+          6.56,
+          10.6
+        ]
+      ],
+      "semafor-6.mp3": [
+        [
+          0.6,
+          5.32
+        ]
+      ],
+      "semafor-6-q.mp3": [
+        [
+          0.6,
+          6.41
+        ],
+        [
+          6.71,
+          10.97
+        ]
+      ],
+      "semafor-p1.mp3": [
+        [
+          0.6,
+          5.59
+        ]
+      ],
+      "semafor-p2.mp3": [
+        [
+          0.6,
+          4.58
+        ]
+      ],
+      "semafor-p3.mp3": [
+        [
+          0.6,
+          4.63
+        ]
+      ],
+      "trecere-1.mp3": [
+        [
+          0.6,
+          7.41
+        ]
+      ],
+      "trecere-1-q.mp3": [
+        [
+          0.6,
+          5.86
+        ],
+        [
+          6.16,
+          9.7
+        ]
+      ],
+      "trecere-2.mp3": [
+        [
+          0.6,
+          6.22
+        ]
+      ],
+      "trecere-2-q.mp3": [
+        [
+          0.6,
+          3.61
+        ],
+        [
+          3.91,
+          8.42
+        ]
+      ],
+      "trecere-3.mp3": [
+        [
+          0.6,
+          4.93
+        ]
+      ],
+      "trecere-3-q.mp3": [
+        [
+          0.6,
+          3.87
+        ],
+        [
+          4.17,
+          7.58
+        ]
+      ],
+      "trecere-4.mp3": [
+        [
+          0.6,
+          5.62
+        ]
+      ],
+      "trecere-4-q.mp3": [
+        [
+          0.6,
+          5.25
+        ],
+        [
+          5.55,
+          11.15
+        ]
+      ],
+      "trecere-5.mp3": [
+        [
+          0.6,
+          5.1
+        ]
+      ],
+      "trecere-5-q.mp3": [
+        [
+          0.6,
+          5.22
+        ],
+        [
+          5.52,
+          9.87
+        ]
+      ],
+      "trecere-6.mp3": [
+        [
+          0.6,
+          6.92
+        ]
+      ],
+      "trecere-6-q.mp3": [
+        [
+          0.6,
+          4.56
+        ],
+        [
+          4.86,
+          8.71
+        ]
+      ],
+      "trecere-p1.mp3": [
+        [
+          0.6,
+          5.21
+        ]
+      ],
+      "trecere-p2.mp3": [
+        [
+          0.6,
+          5.15
+        ]
+      ],
+      "trecere-p3.mp3": [
+        [
+          0.6,
+          3.99
         ]
       ],
       "masina-1.mp3": [
@@ -25686,6 +26068,102 @@
         [
           0.6,
           6.69
+        ]
+      ],
+      "capcane-strada-1.mp3": [
+        [
+          0.6,
+          7.55
+        ]
+      ],
+      "capcane-strada-1-q.mp3": [
+        [
+          0.6,
+          5.47
+        ]
+      ],
+      "capcane-strada-2.mp3": [
+        [
+          0.6,
+          8.46
+        ]
+      ],
+      "capcane-strada-2-q.mp3": [
+        [
+          0.6,
+          5.74
+        ]
+      ],
+      "capcane-strada-3.mp3": [
+        [
+          0.6,
+          8.52
+        ]
+      ],
+      "capcane-strada-3-q.mp3": [
+        [
+          0.6,
+          6.97
+        ]
+      ],
+      "capcane-strada-4.mp3": [
+        [
+          0.6,
+          9.11
+        ]
+      ],
+      "capcane-strada-4-q.mp3": [
+        [
+          0.6,
+          6.3
+        ]
+      ],
+      "capcane-strada-5.mp3": [
+        [
+          0.6,
+          9.14
+        ]
+      ],
+      "capcane-strada-5-q.mp3": [
+        [
+          0.6,
+          6.0
+        ]
+      ],
+      "capcane-strada-6.mp3": [
+        [
+          0.6,
+          7.03
+        ]
+      ],
+      "capcane-strada-6-q.mp3": [
+        [
+          0.6,
+          6.53
+        ]
+      ],
+      "capcane-strada-p1.mp3": [
+        [
+          0.6,
+          6.23
+        ]
+      ],
+      "capcane-strada-p2.mp3": [
+        [
+          0.6,
+          5.07
+        ]
+      ],
+      "capcane-strada-p3.mp3": [
+        [
+          0.6,
+          4.97
+        ]
+      ],
+      "capcane-strada-p4.mp3": [
+        [
+          0.6,
+          4.79
         ]
       ],
       "bicicleta-1.mp3": [
@@ -27680,6 +28158,12 @@
           2.17
         ]
       ],
+      "nume-strada-mana.mp3": [
+        [
+          0.6,
+          2.31
+        ]
+      ],
       "nume-nu-ating.mp3": [
         [
           0.6,
@@ -27714,6 +28198,18 @@
         [
           0.6,
           2.16
+        ]
+      ],
+      "nume-semafor.mp3": [
+        [
+          0.6,
+          1.39
+        ]
+      ],
+      "nume-trecere.mp3": [
+        [
+          0.6,
+          1.96
         ]
       ],
       "nume-masina.mp3": [
@@ -27780,6 +28276,12 @@
         [
           0.6,
           2.3
+        ]
+      ],
+      "nume-capcane-strada.mp3": [
+        [
+          0.6,
+          2.23
         ]
       ],
       "nume-bicicleta.mp3": [
@@ -38758,6 +39260,192 @@
           1.68
         ]
       ],
+      "nume-strada.mp3": [
+        [
+          0.6,
+          2.1
+        ]
+      ],
+      "strada-n1-1.mp3": [
+        [
+          0.6,
+          7.67
+        ]
+      ],
+      "strada-n1-2.mp3": [
+        [
+          0.6,
+          7.15
+        ]
+      ],
+      "strada-n1-3.mp3": [
+        [
+          0.6,
+          5.88
+        ]
+      ],
+      "strada-n1-4.mp3": [
+        [
+          0.6,
+          6.07
+        ]
+      ],
+      "strada-n1-5.mp3": [
+        [
+          0.6,
+          6.46
+        ]
+      ],
+      "strada-n1-6.mp3": [
+        [
+          0.6,
+          5.61
+        ]
+      ],
+      "strada-n1-7.mp3": [
+        [
+          0.6,
+          6.01
+        ]
+      ],
+      "strada-n1-8.mp3": [
+        [
+          0.6,
+          5.88
+        ]
+      ],
+      "strada-n1-9.mp3": [
+        [
+          0.6,
+          5.96
+        ]
+      ],
+      "strada-n1-10.mp3": [
+        [
+          0.6,
+          7.41
+        ]
+      ],
+      "strada-n2-1.mp3": [
+        [
+          0.6,
+          7.31
+        ]
+      ],
+      "strada-n2-2.mp3": [
+        [
+          0.6,
+          6.07
+        ]
+      ],
+      "strada-n2-3.mp3": [
+        [
+          0.6,
+          4.13
+        ]
+      ],
+      "strada-n2-4.mp3": [
+        [
+          0.6,
+          5.24
+        ]
+      ],
+      "strada-n2-5.mp3": [
+        [
+          0.6,
+          4.98
+        ]
+      ],
+      "strada-n2-6.mp3": [
+        [
+          0.6,
+          5.06
+        ]
+      ],
+      "strada-n2-7.mp3": [
+        [
+          0.6,
+          4.68
+        ]
+      ],
+      "strada-n2-8.mp3": [
+        [
+          0.6,
+          4.58
+        ]
+      ],
+      "strada-n2-9.mp3": [
+        [
+          0.6,
+          4.44
+        ]
+      ],
+      "strada-n2-10.mp3": [
+        [
+          0.6,
+          4.58
+        ]
+      ],
+      "strada-n3-1.mp3": [
+        [
+          0.6,
+          3.98
+        ]
+      ],
+      "strada-n3-2.mp3": [
+        [
+          0.6,
+          4.53
+        ]
+      ],
+      "strada-n3-3.mp3": [
+        [
+          0.6,
+          5.66
+        ]
+      ],
+      "strada-n3-4.mp3": [
+        [
+          0.6,
+          5.21
+        ]
+      ],
+      "strada-n3-5.mp3": [
+        [
+          0.6,
+          5.11
+        ]
+      ],
+      "strada-n3-6.mp3": [
+        [
+          0.6,
+          5.74
+        ]
+      ],
+      "strada-n3-7.mp3": [
+        [
+          0.6,
+          6.05
+        ]
+      ],
+      "strada-n3-8.mp3": [
+        [
+          0.6,
+          5.56
+        ]
+      ],
+      "strada-n3-9.mp3": [
+        [
+          0.6,
+          6.39
+        ]
+      ],
+      "strada-n3-10.mp3": [
+        [
+          0.6,
+          6.24
+        ]
+      ],
       "nume-toba.mp3": [
         [
           0.6,
@@ -43098,6 +43786,17 @@
       "la-culcare-4.mp3": "chirp",
       "la-culcare-4-q.mp3": "chirp",
       "la-culcare-final.mp3": "chirp",
+      "strada-mana-1.mp3": "chirp",
+      "strada-mana-1-q.mp3": "chirp",
+      "strada-mana-2.mp3": "chirp",
+      "strada-mana-2-q.mp3": "chirp",
+      "strada-mana-3.mp3": "chirp",
+      "strada-mana-3-q.mp3": "chirp",
+      "strada-mana-4.mp3": "chirp",
+      "strada-mana-4-q.mp3": "chirp",
+      "strada-mana-p1.mp3": "chirp",
+      "strada-mana-p2.mp3": "chirp",
+      "strada-mana-p3.mp3": "chirp",
       "nu-ating-1.mp3": "chirp",
       "nu-ating-1-q.mp3": "chirp",
       "nu-ating-2.mp3": "chirp",
@@ -43182,6 +43881,36 @@
       "stanga-dreapta-p3.mp3": "chirp",
       "stanga-dreapta-p4.mp3": "chirp",
       "stanga-dreapta-p5.mp3": "chirp",
+      "semafor-1.mp3": "chirp",
+      "semafor-1-q.mp3": "chirp",
+      "semafor-2.mp3": "chirp",
+      "semafor-2-q.mp3": "chirp",
+      "semafor-3.mp3": "chirp",
+      "semafor-3-q.mp3": "chirp",
+      "semafor-4.mp3": "chirp",
+      "semafor-4-q.mp3": "chirp",
+      "semafor-5.mp3": "chirp",
+      "semafor-5-q.mp3": "chirp",
+      "semafor-6.mp3": "chirp",
+      "semafor-6-q.mp3": "chirp",
+      "semafor-p1.mp3": "chirp",
+      "semafor-p2.mp3": "chirp",
+      "semafor-p3.mp3": "chirp",
+      "trecere-1.mp3": "chirp",
+      "trecere-1-q.mp3": "chirp",
+      "trecere-2.mp3": "chirp",
+      "trecere-2-q.mp3": "chirp",
+      "trecere-3.mp3": "chirp",
+      "trecere-3-q.mp3": "chirp",
+      "trecere-4.mp3": "chirp",
+      "trecere-4-q.mp3": "chirp",
+      "trecere-5.mp3": "chirp",
+      "trecere-5-q.mp3": "chirp",
+      "trecere-6.mp3": "chirp",
+      "trecere-6-q.mp3": "chirp",
+      "trecere-p1.mp3": "chirp",
+      "trecere-p2.mp3": "chirp",
+      "trecere-p3.mp3": "chirp",
       "masina-1.mp3": "chirp",
       "masina-1-q.mp3": "chirp",
       "masina-2.mp3": "chirp",
@@ -43326,6 +44055,22 @@
       "semne-rutiere-6-q.mp3": "chirp",
       "semne-rutiere-p1.mp3": "chirp",
       "semne-rutiere-p2.mp3": "chirp",
+      "capcane-strada-1.mp3": "chirp",
+      "capcane-strada-1-q.mp3": "chirp",
+      "capcane-strada-2.mp3": "chirp",
+      "capcane-strada-2-q.mp3": "chirp",
+      "capcane-strada-3.mp3": "chirp",
+      "capcane-strada-3-q.mp3": "chirp",
+      "capcane-strada-4.mp3": "chirp",
+      "capcane-strada-4-q.mp3": "chirp",
+      "capcane-strada-5.mp3": "chirp",
+      "capcane-strada-5-q.mp3": "chirp",
+      "capcane-strada-6.mp3": "chirp",
+      "capcane-strada-6-q.mp3": "chirp",
+      "capcane-strada-p1.mp3": "chirp",
+      "capcane-strada-p2.mp3": "chirp",
+      "capcane-strada-p3.mp3": "chirp",
+      "capcane-strada-p4.mp3": "chirp",
       "bicicleta-1.mp3": "chirp",
       "bicicleta-1-q.mp3": "chirp",
       "bicicleta-2.mp3": "chirp",
@@ -43650,12 +44395,15 @@
       "nume-spal-maini.mp3": "chirp",
       "nume-spal-dinti.mp3": "chirp",
       "nume-la-culcare.mp3": "chirp",
+      "nume-strada-mana.mp3": "chirp",
       "nume-nu-ating.mp3": "chirp",
       "nume-emotii-fata.mp3": "chirp",
       "nume-respir-leu.mp3": "chirp",
       "nume-spun-ce-simt.mp3": "chirp",
       "nume-ajut-prieten.mp3": "chirp",
       "nume-stanga-dreapta.mp3": "chirp",
+      "nume-semafor.mp3": "chirp",
+      "nume-trecere.mp3": "chirp",
       "nume-masina.mp3": "chirp",
       "nume-maini-20.mp3": "chirp",
       "nume-reguli-casa.mp3": "chirp",
@@ -43667,6 +44415,7 @@
       "nume-ecrane.mp3": "chirp",
       "nume-prieten-nou.mp3": "chirp",
       "nume-semne-rutiere.mp3": "chirp",
+      "nume-capcane-strada.mp3": "chirp",
       "nume-bicicleta.mp3": "chirp",
       "nume-sun-112.mp3": "chirp",
       "nume-foc-cutremur.mp3": "chirp",
@@ -44757,6 +45506,37 @@
       "salturi-n3-19.mp3": "chirp",
       "socoteste-inmultiri.mp3": "chirp",
       "nume-socoteste.mp3": "chirp",
+      "nume-strada.mp3": "chirp",
+      "strada-n1-1.mp3": "chirp",
+      "strada-n1-2.mp3": "chirp",
+      "strada-n1-3.mp3": "chirp",
+      "strada-n1-4.mp3": "chirp",
+      "strada-n1-5.mp3": "chirp",
+      "strada-n1-6.mp3": "chirp",
+      "strada-n1-7.mp3": "chirp",
+      "strada-n1-8.mp3": "chirp",
+      "strada-n1-9.mp3": "chirp",
+      "strada-n1-10.mp3": "chirp",
+      "strada-n2-1.mp3": "chirp",
+      "strada-n2-2.mp3": "chirp",
+      "strada-n2-3.mp3": "chirp",
+      "strada-n2-4.mp3": "chirp",
+      "strada-n2-5.mp3": "chirp",
+      "strada-n2-6.mp3": "chirp",
+      "strada-n2-7.mp3": "chirp",
+      "strada-n2-8.mp3": "chirp",
+      "strada-n2-9.mp3": "chirp",
+      "strada-n2-10.mp3": "chirp",
+      "strada-n3-1.mp3": "chirp",
+      "strada-n3-2.mp3": "chirp",
+      "strada-n3-3.mp3": "chirp",
+      "strada-n3-4.mp3": "chirp",
+      "strada-n3-5.mp3": "chirp",
+      "strada-n3-6.mp3": "chirp",
+      "strada-n3-7.mp3": "chirp",
+      "strada-n3-8.mp3": "chirp",
+      "strada-n3-9.mp3": "chirp",
+      "strada-n3-10.mp3": "chirp",
       "nume-toba.mp3": "chirp",
       "toba-n1-1.mp3": "chirp",
       "toba-n1-2.mp3": "chirp",
