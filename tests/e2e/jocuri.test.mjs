@@ -3093,6 +3093,26 @@ test("citește: vagonul se trage sau se atinge la rând, vocea spune cuvântul a
   }
 });
 
+test("răspunsul bun, când se mărește, rămâne pe ecran, oricare ar fi locul lui, și pe telefonul drept, și culcat", async () => {
+  for (const [width, height] of [[320, 568], [360, 640], [390, 844], [568, 320], [844, 340], [820, 1180]]) for (const id of ["trecere", "semafor", "capitale"]) {
+    const p = await page([width, height]);
+    await open(p, id, "invata");
+    while (!(await p.locator(".choice").count())) {
+      await p.locator("#area button:not(:disabled):not(.is-old)").first().click();
+      await p.waitForSelector("#area:not(.is-new) button:not(:disabled):not(.is-old)");
+    }
+    const out = await p.evaluate(() => [...document.querySelectorAll(".choice")].map((c) => {
+      c.classList.add("is-right");
+      c.style.animation = c.style.transition = "none";
+      const r = c.getBoundingClientRect();
+      c.classList.remove("is-right");
+      return r.left < 0 || r.right > innerWidth ? `${c.textContent}: ${Math.round(r.left)}–${Math.round(r.right)}` : "";
+    }).filter(Boolean));
+    assert.deepEqual(out, [], `${id}, ${width}x${height}`);
+    await p.context().close();
+  }
+});
+
 test("lecțiile de citit încap întregi și pe telefonul mic culcat (568 × 320), cu difuzorul balonului", { timeout: 200000 }, async () => {
   for (const id of ["citesc-doua", "citesc-silabe", "citesc-trei", "citesc-mama", "b-d-cuvinte", "raspund-propozitie"]) {
     const p = await page([568, 320]);
