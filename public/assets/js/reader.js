@@ -165,10 +165,20 @@
     return art;
   }
 
-  function showError(message) {
+  function showError(message, again) {
     book.textContent = "";
     var box = el("div", "reader-error");
     box.appendChild(el("p", null, message));
+    if (again) {
+      var retry = el("button", "pill", "Mai încearcă");
+      retry.type = "button";
+      retry.addEventListener("click", function () {
+        book.textContent = "";
+        document.querySelector(".reader-controls").hidden = false;
+        again();
+      });
+      box.appendChild(retry);
+    }
     var back = el("a", "pill", "Înapoi la povești");
     back.href = "povesti/";
     box.appendChild(back);
@@ -1524,7 +1534,7 @@
     var found = false;
     var text = Iamlio.fetchWithTimeout(base + "story.json", { cache: "no-cache" }, 15000)
       .then(function (res) {
-        if (!res.ok) throw Object.assign(new Error(res.status), { locked: res.status === 402 });
+        if (!res.ok) throw Object.assign(new Error(res.status), { locked: res.status === 402, down: res.status >= 500 });
         return res.json();
       })
       .then(function (data) {
@@ -1542,15 +1552,30 @@
         start(both[0]);
       })
       .catch(function (error) {
-        if (error && error.locked && window.Cont) { // face parte din abonament: nu e o greșeală
-          showLocked();
-          return;
-        }
-        // o poveste găsită care nu pornește e o eroare de cod sau de date: ajunge în panoul de administrare
-        if (found) Iamlio.reportError("js", "povestea nu a putut porni: " + (error && error.message), "reader.js", 0);
-        showError(found ? "Povestea nu a putut fi deschisă. Încearcă din nou." : "Nu am găsit povestea aceasta.");
+        if (!found && window.Cont) { Cont.ready.then(function () { explain(error); }); return; }
+        failed(error);
       });
+
+    // Cu conturile pornite: încuiată (402) sau o pană (serverul sau internetul)? Cine are totul deschis nu vede lacătul din cauza unei pene.
+    function explain(error) {
+      if (!Cont.isOn()) { failed(error); return; }
+      if (error && error.locked) {
+        Promise.resolve(Cont.state().acces === "tot" ? Cont.check() : Cont.state()).then(function (state) {
+          if (state.acces === "tot") outage(); else showLocked();
+        });
+      } else if (!error || error.down || !/^\d+$/.test(error.message)) outage();
+      else failed(error);
+    }
+
+    function failed(error) {
+      // o poveste găsită care nu pornește e o eroare de cod sau de date: ajunge în panoul de administrare
+      if (found) Iamlio.reportError("js", "povestea nu a putut porni: " + (error && error.message), "reader.js", 0);
+      showError(found ? "Povestea nu a putut fi deschisă. Încearcă din nou." : "Nu am găsit povestea aceasta.");
+    }
   }
+
+  // Serverul nu răspunde: povestea există, dar nu a ajuns aici.
+  function outage() { showError("Povestea nu a ajuns până la Lio. Verifică internetul și mai încearcă o dată.", load); }
 
   // Previzualizarea cere parola (verificată pe server); fără ea serverul nu dă niciun fișier al poveștii.
   function askPassword(message) {

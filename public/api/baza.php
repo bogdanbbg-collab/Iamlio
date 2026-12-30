@@ -52,6 +52,11 @@ function migrari()
             'INDEX sesiuni utilizator', 'INDEX coduri utilizator', 'INDEX abonamente utilizator', 'INDEX profiluri utilizator',
             'INDEX mailuri urmatoarea', 'INDEX jurnal creat', 'INDEX utilizatori email_confirmat', 'INDEX utilizatori plata_creata', 'INDEX retrageri stare',
         ],
+        3 => [ // dovada acordului, după ștergerea unui cont care a avut acces complet: fără adresă, doar cu o amprentă a ei
+            'CREATE TABLE IF NOT EXISTS acorduri (
+                id VARCHAR(32) NOT NULL PRIMARY KEY, amprenta VARCHAR(64) NOT NULL, versiune VARCHAR(20) NOT NULL, timp BIGINT NOT NULL,
+                pornit BIGINT NOT NULL, sters BIGINT NOT NULL)',
+        ],
     ];
 }
 

@@ -490,7 +490,7 @@
     menuTrouble: "Lecțiile nu au ajuns până la Lio. Verifică internetul și mai încearcă o dată.",
     fetch: fetchFor,
     kind: "lectii",
-    locked: shut,
+    locked: function (id) { return !!unitOf(id) && shut(id); }, // o lecție care nu există nu e încuiată: rămâne meniul
     free: function () { var go = document.querySelector(".continua"); if (go) { go.scrollIntoView({ block: "center" }); go.focus(); } },
     resume: true, // o lecție părăsită la mijloc se reia în aceeași zi de unde a rămas
     arrive: function (id) { // legătura directă: și meniul se deschide la materia și vârsta lecției

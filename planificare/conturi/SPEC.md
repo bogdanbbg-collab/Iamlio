@@ -54,19 +54,23 @@ JSON peste tot. Cererile care schimbă ceva: `POST` cu `Content-Type: applicatio
 Erori: `{"eroare": "<cod>", "mesaj": "<pentru om>", "camp": "<opțional>"}`.
 
 `api/cont.php?f=`
-- `stare` (GET) → `{autentificat, email, confirmat, acces: "gratuit"|"tot", abonament: {stare: "fara"|"proba"|"activ"|"plata-esuata"|"anulat"|"expirat", pana_la, se_reinnoieste, proba_disponibila}, progres_versiune}`
+- `stare` (GET) → `{autentificat, email, confirmat, acces: "gratuit"|"tot", abonament: {stare: "fara"|"proba"|"activ"|"plata-esuata"|"anulat"|"expirat", pana_la, se_reinnoieste, proba_disponibila, facturi, platit, retragere_pana}, cont, progres_versiune}`.
+  `facturi`: a avut vreodată acces complet (se arată „Facturi”); `platit`: rulează acum o perioadă plătită; `retragere_pana`: ISO sau null, dacă termenul a trecut
 - `inregistrare` {email, termeni: true, versiune_termeni} → 200 mereu la fel, fie că emailul există sau nu (dacă există, primește un mail
   „ai deja cont”); trimite confirmarea. **Fără parolă și fără progres**: cine scrie adresa altuia nu alege nimic în contul lui
 - `confirmare` {cod, parola, versiune_termeni?} → alege parola, confirmă și deschide sesiunea (legătura `cont/#confirmare=<cod>`). O parolă slabă
   (400 `parola-slaba`, camp `parola`) nu consumă codul. Progresul de pe dispozitiv se trimite după, prin `progres`. Pentru o adresă nouă
-  (`cont/#email-nou=<cod>`): {cod}, fără parolă · `retrimite` {email}
+  (`cont/#email-nou=<cod>`): {cod}, fără parolă · `retrimite` {email} (mereu același răspuns; un cont
+  deja gata primește mailul „ai deja cont”)
 - `opreste-email` {cod} → {ok}: „nu eu am cerut asta”, din mailul de pe adresa veche (`cont/#opreste-email=<cod>`, 3 zile). Adresa rămâne sau revine
   la cea veche, toate sesiunile se închid, parola nu mai merge, iar pe adresa veche pleacă legătura pentru una nouă
 - `intrare` {email, parola} · `iesire` · `iesire-peste-tot`
 - `parola-uitata` {email} (răspuns mereu la fel) · `parola-noua` {cod, parola} (închide toate sesiunile)
 - `schimba-parola` {veche, noua} · `schimba-email` {parola, email} (se confirmă pe adresa nouă, mail cu oprire pe cea veche)
 - `progres` GET → {versiune, date} · POST {date} → unirea pe server, întoarce rezultatul unit
-- `date` (GET, descărcarea datelor mele) · `sterge` {parola} (anulează abonamentul în Stripe imediat, șterge tot; facturile rămân la Stripe)
+- `date` (GET, descărcarea datelor mele) · `sterge` {parola} (anulează accesul complet în Stripe imediat, șterge tot; facturile rămân la Stripe).
+  Cu {parola, retragere: true, nume}: retragerea și ștergerea dintr-un singur pas → {numar, primit}; 409 `termen-depasit` după termen. Dacă Stripe nu
+  răspunde: 503 `stripe`, retragerea rămâne înregistrată (aceeași la a doua încercare), iar contul încă nu se șterge
 
 `api/abonament.php?f=`
 - `porneste` → {adresa} Stripe Checkout: `mode=subscription`, `locale=ro`, preț după `lookup_key=iamlio_lunar`, 7 zile de probă dacă
@@ -106,11 +110,20 @@ abonament-activ, plata-esuata, anulare, retragere, cont-sters. Cele de serviciu 
 
 ## 8. Interfața
 
-- **Copilul** nu vede prețuri, formulare sau îndemnuri de cumpărare. La ceva încuiat: Lio, un lacăt prietenos, „Cheamă un om mare!” și drumul
-  înapoi la ce e gratuit. Butonul „Sunt părinte” trece prin poarta părinților (o socoteală scrisă în cuvinte), apoi arată oferta.
-- **Fereastra de bun venit** (părinte, fără cont): o dată pe zi cel mult, la a doua pagină sau după prima activitate terminată, niciodată în timpul
-  unui joc, lecții sau povești. Ce primește + cifrele + „Încearcă 7 zile gratuit” + „Am deja cont” + „Mai târziu”, ✕ vizibil, Escape,
-  accesibilă. Fără înșelătorii: fără cronometre false, fără buton de refuz ascuns; prețul și reînnoirea scrise lângă buton.
+- **Copilul** nu vede prețuri, formulare sau îndemnuri de cumpărare. La ceva încuiat: Lio, un lacăt prietenos, „Cheamă un om mare!” (cu replica
+  înregistrată `incuiat-povesti|jocuri|lectii`, și în bibliotecă și în cititor) și drumul înapoi la ce e gratuit. Primele 600 ms, atingerile pe fundal nu
+  închid fereastra (atingerea dublă).
+- **Poarta părinților**: „În ce an te-ai născut?”, acceptat între 18 și 100 de ani. Răspunsul nu se păstrează și nu pleacă nicăieri. După trei greșeli,
+  pauză de 30 de secunde. Trecerea ține cel mult 2 minute și se uită la întoarcerea în paginile copilului. Orice legătură spre `abonament/` și `cont/` din
+  paginile copilului trece prin ea (`cont.js`, `guarded`), și `abonament/` → `cont/` când e deschis un cont. Fără poartă: intrarea directă în `abonament/`,
+  linkurile din mail, întoarcerea de la Stripe, termenii, retragerea, confidențialitatea. Paginile fără `cont.js` (despre, categorii, `p/`) nu au
+  legătura spre preț, doar termenii și retragerea.
+- **Fereastra de bun venit** („Pentru părinți”, fără cont): cel mult o dată pe zi, numai la intrarea pe prima pagină și în meniuri, de la a doua pagină;
+  niciodată în timpul unui joc, lecții sau povești și nici în primele 5 minute după ele. Cifrele dinamice și ce învață copilul, **fără preț și fără buton
+  de cumpărare**: „Fă-ți cont gratuit”, „Vezi tot ce primești”, „Am deja cont” (toate trei prin poartă) și „Mai târziu”. ✕ lipit, Escape, „înapoi”;
+  toate butoanele se văd fără derulare.
+- **Când serverul nu răspunde**: starea se așteaptă cel mult 3 s, apoi contează cea ținută minte (7 zile), iar răspunsul târziu redesenează meniul. Cine
+  avea totul deschis vede „Mai încearcă”, nu lacătul. În `cont/`: „Nu am ajuns la server”, iar după plată și „Nu plăti din nou”.
 - **Pagini noi**: `abonament/` (prezentarea: beneficii, siguranță, cifre, ce e gratuit, preț, întrebări), `cont/` (intrare, înregistrare,
   confirmare, resetare, contul meu: abonament, anulare, parolă, email, dispozitive, date, ștergere), `termeni.html`, `retragere.html`.
 - **Cifrele sunt mereu calculate** (`cont.json` → `cifre`: povești, jocuri, niveluri, lecții, materii, vârste) la fiecare publicare;
@@ -151,6 +164,12 @@ abonament-activ, plata-esuata, anulare, retragere, cont-sters. Cele de serviciu 
 
 Pentru probă: `STRIPE_SECRET_KEY` (test). Înainte de `pornit`: datele operatorului (nume, adresă, eventual formă și CUI), statutul lămurit (`SURSE-LEGALE.md`), contul Stripe verificat, baza MySQL, căsuța de mail,
 textele legale citite de un avocat, facturarea stabilită cu contabilul, repository-ul privat.
+
+### Capturile și replicile
+
+- Capturile din `abonament/` (`assets/img/abonament/{poveste,silabe,piata,ceas}.webp`, 390×700) sunt din site-ul adevărat. Se refac când se schimbă
+  aspectul: ecranul de 390×844, cu mișcarea redusă, tăiat la 700 px și salvat webp, sub 30 KB.
+- Replicile `incuiat-…` stau în `assets/jocuri-replici.json`, ca toate cele comune: vocea lor se generează singură la publicare. Până atunci, vocea browserului.
 
 ## 10. Precizări și abateri din construirea serverului (completează secțiunile 1, 3, 4 și 5)
 
@@ -205,6 +224,10 @@ textele legale citite de un avocat, facturarea stabilită cu contabilul, reposit
   `reia`, unuia singur. Fără webhook pregătit, `porneste` → `stripe-nepregatit`. Întreținerea caută la 10 minute plățile începute în ultimele două zile.
 - **Stripe lent**: `stare` întreabă cel mult o dată la 10 secunde, o singură cerere, cel mult 4 s, fără reîncercare; după o cădere, 20 de secunde nimeni nu-l mai întreabă.
 - **Proba o singură dată**: amprenta HMAC a emailului (fără „+ceva”; fără puncte la Gmail) și data probei rămân 24 de luni, și după ștergerea contului.
+- **Dovada acordului** (`acorduri`): la ștergerea unui cont care a pornit vreodată accesul complet rămân 3 ani versiunea termenilor, data acordului și a
+  pornirii și o amprentă a adresei, nu adresa. La un cont gratuit nu rămâne nimic.
+- **Mailurile de contract** (`proba-a-inceput`, `abonament-activ`) sunt confirmarea pe suport durabil: cine oferă accesul (`operator` din
+  `api/data/abonament.json`, scris de `interfata.py`), prețul, reînnoirea, anularea, retragerea cu data ei, termenii.
 - **Retragerile** se păstrează 3 ani de la rezolvare. `date` are și `retrageri`, `mailuri`, `proba_folosita`.
 - `abonament` refuză `proba` și `pornit` dacă lipsește `scripts/interfata.py` (testele serverului: `ABONAMENT_TEST=1`).
 - Încercat și pe PHP 7.4, unde SQLite întoarce numerele ca text: `baza.php` le face numere.

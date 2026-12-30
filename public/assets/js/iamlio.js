@@ -358,8 +358,10 @@ window.Iamlio = (function () {
     if (reported[key] || reportsLeft <= 0 || !window.fetch) return;
     reported[key] = true;
     reportsLeft--;
+    message = String(message).replace(/(\w+:\/\/[^\s?#]*)[?#]\S*/g, "$1"); // după „?” sau „#” pot fi coduri din mail: nu pleacă nicăieri
+    source = String(source || "").replace(/[?#].*$/, "");
     var story = /[?&](id=[a-z0-9-]+)/.exec(location.search); // din adresă pleacă doar povestea
-    var report = { tip: type, mesaj: String(message).slice(0, 300), sursa: String(source || "").slice(0, 200),
+    var report = { tip: type, mesaj: message.slice(0, 300), sursa: source.slice(0, 200),
       linie: line || 0, pagina: location.pathname + (story ? "?" + story[1] : "") };
     fetch("api/erori.php", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(report) }).then(function (r) { return r.text(); }).catch(function () {});

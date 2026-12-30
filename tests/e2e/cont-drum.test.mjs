@@ -132,7 +132,7 @@ test("cont nou, probă, alt dispozitiv, anulare și din nou încuiat", async () 
   await subscribe(p);
   const form = Object.values(stripe.sessions).at(-1).form;
   assert.equal(form.subscription_data.trial_period_days, "7");
-  assert.match(await p.locator("main").innerText(), /Proba ține până pe/);
+  assert.match(await p.locator("main").innerText(), /Zilele gratuite țin până pe/);
   await opened(p);
   await go(p, "/jocuri/");
   await p.locator(".tile").first().waitFor();
@@ -170,7 +170,7 @@ test("cont nou, probă, alt dispozitiv, anulare și din nou încuiat", async () 
   await go(p, "/cont/");
   await p.getByText("Progresul copilului e păstrat").waitFor();
   assert.ok(!/7 zile gratuit/.test(await p.locator("#abonament").innerText()), "proba e o singură dată");
-  assert.match(await p.locator("#abonament").innerText(), /Prima plată: azi/);
+  assert.match(await p.locator("#abonament").innerText(), /Azi plătești 9,99 lei/);
   assert.deepEqual([...p.problems, ...tablet.problems], []);
 });
 
@@ -271,5 +271,5 @@ test("ștergerea contului oprește plata, iar proba nu se mai dă a doua oară",
   await locked(p);
   smtp.mails.length = 0;
   await confirm(p, await register(p, email));
-  assert.match(await p.locator("#abonament").innerText(), /Prima plată: azi/);
+  assert.match(await p.locator("#abonament").innerText(), /Azi plătești 9,99 lei/);
 });

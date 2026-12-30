@@ -26,6 +26,7 @@ PLAN = ROOT / "planificare" / "conturi"
 PRIVACY = "confidentialitate-conturi.html"  # la „pornit” ia locul lui confidentialitate.html
 PAGES = ["abonament/index.html", "cont/index.html", "termeni.html", "retragere.html", PRIVACY]
 ASSETS = ["assets/js/cont.js", "assets/js/cont-pagini.js", "assets/css/cont.css"]
+IMAGES = [f"assets/img/abonament/{name}.webp" for name in ("poveste", "silabe", "piata", "ceas")]  # capturi din site, pentru abonament/
 IN_SITEMAP = ["abonament/", "termeni.html", "retragere.html"]
 
 PRICE = {"suma": 999, "moneda": "ron", "text": "9,99 lei"}
@@ -111,7 +112,7 @@ def write_config(site, wanted):
 
 def operator(wanted):
     """Cine oferă accesul, din variabile de mediu: repository-ul e public, deci datele nu stau în el. Fără ele (și mereu în probă, ca să nu
-    apară în paginile publice înainte de vreme) se scriu exemple marcate clar. Întoarce textele și ce lipsește pentru „pornit”."""
+    apară în paginile publice înainte de vreme) se scriu exemple marcate clar. Întoarce datele și ce lipsește pentru „pornit”."""
     def env(name):
         return " ".join((os.environ.get("OPERATOR_" + name) or "").split()) if wanted == "pornit" else ""
 
@@ -121,12 +122,12 @@ def operator(wanted):
         who += " " + env("FORMA")
     if env("CUI"):
         who += ", CUI " + env("CUI")
-    texts = {"identitate": who, "adresa": env("ADRESA") or "[EXEMPLU: adresa creatorului]", "email": env("EMAIL") or "contact@iamlio.ro",
-             "telefon": f" sau mă suni la {env('TELEFON')}" if env("TELEFON") else ""}
-    return {key: html_escape(value) for key, value in texts.items()}, missing
+    return {"identitate": who, "adresa": env("ADRESA") or "[EXEMPLU: adresa creatorului]", "email": env("EMAIL") or "contact@iamlio.ro",
+            "telefon": env("TELEFON")}, missing
 
 
-def fill_operator(html, texts):
+def fill_operator(html, who):
+    texts = {key: html_escape(value) for key, value in {**who, "telefon": f" sau mă suni la {who['telefon']}" if who["telefon"] else ""}.items()}
     return OPERATOR.sub(lambda m: m[1] + texts[m[2]] + m[3], html)
 
 
@@ -175,9 +176,9 @@ def html_pages(site):
 def prepare(site, wanted=None):
     site, wanted = Path(site), wanted or mode()
     if wanted == "oprit":
-        for name in [*PAGES, *ASSETS]:
+        for name in [*PAGES, *ASSETS, *IMAGES]:
             (site / name).unlink(missing_ok=True)
-        for name in PAGES:
+        for name in [*PAGES, *IMAGES]:
             folder = (site / name).parent
             if folder != site and folder.is_dir() and not any(folder.iterdir()):
                 folder.rmdir()
@@ -186,11 +187,14 @@ def prepare(site, wanted=None):
     empty = missing + blanks()
     if wanted == "pornit" and empty and os.environ.get("ABONAMENT_TEST") != "1":
         raise SystemExit("Accesul cu plată nu poate fi pornit: lipsesc date din textele legale.\n  " + "\n  ".join(empty))
-    for name in [*PAGES, *ASSETS]:  # lipsesc doar dintr-un site pregătit înainte cu „oprit”
+    for name in [*PAGES, *ASSETS, *IMAGES]:  # lipsesc doar dintr-un site pregătit înainte cu „oprit”
         if not (site / name).is_file():
             (site / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(PUBLIC / name, site / name)
     texts = spoken(write_config(site, wanted))
+    server = site / "api/data/abonament.json"
+    if server.is_file():  # mailurile cu confirmarea contractului spun și ele cine oferă accesul (api/mailuri.php)
+        server.write_text(json.dumps({**read_json(server), "operator": who}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     if wanted == "pornit":
         (site / PRIVACY).replace(site / "confidentialitate.html")
         edit(site / "confidentialitate.html", lambda html: html.replace(PRIVACY, "confidentialitate.html"))
@@ -205,8 +209,9 @@ def prepare(site, wanted=None):
 
 # ---------- după seo.py: textele, subsolul, sitemap-ul ----------
 
-def footer_links(root=""):
-    return (f' · <a href="{root}abonament/">Acces complet</a> · <a href="{root}termeni.html">Termeni</a>'
+def footer_links(root, offer):
+    """offer: legătura spre preț; doar unde o ține poarta părinților (cont.js), ca un copil să nu ajungă la ea."""
+    return ((f' · <a href="{root}abonament/">Acces complet</a>' if offer else "") + f' · <a href="{root}termeni.html">Termeni</a>'
             f' · <a href="{root}retragere.html">Retrage-te din contract aici</a>')
 
 
@@ -216,14 +221,23 @@ def new_footer(html):
     if not mark or "retragere.html" in foot:
         return html
     return head + mark + re.sub(r'(<a href="((?:\.\./)*)confidentialitate\.html"[^>]*>Confidențialitate</a>)',
-                                lambda m: m[1] + footer_links(m[2]), foot, count=1)
+                                lambda m: m[1] + footer_links(m[2], "assets/js/cont.js" in html), foot, count=1)
+
+
+def mark_locked(html, free):
+    """În pagina tehnicii, lecțiile și jocurile care cer acces complet o spun înainte să fie atinse."""
+    def put(match):
+        open_now = match[2] in free["lectii" if match[1] == "lectie" else "jocuri"]
+        return match[0] if open_now else match[0].replace("</span></a>", " · 🔒 cu acces complet</span></a>")
+    return re.sub(r'<a href="[^"]*(?:invata|jocuri)/\?(lectie|joc)=([a-z0-9-]+)"(?:(?!</a>).)*</a>', put, html, flags=re.S)
 
 
 def finish(site, wanted=None):
     site, wanted = Path(site), wanted or mode()
     if wanted != "pornit":
         return
-    texts = spoken(read_json(site / "assets/cont.json"))
+    config = read_json(site / "assets/cont.json")
+    texts = spoken(config)
     changes = [(old, fill_numbers(new, texts)) for old, new in read_json(PLAN / "texte.json")]
 
     def reword(text):
@@ -234,6 +248,8 @@ def finish(site, wanted=None):
     for page in [*html_pages(site), *sorted(site.glob("p/*.html"))]:
         if page.name != "admin.html":
             edit(page, lambda html: new_footer(reword(html)))
+    for page in site.glob("metoda/*/index.html"):
+        edit(page, lambda html: mark_locked(html, config["gratuit"]))
     for name in ("llms.txt", "llms-full.txt"):
         if (site / name).is_file():
             edit(site / name, reword)

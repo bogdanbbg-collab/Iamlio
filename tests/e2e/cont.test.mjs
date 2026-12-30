@@ -127,7 +127,7 @@ test("de la înregistrare la probă, plată, anulare și expirare; accesul vine 
   assert.equal(confirmed.data.stare.acces, "gratuit");
   await smtp.wait(email, /Bine ai venit/);
   v.id = db("SELECT id FROM utilizatori WHERE email = ?", [email])[0].id;
-  assert.deepEqual(await plan(v), { stare: "fara", pana_la: null, se_reinnoieste: false, proba_disponibila: true, acces: "gratuit" });
+  assert.deepEqual(await plan(v), { stare: "fara", pana_la: null, se_reinnoieste: false, proba_disponibila: true, facturi: false, platit: false, retragere_pana: null, acces: "gratuit" });
   assert.equal((await v.fetch(LOCKED_STORY)).status, 402);
 
   const started = await v.plan("porneste", { incepere_imediata: true, versiune_termeni: "2026-12-30" });
@@ -156,7 +156,7 @@ test("de la înregistrare la probă, plată, anulare și expirare; accesul vine 
   assert.equal(story.status, 200);
   assert.ok(story.data.pages.length > 5);
   assert.match(story.headers.get("cache-control"), /private.*no-store/);
-  const started2 = await smtp.wait(email, /7 zile gratuite au început/);
+  const started2 = await smtp.wait(email, /Au început cele 7 zile gratuite/);
   assert.match(started2.text, /Prima plată, de 9,99 lei, se face pe \d+ \w+ \d{4}/);
   assert.equal((await v.plan("porneste")).data.eroare, "ai-deja");
 
@@ -836,6 +836,119 @@ test("datele mele și ștergerea contului: abonamentul se oprește întâi; dac�
   assert.deepEqual(db("SELECT id FROM utilizatori WHERE id = ?", [v.id]), []);
   assert.equal((await v.cont("stare")).data.autentificat, false);
   await smtp.wait(v.email, /a fost șters/);
+});
+
+test("mail de confirmare cerut din nou: contul gata primește „ai deja cont”, cel neterminat alt link, iar răspunsul e același", async () => {
+  const ready = await account();
+  const { email } = await register();
+  await smtp.wait(email, /Confirmă/);
+  const answers = [];
+  for (const address of [ready.email, email, newEmail()]) answers.push((await visitor(base).cont("retrimite", { email: address })).text);
+  assert.equal(new Set(answers).size, 1, answers.join());
+  const mail = await smtp.wait(ready.email, /Ai deja un cont/);
+  assert.match(mail.text, /#intrare[\s\S]*/);
+  assert.match(mail.text, /Am uitat parola/);
+  assert.ok(!/#confirmare=/.test(mail.text));
+  await until(() => smtp.mails.filter((m) => m.to === email && /Confirmă/.test(m.subject)).length === 2, "al doilea link de confirmare");
+});
+
+test("mailurile de contract: cine oferă accesul, prețul, retragerea și termenii, chiar în mail; la activ și suma luată", async () => {
+  const v = await subscriber();
+  const begun = await smtp.wait(v.email, /Au început cele 7 zile gratuite/);
+  assert.match(begun.text, /Azi nu plătești nimic/);
+  stripe.renew(v.sub);
+  await send("invoice.paid", { id: "in_contract", customer: v.sub.customer });
+  const active = await smtp.wait(v.email, /Accesul complet e activ/);
+  assert.match(active.text, /Prima plată: 9,99 lei, pe \d+ \S+ \d{4}/);
+  const operator = JSON.parse(readFileSync(join(site, "api/data/abonament.json"), "utf-8")).operator;
+  for (const { text } of [begun, active]) {
+    assert.ok(text.includes(operator.identitate) && text.includes(operator.adresa), "cine oferă accesul");
+    for (const part of [/9,99 lei pe lună/, /în 14 zile de la prima plată, adică până pe \d+ \S+ \d{4}/, /retragere\.html/, /termeni\.html/, /Anulează accesul complet/]) assert.match(text, part);
+  }
+});
+
+test("„7 zile gratuite” din mailul de bun venit: numai pentru cine le mai are", async () => {
+  const v = await subscriber();
+  assert.match((await smtp.wait(v.email, /Bine ai venit/)).text, /7 zile gratuite/);
+  assert.equal((await v.cont("sterge", { parola: PASSWORD })).status, 200);
+  const from = smtp.mails.length;
+  await account(v.email);
+  await until(() => smtp.mails.slice(from).some((m) => /Bine ai venit/.test(m.subject)), "al doilea bun venit");
+  const again = smtp.mails.slice(from).find((m) => /Bine ai venit/.test(m.subject));
+  assert.ok(!/gratuite, apoi/.test(again.text), again.text);
+  assert.match(again.text, /costă 9,99 lei pe lună/);
+});
+
+test("starea pentru pagina contului: facturile rămân după încheiere, termenul de retragere trece", async () => {
+  const v = await subscriber();
+  let s = await plan(v);
+  assert.deepEqual([s.facturi, s.platit], [true, false]);
+  stripe.renew(v.sub);
+  await send("invoice.paid", { id: "in_stare", customer: v.sub.customer });
+  s = await plan(v);
+  assert.deepEqual([s.facturi, s.platit], [true, true]);
+  assert.ok(Date.parse(s.retragere_pana) > Date.now());
+  db("UPDATE abonamente SET creat = ?, proba_sfarsit = ? WHERE utilizator = ?", [now() - 40 * DAY, now() - 15 * DAY, v.id]);
+  assert.equal((await plan(v)).retragere_pana, null);
+  stripe.end(v.sub);
+  await send("customer.subscription.deleted", v.sub);
+  s = await plan(v);
+  assert.deepEqual([s.facturi, s.platit, s.acces], [true, false, "gratuit"]);
+});
+
+test("ștergerea la câteva zile după plată: mailul spune cum se întorc banii; sau retragerea și ștergerea dintr-un singur pas", async () => {
+  const paid = async () => {
+    const v = await subscriber();
+    stripe.renew(v.sub);
+    await send("invoice.paid", { id: "in_" + v.id, customer: v.sub.customer });
+    return v;
+  };
+  const plain = await paid();
+  assert.equal((await plain.cont("sterge", { parola: PASSWORD })).status, 200);
+  assert.match((await smtp.wait(plain.email, /a fost șters/)).text, /Până pe \d+ \S+ \d{4} te mai poți retrage[\s\S]*retragere\.html/);
+
+  const v = await paid();
+  assert.equal((await v.cont("sterge", { parola: PASSWORD, retragere: true })).data.camp, "nume");
+  stripe.down = true;
+  let first;
+  try { first = await v.cont("sterge", { parola: PASSWORD, retragere: true, nume: "Un Părinte" }); } finally { wakeStripe(); }
+  assert.equal(first.status, 503);
+  assert.equal((await v.cont("stare")).data.autentificat, true, "contul rămâne cât plata nu s-a putut opri");
+  const rows = () => db("SELECT id, din_cont, stare FROM retrageri WHERE email = ?", [v.email]);
+  assert.equal(rows().length, 1, "declarația e înregistrată din prima");
+  const done = await v.cont("sterge", { parola: PASSWORD, retragere: true, nume: "Un Părinte" });
+  assert.equal(done.status, 200, done.text);
+  assert.deepEqual([rows().length, done.data.numar], [1, rows()[0].id], "a doua încercare nu face altă cerere");
+  assert.ok(first.data.mesaj.includes(done.data.numar));
+  assert.equal(v.sub.status, "canceled");
+  assert.deepEqual(db("SELECT id FROM utilizatori WHERE id = ?", [v.id]), []);
+  assert.match((await smtp.wait(v.email, /a fost șters/)).text, new RegExp(`cererea ${done.data.numar}[\\s\\S]*se întorc`));
+  const boss = await admin();
+  assert.equal((await boss.admin("retragere-returneaza", { id: done.data.numar })).status, 200, "banii se pot întoarce și după ștergere");
+
+  const late = await paid();
+  db("UPDATE abonamente SET creat = ?, proba_sfarsit = ? WHERE utilizator = ?", [now() - 40 * DAY, now() - 15 * DAY, late.id]);
+  assert.equal((await late.cont("sterge", { parola: PASSWORD, retragere: true, nume: "X" })).data.eroare, "termen-depasit");
+  assert.equal((await late.cont("stare")).data.autentificat, true);
+});
+
+test("dovada acordului: rămâne 3 ani numai pentru cine a pornit accesul complet, fără adresă", async () => {
+  const count = () => Number(db("SELECT COUNT(*) AS n FROM acorduri")[0].n);
+  const before = count();
+  const free = await account();
+  assert.equal((await free.cont("sterge", { parola: PASSWORD })).status, 200);
+  assert.equal(count(), before, "cont gratuit: nu rămâne nimic");
+  const v = await subscriber();
+  assert.equal((await v.cont("sterge", { parola: PASSWORD })).status, 200);
+  assert.equal(count(), before + 1);
+  const row = db("SELECT * FROM acorduri ORDER BY sters DESC")[0];
+  assert.ok(Number(row.pornit) > 0 && Number(row.timp) > 0 && !JSON.stringify(db("SELECT * FROM acorduri")).includes("@"));
+  db("UPDATE acorduri SET sters = ?", [now() - 1094 * DAY]);
+  await runPhp(site, "curata_baza();");
+  assert.equal(count(), before + 1);
+  db("UPDATE acorduri SET sters = ?", [now() - 1097 * DAY]);
+  await runPhp(site, "curata_baza();");
+  assert.equal(count(), 0);
 });
 
 test("retragerea din 14 zile: se oprește pe loc, mail imediat, iar banii se întorc o singură dată", async () => {

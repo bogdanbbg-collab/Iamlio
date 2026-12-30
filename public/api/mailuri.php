@@ -37,7 +37,7 @@ function anuleaza_coduri($utilizator)
     interogare("DELETE FROM coduri WHERE utilizator = ? AND fel <> 'oprire-email'", [$utilizator]);
 }
 
-// Codul din legătură nu se scrie în coadă: se face abia când pleacă mailul, iar în bază rămâne doar amprenta lui.
+// Codul din link nu se scrie în coadă: se face abia când pleacă mailul, iar în bază rămâne doar amprenta lui.
 function pune_mail($catre, $sablon, $date = [], $utilizator = null)
 {
     $acum = time();
@@ -108,71 +108,104 @@ function data_ro($timp)
     return date('j', $timp) . ' ' . $luni[(int) date('n', $timp) - 1] . ' ' . date('Y', $timp);
 }
 
-// Un mail: subiect, titlu, paragrafe, buton (text, adresă) și o notă mică.
+// „o zi”, „7 zile”, „20 de zile”
+function zile_text($cate)
+{
+    return $cate === 1 ? 'o zi' : $cate . ($cate >= 20 && ($cate % 100 === 0 || $cate % 100 >= 20) ? ' de' : '') . ' zile';
+}
+
+function lei($bani)
+{
+    return number_format($bani / 100, 2, ',', '.') . ' lei';
+}
+
+// Confirmarea contractului, pe suport durabil: esențialul condițiilor stă chiar în mail, nu doar pe site (OUG 34/2014, art. 8 alin. 7).
+function contractul($d, $pret, $activ)
+{
+    $cine = (configuratie()['operator'] ?? []) + ['identitate' => 'creatorul Iamlio', 'adresa' => '', 'email' => 'contact@iamlio.ro', 'telefon' => ''];
+    $luni = $activ || !empty($d['card']);
+    return ['Contractul, pe scurt. Păstrează acest mail', array_values(array_filter([
+        'Cine îți oferă accesul: ' . implode(', ', array_filter([$cine['identitate'], $cine['adresa'], $cine['email'], $cine['telefon']])) . '.',
+        'Ce primești: acces complet la poveștile, jocurile și lecțiile de pe ' . adresa_site() . ', în browser, pentru familia ta.',
+        'Cât costă: ' . $pret . ' pe lună, preț final. ' . ($luni ? 'Se reînnoiește automat și se plătește în fiecare lună, până anulezi. Nu există o durată minimă.'
+            : 'Nu ai pus un card, deci nu se ia nimic până nu adaugi unul.'),
+        'Cum anulezi: din pagina contului, ' . adresa_site('cont/') . ', cu butonul „Anulează accesul complet”, sau printr-un mail.',
+        'Dreptul de retragere: în 14 zile de la prima plată, adică până pe ' . data_ro($d['retragere_pana'] ?? 0) . ', te poți retrage din contract fără să spui de ce și '
+            . 'primești înapoi tot ce ai plătit, în cel mult 14 zile. O faci aici: ' . adresa_site('retragere.html') . ' sau îmi scrii: „Mă retrag din contractul privind '
+            . 'accesul complet la Iamlio”, cu numele tău și emailul contului.',
+        'Accesul a început imediat, la cererea ta. Dreptul de retragere rămâne întreg.',
+        'Dacă ceva nu merge: scrie-mi și repar fără costuri; dacă nu reușesc, ai dreptul la un preț mai mic sau la bani înapoi. Te poți adresa oricând ANPC (https://anpc.ro).',
+        'Termenii întregi' . (($d['versiune'] ?? '') !== '' ? ', versiunea ' . $d['versiune'] : '') . ': ' . adresa_site('termeni.html'),
+    ]))];
+}
+
+// Un mail: subiect, titlu, paragrafe, buton (text, adresă), o notă mică și, la contract, o listă [titlu, rânduri].
 function mail_scris($sablon, $d, $utilizator)
 {
-    $pret = (string) (configuratie()['pret']['text'] ?? '');
+    $pret = !empty($d['suma']) ? lei($d['suma']) : (string) (configuratie()['pret']['text'] ?? '');
+    $zile = zile_text((int) (configuratie()['proba_zile'] ?? 7));
     $cont = adresa_site('cont/');
-    $ajutor = 'Ai o întrebare? Răspunde la acest mail sau scrie-ne la contact@iamlio.ro.';
+    $ajutor = 'Ai o întrebare? Răspunde la acest mail sau scrie-mi la contact@iamlio.ro.';
     $nuEu = 'Dacă nu ai cerut tu asta, nu trebuie să faci nimic: ignoră mailul.';
-    $cumAnulezi = 'Poți anula oricând, din pagina contului, cu un singur buton. Nu trebuie să ne scrii și nu costă nimic.';
+    $cumAnulezi = 'Poți anula oricând, din pagina contului, cu un singur buton. Nu trebuie să îmi scrii și nu costă nimic.';
     switch ($sablon) {
         case 'confirmare':
             return ['Confirmă adresa ta de mail', 'Încă un pas și contul e gata',
-                ['Ai cerut un cont pe Iamlio. Apasă butonul și alege parola: așa confirmi că adresa e a ta.', 'Legătura e valabilă 24 de ore.'],
+                ['Ai cerut un cont pe Iamlio. Apasă butonul și alege parola: așa confirmi că adresa e a ta.', 'Linkul merge 24 de ore.'],
                 ['Confirmă și alege parola', $cont . '#confirmare=' . cod_nou($utilizator, 'confirmare', COD_CONFIRMARE)],
                 'Dacă nu ai cerut tu un cont, nu apăsa butonul: fără confirmare, contul se șterge singur.'];
         case 'ai-deja-cont':
             return ['Ai deja un cont pe Iamlio', 'Ai deja un cont',
-                ['Cineva (probabil chiar tu) a încercat să facă un cont nou cu această adresă, dar ea are deja unul.',
-                    'Intră cu parola pe care o știi. Dacă ai uitat-o, îți poți pune alta din pagina de intrare.'],
-                ['Intră în cont', $cont], $nuEu];
+                ['Cineva (probabil chiar tu) a cerut un cont nou sau un mail de confirmare pentru această adresă, dar contul ei e deja gata.',
+                    'Intră cu parola pe care o știi. Dacă ai uitat-o, îți poți pune alta din pagina de intrare, cu „Am uitat parola”.'],
+                ['Intră în cont', $cont . '#intrare'], $nuEu];
         case 'bun-venit':
             return ['Bine ai venit pe Iamlio!', 'Contul tău e gata',
                 ['De acum, stelele, abțibildurile și poveștile preferate ale copilului se păstrează în cont și se văd pe orice dispozitiv.',
-                    'Partea gratuită e a ta oricând. Ca să deschizi toate poveștile, jocurile și lecțiile, poți încerca accesul complet, 7 zile gratuit.'],
+                    'Începeți cu partea gratuită: e a voastră oricând. Dacă vreți toate poveștile, jocurile și lecțiile, accesul complet '
+                        . (!empty($d['proba']) ? 'are ' . $zile . ' gratuite, apoi costă ' . $pret . ' pe lună.' : 'costă ' . $pret . ' pe lună.')],
                 ['Deschide contul', $cont], $ajutor];
         case 'resetare':
             return ['Parolă nouă pentru contul tău', 'Alege o parolă nouă',
-                ['Ai cerut o parolă nouă. Apasă butonul și scrie-o. Legătura merge o singură dată și e valabilă o oră.'],
+                ['Ai cerut o parolă nouă. Apasă butonul și scrie-o. Linkul merge o singură dată, timp de o oră.'],
                 ['Alege parola nouă', $cont . '#parola-noua=' . cod_nou($utilizator, 'resetare', COD_RESETARE)],
                 $nuEu . ' Parola ta rămâne neschimbată.'];
         case 'parola-schimbata':
             return ['Parola contului tău s-a schimbat', 'Parola s-a schimbat',
                 ['Parola contului tău Iamlio tocmai a fost schimbată, iar celelalte dispozitive au fost scoase din cont.'],
-                ['Deschide contul', $cont], 'Nu ai schimbat-o tu? Cere imediat o parolă nouă din pagina de intrare și scrie-ne la contact@iamlio.ro.'];
+                ['Deschide contul', $cont], 'Nu ai schimbat-o tu? Cere imediat o parolă nouă din pagina de intrare și scrie-mi la contact@iamlio.ro.'];
         case 'email-nou':
             return ['Confirmă noua adresă de mail', 'Confirmă noua adresă',
-                ['Ai cerut ca această adresă să fie cea a contului tău Iamlio. Apasă butonul ca să confirmi. Legătura e valabilă 24 de ore.'],
+                ['Ai cerut ca această adresă să fie cea a contului tău Iamlio. Apasă butonul ca să confirmi. Linkul merge 24 de ore.'],
                 ['Confirmă adresa nouă', $cont . '#email-nou=' . cod_nou($utilizator, 'email-nou', COD_CONFIRMARE, (string) ($d['email'] ?? ''))], $nuEu];
         case 'email-cerut':
             return ['Cineva vrea să schimbe adresa contului tău', 'S-a cerut altă adresă pentru cont',
                 ['Din contul tău Iamlio s-a cerut mutarea pe altă adresă de mail. Dacă ai cerut-o tu, nu trebuie să faci nimic.',
-                    'Dacă nu, apasă butonul: adresa rămâne aceasta (sau revine la ea), toate dispozitivele ies din cont și îți trimitem o legătură pentru o '
+                    'Dacă nu, apasă butonul: adresa rămâne aceasta (sau revine la ea), toate dispozitivele ies din cont și îți trimit un link pentru o '
                         . 'parolă nouă. Butonul merge 3 zile.'],
                 ['Nu eu am cerut asta', $cont . '#opreste-email=' . cod_nou($utilizator, 'oprire-email', COD_OPRIRE, json_encode($d))],
-                'Ai o întrebare? Scrie-ne la contact@iamlio.ro.'];
+                'Ai o întrebare? Scrie-mi la contact@iamlio.ro.'];
         case 'email-schimbat':
             return ['Adresa contului tău s-a schimbat', 'Contul are altă adresă',
                 ['Contul tău Iamlio folosește de acum altă adresă de mail. La aceasta nu mai primești mesaje despre cont.'],
-                null, 'Nu ai schimbat-o tu? Apasă „Nu eu am cerut asta” din mailul de dinainte sau scrie-ne imediat la contact@iamlio.ro.'];
+                null, 'Nu ai schimbat-o tu? Apasă „Nu eu am cerut asta” din mailul de dinainte sau scrie-mi imediat la contact@iamlio.ro.'];
         case 'proba-a-inceput':
             $plata = !empty($d['card'])
-                ? 'Prima plată, de ' . $pret . ', se face pe ' . data_ro($d['prima_plata'] ?? 0) . ', apoi în fiecare lună, până anulezi. '
+                ? 'Azi nu plătești nimic. Prima plată, de ' . $pret . ', se face pe ' . data_ro($d['prima_plata'] ?? 0) . ', apoi în fiecare lună, până anulezi. '
                     . 'Dacă anulezi înainte de această dată, nu plătești nimic.'
-                : 'Proba se încheie pe ' . data_ro($d['prima_plata'] ?? 0) . '. Nu ai pus un card, deci nu se ia nimic singur; ca să continui (' . $pret
+                : 'Zilele gratuite se încheie pe ' . data_ro($d['prima_plata'] ?? 0) . '. Nu ai pus un card, deci nu se ia nimic singur; ca să continui (' . $pret
                     . ' pe lună), adaugă un card din pagina contului.';
-            return ['Cele 7 zile gratuite au început', 'Totul e deschis, 7 zile gratuit',
-                ['Toate poveștile, jocurile și lecțiile sunt deschise. Distracție plăcută!', $plata, $cumAnulezi], ['Contul meu', $cont], $ajutor];
+            return ['Au început cele ' . $zile . ' gratuite', 'Totul e deschis, ' . $zile . ' gratuit',
+                ['Toate poveștile, jocurile și lecțiile sunt deschise. Distracție plăcută!', $plata, $cumAnulezi], ['Contul meu', $cont], $ajutor, contractul($d, $pret, false)];
         case 'proba-se-termina':
-            return ['Proba gratuită se termină pe ' . data_ro($d['prima_plata'] ?? 0), 'Mai sunt câteva zile din probă',
-                ['Proba gratuită se termină pe ' . data_ro($d['prima_plata'] ?? 0) . '. De atunci, accesul complet costă ' . $pret . ' pe lună și se reînnoiește singur.',
+            return ['Zilele gratuite se termină pe ' . data_ro($d['prima_plata'] ?? 0), 'Mai sunt câteva zile gratuite',
+                ['Zilele gratuite se termină pe ' . data_ro($d['prima_plata'] ?? 0) . '. De atunci, accesul complet costă ' . $pret . ' pe lună și se reînnoiește singur.',
                     'Dacă vrei să continui, nu trebuie să faci nimic. Dacă nu, anulează înainte de această dată și nu plătești nimic.', $cumAnulezi],
                 ['Contul meu', $cont], $ajutor];
         case 'abonament-activ':
-            return ['Accesul complet e activ', 'Mulțumim că ești alături de Lio!',
-                ['Accesul complet e activ: ' . $pret . ' pe lună. Următoarea plată e pe ' . data_ro($d['pana_la'] ?? 0) . '.',
-                    'Facturile și cardul le găsești în pagina contului. ' . $cumAnulezi], ['Contul meu', $cont], $ajutor];
+            return ['Accesul complet e activ', 'Mulțumesc că ești alături de Lio!',
+                ['Prima plată: ' . $pret . ', pe ' . data_ro($d['plata'] ?? time()) . '. Următoarea: ' . $pret . ', pe ' . data_ro($d['pana_la'] ?? 0) . ', apoi în fiecare lună.',
+                    'Facturile și cardul le găsești în pagina contului. ' . $cumAnulezi], ['Contul meu', $cont], $ajutor, contractul($d, $pret, true)];
         case 'plata-esuata':
             return ['Plata pentru accesul complet nu a reușit', 'Plata nu a reușit',
                 ['Banca nu a aprobat plata de ' . $pret . '. Se întâmplă des: un card expirat sau prea puțini bani pe el.',
@@ -188,13 +221,20 @@ function mail_scris($sablon, $d, $utilizator)
             return ['Am primit cererea ta de retragere', 'Cererea de retragere a fost primită',
                 ['Am înregistrat retragerea din contract pe ' . data_ro($d['timp'] ?? 0) . ', la ora ' . date('H:i', (int) ($d['timp'] ?? 0))
                     . '. Numărul cererii: ' . ($d['numar'] ?? '') . '.',
-                    !empty($d['oprit']) ? 'Accesul complet s-a oprit și nu se mai ia nicio plată.' : 'Verificăm cererea și îți răspundem la această adresă.',
+                    !empty($d['oprit']) ? 'Accesul complet s-a oprit și nu se mai ia nicio plată.' : 'Verific cererea și îți răspund la această adresă.',
                     'Dacă ai plătit, banii se întorc pe același card, în cel mult 14 zile de la cerere.'],
-                null, 'Păstrează acest mail ca dovadă. Dacă nu ai trimis tu cererea, scrie-ne la contact@iamlio.ro.'];
+                null, 'Păstrează acest mail ca dovadă. Dacă nu ai trimis tu cererea, scrie-mi la contact@iamlio.ro.'];
         case 'cont-sters':
+            $bani = '';
+            if (($d['numar'] ?? '') !== '') {
+                $bani = 'Te-ai retras și din contract (cererea ' . $d['numar'] . '). Banii plătiți se întorc pe același card, în cel mult 14 zile.';
+            } elseif (!empty($d['retragere_pana'])) {
+                $bani = 'Ai plătit de curând. Până pe ' . data_ro($d['retragere_pana']) . ' te mai poți retrage din contract și primești toți banii înapoi, chiar dacă nu mai ai '
+                    . 'cont: ' . adresa_site('retragere.html') . ' sau răspunde la acest mail.';
+            }
             return ['Contul tău a fost șters', 'Contul a fost șters',
-                ['Contul tău Iamlio și progresul din el au fost șterse. Dacă aveai acces complet, s-a oprit și nu se mai ia nicio plată.',
-                    'Facturile rămân la procesatorul de plăți, cât cere legea.', 'Mulțumim că ați stat cu Lio!'], null, $ajutor];
+                array_values(array_filter(['Contul tău Iamlio și progresul din el au fost șterse. Dacă aveai acces complet, s-a oprit și nu se mai ia nicio plată.', $bani,
+                    'Facturile rămân la procesatorul de plăți, cât cere legea.', 'Mulțumesc că ați stat cu Lio!'])), null, $ajutor];
         case 'proba-mail':
             return ['Mail de probă de la Iamlio', 'Mailurile merg!', ['Dacă citești asta, site-ul poate trimite mailuri.'], null, 'Trimis din panoul de administrare.'];
     }
@@ -203,24 +243,35 @@ function mail_scris($sablon, $d, $utilizator)
 
 function mail_text($m)
 {
-    list(, $titlu, $paragrafe, $buton, $nota) = $m;
-    return $titlu . "\n\n" . implode("\n\n", $paragrafe) . ($buton ? "\n\n" . $buton[0] . ":\n" . $buton[1] : '') . "\n\n" . $nota
+    list(, $titlu, $paragrafe, $buton, $nota, $lista) = array_pad($m, 6, null);
+    return $titlu . "\n\n" . implode("\n\n", $paragrafe) . ($buton ? "\n\n" . $buton[0] . ":\n" . $buton[1] : '')
+        . ($lista ? "\n\n" . $lista[0] . "\n\n- " . implode("\n- ", $lista[1]) : '') . "\n\n" . $nota
         . "\n\n--\nIamlio · " . adresa_site() . "\n";
 }
 
 function mail_html($m)
 {
-    list($subiect, $titlu, $paragrafe, $buton, $nota) = $m;
+    list($subiect, $titlu, $paragrafe, $buton, $nota, $lista) = array_pad($m, 6, null);
     $h = function ($text) { return htmlspecialchars($text, ENT_QUOTES, 'UTF-8'); };
+    $legat = function ($text) use ($h) { // adresele din text se pot apăsa
+        return preg_replace('~https?://[^\s<&]*[^\s<&.,;)]~', '<a href="$0" style="color:#8A3A05">$0</a>', $h($text));
+    };
     $corp = '';
     foreach ($paragrafe as $p) {
-        $corp .= '<p style="margin:0 0 16px;font-size:17px;line-height:1.5">' . $h($p) . '</p>';
+        $corp .= '<p style="margin:0 0 16px;font-size:17px;line-height:1.5">' . $legat($p) . '</p>';
     }
     if ($buton) {
         $corp .= '<p style="margin:24px 0"><a href="' . $h($buton[1]) . '" style="display:inline-block;background:#A8480A;color:#ffffff;'
             . 'text-decoration:none;font-weight:bold;font-size:18px;padding:14px 28px;border-radius:28px">' . $h($buton[0]) . '</a></p>'
             . '<p style="margin:0 0 16px;font-size:13px;line-height:1.5;color:#6B5344">Dacă butonul nu merge, copiază adresa în browser:<br>'
             . '<span style="word-break:break-all">' . $h($buton[1]) . '</span></p>';
+    }
+    if ($lista) {
+        $corp .= '<h2 style="margin:24px 0 8px;font-size:17px;line-height:1.3">' . $h($lista[0]) . '</h2><ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.5">';
+        foreach ($lista[1] as $rand) {
+            $corp .= '<li style="margin:0 0 8px">' . $legat($rand) . '</li>';
+        }
+        $corp .= '</ul>';
     }
     return '<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'
         . $h($subiect) . '</title></head><body style="margin:0;padding:24px 12px;background:#FFF4E0;color:#3B2A20;font-family:Arial,Helvetica,sans-serif">'

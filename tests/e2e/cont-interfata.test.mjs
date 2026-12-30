@@ -93,10 +93,7 @@ async function fits(p, label) {
 }
 
 async function passGate(p) {
-  const words = { șase: 6, șapte: 7, opt: 8, nouă: 9 };
-  const text = await p.locator(".poarta-intrebare").textContent();
-  const [, a, b] = /Cât fac (\S+) ori (\S+)\?/.exec(text);
-  await p.fill("#poarta-raspuns", String(words[a] * words[b]));
+  await p.fill("#poarta-raspuns", String(new Date().getFullYear() - 35));
   await p.press("#poarta-raspuns", "Enter");
 }
 
@@ -256,26 +253,192 @@ test("serverul nu răspunde: cine avea totul deschis nu e încuiat, iar lista nu
   await closeAll();
 });
 
+test("pană la server: cine are totul deschis vede „Mai încearcă”, nu lacătul", async () => {
+  const known = { "iamlio-cont-stare": JSON.stringify({ acces: "tot", la: Date.now() }) };
+  on.pana = () => true;
+  try {
+    const story = await open(`/poveste.html?id=${LOCKED_STORY}`, { who: ANA, keep: known });
+    await story.getByText("Povestea nu a ajuns până la Lio").waitFor();
+    assert.equal(await story.locator(".incuiat-pagina").count(), 0);
+    on.pana = null;
+    await story.getByRole("button", { name: "Mai încearcă" }).click();
+    await story.locator("#book img").first().waitFor();
+    assert.ok(await story.locator(".reader-controls").isVisible());
+
+    on.pana = () => true;
+    for (const [path, kind] of [["/jocuri/", "jocuri"], ["/invata/", "lectii"]]) { // serverul dă atunci doar partea gratuită a fișierului
+      const list = (await (await fetch(`${on.adresa}/assets/${kind}/index.json`)).json())[kind];
+      const p = await open(path, { keep: known });
+      await p.evaluate((id) => { location.hash = id; }, list.find((x) => !on.config.gratuit[kind].includes(x.id)).id);
+      await p.locator("#mesaj button", { hasText: "Mai încearcă" }).waitFor();
+      assert.equal(await p.locator(".cont-fereastra").count(), 0, kind);
+    }
+  } finally { on.pana = null; }
+  await closeAll();
+});
+
+test("serverul conturilor atârnă: meniul apare în cel mult câteva secunde, iar răspunsul târziu îl îndreaptă", async () => {
+  on.atarna = (f) => f === "stare" ? 5000 : 0;
+  try {
+    const from = Date.now();
+    const p = await open("/jocuri/", { who: ANA });
+    await p.locator(".tile").first().waitFor({ timeout: 4500 });
+    assert.ok(Date.now() - from < 4800, `${Date.now() - from} ms`);
+    assert.ok(await p.locator(".lacat").count() > 0, "fără stare ținută minte, întâi partea gratuită");
+    await p.waitForFunction(() => !document.querySelector(".lacat"), null, { timeout: 8000 });
+    assert.deepEqual(p.problems, []);
+  } finally { on.atarna = null; }
+  await closeAll();
+});
+
+test("„Încuiat” se aude cu replica înregistrată a felului ei, și în bibliotecă și în cititor", async () => {
+  const voices = {};
+  for (const kind of ["povesti", "jocuri", "lectii"]) voices[`incuiat-${kind}.mp3`] = "abcdef0123456789";
+  for (const [path, tap, kind] of [["/povesti/", ".story-card.e-incuiat a", "povesti"], [`/poveste.html?id=${LOCKED_STORY}`, null, "povesti"]]) {
+    const p = await open("/termeni.html");
+    await p.route("**/assets/audio/jocuri/manifest.json*", (r) => r.fulfill({ json: { feminin: voices, masculin: voices } }));
+    await p.goto(on.adresa + path);
+    if (tap) await p.locator(tap).first().click();
+    for (let i = 0; i < 40 && !p.asked.some((u) => u.includes(`incuiat-${kind}.mp3`)); i++) await p.waitForTimeout(100);
+    assert.ok(p.asked.some((u) => u.includes(`incuiat-${kind}.mp3`)), path);
+  }
+  const lines = JSON.parse(await (await fetch(on.adresa + "/assets/jocuri-replici.json")).text());
+  for (const kind of ["povesti", "jocuri", "lectii"]) assert.match(JSON.stringify(lines), new RegExp(`"incuiat-${kind}":"[^"]*Cheamă un om mare!`));
+  await closeAll();
+});
+
+test("o lecție care nu există lasă meniul deschis, nu lacătul", async () => {
+  for (const path of ["/invata/?lectie=nu-exista", "/jocuri/?joc=nu-exista"]) {
+    const p = await open(path);
+    await p.locator(path.startsWith("/invata") ? ".lesson" : ".tile").first().waitFor();
+    await p.waitForTimeout(400);
+    assert.equal(await p.locator(".cont-fereastra").count(), 0, path);
+    assert.deepEqual(p.problems, []);
+  }
+  await closeAll();
+});
+
+test("„Arată-mi ce e deschis” de la finalul unei lecții duce înapoi la meniu", async () => {
+  const p = await open(`/invata/?lectie=${on.config.gratuit.lectii[0]}`);
+  await p.locator("body.is-playing").waitFor();
+  const closed = await p.evaluate(() => Cont.config().gratuit.lectii[0] && "silabe");
+  await p.evaluate((id) => Joaca.swap(id), closed);
+  await p.locator(".cont-fereastra").getByText("Arată-mi ce e deschis").click();
+  await p.locator(".lesson").first().waitFor();
+  assert.ok(!(await p.evaluate(() => document.body.classList.contains("is-playing"))));
+  await closeAll();
+});
+
 // ---------- poarta și fereastra de bun venit ----------
 
-test("poarta părinților: tastatură, răspuns greșit, răspuns bun", async () => {
+test("poarta părinților: anul nașterii, tastatură, greșeli, pauză, răspuns bun; anul nu se păstrează", async () => {
   const p = await open("/jocuri/");
   await p.locator(".tile.e-incuiat").first().click();
   await p.locator(".cont-fereastra .cont-parinte").click();
   await p.locator(".e-poarta").waitFor();
   assert.equal(await p.evaluate(() => document.activeElement.id), "poarta-raspuns");
-  const first = await p.locator(".poarta-intrebare").textContent();
-  await p.keyboard.type("12");
+  assert.equal(await p.locator('label[for="poarta-raspuns"]').textContent(), "În ce an te-ai născut?");
+  assert.equal(await p.locator("#poarta-stare").getAttribute("role"), "status");
+  const year = new Date().getFullYear();
+  await p.keyboard.type(String(year - 8));
   await p.keyboard.press("Enter");
-  assert.match(await p.locator("#poarta-stare").textContent(), /altă întrebare/);
-  assert.notEqual(await p.locator(".poarta-intrebare").textContent(), first);
+  assert.match(await p.locator("#poarta-stare").textContent(), /În ce an te-ai născut\? Mai ai 2 încercări/);
+  assert.equal(await p.inputValue("#poarta-raspuns"), "");
   for (let i = 0; i < 6; i++) { // Tab nu iese din fereastră
     await p.keyboard.press("Tab");
     assert.ok(await p.evaluate(() => !!document.activeElement.closest(".cont-fereastra")));
   }
+  for (const wrong of [String(year - 17), String(year - 101)]) { await p.fill("#poarta-raspuns", wrong); await p.press("#poarta-raspuns", "Enter"); }
+  assert.match(await p.locator("#poarta-stare").textContent(), /Pauză de (30|29) de secunde/);
+  await p.keyboard.press("Escape");
+  await p.reload(); // nici după reîncărcare nu se poate mai repede
+  await p.evaluate(() => { Cont.ready.then(() => Cont.gate(() => { window.trecut = true; })); });
+  await p.locator("#poarta-stare", { hasText: "Pauză" }).waitFor();
+  await p.evaluate(() => { document.getElementById("poarta-raspuns").value = "1990"; });
+  await p.press("#poarta-raspuns", "Enter");
+  assert.equal(await p.evaluate(() => window.trecut), undefined, "în pauză nu trece nici răspunsul bun");
+  await p.evaluate(() => sessionStorage.removeItem("iamlio-poarta"));
+  await p.keyboard.press("Escape");
+  await p.goto(`${on.adresa}/jocuri/`);
+  await p.locator(".cont-buton").click();
+  p.asked.length = 0;
   await passGate(p);
   await p.waitForURL(/\/abonament\/$/);
   await heading(p, "Toată lumea lui Lio");
+  const kept = await p.evaluate(() => JSON.stringify(Object.assign({}, localStorage, sessionStorage)));
+  assert.ok(!kept.includes(String(year - 35)) && !p.asked.some((u) => u.includes(String(year - 35))), "anul nu se păstrează și nu pleacă");
+  await closeAll();
+});
+
+test("prețul și contul: nicio legătură din paginile copilului nu ocolește poarta, iar trecerea se uită", async () => {
+  for (const path of ["/", "/povesti/", "/jocuri/", "/invata/", `/poveste.html?id=${on.config.gratuit.povesti[0]}`]) {
+    const p = await open(path);
+    const count = await p.locator('a[href*="abonament/"], a[href*="cont/"]').count();
+    assert.ok(count > 0 || path.startsWith("/poveste"), path);
+    for (let i = 0; i < count; i++) {
+      await p.locator('a[href*="abonament/"], a[href*="cont/"]').nth(i).evaluate((n) => n.click());
+      await p.locator(".e-poarta").waitFor();
+      await p.keyboard.press("Escape");
+      await p.locator(".e-poarta").waitFor({ state: "detached" });
+      assert.ok(p.url().startsWith(on.adresa + path), `${path}: ${p.url()}`);
+    }
+    await closeAll();
+  }
+  // paginile fără cont.js nu au legătura spre preț, dar au termenii și retragerea
+  for (const path of ["/despre.html", "/povesti-de-culcare.html", `/p/${LOCKED_STORY}.html`]) {
+    const html = await (await fetch(on.adresa + path)).text();
+    assert.ok(!/href="(\.\.\/)*(abonament|cont)\//.test(html), path);
+    assert.match(html, /retragere\.html/, path);
+  }
+  // trecerea ajunge până la preț, dar nu mai e valabilă după întoarcerea la jocuri
+  const p = await open("/jocuri/");
+  await p.locator(".cont-buton").click();
+  await passGate(p);
+  await p.waitForURL(/\/abonament\/$/);
+  await p.goto(`${on.adresa}/jocuri/`);
+  await p.locator(".cont-buton").click();
+  await p.locator(".e-poarta").waitFor();
+  await closeAll();
+});
+
+test("intrarea directă în abonament/, cu contul deschis: spre cont/ se trece prin poartă; paginile legale, din mail și de la Stripe nu", async () => {
+  const p = await open("/abonament/", { who: ANA });
+  await p.locator(".cont-buton").click();
+  await p.locator(".e-poarta").waitFor();
+  await passGate(p);
+  await p.waitForURL(/\/cont\/$/);
+  await heading(p, "Contul tău");
+  await closeAll();
+  const guest = await open("/abonament/");
+  await guest.locator("[data-oferta]").first().click();
+  await heading(guest, "Fă-ți un cont");
+  for (const path of ["/retragere.html", "/termeni.html", "/confidentialitate.html", "/cont/?abonare=renuntat", "/cont/#parola-uitata"]) {
+    const q = await open(path);
+    await q.locator("main h1").first().waitFor();
+    assert.equal(await q.locator(".e-poarta").count(), 0, path);
+  }
+  const home = await open("/jocuri/");
+  await home.locator('.site-footer a[href="retragere.html"]').click();
+  await heading(home, "Retragere din contract");
+  await closeAll();
+});
+
+test("atingerea dublă pe ceva încuiat nu închide fereastra; „înapoi” o închide fără să plece din pagină", async () => {
+  const p = await open("/jocuri/");
+  const box = await p.locator(".tile.e-incuiat").first().boundingBox();
+  await p.mouse.click(box.x + 12, box.y + 12);
+  await p.locator(".cont-fereastra").waitFor();
+  await p.locator(".cont-fereastra").evaluate((n) => n.click());
+  assert.equal(await p.locator(".cont-fereastra").count(), 1);
+  await p.waitForTimeout(700);
+  await p.locator(".cont-fereastra").evaluate((n) => n.click());
+  assert.equal(await p.locator(".cont-fereastra").count(), 0, "mai târziu, fundalul închide fereastra");
+  await p.waitForTimeout(100);
+  await p.locator(".tile.e-incuiat").first().click();
+  await p.waitForTimeout(100);
+  await p.goBack();
+  await p.locator(".cont-fereastra").waitFor({ state: "detached" });
+  assert.equal(p.url(), `${on.adresa}/jocuri/`);
   await closeAll();
 });
 
@@ -290,23 +453,58 @@ test("Escape închide fereastra și întoarce focusul", async () => {
   await closeAll();
 });
 
-test("bun venit: la a doua pagină, o dată pe zi, cu cifrele site-ului; niciodată în joc", async () => {
+test("bun venit: la intrarea în meniuri, o dată pe zi, cu cifrele site-ului; fără preț, niciodată după joacă", async () => {
   const p = await open("/povesti/", { welcomed: false });
   await p.waitForTimeout(2000);
   assert.equal(await p.locator(".cont-fereastra").count(), 0, "nu la prima pagină");
   await p.goto(`${on.adresa}/jocuri/?joc=${on.config.gratuit.jocuri[0]}`);
-  await p.waitForTimeout(2300);
+  await p.locator("body.is-playing").waitFor();
+  await p.waitForTimeout(2000);
   assert.equal(await p.locator(".cont-fereastra").count(), 0, "nu în timpul jocului");
   await p.goto(`${on.adresa}/jocuri/`);
+  await p.waitForTimeout(2300);
+  assert.equal(await p.locator(".cont-fereastra").count(), 0, "nu imediat după joc");
+  await p.evaluate(() => sessionStorage.setItem("iamlio-joaca-la", String(Date.now() - 600000)));
+  await p.reload();
   await p.locator(".e-bun-venit").waitFor({ timeout: 6000 });
   const text = await p.locator(".e-bun-venit").innerText();
   for (const n of ["povesti", "jocuri", "lectii"]) assert.ok(text.includes(String(on.config.cifre[n])), n);
-  assert.match(text, /7 zile gratuit, apoi 9,99 lei pe lună, reînnoit automat până anulezi/);
+  assert.match(text, /Pentru părinți/);
+  assert.ok(!/\blei\b|RON|9,99|zile gratuit|cumpăr|plăt/i.test(text), text);
   await audit(p, "bun venit");
   await p.getByText("Mai târziu").click();
   await p.reload();
   await p.waitForTimeout(2300);
   assert.equal(await p.locator(".cont-fereastra").count(), 0, "o dată pe zi");
+  await closeAll();
+});
+
+test("bun venit: pe telefoanele mici, ✕ și toate butoanele se văd fără derulare; cele trei drumuri trec prin poartă", async () => {
+  for (const size of [[320, 568], [390, 664], [844, 390], [568, 320]]) {
+    const p = await open("/povesti/", { welcomed: false, size });
+    await p.goto(`${on.adresa}/jocuri/`);
+    await p.locator(".e-bun-venit").waitFor({ timeout: 6000 });
+    const hidden = await p.locator(".cont-fereastra button").evaluateAll((all) => all.filter((n) => { const r = n.getBoundingClientRect(); return r.top < 0 || r.bottom > innerHeight; }).map((n) => n.textContent));
+    assert.deepEqual(hidden, [], size.join("×"));
+    await fits(p, size.join("×"));
+    await closeAll();
+  }
+  for (const [label, url] of [["Fă-ți cont gratuit", /cont\/#inregistrare$/], ["Am deja cont", /cont\/#intrare$/], ["Vezi tot ce primești", /abonament\/$/]]) {
+    const p = await open("/povesti/", { welcomed: false });
+    await p.goto(`${on.adresa}/`);
+    await p.locator(".e-bun-venit").getByText(label).click();
+    await passGate(p);
+    await p.waitForURL(url);
+    await closeAll();
+  }
+});
+
+test("✕ rămâne la vedere și când fereastra e derulată", async () => {
+  const p = await open("/jocuri/", { size: [320, 568] });
+  await p.evaluate(() => { Cont.sheet({ title: "Lungă", build: (page) => { for (let i = 0; i < 60; i++) page.appendChild(Cont.el("p", "", "rând")); } }); });
+  await p.locator(".cont-fereastra").evaluate((n) => { n.scrollTop = 900; });
+  const r = await p.locator(".cont-inchide").boundingBox();
+  assert.ok(r.y >= 0 && r.y + r.height <= 568, JSON.stringify(r));
   await closeAll();
 });
 
@@ -329,7 +527,8 @@ test("înregistrare → mail → confirmare la apăsarea butonului; progresul de
 
   await p.goto(`${on.adresa}/cont/#confirmare=cod-mara`);
   await p.reload();
-  await heading(p, "Mai e un pas");
+  await heading(p, "Alege-ți parola");
+  await p.getByText("m***@exemplu.ro").waitFor(); // se vede al cui cont e, înainte de parolă
   assert.equal(on.conturi["mara@exemplu.ro"].confirmat, false, "linkul singur nu confirmă nimic");
   await p.fill("[name=parola]", "parola12345");
   await p.press("[name=parola]", "Enter");
@@ -394,12 +593,16 @@ test("intrare greșită, cod expirat, parolă uitată și nouă", async () => {
   await p.press("[name=email]", "Enter");
   await heading(p, "Uită-te în mail");
   await p.goto(`${on.adresa}/cont/#parola-noua=gresit`);
+  await heading(p, "Linkul nu mai merge");
+  on.faraDespre = true; // un server care nu știe încă „cod-despre”: pagina merge la fel, greșeala se vede la trimitere
+  await p.reload();
   await heading(p, "Alege o parolă nouă");
   await p.fill("[name=parola]", PASSWORD);
   await p.press("[name=parola]", "Enter");
   await p.locator(".cont-stare", { hasText: "expirat" }).waitFor();
+  on.faraDespre = false;
   await p.goto(`${on.adresa}/cont/#parola-noua=alt-cod`);
-  await p.waitForTimeout(200);
+  await p.getByText("n***@exemplu.ro").waitFor();
   await p.fill("[name=parola]", PASSWORD);
   await p.press("[name=parola]", "Enter");
   await p.getByText("Parola e schimbată. Intră cu ea.").waitFor();
@@ -415,7 +618,7 @@ test("proba: acordul e cerut, butonul spune prețul, pleacă doar spre Stripe; �
   await heading(p, "Contul tău");
   const go = p.locator("#abonament form .pill");
   assert.equal((await go.innerText()).trim(), "Comandă cu obligație de plată");
-  assert.match(await p.locator("#abonament").innerText(), /7 zile gratuit, apoi 9,99 lei pe lună[\s\S]*Prima plată: pe \d+ \S+ \d{4}[\s\S]*reînnoiește automat[\s\S]*până anulezi/);
+  assert.match(await p.locator("#abonament").innerText(), /7 zile gratuit, apoi 9,99 lei pe lună[\s\S]*reînnoiește automat[\s\S]*până anulezi[\s\S]*Azi plătești 0 lei\. Prima plată: \d+ \S+ \d{4}, 9,99 lei/);
   on.cereri.length = 0;
   await go.click();
   assert.equal(on.cereri.filter((c) => c.f === "porneste").length, 0, "fără bifă nu pleacă");
@@ -447,6 +650,25 @@ test("o adresă care nu e a Stripe nu se deschide", async () => {
     assert.ok(p.url().startsWith(on.adresa), bad);
     await p.unroute("**/api/abonament.php?f=porneste");
   }
+  await closeAll();
+});
+
+test("confirmarea unui cont nou când e deschis altul: întâi se iese din el", async () => {
+  on.cont("altul@exemplu.ro", { parola: null, confirmat: false });
+  on.coduri["cod-altul"] = ["confirmare", "altul@exemplu.ro"];
+  const p = await open("/cont/#confirmare=cod-altul", { who: ANA });
+  await heading(p, "Aici e deschis alt cont");
+  const text = await p.locator("main").innerText();
+  assert.ok(text.includes(ANA) && text.includes("a***@exemplu.ro"), text);
+  assert.equal(await p.locator("[name=parola]").count(), 0);
+  await audit(p, "alt cont");
+  await p.getByRole("button", { name: "Ieși și continuă" }).click();
+  await p.getByRole("button", { name: "Ieși și lasă progresul aici" }).click();
+  await heading(p, "Alege-ți parola");
+  await p.fill("[name=parola]", PASSWORD);
+  await p.press("[name=parola]", "Enter");
+  await heading(p, "Contul tău");
+  assert.equal(on.conturi["altul@exemplu.ro"].confirmat, true);
   await closeAll();
 });
 
@@ -517,7 +739,147 @@ test("retragerea se găsește din subsolul fiecărei pagini", async () => {
   }
 });
 
+test("serverul căzut: nici „Intră în cont”, nici ceva care ar porni o a doua plată", async () => {
+  on.pana = () => true;
+  try {
+    for (const [path, text] of [["/cont/", /la locul lor/], ["/cont/?abonare=gata", /Nu plăti din nou/]]) {
+      on.pana = () => true;
+      const p = await open(path, { who: ANA });
+      await heading(p, "Nu am ajuns la server");
+      assert.match(await p.locator("main").innerText(), text);
+      assert.equal(await p.locator("main form").count(), 0);
+      on.pana = null;
+      await p.getByRole("button", { name: "Încearcă din nou" }).click();
+      await heading(p, path === "/cont/" ? "Contul tău" : "Gata, totul e deschis!");
+    }
+  } finally { on.pana = null; }
+  await closeAll();
+});
+
+test("sesiunea încheiată pe server: înapoi la intrare, cu explicația ei", async () => {
+  on.cont("sesiune@exemplu.ro");
+  const p = await open("/cont/", { who: "sesiune@exemplu.ro" });
+  await heading(p, "Contul tău");
+  on.sesiuni = {};
+  await p.getByRole("button", { name: "Descarcă datele" }).click();
+  await heading(p, "Intră în cont");
+  await p.getByText("Sesiunea s-a încheiat").waitFor();
+  await closeAll();
+});
+
+test("facturile rămân la îndemână pentru oricine a avut acces complet, și doar pentru el", async () => {
+  for (const [state, wants] of [["fara", 0], ["proba", 1], ["activ", 1], ["plata-esuata", 1], ["anulat", 1], ["expirat", 1]]) {
+    const who = `facturi-${state}@exemplu.ro`;
+    on.cont(who);
+    if (state !== "fara") on.abonament(who, state, state === "expirat" ? -3 : 5);
+    const p = await open("/cont/", { who });
+    await heading(p, "Contul tău");
+    assert.equal(await p.getByRole("button", { name: /facturi/i }).count(), wants, state);
+    await closeAll();
+  }
+});
+
+test("„Anulează” dispare cât se vede întrebarea; nimic cu [hidden] nu se vede", async () => {
+  const p = await open("/cont/", { who: ANA });
+  const cancel = p.getByRole("button", { name: "Anulează accesul complet" });
+  await cancel.click();
+  await p.locator(".cont-sigur").waitFor();
+  assert.equal(await cancel.count(), 0);
+  for (const path of ["/", "/povesti/", "/jocuri/", "/invata/", `/poveste.html?id=${LOCKED_STORY}`, "/cont/", "/abonament/", "/retragere.html"]) {
+    const q = await open(path);
+    await q.waitForTimeout(300);
+    assert.deepEqual(await q.evaluate(() => [...document.querySelectorAll("[hidden]")].filter((n) => getComputedStyle(n).display !== "none").map((n) => n.className || n.tagName)), [], path);
+  }
+  await closeAll();
+});
+
+test("ștergerea contului după o plată: întâi retragerea, dintr-un singur pas", async () => {
+  on.cont("platit@exemplu.ro"); on.abonament("platit@exemplu.ro", "activ", 20);
+  const p = await open("/cont/", { who: "platit@exemplu.ro" });
+  await p.getByText("Șterge contul", { exact: true }).click();
+  const box = p.locator("details[open]");
+  assert.match(await box.innerText(), /Ai plătit de curând[\s\S]*toți banii înapoi/);
+  const form = box.locator("form", { hasText: "Retrage-te și șterge contul" }).first();
+  await form.locator("[name=nume]").fill("Ana Pop");
+  await form.locator("[name=parola]").fill(PASSWORD);
+  await form.locator(".pill").click();
+  await heading(p, "Contul e șters");
+  await p.getByText("A1B2C3D4").waitFor();
+  assert.deepEqual(on.cereri.filter((c) => c.f === "sterge").pop().corp, { parola: PASSWORD, retragere: true, nume: "Ana Pop" });
+  // plătit, dar trecute cele 14 zile: se spune ce se pierde
+  on.cont("tarziu@exemplu.ro"); on.abonament("tarziu@exemplu.ro", "activ", 20, { retragere_pana: null });
+  const late = await open("/cont/", { who: "tarziu@exemplu.ro" });
+  await late.getByText("Șterge contul", { exact: true }).click();
+  await late.getByText("zilele rămase se pierd").waitFor();
+  assert.equal(await late.getByText("Retrage-te și șterge contul").count(), 0);
+  await closeAll();
+});
+
+test("„7 zile gratuit” nu se mai promite cui le-a folosit", async () => {
+  on.cont("folosit@exemplu.ro"); on.abonament("folosit@exemplu.ro", "expirat", -3);
+  for (const path of ["/abonament/", "/cont/"]) {
+    const p = await open(path, { who: "folosit@exemplu.ro" });
+    await p.locator("main h1").first().waitFor();
+    await p.waitForTimeout(300);
+    const text = await p.locator("main").innerText();
+    assert.ok(!/7 zile gratuit|0 lei|primele 7/i.test(text), `${path}: ${text}`);
+  }
+  await closeAll();
+});
+
+test("ecranul „Uită-te în mail” rămâne după reîncărcare și nu spune dacă există contul", async () => {
+  const seen = [];
+  for (const email of ["proaspat@exemplu.ro", ANA]) {
+    const p = await open("/cont/#inregistrare");
+    await p.fill("[name=email]", email);
+    await p.check("[name=termeni]");
+    await p.press("[name=email]", "Enter");
+    await heading(p, "Uită-te în mail");
+    await p.reload();
+    await heading(p, "Uită-te în mail");
+    await p.getByRole("button", { name: "Trimite-l din nou" }).click();
+    await p.getByText("Dacă există un cont neterminat").waitFor();
+    seen.push((await p.locator("main").innerText()).replace(email, "X"));
+  }
+  assert.equal(seen[0], seen[1]);
+  assert.match(seen[0], /Intră[\s\S]*Am uitat parola/);
+  await closeAll();
+});
+
 // ---------- sincronizarea ----------
+
+test("alt cont deschis între timp: progresul nu se scrie în el", async () => {
+  on.cont("unu@exemplu.ro"); on.cont("altcineva@exemplu.ro");
+  const p = await open("/jocuri/", { who: "unu@exemplu.ro" });
+  await p.waitForFunction(() => localStorage.getItem("iamlio-cont-trimis"));
+  for (const code of Object.keys(on.sesiuni)) if (on.sesiuni[code] === "unu@exemplu.ro") on.sesiuni[code] = "altcineva@exemplu.ro";
+  const stars = { "hraneste-1": 3 };
+  await p.evaluate(async ([s, g]) => { Iamlio.writeSetting("iamlio-stele", s); Iamlio.writeSetting("iamlio-progres", g); await Cont.push(); }, [JSON.stringify(stars), progress(stars)]);
+  await p.waitForFunction(() => Cont.state().email === "altcineva@exemplu.ro" && Cont.conflict());
+  assert.deepEqual(on.conturi["altcineva@exemplu.ro"].date.progres.a, {});
+  assert.equal(on.cereri.filter((c) => c.f === "progres" && c.corp).pop().corp.cont, on.conturi["unu@exemplu.ro"].id);
+  await closeAll();
+});
+
+test("„șterge-l de aici” cu progres nesalvat: întâi întreabă, apoi nu rămâne nimic", async () => {
+  on.cont("nesalvat@exemplu.ro");
+  const p = await open("/cont/", { who: "nesalvat@exemplu.ro" });
+  await p.waitForFunction(() => localStorage.getItem("iamlio-cont-trimis"));
+  on.pana = (f) => f === "progres";
+  try {
+    const stars = { "hraneste-1": 3 };
+    await p.evaluate(([s, g]) => { Iamlio.writeSetting("iamlio-stele", s); Iamlio.writeSetting("iamlio-progres", g); }, [JSON.stringify(stars), progress(stars)]);
+    await p.getByRole("button", { name: "Ieși din cont" }).click();
+    await p.getByRole("button", { name: "Ieși și șterge-l de aici" }).click();
+    await p.getByText("nu a ajuns în niciun cont").waitFor();
+    assert.ok(await stored(p, "iamlio-stele"), "încă nimic șters");
+    await p.getByRole("button", { name: "Șterge-l oricum" }).click();
+    await p.getByText("Ai ieșit din cont").waitFor();
+    const left = await p.evaluate(() => Object.keys(localStorage).filter((k) => /^iamlio-(cont-(al|pus|urma|trimis|stare)|stele|progres|unitati|favorite)/.test(k)));
+    assert.deepEqual(left, []);
+  } finally { on.pana = null; }
+  await closeAll();
+});
 
 test("sincronizare: două dispozitive adună, nimic nu se pierde", async () => {
   on.cont("doi@exemplu.ro");
@@ -585,7 +947,7 @@ test("alt cont pe același dispozitiv: întreabă, nu amestecă, și nu pierde n
 
 test("ieșirea întreabă dacă progresul rămâne pe dispozitiv", async () => {
   const stars = { "hraneste-1": 3 };
-  for (const [label, left] of [["Da, rămâne aici", stars], ["Nu, șterge-l de aici", null]]) {
+  for (const [label, left] of [["Ieși și lasă progresul aici", stars], ["Ieși și șterge-l de aici", null]]) {
     const who = `iese${left ? 1 : 2}@exemplu.ro`;
     on.cont(who);
     const p = await open("/cont/", { who, keep: { "iamlio-stele": JSON.stringify(stars), "iamlio-progres": progress(stars), "iamlio-viteza": "0.9" } });
@@ -610,6 +972,45 @@ test("fără localStorage: contul merge, progresul vine de pe server", async () 
   await p.waitForFunction(() => Iamlio.readSetting("iamlio-stele", "").includes("hraneste-1"));
   assert.deepEqual(p.problems, []);
   await closeAll();
+});
+
+// ---------- potrivirea pe ecrane mici ----------
+
+test("lecțiile: lacătul stă lângă cercul lui, iar „Gratuit” nu acoperă desenul", async () => {
+  for (const size of [[320, 568], [568, 320], [820, 1180]]) for (const age of ["3-4", "7-8"]) {
+    const p = await open("/invata/", { size, keep: { "iamlio-varsta": age, "iamlio-materie": age === "3-4" ? "romana" : "matematica" } });
+    await p.locator(".lesson").first().waitFor();
+    const bad = await p.evaluate(() => {
+      const out = [];
+      for (const n of document.querySelectorAll(".lesson")) {
+        const icon = n.querySelector(".lesson-icon").getBoundingClientRect(), mark = n.querySelector(".lacat-mic, .e-gratuit").getBoundingClientRect();
+        const away = Math.max(mark.left - icon.right, icon.left - mark.right, 0);
+        const over = Math.min(mark.right, icon.right) - Math.max(mark.left, icon.left) > 0 && Math.min(mark.bottom, icon.bottom) - Math.max(mark.top, icon.top) > 0;
+        if (n.classList.contains("e-incuiat") ? away > 12 : over) out.push(n.textContent);
+      }
+      return out;
+    });
+    assert.deepEqual(bad, [], `${size.join("×")}, ${age}`);
+    await closeAll();
+  }
+});
+
+test("finalul unei lecții fără „Continuă” încape cu tot cu „Pentru părinți”", async () => {
+  for (const size of [[320, 568], [390, 664], [390, 844], [568, 320]]) {
+    const p = await open("/invata/?lectie=silabe-doua", { size });
+    await p.locator("body.is-playing").waitFor();
+    await p.evaluate(() => { // finalul cu abțibild, ca în joaca.js (finish), când lecția următoare e încuiată
+      const area = document.getElementById("area");
+      area.className = "area area-final";
+      area.innerHTML = '<div class="final-stars"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span></div><div class="final-sticker">🥁</div>' +
+        '<div class="final-actions"><button class="pill final-btn">Încă o dată</button><button class="pill pill-alt final-btn">Altă lecție</button></div><button class="buton-parinti">Pentru părinți</button>';
+      document.getElementById("ask").textContent = Joaca.textOf("abtibild");
+    });
+    await p.waitForTimeout(150);
+    const low = await p.locator("#area button").evaluateAll((all) => Math.max(...all.map((n) => n.getBoundingClientRect().bottom)) - innerHeight);
+    assert.ok(low <= 0, `${size.join("×")}: iese cu ${low}px`);
+    await closeAll();
+  }
 });
 
 // ---------- toate ecranele ----------

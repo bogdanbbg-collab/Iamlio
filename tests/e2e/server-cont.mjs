@@ -52,9 +52,10 @@ export async function start(folder, site, { cookie = "iamlio_sesiune" } = {}) {
   const now = () => Math.floor(Date.now() / 1000);
 
   s.cont = (email, more = {}) => (s.conturi[email] = { id: "c" + (Object.keys(s.conturi).length + 1), email, parola: "parola-buna-1", confirmat: true,
-    abonament: { stare: "fara", pana_la: null, se_reinnoieste: false, proba_disponibila: true }, versiune: 0, date: EMPTY(), ...more });
-  s.abonament = (email, stare, days = 5) => {
-    s.conturi[email].abonament = { stare, pana_la: now() + days * DAY, se_reinnoieste: !["anulat", "expirat"].includes(stare), proba_disponibila: false };
+    abonament: { stare: "fara", pana_la: null, se_reinnoieste: false, proba_disponibila: true, facturi: false, platit: false, retragere_pana: null }, versiune: 0, date: EMPTY(), ...more });
+  s.abonament = (email, stare, days = 5, more = {}) => {
+    s.conturi[email].abonament = { stare, pana_la: now() + days * DAY, se_reinnoieste: !["anulat", "expirat"].includes(stare), proba_disponibila: false,
+      facturi: true, platit: stare === "activ", retragere_pana: stare === "expirat" ? null : new Date(Date.now() + 9 * DAY * 1000).toISOString(), ...more };
   };
   s.sesiune = (email) => { const code = "s" + Math.random().toString(36).slice(2); s.sesiuni[code] = email; return code; };
   s.cookie = cookie;
@@ -76,7 +77,16 @@ export async function start(folder, site, { cookie = "iamlio_sesiune" } = {}) {
         if (!s.conturi[body.email]) { s.cont(body.email, { parola: null, confirmat: false }); s.coduri["cod-" + body.email.split("@")[0]] = ["confirmare", body.email]; }
         return [200, { ok: true }];
       }
-      if (f === "retrimite" || f === "parola-uitata") { if (s.conturi[body.email]) s.coduri["alt-cod"] = [f === "retrimite" ? "confirmare" : "resetare", body.email]; return [200, { ok: true }]; }
+      if (f === "retrimite" || f === "parola-uitata") { // un cont gata primește „ai deja cont”, nu un cod de confirmare
+        const known = s.conturi[body.email];
+        if (known && (f !== "retrimite" || !known.confirmat)) s.coduri["alt-cod"] = [f === "retrimite" ? "confirmare" : "resetare", body.email];
+        return [200, { ok: true }];
+      }
+      if (f === "cod-despre") { // al cui cont e codul, fără să-l folosească; s.faraDespre: un server care nu știe încă
+        const found = s.coduri[body.cod];
+        if (s.faraDespre) return bad(404, "necunoscut", "Nu există așa ceva.");
+        return found ? [200, { email_mascat: found[1].replace(/^(.).*(?=@)/, "$1***"), scop: found[0] }] : bad(400, "cod-gresit", "Linkul a expirat sau a fost deja folosit.");
+      }
       if (f === "confirmare" || f === "parola-noua") {
         const found = s.coduri[body.cod];
         if (!found || (f === "parola-noua") !== (found[0] === "resetare")) return bad(400, "cod-gresit", "Linkul a expirat sau a fost deja folosit.");
@@ -104,13 +114,17 @@ export async function start(folder, site, { cookie = "iamlio_sesiune" } = {}) {
       }
       if (!mine()) return bad(401, "neautentificat", "Intră în cont.");
       if (f === "iesire" || f === "iesire-peste-tot") { for (const [c, e] of Object.entries(s.sesiuni)) if (e === me.email && (f !== "iesire" || c === me.sesiune)) delete s.sesiuni[c]; return [200, { ok: true }]; }
-      if (f === "progres") { if (body) { me.date = merge(me.date, body.date); me.versiune++; } return [200, { versiune: me.versiune, date: me.date }]; }
+      if (f === "progres") { if (body && body.cont !== me.id) return bad(409, "alt-cont", "E deschis alt cont."); if (body) { me.date = merge(me.date, body.date); me.versiune++; } return [200, { versiune: me.versiune, date: me.date }]; }
       if (f === "date") return [200, { email: me.email, progres: me.date }];
       if (["schimba-parola", "schimba-email", "sterge"].includes(f)) {
         if ((body.veche || body.parola) !== me.parola) return bad(403, "parola-gresita", "Parola nu e bună.", f === "schimba-parola" ? "veche" : "parola");
         if (f === "schimba-parola") me.parola = body.noua;
+        if (f === "sterge" && body.retragere) {
+          if (!body.nume) return bad(400, "nume", "Scrie numele tău.", "nume");
+          s.retrageri.push({ nume: body.nume, email: me.email });
+        }
         if (f === "sterge") { delete s.conturi[me.email]; for (const [c, e] of Object.entries(s.sesiuni)) if (e === me.email) delete s.sesiuni[c]; }
-        return [200, { ok: true }];
+        return [200, { ok: true, ...(body.retragere ? { numar: "A1B2C3D4", primit: new Date().toISOString() } : {}) }];
       }
     }
     if (file === "abonament") {
@@ -140,6 +154,7 @@ export async function start(folder, site, { cookie = "iamlio_sesiune" } = {}) {
       const f = url.searchParams.get("f");
       s.cereri.push({ f, metoda: req.method, corp: raw ? JSON.parse(raw) : null });
       if (s.pana && s.pana(f)) return json(503, {});
+      if (s.atarna && s.atarna(f)) await new Promise((r) => setTimeout(r, s.atarna(f))); // un server care răspunde foarte târziu
       if (req.method === "POST" && (req.headers["x-iamlio"] !== "1" || !/^application\/json/.test(req.headers["content-type"]))) return json(403, { eroare: "origine" });
       const headers = {};
       const [status, body] = api(asked[1], f, raw ? JSON.parse(raw) : null, me, (c) => { headers["Set-Cookie"] = `${cookie}=${c}; Path=/; HttpOnly; SameSite=Lax`; });
@@ -150,6 +165,7 @@ export async function start(folder, site, { cookie = "iamlio_sesiune" } = {}) {
     const file = [join(folder, path), join(site, path)].find((f) => existsSync(f) && statSync(f).isFile());
     if (!file) return send(404, "nu e");
     const story = /^\/stories\/([a-z0-9-]+)\/story\.json$/.exec(path);
+    if (story && s.pana && code && !free.povesti.includes(story[1])) return json(503, { eroare: "indisponibil" }); // ca api/continut.php
     if (story && !full(me) && !free.povesti.includes(story[1])) return json(402, { incuiat: true });
     if (!full(me) && /^\/assets\/jocuri\/(?!index)[a-z-]+\.json$/.test(path)) {
       const data = JSON.parse(readFileSync(file, "utf-8"));

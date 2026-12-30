@@ -51,13 +51,13 @@ function porneste_plata($utilizator, $cerere)
         $utilizator = client_stripe($utilizator, true); // clientul nu mai există în contul Stripe de acum (alt sandbox)
     }
     if (abonament_viu($utilizator)) {
-        eroare(409, 'ai-deja', 'Ai deja un abonament. Îl găsești în pagina contului.');
+        eroare(409, 'ai-deja', 'Ai deja acces complet. Îl găsești în pagina contului.');
     }
     $utilizator = utilizator_dupa_id($utilizator['id']);
     $pret = pret_stripe();
     if (!$pret || ($pret['unit_amount'] ?? null) !== (configuratie()['pret']['suma'] ?? 0)) {
         record_error('server', 'Stripe: prețul nu e pregătit sau diferă de cel de pe site; apasă „Pregătește Stripe” în panoul de administrare', 'abonament.php', 0);
-        eroare(503, 'stripe-nepregatit', 'Abonamentele nu sunt disponibile acum. Partea gratuită merge ca de obicei.');
+        eroare(503, 'stripe-nepregatit', 'Accesul complet nu se poate porni acum. Partea gratuită merge ca de obicei.');
     }
     $date = ['metadata' => ['utilizator' => $utilizator['id']]];
     if (($cerere['incepere_imediata'] ?? null) === true) { // dovada acordului rămâne lângă abonament, în Stripe
@@ -86,12 +86,12 @@ function porneste_plata($utilizator, $cerere)
 function schimba_reinnoirea($utilizator, $anuleaza)
 {
     if (id_stripe($utilizator['stripe_client'] ?? '') === '' || (int) $utilizator['stripe_live'] !== mod_live()) {
-        eroare(409, 'fara-abonament', 'Nu ai un abonament pornit.');
+        eroare(409, 'fara-abonament', 'Nu ai acces complet pornit.');
     }
     aduna_abonamentele($utilizator);
     $vii = array_values(array_filter(abonamente_vii($utilizator['id']), function ($a) { return $a['stare'] !== 'incomplete'; }));
     if (!$vii) {
-        eroare(409, 'fara-abonament', 'Nu ai un abonament pornit.');
+        eroare(409, 'fara-abonament', 'Nu ai acces complet pornit.');
     }
     if ($anuleaza) {
         foreach ($vii as $a) {
@@ -139,7 +139,7 @@ switch ($functie) {
         corp_json();
         cere_stripe_bun();
         if (id_stripe($utilizator['stripe_client'] ?? '') === '' || (int) $utilizator['stripe_live'] !== mod_live()) {
-            eroare(409, 'fara-abonament', 'Nu ai încă un abonament.');
+            eroare(409, 'fara-abonament', 'Nu ai avut încă acces complet, deci nu sunt facturi.');
         }
         $campuri = ['customer' => $utilizator['stripe_client'], 'return_url' => adresa_site('cont/'), 'locale' => 'ro'];
         if (setare('stripe_portal_' . mod_live()) !== '') {
@@ -180,43 +180,28 @@ switch ($functie) {
         retragere($utilizator && $utilizator['email'] === $email ? $utilizator : null, $nume, $email, $dupa);
 }
 
-// Din cont: abonamentul se oprește pe loc. Fără intrare în cont, cererea se înregistrează, dar nu oprește nimic singură: altfel
-// oricine ar putea opri abonamentul altcuiva știindu-i adresa. O rezolvă proprietarul, din panoul de administrare.
+// Din cont: accesul complet se oprește pe loc. Fără intrare în cont, cererea se înregistrează, dar nu oprește nimic singură: altfel
+// oricine ar putea opri accesul altcuiva știindu-i adresa. O rezolvă proprietarul, din panoul de administrare.
 function retragere($utilizator, $nume, $email, $dupa)
 {
-    $acum = time();
-    $numar = strtoupper(bin2hex(random_bytes(4)));
     $dinCont = $utilizator !== null;
     if ($dinCont) {
-        $vii = abonamente_vii($utilizator['id']);
-        $inTermen = array_filter($vii, function ($a) use ($acum) {
-            // termenul se socotește de la prima plată (sau de la început, dacă n-a fost probă): varianta mai bună pentru client
-            return $acum <= max((int) $a['creat'], (int) $a['proba_sfarsit']) + RETRAGERE_ZILE * 86400;
-        });
-        if (!$inTermen) {
-            eroare(409, $vii ? 'termen-depasit' : 'fara-abonament', $vii
-                ? 'Au trecut cele 14 zile de retragere. Poți anula abonamentul oricând din pagina contului și îl folosești până la sfârșitul perioadei plătite.'
-                : 'Nu ai un abonament din care să te retragi.');
+        if (retragere_pana($utilizator['id']) === null) {
+            $viu = abonamente_vii($utilizator['id']);
+            eroare(409, $viu ? 'termen-depasit' : 'fara-abonament', $viu
+                ? 'Au trecut cele 14 zile de retragere. Poți anula oricând accesul complet din pagina contului; rămâne deschis până la sfârșitul perioadei plătite.'
+                : 'Nu ai un acces complet pornit din care să te retragi.');
         }
         cere_stripe_bun();
     } else {
         $utilizator = un_rand('SELECT * FROM utilizatori WHERE email = ? AND email_confirmat IS NOT NULL', [$email]);
-        $vii = $utilizator ? abonamente_vii($utilizator['id']) : [];
     }
-    $iduri = function ($abonamente) { return $abonamente ? implode(',', array_column($abonamente, 'stripe_abonament')) : null; };
-    // cererea se scrie întâi: data și ora ei contează, chiar dacă Stripe nu răspunde acum
-    adauga('retrageri', ['id' => $numar, 'utilizator' => $utilizator ? $utilizator['id'] : null, 'nume' => $nume, 'email' => $email,
-        'live' => mod_live(), 'abonamente' => $iduri($vii), 'din_cont' => $dinCont ? 1 : 0, 'creat' => $acum, 'stare' => 'noua']);
+    $cerere = scrie_retragerea($utilizator, $nume, $email, $utilizator ? abonamente_vii($utilizator['id']) : [], $dinCont);
     $oprit = false;
     if ($dinCont) {
         try {
             $lacat = lacat_stripe($utilizator['id']);
-            aduna_abonamentele(cont_blocat($utilizator));
-            $vii = abonamente_vii($utilizator['id']) ?: $vii;
-            interogare('UPDATE retrageri SET abonamente = ? WHERE id = ?', [$iduri($vii), $numar]);
-            foreach ($vii as $a) {
-                opreste_retras($a['stripe_abonament']);
-            }
+            opreste_pentru_retragere(cont_blocat($utilizator), $cerere['id']);
             $oprit = true;
             fclose($lacat);
         } catch (EroareStripe $e) {
@@ -226,9 +211,9 @@ function retragere($utilizator, $nume, $email, $dupa)
     }
     // confirmarea pleacă și la o adresă fără cont: cererea a fost primită oricum
     if (voie_mail('retragere', $email)) {
-        pune_mail($email, 'retragere', ['timp' => $acum, 'numar' => $numar, 'oprit' => $oprit]);
+        pune_mail($email, 'retragere', ['timp' => $cerere['creat'], 'numar' => $cerere['id'], 'oprit' => $oprit]);
     }
-    raspunde(200, ['ok' => true, 'numar' => $numar, 'primit' => data_iso($acum), 'oprit' => $oprit], $dupa);
+    raspunde(200, ['ok' => true, 'numar' => $cerere['id'], 'primit' => data_iso($cerere['creat']), 'oprit' => $oprit], $dupa);
 }
 
 eroare(404, 'necunoscut', 'Nu există așa ceva.');

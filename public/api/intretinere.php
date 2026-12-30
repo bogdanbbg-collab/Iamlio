@@ -6,6 +6,7 @@ require_once __DIR__ . '/stripe-client.php';
 
 const COPII_BAZA_ZILE = 14;
 const RETRAGERI_TINUTE = 94608000; // 3 ani: dovada că au fost primite
+const ACORDURI_TINUTE = 94608000;  // 3 ani de la ștergerea contului: dovada contractului
 const NECONFIRMATE_MAXIM = 3000;
 
 // Ieftin când nu e nimic de făcut: o singură privire la un fișier.
@@ -63,6 +64,7 @@ function curata_baza()
     interogare('DELETE FROM evenimente_stripe WHERE primit < ?', [$acum - 60 * 86400]);
     interogare('DELETE FROM retrageri WHERE COALESCE(rezolvat, creat) < ?', [$acum - RETRAGERI_TINUTE]);
     interogare('DELETE FROM probe_folosite WHERE timp < ?', [$acum - PROBA_TINUTA]);
+    interogare('DELETE FROM acorduri WHERE sters < ?', [$acum - ACORDURI_TINUTE]);
     // conturile neconfirmate în 7 zile (cineva a greșit adresa sau s-a răzgândit)
     foreach (randuri('SELECT id FROM utilizatori WHERE email_confirmat IS NULL AND stripe_client IS NULL AND creat < ? LIMIT 200', [$acum - 7 * 86400]) as $u) {
         sterge_datele($u['id']);
@@ -70,12 +72,18 @@ function curata_baza()
 }
 
 // Tot ce ține de un cont, din toate tabelele. Cererile de retragere rămân (sunt dovada că au fost primite), fără legătură cu contul.
+// Dacă a avut acces complet, rămâne și dovada acordului: versiunea termenilor și datele, cu o amprentă a adresei.
 function sterge_datele($id)
 {
     tranzactie(function () use ($id) {
-        $cont = un_rand('SELECT email, proba_folosita, stripe_live FROM utilizatori WHERE id = ?', [$id]);
+        $cont = un_rand('SELECT email, proba_folosita, stripe_live, acord_versiune, acord_timp FROM utilizatori WHERE id = ?', [$id]);
         if ($cont && $cont['proba_folosita'] !== null && (int) $cont['stripe_live'] === mod_live()) {
             noteaza_proba($cont['email'], (int) $cont['proba_folosita']); // și adresa de acum, dacă s-a schimbat de la probă
+        }
+        $pornit = $cont ? prima_pornire($id) : null;
+        if ($pornit !== null) {
+            adauga('acorduri', ['id' => id_nou(), 'amprenta' => amprenta_acord($cont['email']), 'versiune' => $cont['acord_versiune'],
+                'timp' => (int) $cont['acord_timp'], 'pornit' => $pornit, 'sters' => time()]);
         }
         foreach (['sesiuni', 'coduri', 'abonamente', 'profiluri', 'mailuri', 'jurnal'] as $tabela) {
             interogare("DELETE FROM $tabela WHERE utilizator = ?", [$id]);

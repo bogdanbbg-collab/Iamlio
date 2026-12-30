@@ -60,6 +60,7 @@ class Moduri(Site):
         self.make("oprit")
         gone = {p.relative_to(self.site).as_posix() for p in before if not p.exists()}
         self.assertEqual(gone, {*interfata.PAGES, *interfata.ASSETS})
+        self.assertFalse((self.site / "assets/img/abonament").exists())
         for path in (p for p in self.site.rglob("*") if p.is_file()):
             self.assertEqual(path.read_bytes(), before[path], path)
             if path.suffix in (".html", ".xml", ".txt"):

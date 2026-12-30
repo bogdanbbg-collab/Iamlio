@@ -1076,8 +1076,11 @@ window.Joaca = (function () {
       if (mine !== opening) return;
       openNow("", true);
       if (error && error.locked) { // serverul nu o mai dă (abonamentul s-a încheiat între timp)
-        Cont.refresh();
-        Cont.showLock(config.kind, config.free);
+        Cont.check().then(function (state) {
+          if (mine !== opening) return;
+          if (state.acces === "tot") trouble(config.trouble, function () { enter(id); }); // o pană, nu o încuietoare
+          else Cont.showLock(config.kind, showFree);
+        });
         return;
       }
       trouble(config.trouble, function () { enter(id); });
@@ -1087,8 +1090,13 @@ window.Joaca = (function () {
   function closed(id) {
     if (!config.locked || !config.locked(id)) return false;
     stopVoice();
-    Cont.showLock(config.kind, config.free);
+    Cont.showLock(config.kind, showFree);
     return true;
+  }
+
+  function showFree() { // de la finalul unei lecții, întâi înapoi la meniu
+    if (game) goToMenu();
+    config.free();
   }
 
   // Ceva n-a mers: spune ce, cu un buton de încercat din nou. Fără text, mesajul dispare.

@@ -255,7 +255,7 @@ def story_page(story, entry, others, base, css_version, card_version, locked=Fal
     moral = f'\n      <p class="moral">{escape(story["moral"])}</p>' if story.get("moral") else ""
     if locked:
         moral = ('\n      <p class="moral cu-abonament">Povestea continuă în cartea lui Lio, cu imagini și cu voce. '
-                 'Se deschide cu abonamentul Iamlio.</p>')
+                 'Se deschide cu accesul complet la Iamlio.</p>')
     return f"""<!doctype html>
 <html lang="ro">
 <head>
@@ -328,11 +328,11 @@ def write_category_pages(site, entries, by_id, base, free=None):
     for category, members in pages:
         others = [c for c, _ in pages if c != category]
         (site / f"{CATEGORY_PAGES[category][0]}.html").write_text(
-            category_page(category, members, others, base, css_version, free is not None), encoding="utf-8")
+            category_page(category, members, others, base, css_version, free), encoding="utf-8")
     return pages
 
 
-def category_page(category, members, others, base, css_version, paid=False):
+def category_page(category, members, others, base, css_version, free=None):
     slug, heading, intro = CATEGORY_PAGES[category]
     url = category_url(base, category)
     emoji = canon.CATEGORIES.get(category, ("", ""))[1]
@@ -358,10 +358,10 @@ def category_page(category, members, others, base, css_version, paid=False):
         <a href="p/{escape(e["id"])}.html" tabindex="-1" aria-hidden="true"><img src="{escape(image)}" alt="" width="768" height="512" loading="lazy" decoding="async"></a>
         <h2><a href="p/{escape(e["id"])}.html">{escape(e["title"])}</a></h2>
         <p>{escape(e.get("summary") or "")}</p>
-        <p class="facts">~{e.get("minutes") or 5} minute · <a class="listen" href="poveste.html?id={escape(e["id"])}">▶ Citește cu Lio</a></p>
+        <p class="facts">~{e.get("minutes") or 5} minute · <a class="listen" href="poveste.html?id={escape(e["id"])}">▶ Citește cu Lio</a>{'' if is_free(e["id"], free) else ' · 🔒 cu acces complet'}</p>
       </li>""")
     more = "".join(f'<li><a href="{CATEGORY_PAGES[c][0]}.html">{escape(CATEGORY_PAGES[c][1])}</a></li>' for c in others)
-    description = escape(f"{intro} {len(members)} povești{'' if paid else ' gratuite'}, citite cu voce de Lio.")
+    description = escape(f"{intro} {len(members)} povești{'' if free is not None else ' gratuite'}, citite cu voce de Lio.")
     return f"""<!doctype html>
 <html lang="ro">
 <head>
@@ -502,7 +502,7 @@ def write_llms(site, entries, by_id, base, categories=(), free=None):
             full += ["Ce învață copilul:", *[f"- {x}" for x in learning], ""]
         if not is_free(story["id"], free):
             full += [p.get("text") or "" for p in (story.get("pages") or [])[:PREVIEW_PAGES]]
-            full += ["", "(Începutul poveștii. Restul se citește pe site, cu abonamentul Iamlio.)", ""]
+            full += ["", "(Începutul poveștii. Restul se citește pe site, cu accesul complet la Iamlio.)", ""]
             continue
         full += [p.get("text") or "" for p in story.get("pages") or []]
         if story.get("moral"):

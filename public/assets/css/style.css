@@ -57,6 +57,7 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+[hidden] { display: none !important; } /* orice „display” de mai jos l-ar învinge */
 img { max-width: 100%; display: block; }
 
 /* iconițele 3D puse de iconite.js în locul emoji-urilor (pe toate paginile) */

@@ -404,6 +404,32 @@ function abonament_curent($id)
     return $ales;
 }
 
+// Când a pornit prima dată accesul complet; null dacă niciodată (o primă plată neterminată nu e o pornire).
+function prima_pornire($id)
+{
+    $porniri = array_map(function ($a) { return strpos($a['stare'], 'incomplete') === 0 ? null : (int) $a['creat']; }, abonamente_utilizator($id));
+    $porniri = array_filter($porniri, function ($timp) { return $timp !== null; });
+    return $porniri ? min($porniri) : null;
+}
+
+// Până când se poate retrage omul: 14 zile de la prima plată (sau de la început, dacă n-a fost probă), varianta mai bună pentru el.
+function termen_retragere($a)
+{
+    return max((int) $a['creat'], (int) $a['proba_sfarsit']) + RETRAGERE_ZILE * 86400;
+}
+
+// Cel mai târziu termen al unui abonament care încă merge; null dacă nu mai e din ce se retrage.
+function retragere_pana($id)
+{
+    $termene = [0];
+    foreach (abonamente_utilizator($id) as $a) {
+        if (in_array($a['stare'], ['trialing', 'active', 'past_due', 'unpaid', 'paused', 'incomplete'], true)) {
+            $termene[] = termen_retragere($a);
+        }
+    }
+    return max($termene) >= time() ? max($termene) : null;
+}
+
 function are_acces($utilizator)
 {
     $abonament = $utilizator ? abonament_curent($utilizator['id']) : null;
@@ -435,6 +461,12 @@ function amprenta_proba($email)
     return hash_hmac('sha256', 'proba|' . mod_live() . '|' . $nume . '@' . $domeniu, cheie_conturi());
 }
 
+// Cu ea, cineva care își spune adresa poate regăsi dovada acordului; din ea, adresa nu se poate afla.
+function amprenta_acord($email)
+{
+    return hash_hmac('sha256', 'acord|' . strtolower($email), cheie_conturi());
+}
+
 function noteaza_proba($email, $timp)
 {
     $amprenta = amprenta_proba($email);
@@ -458,7 +490,11 @@ function stare_cont($utilizator)
         'confirmat' => $utilizator ? $utilizator['email_confirmat'] !== null : false,
         'acces' => $stare[1] ? 'tot' : 'gratuit',
         'abonament' => ['stare' => $stare[0], 'pana_la' => data_iso($stare[2]), 'se_reinnoieste' => $stare[3],
-            'proba_disponibila' => proba_disponibila($utilizator)],
+            'proba_disponibila' => proba_disponibila($utilizator),
+            // există facturi și card de văzut în portal; s-a plătit perioada de acum; până când se poate retrage
+            'facturi' => $utilizator && $utilizator['stripe_client'] !== null && (int) $utilizator['stripe_live'] === mod_live() && prima_pornire($utilizator['id']) !== null,
+            'platit' => $abonament !== null && $abonament['rand']['stare'] === 'active',
+            'retragere_pana' => $utilizator ? data_iso(retragere_pana($utilizator['id'])) : null],
         'progres_versiune' => (int) $versiune,
     ];
 }

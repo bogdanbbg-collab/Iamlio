@@ -40,7 +40,7 @@ function cere_plati_pregatite()
     $webhook = json_decode(setare('stripe_webhook_' . mod_live()), true);
     if (!is_array($webhook) || ($webhook['secret'] ?? '') === '') {
         record_error('server', 'Stripe: nu e pregătit webhook-ul; apasă „Pregătește Stripe” în panoul de administrare', 'stripe-client.php', 0);
-        eroare(503, 'stripe-nepregatit', 'Abonamentele nu sunt disponibile acum. Partea gratuită merge ca de obicei.');
+        eroare(503, 'stripe-nepregatit', 'Accesul complet nu se poate porni acum. Partea gratuită merge ca de obicei.');
     }
 }
 
@@ -65,7 +65,7 @@ function stripe_rapid($pune = false)
 function cere_stripe_bun()
 {
     if (problema_stripe() !== '') {
-        eroare(503, 'stripe-nepregatit', 'Abonamentele nu sunt disponibile acum. Partea gratuită merge ca de obicei.');
+        eroare(503, 'stripe-nepregatit', 'Accesul complet nu se poate porni acum. Partea gratuită merge ca de obicei.');
     }
 }
 
@@ -208,11 +208,16 @@ function anunta_schimbarea($utilizator, $vechi, $nou, $s)
 {
     $inainte = $vechi ? $vechi['stare'] : '';
     $sfarsit = ['pana_la' => $nou['perioada_sfarsit'], 'prima_plata' => $nou['proba_sfarsit']];
+    // confirmarea contractului: ce scrie în ea vine din abonamentul adevărat
+    $pret = $s['items']['data'][0]['price'] ?? [];
+    $contract = $sfarsit + ['card' => !empty($s['default_payment_method']), 'plata' => $nou['perioada_inceput'], 'retragere_pana' => termen_retragere($nou),
+        'versiune' => (string) ($s['metadata']['versiune_termeni'] ?? $utilizator['acord_versiune']),
+        'suma' => is_int($pret['unit_amount'] ?? null) && ($pret['currency'] ?? '') === 'ron' ? $pret['unit_amount'] : null];
     if ($nou['stare'] === 'trialing' && $inainte === '') {
-        pune_mail($utilizator['email'], 'proba-a-inceput', $sfarsit + ['card' => !empty($s['default_payment_method'])], $utilizator['id']);
+        pune_mail($utilizator['email'], 'proba-a-inceput', $contract, $utilizator['id']);
     }
     if ($nou['stare'] === 'active' && !in_array($inainte, ['active', 'past_due'], true)) {
-        pune_mail($utilizator['email'], 'abonament-activ', $sfarsit, $utilizator['id']);
+        pune_mail($utilizator['email'], 'abonament-activ', $contract, $utilizator['id']);
     }
     if ($nou['stare'] === 'past_due' && $inainte !== 'past_due') {
         pune_mail($utilizator['email'], 'plata-esuata', ['pana_la' => (int) $nou['perioada_inceput'] + RAGAZ_PLATA], $utilizator['id']);
@@ -278,6 +283,34 @@ function opreste_retras($abonament)
         [time(), time(), $abonament]);
 }
 
+// Cererea de retragere, scrisă înainte de orice altceva: data și ora ei contează, chiar dacă Stripe nu răspunde acum.
+function scrie_retragerea($utilizator, $nume, $email, $abonamente, $din_cont)
+{
+    $r = ['id' => strtoupper(bin2hex(random_bytes(4))), 'utilizator' => $utilizator ? $utilizator['id'] : null, 'nume' => $nume, 'email' => $email,
+        'live' => mod_live(), 'abonamente' => iduri_abonamente($abonamente), 'din_cont' => $din_cont ? 1 : 0, 'creat' => time(), 'stare' => 'noua'];
+    adauga('retrageri', $r);
+    return $r;
+}
+
+function iduri_abonamente($abonamente)
+{
+    return $abonamente ? implode(',', array_column($abonamente, 'stripe_abonament')) : null;
+}
+
+// Oprește pe loc tot ce are contul. Se cheamă cu lacat_stripe luat; dacă Stripe nu răspunde, cererea rămâne în panou.
+function opreste_pentru_retragere($utilizator, $numar)
+{
+    inchide_platile($utilizator);
+    sincronizeaza($utilizator);
+    $vii = abonamente_vii($utilizator['id']);
+    if ($vii) {
+        interogare('UPDATE retrageri SET abonamente = ? WHERE id = ?', [iduri_abonamente($vii), $numar]);
+    }
+    foreach ($vii as $a) {
+        opreste_retras($a['stripe_abonament']);
+    }
+}
+
 // Toate abonamentele care ar mai putea lua bani. De obicei unul; două doar dacă s-au plătit două pagini în aceeași clipă.
 function abonamente_vii($id)
 {
@@ -324,14 +357,14 @@ function pregateste_stripe()
 
     try {
         stripe('GET', 'products/' . STRIPE_PRODUS);
-        stripe('POST', 'products/' . STRIPE_PRODUS, ['active' => 'true', 'name' => 'Iamlio — abonament lunar',
+        stripe('POST', 'products/' . STRIPE_PRODUS, ['active' => 'true', 'name' => 'Iamlio — acces complet, lunar',
             'description' => 'Toate poveștile, jocurile și lecțiile lui Lio.']);
         $facut[] = 'produsul: exista, actualizat';
     } catch (EroareStripe $e) {
         if ($e->http !== 404) {
             throw $e;
         }
-        stripe('POST', 'products', ['id' => STRIPE_PRODUS, 'name' => 'Iamlio — abonament lunar',
+        stripe('POST', 'products', ['id' => STRIPE_PRODUS, 'name' => 'Iamlio — acces complet, lunar',
             'description' => 'Toate poveștile, jocurile și lecțiile lui Lio.'], id_nou());
         $facut[] = 'produsul: creat';
     }

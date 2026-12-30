@@ -49,9 +49,9 @@
       <img class="oferta-lio" src="assets/img/lume/lio-arata.webp" alt="" width="395" height="556">
       <div class="oferta-balon">
         <h1>Toată lumea lui Lio, pentru copilul tău</h1>
-        <p>Povești, jocuri și lecții în română, pentru 3–8 ani. Copilul ascultă, încearcă și învață în ritmul lui. Tu știi că e într-un loc liniștit, fără reclame.</p>
-        <p class="oferta-actiune"><a class="pill" href="cont/#inregistrare" data-oferta>Încearcă <span data-cifra="proba-zile"></span> gratuit</a></p>
-        <p class="oferta-mic" data-oferta-nota>Acces complet la platformă. Apoi <span data-cifra="pret"></span> pe lună, reînnoit automat. Anulezi oricând.</p>
+        <p>Povești, jocuri și lecții în română, pentru <span class="lipit">3–8 ani</span>. Copilul ascultă, încearcă și învață în ritmul lui. Tu știi că e într-un loc liniștit, fără reclame.</p>
+        <p class="oferta-actiune"><a class="pill" href="cont/#inregistrare" data-oferta><span>Încearcă <span data-cifra="proba-zile"></span> gratuit</span></a></p>
+        <p class="oferta-mic" data-oferta-nota>Azi plătești 0 lei. Îți cer cardul la pornire; după zilele gratuite plătești <span data-cifra="pret"></span> pe lună, reînnoit automat, până anulezi.</p>
       </div>
     </section>
 
@@ -99,6 +99,21 @@
       <p class="oferta-mic">Lecțiile sunt gândite ca un ajutor acasă. Nu înlocuiesc grădinița, școala sau timpul petrecut împreună.</p>
     </section>
 
+    <section class="oferta-foaie" aria-labelledby="cum-arata">
+      <h2 id="cum-arata">Cum arată, chiar de pe site</h2>
+      <ul class="capturi">
+        <li><img src="assets/img/abonament/poveste.webp" alt="Pagină de poveste: Lio și o steluță, pe un deal, noaptea" width="390" height="700" loading="lazy">O poveste citită cu voce</li>
+        <li><img src="assets/img/abonament/silabe.webp" alt="Lecție: Lio bate din labe silabele cuvântului casă" width="390" height="700" loading="lazy">Silabe, bătute din palme</li>
+        <li><img src="assets/img/abonament/piata.webp" alt="Joc: la piață, copilul plătește brânza cu monede" width="390" height="700" loading="lazy">La piață, cu bani de jucărie</li>
+        <li><img src="assets/img/abonament/ceas.webp" alt="Joc: copilul pune acele ceasului la ora patru" width="390" height="700" loading="lazy">Ceasul pus la oră</li>
+      </ul>
+      <div class="mostra">
+        <button type="button" class="pill pill-alt" data-mostra="stories/lio-si-steluta-cazatoare/audio/feminin/pagina-02.mp3">Ascultă cum citește Lio</button>
+        <p>„Deodată, o steluță mică s-a desprins de pe cer. A zburat, a zburat, a zburat…”</p>
+        <p class="cont-stare" role="status"></p>
+      </div>
+    </section>
+
     <section class="oferta-foaie" aria-labelledby="cum-e">
       <h2 id="cum-e">Cum e să înveți cu Lio</h2>
       <ul class="cartonase">
@@ -113,12 +128,12 @@
       <h2 id="siguranta">Un loc sigur pentru copil</h2>
       <ul class="cont-bife">
         <li><strong>Fără reclame</strong> și fără cumpărături în paginile copilului.</li>
-        <li><strong>Fără date despre copil.</strong> Contul e al tău: ne trebuie doar o adresă de email. Nu cerem numele, vârsta sau poza lui.</li>
+        <li><strong>Fără date despre copil.</strong> Contul e al tău: am nevoie doar de o adresă de email. Nu cer numele, vârsta sau poza lui.</li>
         <li><strong>Fără linkuri în afară</strong> din povești, jocuri și lecții, fără chat și fără comentarii.</li>
         <li><strong>Prețul și contul stau la părinți.</strong> La ceva încuiat, copilul vede doar „Cheamă un om mare!”.</li>
-        <li><strong>Datele cardului</strong> le vede doar Stripe, firma care procesează plata. La noi nu ajung.</li>
+        <li><strong>Datele cardului</strong> le vede doar Stripe, firma care procesează plata. La mine nu ajung.</li>
       </ul>
-      <p><a href="confidentialitate.html">Ce date păstrăm și de ce</a></p>
+      <p><a href="confidentialitate.html">Ce date păstrez și de ce</a></p>
     </section>
 
     <section class="oferta-foaie" id="gratuit" aria-labelledby="gratuit-titlu">
@@ -131,7 +146,7 @@
             <li><span data-cifra="jocuri-gratuite"></span>, câte unul la fiecare vârstă, cu toate nivelurile</li>
             <li><span data-cifra="lectii-gratuite"></span>, câte una la fiecare vârstă</li>
           </ul>
-          <p>Le folosiți cât vreți. Nu cer nici email.</p>
+          <p>Le folosiți cât vreți. Nu cer nici email. Cu un cont, tot gratuit, stelele și abțibildurile se păstrează pe toate dispozitivele voastre.</p>
           <p><a class="pill pill-alt" href="./">Începe cu ele</a></p>
         </div>
         <div class="oferta-parte e-abonament">
@@ -139,25 +154,34 @@
           <ul class="cont-bife">
             <li>toate cele <span data-cifra="povesti-text"></span>, <span data-cifra="jocuri-text"></span> și <span data-cifra="lectii-text"></span></li>
             <li>tot ce mai apare cât ai acces</li>
-            <li>stelele și abțibildurile, păstrate pe toate dispozitivele voastre</li>
+            <li>aceleași pe telefon, tabletă și calculator</li>
           </ul>
           <p class="oferta-pret"><strong><span data-cifra="pret"></span></strong> pe lună, preț final</p>
-          <p><a class="pill" href="cont/#inregistrare" data-oferta>Încearcă <span data-cifra="proba-zile"></span> gratuit</a></p>
-          <p class="oferta-mic">Primele <span data-cifra="proba-zile"></span> nu costă nimic. Apoi plata se face automat, în fiecare lună, până anulezi.</p>
+          <p><a class="pill" href="cont/#inregistrare" data-oferta><span>Încearcă <span data-cifra="proba-zile"></span> gratuit</span></a></p>
+          <p class="oferta-mic" data-doar-proba>Primele <span data-cifra="proba-zile"></span> nu costă nimic; se dau o singură dată pentru fiecare adresă de email. Apoi plata se face automat, în fiecare lună, până anulezi.</p>
         </div>
       </div>
     </section>
 
     <section class="oferta-foaie" aria-labelledby="intrebari">
       <h2 id="intrebari">Întrebări frecvente</h2>
-      <details><summary>Când plătesc prima dată?</summary><p>După <span data-cifra="proba-zile"></span> de la pornire. Data exactă o vezi înainte să confirmi, în contul tău și în mailul de început. Primești un mail și înainte să se termine zilele gratuite.</p></details>
+      <details data-doar-proba><summary>Când plătesc prima dată?</summary><p>După <span data-cifra="proba-zile"></span> de la pornire. Data exactă o vezi înainte să confirmi, în contul tău și în mailul de început. Primești un mail și înainte să se termine zilele gratuite.</p></details>
       <details><summary>Cum anulez?</summary><p>Intri în cont și apeși „Anulează accesul complet”. Atât: fără telefon, fără explicații. Totul rămâne deschis până la sfârșitul perioadei începute. Dacă anulezi în zilele gratuite, nu plătești nimic.</p></details>
       <details><summary>Îmi pot primi banii înapoi?</summary><p>Da. În primele 14 zile de la prima plată te poți <a href="retragere.html">retrage din contract</a>, fără motiv, și primești înapoi tot ce ai plătit, chiar dacă l-ați folosit.</p></details>
-      <details><summary>De ce îmi cereți cardul la început?</summary><p>Ca lecțiile să nu se întrerupă după zilele gratuite. Cardul îl scrii în pagina Stripe și nu se ia nimic în acest timp. Dacă nu vrei să dai cardul, partea gratuită merge fără el.</p></details>
+      <details data-doar-proba><summary>De ce îmi ceri cardul la început?</summary><p>Ca lecțiile să nu se întrerupă după zilele gratuite. Cardul îl scrii în pagina Stripe și nu se ia nimic în acest timp. Dacă nu vrei să dai cardul, partea gratuită merge fără el.</p></details>
       <details><summary>Merge pe telefon, tabletă și calculator?</summary><p>Da, în browser. Nu instalezi nimic. Intri cu același cont și copilul continuă de unde a rămas.</p></details>
       <details><summary>Avem doi copii. Ajunge un singur cont?</summary><p>Da, pentru toată familia. Deocamdată stelele se strâng la un loc, într-un singur album.</p></details>
-      <details><summary>Se poate schimba prețul?</summary><p>Dacă se schimbă, îți scriem cu cel puțin 30 de zile înainte. Dacă nu îți convine, anulezi până atunci și nu plătești prețul nou.</p></details>
-      <details><summary>Cine face poveștile și lecțiile?</summary><p>Le scriem cu ajutorul inteligenței artificiale, după reguli stricte, și le verificăm înainte să le publicăm. Imaginile și vocile sunt tot generate. Mai multe scrie în pagina <a href="despre.html">Despre</a>.</p></details>
+      <details><summary>Se poate schimba prețul?</summary><p>Dacă se schimbă, îți scriu cu cel puțin 30 de zile înainte. Dacă nu îți convine, anulezi până atunci și nu plătești prețul nou.</p></details>
+      <details><summary>Cine face poveștile și lecțiile?</summary><p>Le fac cu ajutorul inteligenței artificiale, după reguli stricte, și le verific înainte să le public. Imaginile și vocile sunt tot generate. Mai multe scrie în pagina <a href="despre.html">Despre</a>.</p></details>
+    </section>
+
+    <section class="oferta-foaie cine" aria-labelledby="cine">
+      <img src="assets/img/lume/lio-cap.webp" alt="" width="96" height="96">
+      <div>
+        <h2 id="cine">Cine face Iamlio</h2>
+        <!-- Text neutru: proprietarul îl completează cu ce vrea să spună despre el. -->
+        <p>Eu, creatorul Iamlio. Verific poveștile, jocurile și lecțiile și răspund pentru ce ajunge la copilul tău. Dacă găsești o greșeală sau ai o întrebare, scrie-mi la <a href="mailto:contact@iamlio.ro">contact@iamlio.ro</a>: mesajul ajunge direct la mine.</p>
+      </div>
     </section>
 
     <section class="oferta-final">
@@ -165,8 +189,8 @@
       <div>
         <h2>Încercați împreună</h2>
         <p>Dacă nu vi se potrivește, anulezi și gata.</p>
-        <p><a class="pill" href="cont/#inregistrare" data-oferta>Încearcă <span data-cifra="proba-zile"></span> gratuit</a></p>
-        <p class="oferta-mic" data-oferta-nota>Acces complet la platformă. Apoi <span data-cifra="pret"></span> pe lună, reînnoit automat. Anulezi oricând.</p>
+        <p><a class="pill" href="cont/#inregistrare" data-oferta><span>Încearcă <span data-cifra="proba-zile"></span> gratuit</span></a></p>
+        <p class="oferta-mic" data-oferta-nota>Azi plătești 0 lei. Îți cer cardul la pornire; după zilele gratuite plătești <span data-cifra="pret"></span> pe lună, reînnoit automat, până anulezi.</p>
       </div>
     </section>
   </main>

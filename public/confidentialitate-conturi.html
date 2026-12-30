@@ -54,15 +54,21 @@
     <div class="tabel"><table>
       <thead><tr><th scope="col">Ce</th><th scope="col">De ce</th><th scope="col">Cât timp</th></tr></thead>
       <tbody>
-        <tr><td>Adresa de email și parola (doar o amprentă din care parola nu se poate citi)</td><td>ca să ai cont și să îți scriu ce ține de el (contract)</td><td>cât ai cont</td></tr>
-        <tr><td>Data la care ai acceptat termenii și versiunea lor</td><td>ca dovadă a contractului (obligație legală)</td><td>cât ai cont, apoi [DE COMPLETAT: cât se păstrează dovada contractului]</td></tr>
-        <tr><td>Progresul: lecțiile, jocurile și poveștile făcute, stelele, prima și ultima zi, poveștile favorite și pagina la care ați rămas</td><td>ca să continuați de pe orice dispozitiv (contract)</td><td>cât ai cont</td></tr>
-        <tr><td>Accesul complet: starea lui, datele perioadelor și codul de client de la Stripe</td><td>ca să știu ce e deschis (contract)</td><td>cât ai cont</td></tr>
-        <tr><td>Dispozitivele de pe care ești intrat („Safari · telefon”) și ultima folosire</td><td>ca să rămâi intrat și să poți ieși de peste tot (contract)</td><td>cel mult 30 de zile de la ultima folosire</td></tr>
-        <tr><td>Fapte de securitate, de exemplu „parola a fost schimbată”, fără adresa de internet întreagă</td><td>ca să apăr contul (interes legitim)</td><td>90 de zile</td></tr>
-        <tr><td>Dacă ai folosit zilele gratuite: o amprentă a emailului, calculată cu o cheie secretă, și data la care au început</td><td>ca ele să se dea o singură dată (interes legitim)</td><td>24 de luni de la începutul lor, chiar dacă ștergi contul</td></tr>
-        <tr><td>Cererile de retragere: numele, emailul, data și ora</td><td>ca dovadă a cererii (obligație legală)</td><td>3 ani de la rezolvare</td></tr>
-        <tr><td>Facturile</td><td>obligație legală</td><td>[DE COMPLETAT: termenul stabilit cu contabilul]</td></tr>
+        <tr><td>Adresa de email și parola (doar o amprentă din care parola nu se poate citi)</td><td data-eticheta="De ce: ">ca să ai cont și să îți scriu ce ține de el (contract)</td><td data-eticheta="Cât timp: ">cât ai cont</td></tr>
+        <tr><td>O cerere de cont neterminată: adresa scrisă în formular. Poate fi și adresa cuiva care nu a cerut nimic, dacă altcineva a scris-o sau a greșit-o</td><td data-eticheta="De ce: ">ca să trimit mailul de confirmare (contract; pentru cine nu a cerut, interes legitim)</td><td data-eticheta="Cât timp: ">7 zile, dacă nu e confirmată; o șterg mai repede dacă îmi scrii</td></tr>
+        <tr><td>Data la care ai acceptat termenii și versiunea lor</td><td data-eticheta="De ce: ">ca să știu ce reguli ai acceptat (contract)</td><td data-eticheta="Cât timp: ">cât ai cont</td></tr>
+        <tr><td>Doar dacă ai pornit vreodată accesul complet: aceleași două, data pornirii și o amprentă a emailului, fără email</td><td data-eticheta="De ce: ">ca dovadă a contractului (interes legitim)</td><td data-eticheta="Cât timp: ">3 ani după ce ștergi contul</td></tr>
+        <tr><td>Progresul: lecțiile, jocurile și poveștile făcute, stelele, prima și ultima zi, poveștile favorite și pagina la care ați rămas</td><td data-eticheta="De ce: ">ca să continuați de pe orice dispozitiv (contract)</td><td data-eticheta="Cât timp: ">cât ai cont</td></tr>
+        <tr><td>Accesul complet: starea lui, datele perioadelor și codul de client de la Stripe</td><td data-eticheta="De ce: ">ca să știu ce e deschis (contract)</td><td data-eticheta="Cât timp: ">cât ai cont</td></tr>
+        <tr><td>Dispozitivele de pe care ești intrat („Safari · telefon”) și ultima folosire</td><td data-eticheta="De ce: ">ca să rămâi intrat și să poți ieși de peste tot (contract)</td><td data-eticheta="Cât timp: ">cel mult 30 de zile de la ultima folosire</td></tr>
+        <tr><td>Fapte de securitate, de exemplu „parola a fost schimbată”, fără adresa de internet întreagă</td><td data-eticheta="De ce: ">ca să apăr contul (interes legitim)</td><td data-eticheta="Cât timp: ">90 de zile</td></tr>
+        <tr><td>Mailurile de trimis: adresa, felul mesajului și datele din el; după trimitere, conținutul se golește pe loc</td><td data-eticheta="De ce: ">ca un mail să ajungă și dacă serverul de mail e căzut (contract)</td><td data-eticheta="Cât timp: ">7 zile</td></tr>
+        <tr><td>Amprente făcute din adresa de internet, din email sau din semnul contului, cu o cheie secretă, ca să număr încercările</td><td data-eticheta="De ce: ">ca nimeni să nu ghicească parole și să nu ceară mailuri în serie (interes legitim)</td><td data-eticheta="Cât timp: ">cel mult o zi</td></tr>
+        <tr><td>Semnele evenimentelor primite de la Stripe (numărul și felul lor)</td><td data-eticheta="De ce: ">ca o plată să nu fie socotită de două ori (interes legitim)</td><td data-eticheta="Cât timp: ">60 de zile</td></tr>
+        <tr><td>Dacă o plată e contestată la bancă: codul de client de la Stripe și data</td><td data-eticheta="De ce: ">ca să opresc reînnoirea și să răspund contestației (interes legitim)</td><td data-eticheta="Cât timp: ">doar ultimele 20; cele mai vechi se șterg când vin altele</td></tr>
+        <tr><td>Dacă ai folosit zilele gratuite: o amprentă a emailului, calculată cu o cheie secretă, și data la care au început</td><td data-eticheta="De ce: ">ca ele să se dea o singură dată (interes legitim)</td><td data-eticheta="Cât timp: ">24 de luni de la începutul lor, chiar dacă ștergi contul</td></tr>
+        <tr><td>Cererile de retragere: numele, emailul, data și ora</td><td data-eticheta="De ce: ">ca dovadă a cererii (obligație legală)</td><td data-eticheta="Cât timp: ">3 ani de la rezolvare</td></tr>
+        <tr><td>Facturile</td><td data-eticheta="De ce: ">obligație legală</td><td data-eticheta="Cât timp: ">[DE COMPLETAT: termenul stabilit cu contabilul]</td></tr>
       </tbody>
     </table></div>
     <p>Progresul e legat de contul tău, deci spune ceva și despre copil. De aceea îl folosesc doar ca să continuați de unde ați rămas și nu îl arăt nimănui.</p>
@@ -78,10 +84,10 @@
     <p>Când intri în cont, primești două cookie-uri strict necesare, pentru care nu e nevoie de acordul tău:</p>
     <ul>
       <li>unul ține minte că ești intrat; dispare când ieși sau după 30 de zile;</li>
-      <li><code>__Host-iamlio-stiut</code> ține minte, un an, că de pe dispozitivul acesta s-a mai intrat în cont. Așa nu te poate bloca cineva care încearcă parole de pe alt dispozitiv. Nu spune cine ești.</li>
+      <li><code>__Host-iamlio-stiut</code> ține minte, un an, că de pe dispozitivul acesta s-a mai intrat în cont. Așa nu te poate bloca cineva care încearcă parole de pe alt dispozitiv. Conține un semn al contului, nu adresa ta, și rămâne și după ce ieși din cont.</li>
     </ul>
     <p>Fără cont nu primești niciun cookie. (Administratorul site-ului are cookie-urile lui, pentru panoul de administrare.) Pe pagina Stripe se aplică regulile Stripe.</p>
-    <p>Browserul ține minte, doar pe dispozitivul tău, câteva lucruri: viteza vocii, dacă Lio întoarce singur paginile, dacă sunetul e pornit, modul de culcare, vârsta și materia alese, când ai văzut ultima dată fereastra pentru părinți, plus progresul copilului. Dacă ieși din cont, ești întrebat dacă progresul rămâne pe dispozitiv. Le poți șterge oricând din setările browserului.</p>
+    <p>Browserul ține minte, doar pe dispozitivul tău, câteva lucruri: viteza vocii, dacă Lio întoarce singur paginile, dacă sunetul e pornit, modul de culcare, vârsta și materia alese, când ai văzut ultima dată fereastra pentru părinți, plus progresul copilului. Dacă ai cont, mai ține minte un semn al contului și dacă avea totul deschis. Dacă pe același dispozitiv s-a folosit alt cont și ai ales să nu amesteci progresul, al celuilalt stă pus deoparte aici, până intră el din nou. În fila deschisă, mai ține minte adresa la care aștepți mailul și când ai trecut de întrebarea pentru oameni mari (nu și răspunsul); se uită când închizi fila. Dacă ieși din cont, ești întrebat dacă progresul rămâne pe dispozitiv. Le poți șterge oricând din setările browserului.</p>
 
     <h2>Contorul „citită de X ori”</h2>
     <p>Când deschizi o poveste, site-ul adaugă o citire la contorul ei. Ca o citire să nu fie numărată de mai multe ori, serverul păstrează, în mod obișnuit, pentru <strong>cel mult o oră</strong> o amprentă criptografică (HMAC) calculată din adresa de internet, data zilei și o cheie secretă a serverului. Adresa în sine <strong>nu este salvată</strong> de site, amprenta nu o folosesc ca să aflu cine ești, iar a doua zi este alta. Amprentele expirate se șterg la următoarea folosire a site-ului. Numărul afișat este doar un total pe poveste.</p>
@@ -101,7 +107,7 @@
 
     <h2>Drepturile tale</h2>
     <p>Poți cere oricând să vezi datele, să le corectezi, să le ștergi, să le muți în altă parte, să limitezi folosirea lor sau să te opui. Cele mai multe le faci singur, din <a href="cont/">pagina contului</a>: „Descarcă datele” și „Șterge contul”. Pentru restul, scrie-mi la <a href="mailto:contact@iamlio.ro">contact@iamlio.ro</a>. Îți răspund în cel mult o lună.</p>
-    <p>Când ștergi contul, plata lunară se oprește imediat, iar emailul, progresul și sesiunile se șterg. Rămân doar facturile, cererile de retragere și amprenta pentru proba gratuită, cu termenele din tabelul de mai sus. În copiile zilnice de siguranță, un cont șters mai rămâne cel mult 14 zile.</p>
+    <p>Când ștergi contul, plata lunară se oprește imediat, iar emailul, progresul și sesiunile se șterg. Dacă nu ai pornit niciodată accesul complet, nu mai rămâne nimic. Dacă l-ai pornit, rămân facturile, cererile de retragere, dovada acordului și amprenta pentru zilele gratuite, cu termenele din tabelul de mai sus. În copiile zilnice de siguranță pe care le face site-ul, un cont șters mai rămâne cel mult 14 zile. Firma de găzduire își face și ea copii, separat, după regulile ei: [DE COMPLETAT: cât timp le ține].</p>
     <p>Dacă ești de părere că greșesc, poți depune o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (<a href="https://www.dataprotection.ro" rel="noopener">dataprotection.ro</a>).</p>
 
     <h2>Dacă schimb ceva</h2>

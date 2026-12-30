@@ -7,6 +7,8 @@
 
   var wanted = (document.currentScript && document.currentScript.dataset.mod) || "";
 
+  var forParents = document.body.classList.contains("pagina-parinti");
+
   function active(mode) { return mode === "pornit" || (mode === "proba" && /(^|;\s*)iamlio_proba_ui=1(;|$)/.test(document.cookie)); }
 
   if (wanted && !active(wanted)) return;
@@ -72,9 +74,12 @@
       o.body = JSON.stringify(body);
     }
     return Iamlio.fetchWithTimeout("api/" + file + ".php?f=" + action, o, 20000).then(function (res) {
-      return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, status: res.status, data: data || {} }; });
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (res.status === 401 && data && data.eroare === "neautentificat" && state.autentificat) refresh(); // sesiunea s-a încheiat pe server
+        return { ok: res.ok, status: res.status, data: data || {} };
+      });
     }).catch(function () {
-      return { ok: false, status: 0, data: { eroare: "retea", mesaj: "Nu am ajuns la Lio. Verifică internetul și mai încearcă o dată." } };
+      return { ok: false, status: 0, data: { eroare: "retea", mesaj: "Nu am ajuns la server. Verifică internetul și mai încearcă o dată." } };
     });
   }
 
@@ -113,6 +118,35 @@
     });
   }
 
+  // Un server care atârnă nu ține pagina pe loc: după `ms` contează starea ținută minte, iar răspunsul venit mai târziu o îndreaptă.
+  var WAIT = 3000;
+
+  function shown() { return [state.autentificat, state.acces, !!state.necunoscut].join(); }
+
+  function within(answer, ms) {
+    return new Promise(function (resolve) {
+      var late = false;
+      var timer = setTimeout(function () { late = true; resolve({ ok: false, status: 0, data: {} }); }, ms);
+      answer.then(function (found) {
+        clearTimeout(timer);
+        if (!late) { resolve(found); return; }
+        var before = shown();
+        useState(found);
+        firstSync();
+        if (before !== shown()) tell();
+      });
+    });
+  }
+
+  // Starea de acum, fără să aștepte mult (serverul tocmai a refuzat ceva ce părea deschis).
+  function check() {
+    return within(api("cont", "stare"), WAIT).then(function (answer) {
+      useState(answer);
+      showButton();
+      return state;
+    });
+  }
+
   function loadConfig() {
     return Iamlio.fetchWithTimeout("assets/cont.json", { cache: "no-cache" }, 8000).then(function (res) { return res.ok ? res.json() : null; })
       .catch(function () { return null; });
@@ -128,6 +162,42 @@
 
   var opened = null;
   var closedAt = 0;
+
+  // „Înapoi” pe telefon închide fereastra, nu pleacă din pagină: cât e deschisă, are pasul ei în istoric.
+  var leaving = false;
+  var stepping = false; // pasul se scoate chiar acum: altă fereastră, deschisă repede, nu îl mai scoate o dată
+  var scrolls = "auto";
+
+  function hasStep() { return !!(history.state && history.state.fereastra); }
+
+  // Abia după ce pagina de dedesubt și-a pus adresa la loc (joaca.js scoate „#” al unui joc încuiat): altfel „înapoi” l-ar deschide iar.
+  function addStep() {
+    setTimeout(function () {
+      if (!opened || stepping || hasStep()) return; // o fereastră deschisă din alta folosește același pas
+      scrolls = history.scrollRestoration;
+      history.scrollRestoration = "manual"; // pagina de dedesubt nu se mișcă la închidere
+      history.pushState({ fereastra: true }, "");
+    }, 0);
+  }
+
+  function dropStep() {
+    setTimeout(function () { if (!opened && !leaving && !stepping && hasStep()) { stepping = true; history.back(); } }, 0);
+  }
+
+  function goTo(path) { // pagina nouă ia locul ferestrei, ca „înapoi” să ducă de unde a plecat omul
+    leaving = true;
+    if (hasStep()) location.replace(path); else location.href = path;
+  }
+
+  window.addEventListener("popstate", function () {
+    if (hasStep()) return;
+    history.scrollRestoration = scrolls;
+    if (stepping) {
+      stepping = false;
+      if (opened) addStep();
+    } else if (opened) opened();
+  });
+  window.addEventListener("pageshow", function () { leaving = stepping = false; });
 
   // o: { name, title, label: deasupra titlului, build(page, shut), done(): după închidere }
   function sheet(o) {
@@ -157,6 +227,7 @@
       document.removeEventListener("keydown", keys, true);
       window.removeEventListener("hashchange", shut);
       box.remove();
+      dropStep();
       if (from && from.isConnected && from !== document.body) from.focus({ preventScroll: true });
       if (o.done) o.done();
     }
@@ -173,9 +244,11 @@
       }
     }
 
-    box.addEventListener("click", function (event) { if (event.target === box) shut(); });
+    var since = Date.now(); // o atingere dublă a copilului nu închide fereastra pe care tocmai a deschis-o
+    box.addEventListener("click", function (event) { if (event.target === box && Date.now() - since > 600) shut(); });
     document.addEventListener("keydown", keys, true);
-    window.addEventListener("hashchange", shut); // „înapoi” pe telefon
+    window.addEventListener("hashchange", shut);
+    addStep();
     document.body.appendChild(box);
     opened = shut;
     (page.querySelector("[data-focus]") || title).focus({ preventScroll: true });
@@ -183,24 +256,46 @@
   }
 
   // ---------- poarta părinților ----------
-  // O înmulțire scrisă în cuvinte: cine nu citește și nu socotește încă rămâne la povești. Nu e o parolă, doar o ușă.
+  // Anul nașterii: ușor pentru un adult și pentru un cititor de ecran, greu de nimerit pentru un copil. Nu se păstrează și nu pleacă nicăieri.
+  // Trecerea ține cel mult două minute, cât să ajungă omul mare unde vrea, și se uită la întoarcerea în paginile copilului.
 
-  var DIGITS = { 6: "șase", 7: "șapte", 8: "opt", 9: "nouă" };
   var GROWN = "iamlio-om-mare";
-  var GROWN_MS = 600000;
+  var GROWN_MS = 120000;
+  var MISSED = "iamlio-poarta"; // { gresite, pana }: după trei greșeli, pauză
+  var TRIES = 3;
+  var PAUSE_MS = 30000;
 
-  function grown() {
-    try { return Date.now() - Number(sessionStorage.getItem(GROWN)) < GROWN_MS; } catch (e) { return false; }
+  function session(key, value) { // fără valoare: citește; null: șterge
+    try {
+      if (value === undefined) return JSON.parse(sessionStorage.getItem(key) || "null");
+      if (value === null) sessionStorage.removeItem(key); else sessionStorage.setItem(key, JSON.stringify(value));
+    } catch (e) { /* fără stocare, poarta întreabă de fiecare dată */ }
+    return null;
+  }
+
+  function grown() { return Date.now() - Number(session(GROWN) || 0) < GROWN_MS; }
+
+  function forgetGrown() { if (!forParents) session(GROWN, null); }
+
+  forgetGrown();
+  window.addEventListener("pageshow", forgetGrown);
+
+  function adult(text) {
+    var age = new Date().getFullYear() - Number(text);
+    return /^\d{4}$/.test(text) && age >= 18 && age <= 100;
   }
 
   function gate(then) {
     if (grown()) { then(); return; }
-    var one = 0, two = 0;
+    var timer = 0;
+    var missed = session(MISSED) || { gresite: 0, pana: 0 };
     sheet({ name: "e-poarta", title: "Doar pentru oameni mari", build: function (page, shut) {
       var form = el("form");
       form.noValidate = true;
-      var label = el("label", "poarta-intrebare");
+      var label = el("label", "poarta-intrebare", "În ce an te-ai născut?");
       label.htmlFor = "poarta-raspuns";
+      var hint = el("p", "cont-mic", "Întreb doar ca să nu ajungă copiii aici. Răspunsul nu se păstrează.");
+      hint.id = "poarta-ajutor";
       var row = el("div", "poarta-rand");
       var input = el("input");
       input.id = "poarta-raspuns";
@@ -209,64 +304,119 @@
       input.autocomplete = "off";
       input.maxLength = 4;
       input.dataset.focus = "";
-      input.setAttribute("aria-describedby", "poarta-stare");
+      input.setAttribute("aria-describedby", "poarta-ajutor");
       var go = el("button", "pill", "Mai departe");
       go.type = "submit";
       var status = el("p", "cont-stare");
       status.id = "poarta-stare";
       status.setAttribute("role", "status");
 
-      function ask() {
-        var before = one * two;
-        do {
-          one = 6 + Math.floor(Math.random() * 4);
-          two = 6 + Math.floor(Math.random() * 4);
-        } while (one * two === before);
-        label.textContent = "Cât fac " + DIGITS[one] + " ori " + DIGITS[two] + "? Scrie cu cifre.";
-        input.value = "";
+      function pause() {
+        var left = missed.pana - Date.now();
+        var stopped = left > 0;
+        input.readOnly = stopped;
+        go.setAttribute("aria-disabled", stopped ? "true" : "false");
+        if (!stopped) return false;
+        status.textContent = "Pauză de " + Math.ceil(left / 1000) + " de secunde. Apoi poți încerca din nou.";
+        timer = setTimeout(function () { if (!pause()) status.textContent = "Poți încerca din nou."; }, left + 50);
+        return true;
       }
 
       form.addEventListener("submit", function (event) {
         event.preventDefault();
-        if (input.value.trim() === String(one * two)) {
-          try { sessionStorage.setItem(GROWN, String(Date.now())); } catch (e) { /* data viitoare întreabă din nou */ }
+        if (missed.pana > Date.now()) return;
+        if (adult(input.value.trim())) {
+          session(MISSED, null);
+          session(GROWN, Date.now());
           shut();
           then();
           return;
         }
-        ask();
-        status.textContent = "Nu e asta. Avem altă întrebare.";
+        input.value = "";
         input.focus();
+        missed.gresite++;
+        if (missed.gresite >= TRIES) missed = { gresite: 0, pana: Date.now() + PAUSE_MS };
+        session(MISSED, missed);
+        if (!pause()) status.textContent = "Nu se potrivește. În ce an te-ai născut? " + (TRIES - missed.gresite === 1 ? "Mai ai o încercare." : "Mai ai " + (TRIES - missed.gresite) + " încercări.");
       });
-      ask();
       row.appendChild(input);
       row.appendChild(go);
       form.appendChild(label);
       form.appendChild(row);
       form.appendChild(status);
+      form.appendChild(hint);
       page.appendChild(form);
-    } });
+      pause();
+    }, done: function () { clearTimeout(timer); } });
   }
 
-  function toParents(path) { gate(function () { location.href = path; }); }
+  // Prețul și contul stau după poartă, orice legătură ar atinge copilul (și cele din subsol). Fără poartă: cine deschide direct abonament/
+  // (din Google), linkurile din mail, întoarcerea de la Stripe și paginile legale.
+  function guarded(node) {
+    var here = new URL("./", document.baseURI).href;
+    var asked = /^(abonament|cont)\/(?:index\.html)?(?:[?#]|$)/.exec(node.href.indexOf(here) === 0 ? node.href.slice(here.length) : "");
+    if (!asked) return false;
+    var page = location.href.slice(here.length).split(/[?#]/)[0].replace(/index\.html$/, "");
+    if (page === asked[1] + "/" || page === "cont/") return false;
+    return page === "abonament/" ? state.autentificat : true; // la intrare, parola e poarta
+  }
+
+  document.addEventListener("click", function (event) {
+    var node = event.target.closest && event.target.closest("a[href]");
+    if (!on || !node || event.defaultPrevented || event.button || grown() || !guarded(node)) return;
+    event.preventDefault(); // și cu Ctrl: o filă nouă ar ocoli poarta
+    toParents(node.href);
+  });
+
+  function toParents(path) { gate(function () { goTo(path); }); }
 
   // ---------- ce vede copilul la ceva încuiat ----------
 
   var CLOSED = { povesti: "Povestea asta e încuiată.", jocuri: "Jocul ăsta e încuiat.", lectii: "Lecția asta e încuiată." };
   var CALL = "Cheamă un om mare!";
 
+  // Replica înregistrată (assets/jocuri-replici.json, „incuiat-…”); până e înregistrată, vocea browserului.
+  var player = null;
+  var recorded = null;
+  var speech = 0;
+
   function sayLocked(kind) {
+    var id = "incuiat-" + kind;
     var text = CLOSED[kind] + " " + CALL;
     if (window.Joaca && document.getElementById("ages")) {
-      var line = {};
-      line["incuiat-" + kind] = text;
-      Joaca.addLines("jocuri", line);
-      Joaca.say("incuiat-" + kind);
+      if (!Joaca.textOf(id)) {
+        var line = {};
+        line[id] = text;
+        Joaca.addLines("jocuri", line);
+      }
+      Joaca.say(id);
       return;
     }
-    var quiet = window.Efecte ? Efecte.isMuted() : Iamlio.readSetting("iamlio-sunete", "1") === "0";
+    if (window.Efecte ? Efecte.isMuted() : Iamlio.readSetting("iamlio-sunete", "1") === "0") return;
+    var mine = ++speech;
+    var voice = Iamlio.getVoice();
+    player = player || new Audio();
+    recorded = recorded || fetch("assets/audio/jocuri/manifest.json", { cache: "no-cache" }).then(function (res) { return res.ok ? res.json() : {}; })
+      .catch(function () { recorded = null; return {}; });
+    recorded.then(function (files) {
+      if (mine !== speech) return;
+      var version = (files[voice] || {})[id + ".mp3"];
+      if (!version) { sayWithBrowser(text); return; }
+      player.src = "assets/audio/jocuri/" + voice + "/" + id + ".mp3?v=" + version.slice(0, 10);
+      player.play().catch(function () { /* browserul nu dă voie sunetului înainte de prima atingere: textul e pe ecran */ });
+    });
+  }
+
+  function hush() {
+    speech++;
+    if (player) player.pause();
+    if (window.Joaca && document.getElementById("ages")) Joaca.stop();
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+  }
+
+  function sayWithBrowser(text) {
     var speaks = "speechSynthesis" in window && speechSynthesis.getVoices().some(function (v) { return /^ro/i.test(v.lang); });
-    if (!quiet && speaks) Iamlio.speakWithBrowser(text, {});
+    if (speaks) Iamlio.speakWithBrowser(text, {});
   }
 
   function lockPicture() {
@@ -289,7 +439,7 @@
       actions.appendChild(parentButton());
       page.appendChild(actions);
     }, done: function () {
-      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      hush();
       if (wants && free) free();
     } });
     sayLocked(kind);
@@ -321,7 +471,6 @@
   // ---------- butonul din meniu ----------
 
   var PERSON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.200"/><path d="M4 20.500c.8-4.300 4-6.500 8-6.500s7.200 2.200 8 6.500"/></svg>';
-  var forParents = document.body.classList.contains("pagina-parinti");
   var menuButton = null;
 
   function showButton() {
@@ -331,11 +480,6 @@
       menuButton = el("a", "cont-buton");
       menuButton.innerHTML = PERSON;
       menuButton.appendChild(el("span"));
-      menuButton.addEventListener("click", function (event) {
-        if (forParents || event.ctrlKey || event.metaKey || event.shiftKey || grown()) return;
-        event.preventDefault();
-        toParents(menuButton.getAttribute("href"));
-      });
       place.insertBefore(menuButton, document.getElementById("sunete"));
       document.body.classList.add("cu-cont");
     }
@@ -346,8 +490,12 @@
     menuButton.classList.toggle("are-intrebare", asks);
   }
 
+  // În probă, informarea despre date cea nouă stă lângă cea de azi, ca proprietarul să o poată citi înainte de pornire.
+  function privacy() { return config && config.mod === "proba" ? "confidentialitate-conturi.html" : "confidentialitate.html"; }
+
   // În probă, paginile publicate rămân ca azi pentru toată lumea: legăturile din subsol apar doar aici.
   function showFooter() {
+    document.querySelectorAll('a[href="confidentialitate.html"]').forEach(function (node) { node.href = privacy(); });
     var line = document.querySelector(".site-footer p");
     if (!line || line.querySelector('a[href="retragere.html"]')) return;
     [["abonament/", "Acces complet"], ["termeni.html", "Termeni"], ["retragere.html", "Retrage-te din contract aici"]].forEach(function (x) {
@@ -359,19 +507,24 @@
   }
 
   // ---------- fereastra de bun venit (pentru părinte, fără cont) ----------
-  // Cel mult o dată pe zi, de la a doua pagină sau după prima activitate terminată, doar în meniuri: niciodată peste un joc,
-  // o lecție sau o poveste.
+  // Cel mult o dată pe zi, la intrarea pe prima pagină sau într-un meniu, de la a doua pagină. Niciodată peste un joc, o lecție sau o
+  // poveste și nici imediat după ele. Fără preț: el stă după poarta părinților.
 
   var WELCOMED = "iamlio-bun-venit";
   var PAGES = "iamlio-pagini";
+  var PLAYED = "iamlio-joaca-la"; // când s-a jucat, învățat sau citit ultima dată, în fila asta
+  var CALM_MS = 300000;
   var MENUS = "body.acasa:not(.ratacit), body.biblioteca[data-pagina=povesti], body:not(.is-playing) #ages";
   var pages = 0;
-  var finishedOne = false;
+  var menus = 0;
   var welcomeTimer = 0;
 
+  function busy() { return document.body.classList.contains("reader") || document.body.classList.contains("is-playing"); }
+  function played() { session(PLAYED, Date.now()); }
+
   function mayWelcome() {
-    return on && config && config.cifre && !state.autentificat && !state.necunoscut && !opened && Date.now() - closedAt > 20000 && !document.hidden && (pages >= 2 || finishedOne) &&
-      !!document.querySelector(MENUS) && Iamlio.readSetting(WELCOMED, "") !== Iamlio.today() &&
+    return on && config && config.cifre && !state.autentificat && !state.necunoscut && !opened && Date.now() - closedAt > 20000 && !document.hidden && pages >= 2 &&
+      Date.now() - Number(session(PLAYED) || 0) > CALM_MS && !!document.querySelector(MENUS) && Iamlio.readSetting(WELCOMED, "") !== Iamlio.today() &&
       !document.querySelector("[role=dialog]") && !(document.activeElement && document.activeElement.matches("input"));
   }
 
@@ -380,24 +533,23 @@
     if (mayWelcome()) welcomeTimer = setTimeout(function () { if (mayWelcome()) welcome(); }, 1500);
   }
 
+  window.addEventListener("pagehide", function () { if (busy()) played(); });
+
   function welcome() {
     var c = config.cifre;
     Iamlio.writeSetting(WELCOMED, Iamlio.today());
     sheet({ name: "e-bun-venit", title: "Bun venit în lumea lui Lio!", label: "Pentru părinți", picture: image("lio-rade", "bun-venit-lio"), build: function (page, shut) {
-      page.appendChild(el("p", "", "Un loc liniștit în care copilul ascultă, se joacă și învață în română, de la 3 la 8 ani."));
+      page.appendChild(el("p", "", "Copilul ascultă, se joacă și învață în română: " + counted(c.materii, "o materie", "materii") + ", pe vârste, de la silabe la tabla înmulțirii. Fără reclame."));
       page.appendChild(figures(c));
-      var list = el("ul", "cont-bife");
-      ["Învață pe rând, cu Lio: " + counted(c.materii, "o materie", "materii") + ", pe vârste, cu explicații la fiecare greșeală.",
-        "Fără reclame. Nu cerem numele, vârsta sau poza copilului.",
-        "Cu un cont, stelele lui se păstrează pe toate dispozitivele voastre."].forEach(function (text) { list.appendChild(el("li", "", text)); });
-      page.appendChild(list);
-      var days = counted(config.proba_zile, "o zi", "zile");
+      function way(className, text, path) { return button(className, text, function () { shut(); toParents(path); }); }
       var actions = el("div", "cont-butoane");
-      actions.appendChild(button("pill", "Încearcă " + days + " gratuit", function () { shut(); toParents("cont/#inregistrare"); }));
-      actions.appendChild(button("pill pill-alt", "Am deja cont", function () { shut(); toParents("cont/#intrare"); }));
+      actions.appendChild(way("pill", "Fă-ți cont gratuit", "cont/#inregistrare"));
+      actions.appendChild(way("pill pill-alt", "Vezi tot ce primești", "abonament/"));
       page.appendChild(actions);
-      page.appendChild(el("p", "cont-pret", "Acces complet: " + days + " gratuit, apoi " + config.pret.text + " pe lună, reînnoit automat până anulezi. Anulezi oricând, din contul tău."));
-      page.appendChild(button("cont-parinte", "Mai târziu", shut));
+      var more = el("div", "cont-rand");
+      more.appendChild(way("cont-parinte", "Am deja cont", "cont/#intrare"));
+      more.appendChild(button("cont-parinte", "Mai târziu", shut));
+      page.appendChild(more);
     } });
   }
 
@@ -416,7 +568,9 @@
   }
 
   // Joaca o cheamă de fiecare dată când se vede meniul.
-  function onMenu() { planWelcome(); }
+  function onMenu() {
+    if (menus++) played(); // prima dată e intrarea în pagină, apoi copilul se întoarce dintr-un joc sau o lecție
+  }
 
   // ---------- progresul din cont ----------
   // Ce pleacă: { v: 1, progres: ca în iamlio.js, unitati: [id], favorite: { id: [1 sau 0, timp] }, pagini: { id: [pagina, timp] } }.
@@ -566,13 +720,14 @@
     if (sending && !leaving) return sending.then(function () { return dirty() ? push() : true; });
     var data = collect();
     lastPush = Date.now();
-    var going = api("cont", "progres", { date: data }, leaving && JSON.stringify(data).length < 60000 ? { keepalive: true } : {}).then(function (answer) {
+    var going = api("cont", "progres", { date: data, cont: state.cont }, leaving && JSON.stringify(data).length < 60000 ? { keepalive: true } : {}).then(function (answer) {
       sending = null;
-      if (answer.status === 401) { // sesiunea s-a încheiat pe server: progresul rămâne pe dispozitiv
-        refresh();
+      if (answer.status === 409 && answer.data.eroare === "alt-cont") { // între timp, altă filă a intrat în alt cont
+        var was = owner();
+        refresh().then(function () { if (owner() !== was) firstSync(); });
         return false;
       }
-      if (!answer.ok || !answer.data.date) return false; // rămâne de trimis: la următoarea schimbare, pagină sau când vine internetul
+      if (!answer.ok || !answer.data.date) return false; // rămâne pe dispozitiv, de trimis: la următoarea schimbare, pagină sau când vine internetul
       var before = print(data);
       var now = merge(collect(), answer.data.date); // între timp copilul poate a mai câștigat o stea
       apply(now);
@@ -588,7 +743,6 @@
   // iamlio.js o cheamă la fiecare lucru salvat pe dispozitiv.
   function changed(key) {
     if (quiet || !SYNCED.test(key)) return;
-    if (key === "iamlio-stele") finishedOne = true;
     if (!linked() || timer) return;
     timer = setTimeout(push, Math.max(1500, EVERY - (Date.now() - lastPush)));
   }
@@ -605,6 +759,7 @@
 
   document.addEventListener("visibilitychange", function () { if (document.hidden) leave(); });
   window.addEventListener("pagehide", leave);
+  window.addEventListener("pageshow", function (event) { if (event.persisted && on) refresh().then(firstSync); }); // „înapoi” aduce pagina de atunci, nu starea de acum
   window.addEventListener("online", function () {
     if (state.necunoscut) refresh().then(firstSync);
     else if (linked() && dirty()) push();
@@ -615,14 +770,16 @@
   });
 
   // Ieșirea: keep = progresul rămâne pe dispozitiv. Fără internet nu se iese, ca să nu rămână contul deschis fără să se vadă.
-  function logout(keep, everywhere) {
+  // sure: părintele știe că o parte din progres nu a ajuns în cont și vrea să fie șters oricum.
+  function logout(keep, everywhere, sure) {
     return push().then(function (saved) {
+      if (!keep && !sure && !saved && hasProgress(collect()) && (dirty() || !linked())) return { ok: false, status: 0, data: { eroare: "nesalvat" } };
       return api("cont", everywhere ? "iesire-peste-tot" : "iesire", {}).then(function (answer) {
         if (!answer.ok) return answer;
         if (!keep) {
           var whose = Iamlio.readSetting(OWNER, "");
-          if (!saved && whose && dirty()) put(ASIDE + whose, JSON.stringify(collect())); // nesalvat încă în contul lui: așteaptă pe dispozitiv
           wipe();
+          if (whose) drop(ASIDE + whose);
           drop(OWNER);
         }
         drop(KNOWN);
@@ -654,7 +811,7 @@
     on = !data ? !!wanted : active(data.mod);
     if (!on) return null;
     if (!wanted) unveil();
-    return asking || api("cont", "stare");
+    return forParents ? asking || api("cont", "stare") : within(asking || api("cont", "stare"), WAIT);
   }).then(function (answer) {
     if (!answer) return;
     useState(answer);
@@ -669,7 +826,7 @@
 
   window.Cont = {
     ready: ready, api: api, el: el, button: button, counted: counted, locked: locked, limited: limited, showLock: showLock, lockPage: lockPage, badge: badge,
-    sheet: sheet, gate: gate, refresh: refresh, onChange: function (listener) { listeners.push(listener); }, onMenu: onMenu, changed: changed,
+    sheet: sheet, gate: gate, privacy: privacy, refresh: refresh, check: check, soon: function (answer) { return within(answer, WAIT); }, onChange: function (listener) { listeners.push(listener); }, onMenu: onMenu, changed: changed,
     push: push, merge: merge, collect: collect, conflict: conflict, settle: settle, logout: logout, forget: forget, wipe: wipe, memory: memory, firstSync: firstSync,
     isOn: function () { return on; }, state: function () { return state; }, config: function () { return config; }
   };
