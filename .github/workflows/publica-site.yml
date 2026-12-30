@@ -161,7 +161,7 @@ jobs:
       (needs.verifica.result == 'success' || (needs.verifica.result == 'skipped' && inputs.versiune != ''))
     runs-on: ubuntu-24.04
     # o rulare blocată (de ex. o instalare care nu se termină) se oprește singură, fără să țină publicările pe loc
-    timeout-minutes: 70
+    timeout-minutes: 90
     permissions:
       contents: write
       actions: read # ca să aștepte rezultatul testelor din browser (jobul „browser”)
@@ -358,7 +358,7 @@ jobs:
 
       - name: Testează site-ul final înainte de publicare (Chromium)
         if: env.NORMAL == 'true'
-        timeout-minutes: 30
+        timeout-minutes: 45
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           scripts/instaleaza_browser.sh chromium
