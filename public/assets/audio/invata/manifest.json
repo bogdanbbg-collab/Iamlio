@@ -3076,6 +3076,19 @@
     "la-culcare-4.mp3": "5cd690f503690c6a30b01ec209d5f3ce8809f3ef",
     "la-culcare-4-q.mp3": "991491b0c247bbb7b867328f6cbd5d6eb0c9a7af",
     "la-culcare-final.mp3": "e3fddb13e03fa795b6cb3c2f00a9b6d6d9bc9392",
+    "nu-ating-1.mp3": "7bd17635172362e741bd429f1d16a347f40ed4df",
+    "nu-ating-1-q.mp3": "89b9eca9d6eec646f48597ee12bac1db21deef9a",
+    "nu-ating-2.mp3": "6bfbba73cc4d54b5e3b442601a718af000a52e05",
+    "nu-ating-2-q.mp3": "0d3ccbd4a3f45f8e37e9f676f2079bfc9ca8d2a2",
+    "nu-ating-3.mp3": "1831e6c8c1dc3b7d889395a9410e2e2d01b34d6a",
+    "nu-ating-3-q.mp3": "e08c4448b36f77236141b304c5da5c64f54e9bcd",
+    "nu-ating-4.mp3": "760588a11b75bb620f3b3bcc2a77fac90e6ad9f5",
+    "nu-ating-4-q.mp3": "2edc063d10780aaa117ca0a9f3187d2f515a7e04",
+    "nu-ating-5.mp3": "fc920b0db48f7fddd48246e31f0cd00c6e7d6fe3",
+    "nu-ating-5-q.mp3": "798f15156eed1709272d4edc2781c4225a862fd9",
+    "nu-ating-6.mp3": "cc4b9d005d24adb15e11e7503ddcf0b8dd48e6ac",
+    "nu-ating-6-q.mp3": "156312cc3f1cfee7093167e0e3623205e63c4949",
+    "nu-ating-final.mp3": "17b97cd71bcb9ea627fd719d0a941068917ebbe7",
     "emotii-fata-1.mp3": "7834c5a6d3eea7c9efab260db1792d715564b02b",
     "emotii-fata-1-q.mp3": "24b29cfaf5949b03d7808d92f853449d89575462",
     "emotii-fata-2.mp3": "706b0ae16fa95c418b945884b0ebb837c224dbbb",
@@ -3147,6 +3160,19 @@
     "stanga-dreapta-p3.mp3": "dd232e7e9b06d540311f36eea6826410a3aa70dd",
     "stanga-dreapta-p4.mp3": "e793338f7fbadc20d31dd0fbf57f21047c2bab93",
     "stanga-dreapta-p5.mp3": "027a0e0366a6bfc7ebb64f3985390a1e7bf719be",
+    "masina-1.mp3": "4f1ebf808b824f5164b493c5d54858d9a355da88",
+    "masina-1-q.mp3": "f682f3ee767a25953a79b5bb7642082c057d1a8f",
+    "masina-2.mp3": "ce899b3eaa9287984c14a7091ca9edf11f08f377",
+    "masina-2-q.mp3": "5f5eec6b0b64c02d825c041dcb84c0806a0ab094",
+    "masina-3.mp3": "ecf3144142cd72631e231589a2e33c347baac640",
+    "masina-3-q.mp3": "f81485b8a84376c4f4bebb8faf9b98af0a84c66f",
+    "masina-4.mp3": "9ad02e822522891796e967e4e3c6f191263fa0e7",
+    "masina-4-q.mp3": "5266d3ce5b6db9e9df21d9ac7dac03abe9863840",
+    "masina-5.mp3": "902a84fc8ae7b77ea13470a330bd9dd73865f5a1",
+    "masina-5-q.mp3": "bd0e446962987b87fdb97139a65c606168d5a76b",
+    "masina-6.mp3": "91bf613e4f55054ce3822959cbdfba07d7090460",
+    "masina-6-q.mp3": "cc6aa2dc972e9cd64e39bceb8cf7f97da92d5a3a",
+    "masina-final.mp3": "c7a9195ac79dfa42d9b02bba046831d868c3cc0e",
     "maini-20-1.mp3": "68b0161b9f6eb101f7f892a0b29f504b8a680471",
     "maini-20-1-q.mp3": "f4a64946716abbb61efd9cb55bb0eaf21c38f776",
     "maini-20-2.mp3": "03ef8ba52dc8b453486f48ceee439598b7bee587",
@@ -3173,6 +3199,32 @@
     "reguli-casa-6.mp3": "c20aceeec1ec329c77462c8ac58b638b1e0b0896",
     "reguli-casa-6-q.mp3": "5a13f20fdc198ba351cd444be0574478a8213c38",
     "reguli-casa-final.mp3": "bfecf49a5b5b49af627e89a42e37dcf3b2fd3e25",
+    "corpul-meu-1.mp3": "4f5b99d4fdb631a4a92dcfd55027c232c564f21e",
+    "corpul-meu-1-q.mp3": "5496542ebccefd448efefb353401d213b7d594e0",
+    "corpul-meu-2.mp3": "af97f3657c04366b8335e6c2015b11182e8e38b3",
+    "corpul-meu-2-q.mp3": "081b0dca433d608252c21e0c44d732a317c51482",
+    "corpul-meu-3.mp3": "ee63e5e23d3c2082f908b2525c2ec540975973e0",
+    "corpul-meu-3-q.mp3": "20a14196cbe350f8b99aaa08355cef87347c7667",
+    "corpul-meu-4.mp3": "ce9069b3f3b4285122b3d9bbf49004c0bf6774f7",
+    "corpul-meu-4-q.mp3": "d098cfd423933697c5a33499b853b32b4698aad6",
+    "corpul-meu-5.mp3": "cd05eb5b51a40f6c8f466598c0f5d7f509b58785",
+    "corpul-meu-5-q.mp3": "05574a503d5373506e66a8b617c65a9047366af4",
+    "corpul-meu-6.mp3": "04c58e0efd005ba8371a5909994e726ef9a0c603",
+    "corpul-meu-6-q.mp3": "e600c44eb8380cd78f5f2603a28b790966a3c92b",
+    "corpul-meu-final.mp3": "0094079f66ac5284e5bebd9036208974789af458",
+    "ma-pierd-1.mp3": "6730b13e76c2b66d7c4ffc8c6a6cb8dd4c8109d7",
+    "ma-pierd-1-q.mp3": "cdca75d8e2d64fc4703bd928ec08ffba281cbd48",
+    "ma-pierd-2.mp3": "b4f60eb206aadd5e74252870a8fd95a312d6d651",
+    "ma-pierd-2-q.mp3": "61a61da3e254c7afffafc89bff04b4f92f46fb26",
+    "ma-pierd-3.mp3": "daef4af08bafd5e64030fe24e67b03b54d718e41",
+    "ma-pierd-3-q.mp3": "cb73221f8d5ea8082d0e7a16ee195d5ed035d55d",
+    "ma-pierd-4.mp3": "c0dac7e01623f4c0791f835df96bc6b8e87a72c8",
+    "ma-pierd-4-q.mp3": "682788805901cc358610703c0106d79f453c160c",
+    "ma-pierd-5.mp3": "5b467ca22d49e31a9f8b515efa8eb81e18c2bbff",
+    "ma-pierd-5-q.mp3": "71f941192a622c868b245994672d39357b3755b1",
+    "ma-pierd-6.mp3": "632eede2bdfb06820fea5df65c6ede3b13cb05fd",
+    "ma-pierd-6-q.mp3": "8579e9d780f7b4be3229e301e4510cad989c587c",
+    "ma-pierd-final.mp3": "d0ce304c57a695b8c2b330b714e34406475d9af7",
     "emotii-amestecate-1.mp3": "93d616d71b66a1b8abeca3420ba5f18e0b5093a4",
     "emotii-amestecate-1-q.mp3": "1d1f72a9d585736aa779fa6f086198d358c38a02",
     "emotii-amestecate-2.mp3": "16ce9fb78ff2ebdcb95d61fb3709d3068d4fec88",
@@ -3212,6 +3264,19 @@
     "gresesc-6.mp3": "f5a578e9023cb3b7df63395a9b4f2f77fecccb35",
     "gresesc-6-q.mp3": "3377e9c243818643dd6d814c855fb1a1cf74b842",
     "gresesc-final.mp3": "bde0a5073d00e22bd86357dec06dab3c2272d936",
+    "ecrane-1.mp3": "cda2927e35d1b4a1d7dac2866e91f4d5dcdac0aa",
+    "ecrane-1-q.mp3": "33c086d20f43eda73476ced48f265e761f3a0dba",
+    "ecrane-2.mp3": "577fe5580f6592d0fdf2d8feb290576a1cb16b06",
+    "ecrane-2-q.mp3": "37177fedaddb77a354f747c7766fdf17df78d440",
+    "ecrane-3.mp3": "d014deaf36d957b5124b3fef523c35a2ea5805aa",
+    "ecrane-3-q.mp3": "4691861f66ff384cfd0f479d673a0d1192d11488",
+    "ecrane-4.mp3": "d04eb2b2fbc61a48e9d8981d3c8df25461ae21ad",
+    "ecrane-4-q.mp3": "c7aceffdb95971590f698be11e08d79cba719b6e",
+    "ecrane-5.mp3": "c359d76d47373e869aab3c088929cbdd97177378",
+    "ecrane-5-q.mp3": "4d387670fcf118534ffe87fc8584b453813fdb9a",
+    "ecrane-6.mp3": "303a37d5d546191ce46fc7a3d6b1dedab2d87719",
+    "ecrane-6-q.mp3": "ad11eb360b2dd5e77872769c2dc5bfc7b4e4dcfb",
+    "ecrane-final.mp3": "4c06ecf08f0d5112eb57008c03067d8fcc9806f5",
     "prieten-nou-1.mp3": "4f5980d2269389827bbe89a9db8df40c43b4e5eb",
     "prieten-nou-1-q.mp3": "4713030f17579213d5161cd9c988a32877f1ae2a",
     "prieten-nou-2.mp3": "ca5c7ddc30da587b43f8881b85e6f9ecd07cd5a2",
@@ -3239,6 +3304,45 @@
     "semne-rutiere-6-q.mp3": "bd974b69fad4283f6ebe604cd57a47a7fc4ca20c",
     "semne-rutiere-p1.mp3": "a3bb623091b17844dd548b836e70316073c34b27",
     "semne-rutiere-p2.mp3": "8774118e410d0e5e768001d86a8031fba134262a",
+    "bicicleta-1.mp3": "b2a254c1b893b46f8830e7119e885de19d6196f8",
+    "bicicleta-1-q.mp3": "22a1ba8fa0a0888eec36564c11545889974aad8d",
+    "bicicleta-2.mp3": "12dda20e5bc6fd41e321be5af6464321a022c943",
+    "bicicleta-2-q.mp3": "b913cc884c77f4dc65a74323966dacbdabf0cdd3",
+    "bicicleta-3.mp3": "fbceec68a78b7e33ddd650bb34d09bab36ce94fc",
+    "bicicleta-3-q.mp3": "212012dc21981c0b48b5a8a3ceefe9e5dbea08b0",
+    "bicicleta-4.mp3": "f8c905a37987692c0413658e2f01808fba1fc4dd",
+    "bicicleta-4-q.mp3": "94ec9900a1da7b3ca26a320b89ecdaa161b9b70c",
+    "bicicleta-5.mp3": "de5c607002b81aca6b15624382e7731f0c04a001",
+    "bicicleta-5-q.mp3": "d20497190524eb599515b10951c3f2942bf29d40",
+    "bicicleta-6.mp3": "52fbaea35c76b8a37d6cb8a70cf44aa623b53551",
+    "bicicleta-6-q.mp3": "9cc982e6bc79566cac0807a81f546dd288f5afe7",
+    "bicicleta-final.mp3": "e21f13cf4ec9026b9e11d4caf76e317a4ce97f2c",
+    "sun-112-1.mp3": "50bbef8975ab6a4fef722d00d43a4dd62b6ffa5a",
+    "sun-112-1-q.mp3": "300cebdfe4a3b6c30d16369e6812a3dacaf5a950",
+    "sun-112-2.mp3": "b92fb1233eb72eec199deb26c1491b8fe13dbc2b",
+    "sun-112-2-q.mp3": "e588bd1a7077abb9b7d05ce8c22151035f3bb5dc",
+    "sun-112-3.mp3": "bcaca262671254b4eacfa346c377f658ad50338c",
+    "sun-112-3-q.mp3": "92d2ab3533ab18130a6ae7ea62daf1e7cdf3f352",
+    "sun-112-4.mp3": "70b5e2c584cc59ea7ddc7b407c9c50599f360aa5",
+    "sun-112-4-q.mp3": "b8cbdfa20247d2c4901894631be0b76fd20561a4",
+    "sun-112-5.mp3": "f08b654ff9fd257bfd6055fa6fc8cbaed801fdaf",
+    "sun-112-5-q.mp3": "cff9812bc26c65b40d6719d4ee51c88b9284ec7f",
+    "sun-112-6.mp3": "9965381805d450390faaf2ac3771c31fc93c397f",
+    "sun-112-6-q.mp3": "ddf0ea00faae38670217f60b0d6bc97d19dc4cd4",
+    "sun-112-final.mp3": "9c48ae115a1b345681af257f872d4b82690560f7",
+    "foc-cutremur-1.mp3": "8a3cb7c2a40e2837efebd6c74aef2a5fdcb1a57d",
+    "foc-cutremur-1-q.mp3": "1b5092171d0f60cfcffce7d40c91b9b2d33d215d",
+    "foc-cutremur-2.mp3": "4beee4a456108b0e00a7fba52f8957fb1d2df90c",
+    "foc-cutremur-2-q.mp3": "b6a45b93402be49c82fc3fdc1a4b21bc27a81785",
+    "foc-cutremur-3.mp3": "436c29d29ce9fd031ac68801153a8beb1f7fb276",
+    "foc-cutremur-3-q.mp3": "e4c7b899df186938d59abb68f3e811b8839ee358",
+    "foc-cutremur-4.mp3": "899f203e212e91ec84e714e8bcdbcf11a87d97ab",
+    "foc-cutremur-4-q.mp3": "8ea644b24e98427d2d807fd24c4b6f3f05f48b9d",
+    "foc-cutremur-5.mp3": "e9bdb052791a6e169aa807def74e818b3bd09ca0",
+    "foc-cutremur-5-q.mp3": "dc19ac3e027b23c5cf110e132bff7358d6c21745",
+    "foc-cutremur-6.mp3": "0f882b1c1fe49d03fb3227fa424884ccdcdd2cb0",
+    "foc-cutremur-6-q.mp3": "9fa693f9b93bc1f163f22f342e2d465d8de1ebf4",
+    "foc-cutremur-final.mp3": "98ff703e1eb643c81c31590d6999d6b5ba894017",
     "meniu-invata.mp3": "7aca19722142c4e09a97e4e02fbb049841e39b30",
     "en-asculta.mp3": "46cb90981fadcbe0e8d840201dd34222e1f75968",
     "acum-alege.mp3": "348bde2b82a8674ef2991ad0fb9c330442bb9b85",
@@ -3524,18 +3628,26 @@
     "nume-spal-maini.mp3": "351f265234529d735306a558230f120dc2881e78",
     "nume-spal-dinti.mp3": "7c444f07fc545ecccda890e7fc2615e90b3d619f",
     "nume-la-culcare.mp3": "31f309c3213b1d2b2a5d4acdea9a6f0161c91863",
+    "nume-nu-ating.mp3": "5a2ffeec84bd67c17f14c6f4b1c61319d19920c9",
     "nume-emotii-fata.mp3": "91133fef736bb134bdcfb158a75f5a1b826b4ff3",
     "nume-respir-leu.mp3": "6a3bcfee249d1cc27ce8f67952a9a5687064ca62",
     "nume-spun-ce-simt.mp3": "475416000dae4de683e1916d1fe3713da985d189",
     "nume-ajut-prieten.mp3": "c087cc327762ccc17de4796c00980a6bf10983ac",
     "nume-stanga-dreapta.mp3": "1868e2bba866799adb9d5a584bb9f72438235f80",
+    "nume-masina.mp3": "a4d2ca81551ae876a4269bc64851dd881e70b12f",
     "nume-maini-20.mp3": "b2ef5da6bdf03167241cd736d5f9e46b4313c55c",
     "nume-reguli-casa.mp3": "88a664065395e51d90818e0cd1ec4d7d9e977002",
+    "nume-corpul-meu.mp3": "5bffbecf8b192bf716369970bd9bf34bdc25c43b",
+    "nume-ma-pierd.mp3": "88002de243364ffcd6ff55a26f7c4d35eb05ed3b",
     "nume-emotii-amestecate.mp3": "e0615a48491afb1c63d78a77de3a47b013ee610e",
     "nume-cearta.mp3": "312405c83c656041f4ea97ca6df5c214ec944821",
     "nume-gresesc.mp3": "fef82f1f4ee810e060e0abe30f4e44fc24cb15cf",
+    "nume-ecrane.mp3": "a322592071351cde70ab689f73b990e087d22410",
     "nume-prieten-nou.mp3": "d0ab4980c3eb1fb1bda4239b7c6c936b1f5edb17",
     "nume-semne-rutiere.mp3": "35e3579244371661740fe8025913921bcee1b329",
+    "nume-bicicleta.mp3": "84919f2c6d3f4b804606e46bd5212b26765ba42c",
+    "nume-sun-112.mp3": "eeaf116cd0346afd84ae8a694a964e4c33ff2479",
+    "nume-foc-cutremur.mp3": "57666942ec167bcb093004c0748aff3f7984ec40",
     "nume-recapitulare.mp3": "c37b5d3d58fd1329e7be7fd6abae82b11e117051",
     "ritual-inceput.mp3": "1266913bb0883c5dbc8d9c183ed6c8b38c9967e2",
     "ritual-inceput-scurt.mp3": "07aa1bf9dd53cf21ea109e603bc2cb7fc33253b1",
@@ -23976,6 +24088,84 @@
           4.81
         ]
       ],
+      "nu-ating-1.mp3": [
+        [
+          0.6,
+          6.41
+        ]
+      ],
+      "nu-ating-1-q.mp3": [
+        [
+          0.6,
+          4.67
+        ]
+      ],
+      "nu-ating-2.mp3": [
+        [
+          0.6,
+          5.6
+        ]
+      ],
+      "nu-ating-2-q.mp3": [
+        [
+          0.6,
+          2.81
+        ]
+      ],
+      "nu-ating-3.mp3": [
+        [
+          0.6,
+          5.86
+        ]
+      ],
+      "nu-ating-3-q.mp3": [
+        [
+          0.6,
+          4.7
+        ]
+      ],
+      "nu-ating-4.mp3": [
+        [
+          0.6,
+          5.61
+        ]
+      ],
+      "nu-ating-4-q.mp3": [
+        [
+          0.6,
+          4.47
+        ]
+      ],
+      "nu-ating-5.mp3": [
+        [
+          0.6,
+          5.11
+        ]
+      ],
+      "nu-ating-5-q.mp3": [
+        [
+          0.6,
+          4.29
+        ]
+      ],
+      "nu-ating-6.mp3": [
+        [
+          0.6,
+          5.03
+        ]
+      ],
+      "nu-ating-6-q.mp3": [
+        [
+          0.6,
+          4.65
+        ]
+      ],
+      "nu-ating-final.mp3": [
+        [
+          0.6,
+          4.23
+        ]
+      ],
       "emotii-fata-1.mp3": [
         [
           0.6,
@@ -24514,6 +24704,108 @@
           5.4
         ]
       ],
+      "masina-1.mp3": [
+        [
+          0.6,
+          7.07
+        ]
+      ],
+      "masina-1-q.mp3": [
+        [
+          0.6,
+          4.74
+        ],
+        [
+          5.04,
+          10.29
+        ]
+      ],
+      "masina-2.mp3": [
+        [
+          0.6,
+          4.61
+        ]
+      ],
+      "masina-2-q.mp3": [
+        [
+          0.6,
+          6.78
+        ],
+        [
+          7.08,
+          10.61
+        ]
+      ],
+      "masina-3.mp3": [
+        [
+          0.6,
+          6.22
+        ]
+      ],
+      "masina-3-q.mp3": [
+        [
+          0.6,
+          5.0
+        ],
+        [
+          5.3,
+          10.71
+        ]
+      ],
+      "masina-4.mp3": [
+        [
+          0.6,
+          6.76
+        ]
+      ],
+      "masina-4-q.mp3": [
+        [
+          0.6,
+          4.96
+        ],
+        [
+          5.26,
+          9.55
+        ]
+      ],
+      "masina-5.mp3": [
+        [
+          0.6,
+          6.13
+        ]
+      ],
+      "masina-5-q.mp3": [
+        [
+          0.6,
+          4.44
+        ],
+        [
+          4.74,
+          9.14
+        ]
+      ],
+      "masina-6.mp3": [
+        [
+          0.6,
+          6.17
+        ]
+      ],
+      "masina-6-q.mp3": [
+        [
+          0.6,
+          4.03
+        ],
+        [
+          4.33,
+          9.23
+        ]
+      ],
+      "masina-final.mp3": [
+        [
+          0.6,
+          6.04
+        ]
+      ],
       "maini-20-1.mp3": [
         [
           0.6,
@@ -24716,6 +25008,210 @@
         [
           0.6,
           3.44
+        ]
+      ],
+      "corpul-meu-1.mp3": [
+        [
+          0.6,
+          6.92
+        ]
+      ],
+      "corpul-meu-1-q.mp3": [
+        [
+          0.6,
+          4.34
+        ],
+        [
+          4.64,
+          9.16
+        ]
+      ],
+      "corpul-meu-2.mp3": [
+        [
+          0.6,
+          5.78
+        ]
+      ],
+      "corpul-meu-2-q.mp3": [
+        [
+          0.6,
+          5.98
+        ],
+        [
+          6.28,
+          10.24
+        ]
+      ],
+      "corpul-meu-3.mp3": [
+        [
+          0.6,
+          6.63
+        ]
+      ],
+      "corpul-meu-3-q.mp3": [
+        [
+          0.6,
+          5.31
+        ],
+        [
+          5.61,
+          9.82
+        ]
+      ],
+      "corpul-meu-4.mp3": [
+        [
+          0.6,
+          7.48
+        ]
+      ],
+      "corpul-meu-4-q.mp3": [
+        [
+          0.6,
+          5.03
+        ],
+        [
+          5.33,
+          8.16
+        ]
+      ],
+      "corpul-meu-5.mp3": [
+        [
+          0.6,
+          8.76
+        ]
+      ],
+      "corpul-meu-5-q.mp3": [
+        [
+          0.6,
+          3.49
+        ],
+        [
+          3.79,
+          8.57
+        ]
+      ],
+      "corpul-meu-6.mp3": [
+        [
+          0.6,
+          9.4
+        ]
+      ],
+      "corpul-meu-6-q.mp3": [
+        [
+          0.6,
+          7.18
+        ],
+        [
+          7.48,
+          12.13
+        ]
+      ],
+      "corpul-meu-final.mp3": [
+        [
+          0.6,
+          4.33
+        ]
+      ],
+      "ma-pierd-1.mp3": [
+        [
+          0.6,
+          7.09
+        ]
+      ],
+      "ma-pierd-1-q.mp3": [
+        [
+          0.6,
+          6.74
+        ],
+        [
+          7.04,
+          11.45
+        ]
+      ],
+      "ma-pierd-2.mp3": [
+        [
+          0.6,
+          7.97
+        ]
+      ],
+      "ma-pierd-2-q.mp3": [
+        [
+          0.6,
+          4.88
+        ],
+        [
+          5.18,
+          10.61
+        ]
+      ],
+      "ma-pierd-3.mp3": [
+        [
+          0.6,
+          6.14
+        ]
+      ],
+      "ma-pierd-3-q.mp3": [
+        [
+          0.6,
+          6.5
+        ],
+        [
+          6.8,
+          12.07
+        ]
+      ],
+      "ma-pierd-4.mp3": [
+        [
+          0.6,
+          7.03
+        ]
+      ],
+      "ma-pierd-4-q.mp3": [
+        [
+          0.6,
+          6.03
+        ],
+        [
+          6.33,
+          10.04
+        ]
+      ],
+      "ma-pierd-5.mp3": [
+        [
+          0.6,
+          4.29
+        ]
+      ],
+      "ma-pierd-5-q.mp3": [
+        [
+          0.6,
+          4.12
+        ],
+        [
+          4.42,
+          8.64
+        ]
+      ],
+      "ma-pierd-6.mp3": [
+        [
+          0.6,
+          6.47
+        ]
+      ],
+      "ma-pierd-6-q.mp3": [
+        [
+          0.6,
+          3.75
+        ],
+        [
+          4.05,
+          7.72
+        ]
+      ],
+      "ma-pierd-final.mp3": [
+        [
+          0.6,
+          5.68
         ]
       ],
       "emotii-amestecate-1.mp3": [
@@ -24952,6 +25448,84 @@
           4.66
         ]
       ],
+      "ecrane-1.mp3": [
+        [
+          0.6,
+          12.43
+        ]
+      ],
+      "ecrane-1-q.mp3": [
+        [
+          0.6,
+          6.26
+        ]
+      ],
+      "ecrane-2.mp3": [
+        [
+          0.6,
+          7.76
+        ]
+      ],
+      "ecrane-2-q.mp3": [
+        [
+          0.6,
+          4.89
+        ]
+      ],
+      "ecrane-3.mp3": [
+        [
+          0.6,
+          7.36
+        ]
+      ],
+      "ecrane-3-q.mp3": [
+        [
+          0.6,
+          5.38
+        ]
+      ],
+      "ecrane-4.mp3": [
+        [
+          0.6,
+          6.86
+        ]
+      ],
+      "ecrane-4-q.mp3": [
+        [
+          0.6,
+          5.27
+        ]
+      ],
+      "ecrane-5.mp3": [
+        [
+          0.6,
+          7.54
+        ]
+      ],
+      "ecrane-5-q.mp3": [
+        [
+          0.6,
+          4.33
+        ]
+      ],
+      "ecrane-6.mp3": [
+        [
+          0.6,
+          4.58
+        ]
+      ],
+      "ecrane-6-q.mp3": [
+        [
+          0.6,
+          5.95
+        ]
+      ],
+      "ecrane-final.mp3": [
+        [
+          0.6,
+          4.2
+        ]
+      ],
       "prieten-nou-1.mp3": [
         [
           0.6,
@@ -25112,6 +25686,240 @@
         [
           0.6,
           6.69
+        ]
+      ],
+      "bicicleta-1.mp3": [
+        [
+          0.6,
+          6.98
+        ]
+      ],
+      "bicicleta-1-q.mp3": [
+        [
+          0.6,
+          5.19
+        ]
+      ],
+      "bicicleta-2.mp3": [
+        [
+          0.6,
+          8.44
+        ]
+      ],
+      "bicicleta-2-q.mp3": [
+        [
+          0.6,
+          5.5
+        ]
+      ],
+      "bicicleta-3.mp3": [
+        [
+          0.6,
+          7.67
+        ]
+      ],
+      "bicicleta-3-q.mp3": [
+        [
+          0.6,
+          6.1
+        ]
+      ],
+      "bicicleta-4.mp3": [
+        [
+          0.6,
+          5.02
+        ]
+      ],
+      "bicicleta-4-q.mp3": [
+        [
+          0.6,
+          4.27
+        ]
+      ],
+      "bicicleta-5.mp3": [
+        [
+          0.6,
+          9.31
+        ]
+      ],
+      "bicicleta-5-q.mp3": [
+        [
+          0.6,
+          5.75
+        ]
+      ],
+      "bicicleta-6.mp3": [
+        [
+          0.6,
+          6.91
+        ]
+      ],
+      "bicicleta-6-q.mp3": [
+        [
+          0.6,
+          5.66
+        ]
+      ],
+      "bicicleta-final.mp3": [
+        [
+          0.6,
+          3.56
+        ]
+      ],
+      "sun-112-1.mp3": [
+        [
+          0.6,
+          8.62
+        ]
+      ],
+      "sun-112-1-q.mp3": [
+        [
+          0.6,
+          3.19
+        ]
+      ],
+      "sun-112-2.mp3": [
+        [
+          0.6,
+          4.94
+        ]
+      ],
+      "sun-112-2-q.mp3": [
+        [
+          0.6,
+          4.78
+        ]
+      ],
+      "sun-112-3.mp3": [
+        [
+          0.6,
+          8.9
+        ]
+      ],
+      "sun-112-3-q.mp3": [
+        [
+          0.6,
+          4.95
+        ]
+      ],
+      "sun-112-4.mp3": [
+        [
+          0.6,
+          5.44
+        ]
+      ],
+      "sun-112-4-q.mp3": [
+        [
+          0.6,
+          5.1
+        ]
+      ],
+      "sun-112-5.mp3": [
+        [
+          0.6,
+          7.48
+        ]
+      ],
+      "sun-112-5-q.mp3": [
+        [
+          0.6,
+          4.93
+        ]
+      ],
+      "sun-112-6.mp3": [
+        [
+          0.6,
+          5.54
+        ]
+      ],
+      "sun-112-6-q.mp3": [
+        [
+          0.6,
+          5.95
+        ]
+      ],
+      "sun-112-final.mp3": [
+        [
+          0.6,
+          5.17
+        ]
+      ],
+      "foc-cutremur-1.mp3": [
+        [
+          0.6,
+          9.13
+        ]
+      ],
+      "foc-cutremur-1-q.mp3": [
+        [
+          0.6,
+          6.05
+        ]
+      ],
+      "foc-cutremur-2.mp3": [
+        [
+          0.6,
+          11.09
+        ]
+      ],
+      "foc-cutremur-2-q.mp3": [
+        [
+          0.6,
+          7.66
+        ]
+      ],
+      "foc-cutremur-3.mp3": [
+        [
+          0.6,
+          10.36
+        ]
+      ],
+      "foc-cutremur-3-q.mp3": [
+        [
+          0.6,
+          6.78
+        ]
+      ],
+      "foc-cutremur-4.mp3": [
+        [
+          0.6,
+          9.06
+        ]
+      ],
+      "foc-cutremur-4-q.mp3": [
+        [
+          0.6,
+          5.46
+        ]
+      ],
+      "foc-cutremur-5.mp3": [
+        [
+          0.6,
+          8.67
+        ]
+      ],
+      "foc-cutremur-5-q.mp3": [
+        [
+          0.6,
+          6.06
+        ]
+      ],
+      "foc-cutremur-6.mp3": [
+        [
+          0.6,
+          9.64
+        ]
+      ],
+      "foc-cutremur-6-q.mp3": [
+        [
+          0.6,
+          3.3
+        ]
+      ],
+      "foc-cutremur-final.mp3": [
+        [
+          0.6,
+          3.33
         ]
       ],
       "meniu-invata.mp3": [
@@ -26872,6 +27680,12 @@
           2.17
         ]
       ],
+      "nume-nu-ating.mp3": [
+        [
+          0.6,
+          1.55
+        ]
+      ],
       "nume-emotii-fata.mp3": [
         [
           0.6,
@@ -26902,6 +27716,12 @@
           2.16
         ]
       ],
+      "nume-masina.mp3": [
+        [
+          0.6,
+          1.49
+        ]
+      ],
       "nume-maini-20.mp3": [
         [
           0.6,
@@ -26912,6 +27732,18 @@
         [
           0.6,
           2.12
+        ]
+      ],
+      "nume-corpul-meu.mp3": [
+        [
+          0.6,
+          2.29
+        ]
+      ],
+      "nume-ma-pierd.mp3": [
+        [
+          0.6,
+          1.83
         ]
       ],
       "nume-emotii-amestecate.mp3": [
@@ -26932,6 +27764,12 @@
           2.59
         ]
       ],
+      "nume-ecrane.mp3": [
+        [
+          0.6,
+          1.58
+        ]
+      ],
       "nume-prieten-nou.mp3": [
         [
           0.6,
@@ -26942,6 +27780,24 @@
         [
           0.6,
           2.3
+        ]
+      ],
+      "nume-bicicleta.mp3": [
+        [
+          0.6,
+          2.36
+        ]
+      ],
+      "nume-sun-112.mp3": [
+        [
+          0.6,
+          3.52
+        ]
+      ],
+      "nume-foc-cutremur.mp3": [
+        [
+          0.6,
+          1.85
         ]
       ],
       "nume-recapitulare.mp3": [
@@ -42242,6 +43098,19 @@
       "la-culcare-4.mp3": "chirp",
       "la-culcare-4-q.mp3": "chirp",
       "la-culcare-final.mp3": "chirp",
+      "nu-ating-1.mp3": "chirp",
+      "nu-ating-1-q.mp3": "chirp",
+      "nu-ating-2.mp3": "chirp",
+      "nu-ating-2-q.mp3": "chirp",
+      "nu-ating-3.mp3": "chirp",
+      "nu-ating-3-q.mp3": "chirp",
+      "nu-ating-4.mp3": "chirp",
+      "nu-ating-4-q.mp3": "chirp",
+      "nu-ating-5.mp3": "chirp",
+      "nu-ating-5-q.mp3": "chirp",
+      "nu-ating-6.mp3": "chirp",
+      "nu-ating-6-q.mp3": "chirp",
+      "nu-ating-final.mp3": "chirp",
       "emotii-fata-1.mp3": "chirp",
       "emotii-fata-1-q.mp3": "chirp",
       "emotii-fata-2.mp3": "chirp",
@@ -42313,6 +43182,19 @@
       "stanga-dreapta-p3.mp3": "chirp",
       "stanga-dreapta-p4.mp3": "chirp",
       "stanga-dreapta-p5.mp3": "chirp",
+      "masina-1.mp3": "chirp",
+      "masina-1-q.mp3": "chirp",
+      "masina-2.mp3": "chirp",
+      "masina-2-q.mp3": "chirp",
+      "masina-3.mp3": "chirp",
+      "masina-3-q.mp3": "chirp",
+      "masina-4.mp3": "chirp",
+      "masina-4-q.mp3": "chirp",
+      "masina-5.mp3": "chirp",
+      "masina-5-q.mp3": "chirp",
+      "masina-6.mp3": "chirp",
+      "masina-6-q.mp3": "chirp",
+      "masina-final.mp3": "chirp",
       "maini-20-1.mp3": "chirp",
       "maini-20-1-q.mp3": "chirp",
       "maini-20-2.mp3": "chirp",
@@ -42339,6 +43221,32 @@
       "reguli-casa-6.mp3": "chirp",
       "reguli-casa-6-q.mp3": "chirp",
       "reguli-casa-final.mp3": "chirp",
+      "corpul-meu-1.mp3": "chirp",
+      "corpul-meu-1-q.mp3": "chirp",
+      "corpul-meu-2.mp3": "chirp",
+      "corpul-meu-2-q.mp3": "chirp",
+      "corpul-meu-3.mp3": "chirp",
+      "corpul-meu-3-q.mp3": "chirp",
+      "corpul-meu-4.mp3": "chirp",
+      "corpul-meu-4-q.mp3": "chirp",
+      "corpul-meu-5.mp3": "chirp",
+      "corpul-meu-5-q.mp3": "chirp",
+      "corpul-meu-6.mp3": "chirp",
+      "corpul-meu-6-q.mp3": "chirp",
+      "corpul-meu-final.mp3": "chirp",
+      "ma-pierd-1.mp3": "chirp",
+      "ma-pierd-1-q.mp3": "chirp",
+      "ma-pierd-2.mp3": "chirp",
+      "ma-pierd-2-q.mp3": "chirp",
+      "ma-pierd-3.mp3": "chirp",
+      "ma-pierd-3-q.mp3": "chirp",
+      "ma-pierd-4.mp3": "chirp",
+      "ma-pierd-4-q.mp3": "chirp",
+      "ma-pierd-5.mp3": "chirp",
+      "ma-pierd-5-q.mp3": "chirp",
+      "ma-pierd-6.mp3": "chirp",
+      "ma-pierd-6-q.mp3": "chirp",
+      "ma-pierd-final.mp3": "chirp",
       "emotii-amestecate-1.mp3": "chirp",
       "emotii-amestecate-1-q.mp3": "chirp",
       "emotii-amestecate-2.mp3": "chirp",
@@ -42378,6 +43286,19 @@
       "gresesc-6.mp3": "chirp",
       "gresesc-6-q.mp3": "chirp",
       "gresesc-final.mp3": "chirp",
+      "ecrane-1.mp3": "chirp",
+      "ecrane-1-q.mp3": "chirp",
+      "ecrane-2.mp3": "chirp",
+      "ecrane-2-q.mp3": "chirp",
+      "ecrane-3.mp3": "chirp",
+      "ecrane-3-q.mp3": "chirp",
+      "ecrane-4.mp3": "chirp",
+      "ecrane-4-q.mp3": "chirp",
+      "ecrane-5.mp3": "chirp",
+      "ecrane-5-q.mp3": "chirp",
+      "ecrane-6.mp3": "chirp",
+      "ecrane-6-q.mp3": "chirp",
+      "ecrane-final.mp3": "chirp",
       "prieten-nou-1.mp3": "chirp",
       "prieten-nou-1-q.mp3": "chirp",
       "prieten-nou-2.mp3": "chirp",
@@ -42405,6 +43326,45 @@
       "semne-rutiere-6-q.mp3": "chirp",
       "semne-rutiere-p1.mp3": "chirp",
       "semne-rutiere-p2.mp3": "chirp",
+      "bicicleta-1.mp3": "chirp",
+      "bicicleta-1-q.mp3": "chirp",
+      "bicicleta-2.mp3": "chirp",
+      "bicicleta-2-q.mp3": "chirp",
+      "bicicleta-3.mp3": "chirp",
+      "bicicleta-3-q.mp3": "chirp",
+      "bicicleta-4.mp3": "chirp",
+      "bicicleta-4-q.mp3": "chirp",
+      "bicicleta-5.mp3": "chirp",
+      "bicicleta-5-q.mp3": "chirp",
+      "bicicleta-6.mp3": "chirp",
+      "bicicleta-6-q.mp3": "chirp",
+      "bicicleta-final.mp3": "chirp",
+      "sun-112-1.mp3": "chirp",
+      "sun-112-1-q.mp3": "chirp",
+      "sun-112-2.mp3": "chirp",
+      "sun-112-2-q.mp3": "chirp",
+      "sun-112-3.mp3": "chirp",
+      "sun-112-3-q.mp3": "chirp",
+      "sun-112-4.mp3": "chirp",
+      "sun-112-4-q.mp3": "chirp",
+      "sun-112-5.mp3": "chirp",
+      "sun-112-5-q.mp3": "chirp",
+      "sun-112-6.mp3": "chirp",
+      "sun-112-6-q.mp3": "chirp",
+      "sun-112-final.mp3": "chirp",
+      "foc-cutremur-1.mp3": "chirp",
+      "foc-cutremur-1-q.mp3": "chirp",
+      "foc-cutremur-2.mp3": "chirp",
+      "foc-cutremur-2-q.mp3": "chirp",
+      "foc-cutremur-3.mp3": "chirp",
+      "foc-cutremur-3-q.mp3": "chirp",
+      "foc-cutremur-4.mp3": "chirp",
+      "foc-cutremur-4-q.mp3": "chirp",
+      "foc-cutremur-5.mp3": "chirp",
+      "foc-cutremur-5-q.mp3": "chirp",
+      "foc-cutremur-6.mp3": "chirp",
+      "foc-cutremur-6-q.mp3": "chirp",
+      "foc-cutremur-final.mp3": "chirp",
       "meniu-invata.mp3": "chirp",
       "en-asculta.mp3": "chirp",
       "acum-alege.mp3": "chirp",
@@ -42690,18 +43650,26 @@
       "nume-spal-maini.mp3": "chirp",
       "nume-spal-dinti.mp3": "chirp",
       "nume-la-culcare.mp3": "chirp",
+      "nume-nu-ating.mp3": "chirp",
       "nume-emotii-fata.mp3": "chirp",
       "nume-respir-leu.mp3": "chirp",
       "nume-spun-ce-simt.mp3": "chirp",
       "nume-ajut-prieten.mp3": "chirp",
       "nume-stanga-dreapta.mp3": "chirp",
+      "nume-masina.mp3": "chirp",
       "nume-maini-20.mp3": "chirp",
       "nume-reguli-casa.mp3": "chirp",
+      "nume-corpul-meu.mp3": "chirp",
+      "nume-ma-pierd.mp3": "chirp",
       "nume-emotii-amestecate.mp3": "chirp",
       "nume-cearta.mp3": "chirp",
       "nume-gresesc.mp3": "chirp",
+      "nume-ecrane.mp3": "chirp",
       "nume-prieten-nou.mp3": "chirp",
       "nume-semne-rutiere.mp3": "chirp",
+      "nume-bicicleta.mp3": "chirp",
+      "nume-sun-112.mp3": "chirp",
+      "nume-foc-cutremur.mp3": "chirp",
       "nume-recapitulare.mp3": "chirp",
       "ritual-inceput.mp3": "chirp",
       "ritual-inceput-scurt.mp3": "chirp",
