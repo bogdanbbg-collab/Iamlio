@@ -117,3 +117,31 @@ abonament-activ, plata-esuata, anulare, retragere, cont-sters. Cele de serviciu 
 
 Pentru probă: `STRIPE_SECRET_KEY` (test). Înainte de `pornit`: firma (denumire, CUI, adresă), contul Stripe verificat, baza MySQL, căsuța de mail,
 textele legale citite de un avocat, facturarea stabilită cu contabilul, repository-ul privat.
+
+## 10. Precizări și abateri din construirea serverului (completează secțiunile 1, 3, 4 și 5)
+
+- **Când se pune modul**: `stage` face mereu întâi site-ul `oprit`; `python3 scripts/stories.py abonament <folder>` (`scripts/abonament.py`) pune
+  peste el `proba` sau `pornit`, după variabila ABONAMENT (`stage` o cheamă singur). În publicare e un pas separat, după toate testele și chiar
+  înainte de urcare, cu `--secrete`: doar el primește cheile și scrie `api/data/secrete.php`. Testele rulează fără nicio cheie.
+  La `oprit` nu există nici `assets/cont.json`. `stage` cheamă `interfata.prepare(site, "oprit")`; restul interfeței îl cheamă comanda `abonament`.
+- **Conținutul încuiat iese din partea publică** (mai strict decât secțiunea 3): la `pornit`, fișierele se mută în `api/data/continut/`, iar variantele
+  filtrate stau gata făcute în `api/data/continut/gratuit/`. Dacă `.htaccess` ar fi ignorat, s-ar vedea 404, nu povestea. La `proba` rămân și la
+  locul lor, pentru toată lumea. Regula din `.htaccess` o scrie comanda, deci la `oprit` fișierul e exact cel din `public/`; semnul
+  `abonament-pornit` rămâne pentru PHP. Poveștile gratuite și fișierele de joc gratuite în întregime vin direct, fără PHP.
+- Fișierele filtrate au `"incuiat": true`, doar lecțiile sau jocurile gratuite, fără recapitulări, și doar replicile și cuvintele folosite de ele.
+- **Stripe**: versiunea `2026-12-16.endive`. Perioada se citește din `items.data[0]`; anularea, din `cancel_at_period_end` sau `cancel_at`.
+  `actualizat` = momentul citirii noastre, fiindcă Stripe spune că ordinea evenimentelor nu e garantată. Întreținerea recitește singură abonamentele a căror
+  perioadă s-a încheiat, deci un webhook pierdut nu lasă nimic deschis sau închis greșit (3 zile de așteptare a veștii).
+- **Tabele în plus**: `setari` (codul webhook-ului, prețul, cheia de semnare) și `retrageri`. Datele de test și cele adevărate nu se amestecă (`live`).
+- **Răspunsuri**: `stare.cont`; `date` are și `dispozitive`; `retragere` → `{ok, numar, primit, oprit}`; confirmarea unui email nou nu deschide sesiune.
+  Coduri: 400 `email-gresit`, `parola-slaba`, `parola-gresita`, `termeni`, `cod-gresit`, `nume`, `confirmare`, `date-gresite`; 401 `neautentificat`, `intrare-gresita`;
+  403 `neconfirmat`, `origine`; 404 `oprit`, `necunoscut`; 409 `email-folosit`, `ai-deja`, `fara-abonament`, `termen-depasit`; 413 `prea-mare`;
+  429 `prea-multe`; 503 `stripe-nepregatit`, `stripe`, `indisponibil`.
+- **Retragerea** fără intrare în cont (sau cu alt email decât al contului deschis) se înregistrează și primește mail, dar nu oprește singură nimic:
+  altfel oricine ar opri abonamentul altcuiva. O rezolvă proprietarul din panou. Termenul se socotește de la prima plată (mai bun pentru client).
+- Anularea la `plata-esuata` oprește abonamentul pe loc. Conturile neconfirmate se șterg după 7 zile.
+- **Acordul** (`incepere_imediata`, `versiune_termeni`) se păstrează în metadatele abonamentului din Stripe.
+- **Întreținerea** (`api/intretinere.php`): cel mult o dată pe minut, după răspunsul unei cereri obișnuite: coada de mail, curățenia, abonamentele, copia zilnică
+  SQLite (`api/data/copii/`, 14 zile). Un cont șters mai rămâne în copii până la 14 zile. La MySQL, copia e treaba hostului.
+- **Întoarcerea la `oprit`** cu abonamente plătite: Stripe încasează mai departe. Abonamentele se opresc întâi din Stripe.
+- **Teste**: `tests/test_abonament.py`, `tests/e2e/cont*.test.mjs` (Stripe și mail false, pe calculatorul de test); pe MySQL cu `TEST_DB_DSN`, `TEST_DB_USER`, `TEST_DB_PASSWORD`.

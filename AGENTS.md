@@ -105,6 +105,9 @@ confirmă; cercul se repetă până nu mai rămâne nimic grav. Agenții sunt î
   - `admin.html` + `assets/js/admin.js` + `api/admin.php` — panoul de administrare (vizite, citiri, erori, consum și cote; parola
     `ADMIN_PASSWORD`); `api/vizita.php` și `api/erori.php` primesc vizitele și erorile (doar totaluri, fără date personale)
   - `api/previzualizare.php` — previzualizarea poveștilor personalizate neaprobate, cu aceeași parolă (`comun.php`: funcții comune)
+  - `api/cont.php`, `api/abonament.php`, `api/stripe.php`, `api/continut.php` (și ajutoarele lor: `baza`, `conturi`, `stripe-client`, `mailuri`, `progres`,
+    `intretinere`, `admin-conturi`) — conturile și abonamentul; contractul: `planificare/conturi/SPEC.md`. Oprite cât timp variabila `ABONAMENT` nu e
+    `proba` sau `pornit`
   - `.htaccess` — setările serverului Apache: securitate, HTTPS, cache, compresie (testat în `tests/e2e/apache.test.mjs`)
   - `p/<id>.html` (generat la publicare) — pagina statică a fiecărei povești (pentru Google, AI și distribuire): titlu,
     rezumat, ce învață copilul, textul complet, date structurate și copertă (Open Graph); stil în `assets/css/pagina.css`
@@ -113,6 +116,7 @@ confirmă; cercul se repetă până nu mai rămâne nimic grav. Agenții sunt î
 - `scripts/stories.py` — `optimize` | `validate` | `audio` | `verify-audio` | `index` | `all`
 - `scripts/seo.py` — tot ce ajută la găsirea în Google și în asistenții AI (paginile statice, sitemap, llms.txt,
   datele structurate; codurile de verificare din variabilele `GOOGLE_SITE_VERIFICATION` și `BING_SITE_VERIFICATION`)
+- `scripts/abonament.py` — pune conturile și abonamentul pe site-ul pregătit (`stories.py abonament <folder>`): ce e încuiat, cifrele, secretele
 - `scripts/canon.py` — valorile oficiale: stilul imaginilor, descrierea și vocea lui Lio, câmpurile `review`
 - `scripts/lectii.py` — conținutul lecțiilor și jocurilor pe fișiere mici și manifestele mici de voce
   (`assets/audio/manifeste/`, generate); `--verifica` spune dacă sunt la zi
