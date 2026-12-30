@@ -507,8 +507,8 @@ def check_parents(card):
     if set(card) - {"vorbiti", "numere"}:
         yield "doar `vorbiti` și `numere`"
     talk = card.get("vorbiti", [])
-    if not 1 <= len(talk) <= 2 or any(len(t) > 130 or not re.search(r"[.!?]$", t) for t in talk):
-        yield "`vorbiti`: 1 sau 2 îndemnuri, de cel mult 130 de semne, terminate cu punct, ! sau ?"
+    if not 1 <= len(talk) <= 3 or any(len(t) > 130 or not re.search(r"[.!?]$", t) for t in talk):
+        yield "`vorbiti`: 1–3 îndemnuri, de cel mult 130 de semne, terminate cu punct, ! sau ?"
     if set(card.get("numere", [])) - {"112", "119", "116111"}:
         yield "`numere`: numai 112, 119 și 116111"
 

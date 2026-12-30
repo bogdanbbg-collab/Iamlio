@@ -75,7 +75,7 @@ window.Parinti = (function () {
     "116111": "Telefonul Copilului, pentru copii și părinți: gratuit, de luni până vineri, între 10 și 20."
   };
 
-  // Lecțiile de siguranță: { vorbiti: [1–2 lucruri de vorbit acasă], numere: ["112", …] }
+  // Lecțiile de siguranță: { vorbiti: [1–3 lucruri de vorbit acasă], numere: ["112", …] }
   function together(page, card) {
     page.appendChild(el("p", "", "Lio spune pe scurt regulile. Cel mai bine le ține minte copilul când le aude și de la voi."));
     page.appendChild(el("h3", "", "De vorbit acasă"));

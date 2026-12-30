@@ -68,7 +68,7 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
 - `sunet` poate sta și într-o noțiune din `facts`: se aude după explicație și la întrebare (în loc de `askPic`).
 - `"@bani 5 1 1"` (cel mult 4 bancnote, desenate de noi) și `"@degete 7"` (două palme; `"@degete 7 ascunse"`: cele culcate stau sub o păturică) pot sta și ele oriunde stă o imagine.
 - Un ceas cu ace poate sta oriunde stă o imagine: `"@ceas 3:30"` în `pic`, `askPic` sau `options`.
-- `parinti` (opțional, la lecțiile de siguranță): `{"vorbiti": [1–2 îndemnuri de cel mult 130 de semne], "numere": ["112", "119", "116111"]}`. La
+- `parinti` (opțional, la lecțiile de siguranță): `{"vorbiti": [1–3 îndemnuri de cel mult 130 de semne], "numere": ["112", "119", "116111"]}`. La
   sfârșitul lecției apare butonul „Pentru părinți”, care deschide „Faceți lecția împreună”. Nu are voce și nu se citește copilului. Numerele sunt text, nu
   legături de apel, iar explicațiile lor stau în `parinti.js` (`NUMBERS`).
 - `scene`: apus, gradina, iarna, lac, padure, toamna, pajiste.

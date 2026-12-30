@@ -184,19 +184,19 @@
    "icon": "💜",
    "scene": "gradina",
    "facts": [
-    {"pic": "🦁 💜", "teach": "Corpul tău e al tău. Dacă nu vrei un gâdilat sau o îmbrățișare, poți să spui nu.", "ask": "Lio nu are chef de gâdilat. Ce poate să spună?", "options": ["nu vreau, oprește-te", "mai vreau, mai tare", "la mulți ani"], "askPic": "🦁"},
+    {"pic": "🦁 💜", "teach": "Corpul tău e al tău. Dacă nu vrei gâdilat sau îmbrățișări, poți să spui nu.", "ask": "Lio nu are chef de gâdilat. Ce poate să spună?", "options": ["nu vreau, oprește-te", "mai vreau, mai tare", "la mulți ani"], "askPic": "🦁"},
     {"pic": "👋 🤗", "teach": "Poți să spui nu și unui pupic de la cineva drag. Îi poți face cu mâna.", "ask": "Mia vrea o îmbrățișare, dar Lio nu are chef. Cum o salută?", "options": ["îi face cu mâna", "o strânge fără chef", "se supără pe ea"], "askPic": "@mia"},
-    {"pic": "@costumebaie", "teach": "Părțile acoperite de costumul de baie sunt private. Asta înseamnă că sunt doar ale tale.", "ask": "Ce părți ale corpului sunt private?", "options": ["cele de sub costumul de baie", "coatele și genunchii", "nasul și urechile"], "askPic": "💭"},
+    {"pic": "@costumebaie", "teach": "Părțile de sub costumul de baie sunt private. Nimeni nu ți le atinge în joacă sau în secret.", "ask": "Cineva vrea să-ți atingă părțile private, în joacă. Ce faci?", "options": ["spun nu și povestesc", "mă joc și tac", "păstrez secretul"], "askPic": "@costumebaie"},
     {"pic": "🏥 👩", "teach": "La doctor, adultul care te îngrijește stă lângă tine. Doctorul îți spune ce face și de ce.", "ask": "Doctorul îl consultă pe Lio. Cine stă lângă el?", "options": ["adultul lui drag", "nimeni", "un pinguin"], "askPic": "🏥 🦁"},
-    {"pic": "🎁 💬", "teach": "O surpriză e un secret frumos. Un secret care te apasă se spune unui adult.", "ask": "Care secret îl spui unui adult de încredere?", "options": ["unul care te apasă", "ce cadou primește Mia", "unde e tortul-surpriză"], "askPic": "💭"},
-    {"pic": "💬 💜", "teach": "Dacă ceva te neliniștește, povestește. Nu te ascultă cineva? Spune-i altui adult. Niciodată nu e vina ta.", "ask": "Lio povestește, dar adultul se grăbește și nu îl ascultă. Ce face Lio?", "options": ["îi spune altui adult", "nu mai spune nimic", "așteaptă să uite"], "askPic": "🦁 💬"}
+    {"pic": "🎁 💬", "teach": "O surpriză se află curând și bucură. Un secret care te întristează sau te sperie îl spui unui adult.", "ask": "Care secret îl spui unui adult de încredere?", "options": ["unul care te sperie", "ce cadou primește Mia", "unde e tortul-surpriză"], "askPic": "💭"},
+    {"pic": "💬 💜", "teach": "Te neliniștește ceva? Povestește! Dacă un adult nu te ascultă, spune-i altuia. Nu e vina ta.", "ask": "Lio povestește, dar adultul se grăbește și nu îl ascultă. Ce face Lio?", "options": ["îi spune altui adult", "nu mai spune nimic", "așteaptă să uite"], "askPic": "🦁 💬"}
    ],
    "sort": {
     "ask": "Ce poate rămâne surpriză și ce îi spui unui adult?",
-    "groups": [{"name": "🎁 Surpriză", "items": ["🎂 un tort", "🎁 un cadou", "🎈 o petrecere"]}, {"name": "💬 Spun", "items": ["😨 ce mă sperie", "😢 ce mă doare", "💭 ce mă apasă"]}]
+    "groups": [{"name": "🎁 Surpriză", "items": ["🎂 un tort", "🎁 cadoul pentru Mia", "🎈 o petrecere"]}, {"name": "💬 Spun", "items": ["😨 ce mă sperie", "😢 ce mă doare", "💭 ce mă întristează"]}]
    },
    "parinti": {
-    "vorbiti": ["Alegeți împreună doi sau trei adulți de încredere cărora copilul le poate povesti orice.", "Spune-i des: „Te cred. Nu e vina ta.” Când nu vrea un pupic, sprijină-l să spună nu."],
+    "vorbiti": ["Alegeți împreună doi sau trei adulți de încredere cărora copilul le poate povesti orice.", "Regulă a casei: îmi spui când cineva îți dă un cadou, îți cere un secret sau vrea să rămână singur cu tine.", "Spune-i des: „Te cred. Nu e vina ta.” Dacă n-a putut spune nu, tot nu e vina lui."],
     "numere": ["116111", "119", "112"]
    }
   },
@@ -210,9 +210,9 @@
    "scene": "pajiste",
    "facts": [
     {"pic": "✋ 🦁", "teach": "Dacă nu îl mai vezi pe adultul tău, te oprești și rămâi pe loc. El vine să te caute acolo.", "ask": "Lio s-a uitat la jucării și nu o mai vede pe mama. Ce face întâi?", "options": ["se oprește", "o caută printre rafturi", "iese din magazin"], "askPic": "🧸 🏬"},
-    {"pic": "🏪 👩", "teach": "Într-un magazin te ajută oamenii care lucrează acolo: la casă, la informații sau la pază.", "ask": "Lio s-a pierdut în magazin. Cui îi cere ajutor?", "options": ["celei care stă la casă", "cuiva care tocmai pleacă", "unui iepuraș de pluș"], "askPic": "🏬"},
+    {"pic": "🏪 👩", "teach": "Într-un magazin te ajută oamenii care lucrează acolo: la casă, la informații sau la pază.", "ask": "Lio s-a pierdut în magazin. Cui îi cere ajutor?", "options": ["vânzătoarei de la casă", "cuiva care tocmai pleacă", "unui iepuraș de pluș"], "askPic": "🏬"},
     {"pic": "🚓 👪", "teach": "În parc poți cere ajutorul unui polițist sau al unei familii cu copii.", "ask": "Lio s-a pierdut în parc și nu vede niciun polițist. Cui îi cere ajutor?", "options": ["unei familii cu copii", "unei veverițe", "cuiva care se grăbește"], "askPic": "@parc"},
-    {"pic": "✋ 💬", "teach": "Cât aștepți, nu pleci cu nimeni din locul acela. Ajutorul vine la tine.", "ask": "Cineva îi spune: hai cu mine, te duc eu la mama. Ce răspunde Lio?", "options": ["nu plec, aștept aici", "bine, hai", "bine, dar repede"], "askPic": "🦁"},
+    {"pic": "✋ 💬", "teach": "Cât aștepți, nu ieși cu nimeni din magazin sau din parc. Familia ta te caută acolo.", "ask": "Cineva îi spune: hai afară cu mine, te duc eu la mama. Ce răspunde Lio?", "options": ["nu plec, aștept aici", "bine, hai", "bine, dar repede"], "askPic": "🦁"},
     {"pic": "💬 🧒", "teach": "Când îți spui numele întreg, ești găsit mai ușor.", "ask": "Ce îi spui polițistului, ca să îți găsească familia?", "options": ["cum mă cheamă", "ce culoare îmi place", "o ghicitoare"], "askPic": "🚓"},
     {"pic": "@telefon 🎵", "teach": "Numărul de telefon al unui părinte se învață cu ajutorul lui, puțin câte puțin.", "ask": "Cum învață Lio numărul de telefon al mamei?", "options": ["îl repetă cu mama", "îl inventează", "îl ghicește"], "askPic": "@telefon"}
    ],
