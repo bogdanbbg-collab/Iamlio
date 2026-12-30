@@ -248,13 +248,18 @@ test("admin: parametri de alt tip și povești cu link secret în rapoartele de 
   assert.equal(await send({ tip: "imagine", mesaj: "nu s-a încărcat stories/ana-k7p2qx/x.webp",
     sursa: `${BASE}/api/previzualizare.php?id=ana-k7p2qx&f=x.webp`, pagina: "/poveste.html?x=1&id=ana-k7p2qx&y=2" }), 200);
   assert.equal(await send({ tip: "audio", mesaj: "voce", sursa: "", pagina: `/poveste.html?x=1&id=${STORY.id}&secret=2` }), 200);
+  // codurile din mailuri stau după #: nu ajung în panou nici din pagină, nici din sursă, nici din mesaj
+  const code = "c0d5".repeat(16);
+  assert.equal(await send({ tip: "js", mesaj: `cod la ${BASE}/cont/#email-nou=${code} oprit`, sursa: `${BASE}/cont/#parola-noua=${code}`,
+    pagina: `/cont/#confirmare=${code}` }), 200);
+  assert.equal(await send({ tip: "js", mesaj: "a doua", sursa: `${BASE}/a.js?cheie=taina`, pagina: `/cont/?id=${STORY.id}#opreste-email=${code}&id=taina` }), 200);
   for (const url of ["api/citiri.php?id[]=x", "api/parere.php?id[]=x&nota[]=3"]) {
     const r = await fetch(`${BASE}/${url}`, { method: "POST" });
     await r.arrayBuffer();
     assert.equal(r.status, 404, url);
   }
   const text = readFileSync(join(site, "api/data/erori.json"), "utf-8");
-  assert.ok(!text.includes("k7p2qx") && !text.includes("secret="), text);
+  assert.ok(!text.includes("k7p2qx") && !/secret=|c0d5|taina/.test(text), text);
   assert.ok(JSON.parse(text).grupuri && text.includes(STORY.id));
   assert.ok(!text.includes("Array"), "fără avertismente PHP");
 });

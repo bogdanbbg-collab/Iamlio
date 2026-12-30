@@ -436,6 +436,9 @@ function network_of($address)
 {
     $packed = @inet_pton($address);
     if ($packed !== false && strlen($packed) === 16) {
+        if (strpos($packed, str_repeat("\0", 10) . "\xff\xff") === 0) {
+            return inet_ntop(substr($packed, 12)); // o adresă IPv4 scrisă ca IPv6 (::ffff:1.2.3.4): altfel toate ar fi o singură rețea
+        }
         return bin2hex(substr($packed, 0, 8)) . '::/64';
     }
     return $address;

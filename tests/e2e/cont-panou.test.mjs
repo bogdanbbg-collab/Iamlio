@@ -63,8 +63,8 @@ test("panoul: proba, „Pregătește Stripe”, mailul de probă și cererile de
   await card.getByRole("button", { name: "Trimite un mail de probă" }).click();
   await smtp.wait("proprietar@exemplu.ro", /Mail de probă/);
   sql(site, "INSERT INTO retrageri (id, nume, email, live, abonamente, din_cont, creat, stare) VALUES ('AB12CD34', '<b>X</b>', 'client@exemplu.ro', 0, NULL, 0, ?, 'noua')", [Math.floor(Date.now() / 1000)]);
-  sql(site, "INSERT INTO setari (cheie, valoare) VALUES ('mail_limita_resetare', ?), ('dispute_0', ?)",
-    [String(Math.floor(Date.now() / 1000)), JSON.stringify([{ timp: Math.floor(Date.now() / 1000), client: "cus_contestat" }])]);
+  sql(site, "INSERT INTO setari (cheie, valoare) VALUES ('mail_limita_resetare', ?)", [String(Math.floor(Date.now() / 1000))]);
+  sql(site, "INSERT INTO contestatii (id, live, client, creat, verificat) VALUES ('dp_x', 0, 'cus_contestat', ?, 0)", [Math.floor(Date.now() / 1000)]);
   await page.reload();
   await card.getByText("AB12CD34").waitFor();
   await card.getByText("limita de mailuri (resetare)").waitFor();

@@ -9,39 +9,97 @@ const COD_CONFIRMARE = 86400;
 const COD_RESETARE = 3600;
 const COD_OPRIRE = 259200; // „nu eu am cerut”, pe adresa veche: 3 zile
 
-// Mailurile pe care le poate cere oricine: [pe oră pentru o adresă, de pe aceeași rețea; pe oră pentru o adresă, de oriunde;
+// Mailurile pe care le poate cere oricine, fără cont: [pe oră pentru o adresă, de pe aceeași rețea; pe oră pentru o adresă, de oriunde;
 // pe zi, în total]. Fiecare fel are limitele lui: cine cere multe înregistrări pe adresa cuiva nu îi blochează resetarea parolei.
-const MAILURI_LIMITE = ['confirmare' => [3, 12, 500], 'ai-deja-cont' => [3, 6, 300], 'resetare' => [3, 12, 300],
-    'email-nou' => [3, 12, 200], 'retragere' => [3, 12, 300]];
+// Cererile din cont (schimbarea adresei) au limita contului și nu intră aici.
+const MAILURI_LIMITE = ['inregistrare' => [3, 12, 600], 'resetare' => [3, 12, 400], 'retragere' => [3, 3, 300]];
+const MAILURI_CU_COD = ['confirmare', 'resetare', 'email-nou', 'email-cerut'];
+
+// „Confirmă” și „ai deja cont” se numără la un loc: altfel limita ar spune cine are cont.
+function fel_mail($sablon)
+{
+    return in_array($sablon, ['confirmare', 'ai-deja-cont'], true) ? 'inregistrare' : $sablon;
+}
+
+function plafon_mail_atins($sablon)
+{
+    return limita_atinsa('mail-zi', fel_mail($sablon), MAILURI_LIMITE[fel_mail($sablon)][2], 86400);
+}
 
 // Se cheamă doar când mailul chiar ar pleca. Limita largă crește doar după cea îngustă: o singură rețea nu o poate umple.
-function voie_mail($fel, $email)
+function voie_mail($sablon, $email)
 {
+    $fel = fel_mail($sablon);
     list($retea, $adresa, $zi) = MAILURI_LIMITE[$fel];
     if (!sub_limita('mail-' . $fel, $email . '|' . retea_curenta(), $retea, 3600) || !sub_limita('mail-' . $fel . '-total', $email, $adresa, 3600)) {
         return false;
     }
-    if (!sub_limita('mail-zi', $fel, $zi, 86400)) {
+    $voie = sub_limita('mail-zi', $fel, $zi, 86400);
+    if (plafon_mail_atins($fel)) {
         pune_setare('mail_limita_' . $fel, (string) time()); // semnalul din panou
         record_error('server', 'Mail: s-a atins limita pe zi pentru „' . $fel . '” (' . $zi . '); poate cere cineva mailuri în serie', 'mailuri.php', 0);
-        return false;
     }
-    return true;
+    return $voie;
 }
 
-// Codurile trimise până acum, și cele din mailurile care încă așteaptă, nu mai merg. Rămâne doar „nu eu am cerut” de pe adresa
-// veche: altfel un intrus l-ar șterge schimbând parola.
+// Codurile trimise până acum, și cele din mailurile care încă așteaptă, nu mai merg: contul trece la altă generație. Rămâne doar
+// „nu eu am cerut” de pe adresa veche: altfel un intrus l-ar șterge schimbând parola. Se cheamă în cu_contul().
 function anuleaza_coduri($utilizator)
 {
+    interogare('UPDATE utilizatori SET generatie = generatie + 1 WHERE id = ?', [$utilizator]);
     interogare("DELETE FROM mailuri WHERE utilizator = ? AND stare = 'asteapta' AND sablon IN ('confirmare', 'resetare', 'email-nou')", [$utilizator]);
     interogare("DELETE FROM coduri WHERE utilizator = ? AND fel <> 'oprire-email'", [$utilizator]);
+}
+
+// După „nu eu am cerut” de la cererea cu numărul $rang: nici codurile de oprire ale cererilor de după ea, trimise sau în așteptare.
+// Cine a mutat adresa a putut cere încă o mutare, ca să primească și el unul. Cele dinainte rămân: adresa mai veche are ultimul
+// cuvânt, deci intrusul nu poate opri oprirea.
+function anuleaza_opririle($utilizator, $rang)
+{
+    foreach (['mailuri' => ['id', "stare = 'asteapta' AND sablon = 'email-cerut'"], 'coduri' => ['amprenta', "fel = 'oprire-email'"]] as $tabela => $c) {
+        foreach (randuri("SELECT $c[0], date FROM $tabela WHERE utilizator = ? AND $c[1]", [$utilizator]) as $rand) {
+            if ((int) (json_decode((string) $rand['date'], true)['rang'] ?? 0) >= $rang) {
+                interogare("DELETE FROM $tabela WHERE $c[0] = ?", [$rand[$c[0]]]);
+            }
+        }
+    }
+}
+
+// Un cod se face la trimitere, poate la ore după cerere. Numai dacă între timp contul nu a trecut la altă generație și, la confirmare
+// și resetare, dacă adresa mailului e și acum a contului.
+function cod_permis($m, $utilizator)
+{
+    if ($m['sablon'] === 'email-cerut') {
+        return true; // nu ține de generație: intrusul ar opri mailul schimbând parola; anuleaza_opririle() îl scoate din coadă
+    }
+    return (int) $m['generatie'] === (int) $utilizator['generatie'] && ($m['sablon'] === 'email-nou' || $m['catre'] === $utilizator['email']);
+}
+
+// Textul mailului, cu codul lui; null (iar mailul dispare din coadă) dacă a fost anulat sau contul nu mai există.
+function pregateste_mailul($m)
+{
+    return tranzactie(function () use ($m) {
+        $blocat = pe_mysql() ? ' FOR UPDATE' : '';
+        $utilizator = $m['utilizator'] === null ? null : un_rand('SELECT * FROM utilizatori WHERE id = ?' . $blocat, [$m['utilizator']]);
+        if (!un_rand('SELECT id FROM mailuri WHERE id = ?' . $blocat, [$m['id']])) {
+            return null;
+        }
+        if (in_array($m['sablon'], MAILURI_CU_COD, true) ? !$utilizator || !cod_permis($m, $utilizator)
+            : $m['utilizator'] !== null && !$utilizator && !in_array($m['sablon'], ['cont-sters', 'retragere'], true)) {
+            interogare('DELETE FROM mailuri WHERE id = ?', [$m['id']]);
+            return null;
+        }
+        return mail_scris($m['sablon'], json_decode($m['date'], true) ?: [], (string) $m['utilizator']);
+    });
 }
 
 // Codul din legătură nu se scrie în coadă: se face abia când pleacă mailul, iar în bază rămâne doar amprenta lui.
 function pune_mail($catre, $sablon, $date = [], $utilizator = null)
 {
     $acum = time();
-    adauga('mailuri', ['id' => id_nou(), 'utilizator' => $utilizator, 'catre' => $catre, 'sablon' => $sablon,
+    $generatie = in_array($sablon, MAILURI_CU_COD, true)
+        ? (int) valoare('SELECT generatie FROM utilizatori WHERE id = ?', [$utilizator]) : 0;
+    adauga('mailuri', ['generatie' => $generatie, 'id' => id_nou(), 'utilizator' => $utilizator, 'catre' => $catre, 'sablon' => $sablon,
         'date' => json_encode($date, JSON_UNESCAPED_UNICODE), 'stare' => 'asteapta', 'urmatoarea' => $acum, 'creat' => $acum]);
 }
 
@@ -61,22 +119,18 @@ function trimite_mailurile()
     }
     $acum = time();
     foreach (randuri('SELECT * FROM mailuri WHERE stare = ? AND urmatoarea <= ? ORDER BY urmatoarea LIMIT ' . MAIL_PE_RUNDA, ['asteapta', $acum]) as $m) {
+        // confirmarea unei retrageri cerute fără cont respectă limitele, dar nu se pierde: așteaptă la rând
+        if ($m['sablon'] === 'retragere' && !empty(json_decode($m['date'], true)['public']) && (int) $m['incercari'] === 0
+            && (plafon_mail_atins('retragere') || !voie_mail('retragere', $m['catre']))) {
+            interogare('UPDATE mailuri SET urmatoarea = ? WHERE id = ?', [$acum + 1800, $m['id']]);
+            continue;
+        }
         $incercari = (int) $m['incercari'] + 1;
         // încercarea se notează înainte: dacă serverul se oprește la mijloc, mailul se reia mai târziu, nu la nesfârșit
         interogare('UPDATE mailuri SET incercari = ?, urmatoarea = ? WHERE id = ?',
             [$incercari, $acum + MAIL_REINCERCARI[min($incercari, count(MAIL_REINCERCARI)) - 1], $m['id']]);
         try {
-            $date = json_decode($m['date'], true) ?: [];
-            if ($m['utilizator'] !== null && !in_array($m['sablon'], ['cont-sters', 'retragere'], true)
-                && !un_rand('SELECT id FROM utilizatori WHERE id = ?', [$m['utilizator']])) {
-                interogare('DELETE FROM mailuri WHERE id = ?', [$m['id']]); // contul s-a șters între timp
-                continue;
-            }
-            // codul se face doar dacă mailul nu a fost anulat între timp (parolă schimbată, cont confirmat)
-            $scris = tranzactie(function () use ($m, $date) {
-                return un_rand('SELECT id FROM mailuri WHERE id = ?' . (pe_mysql() ? ' FOR UPDATE' : ''), [$m['id']])
-                    ? mail_scris($m['sablon'], $date, (string) $m['utilizator']) : null;
-            });
+            $scris = pregateste_mailul($m);
             if (!$scris) {
                 continue;
             }
@@ -156,6 +210,11 @@ function mail_scris($sablon, $d, $utilizator)
             return ['Adresa contului tău s-a schimbat', 'Contul are altă adresă',
                 ['Contul tău Iamlio folosește de acum altă adresă de mail. La aceasta nu mai primești mesaje despre cont.'],
                 null, 'Nu ai schimbat-o tu? Apasă „Nu eu am cerut asta” din mailul de dinainte sau scrie-ne imediat la contact@iamlio.ro.'];
+        case 'email-revenit':
+            return ['Adresa contului a revenit la cea dinainte', 'Contul are din nou adresa dinainte',
+                ['Adresa unui cont Iamlio, mutată de curând aici, a revenit la cea dinainte, la cererea celui care o folosește pe aceea.',
+                    'La această adresă nu mai primești mesaje despre cont, iar legăturile trimise până acum nu mai merg.'],
+                null, 'Dacă era contul tău și nu înțelegi de ce, scrie la contact@iamlio.ro.'];
         case 'proba-a-inceput':
             $plata = !empty($d['card'])
                 ? 'Prima plată, de ' . $pret . ', se face pe ' . data_ro($d['prima_plata'] ?? 0) . ', apoi în fiecare lună, până anulezi. '
