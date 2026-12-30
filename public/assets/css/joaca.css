@@ -251,7 +251,7 @@ body.is-playing { overflow: hidden; }
 .puzzle-loc.is-near { background: #FFE9A8; }
 .puzzle-loc.is-near .e-model { opacity: .75; }
 .joaca .puzzle-loc.is-hint { z-index: 1; animation: none; box-shadow: inset 0 0 0 6px var(--gold); }
-.puzzle-parte { display: block; width: 100%; height: 100%; background-size: calc(var(--c) * 100%) calc(var(--r) * 100%); background-repeat: no-repeat; }
+.puzzle-parte { display: block; width: 100%; height: 100%; background-repeat: no-repeat; }
 .puzzle-loc .puzzle-parte { position: absolute; inset: 0; }
 .puzzle-parte.e-model { opacity: .3; }
 .cu-model .e-model { visibility: hidden; }

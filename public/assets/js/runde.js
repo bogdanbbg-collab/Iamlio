@@ -327,6 +327,7 @@
       var node = el("span", "puzzle-parte");
       var x = n % o.coloane, y = Math.floor(n / o.coloane);
       node.style.backgroundImage = url;
+      node.style.backgroundSize = o.coloane * 100 + "% " + o.randuri * 100 + "%"; // pe ea, nu în CSS: bucata din mână zboară în afara jocului
       node.style.backgroundPosition = (o.coloane > 1 ? 100 * x / (o.coloane - 1) : 0) + "% " + (o.randuri > 1 ? 100 * y / (o.randuri - 1) : 0) + "%";
       return node;
     }

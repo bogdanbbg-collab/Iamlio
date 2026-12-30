@@ -923,6 +923,11 @@ test("puzzle: piesa se trage la locul ei, după două greșeli locul bun se vede
       const a = document.querySelector(".luat .puzzle-parte").getBoundingClientRect(), b = document.querySelector('.puzzle-loc[data-n="4"]').getBoundingClientRect();
       return a.width < b.width * 0.9;
     });
+    // în mână se vede aceeași bucată de poză ca acasă
+    assert.deepEqual(...await p.evaluate(() => [".luat .puzzle-parte", '.puzzle-piesa[data-n="4"] .puzzle-parte'].map((q) => {
+      const s = getComputedStyle(document.querySelector(q));
+      return [s.backgroundImage, s.backgroundSize, s.backgroundPosition];
+    })));
     await p.mouse.up();
     await p.waitForSelector('.puzzle-loc[data-n="4"].is-full');
     for (const wrong of [1, 2]) { await p.click('.puzzle-piesa[data-n="0"]'); await p.click(`.puzzle-loc[data-n="${wrong}"]`); }
