@@ -237,6 +237,26 @@
    }
   },
   {
+   "id": "strada-mana",
+   "age": "3-4",
+   "subject": "viata",
+   "unit": "grija-de-mine",
+   "title": "Pe stradă, de mână",
+   "icon": "🤝",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "@manainmana", "teach": "Pe stradă mergem mereu de mână cu un om mare.", "ask": "Lio iese la plimbare cu bunicul. Cum merg pe stradă?", "options": ["@manainmana de mână", "🏃 în fugă", "🦁 Lio singur"]},
+    {"pic": "🚗 🚌", "teach": "Prin mijlocul străzii trec mașinile. Noi mergem pe trotuar.", "ask": "Cine trece prin mijlocul străzii?", "options": ["🚗 mașina", "🐻 bunicul", "🦁 Lio"]},
+    {"pic": "⚽ 🌳", "teach": "Lângă stradă nu ne jucăm. Mingea o ducem în parc.", "ask": "Lio vrea să se joace cu mingea. Unde merg el și bunicul?", "options": ["🌳 în parc", "🚗 pe stradă", "🚏 în stație"], "askPic": "🦁 ⚽"},
+    {"pic": "✋ 👀", "teach": "Înainte să trecem strada, ne oprim și ne uităm bine.", "ask": "Lio și bunicul ajung lângă stradă. Ce fac întâi?", "options": ["✋ se opresc", "🏃 aleargă", "🎵 cântă"], "askPic": "@manainmana 🚗"}
+   ],
+   "practica": [
+    {"mec": "strada", "say": "Lio vrea la plimbare. Du-l la bunicul, să îl ia de mână!", "mana": true, "numai": true, "spre": "🌳"},
+    {"mec": "strada", "say": "Acum merg în parc. Întâi mâna, apoi ne uităm!", "mana": true, "ajutor": true, "spre": "🎠"},
+    {"mec": "strada", "say": "Mergem acasă! Ne oprim și ne uităm cu ochi de far.", "ajutor": true, "vine": "stanga", "masina": "🚗", "spre": "🏡"}
+   ]
+  },
+  {
    "id": "nu-ating",
    "age": "3-4",
    "subject": "viata",

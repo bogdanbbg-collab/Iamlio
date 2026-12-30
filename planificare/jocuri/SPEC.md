@@ -43,7 +43,7 @@ Id-ul, titlul și nivelurile sunt în `../CURRICULUM.md` §4; id-ul e definitiv 
 | `socoteste` | `calcul`: „7 + 5”, „12 - 4”, „3 x 4” |
 | `sir` | `model`: „ABABAB” (ultima e cea cerută) și `din`; sau `sir`, `buna`, `rele` |
 | `cos`, `ordine` | `groups` / `items`, ca `sort` și `order` din lecții |
-| `urma`, `ceas`, `scena`, `labirint`, `ritm`, `sufla`, `degete`, `piata`, `taie`, `salturi`, `tren` | exact ca în lecții: `../lectii-valul-2/SPEC.md` |
+| `urma`, `ceas`, `scena`, `labirint`, `ritm`, `sufla`, `degete`, `piata`, `taie`, `salturi`, `tren`, `strada` | exact ca în lecții: `../lectii-valul-2/SPEC.md` |
 
 `tablouri` (la `diferente`): `{id: {"fundal": imaginea din lume/, "lucruri": {id: {pic, nume, x: mijlocul, y: jos, h: înălțimea}}}}`, pe 600 x 400
 de unități, desenate în ordinea din listă. La nevoie: `lat` = lățimea față de înălțime, `sus: true` = zboară sau stă pe ceva (fără umbră pe jos),

@@ -91,7 +91,7 @@ async function openFresh(p, game) {
 const layoutProblems = (p) => p.evaluate(() => {
   const found = [];
   const boxes = [];
-  for (const e of document.querySelectorAll("#game button, #area .sum, #area .sum-ajutor:not(:empty), #area .sequence, #area .slots, #area .lesson-picture, #area .order-done, #area .mec-urma, #area .ceas-cadran, #area .scena-tabla, #area .lab-tabla, #area .lab-sir, #area .lab-cuvant, #area .piata-pusculita, #area .ritm-semne, #area .ritm-prieten, #area .sufla-text, #area .sufla-desen, #area .degete-mana, #area .piata-marfa, #area .piata-tejghea, #area .taie-masa, #area .mec-jos p:not(:empty), #area .opt, #area .puzzle-tabla, #area .dif-cate, #area .salt-sir, #area .tren-sir, #ask, #game-title")) {
+  for (const e of document.querySelectorAll("#game button, #area .sum, #area .sum-ajutor:not(:empty), #area .sequence, #area .slots, #area .lesson-picture, #area .order-done, #area .mec-urma, #area .ceas-cadran, #area .scena-tabla, #area .lab-tabla, #area .lab-sir, #area .lab-cuvant, #area .piata-pusculita, #area .ritm-semne, #area .ritm-prieten, #area .sufla-text, #area .sufla-desen, #area .degete-mana, #area .piata-marfa, #area .piata-tejghea, #area .taie-masa, #area .mec-jos p:not(:empty), #area .opt, #area .puzzle-tabla, #area .dif-cate, #area .salt-sir, #area .tren-sir, #area .strada-tabla, #area .strada-pasi, #area .strada-semafor, #area .strada-semn, #ask, #game-title")) {
     const r = e.getBoundingClientRect();
     if (!r.width || getComputedStyle(e).visibility === "hidden") continue;
     const name = `${e.className || e.id} ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)}`;
@@ -132,7 +132,7 @@ const roundNow = (p, id) => p.evaluate(() => JSON.parse(sessionStorage.getItem("
 
 // Un „copil” care încearcă pe rând tot ce se poate atinge, până câștigă runda.
 async function playRound(p, id) {
-  await p.evaluate(async ({ r, solver, words, scenes, spotter }) => {
+  await p.evaluate(async ({ r, solver, words, scenes, spotter, street }) => {
     const differenceSpots = new Function(`return ${spotter}`)();
     const all = (s) => [...document.querySelectorAll(`#area ${s}`)];
     const steps = () => document.querySelectorAll("#progress .is-on").length;
@@ -154,6 +154,8 @@ async function playRound(p, id) {
       }
     } else if (r.mec === "puzzle") {
       for (const piece of all(".puzzle-piesa")) for (const place of all(".puzzle-loc")) if (!piece.disabled) { piece.click(); place.click(); }
+    } else if (r.mec === "strada") {
+      await new Function(`return ${street}`)()();
     } else if (r.mec === "salturi" && r.lipsa === undefined) {
       for (let n = r.de + r.pas; n <= r.pana; n += r.pas) document.querySelector(`#area [data-n="${n}"]`).click();
     } else if (r.mec === "salturi") {
@@ -240,7 +242,24 @@ async function playRound(p, id) {
       for (const choice of all(".choice")) if (!done()) choice.click();
     }
     all("button").forEach((b) => b.classList.add("is-old")); // și bancnotele de pe tejghea sunt ale acestei runde
-  }, { r: await roundNow(p, id), solver: mazeWay.toString(), words: FILES[id.replace(/-\d$/, "")].lucruri || {}, scenes: FILES[id.replace(/-\d$/, "")].tablouri || {}, spotter: differenceSpots.toString() });
+  }, { r: await roundNow(p, id), solver: mazeWay.toString(), words: FILES[id.replace(/-\d$/, "")].lucruri || {}, scenes: FILES[id.replace(/-\d$/, "")].tablouri || {}, spotter: differenceSpots.toString(), street: crossStreet.toString() });
+}
+
+// Lio și bunicul trec strada cum trebuie, uitându-se numai la ce arată tabla: mâna, oprirea, capcana, omulețul, privirile, mașina.
+async function crossStreet() {
+  const one = (s) => document.querySelector(`#area ${s}`);
+  if (one(".e-numai")) return one(".strada-lio").click(); // aici doar îi dă mâna bunicului
+  for (let i = 0, stopped = false; i < 40; i++) {
+    const trouble = one(".strada-lio, .strada-loc, .strada-lucru:not(.e-minge)");
+    const car = one(".strada-masina:not(.e-parcata):not(.e-oprita)");
+    const looks = document.querySelectorAll("#area .strada-pasi .e-facut").length;
+    if (trouble) trouble.click();
+    else if (!stopped || car || /roșu|clipește/.test(one(".strada-semafor")?.getAttribute("aria-label"))) { one(".strada-stai").click(); stopped = true; }
+    else if (looks < 3) one([".strada-stanga", ".strada-dreapta", ".strada-stanga"][looks]).click();
+    else return one(".strada-mergi").click();
+    await new Promise((ok) => setTimeout(ok, 20));
+  }
+  throw new Error("strada nu se trece");
 }
 
 // Locurile diferențelor: { lucru: [mijlocul x, y, lățimea, înălțimea] }, în unitățile tabloului (600 x 400).
@@ -342,7 +361,9 @@ test("jocuri: fiecare replică folosită are text; ce era înregistrat are și v
     const games = TILES.filter((g) => FILES[g.id].jocuri[0].niveluri.flatMap(roundsOf).some((r) => (r.mec || g.id) === mec));
     assert.ok(games.length && games.every((g) => FILES[g.id].replici?.[id]), id);
   }
-  for (const id of shared) assert.ok(existsSync(join(BUILT, `assets/audio/jocuri/feminin/${id}.mp3`)), id);
+  // o replică nouă primește voce abia la publicare (NORMAL=true); până atunci poate lipsi doar una pe care manifestul nu o știe
+  const known = read("assets/audio/jocuri/manifest.json").feminin;
+  for (const id of shared) if (process.env.NORMAL === "true" || known[`${id}.mp3`]) assert.ok(existsSync(join(BUILT, `assets/audio/jocuri/feminin/${id}.mp3`)), id);
   for (const g of TILES) {
     const file = FILES[g.id];
     const has = (id) => shared.has(id) || id in (file.replici || {});
@@ -1033,6 +1054,173 @@ test("salturi: Lio se trage pe piatra lui sau se atinge piatra; după două gre�
   }
 });
 
+// ---------- strada ----------
+const roundWith = (level, want) => roundsOf(contentOf(level)).findIndex((r) => Object.entries(want).every(([k, v]) => r[k] === v));
+const crossing = {
+  press: (p, ...names) => names.reduce((before, name) => before.then(() => p.click(`.strada-${name}`)), Promise.resolve()),
+  looks: (p) => p.locator(".strada-pasi .e-facut").count(),
+  said: (p) => p.locator("#ask").textContent(),
+};
+const NEXT = ".strada-joc .is-hint";
+const kept = (p) => p.waitForFunction(() => JSON.parse(sessionStorage.getItem("iamlio-in-joc")).round === 2); // greșelile se scriu când începe runda următoare
+
+test("strada: nu se trece fără oprit și privit în ordine; greșeala e blândă, iar după două strălucește ce urmează", async () => {
+  const p = await page(SCREENS.telefon);
+  const { press, looks, said } = crossing;
+  await openRound(p, "strada-2", 0);
+  const at = () => p.$eval(".strada-pereche", (n) => n.style.top);
+  await press(p, "mergi");
+  assert.match(await said(p), /ne oprim/);
+  await press(p, "stanga");
+  assert.equal(await looks(p), 0);
+  assert.match(await p.getAttribute(NEXT, "class"), /strada-stai/);
+  await press(p, "stai");
+  assert.equal(await p.locator(NEXT).count(), 0);
+  const curb = await at();
+  await press(p, "dreapta");
+  assert.match(await said(p), /Întâi la stânga/);
+  await press(p, "stanga", "stanga", "stai"); // privitul în plus și așteptatul nu sunt greșeli
+  assert.equal(await looks(p), 1);
+  await press(p, "mergi", "dreapta", "mergi");
+  assert.match(await said(p), /Încă nu ne-am uitat bine/);
+  assert.equal(await at(), curb, "la greșeală rămân pe trotuar");
+  await press(p, "stanga", "mergi");
+  await kept(p);
+  assert.equal(await mistakesOf(p), 5, "privitul în plus și așteptatul nu se numără");
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("strada: mașina trebuie să se oprească de tot, apoi privim iar; cea care nu oprește trece prima", async () => {
+  const p = await page(SCREENS.tabletă);
+  const { press, looks, said } = crossing;
+  await openRound(p, "strada-2", roundWith("strada-2", { vine: "dreapta", cum: "incetineste" }));
+  await press(p, "stai", "stanga", "dreapta", "mergi");
+  assert.match(await said(p), /Vine o mașină/);
+  await press(p, "stai", "mergi");
+  assert.match(await said(p), /încă se mișcă/);
+  assert.equal(await p.locator(".strada-masina.e-oprita").count(), 0);
+  await press(p, "stai");
+  assert.equal(await p.locator(".strada-masina.e-oprita").count(), 1);
+  assert.equal(await looks(p), 0);
+  await press(p, "mergi", "stanga", "dreapta", "stanga", "mergi");
+  await oneMore(p);
+  await openRound(p, "strada-2", roundWith("strada-2", { cum: "trece" }));
+  await press(p, "stai", "stanga", "dreapta", "stai");
+  await p.waitForFunction(() => !document.querySelector(".strada-masina"));
+  assert.equal(await looks(p), 0);
+  await openRound(p, "strada-2", roundWith("strada-2", { vine: "iar" })); // apare abia la a doua privire spre stânga
+  await press(p, "stai", "stanga", "dreapta");
+  assert.equal(await p.locator(".strada-masina").count(), 0);
+  await press(p, "stanga");
+  assert.equal(await p.locator(".strada-masina.e-stanga").count(), 1);
+  await press(p, "mergi");
+  assert.equal(await stepsOf(p), 1);
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("strada: la roșu și la verdele care clipește se așteaptă; nici la verde nu se trece fără privit; omulețul are nume", async () => {
+  const p = await page(SCREENS.telefon);
+  const { press, said } = crossing;
+  const lamp = () => p.getAttribute(".strada-semafor", "aria-label");
+  await openRound(p, "strada", roundWith("strada", { semafor: "clipeste" }));
+  assert.match(await lamp(), /clipește/);
+  await press(p, "stai", "mergi");
+  assert.match(await said(p), /Nu mai pornim/);
+  await press(p, "stai");
+  assert.match(await lamp(), /roșu, care stă/);
+  await press(p, "mergi");
+  assert.match(await said(p), /Omulețul roșu stă/);
+  await press(p, "stai");
+  assert.match(await lamp(), /verde, care merge/);
+  assert.match(await said(p), /tot ne uităm/);
+  await press(p, "mergi");
+  assert.equal(await stepsOf(p), 1);
+  await press(p, "stanga", "dreapta", "stanga", "mergi");
+  await kept(p);
+  assert.equal(await mistakesOf(p), 3);
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("strada: capcanele se rezolvă tras și atins; după minge nu se fuge", async () => {
+  const p = await page(SCREENS["telefon mic"]);
+  const { press, said } = crossing;
+  await openRound(p, "strada-3", roundWith("strada-3", { capcana: "minge" }));
+  await p.click(".strada-lucru.e-minge");
+  assert.match(await said(p), /nu fugim/);
+  await press(p, "stai");
+  assert.equal(await p.locator(".strada-lucru.e-minge").isDisabled(), true);
+  for (const trap of ["telefon", "casti"]) for (const drag of [true, false]) {
+    await openRound(p, "strada-3", roundWith("strada-3", { capcana: trap }));
+    await press(p, "stai", "stanga");
+    assert.equal(await crossing.looks(p), 0, trap);
+    const thing = `.strada-lucru.e-${trap}`;
+    if (drag) {
+      await dragTo(p, thing, ".strada-bunic");
+      const lifted = await p.$eval(thing, (n) => { const s = getComputedStyle(n); return [s.boxShadow, s.backgroundColor, s.animationName, n.className]; });
+      assert.deepEqual(lifted.slice(0, 3), ["none", "rgba(0, 0, 0, 0)", "none"], `cât e în mână, locul nu e aprins: ${lifted[3]}`);
+      await p.mouse.up();
+    } else await p.locator(thing).press("Enter");
+    await p.waitForSelector(thing, { state: "detached" });
+    await press(p, "stanga");
+    assert.equal(await crossing.looks(p), 1, trap);
+  }
+  for (const drag of [true, false]) {
+    await openRound(p, "strada-3", roundWith("strada-3", { capcana: "parcata" }));
+    await press(p, "mergi");
+    assert.match(await said(p), /ascunde drumul/);
+    if (drag) { await dragTo(p, ".strada-pereche", ".strada-loc"); await p.mouse.up(); } else await p.click(".strada-loc");
+    await p.waitForSelector(".strada-loc", { state: "detached" });
+  }
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+test("strada: merge numai din tastatură și numai tras", async () => {
+  const p = await page(SCREENS.calculator);
+  await openRound(p, "strada-2", 0);
+  await p.focus(".strada-stai");
+  for (const key of ["ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft"]) await p.keyboard.press(key);
+  assert.equal(await crossing.looks(p), 3);
+  assert.match(await p.evaluate(() => document.activeElement.getAttribute("aria-label")), /la stânga/);
+  await p.keyboard.press("ArrowUp");
+  await oneMore(p);
+  await openRound(p, "strada-2", 1);
+  const pull = async (dx, dy) => {
+    const b = await p.locator(".strada-pereche").boundingBox();
+    await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+    await p.mouse.down();
+    await p.mouse.move(b.x + b.width / 2 + dx, b.y + b.height / 2 + dy, { steps: 5 });
+    await p.mouse.up();
+  };
+  for (const [dx, dy] of [[0, 60], [-60, 0], [60, 0], [-60, 0], [0, -80]]) await pull(dx, dy);
+  await oneMore(p);
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
+for (const [name, size] of Object.entries(SCREENS)) test(`strada, ${name}: fiecare variantă încape, la fiecare pas; ce se atinge are cel puțin 44 px`, async () => {
+  const p = await page(size);
+  for (const level of ["strada", "strada-2", "strada-3"]) for (const [n, r] of roundsOf(contentOf(level)).entries()) {
+    await openRound(p, level, n);
+    assert.deepEqual(await layoutProblems(p), [], `${level}, ${n}`);
+    await p.click(".strada-stai");
+    const thing = p.locator(".strada-lucru:not(:disabled), .strada-loc");
+    if (await thing.count()) { assert.deepEqual(await layoutProblems(p), [], `${level}, ${n}, capcana`); await thing.click(); }
+    for (let i = 0; i < 2 && r.semafor && !/care merge/.test(await p.getAttribute(".strada-semafor", "aria-label")); i++) await p.click(".strada-stai");
+    for (const side of ["stanga", "dreapta", "stanga"]) {
+      await p.click(`.strada-${side}`);
+      if (await p.locator(".strada-masina:not(.e-parcata)").count()) break;
+    }
+    assert.equal(await p.locator(".strada-masina:not(.e-parcata)").count(), r.vine ? 1 : 0, `${level}, ${n}`);
+    assert.deepEqual(await layoutProblems(p), [], `${level}, ${n}, după privit`);
+  }
+  assert.deepEqual(p.problems, []);
+  await p.context().close();
+});
+
 test("trenul propoziției: fiecare propoziție încape întreagă pe ecran, cu toate vagoanele la locul lor", async () => {
   for (const size of ["telefon mic", "telefon culcat", "telefon culcat, scund", "telefon cu bare"]) {
     const p = await page(SCREENS[size]);
@@ -1299,7 +1487,7 @@ async function playLesson(p, lesson, mistakes) {
       assert.deepEqual(await layoutProblems(p), [], `${lesson.id}, ecranul ${steps + 1}, după citit`);
       await shot("b");
     }
-    await p.evaluate(async ({ content, wrong, solver }) => {
+    await p.evaluate(async ({ content, wrong, solver, street }) => {
       const way = new Function(`return ${solver}`)();
       const all = (s) => [...document.querySelectorAll(`#area ${s}`)];
       const ask = document.querySelector("#ask").textContent;
@@ -1350,6 +1538,7 @@ async function playLesson(p, lesson, mistakes) {
         all(".mec-gata")[0].click();
         return all("button").forEach((b) => b.classList.add("is-old")); // și bancnotele de pe tejghea sunt ale ecranului acesta
       }
+      if (screen?.mec === "strada") return new Function(`return ${street}`)()();
       if (screen?.mec === "salturi") {
         for (const n of screen.lipsa === undefined ? all(".salt-piatra").map((b) => Number(b.dataset.n)).filter((n) => n > screen.de && !((n - screen.de) % screen.pas)) : []) document.querySelector(`#area [data-n="${n}"]`).click();
         return all(".salt-varianta").find((b) => b.textContent === String(screen.lipsa))?.click();
@@ -1393,7 +1582,7 @@ async function playLesson(p, lesson, mistakes) {
       const isRight = (b) => fact ? label(b).replace(/ /g, "") === right : word.pic[0] === "@" && !label(b) ? b.innerHTML.includes(`/${word.pic.slice(1)}.webp`) : [flat(word.scris || word.en), flat(word.pic)].includes(label(b).replace(/ /g, ""));
       if (wrong) all(".choice").find((b) => !isRight(b)).click();
       all(".choice").find(isRight).click();
-    }, { content: lesson, wrong: mistakes && steps === 3, solver: mazeWay.toString() });
+    }, { content: lesson, wrong: mistakes && steps === 3, solver: mazeWay.toString(), street: crossStreet.toString() });
   }
   await p.waitForSelector(".final-actions");
   assert.deepEqual(await layoutProblems(p), [], `${lesson.id}, final`);

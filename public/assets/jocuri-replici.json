@@ -98,7 +98,26 @@
   "albastru": "Albastru!",
   "verde": "Verde!",
   "mov": "Mov!",
-  "lumea": "Bine ai venit în lumea mea! Ce facem astăzi? Citim, ne jucăm sau învățăm?"
+  "lumea": "Bine ai venit în lumea mea! Ce facem astăzi? Citim, ne jucăm sau învățăm?",
+  "strada-mana": "Acum mergem de mână. Așa e cel mai bine!",
+  "strada-stau": "Stau! Acum ne uităm cu ochi de far.",
+  "strada-stanga-liber": "La stânga nu vine nimic.",
+  "strada-dreapta-liber": "La dreapta nu vine nimic.",
+  "strada-iar-liber": "Stânga iar: nu vine nimic. Trecem de mână!",
+  "strada-stanga-vine": "Din stânga vine o mașină!",
+  "strada-dreapta-vine": "Din dreapta vine o mașină!",
+  "strada-iar-vine": "Uite, acum vine una din stânga! De asta ne uităm iar.",
+  "strada-incet": "Încetinește, dar încă se mișcă.",
+  "strada-oprit": "S-a oprit de tot! Ne uităm iar, de la început.",
+  "strada-sta": "Mașina stă pe loc, iar șoferul se uită la noi.",
+  "strada-trece": "Mașina a trecut. Bine că am așteptat! Ne uităm iar.",
+  "strada-verde": "E verde! Dar tot ne uităm: stânga, dreapta, stânga iar.",
+  "strada-s-a-rosit": "S-a făcut roșu. Așteptăm următorul verde.",
+  "strada-trecem": "Bunicul spune: trecem! La pas, de mână.",
+  "strada-minge-gata": "Am stat pe loc! Pentru minge îl rugăm pe bunicul.",
+  "strada-telefon-gata": "Telefonul stă la bunicul. Acum văd tot drumul!",
+  "strada-casti-gata": "Căștile stau la bunicul. Acum aud mașinile!",
+  "strada-parcata-gata": "De aici se vede bine strada."
  },
  "entuziasmat": {
   "bravo-1": "Bravo!",
@@ -133,11 +152,25 @@
   "incepe-urs": "Da! Urs începe cu U!",
   "final-1": "Ura! Ai reușit! Sunt mândru de tine!",
   "final-2": "Bate palma! Te-ai descurcat minunat!",
-  "abtibild": "Uau! Ai primit un abțibild nou pentru album!"
+  "abtibild": "Uau! Ai primit un abțibild nou pentru album!",
+  "strada-gata": "Am trecut cu bine, de mână cu bunicul!"
  },
  "calm": {
   "incearca-1": "Mai încearcă!",
   "incearca-2": "Aproape! Mai alege o dată.",
-  "incearca-3": "Nu-i nimic, mai încercăm."
+  "incearca-3": "Nu-i nimic, mai încercăm.",
+  "strada-rabdare": "Stăm liniștiți. Nu ne grăbește nimeni.",
+  "strada-nu-mana": "Întâi îi dăm mâna bunicului.",
+  "strada-nu-stau": "Întâi ne oprim, departe de margine.",
+  "strada-nu-uitat": "Încă nu ne-am uitat bine. Stânga, dreapta, stânga iar!",
+  "strada-nu-dreapta": "Întâi la stânga! De acolo vin mașinile de lângă noi.",
+  "strada-nu-vine": "Vine o mașină. Așteptăm!",
+  "strada-nu-incet": "Mașina încă se mișcă. Așteptăm să se oprească de tot.",
+  "strada-nu-rosu": "Omulețul roșu stă. Stăm și noi!",
+  "strada-nu-clipeste": "Omulețul verde clipește. Nu mai pornim!",
+  "strada-nu-minge": "După minge nu fugim niciodată. Stăm pe loc!",
+  "strada-nu-telefon": "Cu ochii în telefon nu vedem drumul. Îl dăm bunicului.",
+  "strada-nu-casti": "Cu căștile pe urechi nu auzim mașinile. Le dăm bunicului.",
+  "strada-nu-parcata": "Mașina parcată ascunde drumul. Mergem unde se vede bine."
  }
 }

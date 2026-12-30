@@ -60,6 +60,13 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
     pentru cititoarele de ecran); două imagini („🐮🌿 …”) = o propoziție; la 7–8 ani, variantele pot fi scrise. Fără `variante`, apasă „Am citit!”. `pic` (fără `vagoane`) = despre cine e propoziția.
     Fără `vagoane`, repetă cu voce tare propoziția din `say`, apasă „Am spus!” și alege: fără microfon și fără „greșit” la vorbit.
     `gata` (obligatoriu aici) = ce se aude la reușită, în locul laudei (`<lecție>-p<n>-d`); spune cuvântul de pe tren, iar `say` nu îl spune.
+  - `strada`: Lio și bunicul lui, un urs, mereu de mână, la o trecere de pietoni. Copilul oprește (✋), privește stânga, dreapta, stânga iar, așteaptă cât e
+    nevoie și abia apoi trece (🚶). `spre` = emoji-ul locului de dincolo (obligatoriu). `semafor`: `rosu`, `verde` sau `clipeste`; fără el, trecere cu indicator.
+    `vine`: din ce parte apare o mașină (`stanga`, `dreapta` sau `iar` = abia la a doua privire spre stânga), `masina` = iconița ei (🚗🚙🚕🚌🚚🚐), `cum`:
+    `incetineste` (încă merge, apoi oprește) sau `trece` (nu oprește; doar fără semafor). `capcana`: `minge`, `telefon`, `casti`, `parcata`.
+    `mana`: true = întâi îi dă mâna bunicului; cu `numai`: true, doar atât (3–4 ani). `ajutor`: true = ce urmează strălucește mereu.
+    Fără ceas și fără accident: greșeala doar explică, iar așteptatul nu e niciodată greșit. Replicile ei sunt `strada-…` din `jocuri-replici.json`; desenele, în
+    `scripts/desene_strada.mjs`; sursele, în `SURSE-SIGURANTA-STRADA.md`. Nicio replică nu spune că un copil traversează singur sau că la verde nu ne mai uităm.
   - `asculta`: difuzorul mare și `variante` (2–4, prima e cea bună). `sunet` = un sunet adevărat făcut de `scripts/sunete.py` (ploaie, sonerie, claxon,
     ceas, usa, toba, sirena, tren, pasare), cu variante „🌧️ ploaia”; cele din `ALIKE` nu stau împreună. Sau `en` = un cuvânt din `words`, cu variante
     scrise (perechi care se încurcă: ship, chip). Se ascultă oricând din nou; cu sunetul oprit, difuzorul arată lucrul. `say` nu spune ce se va auzi. `gata` = ce a fost („Da, e trenul!”), obligatoriu la `sunet`.
@@ -97,7 +104,7 @@ se pune `gata`, ca explicația bună să se audă din nou.
 
 ## Ce nu se face acum
 
-- Lecțiile a căror esență e o mecanică încă neconstruită: BATE, STRADA.
+- Lecțiile a căror esență e o mecanică încă neconstruită: BATE.
 - Cele la care curriculumul cere LOCUL sau NUMĂRĂ se fac **numai dacă** ies bune și cinstite cu piesele de acum.
 
 Verificare: `python3 scripts/verifica_lectii.py <materie>` trebuie să afișeze `[OK]`.

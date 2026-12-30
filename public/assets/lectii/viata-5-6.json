@@ -113,6 +113,50 @@
    ]
   },
   {
+   "id": "semafor",
+   "age": "5-6",
+   "subject": "viata",
+   "unit": "strada",
+   "title": "Semaforul",
+   "icon": "🚶",
+   "scene": "pajiste",
+   "facts": [
+    {"pic": "@omuletrosu", "teach": "Omulețul roșu stă pe loc. Când îl vedem, stăm și noi pe trotuar.", "ask": "Omulețul din semafor stă cu picioarele lipite. Ce facem?", "options": ["așteptăm pe trotuar", "trecem repede", "trecem încet"], "askPic": "@omuletrosu"},
+    {"pic": "@omuletverde", "teach": "Omulețul verde merge. El spune că e rândul pietonilor.", "ask": "Care omuleț arată că e rândul pietonilor?", "options": ["@omuletverde cel care merge", "@omuletrosu cel care stă"]},
+    {"pic": "@omuletverde 👀", "teach": "Și la verde ne uităm: stânga, dreapta, stânga iar. Un șofer poate să nu fie atent.", "ask": "E verde! Ce facem înainte să pornim?", "options": ["ne uităm în ambele părți", "pornim în fugă", "ne uităm doar la semafor"], "askPic": "@omuletverde"},
+    {"pic": "@omuletclipeste", "teach": "Când omulețul verde clipește, timpul se termină. Nu mai pornim!", "ask": "Lio e pe trotuar, iar omulețul verde începe să clipească. Ce face?", "options": ["așteaptă următorul verde", "aleargă până dincolo", "pornește încet"], "askPic": "@omuletclipeste"},
+    {"pic": "🚶 @omuletclipeste", "teach": "Dacă verdele clipește când suntem deja pe trecere, nu ne întoarcem. Mergem până pe trotuar.", "ask": "Lio și bunicul au trecut de mijloc, iar verdele clipește. Ce fac?", "options": ["merg până pe trotuar", "se opresc în drum", "se întorc"], "askPic": "@manainmana @omuletclipeste"},
+    {"pic": "@manainmana", "teach": "Semaforul ne ajută, dar strada o trecem tot de mână cu un om mare.", "ask": "Lio știe ce arată omulețul. Cum trece strada?", "options": ["de mână cu bunicul", "singur, când e verde", "singur, dar repede"], "askPic": "🦁 @omuletverde"}
+   ],
+   "practica": [
+    {"mec": "strada", "say": "Uită-te la omuleț! Ajută-i pe Lio și pe bunicul să treacă.", "semafor": "rosu", "spre": "🏪"},
+    {"mec": "strada", "say": "Omulețul merge. Dar strada? Uită-te bine!", "semafor": "verde", "vine": "stanga", "masina": "🚙", "spre": "🎡"},
+    {"mec": "strada", "say": "Omulețul clipește! Ce fac Lio și bunicul?", "semafor": "clipeste", "spre": "🏠"}
+   ]
+  },
+  {
+   "id": "trecere",
+   "age": "5-6",
+   "subject": "viata",
+   "unit": "strada",
+   "title": "Trecerea de pietoni",
+   "icon": "👀",
+   "scene": "gradina",
+   "facts": [
+    {"pic": "@zebra", "teach": "Dungile albe de pe stradă arată trecerea de pietoni. Pe aici traversăm.", "ask": "Lio și bunicul vor pe partea cealaltă. Pe unde traversează?", "options": ["pe dungile albe", "printre mașini", "de unde se nimerește"], "askPic": "@manainmana 🏪"},
+    {"pic": "✋", "teach": "Ne oprim pe trotuar, la un pas de margine. Acolo așteptăm liniștiți.", "ask": "Unde se oprește Lio înainte să traverseze?", "options": ["la un pas de margine", "cu vârful pe bordură", "pe prima dungă albă"], "askPic": "🦁 @zebra"},
+    {"pic": "👀", "teach": "Stau. Mă uit cu ochi de far: stânga, dreapta, stânga iar!", "ask": "În ce parte ne uităm întâi, înainte să trecem?", "options": ["la stânga", "la dreapta", "în spate"]},
+    {"pic": "🚗 ✋", "teach": "Mașina încetinește, dar încă merge. Așteptăm să se oprească de tot.", "ask": "O mașină vine tot mai încet spre trecere. Ce facem?", "options": ["mai așteptăm", "trecem prin fața ei", "îi facem semn și fugim"], "askPic": "🚗 @zebra"},
+    {"pic": "🚗 🚙", "teach": "Strada se schimbă repede. De asta privim la stânga și a doua oară.", "ask": "Prima dată, la stânga nu era nimic. De ce ne mai uităm?", "options": ["poate vine o mașină acum", "ca să numărăm casele", "ca să ne odihnim"]},
+    {"pic": "@manainmana 🚶", "teach": "Trecem la pas, de mână. Spre mijloc, ne mai uităm o dată la dreapta.", "ask": "Mașinile s-au oprit. Cum trec Lio și bunicul?", "options": ["la pas, de mână", "în fugă", "fiecare singur"], "askPic": "@manainmana @zebra"}
+   ],
+   "practica": [
+    {"mec": "strada", "say": "Trecere fără semafor. Ce fac Lio și bunicul, pe rând?", "spre": "🏫"},
+    {"mec": "strada", "say": "O mașină vine spre trecere. Când s-a oprit de tot?", "vine": "dreapta", "cum": "incetineste", "masina": "🚕", "spre": "🌳"},
+    {"mec": "strada", "say": "Strada pare goală. Uită-te bine, de trei ori!", "vine": "iar", "masina": "🚙", "spre": "🏡"}
+   ]
+  },
+  {
    "id": "masina",
    "age": "5-6",
    "subject": "viata",

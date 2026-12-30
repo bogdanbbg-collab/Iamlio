@@ -2785,6 +2785,14 @@
    "unit": "grija-de-mine"
   },
   {
+   "id": "strada-mana",
+   "title": "Pe stradă, de mână",
+   "icon": "🤝",
+   "age": "3-4",
+   "subject": "viata",
+   "unit": "grija-de-mine"
+  },
+  {
    "id": "nu-ating",
    "title": "Nu ating!",
    "icon": "✋",
@@ -2828,6 +2836,15 @@
    "id": "stanga-dreapta",
    "title": "Stânga și dreapta",
    "icon": "🖐️",
+   "age": "5-6",
+   "subject": "viata",
+   "unit": "strada"
+  },
+  {"id": "semafor", "title": "Semaforul", "icon": "🚶", "age": "5-6", "subject": "viata", "unit": "strada"},
+  {
+   "id": "trecere",
+   "title": "Trecerea de pietoni",
+   "icon": "👀",
    "age": "5-6",
    "subject": "viata",
    "unit": "strada"
@@ -2909,6 +2926,14 @@
    "id": "semne-rutiere",
    "title": "Semne pentru pietoni",
    "icon": "🚶",
+   "age": "7-8",
+   "subject": "viata",
+   "unit": "mai-independent"
+  },
+  {
+   "id": "capcane-strada",
+   "title": "Capcanele străzii",
+   "icon": "🔍",
    "age": "7-8",
    "subject": "viata",
    "unit": "mai-independent"

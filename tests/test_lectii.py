@@ -266,6 +266,40 @@ class Practice(unittest.TestCase):
             for change in bad:
                 self.assertTrue(list(check({**good, **change})), {**good, **change})
 
+    def test_mistakes_are_found_on_the_street(self):
+        import verifica_lectii
+        check = verifica_lectii.PRACTICE["strada"]
+        car = {"mec": "strada", "say": "Hai!", "vine": "iar", "cum": "trece", "masina": "🚗", "spre": "🏡"}
+        hand = {"mec": "strada", "say": "Hai!", "mana": True, "numai": True, "spre": "🌳"}
+        for good, bad in ((car, [{"vine": "sus"}, {"cum": "repede"}, {"masina": "🚂"}, {"spre": "acasă"}, {"semafor": "verde"}, {"semafor": "galben"},
+                                 {"capcana": "gheata"}, {"singur": True}, {"ajutor": False}]),
+                          (hand, [{"mana": False}, {"semafor": "rosu"}, {"vine": "stanga"}, {"capcana": "minge"}, {"cum": "trece"}])):
+            self.assertEqual(list(check(good)), [], good)
+            for change in bad:
+                self.assertTrue(list(check({**good, **change})), {**good, **change})
+
+    def test_every_line_of_the_street_exists_and_is_used(self):
+        script = (lectii.ASSETS / "js" / "mecanici.js").read_text(encoding="utf-8")
+        code = script.split('  add("strada"')[1].split('  add("')[0]
+        shared = {k for lines in lectii.read(lectii.ASSETS / "jocuri-replici.json").values() for k in lines if k.startswith("strada-")}
+        made = {f"strada-{side}-{what}" for side in ("stanga", "dreapta") for what in ("liber", "vine")}
+        made |= {f"strada-{x}" for trap in ("minge", "telefon", "casti", "parcata") for x in (f"nu-{trap}", f"{trap}-gata")}
+        made |= {"strada-nu-rosu", "strada-nu-clipeste"}
+        self.assertEqual(made - shared, set())
+        self.assertEqual({k for k in shared - made if f'"{k}"' not in code}, set(), "replici nefolosite")
+        said = set(re.findall(r'(?:tell|good|oops|textOf|say)\([^;{}]*', code))
+        self.assertEqual({k for x in said for k in re.findall(r'"(strada-[a-z-]*[a-z])"', x)} - shared, set())
+
+    def test_the_street_is_never_crossed_alone(self):
+        """Mesajul de bază: cu un adult, cu privit și la verde."""
+        shared = lectii.read(lectii.ASSETS / "jocuri-replici.json")
+        self.assertIn("de mână", shared["vesel"]["strada-trecem"])
+        self.assertIn("tot ne uităm", shared["vesel"]["strada-verde"])
+        for lesson in ("strada-mana", "semafor", "trecere", "capcane-strada"):
+            text = str(LESSONS[lesson])
+            self.assertRegex(text, r"de mână|adult", lesson)
+            self.assertIn("strada", [s["mec"] for s in LESSONS[lesson]["practica"]])
+
     def test_mistakes_are_found_in_pairs_scales_and_the_mouth(self):
         import verifica_lectii as v
         pairs = [["@semntrecere", "Pe aici trecem", "triunghi alb"], ["@semncopii", "Copii prin apropiere", "doi copii"]]

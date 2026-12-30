@@ -1,0 +1,134 @@
+{
+ "jocuri": [
+  {
+   "id": "strada",
+   "age": "5-6",
+   "title": "Traversează cu Lio",
+   "icon": "🚶",
+   "scene": "pajiste",
+   "color": "#CFE8F7",
+   "niveluri": [
+    {
+     "titlu": "Cu semafor",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "strada", "say": "Lio merge în parc, de mână cu bunicul. E verde! Ce fac înainte să treacă?", "semafor": "verde", "spre": "🎠"},
+        {"mec": "strada", "say": "Lio merge la bunica, de mână cu bunicul. E verde! Ce fac înainte să treacă?", "semafor": "verde", "spre": "🏡"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "strada", "say": "Uită-te la omuleț: stă sau merge? Ajută-i pe Lio și pe bunicul!", "semafor": "rosu", "spre": "🏫"},
+        {"mec": "strada", "say": "Lio și bunicul merg la magazin. Ce le arată omulețul?", "semafor": "rosu", "spre": "🏪"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "strada", "say": "E verde, dar un șofer s-ar putea să nu fie atent. Ajută-i să treacă!", "semafor": "verde", "vine": "stanga", "masina": "🚗", "spre": "🌳"},
+        {"mec": "strada", "say": "E verde. Ne uităm bine și acum? Ajută-i să treacă!", "semafor": "verde", "vine": "dreapta", "masina": "🚕", "spre": "🏠"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "strada", "say": "Omulețul verde clipește. Mai pornim sau așteptăm?", "semafor": "clipeste", "spre": "🏠"},
+        {"mec": "strada", "say": "Omulețul clipește, iar Lio se grăbește la joacă. Ce fac?", "semafor": "clipeste", "spre": "🎡"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "strada", "say": "Ultima traversare! Privește întâi omulețul, apoi strada.", "semafor": "rosu", "vine": "stanga", "masina": "🚙", "spre": "🏡"},
+        {"mec": "strada", "say": "Ultima traversare! Omulețul are ceva de spus. Apoi ne uităm bine!", "semafor": "clipeste", "vine": "dreapta", "masina": "🚐", "spre": "🏪"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Fără semafor",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "strada", "say": "Aici e trecere de pietoni, dar nu e semafor. Ce fac Lio și bunicul?", "spre": "🏪"},
+        {"mec": "strada", "say": "O trecere fără semafor. Ajută-i pe Lio și pe bunicul să ajungă la școală!", "spre": "🏫"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "strada", "say": "Trec ei sau așteaptă? Uită-te cu ochi de far!", "vine": "stanga", "masina": "🚗", "spre": "🏠"},
+        {"mec": "strada", "say": "Trec ei sau așteaptă? Privește bine în amândouă părțile!", "vine": "stanga", "masina": "🚕", "spre": "🎠"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "strada", "say": "Mașina lasă pe toată lumea să treacă, dar când e oprită de tot?", "vine": "dreapta", "cum": "incetineste", "masina": "🚙", "spre": "🏡"},
+        {"mec": "strada", "say": "Un autobuz se apropie de trecere. Când e oprit de tot?", "vine": "stanga", "cum": "incetineste", "masina": "🚌", "spre": "🌳"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "strada", "say": "Nu toate mașinile se opresc. Ajută-i pe Lio și pe bunicul!", "vine": "dreapta", "cum": "trece", "masina": "🚚", "spre": "🏠"},
+        {"mec": "strada", "say": "O mașină se grăbește. Noi, nu! Ajută-i să treacă.", "vine": "stanga", "cum": "trece", "masina": "🚐", "spre": "🏪"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "strada", "say": "De ce ne uităm la stânga de două ori? Încearcă și vezi!", "vine": "iar", "masina": "🚗", "spre": "🏡"},
+        {"mec": "strada", "say": "Strada se schimbă repede. Uită-te bine, până la capăt!", "vine": "iar", "cum": "incetineste", "masina": "🚕", "spre": "🎡"}
+       ]
+      }
+     ]
+    },
+    {
+     "titlu": "Capcanele străzii",
+     "runde": [
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "strada", "say": "Mingea lui Lio a fugit în stradă! Ce face el?", "capcana": "minge", "spre": "🏠"},
+        {"mec": "strada", "say": "Hopa, mingea sare în stradă! Ajută-l pe Lio.", "capcana": "minge", "vine": "stanga", "masina": "🚙", "spre": "🌳"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "strada", "say": "Lio vrea să treacă, dar se uită la un desen în telefon. Ce facem?", "capcana": "telefon", "spre": "🏫"},
+        {"mec": "strada", "say": "Lio se joacă pe telefon, chiar lângă trecere. Ce facem?", "capcana": "telefon", "vine": "dreapta", "masina": "🚕", "spre": "🏪"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "strada", "say": "O mașină parcată ascunde drumul. De unde se vede mai bine?", "capcana": "parcata", "spre": "🏡"},
+        {"mec": "strada", "say": "Lângă mașina parcată, Lio nu vede cine vine. Unde merg ei?", "capcana": "parcata", "vine": "stanga", "masina": "🚗", "spre": "🎠"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "strada", "say": "Lio ascultă muzică în căști. Cum aude mașinile?", "capcana": "casti", "spre": "🏠"},
+        {"mec": "strada", "say": "Lio cântă cu căștile pe urechi. Ce facem înainte de trecere?", "capcana": "casti", "vine": "dreapta", "masina": "🚐", "spre": "🎡"}
+       ]
+      },
+      {
+       "cate": 1,
+       "din": [
+        {"mec": "strada", "say": "Capcană mare: telefon și omuleț verde! Ajută-i pe Lio și pe bunicul.", "semafor": "verde", "capcana": "telefon", "vine": "iar", "masina": "🚗", "spre": "🏪"},
+        {"mec": "strada", "say": "Capcană mare: căști și omuleț roșu! Ajută-i pe Lio și pe bunicul.", "semafor": "rosu", "capcana": "casti", "vine": "stanga", "masina": "🚙", "spre": "🏫"}
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
