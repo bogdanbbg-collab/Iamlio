@@ -507,7 +507,9 @@ window.Joaca = (function () {
   function miss(node) {
     mistakes++;
     notes(SOUND.bad);
-    if (node) replay(node, "is-wrong");
+    if (!node) return;
+    replay(node, "is-wrong");
+    if (Efecte.calm) later(1500, function () { node.classList.remove("is-wrong"); }); // fără mișcare, greșeala e un chenar roșu
   }
 
   // Runda e câștigată: Lio spune replica (sau replicile), apoi vine următoarea. Dacă obiectul mai are de zburat,

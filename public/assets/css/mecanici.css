@@ -443,7 +443,7 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
   .salturi { --col: 8; --mare: min((76vw - 40px) / var(--col), (100vw - 194px) / var(--col), 17vh, (100vh - 86px) / 4.9); row-gap: calc(var(--mare) * .66); }
   .salt-sir { --mare: min((74vw - 30px) / var(--n) - 8px, 22vh); }
   .salt-varianta { width: min(26vh, 14vw); }
-  .tren-joc { --litera: clamp(1.1rem, 5.6vh, 1.6rem); gap: 4px; }
+  .tren-joc { --litera: clamp(1.1rem, 5.6vh, 1.6rem); gap: 4px; padding-top: 6px; }
   .tren-sir, .tren-gara { gap: 5px 8px; }
   .tren-loco img { height: calc(var(--litera) * 3.4); }
   .area:has(> .tren-joc) .lesson-picture { font-size: 15vh; }

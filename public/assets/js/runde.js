@@ -922,6 +922,8 @@
       slots.appendChild(slot);
     });
     var box = el("div", "order-items");
+    // „I” printre cuvinte („Can I have…”) e scris cât ele; singure, literele și cifrele sunt mari
+    if (texts.some(function (x) { return /[^\d\s]/.test(x.text || "") && x.text.length > 1; })) [slots, box].forEach(function (x) { x.classList.add("e-amestec"); });
     var mixed = J.shuffle(items);
     while (mixed.join() === items.join()) mixed = J.shuffle(items);
     var nodes = mixed.map(function (item) {
