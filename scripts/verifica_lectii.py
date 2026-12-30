@@ -334,6 +334,32 @@ def check_listening(s):
             yield "`gata`: ce a fost sunetul („Da, e trenul!”), cel mult 95 de semne"
 
 
+def check_street(s):
+    """Copilul nu trece niciodată singur (perechea e în desen), iar din ecran trebuie să se poată ieși cu bine."""
+    known = {"semafor": ("rosu", "verde", "clipeste"), "vine": ("stanga", "dreapta", "iar"), "cum": ("incetineste", "trece"),
+             "capcana": ("minge", "telefon", "casti", "parcata")}
+    for field, values in known.items():
+        if field in s and s[field] not in values:
+            yield f"`{field}` e {', '.join(values[:-1])} sau {values[-1]}"
+    if set(s) - {"mec", "say", "gata", "masina", "spre", "mana", "numai", "ajutor", *known} or any(s.get(k, True) is not True for k in ("mana", "numai", "ajutor")):
+        yield "câmpurile sunt semafor, vine, cum, masina, spre, capcana, mana, numai, ajutor (ultimele trei: true)"
+    if ("cum" in s or "masina" in s) and "vine" not in s:
+        yield "`cum` și `masina` sunt ale mașinii care vine: au nevoie de `vine`"
+    if s.get("cum") == "trece" and "semafor" in s:
+        yield "la verdele pietonilor, mașina se oprește; `trece` e doar fără semafor"
+    if s.get("masina", "🚗") not in CARS_LEFT:
+        yield f"`masina` e una dintre {' '.join(CARS_LEFT)}"
+    if not EMOJI.fullmatch(s.get("spre", "")):
+        yield "`spre` e emoji-ul locului de dincolo de stradă"
+    if s.get("mana") and "capcana" in s:
+        yield "`mana` nu merge cu `capcana`: Lio e întâi de mână"
+    if s.get("numai") and (not s.get("mana") or set(s) & set(known)):
+        yield "`numai` = doar îi dă mâna bunicului: merge cu `mana`, fără semafor, mașini sau capcane"
+
+
+CARS_LEFT = ("🚗", "🚙", "🚕", "🚌", "🚚", "🚐")  # iconițele care privesc spre stânga
+
+
 SOUND_ICONS = {"ploaie": "🌧️", "sonerie": "🔔", "claxon": "🚗", "ceas": "⏰", "usa": "🚪", "toba": "🥁", "sirena": "🚒", "tren": "🚂", "pasare": "🐦"}
 FRIENDS = {"lio", "mia", "pufi", "hopi"}
 LEI = {1, 5, 10, 20, 50, 100}  # bancnotele desenate de mecanici.js; toate există (BNR, emisiunea 2026)
@@ -355,7 +381,7 @@ def check_scale(s):
 BORROWED = {"perechi": check_pairs}
 PRACTICE = {"cantar": check_scale, "urma": check_trace, "ceas": check_clock, "scena": check_scene, "labirint": check_maze,
             "ritm": check_rhythm, "sufla": check_breath, "degete": check_fingers, "piata": check_market, "taie": check_cut,
-            "salturi": check_jumps, "tren": check_train, "citeste": check_read, "asculta": check_listening}
+            "salturi": check_jumps, "tren": check_train, "citeste": check_read, "asculta": check_listening, "strada": check_street}
 
 
 def made(text):
@@ -479,7 +505,7 @@ def check(lesson, icons):
     if lesson.get("practica"):
         pictures += [s["pic"] for s in lesson["practica"] if "pic" in s] + [x for s in lesson["practica"] if "sunet" in s for x in s["variante"]] + [m[0] for s in lesson["practica"] for m in s.get("marfa", [])]
         pictures += [s[k][0] for s in lesson["practica"] if s["mec"] == "cantar" for k in ("greu", "usor")]
-        pictures += [p[0] for s in lesson["practica"] for p in s.get("intelesuri", [])] + [s[k] for s in lesson["practica"] for k in ("cine", "spre") if s["mec"] == "urma" and k in s]
+        pictures += [p[0] for s in lesson["practica"] for p in s.get("intelesuri", [])] + [s[k] for s in lesson["practica"] for k in ("cine", "spre", "masina") if s["mec"] in ("urma", "strada") and k in s]
         out.extend(check_practice(lesson))
         reading = [o for s in lesson["practica"] if s.get("mec") == "citeste" for o in s.get("variante", [])]
         pictures += reading

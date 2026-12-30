@@ -751,7 +751,7 @@ Au câte trei niveluri: cele 9 jocuri dintâi (✅), `toba`, cele trei cu silabe
 | `labirint` ✅ | Labirintul lui Pufi | drum scurt | fundături | adună literele unui cuvânt (LIO, MIA…) pe drum | LABIRINT | gata | mediu | 3 |  |
 | `zece` ✅ | Prietenii lui zece | cu degete la vedere | degetele ascunse sub păturică | fără degete: perechi, trei prieteni, „care nu fac zece?” (în loc de ceasul de nisip) | DEGETE | gata | mediu | 2 | Prietenii lui zece |
 | `diferente` ✅ | Găsește diferențele | 3 diferențe mari | 5 diferențe | 7 diferențe mici | DIFERENȚE | gata (opt tablouri compuse din decoruri, prieteni și iconițe) | mediu | 3 |  |
-| `strada` | Traversează cu Lio | semafor | trecere fără semafor | capcane: minge, mașină parcată | STRADA | de făcut | mare | 2 | Ochi de far |
+| `strada` ✅ | Traversează cu Lio | semafor | trecere fără semafor | capcane: minge, telefon, căști, mașină parcată | STRADA | gata | mare | 2 | Ochi de far |
 | `urme-litere` ✅ | Scriu cu degetul | cu punct de pornire și săgeți | doar cu punct | din memorie: litera se ascunde | URMĂ | gata | mare | 3 | Cânt vocala |
 
 ### Jocuri, 7–8 ani

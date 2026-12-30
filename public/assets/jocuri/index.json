@@ -301,6 +301,16 @@
    "niveluri": 3,
    "fisier": "diferente",
    "color": "#FFDDB0"
+  },
+  {
+   "id": "strada",
+   "age": "5-6",
+   "title": "Traversează cu Lio",
+   "icon": "🚶",
+   "scene": "pajiste",
+   "niveluri": 3,
+   "fisier": "strada",
+   "color": "#CFE8F7"
   }
  ]
 }
