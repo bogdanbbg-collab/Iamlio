@@ -167,15 +167,8 @@
 
   // ---------- albumul ----------
 
-  var total = Iamlio.totalStars();
   var album = $("album");
-  var next = Iamlio.STICKERS.filter(function (s) { return s.stars > total; })[0];
-
-  $("total").textContent = total;
-  var goal = !next ? "Ai strâns toate abțibildurile!"
-    : next.stars - total === 1 ? "Încă o stea până la următorul abțibild!"
-      : "Încă " + (next.stars - total) + (next.stars - total >= 20 ? " de" : "") + " stele până la următorul abțibild!";
-  $("next").textContent = goal;
+  var goal = "";
   var goalTimer = 0;
 
   // mine: e câștigat; need: ce spune Lio la atingere, cât timp e ascuns; label: eticheta de lângă el
@@ -212,22 +205,42 @@
     album.appendChild(item);
   }
 
-  Iamlio.STICKERS.forEach(function (s) {
-    var left = s.stars - total;
-    addSticker(album, s.emoji, s.name, s.stars <= total,
-      left === 1 ? "Mai ai nevoie de o stea!" : "Mai ai nevoie de " + left + (left % 100 > 0 && left % 100 < 20 ? "" : " de") + " stele!", "★ încă " + left);
-  });
+  function drawAlbum() {
+    var total = Iamlio.totalStars();
+    var next = Iamlio.STICKERS.filter(function (s) { return s.stars > total; })[0];
+
+    $("total").textContent = total;
+    goal = !next ? "Ai strâns toate abțibildurile!"
+      : next.stars - total === 1 ? "Încă o stea până la următorul abțibild!"
+        : "Încă " + (next.stars - total) + (next.stars - total >= 20 ? " de" : "") + " stele până la următorul abțibild!";
+    $("next").textContent = goal;
+    album.textContent = "";
+    Iamlio.STICKERS.forEach(function (s) {
+      var left = s.stars - total;
+      addSticker(album, s.emoji, s.name, s.stars <= total,
+        left === 1 ? "Mai ai nevoie de o stea!" : "Mai ai nevoie de " + left + (left % 100 > 0 && left % 100 < 20 ? "" : " de") + " stele!", "★ încă " + left);
+    });
+  }
 
   // Câte un abțibild pentru fiecare unitate terminată la /invata/: cele de la vârsta aleasă și cele deja câștigate.
-  J.json("assets/lectii/index.json").then(function (index) {
+  // Fără abonament, unitățile cu lecții încuiate nu se promit; cele câștigate rămân ale copilului.
+  function drawUnits(index) {
     var age = J.currentAge();
-    var units = Iamlio.unitsOf(index).filter(function (u) { return u.age === age || Iamlio.unitDone(u); });
-    if (!units.length) return;
+    var units = Iamlio.unitsOf(index).filter(function (u) {
+      return Iamlio.unitDone(u) || (u.age === age && !u.lessons.concat(u.rec).some(function (id) { return Iamlio.locked("lectii", id); }));
+    });
     var box = $("album-unitati");
+    box.textContent = "";
     units.forEach(function (u) {
       addSticker(box, u.sticker[0], u.sticker[1] + ", de la „" + u.name + "”", Iamlio.unitDone(u),
         "Termină „" + u.name + "” la Învață!", u.name);
     });
-    $("titlu-unitati").hidden = box.hidden = false;
+    $("titlu-unitati").hidden = box.hidden = !units.length;
+  }
+
+  drawAlbum();
+  Promise.all([J.json("assets/lectii/index.json"), window.Cont && Cont.ready]).then(function (data) {
+    drawUnits(data[0]);
+    if (window.Cont) Cont.onChange(function () { drawAlbum(); drawUnits(data[0]); });
   }).catch(function () { /* fără internet, albumul rămâne cu abțibildurile de pe dispozitiv */ });
 })();

@@ -176,6 +176,15 @@
     document.querySelector(".reader-controls").hidden = true;
   }
 
+  function showLocked() {
+    titleEl.textContent = "Poveste";
+    book.textContent = "";
+    book.classList.add("e-incuiata");
+    book.appendChild(Cont.lockPage("povesti", "povesti/"));
+    document.querySelector(".reader-controls").hidden = true;
+    settingsBtn.hidden = true;
+  }
+
   // ---------- construirea cărții ----------
 
   function buildItems(story) {
@@ -1160,9 +1169,10 @@
     nightLoaded = true;
     Iamlio.fetchWithTimeout("stories/index.json", { cache: "no-cache" }, 10000)
       .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (library) { return window.Cont ? Cont.ready.then(function () { return library; }) : library; }) // ce e încuiat nu se propune
       .then(function (library) {
         var list = (library && library.stories || []).filter(function (s) {
-          return (s.categories || []).indexOf("de-culcare") !== -1;
+          return (s.categories || []).indexOf("de-culcare") !== -1 && (s.id === storyId || !Iamlio.locked("povesti", s.id));
         });
         var at = list.map(function (s) { return s.id; }).indexOf(storyId);
         var next = list.length && (at === -1 ? list[0] : list[(at + 1) % list.length]);
@@ -1514,7 +1524,7 @@
     var found = false;
     var text = Iamlio.fetchWithTimeout(base + "story.json", { cache: "no-cache" }, 15000)
       .then(function (res) {
-        if (!res.ok) throw new Error(res.status);
+        if (!res.ok) throw Object.assign(new Error(res.status), { locked: res.status === 402 });
         return res.json();
       })
       .then(function (data) {
@@ -1532,6 +1542,10 @@
         start(both[0]);
       })
       .catch(function (error) {
+        if (error && error.locked && window.Cont) { // face parte din abonament: nu e o greșeală
+          showLocked();
+          return;
+        }
         // o poveste găsită care nu pornește e o eroare de cod sau de date: ajunge în panoul de administrare
         if (found) Iamlio.reportError("js", "povestea nu a putut porni: " + (error && error.message), "reader.js", 0);
         showError(found ? "Povestea nu a putut fi deschisă. Încearcă din nou." : "Nu am găsit povestea aceasta.");

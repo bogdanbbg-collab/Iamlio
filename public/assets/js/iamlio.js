@@ -15,15 +15,22 @@ window.Iamlio = (function () {
       var value = localStorage.getItem(key);
       return value === null ? fallback : value;
     } catch (e) {
-      return fallback;
+      return window.Cont && key in Cont.memory ? Cont.memory[key] : fallback; // cu un cont, progresul trăiește și fără stocare
     }
   }
 
   function writeSetting(key, value) {
     try {
       localStorage.setItem(key, value);
-    } catch (e) { /* stocarea poate lipsi; nu e esențială */ }
+    } catch (e) { /* stocarea poate lipsi; nu e esențială */
+      if (window.Cont) Cont.memory[key] = value;
+    }
+    if (window.Cont) Cont.changed(key);
   }
+
+  // Conturile (cont.js) se încarcă doar când abonamentul e pornit; fără ele, nimic nu e încuiat. kind: povesti | jocuri | lectii
+  function locked(kind, id) { return !!window.Cont && Cont.locked(kind, id); }
+  function limited() { return !!window.Cont && Cont.limited(); } // doar partea gratuită e deschisă
 
   // Lio are o singură voce: numele ei e folderul din audio/ și cheia din manifest.json.
   function getVoice() { return "feminin"; }
@@ -382,6 +389,8 @@ window.Iamlio = (function () {
     reportError: reportError,
     versioned: versioned,
     readSetting: readSetting,
+    locked: locked,
+    limited: limited,
     writeSetting: writeSetting,
     getVoice: getVoice,
     inlineSvg: inlineSvg,

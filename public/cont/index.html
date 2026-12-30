@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <!-- Toate adresele din pagină pornesc de la rădăcina site-ului -->
+  <base href="../">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Politica de securitate: pagina încarcă doar fișiere de pe iamlio.ro (fără scripturi străine sau din pagină) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Contul tău | Iamlio</title>
+  <meta name="description" content="Contul părintelui: intrare, abonament, progresul copilului și datele tale.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FFF4E0">
+  <link rel="canonical" href="https://iamlio.ro/cont/">
+  <link rel="icon" href="favicon.png?v=3" type="image/png" sizes="96x96">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png?v=3">
+  <link rel="preload" href="assets/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/lume.css">
+  <link rel="stylesheet" href="assets/css/cont.css">
+</head>
+<body class="biblioteca pagina-parinti">
+  <header class="site-header">
+    <a class="brand" href="./">
+      <img src="assets/img/lume/lio-cap.webp" alt="" width="52" height="52">
+      <span>I am <strong>Lio</strong></span>
+    </a>
+    <nav class="site-nav" aria-label="Lumea lui Lio">
+      <a class="nav-acasa" href="./" aria-label="Acasă"><img src="assets/img/iconite/1f3e0.webp" alt="" width="30" height="30"></a>
+      <a href="povesti/"><img src="assets/img/iconite/1f4d6.webp" alt="" width="26" height="26"> Povești</a>
+      <a href="jocuri/"><img src="assets/img/iconite/1f3b2.webp" alt="" width="26" height="26"> Jocuri</a>
+      <a href="invata/"><img src="assets/img/iconite/1f393.webp" alt="" width="26" height="26"> Învață</a>
+    </nav>
+  </header>
+
+  <main class="contul" id="contul" aria-live="off">
+    <div class="cont-pagina">
+      <h1>Contul tău</h1>
+      <p id="cont-asteapta" class="cont-asteapta" role="status">Se deschide…</p>
+      <noscript><p>Contul are nevoie de JavaScript. Pentru orice problemă scrie-ne la <a href="mailto:contact@iamlio.ro">contact@iamlio.ro</a>.</p></noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Iamlio · <a href="despre.html">Despre</a> · <a href="confidentialitate.html">Confidențialitate</a> · <a href="abonament/">Abonament</a> · <a href="termeni.html">Termeni</a> · <a href="retragere.html">Retrage-te din contract aici</a> · <a href="mailto:contact@iamlio.ro">contact@iamlio.ro</a></p>
+  </footer>
+
+  <script src="assets/js/iamlio.js" defer></script>
+  <script src="assets/js/cont-pagini.js" defer></script>
+</body>
+</html>

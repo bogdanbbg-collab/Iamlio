@@ -76,10 +76,16 @@
   }
 
   function card(story) {
-    var item = el("article", "story-card");
+    var shut = Iamlio.locked("povesti", story.id);
+    var item = el("article", "story-card" + (shut ? " e-incuiat" : ""));
     item.setAttribute("data-id", story.id);
     var link = el("a", "story-link");
     link.href = "poveste.html?id=" + encodeURIComponent(story.id);
+    if (shut) link.addEventListener("click", function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      Cont.showLock("povesti", showFree);
+    });
 
     var cover = el("div", "story-cover");
     var img = el("img");
@@ -100,6 +106,7 @@
     img.decoding = "async";
     cover.appendChild(img);
     var tags = el("div", "story-tags");
+    if (!shut && Iamlio.limited()) tags.appendChild(el("span", "story-tag e-gratuit", "Gratuit"));
     if (story.id === featuredId) tags.appendChild(el("span", "story-tag story-featured", "⭐ Povestea săptămânii"));
     if (isNew(story)) tags.appendChild(el("span", "story-tag story-new", "Nou"));
     var first = categories[(story.categories || [])[0]];
@@ -107,7 +114,7 @@
     cover.appendChild(tags);
     var page = Iamlio.savedPage(story.id);
     if (page && page < story.pages + 1) cover.appendChild(el("span", "story-resume", "Continuă · pagina " + page));
-    cover.appendChild(el("span", "story-play", "▶"));
+    cover.appendChild(shut ? Cont.badge() : el("span", "story-play", "▶"));
     link.appendChild(cover);
 
     // Pe card: copertă, titlu și durată. Restul (contorul, rezumatul) e mic și discret, pentru părinți.
@@ -135,6 +142,18 @@
       target.focus();
     }));
     return item;
+  }
+
+  // „Arată-mi ce e deschis”: toate filtrele deoparte, iar poveștile gratuite sunt primele.
+  function showFree() {
+    filters = { categorie: "", durata: "", favorite: false, cauta: "" };
+    searchInput.value = "";
+    syncFilters();
+    showStories();
+    var first = grid.querySelector(".story-card:not(.e-incuiat) .story-link");
+    if (!first) return;
+    first.scrollIntoView({ block: "center" });
+    first.focus({ preventScroll: true });
   }
 
   function emptyState() {
@@ -193,7 +212,8 @@
   function showStories() {
     saveFilters();
     var shown = stories.filter(matches).sort(function (a, b) {
-      return (b.id === featuredId) - (a.id === featuredId); // povestea săptămânii prima
+      return Iamlio.locked("povesti", a.id) - Iamlio.locked("povesti", b.id) || // întâi ce e deschis
+        (b.id === featuredId) - (a.id === featuredId); // povestea săptămânii prima
     });
     grid.textContent = "";
     if (!stories.length) {
@@ -288,8 +308,10 @@
   }
 
   // Poveștile apar imediat ce vine lista; contorul „citită de X ori” se adaugă după, când (și dacă) răspunde.
-  loadIndex(true)
-    .then(function (library) {
+  Promise.all([loadIndex(true), window.Cont && Cont.ready])
+    .then(function (both) {
+      var library = both[0];
+      if (window.Cont) Cont.onChange(showStories);
       stories = library.stories || [];
       featuredId = weeklyStory(stories);
       (library.categories || []).forEach(function (c) { categories[c.id] = c; });
@@ -341,7 +363,7 @@
   var picksBtn = document.getElementById("lio-picks");
   picksBtn.addEventListener("click", function () {
     var last = Iamlio.readSetting(LAST_PICK, "");
-    var choices = stories.filter(function (s) { return s.id !== last; });
+    var choices = stories.filter(function (s) { return s.id !== last && !Iamlio.locked("povesti", s.id); });
     var pick = choices[Math.floor(Math.random() * choices.length)];
     if (!pick) return;
     Iamlio.writeSetting(LAST_PICK, pick.id);

@@ -200,10 +200,12 @@
     if (!menuVoices) load();
     var unit = unitOf(id);
     var name = unit && fileOf(unit);
+    if (files[name] && !given(files[name], id)) delete files[name]; // fișierul de atunci avea doar lecțiile gratuite
     if (!unit || (files[name] && voices[name] && (!files[name].replici || !Tehnici.load()))) return null;
     return Promise.all([files[name] || J.json("assets/lectii/" + name + ".json"), voices[name] || J.voices("assets/audio/manifeste/" + name + ".json")])
       .then(function (data) {
         if (!data[0].lectii) throw new Error("lecția nu s-a încărcat");
+        if (!given(data[0], id)) throw Object.assign(new Error("încuiat"), { locked: true });
         return Promise.resolve(data[0].replici && Tehnici.load()).then(function () {
           if (!playable(unit, data[0], id)) { // meniul (sau codul) din fila asta e mai vechi decât lecțiile
             if (J.refresh("lipsa-" + id)) return new Promise(function () {});
@@ -215,6 +217,14 @@
           voices[name] = data[1];
         });
       });
+  }
+
+  // Fără abonament, serverul trimite din fișier doar lecțiile gratuite.
+  function given(content, id) { return !(window.Cont && Cont.isOn()) || !!(by(content.lectii, id) || lessonsOf(content, id)); }
+
+  function lessonsOf(content, review) { // recapitularea are nevoie de toate lecțiile unității
+    var unit = unitOf(review);
+    return unit && unit.rec === review && unit.lessons.every(function (id) { return by(content.lectii, id); });
   }
 
   function playable(unit, content, id) {
@@ -274,6 +284,8 @@
     return Iamlio.starsFor("lectie-" + id) > 0 && !(lesson && lesson.refacuta && !Iamlio.firstDay("lectie-" + id));
   }
 
+  function shut(id) { return Iamlio.locked("lectii", id); }
+
   function stops(unit) { return unit.lessons.concat(unit.rec); }
 
   // Oprirea de după: întâi ce nu e terminat din aceeași materie, altfel nimic (meniul le arată pe toate).
@@ -283,7 +295,7 @@
     units.forEach(function (u) { if (fileOf(u) === fileOf(unit)) path = path.concat(stops(u)); });
     var at = path.indexOf(id);
     var rest = path.slice(at + 1).concat(path.slice(0, at));
-    return rest.filter(function (x) { return !finished(x); })[0] || null;
+    return rest.filter(function (x) { return !finished(x) && !shut(x); })[0] || null;
   }
 
   function classicReview(unit, content, saved) {
@@ -349,7 +361,7 @@
 
   function stop(id, unit, current) {
     var lesson = by(lessons, id);
-    var node = button("lesson" + (lesson ? "" : " recapitulare") + (current ? " e-aici" : ""));
+    var node = button("lesson" + (lesson ? "" : " recapitulare") + (current ? " e-aici" : "") + (shut(id) ? " e-incuiat" : ""));
     node.dataset.sunet = "";
     node.dataset.lesson = id;
     var picture = el("span", "lesson-icon", lesson ? lesson.icon : "🏆");
@@ -357,6 +369,8 @@
     node.appendChild(picture);
     node.appendChild(J.fill(el("span", "lesson-title"), lesson ? lesson.title : "Recapitulare"));
     node.appendChild(J.starRow(Iamlio.starsFor("lectie-" + id)));
+    if (shut(id)) node.appendChild(Cont.badge());
+    else if (Iamlio.limited()) node.appendChild(el("span", "e-gratuit", "Gratuit"));
     node.addEventListener("click", function () { J.enter(id); });
     if (current) {
       var lio = J.image("lio-arata");
@@ -393,6 +407,11 @@
 
     var mine = units.filter(function (u) { return u.age === age && u.subject === subject.id; });
     var path = mine.reduce(function (all, u) { return all.concat(stops(u)); }, []);
+    if (Iamlio.limited()) { // „Continuă” propune doar ce e deschis: la materia aleasă sau, dacă acolo nu e nimic, la vârsta aleasă
+      var free = path.filter(function (id) { return !shut(id); });
+      path = free.length ? free : lessons.filter(function (l) { return l.age === age && !shut(l.id); }).map(function (l) { return l.id; });
+      mine.sort(function (a, b) { return !stops(b).every(shut) - !stops(a).every(shut); });
+    }
     var fresh = path.filter(function (id) { return !finished(id); })[0];
     // totul e terminat: Lio propune ce are cele mai puține stele
     var current = fresh || path.slice().sort(function (a, b) { return Iamlio.starsFor("lectie-" + a) - Iamlio.starsFor("lectie-" + b); })[0];
@@ -414,7 +433,8 @@
     arrow.setAttribute("aria-hidden", "true");
     go.appendChild(arrow);
     go.addEventListener("click", function () { J.enter(current); });
-    way.appendChild(go);
+    if (Iamlio.limited()) go.appendChild(el("span", "e-gratuit", "Gratuit"));
+    if (current) way.appendChild(go);
 
     mine.forEach(function (unit) {
       var done = Iamlio.unitDone(unit);
@@ -469,6 +489,9 @@
     trouble: "Lecția nu a ajuns până la Lio. Verifică internetul și mai încearcă o dată.",
     menuTrouble: "Lecțiile nu au ajuns până la Lio. Verifică internetul și mai încearcă o dată.",
     fetch: fetchFor,
+    kind: "lectii",
+    locked: shut,
+    free: function () { var go = document.querySelector(".continua"); if (go) { go.scrollIntoView({ block: "center" }); go.focus(); } },
     resume: true, // o lecție părăsită la mijloc se reia în aceeași zi de unde a rămas
     arrive: function (id) { // legătura directă: și meniul se deschide la materia și vârsta lecției
       var unit = unitOf(id);

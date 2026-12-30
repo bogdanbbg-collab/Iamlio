@@ -113,6 +113,28 @@ abonament-activ, plata-esuata, anulare, retragere, cont-sters. Cele de serviciu 
   Pe un dispozitiv cu alt cont, progresul nu se amestecă fără întrebare.
 - În `oprit`, singurul lucru nou permis e nimic.
 
+### Precizări din construirea interfeței (completează secțiunile 1, 5 și 8)
+
+- **Stage**: `scripts/interfata.py`, chemat de două ori din `cmd_stage` (`prepare` înainte de amprente, `finish` după `seo.py`). La `oprit` scoate
+  paginile noi, `cont.js`, `cont-pagini.js` și `cont.css`. Altfel pune `<script … cont.js data-mod="…">` după `iamlio.js`, scrie cifrele și
+  completează `assets/cont.json` (ce a scris deja serverul rămâne). La `proba`, conținutul paginilor noi stă în `<template id="proba">`, cu noindex.
+  La `pornit` schimbă textele după `texte.json`, pune legăturile în subsol și în sitemap, iar `confidentialitate-conturi.html` ia locul paginii vechi.
+- `pornit` se oprește cât timp există `[DE COMPLETAT: …]` în paginile noi. `ABONAMENT_TEST=1` sare peste oprire și e **doar pentru teste**.
+- `stare` mai are `cont`: un identificator public și stabil al contului (nu emailul, nu id-ul din bază). Interfața ține minte cu el al cui e
+  progresul de pe dispozitiv. Dacă lipsește, folosește o amprentă a emailului, care se schimbă odată cu emailul.
+- `pana_la`: secunde UTC sau text ISO. La `plata-esuata` e sfârșitul zilelor de răgaz. Un abonament anulat care încă merge poate fi
+  `anulat` sau `proba`/`activ` cu `se_reinnoieste: false`; interfața le arată la fel.
+- `progres`, câmpul `date`: `{v: 1, progres: {v, a}, unitati: [id], favorite: {id: [1 sau 0, secunde]}, pagini: {id: [pagina, secunde]}}`. Unirea: `progres` ca
+  `Iamlio.mergeProgress`, `unitati` adunate, la `favorite` și `pagini` câștigă timpul mai mare (la egalitate, valoarea mai mare). Serverul face aceeași unire.
+- Adresele din mailuri: `cont/#confirmare=<cod>`, `cont/#parola-noua=<cod>`, `cont/#email-nou=<cod>` (ultimul se trimite tot la `confirmare`).
+- Întoarcerea de la Stripe: `cont/?abonare=gata` și `cont/?abonare=renuntat`.
+- `inregistrare` și `porneste` primesc și `versiune_termeni`; `porneste` primește și `incepere_imediata: true` (acordul bifat, de păstrat ca dovadă).
+- `retragere` poate răspunde cu `primit` (data și ora înregistrării), arătat în pagină. Merge fără intrare în cont.
+- Retragerea înseamnă **toți banii înapoi**: nu folosim excepția pentru conținut digital (vezi `SURSE-LEGALE.md`).
+- Lista dispozitivelor nu are cerere în API: pagina are doar „Ieși din cont” și „Ieși de pe toate dispozitivele”.
+- Fișierele filtrate de jocuri și lecții păstrează restul câmpurilor (`versiune`, replicile). O poveste personalizată aprobată, deschisă cu linkul ei,
+  nu se încuie.
+
 ## 9. Ce trebuie de la proprietar
 
 Pentru probă: `STRIPE_SECRET_KEY` (test). Înainte de `pornit`: firma (denumire, CUI, adresă), contul Stripe verificat, baza MySQL, căsuța de mail,

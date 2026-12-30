@@ -110,6 +110,10 @@ confirmă; cercul se repetă până nu mai rămâne nimic grav. Agenții sunt î
     rezumat, ce învață copilul, textul complet, date structurate și copertă (Open Graph); stil în `assets/css/pagina.css`
   - `sitemap.xml`, `robots.txt`, `llms.txt`, `llms-full.txt` (generate la publicare de `scripts/seo.py`)
   - `stories/<id>/` — poveștile
+  - conturile și abonamentul (`planificare/conturi/SPEC.md`; se publică doar la `ABONAMENT=proba|pornit`): `assets/js/cont.js` (starea, încuietorile,
+    progresul din cont), `assets/js/cont-pagini.js`, `assets/css/cont.css`, `abonament/`, `cont/`, `termeni.html`, `retragere.html`,
+    `confidentialitate-conturi.html`
+- `scripts/interfata.py` — paginile conturilor la publicare și cifrele (`<span data-cifra="lectii"></span>`: niciun număr scris de mână)
 - `scripts/stories.py` — `optimize` | `validate` | `audio` | `verify-audio` | `index` | `all`
 - `scripts/seo.py` — tot ce ajută la găsirea în Google și în asistenții AI (paginile statice, sitemap, llms.txt,
   datele structurate; codurile de verificare din variabilele `GOOGLE_SITE_VERIFICATION` și `BING_SITE_VERIFICATION`)

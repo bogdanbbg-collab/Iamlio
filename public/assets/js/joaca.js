@@ -1062,17 +1062,33 @@ window.Joaca = (function () {
   function open(id) {
     var mine = ++opening;
     trouble("");
+    if (id && closed(id)) { // o legătură directă spre ceva încuiat: rămâne meniul, cu lacătul peste el
+      openNow("");
+      return;
+    }
     var waiting = id ? together([replies(), config.fetch(id)]) : null;
     if (!waiting) {
       openNow(id);
       return;
     }
     stopVoice();
-    waiting.then(function () { if (mine === opening) openNow(id); }, function () {
+    waiting.then(function () { if (mine === opening) openNow(id); }, function (error) {
       if (mine !== opening) return;
       openNow("", true);
+      if (error && error.locked) { // serverul nu o mai dă (abonamentul s-a încheiat între timp)
+        Cont.refresh();
+        Cont.showLock(config.kind, config.free);
+        return;
+      }
       trouble(config.trouble, function () { enter(id); });
     });
+  }
+
+  function closed(id) {
+    if (!config.locked || !config.locked(id)) return false;
+    stopVoice();
+    Cont.showLock(config.kind, config.free);
+    return true;
   }
 
   // Ceva n-a mers: spune ce, cu un buton de încercat din nou. Fără text, mesajul dispare.
@@ -1107,6 +1123,7 @@ window.Joaca = (function () {
       moveSound($("sunete"));
       drawMenu();
       window.scrollTo(0, menuTop);
+      if (window.Cont) Cont.onMenu();
       return;
     }
     fill($("game-title"), game.title);
@@ -1133,12 +1150,14 @@ window.Joaca = (function () {
 
   // Din meniu: jocul are pasul lui în istoric, însemnat ca să știm că „Ieși” se poate întoarce pe el.
   function enter(id) {
+    if (closed(id)) return;
     location.hash = id;
     history.replaceState({ dinMeniu: true }, "");
   }
 
   // Din final sau din alegerea nivelului, fără un pas nou în istoric: „înapoi” duce tot la meniu.
   function swap(id) {
+    if (closed(id)) return;
     history.replaceState(history.state, "", location.pathname + "#" + id); // paginile au <base>: „#…” singur ar duce la prima pagină
     open(id);
   }
@@ -1253,7 +1272,7 @@ window.Joaca = (function () {
   // La pornire: meniul, apoi activitatea din adresă. Fără conținut, un mesaj și un buton de încercat din nou.
   function boot() {
     var wanted = location.hash;
-    Promise.all([config.load(), quietReplies()])
+    Promise.all([config.load(), quietReplies(), window.Cont && Cont.ready])
       .then(function () {
         fromAddress();
         route();
@@ -1270,6 +1289,7 @@ window.Joaca = (function () {
   // options: { find(id, ce a ținut minte game.keep()), drawMenu(age), greeting, other: butonul de la final către meniu,
   // load(): Promise cu conținutul meniului, fetch(id): cu ce mai trebuie descărcat pentru id; amândouă dau null când nu
   // mai e nimic de adus și resping când nu se poate; trouble, menuTrouble: ce scrie atunci,
+  // kind, locked(id), free(): ce e încuiat fără abonament și cum se ajunge la ce e deschis (cont.js),
   // arrive(id): pagina a fost deschisă direct la această activitate }
   function start(options) {
     config = options;
@@ -1303,6 +1323,7 @@ window.Joaca = (function () {
     if ($("sunete")) Efecte.soundButton($("sunete"));
     greet(options.greeting);
     window.addEventListener("hashchange", route);
+    if (window.Cont) Cont.onChange(function () { if (!game) drawMenu(); });
     markAge();
     boot();
   }

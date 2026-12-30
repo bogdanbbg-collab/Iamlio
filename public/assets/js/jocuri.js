@@ -37,10 +37,12 @@
     if (!LEVELS.length) return load().then(function () { return fetchFor(id); });
     var g = levelled(id);
     var name = g && g.fisier;
+    if (files[name] && !levelsOf(g, files[name]).length) delete files[name]; // fișierul de atunci avea doar jocurile gratuite
     if (!g || (files[name] && voices[name] && !(g.tehnica && Tehnici.load()))) return null;
     return Promise.all([files[name] || J.json("assets/jocuri/" + name + ".json"),
       voices[name] || J.voices("assets/audio/manifeste/joc-" + name + ".json"), g.tehnica && Tehnici.load()]).then(function (data) {
       if (!data[0].jocuri) throw new Error("jocul nu s-a încărcat");
+      if (window.Cont && Cont.isOn() && !levelsOf(g, data[0]).length) throw Object.assign(new Error("încuiat"), { locked: true });
       if (!playable(g, data[0])) { // meniul (sau codul) din fila asta e mai vechi decât jocurile
         if (J.refresh("lipsa-" + g.id)) return new Promise(function () {});
         throw new Error("jocul nu se potrivește cu pagina");
@@ -201,7 +203,8 @@
   }
 
   function tileFor(g) {
-    var tile = button("tile");
+    var shut = Iamlio.locked("jocuri", g.id);
+    var tile = button("tile" + (shut ? " e-incuiat" : ""));
     tile.dataset.sunet = "";
     tile.dataset.game = g.id;
     tile.style.setProperty("--tint", g.color);
@@ -212,6 +215,8 @@
     text.appendChild(levelBadges(g));
     var scene = el("span", "tile-scene fundal-" + g.scene);
     scene.appendChild(icon);
+    if (shut) scene.appendChild(Cont.badge());
+    else if (Iamlio.limited()) scene.appendChild(el("span", "e-gratuit", "Gratuit"));
     tile.appendChild(scene);
     tile.appendChild(text);
     tile.addEventListener("click", function () { J.enter(g.id); });
@@ -226,6 +231,9 @@
     menuTrouble: "Jocurile nu au ajuns până la Lio. Verifică internetul și mai încearcă o dată.",
     fetch: fetchFor,
     find: find,
+    kind: "jocuri",
+    locked: function (id) { var g = levelled(id); return !!g && Iamlio.locked("jocuri", g.id); },
+    free: function () { var tile = document.querySelector(".tile:not(.e-incuiat)"); if (tile) { tile.scrollIntoView({ block: "center" }); tile.focus(); } },
     arrive: function (id) {
       var g = levelled(id);
       if (g) Iamlio.writeSetting("iamlio-varsta", g.age);
@@ -233,7 +241,9 @@
     drawMenu: function (age) {
       var tiles = document.getElementById("tiles");
       tiles.textContent = "";
-      LEVELS.filter(function (g) { return g.age === age; }).forEach(function (g) { tiles.appendChild(tileFor(g)); });
+      var mine = LEVELS.filter(function (g) { return g.age === age; });
+      if (Iamlio.limited()) mine.sort(function (a, b) { return Iamlio.locked("jocuri", a.id) - Iamlio.locked("jocuri", b.id); }); // întâi ce e deschis
+      mine.forEach(function (g) { tiles.appendChild(tileFor(g)); });
       tiles.style.setProperty("--n", tiles.children.length);
     }
   });
