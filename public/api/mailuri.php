@@ -130,7 +130,7 @@ function mail_scris($sablon, $d, $utilizator)
         case 'bun-venit':
             return ['Bine ai venit pe Iamlio!', 'Contul tău e gata',
                 ['De acum, stelele, abțibildurile și poveștile preferate ale copilului se păstrează în cont și se văd pe orice dispozitiv.',
-                    'Partea gratuită e a ta oricând. Ca să deschizi toate poveștile, jocurile și lecțiile, poți încerca abonamentul 7 zile gratuit.'],
+                    'Partea gratuită e a ta oricând. Ca să deschizi toate poveștile, jocurile și lecțiile, poți încerca accesul complet, 7 zile gratuit.'],
                 ['Deschide contul', $cont], $ajutor];
         case 'resetare':
             return ['Parolă nouă pentru contul tău', 'Alege o parolă nouă',
@@ -166,35 +166,35 @@ function mail_scris($sablon, $d, $utilizator)
                 ['Toate poveștile, jocurile și lecțiile sunt deschise. Distracție plăcută!', $plata, $cumAnulezi], ['Contul meu', $cont], $ajutor];
         case 'proba-se-termina':
             return ['Proba gratuită se termină pe ' . data_ro($d['prima_plata'] ?? 0), 'Mai sunt câteva zile din probă',
-                ['Proba gratuită se termină pe ' . data_ro($d['prima_plata'] ?? 0) . '. De atunci, abonamentul costă ' . $pret . ' pe lună și se reînnoiește singur.',
+                ['Proba gratuită se termină pe ' . data_ro($d['prima_plata'] ?? 0) . '. De atunci, accesul complet costă ' . $pret . ' pe lună și se reînnoiește singur.',
                     'Dacă vrei să continui, nu trebuie să faci nimic. Dacă nu, anulează înainte de această dată și nu plătești nimic.', $cumAnulezi],
                 ['Contul meu', $cont], $ajutor];
         case 'abonament-activ':
-            return ['Abonamentul tău e activ', 'Mulțumim că ești alături de Lio!',
-                ['Abonamentul lunar e activ: ' . $pret . ' pe lună. Următoarea plată e pe ' . data_ro($d['pana_la'] ?? 0) . '.',
+            return ['Accesul complet e activ', 'Mulțumim că ești alături de Lio!',
+                ['Accesul complet e activ: ' . $pret . ' pe lună. Următoarea plată e pe ' . data_ro($d['pana_la'] ?? 0) . '.',
                     'Facturile și cardul le găsești în pagina contului. ' . $cumAnulezi], ['Contul meu', $cont], $ajutor];
         case 'plata-esuata':
-            return ['Plata abonamentului nu a reușit', 'Plata nu a reușit',
+            return ['Plata pentru accesul complet nu a reușit', 'Plata nu a reușit',
                 ['Banca nu a aprobat plata de ' . $pret . '. Se întâmplă des: un card expirat sau prea puțini bani pe el.',
                     'Totul rămâne deschis până pe ' . data_ro($d['pana_la'] ?? 0) . '. Verifică sau schimbă cardul din pagina contului; plata se încearcă din nou singură.'],
-                ['Schimbă cardul', $cont], 'Dacă nu mai vrei abonamentul, îl poți anula din aceeași pagină. ' . $ajutor];
+                ['Schimbă cardul', $cont], 'Dacă nu mai vrei accesul complet, îl poți anula din aceeași pagină. ' . $ajutor];
         case 'anulare':
             $pana = (int) ($d['pana_la'] ?? 0);
-            return ['Abonamentul a fost anulat', 'Abonamentul e anulat',
-                [$pana > time() ? 'Nu mai plătești nimic. Totul rămâne deschis până pe ' . data_ro($pana) . '.' : 'Nu mai plătești nimic. Abonamentul s-a încheiat.',
+            return ['Accesul complet a fost anulat', 'Ai anulat accesul complet',
+                [$pana > time() ? 'Nu mai plătești nimic. Totul rămâne deschis până pe ' . data_ro($pana) . '.' : 'Nu mai plătești nimic. Accesul complet s-a încheiat.',
                     'După aceea, contul și progresul copilului rămân, cu partea gratuită. Te poți răzgândi oricând, din pagina contului.'],
                 ['Contul meu', $cont], $ajutor];
         case 'retragere':
             return ['Am primit cererea ta de retragere', 'Cererea de retragere a fost primită',
                 ['Am înregistrat retragerea din contract pe ' . data_ro($d['timp'] ?? 0) . ', la ora ' . date('H:i', (int) ($d['timp'] ?? 0))
                     . '. Numărul cererii: ' . ($d['numar'] ?? '') . '.',
-                    !empty($d['oprit']) ? 'Abonamentul s-a oprit și nu se mai ia nicio plată.' : 'Verificăm cererea și îți răspundem la această adresă.',
+                    !empty($d['oprit']) ? 'Accesul complet s-a oprit și nu se mai ia nicio plată.' : 'Verificăm cererea și îți răspundem la această adresă.',
                     'Dacă ai plătit, banii se întorc pe același card, în cel mult 14 zile de la cerere.'],
                 null, 'Păstrează acest mail ca dovadă. Dacă nu ai trimis tu cererea, scrie-ne la contact@iamlio.ro.'];
         case 'cont-sters':
             return ['Contul tău a fost șters', 'Contul a fost șters',
-                ['Contul tău Iamlio și progresul din el au fost șterse. Dacă aveai un abonament, s-a oprit și nu se mai ia nicio plată.',
-                    'Facturile rămân la procesatorul de plăți, cât cere legea.', 'Ne-a părut bine că ați stat cu Lio!'], null, $ajutor];
+                ['Contul tău Iamlio și progresul din el au fost șterse. Dacă aveai acces complet, s-a oprit și nu se mai ia nicio plată.',
+                    'Facturile rămân la procesatorul de plăți, cât cere legea.', 'Mulțumim că ați stat cu Lio!'], null, $ajutor];
         case 'proba-mail':
             return ['Mail de probă de la Iamlio', 'Mailurile merg!', ['Dacă citești asta, site-ul poate trimite mailuri.'], null, 'Trimis din panoul de administrare.'];
     }

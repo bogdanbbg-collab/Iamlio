@@ -406,6 +406,13 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           SMTP_FROM: ${{ secrets.SMTP_FROM }}
+          # cine ține site-ul, pentru paginile legale (repository-ul e public, deci nu stau în cod)
+          OPERATOR_NUME: ${{ secrets.OPERATOR_NUME }}
+          OPERATOR_ADRESA: ${{ secrets.OPERATOR_ADRESA }}
+          OPERATOR_EMAIL: ${{ secrets.OPERATOR_EMAIL }}
+          OPERATOR_TELEFON: ${{ secrets.OPERATOR_TELEFON }}
+          OPERATOR_FORMA: ${{ secrets.OPERATOR_FORMA }}
+          OPERATOR_CUI: ${{ secrets.OPERATOR_CUI }}
         run: |
           if [ ! -f scripts/abonament.py ]; then # la revenirea la o versiune de dinainte de conturi
             [ -z "$ABONAMENT" ] || [ "$ABONAMENT" = "oprit" ] || echo "::warning::versiunea aleasă nu are conturi; site-ul se urcă fără ele"
