@@ -26,6 +26,9 @@ def handwritten(text):
     return found + re.findall(r"\b\d+[.,]\d+ ?(?:lei|ron)\b|\b(?:șapte|7) zile (?:de probă|gratuit)", text, re.I)
 
 
+OPERATOR = {"OPERATOR_NUME": "Ion Exemplu & Fiul", "OPERATOR_ADRESA": "Strada Mostrei 1"}
+
+
 class Site(unittest.TestCase):
     """O copie mică a site-ului: paginile, fără imagini și voci."""
 
@@ -120,16 +123,57 @@ class Moduri(Site):
 class Completat(Site):
     def test_locurile_de_completat_opresc_pornirea(self):
         if not interfata.blanks():
-            self.skipTest("toate datele firmei sunt completate")
+            self.skipTest("totul e completat")
         with self.assertRaises(SystemExit) as stop:
             self.make("pornit", test="")
-        self.assertIn("denumirea firmei", str(stop.exception))
+        self.assertIn("DE COMPLETAT", str(stop.exception))
+        self.assertIn("OPERATOR_NUME", str(stop.exception))
         self.make("proba", test="")  # proba merge și fără ele
 
     def test_fara_locuri_goale_porneste(self):
-        with mock.patch.object(interfata, "blanks", return_value=[]):
+        with mock.patch.object(interfata, "blanks", return_value=[]), mock.patch.dict(os.environ, OPERATOR):
             self.make("pornit", test="")
         self.assertIn("Stripe", self.read("confidentialitate.html"))
+
+
+class Operator(Site):
+    PAGES = ("termeni.html", "retragere.html", "confidentialitate.html")
+
+    def run_with(self, wanted="pornit", **more):
+        with mock.patch.object(interfata, "blanks", return_value=[]), mock.patch.dict(os.environ, {**OPERATOR, **more}):
+            self.make(wanted, test="")
+
+    def test_fara_nume_sau_adresa_nu_porneste(self):
+        for name in ("OPERATOR_NUME", "OPERATOR_ADRESA"):
+            with self.assertRaises(SystemExit) as stop:
+                self.run_with(**{name: " "})
+            self.assertIn(name, str(stop.exception))
+
+    def test_persoana_fizica(self):
+        self.run_with()
+        for name in self.PAGES:
+            self.assertIn("Ion Exemplu &amp; Fiul", self.read(name))
+            self.assertIn("Strada Mostrei 1", self.read(name))
+            self.assertNotRegex(self.read(name), r"CUI|EXEMPLU|PFA", name)
+            self.assertNotRegex(self.read(name), r'data-operator="[a-z]+">(?=</span>)(?<!telefon">)', name)
+
+    def test_forma_si_cui_apar_peste_tot(self):
+        self.run_with(OPERATOR_FORMA="PFA", OPERATOR_CUI="12345")
+        for name in self.PAGES:
+            self.assertIn("Ion Exemplu &amp; Fiul PFA, CUI 12345", self.read(name), name)
+
+    def test_in_proba_doar_exemple(self):
+        self.run_with("proba")
+        text = self.read("termeni.html")
+        self.assertIn("[EXEMPLU: numele creatorului]", text)
+        self.assertNotIn("Ion Exemplu", text)
+
+    def test_drepturile_raman_iar_statutul_nu_e_discutat(self):
+        for name in ("termeni.html", "retragere.html", interfata.PRIVACY):
+            text = (PUBLIC / name).read_text(encoding="utf-8")
+            self.assertNotRegex(text, r"(?i)autorizat|persoană fizică|fără firmă|nu sunt (?:comerciant|profesionist)|ca particular", name)
+            self.assertNotRegex(re.sub(r"<[^>]+>", "", text), r"\b(?:[Nn]oi|noastr[ăe]|nostru|scrie-ne|păstrăm|folosim|răspundem)\b", name)
+        self.assertIn("toate drepturile pe care legea le dă unui consumator", (PUBLIC / "termeni.html").read_text(encoding="utf-8"))
 
 
 class Cifre(Site):

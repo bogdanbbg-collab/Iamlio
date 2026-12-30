@@ -301,7 +301,7 @@ test("bun venit: la a doua pagină, o dată pe zi, cu cifrele site-ului; nicioda
   await p.locator(".e-bun-venit").waitFor({ timeout: 6000 });
   const text = await p.locator(".e-bun-venit").innerText();
   for (const n of ["povesti", "jocuri", "lectii"]) assert.ok(text.includes(String(on.config.cifre[n])), n);
-  assert.match(text, /9,99 lei pe lună, reînnoit automat/);
+  assert.match(text, /7 zile gratuit, apoi 9,99 lei pe lună, reînnoit automat până anulezi/);
   await audit(p, "bun venit");
   await p.getByText("Mai târziu").click();
   await p.reload();
@@ -414,7 +414,8 @@ test("proba: acordul e cerut, butonul spune prețul, pleacă doar spre Stripe; �
   const p = await open("/cont/", { who: NOU });
   await heading(p, "Contul tău");
   const go = p.locator("#abonament form .pill");
-  assert.match(await go.innerText(), /9,99 lei pe lună/);
+  assert.equal((await go.innerText()).trim(), "Comandă cu obligație de plată");
+  assert.match(await p.locator("#abonament").innerText(), /7 zile gratuit, apoi 9,99 lei pe lună[\s\S]*Prima plată: pe \d+ \S+ \d{4}[\s\S]*reînnoiește automat[\s\S]*până anulezi/);
   on.cereri.length = 0;
   await go.click();
   assert.equal(on.cereri.filter((c) => c.f === "porneste").length, 0, "fără bifă nu pleacă");
@@ -451,20 +452,20 @@ test("o adresă care nu e a Stripe nu se deschide", async () => {
 
 test("anulare din două apăsări, fără motive, apoi reluare", async () => {
   const p = await open("/cont/", { who: ANA });
-  await p.getByRole("button", { name: "Anulează abonamentul" }).click();
+  await p.getByRole("button", { name: "Anulează accesul complet" }).click();
   assert.match(await p.locator(".cont-sigur").innerText(), /rămâne deschis până pe/);
   assert.equal(await p.locator(".cont-sigur input").count(), 0);
   await p.getByRole("button", { name: "Da, anulează" }).click();
-  await p.getByText("Abonamentul e anulat").waitFor();
+  await p.getByText("Accesul complet e anulat").waitFor();
   assert.equal(on.conturi[ANA].abonament.se_reinnoieste, false);
-  await p.getByRole("button", { name: "Reia abonamentul" }).click();
+  await p.getByRole("button", { name: "Reia accesul complet" }).click();
   await p.getByText("merge mai departe").waitFor();
   assert.equal(on.conturi[ANA].abonament.se_reinnoieste, true);
   await closeAll();
 });
 
 test("fiecare stare a abonamentului arată ce se poate face", async () => {
-  const want = { proba: "Anulează abonamentul", activ: "Card și facturi", "plata-esuata": "Schimbă cardul", anulat: "Reia abonamentul", expirat: "Comandă cu plată: 9,99 lei pe lună" };
+  const want = { proba: "Anulează accesul complet", activ: "Card și facturi", "plata-esuata": "Schimbă cardul", anulat: "Reia accesul complet", expirat: "Comandă cu obligație de plată" };
   for (const [state, label] of Object.entries(want)) {
     const who = `${state}@exemplu.ro`;
     on.cont(who);
@@ -504,7 +505,7 @@ test("retragerea: fără cont, întâi declarația, apoi „Confirmă retragerea
   await p.getByRole("button", { name: "Confirmă retragerea" }).click();
   await p.getByText("Am primit retragerea ta").waitFor();
   await p.getByText("A1B2C3D4").waitFor();
-  await p.getByText("Verificăm cererea").waitFor();
+  await p.getByText("O verific și îți răspund").waitFor();
   assert.deepEqual(on.retrageri, [{ nume: "Ana Pop", email: ANA, confirmare: true }]);
   await closeAll();
 });
@@ -616,7 +617,7 @@ test("fără localStorage: contul merge, progresul vine de pe server", async () 
 const VIEWS = {
   "abonament": ["/abonament/"], "intrare": ["/cont/#intrare"], "înregistrare": ["/cont/#inregistrare", async (p) => p.locator("form .pill").click()],
   "contul fără abonament": ["/cont/", null, "gol@exemplu.ro"],
-  "contul abonat": ["/cont/", async (p) => { await p.locator("summary").evaluateAll((all) => all.forEach((n) => n.click())); await p.getByRole("button", { name: "Anulează abonamentul" }).click(); }, ANA],
+  "contul abonat": ["/cont/", async (p) => { await p.locator("summary").evaluateAll((all) => all.forEach((n) => n.click())); await p.getByRole("button", { name: "Anulează accesul complet" }).click(); }, ANA],
   "retragere": ["/retragere.html"], "termeni": ["/termeni.html"], "confidențialitate": ["/confidentialitate.html"],
   "jocuri": ["/jocuri/"], "lecții": ["/invata/"], "biblioteca": ["/povesti/"], "acasă": ["/"], "poveste încuiată": [`/poveste.html?id=${LOCKED_STORY}`],
   "încuiat": ["/jocuri/", async (p) => p.locator(".tile.e-incuiat").first().click()],

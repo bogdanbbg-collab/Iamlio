@@ -351,7 +351,7 @@
     show("Contul tău", [
       note && p("cont-nota", note),
       C.conflict() && whose(),
-      section("Abonament", subscription(state), "abonament"),
+      section("Accesul tău", subscription(state), "abonament"),
       section("Progresul copilului", [p("", "Stelele, abțibildurile, poveștile favorite și pagina la care ați rămas se salvează singure în cont. Intră cu același cont pe alt dispozitiv și continuați de acolo.")]),
       section("Intrarea în cont", [
         p("", "Emailul: ", strong(state.email || "")),
@@ -366,8 +366,8 @@
         p("", "Primești un fișier cu tot ce păstrăm despre contul tău."),
         action("pill pill-alt", "Descarcă datele", function () { return C.api("cont", "date"); }, download),
         fold("Șterge contul", [
-          p("", "Se șterg contul și progresul copilului, iar abonamentul se oprește imediat. Nu mai putem aduce nimic înapoi. Facturile rămân la Stripe, cum cere legea."),
-          state.abonament.stare !== "fara" && p("", "Vrei doar să nu mai plătești? Anulează abonamentul mai sus: contul și progresul rămân."),
+          p("", "Se șterg contul și progresul copilului, iar plata lunară se oprește imediat. Nimic nu mai poate fi adus înapoi. Facturile rămân la Stripe, cum cere legea."),
+          state.abonament.stare !== "fara" && p("", "Vrei doar să nu mai plătești? Anulează accesul complet mai sus: contul și progresul rămân."),
           deleteForm()
         ])
       ])
@@ -386,19 +386,22 @@
       button("pill pill-alt", "E tot al nostru, pune-le împreună", choose("uneste"))));
   }
 
-  // ---------- abonamentul ----------
+  // ---------- accesul complet ----------
 
   function start(state) {
     var trial = state.abonament.proba_disponibila;
+    var first = new Date();
+    if (trial) first.setDate(first.getDate() + (C.config() ? C.config().proba_zile : 7));
     return [
-      trial ? p("", "Încearcă tot, ", strong(trialDays() + " gratuit"), ". Prima plată vine după aceea: ", strong(price() + " pe lună"), ", reînnoit automat, până anulezi. Anulezi de aici, oricând.")
-        : p("", "Deschizi totul cu ", strong(price() + " pe lună"), ", reînnoit automat, până anulezi. Prima plată se face azi. Anulezi de aici, oricând."),
+      trial ? p("", strong("Acces complet: " + trialDays() + " gratuit, apoi " + price() + " pe lună."))
+        : p("", strong("Acces complet: " + price() + " pe lună.")),
+      p("", "Prima plată: ", strong(trial ? "pe " + day(first.toISOString()) : "azi"), trial ? ", dacă pornești azi." : ".", " Se reînnoiește automat și se plătește în fiecare lună, până anulezi. Anulezi de aici, oricând, cu un buton."),
       form([
         check("incepere", ["Vreau ca accesul să înceapă imediat, înainte să treacă cele 14 zile de retragere. Știu că mă pot ", newTab("retragere.html", "retrage"), " în acest timp și că primesc toți banii înapoi."])
-      ], trial ? "Pornește proba, apoi " + price() + " pe lună" : "Comandă cu plată: " + price() + " pe lună", function () {
+      ], "Comandă cu obligație de plată", function () {
         return C.api("abonament", "porneste", { incepere_imediata: true, versiune_termeni: TERMS }).then(stripeOnly);
       }, toStripe),
-      p("cont-mic", "Mergi pe pagina de plată Stripe. Datele cardului nu ajung la noi. ", link("termeni.html", "Termenii abonamentului"))
+      p("cont-mic", "Mergi pe pagina de plată Stripe. Datele cardului nu ajung la noi. ", link("termeni.html", "Termenii, pe înțeles"))
     ];
   }
 
@@ -413,12 +416,12 @@
 
   function cancel(until, trial, now) {
     var box = el("div", "cont-fapta");
-    var first = button("pill pill-alt", "Anulează abonamentul", function () {
+    var first = button("pill pill-alt", "Anulează accesul complet", function () {
       first.hidden = true;
       var ask = el("div", "cont-sigur");
-      ask.appendChild(p("", trial ? "Nu plătești nimic. " : "Nu mai plătești nimic. ", now ? "Abonamentul se oprește pe loc și rămâne partea gratuită." : until ? "Totul rămâne deschis până pe " + until + "." : "Totul rămâne deschis până la sfârșitul perioadei."));
+      ask.appendChild(p("", trial ? "Nu plătești nimic. " : "Nu mai plătești nimic. ", now ? "Accesul complet se oprește pe loc și rămâne partea gratuită." : until ? "Totul rămâne deschis până pe " + until + "." : "Totul rămâne deschis până la sfârșitul perioadei."));
       var yes = action("pill", "Da, anulează", function () { return C.api("abonament", "anuleaza", {}); }, function () {
-        C.refresh().then(function () { account("Abonamentul e anulat. Ți-am trimis și un mail."); });
+        C.refresh().then(function () { account("Accesul complet e anulat. Ți-am trimis și un mail."); });
       });
       add(box, add(ask, add(el("div", "cont-butoane"), yes, button("cont-parinte", "Nu, îl păstrez", function () { ask.remove(); first.hidden = false; first.focus(); }))));
       yes.querySelector("button").focus();
@@ -427,8 +430,8 @@
   }
 
   function resume(until) {
-    return action("pill", "Reia abonamentul", function () { return C.api("abonament", "reia", {}); }, function () {
-      C.refresh().then(function () { account("Abonamentul merge mai departe" + (until ? ". Următoarea plată: " + until + "." : ".")); });
+    return action("pill", "Reia accesul complet", function () { return C.api("abonament", "reia", {}); }, function () {
+      C.refresh().then(function () { account("Accesul complet merge mai departe" + (until ? ". Următoarea plată: " + until + "." : ".")); });
     });
   }
 
@@ -456,7 +459,7 @@
       return [status("bine", "Activ"), p("", "Totul e deschis. Următoarea plată: ", strong(price()), ", pe ", strong(until), "."), cancel(until), portal("Card și facturi"), withdraw()];
     }
     return [s.stare === "expirat" ? status("oprit", "Încheiat") : status("oprit", "Partea gratuită"),
-      s.stare === "expirat" && p("", "Abonamentul s-a încheiat" + (until ? " pe " + until : "") + ". Progresul copilului e păstrat.")].concat(start(state));
+      s.stare === "expirat" && p("", "Accesul complet s-a încheiat" + (until ? " pe " + until : "") + ". Progresul copilului e păstrat.")].concat(start(state));
   }
 
   // Întoarcerea de la Stripe: accesul îl dă doar serverul, după ce Stripe îi confirmă; de obicei în câteva secunde.
@@ -506,7 +509,7 @@
     return form([field({ name: "parola", label: "Scrie parola ca să confirmi", type: "password", auto: "current-password" })], "Șterge contul definitiv",
       function (v) { return C.api("cont", "sterge", { parola: v.parola }); }, function () {
         C.forget();
-        show("Contul e șters", [p("", "Am oprit abonamentul și am șters datele. Stelele strânse pe acest dispozitiv au rămas aici, doar pentru copil."), p("", link("./", "Înapoi la Lio", "pill"))], "lio");
+        show("Contul e șters", [p("", "Plata lunară s-a oprit și am șters datele. Stelele strânse pe acest dispozitiv au rămas aici, doar pentru copil."), p("", link("./", "Înapoi la Lio", "pill"))], "lio");
       });
   }
 
@@ -557,12 +560,12 @@
       else newPassword(code[2]);
     } else if (back && inside) {
       if (back[1] === "gata") waitForStripe();
-      else { clean(); account("Nu ai pornit abonamentul și nu ai plătit nimic. Partea gratuită rămâne a voastră."); }
+      else { clean(); account("Nu ai pornit accesul complet și nu ai plătit nimic. Partea gratuită rămâne a voastră."); }
     } else if (inside) account();
     else if (hash === "inregistrare") register();
     else if (hash === "parola-uitata") forgot();
     else if (hash === "retrimite") resend();
-    else login(back && "Intră în cont ca să vezi abonamentul.");
+    else login(back && "Intră în cont ca să vezi ce ai deschis.");
   }
 
   // ---------- pagina abonamentului ----------
@@ -576,7 +579,7 @@
       node.href = "cont/";
       node.textContent = has ? "Totul e deschis. Vezi contul" : state.abonament.proba_disponibila ? node.textContent : "Deschide totul";
     });
-    if (has) document.querySelectorAll("[data-oferta-nota]").forEach(function (node) { node.textContent = "Abonamentul, facturile și anularea sunt în contul tău."; });
+    if (has) document.querySelectorAll("[data-oferta-nota]").forEach(function (node) { node.textContent = "Accesul, facturile și anularea sunt în contul tău."; });
   }
 
   // ---------- retragerea din contract: întâi declarația, apoi confirmarea ei ----------
@@ -589,7 +592,7 @@
     function fill() {
       var node = form([
         field({ name: "nume", label: "Numele tău", auto: "name", value: kept.nume }),
-        field({ name: "email", label: "Emailul contului cu abonamentul", type: "email", auto: "email", value: kept.email, hint: "Aici îți trimitem și confirmarea." })
+        field({ name: "email", label: "Emailul contului", type: "email", auto: "email", value: kept.email, hint: "Aici îți trimitem și confirmarea." })
       ], "Retrage-te din contract aici", function (v) { kept = v; return Promise.resolve({ ok: true }); }, sure);
       place(node);
     }
@@ -599,7 +602,7 @@
       var head = el("h2", "", "Mai e un pas");
       head.tabIndex = -1;
       add(node, head,
-        p("", "Subsemnatul/Subsemnata ", strong(kept.nume), " mă retrag din contractul privind abonamentul Iamlio al contului ", strong(kept.email), "."),
+        p("", "Subsemnatul/Subsemnata ", strong(kept.nume), " mă retrag din contractul privind accesul complet la Iamlio, contul ", strong(kept.email), "."),
         add(el("div", "cont-butoane"), action("pill", "Confirmă retragerea", function () {
           return C.api("abonament", "retragere", { nume: kept.nume, email: kept.email, confirmare: true });
         }, sent), button("cont-parinte", "Înapoi", fill)));
@@ -615,7 +618,7 @@
       add(node, head,
         p("", "Înregistrată pe ", strong(day(when.toISOString()) + ", ora " + when.toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit" })), "."),
         answer.data.numar && p("", "Numărul cererii: ", strong(answer.data.numar), "."),
-        p("", answer.data.oprit ? "Abonamentul s-a oprit. Dacă ai plătit, banii se întorc pe card în cel mult 14 zile." : "Verificăm cererea și îți răspundem pe mail. Dacă ai plătit, banii se întorc pe card în cel mult 14 zile."),
+        p("", answer.data.oprit ? "Plata lunară s-a oprit. Dacă ai plătit, banii se întorc pe card în cel mult 14 zile." : "Cererea ta e înregistrată. O verific și îți răspund pe mail. Dacă ai plătit, banii se întorc pe card în cel mult 14 zile."),
         p("", "Îți trimitem confirmarea la ", strong(kept.email), ". Dacă nu vine în câteva minute, uită-te în „Spam” sau scrie-ne la ", link("mailto:contact@iamlio.ro", "contact@iamlio.ro"), "."));
       place(node);
       head.focus();

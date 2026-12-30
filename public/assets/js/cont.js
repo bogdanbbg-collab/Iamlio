@@ -350,7 +350,7 @@
   function showFooter() {
     var line = document.querySelector(".site-footer p");
     if (!line || line.querySelector('a[href="retragere.html"]')) return;
-    [["abonament/", "Abonament"], ["termeni.html", "Termeni"], ["retragere.html", "Retrage-te din contract aici"]].forEach(function (x) {
+    [["abonament/", "Acces complet"], ["termeni.html", "Termeni"], ["retragere.html", "Retrage-te din contract aici"]].forEach(function (x) {
       var link = el("a", "", x[1]);
       link.href = x[0];
       line.appendChild(document.createTextNode(" · "));
@@ -396,7 +396,7 @@
       actions.appendChild(button("pill", "Încearcă " + days + " gratuit", function () { shut(); toParents("cont/#inregistrare"); }));
       actions.appendChild(button("pill pill-alt", "Am deja cont", function () { shut(); toParents("cont/#intrare"); }));
       page.appendChild(actions);
-      page.appendChild(el("p", "cont-pret", "După " + days + ": " + config.pret.text + " pe lună, reînnoit automat. Anulezi oricând, din contul tău."));
+      page.appendChild(el("p", "cont-pret", "Acces complet: " + days + " gratuit, apoi " + config.pret.text + " pe lună, reînnoit automat până anulezi. Anulezi oricând, din contul tău."));
       page.appendChild(button("cont-parinte", "Mai târziu", shut));
     } });
   }

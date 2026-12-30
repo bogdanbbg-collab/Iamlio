@@ -16,6 +16,7 @@ import os
 import re
 import shutil
 import sys
+from html import escape as html_escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,6 +32,7 @@ PRICE = {"suma": 999, "moneda": "ron", "text": "9,99 lei"}
 TRIAL_DAYS = 7
 BLANK = re.compile(r"\[DE COMPLETAT[^\]]*\]")
 NUMBER = re.compile(r'(<span data-cifra="([a-z-]+)">)[^<]*(</span>)')
+OPERATOR = re.compile(r'(<span data-operator="([a-z]+)">)[^<]*(</span>)')
 NOINDEX = '  <meta name="robots" content="noindex">\n'
 
 
@@ -107,8 +109,29 @@ def write_config(site, wanted):
 
 # ---------- paginile ----------
 
+def operator(wanted):
+    """Cine oferă accesul, din variabile de mediu: repository-ul e public, deci datele nu stau în el. Fără ele (și mereu în probă, ca să nu
+    apară în paginile publice înainte de vreme) se scriu exemple marcate clar. Întoarce textele și ce lipsește pentru „pornit”."""
+    def env(name):
+        return " ".join((os.environ.get("OPERATOR_" + name) or "").split()) if wanted == "pornit" else ""
+
+    missing = [f"variabila OPERATOR_{name}" for name in ("NUME", "ADRESA") if not env(name)]
+    who = env("NUME") or "[EXEMPLU: numele creatorului]"
+    if env("FORMA") and env("FORMA").lower() not in who.lower().split():
+        who += " " + env("FORMA")
+    if env("CUI"):
+        who += ", CUI " + env("CUI")
+    texts = {"identitate": who, "adresa": env("ADRESA") or "[EXEMPLU: adresa creatorului]", "email": env("EMAIL") or "contact@iamlio.ro",
+             "telefon": f" sau mă suni la {env('TELEFON')}" if env("TELEFON") else ""}
+    return {key: html_escape(value) for key, value in texts.items()}, missing
+
+
+def fill_operator(html, texts):
+    return OPERATOR.sub(lambda m: m[1] + texts[m[2]] + m[3], html)
+
+
 def blanks(folder=PUBLIC):
-    """Locurile rămase de completat (datele firmei) în paginile conturilor: cu ele, modul „pornit” nu se publică."""
+    """Locurile rămase de completat (date, termene) în paginile conturilor: cu ele, modul „pornit” nu se publică."""
     found = []
     for name in PAGES:
         path = Path(folder) / name
@@ -159,9 +182,10 @@ def prepare(site, wanted=None):
             if folder != site and folder.is_dir() and not any(folder.iterdir()):
                 folder.rmdir()
         return
-    empty = blanks()
+    who, missing = operator(wanted)
+    empty = missing + blanks()
     if wanted == "pornit" and empty and os.environ.get("ABONAMENT_TEST") != "1":
-        raise SystemExit("Abonamentul nu poate fi pornit: mai sunt locuri de completat în textele legale.\n  " + "\n  ".join(empty))
+        raise SystemExit("Accesul cu plată nu poate fi pornit: lipsesc date din textele legale.\n  " + "\n  ".join(empty))
     for name in [*PAGES, *ASSETS]:  # lipsesc doar dintr-un site pregătit înainte cu „oprit”
         if not (site / name).is_file():
             (site / name).parent.mkdir(parents=True, exist_ok=True)
@@ -176,13 +200,13 @@ def prepare(site, wanted=None):
             continue
         if wanted == "proba" and name in PAGES:
             edit(page, hide_for_trial)
-        edit(page, lambda html: add_script(fill_numbers(html, texts), wanted))
+        edit(page, lambda html: add_script(fill_operator(fill_numbers(html, texts), who), wanted))
 
 
 # ---------- după seo.py: textele, subsolul, sitemap-ul ----------
 
 def footer_links(root=""):
-    return (f' · <a href="{root}abonament/">Abonament</a> · <a href="{root}termeni.html">Termeni</a>'
+    return (f' · <a href="{root}abonament/">Acces complet</a> · <a href="{root}termeni.html">Termeni</a>'
             f' · <a href="{root}retragere.html">Retrage-te din contract aici</a>')
 
 

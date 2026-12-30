@@ -119,6 +119,11 @@ abonament-activ, plata-esuata, anulare, retragere, cont-sters. Cele de serviciu 
   paginile noi, `cont.js`, `cont-pagini.js` și `cont.css`. Altfel pune `<script … cont.js data-mod="…">` după `iamlio.js`, scrie cifrele și
   completează `assets/cont.json` (ce a scris deja serverul rămâne). La `proba`, conținutul paginilor noi stă în `<template id="proba">`, cu noindex.
   La `pornit` schimbă textele după `texte.json`, pune legăturile în subsol și în sitemap, iar `confidentialitate-conturi.html` ia locul paginii vechi.
+- **Cine oferă accesul**: o persoană fizică. Datele vin doar din variabilele de mediu `OPERATOR_NUME`, `OPERATOR_ADRESA` (obligatorii la `pornit`),
+  `OPERATOR_EMAIL` (implicit contact@iamlio.ro), `OPERATOR_FORMA`, `OPERATOR_CUI`, `OPERATOR_TELEFON` (opționale), puse ca **secrete** la pasul `abonament`.
+  Ajung în `<span data-operator="identitate|adresa|email|telefon">`. În `proba` se văd mereu exemple, nu datele adevărate.
+- **Cuvintele**: în ce vede părintele scriem „acces complet”, nu „abonament”; adresele și câmpurile din API rămân. Mailurile la fel.
+  Butonul care pornește plata: „Comandă cu obligație de plată”, cu suma, prima plată, reînnoirea și anularea scrise deasupra.
 - `pornit` se oprește cât timp există `[DE COMPLETAT: …]` în paginile noi. `ABONAMENT_TEST=1` sare peste oprire și e **doar pentru teste**.
 - `stare` mai are `cont`: un identificator public și stabil al contului (nu emailul, nu id-ul din bază). Interfața ține minte cu el al cui e
   progresul de pe dispozitiv. Dacă lipsește, folosește o amprentă a emailului, care se schimbă odată cu emailul.
@@ -144,5 +149,5 @@ abonament-activ, plata-esuata, anulare, retragere, cont-sters. Cele de serviciu 
 
 ## 9. Ce trebuie de la proprietar
 
-Pentru probă: `STRIPE_SECRET_KEY` (test). Înainte de `pornit`: firma (denumire, CUI, adresă), contul Stripe verificat, baza MySQL, căsuța de mail,
+Pentru probă: `STRIPE_SECRET_KEY` (test). Înainte de `pornit`: datele operatorului (nume, adresă, eventual formă și CUI), statutul lămurit (`SURSE-LEGALE.md`), contul Stripe verificat, baza MySQL, căsuța de mail,
 textele legale citite de un avocat, facturarea stabilită cu contabilul, repository-ul privat.
