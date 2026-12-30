@@ -91,7 +91,7 @@ const layoutProblems = (p) => p.evaluate(() => {
     if (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1) found.push(`iese din ecran: ${name}`);
     if (e.tagName === "BUTTON" && Math.min(r.width, r.height) < 44) found.push(`prea mic: ${name}`);
     // textul nu are voie să iasă din butonul lui
-    if (e.tagName === "BUTTON" && (e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 2)) found.push(`textul nu încape: ${name}`);
+    if (e.tagName === "BUTTON" && (e.scrollWidth > e.clientWidth + 2 || e.scrollHeight > e.clientHeight + 2)) found.push(`textul nu încape: ${name} (${e.scrollWidth}x${e.scrollHeight} în ${e.clientWidth}x${e.clientHeight}) ${e.textContent}`);
     if (e.classList.contains("opt")) continue;
     for (const [other, o, node] of boxes) {
       if (!node.contains(e) && Math.min(r.right, o.right) - Math.max(r.left, o.left) > 4 && Math.min(r.bottom, o.bottom) - Math.max(r.top, o.top) > 4) {
@@ -288,7 +288,10 @@ for (const [name, size] of Object.entries(SCREENS)) {
 // Câte patru deodată: și pe o mașină mică, fiecare pagină are timp să răspundă.
 async function inTurn(list, work) {
   const left = [...list];
-  await Promise.all([1, 2, 3, 4].map(async () => { while (left.length) await work(left.shift()); }));
+  const wrong = []; // toate greșelile, nu doar prima: un browser care nu e aici se încearcă greu de mai multe ori
+  await Promise.all([1, 2, 3, 4].map(async () => { while (left.length) await work(left.shift()).catch((e) => wrong.push(e)); }));
+  if (wrong.length > 1) throw new Error(wrong.map((e) => e.message).join("\n"));
+  if (wrong.length) throw wrong[0];
 }
 
 // Un joc nou înseamnă doar conținut: unul inventat aici, numai din mecanici, trece prin aceeași pagină, fără niciun rând de cod.
