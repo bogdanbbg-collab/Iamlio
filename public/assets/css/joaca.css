@@ -663,6 +663,9 @@ body.is-playing { overflow: hidden; }
   .joaca .answers-long:not(.e-citit) .choice { padding: 6px 4px; }
   .answers-long:not(.e-citit) .opt-text { font-size: 1.05rem; } /* „douăsprezece” */
   .order-items:has(.order-item:nth-child(4):last-child .opt-icon) { max-width: 320px; } /* 2 + 2, nu 3 + 1 */
+  .order-items { gap: 7px; }
+  .order-item:has(.opt-text:only-child) { min-width: 44px; min-height: 44px; padding: 2px 10px; }
+  .order-item .opt-text:only-child:not(.e-una) { font-size: 1.1rem; }
   .letters { gap: 3px; }
   .letter { width: max(44px, min(15vh, (100vw - 194px) / var(--n, 6) - 4px)); }
   .letters:has(.letter:nth-child(9)) { flex-wrap: wrap; gap: 6px 8px; } /* nouă litere: două rânduri, cu imaginea mai mică */
