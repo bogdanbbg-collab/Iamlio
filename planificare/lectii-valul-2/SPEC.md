@@ -57,15 +57,14 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
     ales, ["?", "!"]; fără el, semnul vine singur la final. `altele` = alte ordini la fel de corecte. `pic` = imaginea de sus. Replica nu spune propoziția.
   - `citeste`: copilul citește singur, iar vocea confirmă abia după. `vagoane` = 2–4 litere sau silabe (cel mult 3 litere), deja în ordine: le leagă
     de tren (tras sau atins), citește, apoi alege dintre `variante` (2–3, prima e cea bună) ce scrie. Se văd doar imaginile („👃 nas”: numele e
-    pentru cititoarele de ecran); două imagini („🐮🌿 …”) = o propoziție; la 7–8 ani, variantele pot fi scrise. Fără `variante`, apasă „Am citit!”.
+    pentru cititoarele de ecran); două imagini („🐮🌿 …”) = o propoziție; la 7–8 ani, variantele pot fi scrise. Fără `variante`, apasă „Am citit!”. `pic` (fără `vagoane`) = despre cine e propoziția.
     Fără `vagoane`, repetă cu voce tare propoziția din `say`, apasă „Am spus!” și alege: fără microfon și fără „greșit” la vorbit.
     `gata` (obligatoriu aici) = ce se aude la reușită, în locul laudei (`<lecție>-p<n>-d`); spune cuvântul de pe tren, iar `say` nu îl spune.
   - `asculta`: difuzorul mare și `variante` (2–4, prima e cea bună). `sunet` = un sunet adevărat făcut de `scripts/sunete.py` (ploaie, sonerie, claxon,
     ceas, usa, toba, sirena, tren, pasare), cu variante „🌧️ ploaia”; cele din `ALIKE` nu stau împreună. Sau `en` = un cuvânt din `words`, cu variante
     scrise (perechi care se încurcă: ship, chip). Se ascultă oricând din nou; cu sunetul oprit, difuzorul arată lucrul. `say` nu spune ce se va auzi. `gata` = ce a fost („Da, e trenul!”), obligatoriu la `sunet`.
-    `pic` (fără `vagoane`) = despre cine e propoziția.
 - `gata` merge la orice ecran din `practica` și la orice noțiune (`<lecție>-<n>-d`): ce se aude după răspunsul bun, în locul laudei și al explicației.
-  Se pune unde întrebarea e despre alt cuvânt decât explicația; la `citit` e obligatoriu și spune cuvântul. `citit: true` la o noțiune de 5–6 ani: variantele scrise nu se rostesc, copilul le citește singur.
+  Se pune unde întrebarea e despre alt cuvânt decât explicația; la `citit` e obligatoriu și spune cuvântul. `citit: true` la o noțiune (nu la 3–4 ani): variantele scrise sunt mari și nu se rostesc, copilul le citește singur.
 - `sunet` poate sta și într-o noțiune din `facts`: se aude după explicație și la întrebare (în loc de `askPic`).
 - `"@bani 5 1 1"` (cel mult 4 bancnote, desenate de noi) și `"@degete 7"` (două palme; `"@degete 7 ascunse"`: cele culcate stau sub o păturică) pot sta și ele oriunde stă o imagine.
 - Un ceas cu ace poate sta oriunde stă o imagine: `"@ceas 3:30"` în `pic`, `askPic` sau `options`.

@@ -499,7 +499,6 @@ body.is-playing { overflow: hidden; }
   .order-items:not(:has(.order-item:nth-child(5))) .order-item:has(.opt-icon:not(.is-many) + .opt-text) { min-width: min(20vw, 160px); padding: 10px 16px; }
   .order-items:not(:has(.order-item:nth-child(5))) .order-item .opt-icon:not(.is-many) { font-size: min(11vh, 6.4rem); }
 }
-#area:has(.order-item .e-una:only-child) :is(.order-slot, .order-item) { min-height: clamp(56px, 14vh, 122px); } /* și locul gol, ca să nu crească la umplere */
 
 /* prima pagină */
 .acasa .menu-main { padding-top: 14px; }
@@ -644,6 +643,12 @@ body.is-playing { overflow: hidden; }
   .final-sticker { font-size: 20vh; }
   .joaca .final-btn { min-height: 52px; padding: 4px 16px; line-height: 1.15; }
 }
+/* cele mai mici telefoane: cuvintele și propozițiile de ordonat stau mai strâns */
+@media (max-width: 340px) and (max-height: 600px), (orientation: landscape) and (max-height: 520px) and (max-width: 640px) {
+  .order-items { gap: 7px; }
+  .order-item:has(.opt-text:only-child) { min-width: 44px; min-height: 44px; padding: 2px 10px; }
+  .order-item .opt-text:only-child:not(.e-una) { font-size: 1.1rem; }
+}
 /* telefon mic, culcat (568 × 320): balonul de cinci-șase rânduri și „Continuă” încap întregi */
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 640px) {
   .ask { font-size: .94rem; line-height: 1.2; }
@@ -663,9 +668,6 @@ body.is-playing { overflow: hidden; }
   .joaca .answers-long:not(.e-citit) .choice { padding: 6px 4px; }
   .answers-long:not(.e-citit) .opt-text { font-size: 1.05rem; } /* „douăsprezece” */
   .order-items:has(.order-item:nth-child(4):last-child .opt-icon) { max-width: 320px; } /* 2 + 2, nu 3 + 1 */
-  .order-items { gap: 7px; }
-  .order-item:has(.opt-text:only-child) { min-width: 44px; min-height: 44px; padding: 2px 10px; }
-  .order-item .opt-text:only-child:not(.e-una) { font-size: 1.1rem; }
   .letters { gap: 3px; }
   .letter { width: max(44px, min(15vh, (100vw - 194px) / var(--n, 6) - 4px)); }
   .letters:has(.letter:nth-child(9)) { flex-wrap: wrap; gap: 6px 8px; } /* nouă litere: două rânduri, cu imaginea mai mică */

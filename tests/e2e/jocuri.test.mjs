@@ -2798,6 +2798,8 @@ test("telefon culcat: orice explicație, întrebare sau replică a unei lecții 
   const lines = CONTENT.lectii.flatMap((l) => [
     ...(l.facts || []).flatMap((f, i) => [[`${l.id}-${i + 1}`, f.teach], [`${l.id}-${i + 1}-q`, f.ask], [`${l.id}-${i + 1}-d`, f.gata]]),
     ...(l.practica || []).flatMap((s, i) => [[`${l.id}-p${i + 1}`, s.say], [`${l.id}-p${i + 1}-d`, s.gata]]),
+    ...(l.words || []).map((w, i) => [`${l.id}-${i + 1}`, w.nota]),
+    [`${l.id}-final`, (l.sort || l.order || {}).scris || (l.sort || l.order || {}).ask],
   ]).filter(([, text]) => text);
   assert.ok(lines.length > 1000, `doar ${lines.length} replici`);
   const wrong = [];
@@ -2867,6 +2869,28 @@ test("citește: trenul stă pe loc cât se leagă vagoanele, iar la sfârșit cu
     await p.locator(".tren-vagon").nth(2).click();
     await p.waitForSelector(".choice");
     assert.ok((await at()).size >= before.size, `${id} ${size}`);
+    await p.context().close();
+  }
+});
+
+test("citește: când vin variantele, trenul alunecă la locul nou, nu sare", async () => {
+  for (const [id, n] of [["b-d-cuvinte", 1], ["citesc-mama", 1]]) {
+    const p = await page(SCREENS.telefon);
+    await p.emulateMedia({ reducedMotion: "no-preference" });
+    await openPractice(p, id, n);
+    await p.evaluate(() => { // unde e trenul cu o clipă înainte să fie întreg și imediat după
+      const train = document.querySelector(".citeste-tren");
+      const y = () => train.getBoundingClientRect().y;
+      let last = y();
+      const frame = () => { if (!window.jump) { last = y(); requestAnimationFrame(frame); } };
+      frame();
+      new MutationObserver(() => { if (train.classList.contains("e-legat")) window.jump ||= [last, y(), train.getAnimations().length]; }).observe(train, { attributes: true });
+    });
+    for (const wagon of await p.locator(".tren-vagon").all()) { await wagon.click(); await p.waitForTimeout(500); }
+    await p.waitForSelector(".choice");
+    const [before, after, moves] = await p.evaluate(() => window.jump);
+    assert.ok(Math.abs(before - after) < 3, `${id}: ${before} → ${after}`);
+    assert.ok(moves > 0, id);
     await p.context().close();
   }
 });
