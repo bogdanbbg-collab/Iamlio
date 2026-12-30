@@ -68,6 +68,9 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
 - `sunet` poate sta și într-o noțiune din `facts`: se aude după explicație și la întrebare (în loc de `askPic`).
 - `"@bani 5 1 1"` (cel mult 4 bancnote, desenate de noi) și `"@degete 7"` (două palme; `"@degete 7 ascunse"`: cele culcate stau sub o păturică) pot sta și ele oriunde stă o imagine.
 - Un ceas cu ace poate sta oriunde stă o imagine: `"@ceas 3:30"` în `pic`, `askPic` sau `options`.
+- `parinti` (opțional, la lecțiile de siguranță): `{"vorbiti": [1–2 îndemnuri de cel mult 130 de semne], "numere": ["112", "119", "116111"]}`. La
+  sfârșitul lecției apare butonul „Pentru părinți”, care deschide „Faceți lecția împreună”. Nu are voce și nu se citește copilului. Numerele sunt text, nu
+  legături de apel, iar explicațiile lor stau în `parinti.js` (`NUMBERS`).
 - `scene`: apus, gradina, iarna, lac, padure, toamna, pajiste.
 - Imagini: numai emoji cu iconiță 3D în site (`verifica_lectii.py` le știe), pătrate/cercuri colorate, text și cifre în `pic`/`askPic`, steaguri `@ro @fr @it @de
   @hu @bg @ua`. „🍎🍎 | 🍎🍎” = grupe în cutii; „🎈🎈~🎈” = ultimul a plecat.
@@ -86,10 +89,15 @@ există (✅ sau cu `sursa`) nu se ating. Id-ul, titlul și unitatea sunt cele d
 9. Exemplele nu se repetă în aceeași unitate și nici cu cele din lecțiile existente ale materiei.
 10. Variază: nu toate lecțiile cu aceleași formulări și nu toate cu `sort`. Fără teamă, rușine, stereotipuri, prescripții medicale sau mărci.
 
+## Lecțiile de siguranță
+
+`nu-ating`, `masina`, `bicicleta`, `corpul-meu`, `ma-pierd`, `sun-112`, `foc-cutremur` și `ecrane` au textele verificate în surse oficiale, afirmație cu
+afirmație: `SURSE-SIGURANTA.md`. **Nu au fost citite de un specialist.** Cine schimbă un text de aici schimbă întâi sursa lui. La o greșeală periculoasă nu
+se pune `gata`, ca explicația bună să se audă din nou.
+
 ## Ce nu se face acum
 
 - Lecțiile a căror esență e o mecanică încă neconstruită: BATE, STRADA.
-- Lecțiile sensibile, care trebuie citite întâi de un specialist: `corpul-meu`, `ma-pierd`, `sun-112`, `foc-cutremur`, `ecrane`; iar `nu-ating`, `masina`, `bicicleta` sunt scrise în `asteapta-specialist.json`.
 - Cele la care curriculumul cere LOCUL sau NUMĂRĂ se fac **numai dacă** ies bune și cinstite cu piesele de acum.
 
 Verificare: `python3 scripts/verifica_lectii.py <materie>` trebuie să afișeze `[OK]`.

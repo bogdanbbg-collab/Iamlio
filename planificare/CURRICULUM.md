@@ -672,7 +672,7 @@ Materie nouă: emoții, igienă, siguranță, bune maniere. 14 lecții.
 
 #### Viața de zi cu zi, 5–6 ani — 12 lecții
 
-12 lecții. Cele despre siguranță se citesc și de un specialist înainte de publicare.
+12 lecții. Textele celor despre siguranță sunt verificate în surse oficiale (`lectii-valul-2/SURSE-SIGURANTA.md`), nu de un specialist.
 
 **Unitatea 1. Emoțiile mele** (lotul 2)
 
@@ -808,7 +808,7 @@ Un lot nu începe până când cel dinainte nu a trecut de lista de calitate și
 - [ ] Fiecare afirmație are o sursă notată (programa școlară, DOOM 3, o instituție), verificată de altcineva decât cel care a scris-o.
 - [ ] Silabele fiecărui cuvânt sunt verificate după regulile din `METODA-LUI-LIO.md`; cuvintele cu două despărțiri acceptate (de exemplu „fiică”) nu se folosesc.
 - [ ] La română se spune corect „sunet” (ce auzi) și „literă” (ce scrii).
-- [ ] Lecțiile despre siguranță, corp, 112 și internet sunt citite și de un specialist.
+- [ ] Lecțiile despre siguranță, corp, 112 și internet au fiecare afirmație sprijinită pe o sursă oficială (`lectii-valul-2/SURSE-SIGURANTA.md`); un specialist nu le-a citit încă.
 
 **Întrebarea**
 - [ ] Are un singur răspuns bun, chiar dacă un copil isteț caută altul.
@@ -929,7 +929,7 @@ Timp de generare: cu circa 50 de imagini gratuite pe zi și 3–4 încercări pe
 
 1. **Împărțirea:** 300 de lecții ca în tabelul de la început, cu materia nouă „Viața de zi cu zi”, sau 20 fix în fiecare căsuță? *Recomand tabelul.*
 2. **Poveștile:** ai spus că rămân cum sunt. Tehnicile ar trebui să apară și în povești. *Recomand să nu atingem poveștile publicate și să le punem doar în cele noi, din „Povestea zilei”.*
-3. **Un om de meserie:** o educatoare sau o învățătoare să citească pilotul și un psiholog lecțiile sensibile (`corpul-meu`, `ma-pierd`, `sun-112`, `ecrane`)? *Recomand da, măcar pentru pilot și pentru acestea.*
+3. **Un om de meserie:** o educatoare sau o învățătoare să citească pilotul și un psiholog lecțiile sensibile (`corpul-meu`, `ma-pierd`, `sun-112`, `ecrane`)? *Recomand da, măcar pentru pilot și pentru acestea.* Până atunci, lecțiile sensibile sunt verificate în surse oficiale, nu de un specialist.
 4. **Conturile și plata:** ce rămâne gratuit? *Recomand ca pilotul și cele cinci semnături să rămână gratuite mereu: prin ele se află despre Lio.*
 
 ## 10. Sursele

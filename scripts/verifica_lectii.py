@@ -488,6 +488,8 @@ def check(lesson, icons):
         pictures += [sign for s in lesson["practica"] for sign in s.get("semne", {}).values()]
     elif not final and not lesson.get("words"):
         fail("lipsește provocarea de la final (practica, sort sau order)")
+    if "parinti" in lesson:
+        out.extend(f"parinti: {x}" for x in check_parents(lesson["parinti"]))
     for text in pictures:
         if made(text):
             continue
@@ -498,6 +500,17 @@ def check(lesson, icons):
             if emoji not in FREE and code(emoji) not in icons:
                 fail(f"fără iconiță 3D: {emoji} ({code(emoji)})")
     return out
+
+
+def check_parents(card):
+    """„Faceți lecția împreună”, de la sfârșitul unei lecții de siguranță: ce vorbiți acasă și numerele oficiale (NUMBERS din parinti.js)."""
+    if set(card) - {"vorbiti", "numere"}:
+        yield "doar `vorbiti` și `numere`"
+    talk = card.get("vorbiti", [])
+    if not 1 <= len(talk) <= 2 or any(len(t) > 130 or not re.search(r"[.!?]$", t) for t in talk):
+        yield "`vorbiti`: 1 sau 2 îndemnuri, de cel mult 130 de semne, terminate cu punct, ! sau ?"
+    if set(card.get("numere", [])) - {"112", "119", "116111"}:
+        yield "`numere`: numai 112, 119 și 116111"
 
 
 def problems(subject=""):

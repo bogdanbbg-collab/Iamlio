@@ -1429,6 +1429,29 @@ for (const [name, size] of PLAYED) {
   });
 }
 
+test("lecțiile de siguranță: „Faceți lecția împreună” la final, cu numerele scrise, nu de apăsat", async () => {
+  const safe = CONTENT.lectii.filter((l) => l.parinti);
+  assert.deepEqual(safe.map((l) => l.id).sort(), ["corpul-meu", "ecrane", "foc-cutremur", "ma-pierd", "sun-112"]);
+  for (const [id, size] of [["corpul-meu", SCREENS["telefon mic"]], ["sun-112", SCREENS["telefon mic culcat"]]]) {
+    const p = await page(size);
+    await playLesson(p, CONTENT.lectii.find((l) => l.id === id), false);
+    if (process.env.CAPTURI_LECTII) await p.screenshot({ path: join(process.env.CAPTURI_LECTII, `${id}-final.jpg`), type: "jpeg" });
+    await p.click(".buton-parinti");
+    if (process.env.CAPTURI_LECTII) await p.screenshot({ path: join(process.env.CAPTURI_LECTII, `${id}-parinti.jpg`), type: "jpeg" });
+    const { vorbiti, numere } = CONTENT.lectii.find((l) => l.id === id).parinti;
+    const text = (await p.textContent(".pentru-parinti")).replace("116 111", "116111");
+    for (const part of ["Faceți lecția împreună", ...vorbiti, ...numere]) assert.ok(text.includes(part), part);
+    assert.ok(!text.includes("undefined"));
+    assert.equal(await p.locator("a[href^='tel:']").count(), 0);
+    assert.ok(await p.evaluate(() => { const s = document.querySelector(".pentru-parinti"); s.scrollTop = 9999; const r = s.querySelector("ul:last-of-type").getBoundingClientRect(); return r.bottom <= innerHeight && r.right <= innerWidth && s.scrollWidth <= s.clientWidth; }));
+    await p.keyboard.press("Tab");
+    assert.ok(await p.evaluate(() => document.querySelector(".pentru-parinti").contains(document.activeElement)));
+    await p.keyboard.press("Escape");
+    assert.ok(await p.evaluate(() => document.activeElement.classList.contains("buton-parinti")));
+    await p.context().close();
+  }
+});
+
 test("lecții: ce a greșit copilul se explică din nou și se mai întreabă o dată", async () => {
   const lesson = CONTENT.lectii.find((l) => l.id === "ferma");
   const p = await page(SCREENS.telefon);

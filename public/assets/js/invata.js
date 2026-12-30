@@ -334,6 +334,9 @@
         Parinti.button(area, Object.assign({}, card, { cuvinte: screens ? Tehnici.wordsOf(screens, 6) : [] }));
       };
     }
+    if (lesson && lesson.parinti) {
+      activity.ending = function (area) { Parinti.button(area, Object.assign({ titlu: "Faceți lecția împreună" }, lesson.parinti)); };
+    }
     return activity;
   }
 

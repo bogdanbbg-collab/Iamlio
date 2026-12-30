@@ -2785,6 +2785,14 @@
    "unit": "grija-de-mine"
   },
   {
+   "id": "nu-ating",
+   "title": "Nu ating!",
+   "icon": "✋",
+   "age": "3-4",
+   "subject": "viata",
+   "unit": "grija-de-mine"
+  },
+  {
    "id": "emotii-fata",
    "title": "Cinci emoții",
    "icon": "🎭",
@@ -2824,6 +2832,7 @@
    "subject": "viata",
    "unit": "strada"
   },
+  {"id": "masina", "title": "În mașină", "icon": "🚗", "age": "5-6", "subject": "viata", "unit": "strada"},
   {
    "id": "maini-20",
    "title": "Mâini curate în 20 de secunde",
@@ -2836,6 +2845,22 @@
    "id": "reguli-casa",
    "title": "Regulile casei",
    "icon": "🏠",
+   "age": "5-6",
+   "subject": "viata",
+   "unit": "ma-descurc"
+  },
+  {
+   "id": "corpul-meu",
+   "title": "Corpul meu e al meu",
+   "icon": "💜",
+   "age": "5-6",
+   "subject": "viata",
+   "unit": "ma-descurc"
+  },
+  {
+   "id": "ma-pierd",
+   "title": "Dacă mă pierd",
+   "icon": "🏬",
    "age": "5-6",
    "subject": "viata",
    "unit": "ma-descurc"
@@ -2865,6 +2890,14 @@
    "unit": "cu-ceilalti"
   },
   {
+   "id": "ecrane",
+   "title": "Pe internet",
+   "icon": "🎮",
+   "age": "7-8",
+   "subject": "viata",
+   "unit": "cu-ceilalti"
+  },
+  {
    "id": "prieten-nou",
    "title": "Un coleg nou",
    "icon": "👋",
@@ -2876,6 +2909,31 @@
    "id": "semne-rutiere",
    "title": "Semne pentru pietoni",
    "icon": "🚶",
+   "age": "7-8",
+   "subject": "viata",
+   "unit": "mai-independent"
+  },
+  {
+   "id": "bicicleta",
+   "title": "Bicicleta și trotineta",
+   "icon": "🛴",
+   "age": "7-8",
+   "subject": "viata",
+   "unit": "mai-independent"
+  },
+  {
+   "id": "sun-112",
+   "title": "Sun la 112",
+   "tts": "Sun la unu, unu, doi",
+   "icon": "🚑",
+   "age": "7-8",
+   "subject": "viata",
+   "unit": "mai-independent"
+  },
+  {
+   "id": "foc-cutremur",
+   "title": "Foc și cutremur",
+   "icon": "🚒",
    "age": "7-8",
    "subject": "viata",
    "unit": "mai-independent"

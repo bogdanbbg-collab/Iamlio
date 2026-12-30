@@ -1,6 +1,7 @@
 /* Pentru părinți: cartonașul „Ce am învățat azi de la Lio / Acasă, 2 minute” de la sfârșitul unei lecții și butonul
    „Trimite tehnica” (aici și pe pagina /metoda/silabe/). Se trimite doar adresa paginii cu tehnica, aceeași pentru toți:
-   nimic despre copil, nici rezultate, nici nume. */
+   nimic despre copil, nici rezultate, nici nume.
+   La lecțiile de siguranță, același buton deschide „Faceți lecția împreună” (câmpul `parinti` al lecției). */
 window.Parinti = (function () {
   "use strict";
 
@@ -29,22 +30,8 @@ window.Parinti = (function () {
 
   function wire(button, status) { button.addEventListener("click", function () { share(button, status); }); }
 
-  function open(card, from) {
-    var old = document.querySelector(".pentru-parinti");
-    if (old) old.remove();
-    var box = el("div", "pentru-parinti");
-    box.setAttribute("role", "dialog");
-    box.setAttribute("aria-modal", "true");
-    box.setAttribute("aria-labelledby", "parinti-titlu");
-    var page = el("div", "parinti-foaie");
-    var close = el("button", "parinti-inchide", "✕");
-    close.type = "button";
-    close.setAttribute("aria-label", "Închide");
-    page.appendChild(close);
-    var title = el("h2", "", card.titlu);
-    title.id = "parinti-titlu";
-    page.appendChild(title);
-
+  // Tehnica unei unități: ce cuvinte au fost azi, ce faceți acasă, „Trimite tehnica”.
+  function technique(page, card) {
     function part(name, text) {
       var p = el("p");
       p.appendChild(el("strong", "", name + " "));
@@ -79,6 +66,51 @@ window.Parinti = (function () {
     actions.appendChild(more);
     page.appendChild(actions);
     page.appendChild(status);
+  }
+
+  // Numerele oficiale, scrise ca text: nimic de pe pagină nu sună. Sursele: planificare/lectii-valul-2/SURSE-SIGURANTA.md
+  var NUMBERS = {
+    "112": "urgențe (poliție, ambulanță, pompieri): gratuit, oricând.",
+    "119": "semnalați un abuz sau neglijarea unui copil: gratuit.",
+    "116111": "Telefonul Copilului, pentru copii și părinți: gratuit, de luni până vineri, între 10 și 20."
+  };
+
+  // Lecțiile de siguranță: { vorbiti: [1–2 lucruri de vorbit acasă], numere: ["112", …] }
+  function together(page, card) {
+    page.appendChild(el("p", "", "Lio spune pe scurt regulile. Cel mai bine le ține minte copilul când le aude și de la voi."));
+    page.appendChild(el("h3", "", "De vorbit acasă"));
+    var list = el("ul", "parinti-lista");
+    card.vorbiti.forEach(function (text) { list.appendChild(el("li", "", text)); });
+    page.appendChild(list);
+    if (!(card.numere || []).length) return;
+    page.appendChild(el("h3", "", "Numere utile"));
+    var numbers = el("ul", "parinti-lista");
+    card.numere.forEach(function (number) {
+      var item = el("li");
+      item.appendChild(el("strong", "", number.length > 3 ? number.replace(/(...)(?=.)/, "$1 ") : number));
+      item.appendChild(document.createTextNode(" – " + NUMBERS[number]));
+      numbers.appendChild(item);
+    });
+    page.appendChild(numbers);
+  }
+
+  function open(card, from) {
+    var old = document.querySelector(".pentru-parinti");
+    if (old) old.remove();
+    var box = el("div", "pentru-parinti");
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-labelledby", "parinti-titlu");
+    var page = el("div", "parinti-foaie");
+    var close = el("button", "parinti-inchide", "✕");
+    close.type = "button";
+    close.setAttribute("aria-label", "Închide");
+    page.appendChild(close);
+    var title = el("h2", "", card.titlu);
+    title.id = "parinti-titlu";
+    page.appendChild(title);
+
+    if (card.vorbiti) together(page, card); else technique(page, card);
     box.appendChild(page);
 
     function shut() {

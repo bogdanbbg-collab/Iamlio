@@ -235,6 +235,27 @@
     "ask": "Cum se pregătește Lio de culcare? Începe cu baia.",
     "items": ["🛁 baie", "📖 poveste", "💡 stinge lumina", "😴 doarme"]
    }
+  },
+  {
+   "id": "nu-ating",
+   "age": "3-4",
+   "subject": "viata",
+   "unit": "grija-de-mine",
+   "title": "Nu ating!",
+   "icon": "✋",
+   "scene": "toamna",
+   "facts": [
+    {"pic": "🔌", "teach": "Prizele și cablurile sunt treaba unui adult. Noi nu le atingem.", "ask": "Lampa nu e băgată în priză. Cine o conectează?", "options": ["👩 un adult", "👧 un copil", "🐶 cățelul"], "askPic": "🔌"},
+    {"pic": "🍳 🔥", "teach": "Aragazul și tigaia pot fi fierbinți. Stăm departe de ele.", "ask": "Ce poate să ne ardă în bucătărie?", "options": ["🍳 tigaia", "🍌 banana", "🧽 buretele"]},
+    {"pic": "@medicamente", "teach": "Medicamentele nu sunt bomboane. Ni le dă doar un adult al nostru.", "ask": "Lio tușește. Cine îi dă sirop?", "options": ["👨 tatăl lui", "🐶 cățelul", "🧸 ursulețul"], "askPic": "@medicamente"},
+    {"pic": "@foarfeca", "teach": "Foarfeca taie. O folosim numai când stă un adult lângă noi.", "ask": "Lio vrea să decupeze o stea. Pe cine cheamă?", "options": ["👩 pe mama", "🐈 pe pisică", "🧸 pe ursuleț"], "askPic": "⭐"},
+    {"pic": "👀 ✋", "teach": "Ai găsit ceva și nu știi ce e? Nu atinge, cheamă un adult!", "ask": "Lio vede pe jos ceva ciudat. Ce face?", "options": ["👪 cheamă un adult", "🎒 îl ia cu el", "⚽ se joacă cu el"], "askPic": "👀"},
+    {"pic": "💬 👩", "teach": "Ai gustat ceva ce nu știi? Spune-i imediat unui adult!", "ask": "Lio a gustat ceva necunoscut. Ce face acum?", "options": ["💬 spune imediat", "🛏️ se culcă", "🎨 desenează"], "askPic": "🦁"}
+   ],
+   "sort": {
+    "ask": "Cu ce te poți juca și ce lași în grija unui adult?",
+    "groups": [{"name": "⚽ Mă joc", "items": ["🧸 ursuleț", "🧩 puzzle", "🪀 yo-yo"]}, {"name": "👪 E pentru adulți", "items": ["🔌 ștecher", "🍳 tigaie", "@medicamente sirop"]}]
+   }
   }
  ]
 }
