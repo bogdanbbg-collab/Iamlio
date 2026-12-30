@@ -35,7 +35,7 @@ Id-ul, titlul și nivelurile sunt în `../CURRICULUM.md` §4; id-ul e definitiv 
 | `loc` | `piese`: 2–4 lucruri, `casa`: `umbra` sau `cos` (coșul de culoarea piesei) |
 | `cutii` | `cutii`: 2–3 cutii `{"semn": lucru sau "culoare": "rosu", "ce": [1–3 lucruri]}`, 3–6 lucruri în total. `altfel` = aceleași lucruri după altă regulă (culoare, apoi fel, sau invers), cu `apoi` = replica ei |
 | `puzzle` | `poza`: „stories/<poveste>/images/coperta.webp”, `coloane` 2–3, `randuri` 1–3. Poza se vede ștearsă pe tablă; cu `model: true`, tabla e goală, iar poza mică stă alături |
-| `diferente` | `tablou` (din `tablouri`), `cate`: 3–7 diferențe, `altfel`: `{lucru: ce se schimbă}` sau `false` = lipsește; cel puțin una în plus, ca jocul să fie altul de fiecare dată |
+| `diferente` | `tablou` (din `tablouri`), `cate`: 3–7 diferențe, `altfel`: `{lucru: ce se schimbă}` sau `false` = lipsește; cel puțin una în plus, ca jocul să fie altul de fiecare dată. O schimbare de culoare se vede și fără roșu sau verde (testul verifică) |
 | `numara` | `ce`, `cate`, `printre`: [alt lucru, câte], `zeci`: câte cutii pline, `min`, `max` |
 | `perechi` | `din`, `cate` perechi (2–6), `litere: true` = imaginea cu prima ei literă; `sunet: true` = cuvântul spus de Lio cu imaginea lui |
 | `perechi`, auzite | `legate`: [[lucru, lucru], …], din care se iau `cate`; `dupa`: `rima` sau `sunet` (același prim sunet); `fata: true` = cartonașele se văd de la început. Fiecare lucru are replica lui |
