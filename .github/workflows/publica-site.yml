@@ -161,7 +161,7 @@ jobs:
       (needs.verifica.result == 'success' || (needs.verifica.result == 'skipped' && inputs.versiune != ''))
     runs-on: ubuntu-24.04
     # o rulare blocată (de ex. o instalare care nu se termină) se oprește singură, fără să țină publicările pe loc
-    timeout-minutes: 90
+    timeout-minutes: 130
     permissions:
       contents: write
       actions: read # ca să aștepte rezultatul testelor din browser (jobul „browser”)
@@ -358,24 +358,12 @@ jobs:
 
       - name: Testează site-ul final înainte de publicare (Chromium)
         if: env.NORMAL == 'true'
-        timeout-minutes: 45
+        timeout-minutes: 80
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           scripts/instaleaza_browser.sh chromium
-          # în două șiruri deodată: lecțiile, jucate toate pe fiecare ecran (LECTII, vezi jocuri.test.mjs), și toate celelalte teste
-          export BROWSER=chromium
-          lectii() {
-            local rau=0
-            for parte in 1 2 3; do LECTII=$parte node --test --test-name-pattern="^lecții, " tests/e2e/jocuri.test.mjs || rau=1; done
-            return $rau
-          }
-          lectii > lectii.txt 2>&1 & sir=$!
-          rau=0
-          LECTII=0 node --test $(ls tests/e2e/*.test.mjs | grep -v capturi) || rau=1
-          wait $sir || rau=1
-          cat lectii.txt
-          rm lectii.txt
-          exit $rau
+          # pe rând, nu în paralel: pe o mașină aglomerată, testele prind ecranul exact când trece mai departe
+          BROWSER=chromium node --test $(ls tests/e2e/*.test.mjs | grep -v capturi)
 
       # Imaginile și vocile s-au pregătit în același timp cu testele din browser; nimic nu se urcă și nimic nu se
       # salvează în repository până nu trec toate cele 18 (Chromium, Firefox, WebKit × șase părți).
