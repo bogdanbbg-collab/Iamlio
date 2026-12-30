@@ -350,7 +350,8 @@ button.lab-patrat { font-size: inherit; cursor: pointer; touch-action: manipulat
   .piata-joc .mec-jos { grid-area: 3 / 1 / 4 / 3; }
   .piata-buget { display: flex; flex-flow: row wrap; align-content: space-evenly; justify-content: center; }
   .piata-raft { flex: 0 0 100%; grid-template-columns: repeat(4, minmax(0, 150px)); justify-content: center; }
-  .piata-alege { padding: 4px 8px 6px; }
+  .piata-alege { padding: 4px 2px 6px; }
+  .piata-raft .piata-pret { padding-inline: 0; } /* „28 de lei” încape și în Firefox, pe telefonul mic */
   .piata-pusculita { font-size: 1.3rem; }
   .mec-labirint:has(.lab-cuvant) { flex-wrap: nowrap; gap: 8px; } /* și pe telefoanele mici, pătratele rămân bune de atins */
   .mec-labirint:has(.lab-cuvant) .cu-pasi { gap: 4px; }
