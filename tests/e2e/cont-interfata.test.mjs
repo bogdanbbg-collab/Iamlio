@@ -1059,3 +1059,21 @@ test("mișcare redusă: ferestrele și lacătul stau pe loc", async () => {
   assert.deepEqual(await p.locator(".cont-fereastra, .cont-foaie, .incuiat-poza .lacat").evaluateAll((all) => all.map((n) => getComputedStyle(n).animationName)), ["none", "none", "none"]);
   await closeAll();
 });
+
+test("TEMPORAR: poarta de 40 de ori", async () => {
+  const out = [];
+  for (let i = 0; i < 40; i++) {
+    const p = await open("/jocuri/");
+    const log = [];
+    p.on("framenavigated", (f) => log.push("nav " + f.url()));
+    p.on("requestfailed", (r) => log.push("rf " + r.url().slice(-40) + " " + r.failure()?.errorText));
+    p.on("console", (m) => log.push("c " + m.text()));
+    await p.locator(".cont-buton").click();
+    if (i % 2) await p.waitForTimeout(300);
+    await passGate(p);
+    try { await p.waitForURL(/\/abonament\/$/, { timeout: 6000 }); }
+    catch { out.push(i + " " + p.url() + " " + JSON.stringify(await p.evaluate(() => [location.href, document.readyState, history.state, history.length, !!document.querySelector(".e-poarta"), sessionStorage.getItem("iamlio-om-mare"), document.querySelector("#poarta-stare")?.textContent]).catch(String)) + log.join(" | ")); }
+    await closeAll();
+  }
+  assert.deepEqual(out, []);
+});
