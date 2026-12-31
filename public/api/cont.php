@@ -7,7 +7,7 @@ require __DIR__ . '/progres.php';
 porneste_api();
 $inceput = microtime(true);
 $functie = text_param($_GET, 'f');
-$dupa = function () { trimite_mailurile(); intretinere(); };
+$dupa = 'dupa_cerere';
 
 // Răspunsul la fel pentru orice adresă, cu sau fără cont; mailul spune mai multe doar celui care are căsuța.
 function raspuns_neutru($inceput, $dupa)
@@ -338,11 +338,7 @@ switch ($functie) {
     case 'iesire-peste-tot':
         cerere_json();
         $utilizator = cere_cont();
-        cu_contul($utilizator['id'], function ($u) {
-            interogare('DELETE FROM sesiuni WHERE utilizator = ?', [$u['id']]);
-            anuleaza_coduri($u['id']);
-            jurnal($u['id'], 'iesire-peste-tot');
-        });
+        iesi_peste_tot($utilizator['id']);
         pune_cookie(nume_cookie(), '', time() - 3600);
         raspunde(200, ['ok' => true]);
 
@@ -513,58 +509,7 @@ switch ($functie) {
             eroare(400, 'nume', 'Scrie numele tău.', 'nume');
         }
         cere_parola($utilizator, camp($date, 'parola'));
-        // blocat de la început: o plată pornită în aceeași clipă din altă filă așteaptă și apoi nu mai găsește contul
-        $lacat = lacat_stripe($utilizator['id']);
-        $utilizator = utilizator_dupa_id($utilizator['id']);
-        if (!$utilizator) {
-            eroare(401, 'neautentificat', 'Contul a fost deja șters.');
-        }
-        $deStripe = $utilizator['stripe_client'] !== null && (int) $utilizator['stripe_live'] === mod_live();
-        if ($deStripe) {
-            cere_stripe_bun();
-        }
-        $cerere = null;
-        if ($seRetrage) { // una scrisă la o încercare de dinainte (Stripe n-a răspuns) nu se scrie a doua oară
-            $cerere = un_rand("SELECT * FROM retrageri WHERE utilizator = ? AND din_cont = 1 AND live = ? AND stare = 'noua' ORDER BY creat DESC", [$utilizator['id'], mod_live()]);
-            if (!$cerere && retragere_pana($utilizator['id']) === null) {
-                eroare(409, 'termen-depasit', 'Nu mai ești în cele 14 zile de retragere. Poți șterge contul fără ea.');
-            }
-            $deInainte = (bool) $cerere;
-            $cerere = $cerere ?: scrie_retragerea($utilizator, $nume, $utilizator['email'], abonamente_vii($utilizator['id']), true);
-        }
-        // întâi plățile: dacă Stripe nu răspunde, contul rămâne (altfel cineva ar plăti pentru un cont care nu mai există)
-        $ramas = [];
-        try {
-            if ($deStripe && $cerere) {
-                opreste_pentru_retragere($utilizator, $cerere['id']);
-            } elseif ($deStripe) {
-                inchide_platile($utilizator);
-                sincronizeaza($utilizator);
-                $stare = stare_cont($utilizator)['abonament'];
-                if ($stare['platit'] && $stare['retragere_pana'] !== null) { // a plătit de curând: mailul îi spune cum își ia banii înapoi
-                    $ramas = ['retragere_pana' => retragere_pana($utilizator['id'])];
-                }
-                foreach (abonamente_vii($utilizator['id']) as $a) {
-                    opreste_acum($a['stripe_abonament']);
-                }
-            }
-        } catch (EroareStripe $e) {
-            if (!$cerere) {
-                throw $e;
-            }
-            noteaza_eroare($e);
-            if (!$deInainte) { // confirmarea pleacă o singură dată, oricâte încercări ar mai fi
-                pune_mail($utilizator['email'], 'retragere', ['timp' => (int) $cerere['creat'], 'numar' => $cerere['id'], 'oprit' => false]);
-            }
-            raspunde(503, ['eroare' => 'stripe', 'mesaj' => 'Am înregistrat retragerea (numărul ' . $cerere['id'] . '), dar plățile nu răspund acum, așa că '
-                . 'încă nu am șters contul. Mai încearcă peste câteva minute.'], $dupa);
-        }
-        sterge_datele($utilizator['id']);
-        fclose($lacat);
-        if ($cerere) {
-            pune_mail($utilizator['email'], 'retragere', ['timp' => (int) $cerere['creat'], 'numar' => $cerere['id'], 'oprit' => true]);
-        }
-        pune_mail($utilizator['email'], 'cont-sters', $ramas + ['numar' => $cerere ? $cerere['id'] : '']);
+        $cerere = sterge_contul($utilizator['id'], $seRetrage ? $nume : null);
         pune_cookie(nume_cookie(), '', time() - 3600);
         pune_cookie(nume_cookie_dispozitiv(), '', time() - 3600);
         raspunde(200, ['ok' => true] + ($cerere ? ['numar' => $cerere['id'], 'primit' => data_iso($cerere['creat'])] : []), $dupa);

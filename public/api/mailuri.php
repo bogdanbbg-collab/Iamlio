@@ -374,6 +374,14 @@ function mail_scris($sablon, $d, $utilizator)
             return ['Contul tău a fost șters', 'Contul a fost șters',
                 array_values(array_filter(['Contul tău Iamlio și progresul din el au fost șterse. Dacă aveai acces complet, s-a oprit și nu se mai ia nicio plată.', $bani,
                     'Facturile rămân la procesatorul de plăți, cât cere legea.', 'Mulțumesc că ați stat cu Lio!'])), null, $ajutor];
+        case 'panou-dispozitiv':
+            return ['Cineva a intrat în panoul Iamlio de pe un dispozitiv nou', 'Intrare de pe un dispozitiv nou', ['Pe ' . data_ro($d['timp']) . ', la ' . date('H:i', $d['timp'])
+                . ', s-a intrat în panoul de administrare de pe un dispozitiv nou: ' . $d['detaliu'] . '.', 'Dacă ai fost tu, nu e nimic de făcut. Dacă nu, schimbă imediat în GitHub '
+                . 'secretele ADMIN_PASSWORD și ADMIN_ACTIVARE, apoi publică din nou site-ul: toate sesiunile se închid, iar telefonul se leagă din nou.'], null, 'Trimis din panoul de administrare.'];
+        case 'panou-incercari':
+            return ['Multe încercări greșite la panoul Iamlio', 'Cineva încearcă să intre în panou', ['În ultima oră au fost ' . $d['detaliu'] . ' încercări greșite de a intra în panoul de administrare. '
+                . 'Sunt limitate, deci nu trebuie să faci nimic pe loc.', 'Dacă le-ai făcut tu, ignoră mailul. Dacă se repetă în mai multe zile, pune în GitHub o parolă nouă, lungă (ADMIN_PASSWORD), și publică site-ul.'],
+                null, 'Trimis din panoul de administrare, cel mult o dată la șase ore.'];
         case 'proba-mail':
             return ['Mail de probă de la Iamlio', 'Mailurile merg!', ['Dacă citești asta, site-ul poate trimite mailuri.'], null, 'Trimis din panoul de administrare.'];
     }

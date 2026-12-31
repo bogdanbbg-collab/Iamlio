@@ -24,6 +24,8 @@ ErrorDocument 404 /404.html
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
   # jocurile au avut la început adresa /games/
   RewriteRule ^games(/.*)?$ /jocuri/ [R=301,L]
+  # panoul de administrare are adresa lui din 2027
+  RewriteRule ^admin\.html$ /admin/ [R=301,L]
 </IfModule>
 
 # Fișierele ascunse (.htaccess, starea publicării FTP etc.) nu se servesc niciodată.

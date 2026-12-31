@@ -11,8 +11,10 @@ import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
+import { ADMIN, adminAccess, adminClient, sites } from "./panou-fals.mjs";
+
+export { ADMIN };
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
-export const ADMIN = "parola-admin-de-test";
 export const VERSION = "2026-12-16.endive";
 const DAY = 86400;
 const now = () => Math.floor(Date.now() / 1000);
@@ -269,9 +271,8 @@ export function prepareSite(mode, base, { images = false, env = {} } = {}) {
     execFileSync("python3", [join(ROOT, "scripts/stories.py"), "abonament", site],
       { env: { ...process.env, ABONAMENT: mode, ABONAMENT_TEST: "1", SITE_URL: base, ...env }, stdio: ["ignore", "ignore", "inherit"] });
   }
-  const salt = "sare";
-  const hash = execFileSync("php", ["-r", `echo hash('sha256', '${salt}${ADMIN}');`]).toString();
-  writeFileSync(join(site, "api/data/parola.json"), JSON.stringify({ salt, hash }));
+  adminAccess(site);
+  sites[base] = site;
   return site;
 }
 
@@ -287,6 +288,7 @@ export function freePort() {
 }
 
 export async function startPhp(site, port, { args = [], env = {} } = {}) {
+  sites[`http://127.0.0.1:${port}`] = site;
   // fără opcache: testele schimbă fișierul de secrete și îl vor citit pe loc
   const server = spawn("php", [...args, "-d", "opcache.enable=0", "-S", `127.0.0.1:${port}`, "-t", site, join(ROOT, "tests/e2e/ruter.php")],
     { stdio: "ignore", env: { ...process.env, PHP_CLI_SERVER_WORKERS: "6", ...env }, detached: true });
@@ -337,6 +339,6 @@ export function visitor(base) {
     headers: { "Content-Type": "application/json", "X-Iamlio": "1", Origin: base, ...headers } });
   v.cont = (f, body) => (body === undefined ? v.fetch(`api/cont.php?f=${f}`) : v.post(`api/cont.php?f=${f}`, body));
   v.plan = (f, body = {}) => v.post(`api/abonament.php?f=${f}`, body);
-  v.admin = (actiune, fields = {}) => v.fetch("api/admin.php", { method: "POST", body: new URLSearchParams({ actiune, ...fields }) });
+  v.admin = adminClient(v, base);
   return v;
 }

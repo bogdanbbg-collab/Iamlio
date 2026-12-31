@@ -90,7 +90,7 @@ class Moduri(Site):
         self.make("pornit")
         for page in interfata.html_pages(self.site):
             html = page.read_text(encoding="utf-8")
-            if page.name == "admin.html":
+            if page.parent.name == "admin":
                 self.assertNotIn("cont.js", html)
                 continue
             self.assertNotIn('"></span>', "".join(re.findall(r'<span data-cifra.*?</span>', html)), page)
@@ -113,7 +113,7 @@ class Moduri(Site):
     def test_pornit_nu_mai_promite_ca_totul_e_gratuit(self):
         self.make("pornit")
         for page in interfata.html_pages(self.site):
-            if page.relative_to(self.site).as_posix() in ("admin.html", "abonament/index.html", "confidentialitate.html"):
+            if page.relative_to(self.site).as_posix() in ("admin/index.html", "abonament/index.html", "confidentialitate.html"):
                 continue
             text = page.read_text(encoding="utf-8")
             for claim in (r"totul e gratuit", r"online și gratuit", r"fără reclame și fără cont", r"nu avem (?:reclame, )?conturi", r"bibliotecă gratuită"):

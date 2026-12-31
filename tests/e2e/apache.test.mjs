@@ -121,6 +121,26 @@ test("Apache: adresa veche /games/ duce la /jocuri/", { skip: SKIP }, async () =
   }
 });
 
+test("Apache: panoul vechi duce la /admin/, iar panoul are politica lui, fără stiluri în pagină și fără copii păstrate", { skip: SKIP }, async () => {
+  const old = await getWithHost("admin.html", { Host: "iamlio.ro", "X-Forwarded-Proto": "https" });
+  assert.equal(old.status, 301);
+  assert.match(old.headers.location, /\/admin\/$/);
+  const panel = await get("admin/");
+  assert.equal(panel.status, 200);
+  const policy = panel.headers.get("content-security-policy");
+  assert.ok(!policy.includes("unsafe") && policy.includes("frame-ancestors 'none'"), policy);
+  assert.match(panel.headers.get("cache-control"), /no-store/);
+  assert.match(panel.headers.get("x-robots-tag"), /noindex/);
+});
+
+test("Apache: din api/ se pot cere doar adresele publice, nu și fișierele ajutătoare", { skip: SKIP }, async () => {
+  const open = ["abonament", "admin", "citiri", "cont", "continut", "erori", "masurare", "parere", "previzualizare", "stripe", "vizita"];
+  for (const file of readdirSync(join(ROOT, "public/api")).filter((f) => f.endsWith(".php"))) {
+    const { status } = await get(`api/${file}`);
+    assert.equal(status === 403, !open.includes(file.slice(0, -4)), `api/${file}: ${status}`);
+  }
+});
+
 test("Apache: PHP funcționează (contor, panou fără parolă refuzat)", { skip: SKIP || (!PHP && "PHP pentru Apache nu e instalat") }, async () => {
   const reads = await get("api/citiri.php");
   assert.equal(reads.status, 200, reads.body);

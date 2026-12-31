@@ -45,12 +45,6 @@ function adresa_site($cale = '')
     return rtrim((string) (configuratie()['site'] ?? 'https://iamlio.ro'), '/') . '/' . $cale;
 }
 
-function pe_https()
-{
-    return (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-        || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
-}
-
 function pune_cookie($nume, $valoare, $expira, $ascuns = true, $samesite = 'Lax')
 {
     setcookie($nume, $valoare, ['expires' => $expira, 'path' => '/', 'secure' => pe_https(), 'httponly' => $ascuns, 'samesite' => $samesite]);
@@ -195,11 +189,8 @@ function cerere_buna()
         header('Allow: POST');
         eroare(405, 'metoda', 'Metodă nepermisă.');
     }
-    $origine = parse_url((string) ($_SERVER['HTTP_ORIGIN'] ?? ''));
-    $gazda = is_array($origine) && isset($origine['host']) ? $origine['host'] . (isset($origine['port']) ? ':' . $origine['port'] : '') : '';
     $tip = strtolower(trim(explode(';', (string) ($_SERVER['CONTENT_TYPE'] ?? ''))[0]));
-    if (($_SERVER['HTTP_X_IAMLIO'] ?? '') !== '1' || $tip !== 'application/json' || $gazda === ''
-        || strcasecmp($gazda, (string) ($_SERVER['HTTP_HOST'] ?? '')) !== 0) {
+    if (($_SERVER['HTTP_X_IAMLIO'] ?? '') !== '1' || $tip !== 'application/json' || !origine_buna()) {
         eroare(403, 'origine', 'Cererea nu vine de pe site.');
     }
 }

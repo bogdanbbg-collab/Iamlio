@@ -13,7 +13,7 @@
   var PAUSE_BEFORE_TURN_MS = 1200;
 
   var params = new URLSearchParams(location.search);
-  // ?previzualizare=<id>: o poveste personalizată neaprobată, citită prin server, doar cu parola de previzualizare.
+  // ?previzualizare=<id>: o poveste personalizată neaprobată, citită prin server, doar de administratorul intrat în panou.
   var preview = !params.get("id") && !!params.get("previzualizare");
   // ?citeste=1 (de la „Lio, alege tu!”): încearcă să pornească vocea singură; dacă browserul nu lasă, așteaptă o atingere
   var autoStart = params.get("citeste") === "1";
@@ -489,6 +489,7 @@
     fitIfNeeded(sheets[index + 1]);
     syncArrows();
     if (index > 0) Iamlio.writeSetting(RESUME_KEY, index < sheets.length - 1 ? String(index) : "0");
+    if (measured && window.Masurare) Masurare.sheet(storyId, index);
     if (index === sheets.length - 1) Iamlio.saveStars("poveste-" + storyId, 1); // o poveste ascultată = o stea
     clearSpoken();
     preloadNext();
@@ -1243,8 +1244,10 @@
   // ---------- pornire ----------
 
   var isPersonal = false;
+  var measured = false; // foile văzute se numără doar la poveștile din bibliotecă
   function start(story) {
     isPersonal = !!story.personalized;
+    measured = !preview && !isPersonal;
     document.title = story.title + " — Iamlio";
     // pentru motoarele de căutare, pagina poveștii e cea statică (p/<id>.html, cu tot textul); cititorul e aplicația
     if (!preview && !story.personalized) {
@@ -1577,40 +1580,17 @@
   // Serverul nu răspunde: povestea există, dar nu a ajuns aici.
   function outage() { showError("Povestea nu a ajuns până la Lio. Verifică internetul și mai încearcă o dată.", load); }
 
-  // Previzualizarea cere parola (verificată pe server); fără ea serverul nu dă niciun fișier al poveștii.
-  function askPassword(message) {
+  // Previzualizarea e doar pentru administratorul intrat în panou; fără sesiunea lui serverul nu dă niciun fișier al poveștii.
+  function askAdmin() {
     book.textContent = "";
     document.querySelector(".reader-controls").hidden = true;
-    var form = el("form", "reader-error preview-login");
-    form.appendChild(el("p", null, message || "Previzualizare: introdu parola ca să vezi povestea."));
-    var label = el("label", "preview-label", "Parola de previzualizare");
-    var input = el("input");
-    input.type = "password";
-    input.name = "parola";
-    input.required = true;
-    input.autocomplete = "current-password";
-    label.appendChild(input);
-    form.appendChild(label);
-    var submit = el("button", "pill", "Deschide");
-    submit.type = "submit";
-    form.appendChild(submit);
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      submit.disabled = true;
-      fetch("api/previzualizare.php", { method: "POST", body: new FormData(form), credentials: "same-origin" })
-        .then(function (res) {
-          if (res.ok) {
-            document.querySelector(".reader-controls").hidden = false;
-            book.textContent = "";
-            load();
-          } else {
-            askPassword(res.status === 429 ? "Prea multe încercări. Mai încearcă peste o oră." : "Parola nu este corectă. Mai încearcă.");
-          }
-        })
-        .catch(function () { askPassword("Nu am putut verifica parola. Mai încearcă."); });
-    });
-    book.appendChild(form);
-    input.focus();
+    var box = el("div", "reader-error");
+    box.appendChild(el("p", null, "Previzualizare: intră întâi în panoul de administrare, apoi deschide din nou povestea."));
+    var link = el("a", "pill", "Deschide panoul");
+    link.href = "admin/";
+    box.appendChild(link);
+    book.appendChild(box);
+    link.focus();
   }
 
   if (!preview) {
@@ -1619,6 +1599,6 @@
     fetch("api/previzualizare.php?stare=1", { cache: "no-store", credentials: "same-origin" })
       .then(function (res) { return res.ok ? res.json() : {}; })
       .catch(function () { return {}; })
-      .then(function (state) { if (state.autentificat) load(); else askPassword(); });
+      .then(function (state) { if (state.autentificat) load(); else askAdmin(); });
   }
 })();

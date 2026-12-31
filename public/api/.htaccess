@@ -1,0 +1,8 @@
+# Din browser se pot cere doar adresele de mai jos. Celelalte fișiere PHP sunt ajutoare, incluse de ele.
+# O adresă nouă din api/ se adaugă aici.
+<FilesMatch "\.php$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(abonament|admin|citiri|cont|continut|erori|masurare|parere|previzualizare|stripe|vizita)\.php$">
+  Require all granted
+</FilesMatch>

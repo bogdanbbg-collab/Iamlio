@@ -172,6 +172,7 @@ def write_story_pages(site, entries, by_id, base, free=None):
     folder.mkdir(exist_ok=True)
     css = site / "assets" / "css" / "pagina.css"
     css_version = hashlib.sha1(css.read_bytes()).hexdigest()[:10] if css.exists() else "1"
+    js_version = measure_version(site)
     for entry in entries:
         story = by_id[entry["id"]]
         sid = story["id"]
@@ -184,7 +185,7 @@ def write_story_pages(site, entries, by_id, base, free=None):
         card_version = hashlib.sha1((folder / f"{sid}.jpg").read_bytes()).hexdigest()[:10]
         others = [e for e in entries if e["id"] != sid]
         (folder / f"{sid}.html").write_text(
-            story_page(story, entry, others, base, css_version, card_version, not is_free(sid, free)), encoding="utf-8")
+            story_page(story, entry, others, base, css_version, card_version, not is_free(sid, free), js_version), encoding="utf-8")
 
 
 def site_header(root=""):
@@ -208,7 +209,13 @@ def dialogue_lines(text):
     return re.split(r"(?<=[.!?…:”\"]) +(?=— )", text.strip())
 
 
-def story_page(story, entry, others, base, css_version, card_version, locked=False):
+def measure_version(site):
+    """Amprenta scriptului de statistici (assets/js/masurare.js), singurul din paginile statice."""
+    path = Path(site) / "assets" / "js" / "masurare.js"
+    return hashlib.sha1(path.read_bytes()).hexdigest()[:10] if path.exists() else "1"
+
+
+def story_page(story, entry, others, base, css_version, card_version, locked=False, js_version="1"):
     sid = story["id"]
     url = story_url(base, sid)
     title, summary = escape(story["title"]), escape(story.get("summary") or "")
@@ -261,7 +268,7 @@ def story_page(story, entry, others, base, css_version, card_version, locked=Fal
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{title} — poveste pentru copii citită de Lio | {SITE_NAME}</title>
 <meta name="description" content="{summary}">
@@ -279,9 +286,10 @@ def story_page(story, entry, others, base, css_version, card_version, locked=Fal
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.png?v=3" type="image/png" sizes="96x96">
 <link rel="stylesheet" href="../assets/css/pagina.css?v={css_version}">
+<script src="../assets/js/masurare.js?v={js_version}" defer></script>
 <script type="application/ld+json">{json_ld}</script>
 </head>
-<body>
+<body data-pagina="prezentare">
 {site_header("../")}
   <main>
     <article>
@@ -320,6 +328,7 @@ def write_category_pages(site, entries, by_id, base, free=None):
     """<adresă>.html pentru fiecare categorie cu povești (ex. povesti-de-culcare.html). Întoarce [(categorie, povești)]."""
     css = site / "assets" / "css" / "pagina.css"
     css_version = hashlib.sha1(css.read_bytes()).hexdigest()[:10] if css.exists() else "1"
+    js_version = measure_version(site)
     pages = []
     for category in CATEGORY_PAGES:
         members = [e for e in entries if category in (by_id[e["id"]].get("categories") or [])]
@@ -328,11 +337,11 @@ def write_category_pages(site, entries, by_id, base, free=None):
     for category, members in pages:
         others = [c for c, _ in pages if c != category]
         (site / f"{CATEGORY_PAGES[category][0]}.html").write_text(
-            category_page(category, members, others, base, css_version, free), encoding="utf-8")
+            category_page(category, members, others, base, css_version, free, js_version), encoding="utf-8")
     return pages
 
 
-def category_page(category, members, others, base, css_version, free=None):
+def category_page(category, members, others, base, css_version, free=None, js_version="1"):
     slug, heading, intro = CATEGORY_PAGES[category]
     url = category_url(base, category)
     emoji = canon.CATEGORIES.get(category, ("", ""))[1]
@@ -367,7 +376,7 @@ def category_page(category, members, others, base, css_version, free=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{escape(heading)}, citite cu voce de Lio | {SITE_NAME}</title>
 <meta name="description" content="{description}">
@@ -381,9 +390,10 @@ def category_page(category, members, others, base, css_version, free=None):
 <meta property="og:image" content="{base}/assets/img/og-image.jpg?v=3">
 <link rel="icon" href="favicon.png?v=3" type="image/png" sizes="96x96">
 <link rel="stylesheet" href="assets/css/pagina.css?v={css_version}">
+<script src="assets/js/masurare.js?v={js_version}" defer></script>
 <script type="application/ld+json">{json_ld}</script>
 </head>
-<body>
+<body data-pagina="prezentare">
 {site_header()}
   <main>
     <div class="intro">
@@ -450,7 +460,7 @@ def write_robots(site, base):
         "User-agent: *\n"
         "Allow: /\n"
         "Disallow: /api/\n"
-        "Disallow: /admin.html\n"
+        "Disallow: /admin/\n"
         f"\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
 
 

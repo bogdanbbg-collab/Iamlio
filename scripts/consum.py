@@ -165,6 +165,29 @@ def actions_minutes(now):
                     "(2.000 pentru GitHub Free, 3.000 pentru Pro).", estimated=True)
 
 
+def availability(now=None):
+    """Verificările site-ului live (monitorizare.yml, la 3 ore) din ultimele 14 zile: {zi: [bune, toate]}; None dacă nu se pot afla."""
+    token, repo = os.environ.get("GH_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+    if not token or not repo:
+        return None
+    start = ((now or datetime.now(timezone.utc)) - timedelta(days=13)).date().isoformat()
+    days = {}
+    try:
+        for page in (1, 2):
+            found = _get(f"https://api.github.com/repos/{repo}/actions/workflows/monitorizare.yml/runs?created=>={start}&per_page=100&page={page}",
+                         {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}).get("workflow_runs") or []
+            for run in found:
+                if run.get("conclusion") in ("success", "failure"):
+                    day = days.setdefault(run["created_at"][:10], [0, 0])
+                    day[0] += run["conclusion"] == "success"
+                    day[1] += 1
+            if len(found) < 100:
+                break
+    except (OSError, ValueError, KeyError):
+        return None
+    return dict(sorted(days.items()))
+
+
 def _duration(start, end):
     if not start or not end:
         return 0

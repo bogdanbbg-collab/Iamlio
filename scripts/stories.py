@@ -738,8 +738,8 @@ def report_text(story_id, title, published, changes, errors, notes, warnings, wh
                       "- **Aprobată** — link-ul poate fi trimis părinților.", ""]
         else:
             lines += ["## Poveste personalizată", "",
-                      "- **Așteaptă aprobarea.** Până atunci NU este publică: o poate deschide doar cine știe parola "
-                      f"de administrator (secretul `ADMIN_PASSWORD` din GitHub): {site}/poveste.html?previzualizare={story_id}",
+                      "- **Așteaptă aprobarea.** Până atunci NU este publică: o poate deschide doar administratorul, "
+                      f"intrat în panou ({site}/admin/): {site}/poveste.html?previzualizare={story_id}",
                       "- Dacă e în regulă, cere AI-ului „aprobă povestea " + story_id + "” (sau pune "
                       "`\"approved\": true` în story.json). După publicare, link-ul pentru părinți va fi "
                       f"{site}/poveste.html?id={story_id}", ""]
@@ -756,7 +756,7 @@ def report_text(story_id, title, published, changes, errors, notes, warnings, wh
                   "secțiunea 10, „Autocorectarea imaginilor”); refă imaginile greșite.",
                   "2. Abia când fiecare imagine arată pagina ei, pune `\"verified\": true` în story.json și fă commit: "
                   "atunci povestea apare în bibliotecă.",
-                  f"3. Până atunci se poate vedea doar cu parola de administrator: {site}/poveste.html?previzualizare={story_id}"]
+                  f"3. Până atunci se poate vedea doar din panoul de administrare: {site}/poveste.html?previzualizare={story_id}"]
     elif published:
         lines.append("Nimic: povestea este pe site, cu vocea generată automat.")
     else:
@@ -905,7 +905,7 @@ def cmd_stage():
             personal.append({"id": data["id"], "title": data.get("title", ""), "for": personal_name(data),
                              "approved": data.get("approved") is True})
         if data.get("verified") is False:
-            # bariera: până când imaginile sunt verificate, doar previzualizare (cu parola de administrator)
+            # bariera: până când imaginile sunt verificate, doar previzualizare (din panoul de administrare)
             waiting.append({"id": data["id"], "title": data.get("title", "")})
             previews.append(story_file.parent)
             continue
@@ -973,32 +973,57 @@ def admin_password():
 def stage_previews(folders):
     """Poveștile personalizate neaprobate NU rămân în partea publică (stories/): se mută în api/data/previzualizare/,
     pe care serverul nu îl servește direct, și se citesc doar prin api/previzualizare.php, după autentificarea
-    administratorului. Pe server ajunge doar o amprentă cu sare a parolei (api/data/parola.json), nu parola."""
-    import secrets
-
+    administratorului. """
     password = admin_password()
     target = BUILD_DIR / "api" / "data" / "previzualizare"
     for folder in folders:
         if password:
             target.mkdir(parents=True, exist_ok=True)
             shutil.move(str(folder), str(target / folder.name))
-            print(f"[previzualizare] {folder.name}: doar cu parola, până la aprobare")
+            print(f"[previzualizare] {folder.name}: doar din panoul de administrare, până la aprobare")
         else:
             shutil.rmtree(folder)
             print(f"[nepublicată] {folder.name}: personalizată neaprobată; adaugă secretul ADMIN_PASSWORD "
                   "ca s-o poți previzualiza")
-    if password:
-        salt = secrets.token_hex(16)
-        # PBKDF2 cu multe repetări: chiar dacă fișierul ar ajunge la cineva, parola nu se poate ghici ușor
-        iterations = 200_000
-        def digest(with_salt):
-            return hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), with_salt.encode("utf-8"), iterations).hex()
+    write_admin_access(password)
 
-        # „id” rămâne același cât timp parola e aceeași: o publicare nu închide sesiunile, o parolă nouă da
-        config = {"alg": "pbkdf2-sha256", "iter": iterations, "salt": salt, "hash": digest(salt),
-                  "id": digest("iamlio-sesiuni")[:16]}
-        (BUILD_DIR / "api" / "data").mkdir(parents=True, exist_ok=True)
-        (BUILD_DIR / "api" / "data" / "parola.json").write_text(json.dumps(config) + "\n", encoding="utf-8")
+
+ACTIVATION_MIN = 12  # semne, fără spații și liniuțe
+
+
+def write_admin_access(password):
+    """api/data/parola.json: ce îi trebuie serverului ca să lase administratorul să intre (api/paza.php). Ajung doar amprente cu sare ale
+    parolei (ADMIN_PASSWORD) și codului de activare (ADMIN_ACTIVARE), plus adresa pentru avertizări (ADMIN_EMAIL). Fără amândouă
+    secretele, panoul nu arată nimic: spune doar ce lipsește."""
+    import os
+    import secrets
+
+    if not password:
+        return
+    # PBKDF2 cu multe repetări: chiar dacă fișierul ar ajunge la cineva, parola nu se poate ghici ușor
+    iterations = 200_000
+
+    def digest(text, salt):
+        return hashlib.pbkdf2_hmac("sha256", text.encode("utf-8"), salt.encode("utf-8"), iterations).hex()
+
+    def fingerprint(text, purpose):
+        salt = secrets.token_hex(16)
+        # „id” rămâne același cât timp secretul e același: o publicare nu închide sesiunile, un secret nou da
+        return {"alg": "pbkdf2-sha256", "iter": iterations, "salt": salt, "hash": digest(text, salt), "id": digest(text, purpose)[:16]}
+
+    config = fingerprint(password, "iamlio-sesiuni")
+    # se poate scrie cu spații, liniuțe sau litere mari; serverul îl compară la fel (activare_buna)
+    activation = re.sub(r"[\s-]+", "", os.environ.get("ADMIN_ACTIVARE") or "").lower()
+    if len(activation) >= ACTIVATION_MIN and activation != re.sub(r"[\s-]+", "", password).lower():
+        config["activare"] = fingerprint(activation, "iamlio-activare")
+    elif activation:
+        print("::warning::ADMIN_ACTIVARE nu e bun: trebuie cel puțin 12 semne și să nu fie parola. Panoul de administrare rămâne închis.")
+    email = (os.environ.get("ADMIN_EMAIL") or "").strip()
+    if re.fullmatch(r"[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+", email):
+        config["email"] = email
+    target = BUILD_DIR / "api" / "data" / "parola.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(config) + "\n", encoding="utf-8")
 
 
 def write_admin_info(entries, personal, invalid, waiting=()):
@@ -1033,6 +1058,8 @@ def write_admin_info(entries, personal, invalid, waiting=()):
         "personal": personal,
         "verificare": list(waiting),
         "image_budget": budget,
+        "gratuit": json.loads((ROOT / "planificare" / "conturi" / "gratuit.json").read_text(encoding="utf-8")),
+        "disponibilitate": consum.availability(),
         "consum": consum.collect(REPORTS_DIR, BUILD_DIR, stories_dir=STORIES_DIR),
     }
     for r in info["consum"]["resurse"]:

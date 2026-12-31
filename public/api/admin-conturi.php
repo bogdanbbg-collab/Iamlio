@@ -66,11 +66,12 @@ function stare_conturi()
     return $stare;
 }
 
-function admin_conturi($actiune)
+function admin_conturi($actiune, $date)
 {
     if (!in_array($actiune, ['proba-intra', 'proba-iesi', 'stripe-pregateste', 'mail-proba', 'retragere-returneaza', 'retragere-inchide'], true)) {
         return;
     }
+    jurnal_panou($actiune, $actiune === 'mail-proba' ? email_ascuns(camp_panou($date, 'catre', 190)) : camp_panou($date, 'id', 12));
     if ($actiune === 'proba-iesi') {
         pune_cookie(PROBA_COOKIE, '', time() - 3600);
         pune_cookie(PROBA_UI_COOKIE, '', time() - 3600, false);
@@ -103,14 +104,14 @@ function admin_conturi($actiune)
             send_json(200, ['mesaj' => 'Stripe e pregătit: ' . implode('; ', $facut) . '.']);
         }
         if ($actiune === 'mail-proba') {
-            $catre = email_curat(text_param($_POST, 'catre'));
+            $catre = email_curat(camp_panou($date, 'catre', 190));
             if ($catre === '') {
                 send_json(400, ['error' => 'Adresa de mail nu pare scrisă corect.']);
             }
             livreaza($catre, mail_scris('proba-mail', [], ''));
             send_json(200, ['mesaj' => 'Mailul a plecat. Verifică și dosarul Spam.']);
         }
-        rezolva_retragerea($actiune, text_param($_POST, 'id'));
+        rezolva_retragerea($actiune, camp_panou($date, 'id', 12));
     } catch (EroareMail $e) {
         send_json(409, ['error' => 'Mailul nu a plecat: ' . $e->getMessage() . '.']);
     } catch (EroareStripe $e) {

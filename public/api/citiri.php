@@ -11,18 +11,22 @@
 // dată pe oră, ca la o recuperare să se piardă cel mult o oră de citiri.
 // Pentru panoul de administrare se păstrează și totalurile pe zi ale fiecărei povești („zile”).
 // Citirile administratorului (autentificat) nu se numără.
-require __DIR__ . '/comun.php';
+require __DIR__ . '/masuratori.php';
+require __DIR__ . '/paza.php';
 
 const WINDOW_SECONDS = 1800;
 const HOUR = 3600;
 const MAX_PER_HOUR = 120;
 const MAX_RECENT = 20000;
-const KEEP_DAYS = 400;
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if ($method !== 'GET' && $method !== 'POST') {
     header('Allow: GET, POST');
     send_json(405, ['error' => 'metodă nepermisă']);
+}
+
+if ($method === 'POST') {
+    refuse_other_sites();
 }
 
 // o simplă citire (GET) nu stă la coadă după o numărare: răspunde cu ce e salvat acum
@@ -34,6 +38,7 @@ $counts = isset($stored['citiri']) && is_array($stored['citiri']) ? $stored['cit
 $recent = isset($stored['recente']) && is_array($stored['recente']) ? $stored['recente'] : [];
 $hourly = isset($stored['ore']) && is_array($stored['ore']) ? $stored['ore'] : [];
 $daily = isset($stored['zile']) && is_array($stored['zile']) ? $stored['zile'] : [];
+$monthly = isset($stored['luni']) && is_array($stored['luni']) ? $stored['luni'] : [];
 
 $now = time();
 $before = count($recent) + count($hourly);
@@ -57,12 +62,11 @@ if ($method === 'POST') {
     $visitor = visitor_mark('poveste|' . $id);
     $client = visitor_mark('ora');
     $usedThisHour = isset($hourly[$client]) ? (int) $hourly[$client][1] : 0;
-    if (!isset($recent[$visitor]) && $usedThisHour < MAX_PER_HOUR && !admin_session_valid()) {
+    if (!isset($recent[$visitor]) && $usedThisHour < MAX_PER_HOUR && !e_administrator()) {
         $counts[$id] = (isset($counts[$id]) ? (int) $counts[$id] : 0) + 1;
         $today = date('Y-m-d');
         $daily[$today][$id] = (isset($daily[$today][$id]) ? (int) $daily[$today][$id] : 0) + 1;
-        ksort($daily);
-        $daily = array_slice($daily, -KEEP_DAYS, null, true);
+        list($daily, $monthly) = luni_din_zile($daily, $monthly);
         $recent[$visitor] = $now;
         $hourly[$client] = [isset($hourly[$client]) ? $hourly[$client][0] : $now, $usedThisHour + 1];
         $counted = true;
@@ -79,11 +83,11 @@ if ($method === 'POST') {
 
 if ($dirty && $lock !== null) {
     $saved = write_json_atomic($file, ['citiri' => (object) $counts, 'recente' => (object) $recent, 'ore' => (object) $hourly,
-                                       'zile' => (object) $daily]);
+                                       'zile' => (object) $daily, 'luni' => (object) $monthly]);
     if (!$saved) {
         send_json(500, ['error' => 'contorul nu a putut fi salvat']);
     }
-    backup_data('citiri', ['citiri' => (object) $counts, 'zile' => (object) $daily]);
+    backup_data('citiri', ['citiri' => (object) $counts, 'zile' => (object) $daily, 'luni' => (object) $monthly]);
 }
 
 $response = ['citiri' => (object) array_intersect_key($counts, $public)];

@@ -7,6 +7,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { ADMIN, ROOT, VERSION, cleanup, fakeSmtp, fakeStripe, freePort, prepareSite, runPhp, safeOf, sql, startPhp, visitor, writeSecrets } from "./conturi-fals.mjs";
+import { RESERVE } from "./panou-fals.mjs";
 
 const PASSWORD = "trei cuvinte la rand";
 const LOCKED_STORY = "stories/lio-si-omul-de-zapada/story.json";
@@ -1233,7 +1234,7 @@ test("retragerea din 14 zile: se oprește pe loc, mail imediat, iar banii se în
   const row = state.retrageri.find((r) => r.id === done.data.numar);
   assert.equal(row.email, "p•••@exemplu.ro");
   assert.ok(!JSON.stringify(state).includes(v.email), "nicio adresă întreagă în panou");
-  const refunds = await Promise.all([1, 2].map(() => boss.admin("retragere-returneaza", { id: row.id })));
+  const refunds = await Promise.all(RESERVE.slice(0, 2).map((cod) => boss.admin("retragere-returneaza", { id: row.id, cod })));
   assert.deepEqual(refunds.map((r) => r.status).sort(), [200, 409]);
   assert.equal(stripe.refunds.filter((r) => stripe.payments.find((p) => p.payment.payment_intent === r.payment_intent && stripe.invoices[p.invoice].subscription === v.sub.id)).length, 1);
   assert.equal((await visitor(base).admin("retragere-returneaza", { id: row.id })).status, 401);

@@ -313,8 +313,10 @@ jobs:
 
       - name: Actualizează biblioteca și pregătește site-ul (poveștile valide sau ultima lor versiune bună)
         env:
-          # parola administratorului (panoul de administrare și previzualizarea poveștilor personalizate)
+          # intrarea în panoul de administrare (/admin/): parola, codul de activare și, dacă vrei, adresa pentru avertizări
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          ADMIN_ACTIVARE: ${{ secrets.ADMIN_ACTIVARE }}
+          ADMIN_EMAIL: ${{ secrets.ADMIN_EMAIL }}
           # codurile de verificare din Google Search Console și Bing Webmaster Tools (variabile de repository)
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
           BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
@@ -475,13 +477,15 @@ jobs:
             api/data/citiri.json
             api/data/cheie.txt
             api/data/*.lock
-            api/data/previzualizare-incercari.json
-            api/data/autentificare-incercari.json
+            api/data/admin-sesiuni.json
+            api/data/admin-incercari.json
+            api/data/admin-pas2.php
+            api/data/admin-jurnal*.log
+            api/data/amprente-*.json
+            api/data/masurare/**
             api/data/vizite.json
             api/data/erori.json
-            api/data/erori-vizitatori.json
             api/data/pareri.json
-            api/data/sesiuni.json
             api/data/*-stricat-*.json
             api/data/*.tmp
             api/data/copii/**
@@ -537,7 +541,8 @@ jobs:
             fetch "p/$first.html" | diff -q - "build/site/p/$first.html"
             fetch "stories/$first/audio/manifest.json" | diff -q - "build/site/stories/$first/audio/manifest.json"
           fi
-          for private in citiri.json cheie.txt parola.json admin-info.json vizite.json erori.json pareri.json sesiuni.json \
+          for private in citiri.json cheie.txt parola.json admin-info.json vizite.json erori.json pareri.json \
+            admin-sesiuni.json admin-incercari.json admin-pas2.php admin-jurnal.log masurare/ \
             abonament.json abonament-pornit secrete.php seif.php intretinere.json verificat.json continut/ copii/; do
             code=$(curl -s -o /dev/null -w "%{http_code}" "$SITE_URL/api/data/$private")
             [ "$code" = "403" ] || [ "$code" = "404" ] || { echo "::error::api/data/$private este accesibil public (HTTP $code)"; exit 1; }
@@ -571,6 +576,13 @@ jobs:
           case "$redirect" in 301\ https://*|302\ https://*) ;; *) echo "::warning::http:// nu trimite pe https:// ($redirect)" ;; esac
           code=$(curl -s -o /dev/null -w "%{http_code}" "$SITE_URL/api/admin.php")
           [ "$code" = "401" ] || { echo "::error::api/admin.php răspunde fără autentificare (HTTP $code)"; exit 1; }
+          # panoul vechi (intrare doar cu parolă) nu mai e pe server, iar ajutoarele din api/ nu se pot cere direct
+          for gone in admin.html assets/js/admin.js assets/css/admin.css; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "$SITE_URL/$gone")
+            case "$gone $code" in admin.html\ 301|*\ 404) ;; *) echo "::error::$gone, din panoul vechi, e încă pe server (HTTP $code)"; exit 1 ;; esac
+          done
+          code=$(curl -s -o /dev/null -w "%{http_code}" "$SITE_URL/api/paza.php")
+          [ "$code" = "403" ] || [ "$code" = "404" ] || { echo "::error::api/paza.php se poate cere direct (HTTP $code)"; exit 1; }
           # poveștile personalizate neaprobate: niciun fișier fără parola de previzualizare
           for preview in build/site/api/data/previzualizare/*/; do
             [ -d "$preview" ] || continue

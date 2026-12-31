@@ -155,6 +155,81 @@ function sterge_datele($id)
     });
 }
 
+// Mailurile puse de cererea de acum, apoi restul treburilor: după ce răspunsul a plecat.
+function dupa_cerere()
+{
+    trimite_mailurile();
+    intretinere();
+}
+
+function iesi_peste_tot($id)
+{
+    cu_contul($id, function ($u) {
+        interogare('DELETE FROM sesiuni WHERE utilizator = ?', [$u['id']]);
+        anuleaza_coduri($u['id']);
+        jurnal($u['id'], 'iesire-peste-tot');
+    });
+}
+
+// Ștergerea unui cont, cerută de om din cont sau de administrator la cererea lui: întâi se opresc plățile, apoi dispar datele, apoi
+// pleacă mailul. $nume: declarația de retragere, în același pas. Întoarce cererea de retragere sau null.
+function sterge_contul($id, $nume = null)
+{
+    // blocat de la început: o plată pornită în aceeași clipă din altă filă așteaptă și apoi nu mai găsește contul
+    $lacat = lacat_stripe($id);
+    $utilizator = utilizator_dupa_id($id);
+    if (!$utilizator) {
+        eroare(401, 'neautentificat', 'Contul a fost deja șters.');
+    }
+    $deStripe = $utilizator['stripe_client'] !== null && (int) $utilizator['stripe_live'] === mod_live();
+    if ($deStripe) {
+        cere_stripe_bun();
+    }
+    $cerere = null;
+    if ($nume !== null) { // una scrisă la o încercare de dinainte (Stripe n-a răspuns) nu se scrie a doua oară
+        $cerere = un_rand("SELECT * FROM retrageri WHERE utilizator = ? AND din_cont = 1 AND live = ? AND stare = 'noua' ORDER BY creat DESC", [$utilizator['id'], mod_live()]);
+        if (!$cerere && retragere_pana($utilizator['id']) === null) {
+            eroare(409, 'termen-depasit', 'Nu mai ești în cele 14 zile de retragere. Poți șterge contul fără ea.');
+        }
+        $deInainte = (bool) $cerere;
+        $cerere = $cerere ?: scrie_retragerea($utilizator, $nume, $utilizator['email'], abonamente_vii($utilizator['id']), true);
+    }
+    // întâi plățile: dacă Stripe nu răspunde, contul rămâne (altfel cineva ar plăti pentru un cont care nu mai există)
+    $ramas = [];
+    try {
+        if ($deStripe && $cerere) {
+            opreste_pentru_retragere($utilizator, $cerere['id']);
+        } elseif ($deStripe) {
+            inchide_platile($utilizator);
+            sincronizeaza($utilizator);
+            $stare = stare_cont($utilizator)['abonament'];
+            if ($stare['platit'] && $stare['retragere_pana'] !== null) { // a plătit de curând: mailul îi spune cum își ia banii înapoi
+                $ramas = ['retragere_pana' => retragere_pana($utilizator['id'])];
+            }
+            foreach (abonamente_vii($utilizator['id']) as $a) {
+                opreste_acum($a['stripe_abonament']);
+            }
+        }
+    } catch (EroareStripe $e) {
+        if (!$cerere) {
+            throw $e;
+        }
+        noteaza_eroare($e);
+        if (!$deInainte) { // confirmarea pleacă o singură dată, oricâte încercări ar mai fi
+            pune_mail($utilizator['email'], 'retragere', ['timp' => (int) $cerere['creat'], 'numar' => $cerere['id'], 'oprit' => false]);
+        }
+        raspunde(503, ['eroare' => 'stripe', 'mesaj' => 'Am înregistrat retragerea (numărul ' . $cerere['id'] . '), dar plățile nu răspund acum, așa că '
+            . 'încă nu am șters contul. Mai încearcă peste câteva minute.'], 'dupa_cerere');
+    }
+    sterge_datele($utilizator['id']);
+    fclose($lacat);
+    if ($cerere) {
+        pune_mail($utilizator['email'], 'retragere', ['timp' => (int) $cerere['creat'], 'numar' => $cerere['id'], 'oprit' => true]);
+    }
+    pune_mail($utilizator['email'], 'cont-sters', $ramas + ['numar' => $cerere ? $cerere['id'] : '']);
+    return $cerere;
+}
+
 // Mai e loc pentru o înregistrare neconfirmată? Când e plin, întâi se șterg cele al căror cod a expirat oricum.
 function loc_pentru_inregistrare()
 {

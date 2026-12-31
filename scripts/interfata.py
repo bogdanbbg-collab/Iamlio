@@ -200,7 +200,7 @@ def prepare(site, wanted=None):
         edit(site / "confidentialitate.html", lambda html: html.replace(PRIVACY, "confidentialitate.html"))
     for page in html_pages(site):
         name = page.relative_to(site).as_posix()
-        if name == "admin.html":
+        if name == "admin/index.html":
             continue
         if wanted == "proba" and name in PAGES:
             edit(page, hide_for_trial)
@@ -246,7 +246,7 @@ def finish(site, wanted=None):
         return text
 
     for page in [*html_pages(site), *sorted(site.glob("p/*.html"))]:
-        if page.name != "admin.html":
+        if page.parent.name != "admin":
             edit(page, lambda html: new_footer(reword(html)))
     for page in site.glob("metoda/*/index.html"):
         edit(page, lambda html: mark_locked(html, config["gratuit"]))

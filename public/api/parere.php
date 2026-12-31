@@ -6,6 +6,7 @@
 // ori, aceeași adresă contează o dată pe zi pentru o poveste (amprentă HMAC, ca la contor, ștearsă după o zi);
 // adresa de internet nu se salvează. Votul administratorului nu se numără.
 require __DIR__ . '/comun.php';
+require __DIR__ . '/paza.php';
 
 const VOTE_WINDOW = 86400;
 const MAX_RECENT_VOTES = 20000;
@@ -14,6 +15,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     header('Allow: POST');
     send_json(405, ['error' => 'metodă nepermisă']);
 }
+refuse_other_sites();
 $id = text_param($_GET, 'id');
 $vote = text_param($_GET, 'nota');
 if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $id) || !isset(public_story_ids()[$id])) {
@@ -34,9 +36,13 @@ $recent = array_filter($recent, function ($time) use ($now) {
 });
 
 $who = visitor_mark('parere|' . $id);
-$counted = !isset($recent[$who]) && count($recent) < MAX_RECENT_VOTES && !admin_session_valid();
+$counted = !isset($recent[$who]) && !e_administrator();
 if ($counted) {
     $recent[$who] = $now;
+    if (count($recent) > MAX_RECENT_VOTES) { // le uită pe cele mai vechi: votul celorlalți nu se blochează
+        asort($recent);
+        $recent = array_slice($recent, -MAX_RECENT_VOTES, null, true);
+    }
     $story = isset($totals[$id]) && is_array($totals[$id]) ? $totals[$id] : [];
     $story[$vote] = (int) ($story[$vote] ?? 0) + 1;
     $totals[$id] = $story;

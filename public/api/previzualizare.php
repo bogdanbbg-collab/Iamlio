@@ -2,34 +2,26 @@
 // Previzualizarea protejată a poveștilor personalizate neaprobate.
 //
 // Poveștile neaprobate NU stau în partea publică a site-ului, ci în api/data/previzualizare/<id>/, pe care serverul
-// nu îl servește direct. Le poate citi doar administratorul, după autentificare (aceeași parolă ca la panoul
-// de administrare, secretul ADMIN_PASSWORD din GitHub; vezi comun.php).
+// nu îl servește direct. Le poate citi doar administratorul intrat în panou (/admin/; vezi paza.php).
 //
-// POST (parola=…)          → autentificare (sesiune de 12 ore, cookie HttpOnly, Secure, SameSite=Strict)
 // GET ?stare=1             → {"autentificat": true|false}
 // GET ?id=<id>&f=<fișier>  → fișierul poveștii (story.json, imagini, voce), doar cu sesiune validă
-require __DIR__ . '/comun.php';
+require __DIR__ . '/paza.php';
 
 header('X-Robots-Tag: noindex, nofollow');
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
-if ($method === 'POST') {
-    admin_login();
-}
-
 if ($method !== 'GET') {
-    header('Allow: GET, POST');
+    header('Allow: GET');
     send_json(405, ['error' => 'metodă nepermisă']);
 }
 
 if (isset($_GET['stare'])) {
-    send_json(200, ['autentificat' => admin_session_valid()]);
+    send_json(200, ['autentificat' => sesiune_panou() !== null]);
 }
 
-if (!admin_session_valid()) {
-    send_json(401, ['error' => 'previzualizarea cere parola']);
-}
+cere_panou();
 
 $id = text_param($_GET, 'id');
 $name = (string) strtok(text_param($_GET, 'f'), '?');  // „images/x.webp?v=…” → „images/x.webp”

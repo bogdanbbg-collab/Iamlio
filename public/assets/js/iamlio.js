@@ -337,16 +337,7 @@ window.Iamlio = (function () {
     return button;
   }
 
-  // ---------- statistici pentru administrator (doar totaluri, fără cookie-uri; vezi api/vizita.php) ----------
-
-  function reportVisit() {
-    var body = document.body;
-    if (!body || body.classList.contains("admin") || !window.fetch) return;
-    var page = body.classList.contains("home") ? "acasa" : body.classList.contains("reader") ? "poveste" :
-      body.dataset.pagina || "altele";
-    // răspunsul se citește până la capăt, ca cererea să se încheie (altfel browserul o poate ține deschisă)
-    fetch("api/vizita.php?pagina=" + page, { method: "POST" }).then(function (r) { return r.text(); }).catch(function () {});
-  }
+  // ---------- erorile, pentru administrator (vizitele le numără masurare.js) ----------
 
   // Erorile din pagină ajung în panoul de administrare (api/erori.php): mesajul, fișierul și pagina,
   // fără date personale; cel mult 10 rapoarte pe pagină, fiecare eroare o singură dată.
@@ -383,9 +374,6 @@ window.Iamlio = (function () {
     var reason = event.reason;
     reportError("promisiune", reason && reason.message ? reason.message : String(reason), "", 0);
   });
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", reportVisit);
-  else reportVisit();
 
   return {
     reportError: reportError,

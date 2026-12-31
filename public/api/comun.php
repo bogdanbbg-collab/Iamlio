@@ -2,11 +2,6 @@
 // Funcții comune pentru scripturile din api/. Datele stau în api/data/, pe care serverul nu îl servește direct.
 
 const DATA_DIR = __DIR__ . '/data';
-const ADMIN_COOKIE = 'iamlio_admin';
-const ADMIN_SESSION_SECONDS = 43200; // 12 ore
-const ADMIN_MAX_FAILED_PER_HOUR = 10;
-const ADMIN_KNOWN_DAYS = 60; // o rețea de pe care administratorul a intrat nu e blocată de încercările altora
-const ADMIN_MAX_FAILED_TOTAL_PER_HOUR = 100; // de la toate adresele la un loc (o încercare din multe locuri deodată)
 
 header_remove('X-Powered-By'); // versiunea PHP nu interesează pe nimeni
 date_default_timezone_set('Europe/Bucharest'); // „azi” pentru statistici înseamnă ziua din România
@@ -83,6 +78,7 @@ function text_param($source, $name)
 
 const BACKUP_DAYS = 14;
 const BACKUP_EVERY = 3600;
+const DATA_MAX_BYTES = 8000000;
 
 // Citește api/data/<nume>.json. Dacă fișierul e stricat, NU se pornește de la zero (următoarea scriere ar șterge tot):
 // se folosește ultima copie bună, iar fișierul stricat se păstrează alături, pentru verificare.
@@ -92,7 +88,8 @@ function load_data($name)
     if (!is_file($file)) {
         return [];
     }
-    $raw = file_get_contents($file);
+    // unul umflat peste măsură nici nu se citește (ar umple memoria la fiecare cerere): contează ca stricat
+    $raw = filesize($file) > DATA_MAX_BYTES ? '' : file_get_contents($file);
     if ($raw === false) {
         send_json(500, ['error' => 'datele nu pot fi citite acum']);
     }
@@ -102,7 +99,7 @@ function load_data($name)
     }
     $broken = data_path($name . '-stricat-' . gmdate('Y-m-d') . '.json');
     if (!is_file($broken)) {
-        @copy($file, $broken);
+        @rename($file, $broken);
         record_error('server', $name . '.json era stricat; s-a folosit ultima copie', '', 0);
     }
     $copies = glob(data_path('copii') . '/' . $name . '-*.json') ?: [];
@@ -179,7 +176,40 @@ function lock_resource($name, $wait = true)
 function visitor_mark($purpose)
 {
     $key = secret_key() . '|' . gmdate('Y-m-d');
-    return hash_hmac('sha256', $purpose . '|' . ($_SERVER['REMOTE_ADDR'] ?? ''), $key);
+    return substr(hash_hmac('sha256', $purpose . '|' . network_of((string) ($_SERVER['REMOTE_ADDR'] ?? '')), $key), 0, 24);
+}
+
+// Câte cereri de felul acesta a făcut azi aceeași rețea, cu cea de acum cu tot; 0 = prea multe rețele azi, nu se mai ține minte.
+// Un fișier pe zi, mărginit: fără limită, cine schimbă adresa la fiecare cerere l-ar umfla până când serverul nu l-ar mai putea citi.
+const MARKS_MAX = 20000;
+const MARKS_MAX_BYTES = 5000000;
+
+function count_mark($name, $limit)
+{
+    $lock = lock_resource('amprente-' . $name);
+    $file = data_path('amprente-' . $name . '-' . date('Y-m-d') . '.json');
+    if (!is_file($file)) { // zi nouă: amprentele de ieri dispar
+        array_map('unlink', glob(data_path('amprente-' . $name . '-') . '*.json') ?: []);
+    }
+    $marks = is_file($file) && filesize($file) > MARKS_MAX_BYTES ? [] : read_json_file($file);
+    $who = visitor_mark($name);
+    $count = (int) ($marks[$who] ?? 0) + 1;
+    if ($count === 1 && count($marks) >= MARKS_MAX) {
+        $count = 0;
+    } elseif ($count <= $limit) {
+        $marks[$who] = $count;
+        write_json_atomic($file, $marks);
+    }
+    fclose($lock);
+    return $count;
+}
+
+// O pagină de pe alt site nu poate număra, raporta sau vota prin browserele vizitatorilor ei.
+function refuse_other_sites()
+{
+    if (strtolower((string) ($_SERVER['HTTP_SEC_FETCH_SITE'] ?? '')) === 'cross-site' || (($_SERVER['HTTP_ORIGIN'] ?? '') !== '' && !origine_buna())) {
+        send_json(403, ['error' => 'cererea nu vine de pe site']);
+    }
 }
 
 // Doar familia browserului și tipul dispozitivului (ex. „Safari · telefon”), niciodată textul complet al browserului.
@@ -232,12 +262,19 @@ function clean_old_data()
         }
         fclose($lock);
     }
-    if ($lock = lock_resource('erori-vizitatori', false)) {
-        $data = read_json_file(data_path('erori-vizitatori.json'));
-        if (isset($data['azi']) && $data['azi'] !== date('Y-m-d')) {
-            @unlink(data_path('erori-vizitatori.json'));
+    foreach (glob(data_path('amprente-') . '*.json') ?: [] as $file) {
+        if (substr($file, -15, 10) !== date('Y-m-d')) {
+            @unlink($file);
         }
-        fclose($lock);
+    }
+    foreach (glob(data_path('') . '*-stricat-*.json') ?: [] as $file) {
+        if (filemtime($file) < time() - BACKUP_DAYS * 86400) {
+            @unlink($file);
+        }
+    }
+    // rămase de la versiunile dinainte (panoul cu intrare doar cu parolă, amprentele fără limită): nu mai sunt citite de nimeni
+    foreach (['sesiuni', 'autentificare-incercari', 'previzualizare-incercari', 'erori-vizitatori'] as $old) {
+        @unlink(data_path($old . '.json'));
     }
     if ($lock = lock_resource('pareri', false)) {
         $data = load_data('pareri');
@@ -263,7 +300,8 @@ function without_private_stories($text)
 }
 
 // Notează o eroare, grupată după tip, mesaj și loc. Nu așteaptă niciodată după alt proces și nu aruncă erori.
-function record_error($type, $message, $source, $line, $page = '')
+// $sure: raportul e printre primele ale rețelei lui azi, deci se notează și după ERROR_MAX_PER_DAY.
+function record_error($type, $message, $source, $line, $page = '', $sure = false)
 {
     static $busy = false;
     if ($busy) {
@@ -280,7 +318,7 @@ function record_error($type, $message, $source, $line, $page = '')
         $sameDay = isset($data['zi']) && $data['zi'] === $today;
         $daily = ['azi' => $sameDay ? (int) ($data['azi'] ?? 0) : 0, 'azi_server' => $sameDay ? (int) ($data['azi_server'] ?? 0) : 0];
         $counter = $type === 'server' ? 'azi_server' : 'azi';
-        if ($daily[$counter] < ERROR_MAX_PER_DAY) {
+        if ($sure || $daily[$counter] < ERROR_MAX_PER_DAY) {
             $daily[$counter]++;
             $message = clip($message, 300);
             $source = clip(preg_replace('#^https?://[^/]+/#', '', (string) $source), 160);
@@ -330,105 +368,25 @@ register_shutdown_function(function () {
     }
 });
 
-// ---------- administratorul: o singură parolă (secretul ADMIN_PASSWORD din GitHub) ----------
-// Pe server stă doar o amprentă cu sare a parolei, în api/data/parola.json. Aceeași sesiune deschide
-// panoul de administrare și previzualizarea poveștilor personalizate neaprobate.
-
-function admin_session_valid()
-{
-    $token = text_param($_COOKIE, ADMIN_COOKIE);
-    if (!preg_match('/^[a-f0-9]{64}$/', $token)) {
-        return false;
-    }
-    $sessions = read_json_file(data_path('sesiuni.json'))['sesiuni'] ?? [];
-    $session = $sessions[hash('sha256', $token)] ?? null;
-    return is_array($session) && (int) ($session[0] ?? 0) > time() && ($session[1] ?? null) === admin_password_id();
-}
-
-// Se schimbă odată cu parola (nu și la o publicare obișnuită): o parolă nouă închide toate sesiunile vechi.
+// Se schimbă odată cu parola de administrare (nu și la o publicare obișnuită). Restul despre administrator: paza.php.
 function admin_password_id()
 {
     $config = read_json_file(data_path('parola.json'));
     return (string) ($config['id'] ?? $config['hash'] ?? '');
 }
 
-// Sesiunile stau pe server (doar amprenta codului din cookie), ca „Ieșire” să le închidă cu adevărat.
-// $change primește ['sesiuni' => [amprentă => [expiră, parola]], 'retele' => [amprentă => ultima intrare]].
-function update_sessions($change)
+function pe_https()
 {
-    $lock = lock_resource('sesiuni');
-    $file = data_path('sesiuni.json');
-    $data = read_json_file($file) + ['sesiuni' => [], 'retele' => []];
-    $now = time();
-    $data['sesiuni'] = array_filter($data['sesiuni'], function ($s) use ($now) { return is_array($s) && $s[0] > $now; });
-    $data['retele'] = array_filter($data['retele'], function ($t) use ($now) { return $t > $now - ADMIN_KNOWN_DAYS * 86400; });
-    $data = $change($data);
-    $saved = write_json_atomic($file, ['sesiuni' => (object) $data['sesiuni'], 'retele' => (object) $data['retele']]);
-    @chmod($file, 0600);
-    fclose($lock);
-    if (!$saved) {
-        send_json(500, ['error' => 'sesiunea nu a putut fi salvată']);
-    }
-}
-
-function admin_password_ok($password)
-{
-    $config = read_json_file(data_path('parola.json'));
-    if (empty($config['salt']) || empty($config['hash']) || $password === '') {
-        return false;
-    }
-    if (($config['alg'] ?? '') === 'pbkdf2-sha256') {
-        $iterations = max(1, min((int) ($config['iter'] ?? 0), 2000000));
-        $hash = hash_pbkdf2('sha256', $password, (string) $config['salt'], $iterations, 64);
-        return hash_equals((string) $config['hash'], $hash);
-    }
-    // formatul vechi (o singură amprentă SHA-256), până la următoarea publicare
-    return hash_equals((string) $config['hash'], hash('sha256', $config['salt'] . $password));
-}
-
-function admin_cookie($value, $expires)
-{
-    $secure = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    return (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
         || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
-    setcookie(ADMIN_COOKIE, $value, [
-        'expires' => $expires, 'path' => '/', 'secure' => $secure, 'httponly' => true, 'samesite' => 'Strict',
-    ]);
 }
 
-// POST parola=… → sesiune de 12 ore. Limită de încercări greșite pe adresă, ca parola să nu poată fi ghicită.
-function admin_login()
+// Antetul Origin, pus de browser, e chiar al site-ului acestuia?
+function origine_buna()
 {
-    $lock = lock_resource('autentificare');
-    $file = data_path('autentificare-incercari.json');
-    $now = time();
-    $attempts = array_filter(read_json_file($file), function ($entry) use ($now) {
-        return is_array($entry) && isset($entry[0], $entry[1]) && $now - $entry[0] < 3600;
-    });
-    // amprenta nu se schimbă la miezul nopții (ca limita să nu se reseteze), iar o adresă IPv6 contează după
-    // rețeaua ei (/64), nu după fiecare adresă din ea
-    $who = hash_hmac('sha256', 'autentificare|' . network_of((string) ($_SERVER['REMOTE_ADDR'] ?? '')), secret_key());
-    $failed = isset($attempts[$who]) ? (int) $attempts[$who][1] : 0;
-    $failedEverywhere = array_sum(array_map(function ($entry) { return (int) $entry[1]; }, $attempts));
-    $known = isset(read_json_file(data_path('sesiuni.json'))['retele'][$who]);
-    if ($failed >= ADMIN_MAX_FAILED_PER_HOUR || (!$known && $failedEverywhere >= ADMIN_MAX_FAILED_TOTAL_PER_HOUR)) {
-        send_json(429, ['error' => 'prea multe încercări; mai încearcă peste o oră']);
-    }
-    if (!admin_password_ok(text_param($_POST, 'parola'))) {
-        $attempts[$who] = [isset($attempts[$who]) ? $attempts[$who][0] : $now, $failed + 1];
-        write_json_atomic($file, (object) $attempts);
-        flock($lock, LOCK_UN); // așteptarea de mai jos nu ține pe loc alte cereri (de ex. administratorul real)
-        sleep(1);
-        send_json(401, ['error' => 'parolă greșită']);
-    }
-    $expires = $now + ADMIN_SESSION_SECONDS;
-    $token = bin2hex(random_bytes(32));
-    update_sessions(function ($data) use ($token, $expires, $who, $now) {
-        $data['sesiuni'][hash('sha256', $token)] = [$expires, admin_password_id()];
-        $data['retele'][$who] = $now;
-        return $data;
-    });
-    admin_cookie($token, $expires);
-    send_json(200, ['autentificat' => true]);
+    $origine = parse_url((string) ($_SERVER['HTTP_ORIGIN'] ?? ''));
+    $gazda = is_array($origine) && isset($origine['host']) ? $origine['host'] . (isset($origine['port']) ? ':' . $origine['port'] : '') : '';
+    return $gazda !== '' && strcasecmp($gazda, (string) ($_SERVER['HTTP_HOST'] ?? '')) === 0;
 }
 
 // Rețeaua unei adrese: IPv4 întreagă, IPv6 primele 64 de biți (o singură conexiune primește tot blocul /64).
@@ -442,18 +400,6 @@ function network_of($address)
         return bin2hex(substr($packed, 0, 8)) . '::/64';
     }
     return $address;
-}
-
-function admin_logout()
-{
-    if (admin_session_valid()) {
-        update_sessions(function ($data) {
-            unset($data['sesiuni'][hash('sha256', text_param($_COOKIE, ADMIN_COOKIE))]);
-            return $data;
-        });
-    }
-    admin_cookie('', time() - 3600);
-    send_json(200, ['autentificat' => false]);
 }
 
 // Poveștile din bibliotecă (stories/index.json). Doar ele se numără și primesc păreri: cele personalizate au

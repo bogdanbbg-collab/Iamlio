@@ -604,11 +604,15 @@ window.Joaca = (function () {
     waitForChild();
   }
 
+  // Numele activității în statistici: nivelul („bate-1”) sau lecția („lectie-…”).
+  function measured() { return game.again || game.starsId || game.id; }
+
   // Stelele și abțibildul activității, o singură dată: la final sau, la tehnici, înaintea încheierii vorbite.
   var prize = null;
 
   function award() {
     if (prize) return prize;
+    if (window.Masurare) Masurare.finish(measured(), mistakes);
     var stars = mistakes <= 1 ? 3 : mistakes <= 4 ? 2 : 1;
     var before = Iamlio.totalStars();
     var unit = game.unit && !Iamlio.unitDone(game.unit) ? game.unit : null;
@@ -1145,6 +1149,7 @@ window.Joaca = (function () {
     round = saved ? Math.min(saved.round, game.rounds - 1) : 0;
     mistakes = saved ? saved.mistakes : 0;
     prize = null;
+    if (game.rounds && window.Masurare) Masurare.begin(measured(), round > 0);
     showProgress();
     startRound(true);
     $("restart").hidden = !(saved && saved.left); // reluată de unde a rămas: se poate și de la capăt

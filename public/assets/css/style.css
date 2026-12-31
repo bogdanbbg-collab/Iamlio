@@ -1006,22 +1006,6 @@ body.reader {
   text-align: center;
 }
 
-.preview-label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 1rem;
-}
-
-.preview-label input {
-  font: inherit;
-  font-size: 1.1rem;
-  padding: 10px 14px;
-  border: 2px solid currentColor;
-  border-radius: 14px;
-  min-width: min(280px, 80vw);
-}
-
 /* ---------- Evidențierea textului citit ---------- */
 
 .seg { border-radius: 6px; transition: background-color .25s ease, box-shadow .25s ease; }
