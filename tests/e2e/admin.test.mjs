@@ -39,6 +39,9 @@ async function open(options = {}) {
   const page = await context.newPage();
   page.errors = [];
   page.on("pageerror", (e) => page.errors.push(e.message));
+  // „ResizeObserver loop…” ajunge în pageerror doar în Safari; aici se prinde în orice browser
+  await page.exposeFunction("eroareDePagina", (text) => { if (!page.errors.includes(text)) page.errors.push(text); });
+  await page.addInitScript(() => addEventListener("error", (e) => { if (e.message) window.eroareDePagina(e.message); }));
   page.on("console", (m) => { if (/Content[ -]Security[ -]Policy/i.test(m.text())) page.errors.push(m.text()); });
   page.on("request", (r) => { if (!r.url().startsWith("http://127.0.0.1") && !r.url().startsWith("data:")) page.errors.push(`cerere în afară: ${r.url()}`); });
   return page;
@@ -68,8 +71,11 @@ test("panou: fără secrete, o pagină care explică ce lipsește; prima intrare
   await page.getByRole("heading", { name: "Panoul nu e încă pornit" }).waitFor();
   assert.match(await page.innerText("#intrare"), /ADMIN_ACTIVARE/);
   await axe(page, "neconfigurat");
+  await page.setViewportSize({ width: 390, height: 700 });
   adminAccess(bare.site);
   await page.reload();
+  await page.getByText("Am pierdut telefonul").click();
+  assert.match(await page.innerText("#intrare"), /codurile de rezervă[\s\S]*text nou în secretul ADMIN_ACTIVARE/);
   await page.fill("[name=parola]", ADMIN);
   await page.fill("[name=cod]", "alt text");
   await page.click("#intrare button[type=submit]");
@@ -78,6 +84,7 @@ test("panou: fără secrete, o pagină care explică ce lipsește; prima intrare
   await page.fill("[name=cod]", ACTIVATION);
   await page.click("#intrare button[type=submit]");
   await page.waitForSelector(".qr");
+  assert.equal(await page.evaluate(() => scrollY), 0);
   await axe(page, "legarea telefonului");
   const key = (await page.innerText(".cheie-scrisa code")).replace(/\s/g, "");
   if (process.env.CAPTURI) await page.locator(".qr").screenshot({ path: `${process.env.CAPTURI}/qr.png` });
@@ -150,10 +157,19 @@ test("„Azi” și „De rezolvat”: cifrele zilei și fiecare lucru duce la s
   const visits = JSON.parse(readFileSync(join(full.site, "api/data/vizite.json"), "utf-8")).zile;
   assert.ok(tile.includes(String(visits[dayBack(0)].vizitatori)), tile);
   const jobs = await page.innerText(".treburi");
-  for (const part of [/2 erori apărute/, /o?\d* ?poveste așteaptă verificarea/, /personalizată așteaptă aprobarea/, /Resursa openai: 95% din cotă/]) assert.match(jobs, part);
+  for (const part of [/2 erori apărute/, /o?\d* ?poveste așteaptă verificarea/, /personalizată așteaptă aprobarea/, /Banii pentru imagini \(OpenAI\): 95% din limită \(95 din 100 lei\)/, /La limită nu se mai cumpără imagini/, /par(e)? prea gre/, /se mișcă greu: Jocuri, pe/]) assert.match(jobs, part);
   assert.ok(!/cloudflare/.test(jobs), "o cotă care s-a resetat între timp nu mai e o problemă");
-  await page.getByRole("link", { name: /erori apărute/ }).click();
-  await ready(page, "performanta");
+  // cele mai citite și cele mai jucate azi, cu numele lor
+  assert.ok(await page.locator(".card", { hasText: "Cele mai citite azi" }).locator(".bare li").count() > 0);
+  assert.match(await page.locator(".card", { hasText: "Cele mai jucate azi" }).innerText(), /nivelul \d/);
+  // fiecare lucru duce chiar la cardul unde se rezolvă
+  for (const [name, view, id] of [[/erori apărute/, "performanta", "erori"], [/verificarea imaginilor/, "continut", "asteapta-verificarea-imaginilor"], [/personalizată/, "continut", "povesti-personalizate-asteapta-aprobarea"],
+    [/Banii pentru imagini/, "performanta", "consum-si-cote"], [/prea gre/, "activitati", "prea-grele"], [/se mișcă greu/, "performanta", "pe-pagini-si-dispozitive"]]) {
+    await go(page, "azi");
+    await page.locator(".treburi").getByRole("link", { name }).click();
+    await ready(page, view);
+    await page.waitForFunction((x) => document.activeElement.id === x, id);
+  }
   await close(page);
 });
 
@@ -162,7 +178,7 @@ test("perioada: cifrele se schimbă, comparația se vede, valorile apar la ating
   await go(page, "trafic");
   const total = () => page.locator(".cifra", { hasText: "Vizitatori" }).first().locator(".valoare").innerText();
   const month = await total();
-  assert.match(await page.locator(".cifra .tendinta").first().innerText(), /[↑↓] \d+% față de/);
+  assert.match(await page.locator(".cifra .tendinta").first().innerText(), /[↑↓] \d+% \(de la [\d.]+ la [\d.]+\)/);
   await page.getByText("7 zile", { exact: true }).click();
   await page.waitForFunction((old) => document.querySelector(".cifra .valoare").textContent !== old, month);
   await ready(page, "trafic");
@@ -171,7 +187,13 @@ test("perioada: cifrele se schimbă, comparația se vede, valorile apar la ating
   await page.mouse.move(box.x + box.width / 2, box.y + 60);
   const tip = await page.locator(".grafic-tip").innerText();
   assert.match(tip, /Perioada aleasă: \d+/);
-  assert.match(tip, /Perioada dinainte: \d+/);
+  assert.match(tip, /Perioada dinainte \(\d+ [a-z]+\.?\): \d+/);
+  assert.equal(await page.locator(".g-neterminat").count(), 1, "ziua de azi nu s-a încheiat");
+  await page.mouse.move(box.x + box.width - 2, box.y + 60);
+  assert.match(await page.locator(".grafic-tip").innerText(), /azi, până acum/);
+  await page.reload();
+  await ready(page, "trafic");
+  assert.ok(await page.getByRole("radio", { name: "7 zile" }).isChecked(), "perioada aleasă rămâne după reîncărcare");
   await page.locator(".grafic-tabel summary").first().click();
   assert.equal(await page.locator(".grafic-tabel").first().locator("tbody tr").count(), 7);
   assert.match(await page.innerText("#continut"), /sub 5/);
@@ -194,6 +216,7 @@ test("tabelele: sortare, căutare fără diacritice, foile unei povești", async
   await page.getByPlaceholder("Caută o poveste").fill("");
   await table.locator("tbody .legatura").first().click();
   await page.getByText("Unde se opresc:").waitFor();
+  assert.ok(!(await page.locator(".g-text", { hasText: "100%" }).first().evaluate((t) => t.getBBox().x < 0)), "„100%” iese din grafic");
   await close(page);
 });
 
@@ -251,6 +274,14 @@ test("sesiunea închisă în altă parte: următoarea apăsare duce la intrare, 
   await page.unroute("**/api/admin.php?f=perioada*");
   await page.getByRole("button", { name: "Mai încearcă" }).click();
   await ready(page, "trafic");
+  // „Reîncarcă” fără internet: datele dinainte rămân, iar mesajul nu spune că sunt noi
+  await page.route("**/api/admin.php*", (r) => r.abort());
+  await page.click("#reincarca");
+  await page.locator("#anunt").getByText("Pe ecran sunt datele dinainte").waitFor();
+  assert.ok(!(await page.innerText("#anunt")).includes("cele de acum") && await page.locator(".cifra").count() > 0);
+  await page.unroute("**/api/admin.php*");
+  await page.click("#reincarca");
+  await page.locator("#anunt").getByText("Datele sunt cele de acum").waitFor();
   writeFileSync(join(full.site, "api/data/admin-sesiuni.json"), "{}");
   await page.click("#reincarca");
   await page.getByText("Sesiunea s-a închis. Intră din nou.").waitFor();
@@ -265,7 +296,18 @@ test("pe telefon: bara de jos, sertarul cu tot meniul, închis cu Escape; de la 
   await page.locator("#bara-jos").getByRole("link", { name: "Trafic" }).click();
   await ready(page, "trafic");
   await page.getByRole("button", { name: "Tot meniul" }).click();
-  await page.locator("#lateral").getByRole("link", { name: "Setări" }).waitFor();
+  await page.locator("#lateral").getByRole("link", { name: "Setări" }).click();
+  await ready(page, "setari");
+  assert.equal(await page.getAttribute("#deschide-meniul", "aria-current"), "true", "secțiunea din sertar se marchează la „Tot meniul”");
+  await page.locator("#bara-jos").getByRole("link", { name: "Jocuri și lecții" }).click();
+  await ready(page, "activitati");
+  assert.equal(await page.getAttribute("#deschide-meniul", "aria-current"), null);
+  // „Unde se opresc” rămâne sub antet, nu în spatele lui; mesajele nu acoperă nimic
+  await go(page, "povesti");
+  await page.locator("tbody .legatura").first().click();
+  const [title, bar] = await page.evaluate(() => [document.activeElement.querySelector("h2").getBoundingClientRect().top, document.querySelector(".antet").getBoundingClientRect().bottom]);
+  assert.ok(title >= bar, `titlul e la ${title}, antetul se termină la ${bar}`);
+  await page.getByRole("button", { name: "Tot meniul" }).click();
   await page.keyboard.press("Escape");
   await page.waitForSelector("#lateral", { state: "hidden" });
   assert.equal(await page.evaluate(() => document.activeElement.id), "deschide-meniul");

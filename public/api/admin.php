@@ -3,7 +3,8 @@
 //
 // GET ?f=stare                 → în ce stare e intrarea: neconfigurat | intrare | legare | gata (singurul răspuns fără sesiune)
 // GET                          → datele de bază: poveștile, citirile, părerile, vizitele, erorile, conturile, starea serverului
-// GET ?f=perioada&zile=7|8|30|90|365 → cifrele perioadei și ale celei dinainte (admin-cifre.php)
+// GET ?f=perioada&zile=1|7|8|30|90|365 → cifrele perioadei și ale celei dinainte (admin-cifre.php)
+// GET ?f=activitati            → numele jocurilor (pe niveluri) și ale lecțiilor
 // GET ?f=useri | securitate | csv&ce=…&zile=…
 // POST ?f=intrare | legare | iesire | <acțiune>, cu JSON; vezi actiuni() mai jos
 require __DIR__ . '/paza.php';
@@ -11,7 +12,10 @@ require __DIR__ . '/admin-cifre.php';
 require __DIR__ . '/admin-conturi.php';
 require __DIR__ . '/admin-useri.php';
 
-const ACTIUNI_GRAVE = ['telefon-nou', 'coduri-noi', 'retragere-returneaza', 'user-sterge']; // cer din nou parola și un cod
+const ACTIUNI_GRAVE = ['telefon-nou', 'coduri-noi', 'retragere-returneaza', 'retragere-inchide', 'user-sterge']; // cer din nou parola și un cod
+
+const ACTIUNI = ['sterge-erori', 'inchide-celelalte', 'telefon-nou', 'coduri-noi', 'user-cauta', 'user-confirmare', 'user-parola', 'user-iesire', 'user-sterge',
+    'proba-intra', 'proba-iesi', 'stripe-pregateste', 'mail-proba', 'retragere-returneaza', 'retragere-inchide', 'retragere-arata'];
 
 header('X-Robots-Tag: noindex, nofollow');
 ini_set('display_errors', '0');
@@ -29,6 +33,8 @@ if ($metoda === 'GET') {
             send_json(200, date_de_baza());
         case 'perioada':
             send_json(200, cifre_perioada((int) text_param($_GET, 'zile')));
+        case 'activitati':
+            send_json(200, nume_activitati());
         case 'useri':
             send_json(200, cifre_useri());
         case 'securitate':
@@ -36,15 +42,15 @@ if ($metoda === 'GET') {
         case 'csv':
             trimite_csv(text_param($_GET, 'ce'), (int) text_param($_GET, 'zile'));
     }
-    send_json(404, ['error' => 'nu există așa ceva']);
+    send_json(404, ['error' => 'Nu există așa ceva.']);
 }
 if ($metoda !== 'POST') {
     header('Allow: GET, POST');
-    send_json(405, ['error' => 'metodă nepermisă']);
+    send_json(405, ['error' => 'Metodă nepermisă.']);
 }
 $date = corp_panou();
 if (lipsuri_panou()) {
-    send_json(401, ['error' => 'autentificare necesară']);
+    send_json(401, ['error' => 'Autentificare necesară.']);
 }
 if ($functie === 'intrare') {
     intrare($date);
@@ -60,10 +66,10 @@ if ($functie === 'iesire') {
     send_json(200, ['ok' => true]);
 }
 if (!are_voie($sesiune, $functie)) {
-    send_json(403, ['error' => 'nu ai voie']);
+    send_json(403, ['error' => 'Nu ai voie.']);
 }
 actiuni($functie, $date, $sesiune);
-send_json(404, ['error' => 'nu există așa ceva']);
+send_json(404, ['error' => 'Nu există așa ceva.']);
 
 // ---------- intrarea ----------
 
@@ -79,7 +85,7 @@ function stare_intrare()
     if ($s = sesiune_panou('legare')) {
         return ['stare' => 'legare', 'semn' => $s['semn'], 'cheie' => $s['secret'] ?? ''];
     }
-    return ['stare' => 'intrare', 'legat' => telefon_legat()];
+    return ['stare' => 'intrare']; // dacă telefonul e legat sau nu, nu e treaba unui străin
 }
 
 // Parola și al doilea cod vin împreună, iar o greșeală primește același răspuns oriunde ar fi: nimeni nu află că a nimerit parola.
@@ -88,13 +94,14 @@ function intrare($date)
 {
     $cod = camp_panou($date, 'cod', 200);
     $legat = telefon_legat();
-    $gata = numara_incercarea($legat && e_cod_de_rezerva($cod));
+    $gata = numara_incercarea($legat && rezerva_stiuta($cod));
     $parola = amprenta_buna(camp_panou($date, 'parola'), paza_config());
-    $fel = $legat ? pas2_bun($cod, $parola) : (activare_buna($cod) ? 'activare' : '');
+    $activare = activare_buna($cod); // calculat mereu: nici durata răspunsului nu spune dacă telefonul e legat
+    $fel = $legat ? pas2_bun($cod, $parola) : ($activare ? 'activare' : '');
     $buna = $parola && $fel !== '';
     $gata($buna);
     if (!$buna) {
-        jurnal_panou('intrare-gresita');
+        noteaza_greseala();
         raspunde(401, ['error' => 'Parola sau codul nu se potrivesc.'], 'fa_treburile');
     }
     if (!$legat) {
@@ -138,7 +145,7 @@ function leaga_telefonul($date)
 {
     $s = sesiune_panou('legare') ?: sesiune_panou();
     if (!$s || empty($s['secret'])) {
-        send_json(401, ['error' => 'autentificare necesară']);
+        send_json(401, ['error' => 'Autentificare necesară.']);
     }
     cere_semn($s);
     $gata = numara_incercarea(false, true);
@@ -168,6 +175,10 @@ function leaga_telefonul($date)
 
 function actiuni($ce, $date, $sesiune)
 {
+    if (!in_array($ce, ACTIUNI, true)) {
+        return;
+    }
+    fapta_panou($ce);
     if (in_array($ce, ACTIUNI_GRAVE, true)) {
         cere_din_nou($date);
     }
@@ -176,26 +187,22 @@ function actiuni($ce, $date, $sesiune)
             $lacat = lock_resource('erori');
             write_json_atomic(data_path('erori.json'), ['grupuri' => (object) [], 'zi' => date('Y-m-d'), 'azi' => 0]);
             fclose($lacat);
-            jurnal_panou($ce);
             send_json(200, ['mesaj' => 'Lista de erori e goală.']);
         case 'inchide-celelalte':
             schimba_sesiunile(function ($d) use ($sesiune) {
                 $d['sesiuni'] = array_intersect_key($d['sesiuni'], [$sesiune['amprenta'] => 1]);
                 return $d;
             });
-            jurnal_panou($ce);
             send_json(200, ['mesaj' => 'Celelalte sesiuni s-au închis.']);
         case 'telefon-nou':
             $secret = secret_totp();
             pune_secretul($sesiune, $secret);
-            jurnal_panou($ce);
             send_json(200, ['cheie' => $secret]);
         case 'coduri-noi':
             $lacat = lock_resource('admin-pas2');
             $coduri = coduri_noi();
             scrie_pas2(['coduri' => array_map('amprenta_rezerva', $coduri)] + pas2());
             fclose($lacat);
-            jurnal_panou($ce);
             send_json(200, ['coduri' => $coduri]);
     }
     admin_useri($ce, $date);
@@ -212,7 +219,7 @@ function stare_securitate($sesiune)
     }
     $p = pas2();
     return ['sesiuni' => $sesiuni, 'telefon_legat' => (int) ($p['legat'] ?? 0), 'coduri_ramase' => count($p['coduri'] ?? []),
-        'mail' => !empty(paza_config()['email']), 'jurnal' => citeste_jurnalul()];
+        'mail' => !empty(paza_config()['email']), 'jurnal' => citeste_jurnalul(), 'greseli' => citeste_greselile()];
 }
 
 // ---------- datele de bază ----------
@@ -220,7 +227,6 @@ function stare_securitate($sesiune)
 function date_de_baza()
 {
     $citiri = read_json_file(data_path('citiri.json'));
-    $vizite = read_json_file(data_path('vizite.json'));
     $erori = read_json_file(data_path('erori.json'));
     $pareri = read_json_file(data_path('pareri.json'));
     $copii = glob(data_path('copii') . '/citiri-*.json') ?: [];
@@ -230,13 +236,14 @@ function date_de_baza()
         'azi' => date('Y-m-d'),
         // scris la publicare de scripts/stories.py: poveștile, versiunea publicată, consumul, disponibilitatea
         'site' => (object) read_json_file(data_path('admin-info.json')),
-        'citiri' => ['totaluri' => (object) $lista($citiri, 'citiri'), 'zile' => (object) $lista($citiri, 'zile')],
-        'vizite' => (object) $lista($vizite, 'zile'),
+        'citiri' => ['totaluri' => (object) $lista($citiri, 'citiri')],
         // „Ți-a plăcut povestea?”: pe poveste, câte voturi 1 (😐), 2 (🙂), 3 (😍)
         'pareri' => (object) $lista($pareri, 'totaluri'),
         // conturile și abonamentul: numai totaluri, fără adrese de mail întregi
         'conturi' => stare_conturi(),
-        'erori' => array_values($lista($erori, 'grupuri')),
+        'erori' => array_values(array_map(function ($g) { unset($g['amprente']); return $g; }, $lista($erori, 'grupuri'))),
+        // intrări greșite în ultimele 24 de ore
+        'greseli_panou' => array_sum(array_column(array_filter(citeste_greselile(), function ($g) { return time() - $g['t'] < 86400; }), 'n')),
         'server' => ['php' => PHP_VERSION, 'ultima_copie' => $copii ? date('c', max(array_map('filemtime', $copii))) : null, 'copii' => count($copii)],
     ];
 }

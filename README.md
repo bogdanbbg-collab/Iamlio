@@ -145,7 +145,7 @@ Fără cheie, imaginile lipsă apar în raport ca „de corectat”.
   și pornește: se republică exact acea versiune, fără să se modifice nimic în repository. Pentru a anula definitiv
   o modificare: **Revert** pe commit-ul cu problema (sau `git revert <commit>` și push).
   Versiunile dinaintea pragului de securitate (`VERSIUNE_MINIMA`, în `.github/workflows/publica-site.yml`) sunt refuzate,
-  ca să nu readucă un panou de administrare vulnerabil. După o reparație de securitate publicată, pragul se mută acolo la
+  ca să nu readucă un panou de administrare vulnerabil; la fel, oricare ar fi pragul, cele fără `public/api/paza.php` (panoul vechi). După o reparație de securitate publicată, pragul se mută acolo la
   commit-ul primului tag `publicat-…` care o conține.
 
 ## Panoul de administrare
@@ -202,9 +202,9 @@ Dacă hostul nu are PHP, site-ul funcționează normal, doar fără contor.
 | `FTP_PASSWORD` | parola contului FTP | da |
 | `FTP_SERVER_DIR` | `public_html/` (cu `/` la final) | nu (implicit `./`) |
 | `FTP_PORT` | `21` | nu |
-| `ADMIN_PASSWORD` | o parolă lungă, doar a ta | pentru panoul de administrare și previzualizarea poveștilor personalizate |
+| `ADMIN_PASSWORD` | o parolă de cel puțin 14 semne, doar a ta | pentru panoul de administrare și previzualizarea poveștilor personalizate |
 | `ADMIN_ACTIVARE` | un cod de cel puțin 12 semne, altul decât parola | pentru panoul de administrare (leagă telefonul) |
-| `ADMIN_EMAIL` | adresa ta de mail | nu (avertizări despre intrările în panou) |
+| `ADMIN_EMAIL` | adresa ta de mail | nu (avertizări despre intrările în panou și cererile de retragere) |
 
 Apoi rulează din nou workflow-ul **Publică site-ul** din tab-ul **Actions** (sau fă orice push).
 

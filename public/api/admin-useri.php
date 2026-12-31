@@ -22,7 +22,8 @@ function cifre_useri()
                 $zile[$zi]['confirmate'] += $u['email_confirmat'] === null ? 0 : 1;
             }
         }
-        $incheiate = $platitori = $platesc = $anulate = 0;
+        $incheiate = $platitori = $platesc = $pleaca = $anulate = $plati_azi = 0;
+        $miezul_noptii = strtotime('today');
         foreach (randuri('SELECT stare, creat, anulat_la_sfarsit, proba_sfarsit, perioada_inceput, perioada_sfarsit, actualizat FROM abonamente WHERE live = ?', [$live]) as $a) {
             $stare = stare_abonament($a, $acum);
             $incheiata = (int) $a['proba_sfarsit'] > 0 && $a['proba_sfarsit'] <= $acum;
@@ -30,7 +31,11 @@ function cifre_useri()
             $platit = $incheiata && (int) $a['perioada_inceput'] >= $a['proba_sfarsit'] - 3600 && !in_array($a['stare'], ['past_due', 'unpaid', 'incomplete'], true);
             $incheiate += $incheiata ? 1 : 0;
             $platitori += $platit ? 1 : 0;
-            $platesc += $a['stare'] === 'active' && $stare && $stare[1] ? 1 : 0;
+            if ($a['stare'] === 'active' && $stare && $stare[1]) { // cine a anulat are acces până la capăt, dar nu mai plătește
+                (int) $a['anulat_la_sfarsit'] === 1 ? $pleaca++ : $platesc++;
+            }
+            // o perioadă plătită începută azi (nu cea de probă, care nu costă)
+            $plati_azi += $a['stare'] === 'active' && (int) $a['perioada_inceput'] >= $miezul_noptii && (int) $a['proba_sfarsit'] <= $a['perioada_inceput'] + 3600 ? 1 : 0;
             $anulate += ((int) $a['anulat_la_sfarsit'] === 1 || $a['stare'] === 'canceled') && $a['actualizat'] > $acum - 30 * 86400 ? 1 : 0;
         }
         return ['mod' => mod_abonament(), 'zile' => $zile,
@@ -39,7 +44,9 @@ function cifre_useri()
             'active_30' => (int) valoare("SELECT COUNT(*) FROM utilizatori u WHERE u.email_confirmat IS NOT NULL AND (EXISTS (SELECT 1 FROM sesiuni s WHERE s.utilizator = u.id AND s.vazut > ?)
                 OR EXISTS (SELECT 1 FROM jurnal j WHERE j.utilizator = u.id AND j.fapt IN ('intrare', 'confirmare') AND j.creat > ?))", [$acum - 30 * 86400, $acum - 30 * 86400]),
             'probe_pornite' => (int) valoare("SELECT COUNT(*) FROM abonamente WHERE live = ? AND proba_sfarsit IS NOT NULL AND stare <> 'incomplete'", [$live]),
-            'probe_incheiate' => $incheiate, 'platitori' => $platitori, 'platesc_acum' => $platesc, 'anulate_30' => $anulate,
+            'probe_incheiate' => $incheiate, 'platitori' => $platitori, 'platesc_acum' => $platesc, 'pleaca' => $pleaca, 'anulate_30' => $anulate,
+            'azi' => ['noi' => $zile[date('Y-m-d')]['noi'], 'confirmate' => $zile[date('Y-m-d')]['confirmate'], 'plati' => $plati_azi,
+                'bani' => $plati_azi * (int) (configuratie()['pret']['suma'] ?? 0)],
             // estimarea: câți plătesc acum × prețul, înainte de comisionul Stripe și de taxe
             'pe_luna_bani' => $platesc * (int) (configuratie()['pret']['suma'] ?? 0)];
     } catch (Throwable $e) {
@@ -77,24 +84,23 @@ function admin_useri($ce, $date)
             send_json(400, ['error' => 'Scrie adresa întreagă, așa cum e în cont.']);
         }
         $u = un_rand('SELECT * FROM utilizatori WHERE email = ? AND sters IS NULL', [$email]);
-        jurnal_panou($ce, email_ascuns($email) . ($u ? '' : ' (fără cont)'));
+        fapta_panou(null, email_ascuns($email) . ($u ? '' : ' (fără cont)'));
         send_json(200, ['user' => $u ? fisa_userului($u) : null]);
     }
     $u = utilizator_dupa_id(camp_panou($date, 'id', 64));
     if (!$u) {
         send_json(404, ['error' => 'Contul nu mai există.']);
     }
+    fapta_panou(null, email_ascuns($u['email']));
     if ($ce === 'user-iesire') {
         iesi_peste_tot($u['id']);
-        jurnal_panou($ce, email_ascuns($u['email']));
-        send_json(200, ['mesaj' => 'A ieșit de pe toate dispozitivele. Parola a rămas aceeași.']);
+        send_json(200, ['mesaj' => 'A ieșit de pe toate dispozitivele. Parola a rămas aceeași.', 'user' => fisa_userului($u)]);
     }
     if ($ce === 'user-sterge') {
         if (email_curat(camp_panou($date, 'confirmare', 190)) !== $u['email']) {
             send_json(400, ['error' => 'Adresa scrisă pentru confirmare nu e cea a contului.']);
         }
         sterge_contul($u['id']);
-        jurnal_panou($ce, email_ascuns($u['email']));
         raspunde(200, ['mesaj' => 'Contul s-a șters, iar plățile lui s-au oprit. Omul primește un mail.'], 'dupa_cerere');
     }
     $sablon = $ce === 'user-confirmare' ? 'confirmare' : 'resetare';
@@ -106,6 +112,5 @@ function admin_useri($ce, $date)
         send_json(429, ['error' => 'I s-au trimis deja destule mailuri în ultima oră. Mai încearcă mai târziu.']);
     }
     pune_mail($u['email'], $sablon, [], $u['id']);
-    jurnal_panou($ce, email_ascuns($u['email']));
-    raspunde(200, ['mesaj' => $sablon === 'confirmare' ? 'Mailul de confirmare a plecat.' : 'Linkul pentru o parolă nouă a plecat.'], 'dupa_cerere');
+    raspunde(200, ['mesaj' => $sablon === 'confirmare' ? 'Mailul de confirmare a plecat.' : 'Linkul pentru o parolă nouă a plecat.', 'user' => fisa_userului($u)], 'dupa_cerere');
 }

@@ -135,6 +135,7 @@ class OldVersions(unittest.TestCase):
         self.repo = Path(self.folder.name)
         self.env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"}
         self.git("init", "-q", "-b", "master")
+        self.with_new_panel()
 
     def git(self, *args):
         return subprocess.run(["git", *args], cwd=self.repo, env=self.env, check=True, capture_output=True, text=True).stdout.strip()
@@ -147,6 +148,10 @@ class OldVersions(unittest.TestCase):
         self.git("add", "-A")
         self.git("commit", "-q", "--allow-empty", "-m", "x")
         return self.git("rev-parse", "HEAD")
+
+    def with_new_panel(self):
+        (self.repo / "public/api").mkdir(parents=True, exist_ok=True)
+        (self.repo / "public/api/paza.php").write_text("<?php\n", encoding="utf-8")
 
     def revert_to(self, version, minimum):
         self.git("checkout", "-q", "master")
@@ -171,6 +176,17 @@ class OldVersions(unittest.TestCase):
             done = self.revert_to(version, minimum)
             self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
             self.assertEqual(self.git("rev-parse", "HEAD"), self.git("rev-parse", f"{version}^{{commit}}"))
+
+    def test_versions_with_the_old_panel_are_refused_whatever_the_threshold(self):
+        (self.repo / "public/api/paza.php").unlink()
+        old = self.commit(a="{}")
+        self.with_new_panel()
+        new = self.commit(b="{}")
+        refused = self.revert_to(old, old)
+        self.assertEqual(refused.returncode, 1)
+        self.assertIn("panoul vechi", refused.stdout)
+        self.assertEqual(self.git("rev-parse", "HEAD"), new)
+        self.assertEqual(self.revert_to(new, old).returncode, 0)
 
     def test_the_threshold_is_a_whole_commit_written_once(self):
         text = WORKFLOW.read_text(encoding="utf-8")

@@ -75,7 +75,7 @@ test("măsurarea: activități, foi și viteză, doar cu id-uri de pe site și c
   await send("api/masurare.php", { body: { p: "poveste", a: { [id]: [-5, 1e9, 1e9, 1e9, 1e9] }, s: { [STORY.id]: [4, 9999] }, v: { l: 1e12, c: "mult" } } });
   const [file] = readdirSync(data("masurare"));
   const m = readData(`masurare/${file}`);
-  assert.deepEqual(m.a, { [id]: [1, 21, 2003, 21, 36095], [LESSON]: [1, 0, 0, 0, 0] });
+  assert.deepEqual(m.a, { [id]: [1, 6, 503, 6, 9095], [LESSON]: [1, 0, 0, 0, 0] });
   assert.deepEqual(m.p, { [STORY.id]: Array(STORY.pages + 2).fill(1) });
   assert.deepEqual(Object.keys(m.v), ["jocuri|telefon", "poveste|telefon"]);
   assert.equal(m.v["poveste|telefon"].l.at(-1), 1);
@@ -194,10 +194,13 @@ test("curățenia zilei: amprentele de ieri, copiile stricate vechi și fișiere
   forget();
   for (const f of ["amprente-erori-2020-01-01.json", "sesiuni.json", "autentificare-incercari.json", "previzualizare-incercari.json", "citiri-stricat-2020-01-01.json", "vizite-stricat-2099-01-01.json"]) writeFileSync(data(f), "{}");
   utimesSync(data("citiri-stricat-2020-01-01.json"), 1e9, 1e9);
+  const now = Math.floor(Date.now() / 1000);
+  writeFileSync(data("admin-incercari.json"), JSON.stringify({ cheie: "x", locuri: { vechi: [now - 90000, 9], nou: [now, 2] } }));
   writeFileSync(data("vizite.json"), JSON.stringify({ zile: { "2026-01-02": { vizitatori: 7, afisari: { acasa: 9 } } }, azi: "2026-01-02", amprente: marks(3) }));
   await send("api/vizita.php?pagina=acasa");
   const left = readdirSync(data(""));
-  assert.deepEqual(left.filter((f) => /^amprente-erori-2020|^sesiuni|incercari|stricat/.test(f)), ["vizite-stricat-2099-01-01.json"]);
+  assert.deepEqual(left.filter((f) => /^amprente-erori-2020|^sesiuni|incercari|stricat/.test(f) && !f.endsWith(".lock")), ["admin-incercari.json", "vizite-stricat-2099-01-01.json"]);
+  assert.deepEqual(Object.keys(readData("admin-incercari.json").locuri), ["nou"], "amprentele rețelelor cu intrări greșite țin o oră");
   const v = readData("vizite.json");
   assert.equal(v.zile["2026-01-02"].vizitatori, 7);
   assert.ok(!("amprente" in v));
@@ -220,6 +223,56 @@ test("istoricul: după 400 de zile se adună pe luni, o singură dată, iar pano
   assert.deepEqual(readData(`masurare/luna-${month}.json`), { i: { google: 4 }, a: { [`${GAME}-1`]: [2, 1, 4, 1, 60] }, zile: ["2020-01-01", old] });
 });
 
+test("contorul nu se oprește la sute de povești: detaliul pe zile ține 120 de zile, apoi pe luni; totalurile și istoricul rămân", { timeout: 60000 }, async () => {
+  forget(); wipe("citiri.json", "copii");
+  const back = (n) => { const d = new Date(`${day()}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - n); return d.toISOString().slice(0, 10); };
+  const zile = {}, citiri = { [STORY.id]: 5000 };
+  for (let n = 0; n < 390; n++) zile[back(n)] = Object.fromEntries(Array.from({ length: 700 }, (_, i) => [i ? `o-poveste-cu-un-nume-destul-de-lung-${i}` : STORY.id, 1]));
+  writeFileSync(data("citiri.json"), JSON.stringify({ citiri, zile, recente: {}, ore: {} }));
+  assert.ok(statSync(data("citiri.json")).size > 8e6);
+  assert.equal((await send(`api/citiri.php?id=${STORY.id}`)).data.numarat, true);
+  const stored = readData("citiri.json");
+  assert.equal(stored.citiri[STORY.id], 5001);
+  assert.ok(Object.keys(stored.zile).length <= 120 && statSync(data("citiri.json")).size < 6e6);
+  const sum = (all) => Object.values(all).reduce((n, d) => n + (d[STORY.id] || 0), 0);
+  assert.equal(sum(stored.zile) + sum(stored.luni), 391, "nicio citire pierdută");
+  const v = await boss();
+  const p = (await v.fetch("api/admin.php?f=perioada&zile=90")).data;
+  assert.equal(p.intregi_inainte.citiri, 89 * 700, "și perioada dinainte rămâne întreagă");
+  assert.ok(!readdirSync(data("")).some((f) => f.startsWith("citiri-stricat-")));
+  // o copie prea mare nu se pune la loc: ar fi din nou prea mare, la nesfârșit
+  writeFileSync(data("copii/citiri-2099-01-02.json"), JSON.stringify({ citiri: { [STORY.id]: 1 }, umplut: "x".repeat(8.1e6) }));
+  writeFileSync(data("citiri.json"), "{stricat");
+  assert.equal((await (await fetch(`${base}/api/citiri.php`)).json()).citiri[STORY.id], 5001);
+  wipe("copii", "citiri.json", ...readdirSync(data("")).filter((f) => f.startsWith("citiri-stricat-")));
+});
+
+test("măsurarea merge și cu lista de rețele plină; o rețea nu poate umfla o activitate", async () => {
+  forget();
+  const id = `${GAME}-1`, body = { p: "jocuri", a: { [id]: [20, 20, 0, 0, 0] } };
+  for (let i = 0; i < 15; i++) assert.equal((await send("api/masurare.php", { body, from: "10.6.0.1" })).status, 200);
+  const day0 = () => readData(`masurare/zi-${day()}.json`).a[id];
+  assert.deepEqual(day0().slice(0, 2), [60, 60], "cel mult 5 într-un pachet și 60 pe zi");
+  writeFileSync(data(`amprente-masurare-${day()}.json`), JSON.stringify(marks(20000)));
+  assert.deepEqual((await send("api/masurare.php", { body: { p: "jocuri", a: { [id]: [1, 0, 0, 0, 0] } }, from: "10.6.0.2" })).data, { numarat: true });
+  assert.equal(day0()[0], 61);
+});
+
+test("o eroare văzută pe mai multe rețele nu poate fi scoasă din listă cu rapoarte false", async () => {
+  forget(); wipe("erori.json");
+  const report = (mesaj, from) => send("api/erori.php", { body: { tip: "js", mesaj }, from });
+  for (const i of [1, 2, 3]) await report("adevărată", `10.4.0.${i}`);
+  const stored = readData("erori.json"), [real] = Object.values(stored.grupuri);
+  assert.equal(real.retele, 3);
+  real.ultima = new Date(Date.now() - 36e5).toISOString();
+  for (let i = 0; i < 199; i++) stored.grupuri[`f${i}`] = { ...real, mesaj: `fals ${i}`, retele: 1, amprente: {}, ultima: new Date(Date.now() - 1000).toISOString() };
+  writeFileSync(data("erori.json"), JSON.stringify(stored));
+  for (let i = 0; i < 5; i++) await report(`nou ${i}`, `10.4.1.${i}`);
+  const text = readFileSync(data("erori.json"), "utf-8");
+  assert.ok(Object.keys(JSON.parse(text).grupuri).length <= 200 && text.includes("adevărată") && !text.includes("10.4."));
+  assert.ok(!JSON.stringify((await (await boss()).fetch("api/admin.php")).data.erori).includes("amprente"));
+});
+
 // ---------- intrarea ----------
 
 test("fără ADMIN_ACTIVARE panoul spune doar ce lipsește: nicio dată, nicio intrare", async () => {
@@ -237,7 +290,7 @@ test("fără ADMIN_ACTIVARE panoul spune doar ce lipsește: nicio dată, nicio i
 test("prima intrare: parola și codul de activare, apoi telefonul; codurile de rezervă se văd o singură dată", async () => {
   forget();
   const v = visitor(base);
-  assert.deepEqual((await v.fetch("api/admin.php?f=stare")).data, { stare: "intrare", legat: false });
+  assert.deepEqual((await v.fetch("api/admin.php?f=stare")).data, { stare: "intrare" });
   // un străin care știe doar parola nu își poate lega telefonul, iar răspunsul e același oriunde ar greși
   const wrong = [await v.admin("intrare", { cod: "" }), await v.admin("intrare", { cod: "123456" }), await v.admin("intrare", { parola: "alta", cod: ACTIVATION })];
   assert.deepEqual(new Set(wrong.map((r) => `${r.status} ${r.text}`)).size, 1);
@@ -310,7 +363,7 @@ test("ADMIN_ACTIVARE nou dezleagă telefonul pierdut și închide sesiunile", as
   adminAccess(site, { activation: "alt-cod-de-activare", id: "activare-2" });
   assert.deepEqual(readPhone(site), before);
   assert.equal((await v.fetch("api/admin.php")).status, 401);
-  assert.deepEqual((await v.fetch("api/admin.php?f=stare")).data, { stare: "intrare", legat: false });
+  assert.deepEqual((await v.fetch("api/admin.php?f=stare")).data, { stare: "intrare" });
   assert.equal((await v.post("api/admin.php?f=intrare", { parola: ADMIN, cod: totp(SECRET) })).status, 401);
   assert.equal((await v.post("api/admin.php?f=intrare", { parola: ADMIN, cod: "altcoddeactivare" })).data.stare, "legare");
 });
@@ -393,11 +446,48 @@ test("jurnalul spune ce s-a făcut, fără adrese IP, parole sau coduri", async 
   await visitor(base).admin("intrare", { parola: "parola-gresita-scrisa" });
   const v = await boss();
   await v.admin("coduri-noi");
-  const { jurnal, coduri_ramase } = (await v.fetch("api/admin.php?f=securitate")).data;
-  assert.deepEqual(jurnal.map((j) => j.fapt), ["coduri-noi", "intrare", "intrare-gresita"]);
+  const { jurnal, greseli, coduri_ramase } = (await v.fetch("api/admin.php?f=securitate")).data;
+  assert.deepEqual(jurnal.map((j) => j.fapt), ["coduri-noi", "intrare"]);
+  assert.deepEqual(greseli.map((g) => g.n), [1], "greșelile străinilor stau separat");
   assert.equal(coduri_ramase, 10);
   const text = readFileSync(data("admin-jurnal.log"), "utf-8");
   assert.ok(!/127\.0\.0\.1|parola-/.test(text), text);
+});
+
+test("jurnalul scrie rezultatul: ce nu a mers e o încercare nereușită", async () => {
+  forget();
+  const v = await boss();
+  await v.admin("coduri-noi", { parola: "gresit" });
+  await v.admin("mail-proba", { catre: "a@exemplu.ro" });
+  await v.admin("sterge-erori");
+  const { jurnal } = (await v.fetch("api/admin.php?f=securitate")).data;
+  assert.deepEqual(jurnal.map((j) => [j.fapt, j.reusit]), [["sterge-erori", true], ["mail-proba", false], ["coduri-noi", false], ["intrare", true]]);
+});
+
+test("o mie de intrări greșite fac un singur rând pe oră și nu ating jurnalul faptelor", { timeout: 60000 }, async () => {
+  forget();
+  const v = await boss();
+  const before = readFileSync(data("admin-jurnal.log"), "utf-8");
+  await Promise.all(Array.from({ length: 12 }, (_, i) => visitor(base).post("api/admin.php?f=intrare", { parola: "x", cod: "111111" }, { "X-Forwarded-For": `10.8.0.${i}` })));
+  assert.equal(readFileSync(data("admin-jurnal.log"), "utf-8"), before);
+  const { greseli } = (await v.fetch("api/admin.php?f=securitate")).data;
+  assert.ok(greseli.length <= 2 && greseli.reduce((n, g) => n + g.n, 0) === 12, JSON.stringify(greseli));
+  assert.equal((await v.fetch("api/admin.php")).data.greseli_panou, 12);
+});
+
+test("limita totală: mai largă până se leagă telefonul; codurile doar scrise ca unele de rezervă intră în ea, cele adevărate nu", { timeout: 60000 }, async () => {
+  forget();
+  const total = (n) => { const d = existsSync(data("admin-incercari.json")) ? readData("admin-incercari.json") : {}; d.locuri = { total: [Math.floor(Date.now() / 1000), n] }; writeFileSync(data("admin-incercari.json"), JSON.stringify(d)); };
+  const enter = (cod, from) => visitor(base).post("api/admin.php?f=intrare", { parola: ADMIN, cod }, { "X-Forwarded-For": from });
+  await enter("gresit", "10.8.1.1");
+  total(400);
+  assert.equal((await enter(ACTIVATION, "10.8.1.2")).status, 429);
+  total(100);
+  assert.equal((await enter(ACTIVATION, "10.8.1.3")).data.stare, "legare", "străinii nu pot bloca prima intrare cu 40 de greșeli");
+  freshCode(site);
+  total(40);
+  assert.equal((await enter("ABCD-EFGH-JKLM", "10.8.1.4")).status, 429, "un cod de rezervă ghicit");
+  assert.equal((await enter(RESERVE[5], "10.8.1.5")).status, 200, "unul adevărat");
 });
 
 test("mailurile de avertizare: dispozitiv nou și multe încercări greșite, doar dacă există ADMIN_EMAIL", { timeout: 60000 }, async () => {
@@ -441,24 +531,30 @@ test("perioada: comparația cu perioada dinainte, procentele, p75 și „sub 5�
   mkdirSync(data("masurare"), { recursive: true });
   const lcp = Array(11).fill(0);
   lcp[1] = 4; lcp[4] = 4; // 4 sub 1 s, 4 între 2 și 2,5 s
-  writeFileSync(data(`masurare/zi-${back(1)}.json`), JSON.stringify({ i: { google: 9, ai: 2 }, t: { "mic.ro": 1, "mare.ro": 8 }, o: { 20: 6 },
+  writeFileSync(data(`masurare/zi-${back(1)}.json`), JSON.stringify({ i: { google: 9, ai: 2 }, t: { "mic.ro": 1, "mare.ro": 8 }, o: { 20: 6, 21: 1 }, d: { telefon: 8, tableta: 1 },
     a: { [`${GAME}-1`]: [10, 6, 9, 5, 600], [`${GAME}-2`]: [3, 1, 9, 1, 9] }, p: { [STORY.id]: [10, 9, 4, 4] }, v: { "acasa|telefon": { l: lcp }, "jocuri|tableta": { l: [2] } } }));
   const v = await boss();
   const p = (await v.fetch("api/admin.php?f=perioada&zile=7")).data;
-  assert.deepEqual([p.acum.vizitatori, p.acum.afisari, p.acum.povesti, p.acum.povesti_terminate, p.inainte.vizitatori], [10, 10, 12, 4, 4]);
+  assert.deepEqual([p.acum.vizitatori, p.acum.afisari, p.acum.povesti, p.acum.povesti_terminate, p.acum.citiri], [10, 10, 10, "sub 5", 12]);
+  // procentele: 6 zile întregi (fără cele 3 vizite de azi) cu aceleași 6 dinainte (fără ziua a șaptea)
+  assert.deepEqual([p.intregi.vizitatori, p.intregi_inainte.vizitatori], [7, 0]);
+  assert.deepEqual(p.serie.map((s) => s.vizitatori), [7, 0, 0, 0, 0, 0, "sub 5"], "nici pe zile nu se arată câțiva vizitatori");
+  assert.ok(![...p.ore.flat(), ...Object.values(p.dispozitive)].some((n) => n > 0 && n < 5));
+  assert.equal(p.dispozitive.tableta, "sub 5");
   assert.equal(p.serie.length, 7);
   assert.deepEqual(p.surse, { google: 9, ai: "sub 5" });
   assert.deepEqual(p.situri, [["mare.ro", 8], ["mic.ro", "sub 5"]]);
-  assert.equal(p.ore.flat().reduce((a, b) => a + b), 6);
+  assert.equal(p.ore.flat().filter(Boolean).join(), "6,sub 5");
   assert.deepEqual(p.activitati[`${GAME}-1`], { incepute: 10, terminate: 6, renunta: 40, greseli: 1.5, minute: 2 });
   assert.deepEqual(p.activitati[`${GAME}-2`], { incepute: "sub 5", terminate: "sub 5", renunta: null, greseli: null, minute: null });
   const { foi, oprire, procent } = p.povesti[STORY.id];
   assert.deepEqual([foi, oprire, procent], [[100, 90, 40, 40], { foaia: 1, procent: 50 }, 40]);
   assert.deepEqual(p.viteza.map((x) => [x.pagina, x.masuratori, x.lcp]), [["acasa", 8, 2250], ["jocuri", "sub 5", null]]);
-  for (const [zile, n] of [[8, 8], [30, 30], [90, 13], [365, 12]]) {
+  assert.deepEqual([p.viteza_totala.lcp, p.viteza_totala.putine], [2188, ["lcp", "inp", "cls"]], "din câteva măsurători, fără „bun”");
+  for (const [zile, n] of [[8, 8], [30, 30], [90, 90], [365, 12]]) {
     const more = (await v.fetch(`api/admin.php?f=perioada&zile=${zile}`)).data;
     assert.equal(more.serie.length, n);
-    if (zile !== 365) assert.equal(more.acum.vizitatori + more.inainte.vizitatori, 14, String(zile));
+    if (zile !== 365) assert.equal(more.acum.vizitatori, 14, String(zile));
   }
   assert.equal((await v.fetch("api/admin.php?f=perioada&zile=9999")).status, 400);
 });
@@ -474,6 +570,18 @@ test("CSV: formulele din textele vizitatorilor nu rulează în Excel; fără ses
   assert.match(csv.headers.get("content-disposition"), /attachment/);
   assert.ok(csv.text.includes(`"'=HYPERLINK(""http://rau"";""x"")"`) && csv.text.includes(`"'+cmd`) && csv.text.includes(`"'@SUM(1)"`), csv.text);
   assert.ok(!/(^|;)"[=+@-]/m.test(csv.text), csv.text);
+  // nume omenești, iar „alte site-uri” nu se adună de două ori
+  mkdirSync(data("masurare"), { recursive: true });
+  writeFileSync(data(`masurare/zi-${day()}.json`), JSON.stringify({ i: { google: 9, "alt-site": 13 }, t: { "mare.ro": 8, "alt.ro": 5 }, a: { [`${GAME}-1`]: [10, 6, 9, 5, 600] },
+    p: { [STORY.id]: [10, 9, 6, 6] }, v: { "jocuri|telefon": { l: [0, 0, 0, 0, 0, 0, 30] } } }));
+  writeFileSync(data("admin-info.json"), JSON.stringify({ stories: [{ id: STORY.id, title: STORY.title }] }));
+  const rows = async (ce) => (await v.fetch(`api/admin.php?f=csv&ce=${ce}&zile=30`)).text.replace("\uFEFF", "").trim().split("\r\n").map((r) => r.slice(1, -1).split('";"'));
+  const sources = await rows("surse");
+  assert.deepEqual(sources, [["De unde vin", "Site-ul", "Vizite"], ["Google", "", "9"], ["Alte site-uri", "mare.ro", "8"], ["Alte site-uri", "alt.ro", "5"]]);
+  assert.deepEqual((await rows("povesti"))[1].slice(0, 4), [STORY.title, "10", "6", "60"]);
+  const [, game] = await rows("activitati");
+  assert.ok(/ · nivelul 1$/.test(game[0]) && / ani$/.test(game[1]), game.join());
+  assert.deepEqual((await rows("viteza"))[1].slice(0, 2), ["Jocuri", "Telefon"]);
   for (const ce of ["trafic", "surse", "povesti", "activitati", "viteza"]) assert.equal((await v.fetch(`api/admin.php?f=csv&ce=${ce}&zile=30`)).status, 200, ce);
   assert.equal((await v.fetch("api/admin.php?f=csv&ce=parole&zile=30")).status, 404);
 });

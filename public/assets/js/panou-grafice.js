@@ -33,6 +33,9 @@ window.Grafice = (function () {
 
   function number(n) { return typeof n === "number" ? n.toLocaleString("ro-RO", { maximumFractionDigits: 1 }) : n === null || n === undefined ? "–" : String(n); }
 
+  // „sub 5” (1–4) se desenează la mijloc, dar se scrie mereu „sub 5”
+  function size(v) { return v === "sub 5" ? 2.5 : v; }
+
   // Trepte rotunde pentru axă: 0 … un maxim puțin peste cel din date.
   function ticks(max) {
     if (!(max > 0)) return [0, 1];
@@ -47,22 +50,29 @@ window.Grafice = (function () {
   // Desenul se reface la lățimea pe care o are: textul rămâne la mărimea lui pe orice ecran.
   function sized(draw) {
     var box = h("div.grafic-desen");
-    var last = 0;
-    var observer = new ResizeObserver(function () {
+    var last = 0, waiting = 0;
+    // Desenul schimbă înălțimea cutiei: făcut chiar în observator, ar porni o nouă măsurare în același cadru („ResizeObserver loop”).
+    // De aceea se face în cadrul următor și numai la altă lățime.
+    function redraw() {
+      waiting = 0;
       var width = Math.floor(box.clientWidth);
       if (!width || width === last) return;
       last = width;
       box.replaceChildren(draw(width, box));
-    });
-    observer.observe(box);
+    }
+    new ResizeObserver(function (entries) {
+      if (!waiting && Math.floor(entries[0].contentRect.width) !== last) waiting = requestAnimationFrame(redraw);
+    }).observe(box);
     return box;
   }
 
-  function tip(box, x, width, lines) {
+  // above: [sus, jos] ale locului arătat, pe care eticheta nu trebuie să îl acopere
+  function tip(box, x, width, lines, above) {
     var node = box.querySelector(".grafic-tip") || h("div.grafic-tip", { "aria-hidden": "true" });
     node.replaceChildren.apply(node, lines);
     if (!node.parentNode) box.append(node);
     node.style.left = Math.max(0, Math.min(width - node.offsetWidth, x - node.offsetWidth / 2)) + "px";
+    if (above) node.style.top = (above[0] - node.offsetHeight - 6 >= -40 ? above[0] - node.offsetHeight - 6 : above[1] + 6) + "px";
   }
   function hideTip(box) { var node = box.querySelector(".grafic-tip"); if (node) node.remove(); }
 
@@ -83,17 +93,18 @@ window.Grafice = (function () {
     }));
   }
 
-  // Linii în timp. o: { nume, etichete (scurte), titluri (lungi), serii: [{nume, valori, inainte}], format }
+  // Linii în timp. o: { nume, etichete (scurte), titluri (lungi), serii: [{nume, valori, inainte, titluri}],
+  // neterminat: ultima valoare e a unei zile (luni) care nu s-a încheiat, deci bucata ei de linie e punctată; format }
   function lines(o) {
     var format = o.format || number;
-    var max = Math.max.apply(null, [0].concat(o.serii.map(function (l) { return Math.max.apply(null, l.valori.map(function (v) { return v || 0; })); })));
+    var max = Math.max.apply(null, [0].concat(o.serii.map(function (l) { return Math.max.apply(null, l.valori.map(function (v) { return size(v) || 0; })); })));
     var steps = ticks(max);
     var top = steps[steps.length - 1];
     var chart = sized(function (width, box) {
-      var height = 220, left = 8 + Math.max.apply(null, steps.map(function (t) { return format(t).length; })) * 7, right = 10, bottom = 26, up = 10;
+      var height = 220, left = 8 + Math.max.apply(null, steps.map(function (t) { return format(t).length + (/%/.test(format(t)) ? 1 : 0); })) * 7, right = 10, bottom = 26, up = 10;
       var count = o.etichete.length;
       function x(i) { return left + (count < 2 ? (width - left - right) / 2 : i * (width - left - right) / (count - 1)); }
-      function y(v) { return up + (height - up - bottom) * (1 - v / top); }
+      function y(v) { return up + (height - up - bottom) * (1 - size(v) / top); }
       var svg = s("svg", { width: width, height: height, role: "img", "aria-label": o.nume });
       steps.forEach(function (t) {
         svg.append(s("line", { x1: left, x2: width - right, y1: y(t), y2: y(t), "class": t ? "g-linie" : "g-baza" }),
@@ -106,12 +117,14 @@ window.Grafice = (function () {
       });
       o.serii.slice().reverse().forEach(function (line, back) {
         var index = o.serii.length - 1 - back;
-        var path = "", gap = true;
+        var path = "", gap = true, open = o.neterminat && !line.inainte && count > 1 && line.valori[count - 1] !== null && line.valori[count - 2] !== null;
         line.valori.forEach(function (v, i) {
           if (v === null) { gap = true; return; }
+          if (open && i === count - 1) return;
           path += (gap ? "M" : "L") + x(i).toFixed(1) + " " + y(v).toFixed(1);
           gap = false;
         });
+        if (open) svg.append(s("path", { d: "M" + x(count - 2).toFixed(1) + " " + y(line.valori[count - 2]).toFixed(1) + "L" + x(count - 1).toFixed(1) + " " + y(line.valori[count - 1]).toFixed(1), "class": "g-serie g-serie-" + (index + 1) + " g-neterminat" }));
         svg.append(s("path", { d: path, "class": "g-serie g-serie-" + (line.inainte ? "inainte" : index + 1) }));
         line.valori.forEach(function (v, i) { // o valoare singură între două goluri nu are linie: se vede ca punct
           if (v !== null && !line.inainte && (count === 1 || ((i === 0 || line.valori[i - 1] === null) && (i === count - 1 || line.valori[i + 1] === null)))) {
@@ -129,7 +142,7 @@ window.Grafice = (function () {
           if (line.valori[i] !== null) cross.append(s("circle", { cx: x(i), cy: y(line.valori[i]), r: 4, "class": "g-punct g-punct-" + (line.inainte ? "inainte" : n + 1) }));
         });
         tip(box, x(i), width, [h("strong", null, o.titluri[i])].concat(o.serii.map(function (line, n) {
-          return h("span", null, h("span.cheie.cheie-" + (line.inainte ? "inainte" : n + 1)), line.nume + ": ", h("b", null, line.valori[i] === null ? "–" : format(line.valori[i])));
+          return h("span", null, h("span.cheie.cheie-" + (line.inainte ? "inainte" : n + 1)), line.nume + (line.titluri ? " (" + line.titluri[i] + ")" : "") + ": ", h("b", null, line.valori[i] === null ? "–" : format(line.valori[i])));
         })));
       }
       svg.addEventListener("pointermove", show);
@@ -139,7 +152,7 @@ window.Grafice = (function () {
     });
     return h("figure.grafic", null, legend(o.serii), chart,
       values(o.nume, [o.cand || "Când"].concat(o.serii.map(function (l) { return l.nume; })),
-        o.titluri.map(function (t, i) { return [t].concat(o.serii.map(function (l) { return l.valori[i] === null ? "–" : format(l.valori[i]); })); })));
+        o.titluri.map(function (t, i) { return [t].concat(o.serii.map(function (l) { return l.valori[i] === null ? "–" : format(l.valori[i]) + (l.titluri ? " (" + l.titluri[i] + ")" : ""); })); })));
   }
 
   // Coloane pe zile. Aceleași opțiuni ca la linii, o singură serie.
@@ -179,7 +192,6 @@ window.Grafice = (function () {
 
   // Bare orizontale cu numele și cifra scrise: se citesc singure. rows: [{nume, valoare (număr sau „sub 5”), nota, inainte}]
   function bars(caption, rows, extra) {
-    function size(v) { return typeof v === "number" ? v : v ? 3 : 0; } // „sub 5” se desenează la mijloc
     var max = Math.max.apply(null, [1].concat(rows.map(function (r) { return size(r.valoare); })));
     return h("ul.bare", { "aria-label": caption }, rows.map(function (r) {
       var fill = h("span.bara-plin" + (r.clasa ? "." + r.clasa : ""));
@@ -201,14 +213,14 @@ window.Grafice = (function () {
 
   // Ziua × ora: cu cât e mai închis, cu atât mai multe pagini deschise.
   function heat(caption, grid) {
-    var max = Math.max.apply(null, [1].concat(grid.map(function (row) { return Math.max.apply(null, row); })));
+    var max = Math.max.apply(null, [1].concat(grid.map(function (row) { return Math.max.apply(null, row.map(size)); })));
     var chart = sized(function (width, box) {
       var left = width < 520 ? 24 : 72, cell = (width - left) / 24, tall = Math.max(18, Math.min(26, cell)), height = tall * 7 + 20;
       var svg = s("svg", { width: width, height: height, role: "img", "aria-label": caption });
       grid.forEach(function (row, d) {
         svg.append(s("text", { x: 0, y: d * tall + tall / 2 + 4, "class": "g-text" }, width < 520 ? DAYS[d].slice(0, 2) : DAYS[d]));
         row.forEach(function (n, hour) {
-          svg.append(s("rect", { x: left + hour * cell + 1, y: d * tall + 1, width: Math.max(1, cell - 2), height: tall - 2, rx: 2, "class": "g-cald g-cald-" + (n ? Math.max(1, Math.ceil(5 * n / max)) : 0) }));
+          svg.append(s("rect", { x: left + hour * cell + 1, y: d * tall + 1, width: Math.max(1, cell - 2), height: tall - 2, rx: 2, "class": "g-cald g-cald-" + (n ? Math.max(1, Math.ceil(5 * size(n) / max)) : 0) }));
         });
       });
       for (var hour = 0; hour < 24; hour += width < 520 ? 6 : 3) svg.append(s("text", { x: left + hour * cell + 1, y: height - 4, "class": "g-text" }, hour + (width < 520 ? "" : ":00")));
@@ -216,7 +228,7 @@ window.Grafice = (function () {
         var at = svg.getBoundingClientRect();
         var hour = Math.floor((event.clientX - at.left - left) / cell), day = Math.floor((event.clientY - at.top) / tall);
         if (hour < 0 || hour > 23 || day < 0 || day > 6) { hideTip(box); return; }
-        tip(box, left + (hour + 0.5) * cell, width, [h("strong", null, DAYS[day] + ", " + hour + ":00–" + (hour + 1) + ":00"), h("span", null, "Pagini: ", h("b", null, number(grid[day][hour])))]);
+        tip(box, left + (hour + 0.5) * cell, width, [h("strong", null, DAYS[day] + ", " + hour + ":00–" + (hour + 1) + ":00"), h("span", null, "Pagini: ", h("b", null, number(grid[day][hour])))], [day * tall, (day + 1) * tall]);
       }
       svg.addEventListener("pointermove", show);
       svg.addEventListener("pointerdown", show);
@@ -229,6 +241,7 @@ window.Grafice = (function () {
 
   // Linia mică din cartonașe: doar forma; cifra e alături.
   function spark(list) {
+    list = list.map(size);
     var max = Math.max.apply(null, [1].concat(list));
     return s("svg", { viewBox: "0 0 100 28", preserveAspectRatio: "none", "class": "scanteie", "aria-hidden": "true" },
       s("polyline", { points: list.map(function (v, i) { return (100 * i / Math.max(1, list.length - 1)).toFixed(1) + "," + (26 - 24 * v / max).toFixed(1); }).join(" "), "class": "g-serie g-serie-1", "vector-effect": "non-scaling-stroke" }));

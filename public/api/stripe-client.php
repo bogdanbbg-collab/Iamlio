@@ -289,6 +289,7 @@ function scrie_retragerea($utilizator, $nume, $email, $abonamente, $din_cont)
     $r = ['id' => strtoupper(bin2hex(random_bytes(4))), 'utilizator' => $utilizator ? $utilizator['id'] : null, 'nume' => $nume, 'email' => $email,
         'live' => mod_live(), 'abonamente' => iduri_abonamente($abonamente), 'din_cont' => $din_cont ? 1 : 0, 'creat' => time(), 'stare' => 'noua'];
     adauga('retrageri', $r);
+    anunta_retragerea($r);
     return $r;
 }
 
@@ -437,8 +438,8 @@ function pregateste_webhook()
 
 // ---------- banii înapoi, la o retragere ----------
 
-// Returnează ultima plată a unui abonament. Întoarce suma (în bani) sau 0 dacă nu s-a plătit nimic (era în probă).
-function returneaza_plata($abonament, $cheie)
+// Ultima plată adevărată a unui abonament: ['fel', 'id', 'suma' (în bani), 'timp'] sau null dacă nu s-a plătit nimic (era în probă).
+function ultima_plata($abonament)
 {
     foreach (stripe('GET', 'invoices', ['subscription' => $abonament, 'status' => 'paid', 'limit' => 100])['data'] ?? [] as $factura) {
         if (($factura['amount_paid'] ?? 0) <= 0) {
@@ -447,18 +448,30 @@ function returneaza_plata($abonament, $cheie)
         foreach (stripe('GET', 'invoice_payments', ['invoice' => $factura['id'], 'status' => 'paid', 'limit' => 100])['data'] ?? [] as $plata) {
             $fel = $plata['payment']['type'] ?? '';
             $id = id_stripe($plata['payment'][$fel] ?? '');
-            if (!in_array($fel, ['payment_intent', 'charge'], true) || $id === '') {
-                continue;
+            if (in_array($fel, ['payment_intent', 'charge'], true) && $id !== '') {
+                return ['fel' => $fel, 'id' => $id, 'suma' => (int) ($plata['amount_paid'] ?? $factura['amount_paid']),
+                    'timp' => (int) ($factura['status_transitions']['paid_at'] ?? $factura['created'] ?? 0) ?: null];
             }
-            try {
-                stripe('POST', 'refunds', [$fel => $id, 'reason' => 'requested_by_customer'], $cheie . '-' . $id);
-            } catch (EroareStripe $e) {
-                if ($e->cod !== 'charge_already_refunded') {
-                    throw $e;
-                }
-            }
-            return (int) ($plata['amount_paid'] ?? $factura['amount_paid']);
         }
     }
-    return 0;
+    return null;
+}
+
+// Returnează ultima plată a unui abonament. Întoarce ['suma' => în bani, 0 dacă nu s-a plătit nimic, 'deja' => fusese returnată dinainte].
+function returneaza_plata($abonament, $cheie)
+{
+    $plata = ultima_plata($abonament);
+    if (!$plata) {
+        return ['suma' => 0, 'deja' => false];
+    }
+    $deja = false;
+    try {
+        stripe('POST', 'refunds', [$plata['fel'] => $plata['id'], 'reason' => 'requested_by_customer'], $cheie . '-' . $plata['id']);
+    } catch (EroareStripe $e) {
+        if ($e->cod !== 'charge_already_refunded') {
+            throw $e;
+        }
+        $deja = true;
+    }
+    return ['suma' => $plata['suma'], 'deja' => $deja];
 }

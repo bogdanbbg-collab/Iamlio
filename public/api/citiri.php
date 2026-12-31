@@ -18,6 +18,8 @@ const WINDOW_SECONDS = 1800;
 const HOUR = 3600;
 const MAX_PER_HOUR = 120;
 const MAX_RECENT = 20000;
+const CITIRI_ZILE = 120;         // detaliul pe zile și povești; mai vechi: pe luni, iar pe zile doar totalul tuturor poveștilor
+const CITIRI_OCTETI = 4000000;   // cu sute de povești, detaliul pe zile se scurtează până încape
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if ($method !== 'GET' && $method !== 'POST') {
@@ -39,6 +41,7 @@ $recent = isset($stored['recente']) && is_array($stored['recente']) ? $stored['r
 $hourly = isset($stored['ore']) && is_array($stored['ore']) ? $stored['ore'] : [];
 $daily = isset($stored['zile']) && is_array($stored['zile']) ? $stored['zile'] : [];
 $monthly = isset($stored['luni']) && is_array($stored['luni']) ? $stored['luni'] : [];
+$totals = isset($stored['totaluri_zile']) && is_array($stored['totaluri_zile']) ? $stored['totaluri_zile'] : [];
 
 $now = time();
 $before = count($recent) + count($hourly);
@@ -66,7 +69,6 @@ if ($method === 'POST') {
         $counts[$id] = (isset($counts[$id]) ? (int) $counts[$id] : 0) + 1;
         $today = date('Y-m-d');
         $daily[$today][$id] = (isset($daily[$today][$id]) ? (int) $daily[$today][$id] : 0) + 1;
-        list($daily, $monthly) = luni_din_zile($daily, $monthly);
         $recent[$visitor] = $now;
         $hourly[$client] = [isset($hourly[$client]) ? $hourly[$client][0] : $now, $usedThisHour + 1];
         $counted = true;
@@ -81,13 +83,25 @@ if ($method === 'POST') {
     $dirty = true;
 }
 
+$dirty = $dirty || count($daily) > CITIRI_ZILE;
 if ($dirty && $lock !== null) {
-    $saved = write_json_atomic($file, ['citiri' => (object) $counts, 'recente' => (object) $recent, 'ore' => (object) $hourly,
-                                       'zile' => (object) $daily, 'luni' => (object) $monthly]);
+    $keep = CITIRI_ZILE;
+    do {
+        $all = $daily;
+        list($daily, $monthly) = luni_din_zile($daily, $monthly, $keep);
+        foreach (array_diff_key($all, $daily) as $date => $stories) { // graficul pe zile și comparațiile rămân întregi
+            $totals[$date] = array_sum((array) $stories);
+        }
+        $keep = intdiv(min($keep, count($daily)), 2);
+        $stats = ['zile' => (object) $daily, 'luni' => (object) $monthly];
+    } while ($keep >= 7 && strlen((string) json_encode($stats)) > CITIRI_OCTETI);
+    ksort($totals);
+    $stats['totaluri_zile'] = (object) array_slice($totals, -ZILE_TINUTE, null, true);
+    $saved = write_json_atomic($file, ['citiri' => (object) $counts, 'recente' => (object) $recent, 'ore' => (object) $hourly] + $stats);
     if (!$saved) {
         send_json(500, ['error' => 'contorul nu a putut fi salvat']);
     }
-    backup_data('citiri', ['citiri' => (object) $counts, 'zile' => (object) $daily, 'luni' => (object) $monthly]);
+    backup_data('citiri', ['citiri' => (object) $counts] + $stats);
 }
 
 $response = ['citiri' => (object) array_intersect_key($counts, $public)];

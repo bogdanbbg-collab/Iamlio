@@ -1240,6 +1240,48 @@ test("retragerea din 14 zile: se oprește pe loc, mail imediat, iar banii se în
   assert.equal((await visitor(base).admin("retragere-returneaza", { id: row.id })).status, 401);
 });
 
+test("panoul: clientul și suma se văd înainte de returnare; a doua cerere spune „deja returnată”; cine a anulat nu mai e la „plătesc”", async () => {
+  const boss = await admin(), v = await subscriber();
+  const users = async () => (await boss.fetch("api/admin.php?f=useri")).data;
+  const before = await users();
+  stripe.renew(v.sub);
+  await send("invoice.paid", { id: "in_p", customer: v.sub.customer });
+  const paying = await users();
+  assert.deepEqual([paying.platesc_acum - before.platesc_acum, paying.pleaca - before.pleaca], [1, 0]);
+  assert.ok(paying.pe_luna_bani > before.pe_luna_bani);
+  assert.equal((await v.plan("anuleaza")).status, 200);
+  const leaving = await users();
+  assert.deepEqual([leaving.platesc_acum - before.platesc_acum, leaving.pleaca - before.pleaca, leaving.pe_luna_bani - before.pe_luna_bani], [0, 1, 0]);
+
+  const ask = { nume: "Un Părinte", email: v.email, confirmare: true };
+  const [a, b] = [(await visitor(base).plan("retragere", ask)).data.numar, (await visitor(base).plan("retragere", ask)).data.numar];
+  const row = (await boss.fetch("api/admin.php")).data.conturi.retrageri.find((r) => r.id === a);
+  assert.ok(Math.abs(row.termen - now() - 14 * DAY) < 60);
+  const seen = (await boss.admin("retragere-arata", { id: a })).data;
+  assert.deepEqual([seen.nume, seen.email, seen.plati.length, seen.deja], ["Un Părinte", v.email, 1, false]);
+  assert.ok(seen.plati[0].suma > 0);
+  assert.match((await boss.admin("retragere-returneaza", { id: a })).data.mesaj, /lei se întorc pe card/);
+  assert.equal((await boss.admin("retragere-arata", { id: b })).data.deja, true);
+  assert.match((await boss.admin("retragere-returneaza", { id: b })).data.mesaj, /deja returnată/);
+  const second = (await boss.fetch("api/admin.php")).data.conturi.retrageri.find((r) => r.id === b);
+  assert.deepEqual([second.stare, second.suma], ["deja-returnata", null]);
+  assert.equal((await boss.post("api/admin.php?f=retragere-inchide", { id: b }, { "X-Semn": boss.sign })).status, 403, "închiderea cere parola și codul");
+  const log = readFileSync(join(site, "api/data/admin-jurnal.log"), "utf-8");
+  assert.ok(log.includes("retragere-arata") && !log.includes(v.email));
+});
+
+test("proprietarul primește un mail la o cerere de retragere, fără datele clientului și cel mult unul pe oră", async () => {
+  const file = join(site, "api/data/parola.json"), kept = readFileSync(file, "utf-8"), client = newEmail();
+  writeFileSync(file, JSON.stringify({ ...JSON.parse(kept), email: "proprietar@exemplu.ro" }));
+  try {
+    for (let i = 0; i < 3; i++) await visitor(base).plan("retragere", { nume: "Ana Client", email: client, confirmare: true });
+    const mail = await smtp.wait("proprietar@exemplu.ro", /cerere de retragere/);
+    assert.match(mail.text, /14 zile/);
+    assert.ok(!(mail.text + mail.html).includes(client) && !(mail.text + mail.html).includes("Ana Client"));
+    assert.equal(db("SELECT COUNT(*) AS n FROM mailuri WHERE sablon = 'panou-retragere'")[0].n, 1);
+  } finally { writeFileSync(file, kept); }
+});
+
 test("retragerea fără intrare în cont se înregistrează, dar nu oprește singură abonamentul altcuiva", async () => {
   const v = await subscriber();
   const known = await visitor(base).plan("retragere", { nume: "X", email: v.email, confirmare: true });

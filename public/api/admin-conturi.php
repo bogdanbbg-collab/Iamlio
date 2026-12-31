@@ -22,7 +22,7 @@ function stare_conturi()
         $in_proba = false; // seiful nu merge: motivul apare mai jos, la „problema”
     }
     $stare = ['mod' => $mod, 'in_proba' => $in_proba, 'lipsa' => lipsuri_server(), 'pret' => configuratie()['pret']['text'] ?? '',
-        'mail' => secret('SMTP_HOST') !== '' ? 'SMTP' : 'funcția mail() a hostului',
+        'mail' => secret('SMTP_HOST') !== '' ? 'serverul de mail din secrete (SMTP)' : 'serverul firmei de hosting',
         'stripe' => ['fel' => strpos(secret('STRIPE_SECRET_KEY'), '_live_') ? 'live' : (secret('STRIPE_SECRET_KEY') !== '' ? 'test' : 'lipsește'),
             'problema' => problema_stripe()]];
     if ($stare['lipsa'] !== '') {
@@ -30,7 +30,7 @@ function stare_conturi()
     }
     try {
         $live = mod_live();
-        $stare['baza'] = pe_mysql() ? 'MySQL' : 'SQLite';
+        $stare['baza'] = pe_mysql() ? 'pe serverul de baze de date al hostului (MySQL)' : 'într-un fișier de pe host (SQLite)';
         $stare['stripe'] += ['pregatit' => (int) setare('stripe_pregatit_' . $live) ?: null, 'webhook' => setare('stripe_webhook_' . $live) !== '',
             'webhook_ultim' => (int) setare('stripe_webhook_ultim_' . $live) ?: null];
         $total = ['conturi' => (int) valoare('SELECT COUNT(*) FROM utilizatori WHERE email_confirmat IS NOT NULL'),
@@ -55,7 +55,7 @@ function stare_conturi()
         }, randuri('SELECT creat, client FROM contestatii WHERE live = ? AND rezolvat IS NULL ORDER BY creat DESC LIMIT 20', [$live]));
         $stare['retrageri'] = array_map(function ($r) {
             return ['id' => $r['id'], 'email' => email_ascuns($r['email']), 'din_cont' => (bool) $r['din_cont'], 'creat' => (int) $r['creat'],
-                'stare' => $r['stare'], 'abonament' => $r['abonamente'] !== null, 'suma' => $r['suma'] === null ? null : (int) $r['suma']];
+                'termen' => (int) $r['creat'] + RETRAGERE_ZILE * 86400, 'stare' => $r['stare'], 'abonament' => $r['abonamente'] !== null, 'suma' => $r['suma'] === null ? null : (int) $r['suma']];
         }, array_merge( // toate cele nerezolvate, întâi cele sigure: multe cereri false nu pot ascunde una adevărată
             randuri("SELECT * FROM retrageri WHERE live = ? AND stare = 'noua' ORDER BY din_cont DESC, CASE WHEN abonamente IS NULL THEN 1 ELSE 0 END, creat", [$live]),
             randuri("SELECT * FROM retrageri WHERE live = ? AND stare <> 'noua' ORDER BY rezolvat DESC LIMIT 30", [$live])));
@@ -68,10 +68,10 @@ function stare_conturi()
 
 function admin_conturi($actiune, $date)
 {
-    if (!in_array($actiune, ['proba-intra', 'proba-iesi', 'stripe-pregateste', 'mail-proba', 'retragere-returneaza', 'retragere-inchide'], true)) {
+    if (!in_array($actiune, ['proba-intra', 'proba-iesi', 'stripe-pregateste', 'mail-proba', 'retragere-returneaza', 'retragere-inchide', 'retragere-arata'], true)) {
         return;
     }
-    jurnal_panou($actiune, $actiune === 'mail-proba' ? email_ascuns(camp_panou($date, 'catre', 190)) : camp_panou($date, 'id', 12));
+    fapta_panou(null, $actiune === 'mail-proba' ? email_ascuns(camp_panou($date, 'catre', 190)) : camp_panou($date, 'id', 12));
     if ($actiune === 'proba-iesi') {
         pune_cookie(PROBA_COOKIE, '', time() - 3600);
         pune_cookie(PROBA_UI_COOKIE, '', time() - 3600, false);
@@ -111,6 +111,9 @@ function admin_conturi($actiune, $date)
             livreaza($catre, mail_scris('proba-mail', [], ''));
             send_json(200, ['mesaj' => 'Mailul a plecat. Verifică și dosarul Spam.']);
         }
+        if ($actiune === 'retragere-arata') {
+            send_json(200, arata_retragerea(camp_panou($date, 'id', 12)));
+        }
         rezolva_retragerea($actiune, camp_panou($date, 'id', 12));
     } catch (EroareMail $e) {
         send_json(409, ['error' => 'Mailul nu a plecat: ' . $e->getMessage() . '.']);
@@ -121,6 +124,26 @@ function admin_conturi($actiune, $date)
         noteaza_eroare($e);
         send_json(409, ['error' => 'Nu a mers (' . get_class($e) . ' ' . $e->getCode() . ').']);
     }
+}
+
+// Cine cere și cât s-ar întoarce, arătate doar la cerere (rămâne în jurnal), înainte de a hotărî.
+function arata_retragerea($id)
+{
+    $r = un_rand('SELECT * FROM retrageri WHERE id = ? AND live = ?', [$id, mod_live()]);
+    if (!$r) {
+        send_json(404, ['error' => 'Cererea nu mai există.']);
+    }
+    $out = ['nume' => $r['nume'], 'email' => $r['email'], 'plati' => null, 'deja' => false];
+    if ($r['abonamente'] !== null && $r['stare'] === 'noua' && problema_stripe() === '') {
+        $out['plati'] = [];
+        foreach (explode(',', $r['abonamente']) as $abonament) {
+            if ($plata = ultima_plata($abonament)) {
+                $out['plati'][] = ['suma' => $plata['suma'], 'timp' => $plata['timp']];
+            }
+        }
+        $out['deja'] = (int) valoare("SELECT COUNT(*) FROM retrageri WHERE abonamente = ? AND live = ? AND stare = 'returnata'", [$r['abonamente'], $r['live']]) > 0;
+    }
+    return $out;
 }
 
 function rezolva_retragerea($actiune, $id)
@@ -139,9 +162,17 @@ function rezolva_retragerea($actiune, $id)
             send_json(409, ['error' => 'Cererea nu are un abonament găsit după adresă. Caută clientul în panoul Stripe, apoi închide cererea.']);
         }
         $suma = 0;
+        $deja = false;
         foreach (explode(',', $r['abonamente']) as $abonament) {
             opreste_retras($abonament);
-            $suma += returneaza_plata($abonament, 'retragere-' . $r['id']);
+            $plata = returneaza_plata($abonament, 'retragere-' . $r['id']);
+            $suma += $plata['deja'] ? 0 : $plata['suma'];
+            $deja = $deja || $plata['deja'];
+        }
+        if ($suma === 0 && $deja) { // altă cerere sau panoul Stripe i-a întors deja: aici nu s-a mai întors nimic
+            interogare("UPDATE retrageri SET stare = 'deja-returnata', suma = NULL, rezolvat = ? WHERE id = ?", [time(), $r['id']]);
+            fclose($lacat);
+            send_json(200, ['mesaj' => 'Plata abonamentului era deja returnată. Acum nu s-a mai întors nimic, iar cererea e rezolvată.']);
         }
     }
     interogare('UPDATE retrageri SET stare = ?, suma = ?, rezolvat = ? WHERE id = ?',

@@ -1009,6 +1009,7 @@ def stage_previews(folders):
 
 
 ACTIVATION_MIN = 12  # semne, fără spații și liniuțe
+PASSWORD_MIN = 14  # sub atâtea, publicarea merge, dar avertizează
 
 
 def write_admin_access(password):
@@ -1020,6 +1021,8 @@ def write_admin_access(password):
 
     if not password:
         return
+    if len(password) < PASSWORD_MIN:
+        print(f"::warning::ADMIN_PASSWORD e scurtă: pune una de cel puțin {PASSWORD_MIN} semne, folosită doar la panou.")
     # PBKDF2 cu multe repetări: chiar dacă fișierul ar ajunge la cineva, parola nu se poate ghici ușor
     iterations = 200_000
 

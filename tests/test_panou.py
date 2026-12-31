@@ -56,6 +56,13 @@ class PanouTest(unittest.TestCase):
         self.assertNotIn("activare", self.access()[0])
         self.assertIsNone(self.access(password="")[0])
 
+    def test_a_short_password_gets_a_warning_that_does_not_show_it(self):
+        config, out = self.access(password="scurta-1234.x", ADMIN_ACTIVARE="cod-de-activare")
+        self.assertIn("::warning::ADMIN_PASSWORD", out)
+        self.assertNotIn("scurta-1234", out)
+        self.assertIn("activare", config)
+        self.assertEqual(self.access(password="exact-14-semne", ADMIN_ACTIVARE="cod-de-activare")[1], "")
+
     def test_bad_email_is_ignored(self):
         self.assertNotIn("email", self.access(ADMIN_EMAIL="a@b.ro, c@d.ro")[0])
 

@@ -142,6 +142,16 @@ function pune_confirmarea_retragerii($email, $cerere)
     });
 }
 
+// Proprietarul află că are o cerere de rezolvat, fără numele sau adresa clientului; cel mult un mail pe oră (formularul e public).
+function anunta_retragerea($cerere)
+{
+    $catre = (string) (read_json_file(data_path('parola.json'))['email'] ?? '');
+    if ($catre !== '' && time() - (int) setare('mail_retragere_proprietar') > 3600) {
+        pune_setare('mail_retragere_proprietar', (string) time());
+        pune_mail($catre, 'panou-retragere', ['numar' => $cerere['id'], 'timp' => (int) $cerere['creat']]);
+    }
+}
+
 function cod_nou($utilizator, $fel, $valabil, $date = null)
 {
     $cod = bin2hex(random_bytes(32));
@@ -382,6 +392,10 @@ function mail_scris($sablon, $d, $utilizator)
             return ['Multe încercări greșite la panoul Iamlio', 'Cineva încearcă să intre în panou', ['În ultima oră au fost ' . $d['detaliu'] . ' încercări greșite de a intra în panoul de administrare. '
                 . 'Sunt limitate, deci nu trebuie să faci nimic pe loc.', 'Dacă le-ai făcut tu, ignoră mailul. Dacă se repetă în mai multe zile, pune în GitHub o parolă nouă, lungă (ADMIN_PASSWORD), și publică site-ul.'],
                 null, 'Trimis din panoul de administrare, cel mult o dată la șase ore.'];
+        case 'panou-retragere':
+            return ['Ai o cerere de retragere pe Iamlio', 'O cerere de retragere așteaptă', ['Cererea ' . $d['numar'] . ' a venit pe ' . data_ro($d['timp']) . '. Banii trebuie returnați până pe '
+                . data_ro($d['timp'] + RETRAGERE_ZILE * 86400) . ' (14 zile).', 'Deschide panoul, la „De rezolvat”: acolo vezi toate cererile care așteaptă, cine le-a făcut și cât ai de returnat.'],
+                null, 'Trimis din panoul de administrare, cel mult o dată pe oră. Datele clientului se văd doar în panou.'];
         case 'proba-mail':
             return ['Mail de probă de la Iamlio', 'Mailurile merg!', ['Dacă citești asta, site-ul poate trimite mailuri.'], null, 'Trimis din panoul de administrare.'];
     }

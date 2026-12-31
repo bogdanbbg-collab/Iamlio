@@ -126,6 +126,7 @@ code { font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; 
 .perioada input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
 .buton-icon { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--linie); border-radius: 8px; background: var(--foaie); color: var(--text-2); cursor: pointer; }
 #continut { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 1240px; padding: 24px; }
+#continut > div:empty { display: none; }
 #continut[aria-busy] { opacity: .6; transition: opacity .2s .3s; }
 .bara-jos { display: none; }
 .umbra { position: fixed; inset: 0; z-index: 19; border: 0; background: rgb(0 0 0 / .45); }
@@ -142,7 +143,10 @@ code { font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; 
 .grila { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
 .grila.cifre { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
 .grila.doua { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); align-items: start; }
-.cifra { position: relative; min-width: 0; padding: 14px 16px; overflow: hidden; background: var(--foaie); border: 1px solid var(--linie); border-radius: 12px; box-shadow: var(--umbra); }
+/* titlul, cifra, comparația și linia stau pe aceleași rânduri în toate cartonașele, oricât de lung e un titlu */
+.grila.cifre { row-gap: 0; margin-bottom: -16px; }
+.coloana { display: grid; gap: 16px; min-width: 0; align-content: start; }
+.cifra { position: relative; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; align-content: start; min-width: 0; margin-bottom: 16px; padding: 14px 16px; overflow: hidden; background: var(--foaie); border: 1px solid var(--linie); border-radius: 12px; box-shadow: var(--umbra); }
 .cifra h2 { color: var(--text-2); font-size: 13px; font-weight: 500; }
 .valoare { margin-top: 2px; font-size: 28px; line-height: 1.25; font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .valoare.mica { min-height: 35px; font-size: 16px; }
@@ -157,7 +161,7 @@ code { font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; 
 .stare-atentie .iconita { color: var(--atentie); }
 .stare-grav .iconita { color: var(--grav); }
 .treburi li + li { border-top: 1px solid var(--linie); }
-.treburi a { display: block; padding: 10px 0; color: var(--text); text-decoration: none; }
+.treburi a { display: block; padding: 10px 0 2px; color: var(--text); text-decoration: none; }
 .treburi a:hover { text-decoration: underline; }
 .treburi .stare { align-items: flex-start; }
 .lista li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 8px 0; }
@@ -178,12 +182,14 @@ dd { text-align: right; overflow-wrap: anywhere; }
 .buton.principal { border-color: var(--accent); background: var(--accent); color: var(--pe-accent); }
 .buton.principal:hover { filter: brightness(1.08); }
 .buton.periculos { border-color: var(--grav); color: var(--grav); }
-.buton.discret { margin-top: 8px; border-color: transparent; background: none; color: var(--accent); }
+.buton.discret { margin-top: 8px; padding-left: 0; border-color: transparent; background: none; color: var(--accent); }
 .buton:disabled { opacity: .55; cursor: default; }
 .butoane { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .fisa .butoane { margin-top: 16px; }
 .legatura { padding: 0; border: 0; background: none; color: var(--accent); font-size: 14px; text-align: inherit; text-decoration: underline; cursor: pointer; }
-.card > .legatura { display: inline-block; }
+.card > .legatura { display: inline-block; margin-top: 8px; }
+.card { scroll-margin-top: 112px; }
+.treburi small { display: block; margin: 0 0 10px 26px; color: var(--text-2); }
 .export { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .camp { display: grid; gap: 4px; }
@@ -200,7 +206,9 @@ input:not([type="radio"], [type="checkbox"]), select { min-height: 42px; width: 
 
 /* ---------- tabelele ---------- */
 
-.derulare { overflow-x: auto; }
+/* umbra de la margine spune că tabelul continuă; cele două fâșii de culoarea foii o acoperă la capăt */
+.derulare { overflow-x: auto; background: linear-gradient(to right, var(--foaie) 50%, transparent) left / 32px 100% no-repeat local, linear-gradient(to left, var(--foaie) 50%, transparent) right / 32px 100% no-repeat local,
+  linear-gradient(to right, var(--inainte), transparent) left / 6px 100% no-repeat scroll, linear-gradient(to left, var(--inainte), transparent) right / 6px 100% no-repeat scroll; }
 .tabel { width: 100%; border-collapse: collapse; font-size: 14px; }
 .tabel th, .tabel td { padding: 8px 12px; border-bottom: 1px solid var(--linie); text-align: left; vertical-align: top; }
 .tabel tr > :first-child { padding-left: 0; }
@@ -226,6 +234,7 @@ input:not([type="radio"], [type="checkbox"]), select { min-height: 42px; width: 
 .g-baza, .g-ax { stroke: var(--inainte); stroke-width: 1; }
 .g-text { fill: var(--text-2); font-size: 12px; font-variant-numeric: tabular-nums; }
 .g-serie { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.g-neterminat { stroke-dasharray: 2 5; }
 .g-serie-1 { stroke: var(--seria-1); }
 .g-serie-inainte { stroke: var(--inainte); stroke-dasharray: 4 5; }
 .g-punct { stroke: var(--foaie); stroke-width: 2; }
@@ -296,8 +305,9 @@ input:not([type="radio"], [type="checkbox"]), select { min-height: 42px; width: 
 .dialog::backdrop { background: rgb(0 0 0 / .5); }
 .dialog h2 { font-size: 18px; overflow-wrap: anywhere; }
 .dialog .butoane { justify-content: flex-end; }
-.anunt { position: fixed; left: 50%; bottom: 24px; z-index: 40; width: max-content; max-width: calc(100vw - 32px); transform: translateX(-50%); }
-.anunt p { padding: 12px 16px; border-radius: 8px; background: var(--text); color: var(--foaie); box-shadow: 0 6px 24px rgb(0 0 0 / .25); }
+.anunt { flex: 1 0 100%; }
+.antet .anunt:empty { margin-top: -8px; }
+.anunt p { padding: 10px 14px; border-radius: 8px; background: var(--text); color: var(--foaie); }
 .anunt .rau { border-left: 4px solid var(--plin-grav); }
 
 /* ---------- telefon și tabletă mică ---------- */
@@ -309,14 +319,13 @@ input:not([type="radio"], [type="checkbox"]), select { min-height: 42px; width: 
   .antet { padding: 10px 16px; }
   #continut { padding: 16px; }
   .bara-jos { position: fixed; inset: auto 0 0; z-index: 15; display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: env(safe-area-inset-bottom); background: var(--foaie); border-top: 1px solid var(--linie); }
-  .bara-jos a, .bara-jos button { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 60px; padding: 4px 2px; border: 0; background: none; color: var(--text-2); font-size: 12px; text-decoration: none; cursor: pointer; }
+  .bara-jos a, .bara-jos button { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 60px; padding: 4px 2px; border: 0; background: none; color: var(--text-2); font-size: 12px; line-height: 1.25; text-align: center; text-decoration: none; cursor: pointer; }
   .bara-jos [aria-current] { color: var(--accent); font-weight: 600; }
   .bara-jos .iconita { width: 22px; height: 22px; }
-  .anunt { bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 600px) {
-  .grila.cifre { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .cifra { padding: 12px; }
+  .grila.cifre { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; margin-bottom: -12px; }
+  .cifra { margin-bottom: 12px; padding: 12px; }
   .cifra:last-child:nth-child(odd) { grid-column: 1 / -1; }
   /* tabelele late: fiecare rând își arată numele, apoi cifrele cu titlul coloanei lângă ele; titlurile rămân sus, pentru sortare */
   .randuri, .randuri tbody, .randuri thead, .randuri th[role] { display: block; }

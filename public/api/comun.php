@@ -79,6 +79,7 @@ function text_param($source, $name)
 const BACKUP_DAYS = 14;
 const BACKUP_EVERY = 3600;
 const DATA_MAX_BYTES = 8000000;
+const DATA_RESCUE_BYTES = 32000000; // unul bun, dar crescut peste măsură, se mai citește o dată până aici, ca scrierea următoare să îl strângă
 
 // Citește api/data/<nume>.json. Dacă fișierul e stricat, NU se pornește de la zero (următoarea scriere ar șterge tot):
 // se folosește ultima copie bună, iar fișierul stricat se păstrează alături, pentru verificare.
@@ -88,8 +89,9 @@ function load_data($name)
     if (!is_file($file)) {
         return [];
     }
-    // unul umflat peste măsură nici nu se citește (ar umple memoria la fiecare cerere): contează ca stricat
-    $raw = filesize($file) > DATA_MAX_BYTES ? '' : file_get_contents($file);
+    // unul umflat peste măsură nu se citește (ar umple memoria la fiecare cerere): contează ca stricat
+    $size = filesize($file);
+    $raw = $size <= DATA_MAX_BYTES || ($size <= DATA_RESCUE_BYTES && memory_for($size)) ? file_get_contents($file) : '';
     if ($raw === false) {
         send_json(500, ['error' => 'datele nu pot fi citite acum']);
     }
@@ -105,6 +107,9 @@ function load_data($name)
     $copies = glob(data_path('copii') . '/' . $name . '-*.json') ?: [];
     rsort($copies);
     foreach ($copies as $copy) {
+        if (filesize($copy) > DATA_MAX_BYTES) {
+            continue; // pusă la loc, ar fi din nou prea mare la cererea următoare, la nesfârșit
+        }
         $data = json_decode((string) file_get_contents($copy), true);
         if (is_array($data)) {
             write_json_atomic($file, $data);
@@ -112,6 +117,15 @@ function load_data($name)
         }
     }
     return [];
+}
+
+// Încape în memorie un JSON atât de mare, desfăcut? (de vreo 12 ori mai mult decât pe disc)
+function memory_for($bytes)
+{
+    @ini_set('memory_limit', '512M');
+    $limit = (string) ini_get('memory_limit');
+    $limit = (int) $limit * (['k' => 1024, 'm' => 1048576, 'g' => 1073741824][strtolower(substr($limit, -1))] ?? 1);
+    return $limit <= 0 || $limit > 12 * $bytes + 32000000;
 }
 
 // Copia zilei (doar totalurile, fără amprente), reîmprospătată cel mult o dată pe oră, păstrată BACKUP_DAYS zile.
@@ -204,6 +218,29 @@ function count_mark($name, $limit)
     return $count;
 }
 
+// Din $wanted (cheie → câte) cât mai poate număra azi rețeaua aceasta, cu cel mult $limit la fiecare cheie. Când lista zilei e plină,
+// rețelele noi trec fără să mai fie ținute minte.
+function take_quota($name, $wanted, $limit)
+{
+    if (!$wanted) {
+        return [];
+    }
+    $lock = lock_resource('amprente-' . $name);
+    $file = data_path('amprente-' . $name . '-' . date('Y-m-d') . '.json');
+    $marks = is_file($file) && filesize($file) > MARKS_MAX_BYTES ? [] : read_json_file($file);
+    foreach ($wanted as $key => $n) {
+        $who = visitor_mark($name . '|' . $key);
+        if (!isset($marks[$who]) && count($marks) >= MARKS_MAX) {
+            continue;
+        }
+        $wanted[$key] = max(0, min($n, $limit - (int) ($marks[$who] ?? 0)));
+        $marks[$who] = (int) ($marks[$who] ?? 0) + $wanted[$key];
+    }
+    write_json_atomic($file, $marks);
+    fclose($lock);
+    return $wanted;
+}
+
 // O pagină de pe alt site nu poate număra, raporta sau vota prin browserele vizitatorilor ei.
 function refuse_other_sites()
 {
@@ -232,6 +269,7 @@ function browser_family()
 
 const ERROR_KEEP_DAYS = 14;
 const ERROR_MAX_GROUPS = 200; // separat pentru browsere și pentru server
+const ERROR_NETWORKS = 20; // atâtea amprente de rețele ține minte azi o eroare
 const ERROR_MAX_PER_DAY = 1000; // la fel: rapoartele trimise din afară nu pot ascunde o eroare a serverului
 
 function clip($text, $length)
@@ -257,7 +295,10 @@ function clean_old_data()
     if ($lock = lock_resource('erori', false)) {
         $data = read_json_file(data_path('erori.json'));
         if (isset($data['grupuri']) && is_array($data['grupuri'])) {
-            $data['grupuri'] = (object) recent_error_groups($data['grupuri']);
+            $data['grupuri'] = (object) array_map(function ($g) { // amprentele țin o zi; rămâne doar câte rețele au fost
+                unset($g['amprente']);
+                return $g;
+            }, recent_error_groups($data['grupuri']));
             write_json_atomic(data_path('erori.json'), $data);
         }
         fclose($lock);
@@ -266,6 +307,15 @@ function clean_old_data()
         if (substr($file, -15, 10) !== date('Y-m-d')) {
             @unlink($file);
         }
+    }
+    if ($lock = lock_resource('admin-incercari', false)) { // amprentele rețelelor cu intrări greșite în panou
+        $file = data_path('admin-incercari.json');
+        $data = read_json_file($file);
+        if (!empty($data['locuri'])) {
+            $data['locuri'] = (object) array_filter($data['locuri'], function ($l) { return is_array($l) && time() - (int) $l[0] < 3600; });
+            write_json_atomic($file, $data);
+        }
+        fclose($lock);
     }
     foreach (glob(data_path('') . '*-stricat-*.json') ?: [] as $file) {
         if (filemtime($file) < time() - BACKUP_DAYS * 86400) {
@@ -327,7 +377,7 @@ function record_error($type, $message, $source, $line, $page = '', $sure = false
             $now = date('c');
             $group = isset($groups[$key]) && is_array($groups[$key]) ? $groups[$key] : [
                 'tip' => $type, 'mesaj' => $message, 'sursa' => $source, 'linie' => (int) $line,
-                'numar' => 0, 'prima' => $now, 'pagini' => [], 'browsere' => [],
+                'numar' => 0, 'retele' => 0, 'prima' => $now, 'pagini' => [], 'browsere' => [],
             ];
             $group['numar']++;
             $group['ultima'] = $now;
@@ -336,9 +386,22 @@ function record_error($type, $message, $source, $line, $page = '', $sure = false
             }
             $family = $type === 'server' ? 'server' : browser_family();
             $group['browsere'][$family] = (isset($group['browsere'][$family]) ? (int) $group['browsere'][$family] : 0) + 1;
+            if ($type !== 'server') { // câte rețele au dat de ea în aceeași zi: una singură nu poate părea mai multe
+                $marks = isset($group['amprente'][$today]) ? $group['amprente'][$today] : [];
+                $mark = visitor_mark('eroare');
+                if (!in_array($mark, $marks, true) && count($marks) < ERROR_NETWORKS) {
+                    $marks[] = $mark;
+                }
+                $group['amprente'] = [$today => $marks];
+                $group['retele'] = max((int) ($group['retele'] ?? 0), count($marks));
+            }
             $groups[$key] = $group;
             $groups = recent_error_groups($groups);
-            uasort($groups, function ($a, $b) { return strcmp($b['ultima'], $a['ultima']); });
+            // când lista e plină ies cele vechi văzute de o singură rețea; cele văzute de mai multe nu pot fi scoase cu rapoarte false
+            uasort($groups, function ($a, $b) {
+                $many = function ($g) { return ($g['retele'] ?? 0) > 1 ? $g['retele'] : 0; };
+                return $many($b) - $many($a) ?: strcmp($b['ultima'], $a['ultima']);
+            });
             $left = ['azi' => ERROR_MAX_GROUPS, 'azi_server' => ERROR_MAX_GROUPS];
             $groups = array_filter($groups, function ($g) use (&$left) {
                 return $left[($g['tip'] ?? '') === 'server' ? 'azi_server' : 'azi']-- > 0;

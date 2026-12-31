@@ -50,7 +50,7 @@ export function freshCode(site) {
   return totp(readPhone(site).secret);
 }
 
-const GRAVE = ["telefon-nou", "coduri-noi", "retragere-returneaza", "user-sterge"];
+const GRAVE = ["telefon-nou", "coduri-noi", "retragere-returneaza", "retragere-inchide", "user-sterge"];
 
 // v.admin("intrare") intră în panou; celelalte acțiuni primesc singure semnul sesiunii și, la cele grave, parola și codul.
 export function adminClient(v, base) {

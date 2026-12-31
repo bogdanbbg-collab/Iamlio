@@ -90,10 +90,10 @@ function aduna_zilele_vechi()
 }
 
 // Cheile vechi ale unui istoric pe zile (vizite, citiri) trec în totaluri pe luni, tot după ZILE_TINUTE zile.
-function luni_din_zile($zile, $luni)
+function luni_din_zile($zile, $luni, $tinute = ZILE_TINUTE)
 {
     ksort($zile);
-    while (count($zile) > ZILE_TINUTE) {
+    while (count($zile) > $tinute) {
         $zi = (string) key($zile);
         $luna = substr($zi, 0, 7);
         $luni[$luna] = aduna(isset($luni[$luna]) && is_array($luni[$luna]) ? $luni[$luna] : [], is_array($zile[$zi]) ? $zile[$zi] : []);
@@ -200,7 +200,7 @@ function p75($fel, $histograma)
     return null;
 }
 
-// Un număr mic ar putea descrie o singură familie.
+// Regula panoului, aceeași peste tot: un număr de la 1 la 4 ar putea descrie o singură familie, deci se scrie „sub 5”.
 function numar_mic($n)
 {
     return $n > 0 && $n < 5 ? 'sub 5' : $n;

@@ -11,6 +11,8 @@ require __DIR__ . '/paza.php';
 const CORP_MAXIM = 6000;
 const PE_RETEA_PE_ZI = 1000; // o grădiniță întreagă pe aceeași rețea
 const ACTIVITATI_PE_CERERE = 40;
+const ODATA = 5;              // de câte ori poate începe sau termina cineva aceeași activitate între două trimiteri
+const PE_ACTIVITATE_PE_ZI = 60; // aceeași activitate, aceeași rețea
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
     header('Allow: POST');
@@ -30,7 +32,7 @@ if (e_robot() || e_administrator()) {
 }
 
 $cate = count_mark('masurare', PE_RETEA_PE_ZI);
-if ($cate < 1 || $cate > PE_RETEA_PE_ZI) {
+if ($cate > PE_RETEA_PE_ZI) { // 0: prea multe rețele azi ca să mai fie ținute minte; se numără în continuare
     send_json(429, ['error' => 'prea multe rapoarte']);
 }
 
@@ -45,9 +47,10 @@ if (!empty($date['a']) && is_array($date['a'])) {
         if (!isset($stiute[$id]) || !is_array($n)) {
             continue;
         }
-        $terminate = $numar($n[1] ?? 0, 20);
-        $cu_durata = min($terminate, $numar($n[3] ?? 0, 20));
-        $rand = [$numar($n[0] ?? 0, 20), $terminate, $terminate ? $numar($n[2] ?? 0, 100 * $terminate) : 0, $cu_durata, $numar($n[4] ?? 0, 1800 * $cu_durata)];
+        $voie = take_quota('activitati', [$id . '|0' => $numar($n[0] ?? 0, ODATA), $id . '|1' => $numar($n[1] ?? 0, ODATA)], PE_ACTIVITATE_PE_ZI);
+        $terminate = $voie[$id . '|1'];
+        $cu_durata = min($terminate, $numar($n[3] ?? 0, ODATA));
+        $rand = [$voie[$id . '|0'], $terminate, $terminate ? $numar($n[2] ?? 0, 100 * $terminate) : 0, $cu_durata, $numar($n[4] ?? 0, 1800 * $cu_durata)];
         if (array_sum($rand)) {
             $de_adunat['a'][$id] = $rand;
         }

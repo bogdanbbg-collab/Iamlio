@@ -8,7 +8,7 @@
 // codurile de rezervă.
 //
 // În api/data/: admin-sesiuni.json (amprente, nu coduri) · admin-pas2.php (cheia telefonului; începe cu „exit”, deci cerut din
-// browser nu arată nimic) · admin-incercari.json · admin-jurnal.log (doar se adaugă).
+// browser nu arată nimic) · admin-incercari.json · admin-jurnal.log (doar se adaugă) · admin-greseli.json (câte intrări greșite, pe ore).
 require_once __DIR__ . '/comun.php';
 
 const PANOU_NEFOLOSIT = 1800;      // 30 de minute fără nicio cerere
@@ -19,6 +19,8 @@ const DISPOZITIVE_MAXIM = 20;
 const GRESELI_RETEA = 10;          // pe oră
 const GRESELI_DISPOZITIV = 10;     // pe oră, pentru un dispozitiv cunoscut: greșelile altora nu îl opresc
 const GRESELI_TOTAL = 40;          // pe oră, de pe toate rețelele necunoscute la un loc
+const GRESELI_TOTAL_NELEGAT = 400; // până se leagă telefonul nu există încă dispozitiv cunoscut sau cod de rezervă: străinii nu pot ține ușa închisă
+const GRESELI_ORE = 336;           // atâtea rânduri „intrări greșite”, unul pe oră
 const GRESELI_MAIL = 10;           // de la atâtea pe oră se trimite un mail
 const JURNAL_OCTETI = 1000000;
 
@@ -118,7 +120,7 @@ function schimba_sesiunile($schimba)
     @chmod($fisier, 0600);
     fclose($lacat);
     if (!$scris) {
-        send_json(500, ['error' => 'sesiunea nu a putut fi salvată']);
+        send_json(500, ['error' => 'Sesiunea nu a putut fi salvată.']);
     }
 }
 
@@ -155,7 +157,7 @@ function cere_panou()
 {
     $s = sesiune_panou();
     if (!$s) {
-        send_json(401, ['error' => 'autentificare necesară']);
+        send_json(401, ['error' => 'Autentificare necesară.']);
     }
     sesiune_folosita($s);
     return $s;
@@ -232,7 +234,7 @@ function scrie_pas2($date)
     $text = PAS2_INCEPUT . json_encode($date);
     if (file_put_contents($temporar, $text) !== strlen($text) || !chmod($temporar, 0600) || !rename($temporar, $fisier)) {
         @unlink($temporar);
-        send_json(500, ['error' => 'legătura cu telefonul nu a putut fi salvată']);
+        send_json(500, ['error' => 'Legătura cu telefonul nu a putut fi salvată.']);
     }
 }
 
@@ -303,6 +305,12 @@ function amprenta_rezerva($cod)
     return hash_hmac('sha256', 'cod-de-rezerva|' . cod_curat($cod), secret_key());
 }
 
+// Un cod de rezervă adevărat, nefolosit. Nu îl consumă.
+function rezerva_stiuta($cod)
+{
+    return e_cod_de_rezerva($cod) && in_array(amprenta_rezerva($cod), pas2()['coduri'] ?? [], true);
+}
+
 function coduri_noi()
 {
     $coduri = [];
@@ -340,8 +348,8 @@ function pas2_bun($cod, $consuma)
 // ---------- limitele de încercări ----------
 
 // Numără încercarea dinainte de a o verifica (o sută deodată nu trec împreună). Întoarce o funcție care o șterge, dacă a fost bună.
-// Un dispozitiv cunoscut are doar limita lui, iar un cod de rezervă (60 de biți) nu intră la limita totală: nimeni nu îl
-// poate ține pe proprietar pe dinafară umplând limitele de pe alte rețele.
+// Un dispozitiv cunoscut are doar limita lui, iar un cod de rezervă adevărat (60 de biți) nu intră la limita totală: nimeni nu îl
+// poate ține pe proprietar pe dinafară umplând limitele de pe alte rețele. Unul doar scris ca un cod de rezervă intră la total.
 function numara_incercarea($cu_rezerva = false, $in_panou = false)
 {
     $lacat = lock_resource('admin-incercari');
@@ -355,11 +363,11 @@ function numara_incercarea($cu_rezerva = false, $in_panou = false)
     $dispozitiv = $in_panou ? hash('sha256', cod_din_cookie(nume_cookie_panou())) : dispozitiv_panou();
     $limite = $dispozitiv !== '' ? ['d' . substr($dispozitiv, 0, 24) => GRESELI_DISPOZITIV]
         : ['r' . substr(hash_hmac('sha256', 'panou|' . network_of((string) ($_SERVER['REMOTE_ADDR'] ?? '')), secret_key()), 0, 24) => GRESELI_RETEA]
-            + ($cu_rezerva ? [] : ['total' => GRESELI_TOTAL]);
+            + ($cu_rezerva ? [] : ['total' => telefon_legat() ? GRESELI_TOTAL : GRESELI_TOTAL_NELEGAT]);
     foreach ($limite as $loc => $maxim) {
         if ((int) ($locuri[$loc][1] ?? 0) >= $maxim) {
             header('Retry-After: 3600');
-            send_json(429, ['error' => 'prea multe încercări; mai încearcă peste o oră']);
+            send_json(429, ['error' => 'Prea multe încercări; mai încearcă peste o oră.']);
         }
     }
     foreach (array_keys($limite) as $loc) {
@@ -403,7 +411,6 @@ function dupa_o_greseala($fisier)
     }
     fclose($lacat); // așteptarea nu ține pe loc alte cereri
     if ($mail) {
-        jurnal_panou('incercari-multe', $cate . ' într-o oră');
         dupa_raspuns(function () use ($cate) { avertizeaza('incercari', (string) $cate); });
     }
     usleep(1000000 + min(1500000, 150000 * $cate));
@@ -445,12 +452,12 @@ function corp_panou()
 {
     $tip = strtolower(trim(explode(';', (string) ($_SERVER['CONTENT_TYPE'] ?? ''))[0]));
     if (($_SERVER['HTTP_X_IAMLIO'] ?? '') !== '1' || $tip !== 'application/json' || !origine_buna()) {
-        send_json(403, ['error' => 'cererea nu vine din panou']);
+        send_json(403, ['error' => 'Cererea nu vine din panou.']);
     }
     $corp = (string) file_get_contents('php://input', false, null, 0, 4001);
     $date = strlen($corp) > 4000 ? null : json_decode($corp, true, 4);
     if (!is_array($date)) {
-        send_json(400, ['error' => 'cererea nu poate fi citită']);
+        send_json(400, ['error' => 'Cererea nu poate fi citită.']);
     }
     return $date;
 }
@@ -459,7 +466,7 @@ function corp_panou()
 function cere_semn($s)
 {
     if (!hash_equals((string) $s['semn'], (string) ($_SERVER['HTTP_X_SEMN'] ?? ''))) {
-        send_json(403, ['error' => 'panoul s-a schimbat între timp; reîncarcă pagina']);
+        send_json(403, ['error' => 'Panoul s-a schimbat între timp; reîncarcă pagina.']);
     }
 }
 
@@ -471,22 +478,59 @@ function cere_din_nou($date)
     $buna = pas2_bun(camp_panou($date, 'cod', 40), $parola) !== '' && $parola;
     $gata($buna);
     if (!$buna) {
-        jurnal_panou('confirmare-gresita', '');
+        fapta_panou(null, 'parola sau codul nu s-au potrivit');
         send_json(403, ['error' => 'Parola sau codul nu se potrivesc. Un cod merge o singură dată: așteaptă-l pe următorul.', 'din_nou' => true]);
     }
 }
 
 // ---------- jurnalul: doar se adaugă; nicio adresă întreagă, nicio parolă, niciun cod ----------
 
-function jurnal_panou($fapt, $detaliu = '')
+// Aici ajung doar faptele cuiva care a intrat. Greșelile străinilor stau separat (noteaza_greseala): nu îl pot umple.
+function jurnal_panou($fapt, $detaliu = '', $reusit = true)
 {
     $fisier = data_path('admin-jurnal.log');
     if (is_file($fisier) && filesize($fisier) > JURNAL_OCTETI) {
         @rename($fisier, data_path('admin-jurnal-vechi.log')); // două fișiere: cel puțin 1 MB de istoric, cel mult 2
     }
-    $rand = json_encode(['t' => time(), 'fapt' => $fapt, 'detaliu' => clip($detaliu, 160), 'de_pe' => browser_family()], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+    $rand = json_encode(['t' => time(), 'fapt' => $fapt, 'detaliu' => clip($detaliu, 160), 'de_pe' => browser_family(), 'reusit' => $reusit],
+        JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
     @file_put_contents($fisier, $rand . "\n", FILE_APPEND | LOCK_EX);
     @chmod($fisier, 0600);
+}
+
+// O acțiune se scrie în jurnal odată cu răspunsul ei, deci cu rezultatul adevărat: reușită sau refuzată. Primul apel o anunță;
+// următoarele (cu null) îi pot adăuga detaliul.
+function fapta_panou($fapt, $detaliu = null)
+{
+    static $fapta = null;
+    if ($fapt !== null && $fapta === null) {
+        $scrie = function () use (&$fapta) {
+            if ($fapta) {
+                $cod = http_response_code();
+                jurnal_panou($fapta[0], $fapta[1], $cod === false || $cod < 400);
+                $fapta = false;
+            }
+        };
+        header_register_callback($scrie); // când pleacă răspunsul, înainte de ce se face după el
+        register_shutdown_function($scrie);
+        $fapta = [$fapt, ''];
+    }
+    if ($detaliu !== null && $fapta) {
+        $fapta[1] = $detaliu;
+    }
+}
+
+// Intrările greșite: un singur rând pe oră, cu numărul lor.
+function noteaza_greseala()
+{
+    $lacat = lock_resource('admin-greseli');
+    $fisier = data_path('admin-greseli.json');
+    $ore = read_json_file($fisier);
+    $ora = date('Y-m-d H');
+    $ore[$ora] = ['t' => time(), 'n' => (int) ($ore[$ora]['n'] ?? 0) + 1];
+    ksort($ore);
+    write_json_atomic($fisier, array_slice($ore, -GRESELI_ORE, null, true));
+    fclose($lacat);
 }
 
 function citeste_jurnalul($cate = 200)
@@ -496,13 +540,15 @@ function citeste_jurnalul($cate = 200)
         $linii = is_file(data_path($nume)) ? file(data_path($nume), FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) : [];
         foreach (array_reverse($linii) as $linie) {
             $rand = json_decode($linie, true);
-            if (is_array($rand)) {
+            if (is_array($rand) && count($randuri) < $cate) {
                 $randuri[] = $rand;
-            }
-            if (count($randuri) >= $cate) {
-                return $randuri;
             }
         }
     }
     return $randuri;
+}
+
+function citeste_greselile()
+{
+    return array_map(function ($g) { return ['t' => (int) $g['t'], 'n' => (int) $g['n']]; }, array_reverse(array_values(read_json_file(data_path('admin-greseli.json')))));
 }

@@ -245,6 +245,11 @@ jobs:
             echo "::error::$VERSIUNE este dinaintea pragului de securitate (${VERSIUNE_MINIMA:0:7}): ar readuce un panou de administrare și un api/ cu probleme deja reparate. Alege un tag „publicat-…” mai nou; pragul e scris în publica-site.yml, la VERSIUNE_MINIMA."
             exit 1
           }
+          # oricare ar fi pragul: o versiune fără paza panoului are panoul vechi, care se deschidea doar cu parola
+          git cat-file -e "$sha:public/api/paza.php" 2>/dev/null || {
+            echo "::error::$VERSIUNE are panoul vechi de administrare, care se deschidea doar cu parola. Alege un tag „publicat-…” mai nou."
+            exit 1
+          }
           git checkout -q "$sha"
           # ce s-a retras între timp nu se întoarce odată cu versiunea veche: poveștile puse în verificare și cele
           # personalizate care nu mai sunt aprobate (sau au fost șterse) pe master; fără id în jurnal, id-ul e link-ul secret
