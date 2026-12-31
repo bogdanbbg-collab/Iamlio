@@ -55,7 +55,9 @@ async function device({ pays = true, stars } = {}) {
   await context.route("https://checkout.stripe.com/**", (route) => {
     const session = stripe.sessions[new URL(route.request().url()).pathname.split("/").pop()];
     if (pays) stripe.complete(session).livemode = true; // la `pornit`, cheia e „live” (una inventată)
-    return route.fulfill({ status: 302, headers: { Location: pays ? session.success_url : session.form.cancel_url } });
+    // o pagină care trimite înapoi, nu un 302: WebKit nu acceptă redirecționări în răspunsurile inventate
+    const back = JSON.stringify(pays ? session.success_url : session.form.cancel_url).replace(/</g, "\\u003c");
+    return route.fulfill({ contentType: "text/html", body: `<!doctype html><title>Stripe</title><script>location.replace(${back})</script>` });
   });
   const p = await context.newPage();
   p.problems = [];
