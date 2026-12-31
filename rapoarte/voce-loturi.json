@@ -77,9 +77,57 @@
       "incercari": 3,
       "zi": "2026-12-30",
       "motiv": "se aude „Nu te speria, așa râd eu. Hai la o poveste.”"
+    },
+    "46a7f6c177b58f2228f8034442dff8a1a7822c2d": {
+      "fisier": "jocuri/feminin/alege-nivelul.mp3",
+      "incercari": 1,
+      "zi": "2026-12-31",
+      "motiv": "se aude „Alege ușor, mai greu sau greu de”"
+    },
+    "67c322290f7de45488a5270c17a900c3c3ffb9d4": {
+      "fisier": "jocuri/feminin/vreau-biscuite.mp3",
+      "incercari": 1,
+      "zi": "2026-12-31",
+      "motiv": "se aude „tot. Mi-e foame. Vreau un biscuit.”"
+    },
+    "2103acadd4397bddc45cb4afbfaf00a1e334e28b": {
+      "fisier": "jocuri/feminin/numar-17.mp3",
+      "incercari": 1,
+      "zi": "2026-12-31",
+      "motiv": "se aude „Șaisprezece.”"
+    },
+    "37be75032f16f459fbc5287f9c0e9601e6f11226": {
+      "fisier": "jocuri/feminin/numar-21.mp3",
+      "incercari": 1,
+      "zi": "2026-12-31",
+      "motiv": "se aude „Douăzeci și”"
+    },
+    "25f677e48c94c2048313dc9c3f5c38c29aa198ef": {
+      "fisier": "jocuri/feminin/numar-24.mp3",
+      "incercari": 1,
+      "zi": "2026-12-31",
+      "motiv": "se aude „unu. Douăzeci și patru.”"
+    },
+    "23f70f39ca5a929104e4fccf4f1762a6bcf2063c": {
+      "fisier": "jocuri/feminin/numar-28.mp3",
+      "incercari": 1,
+      "zi": "2026-12-31",
+      "motiv": "se aude „Douăzeci și”"
+    },
+    "a29018e362797f8a9b2b79b5fe1726bd5fc6daa6": {
+      "fisier": "jocuri/feminin/numar-30.mp3",
+      "incercari": 1,
+      "zi": "2026-12-31",
+      "motiv": "se aude „opt. Treizeci.”"
+    },
+    "8f9b76cd038367ee979167eee9211426d4215ea5": {
+      "fisier": "jocuri/feminin/strada-trece.mp3",
+      "incercari": 1,
+      "zi": "2026-12-31",
+      "motiv": "se aude „Mașina a trecut. Bine c-am așteptat. Ne uităm iar.”"
     }
   },
   "respinse": {
-    "2026-12-30": 1
+    "2026-12-31": 0
   }
 }

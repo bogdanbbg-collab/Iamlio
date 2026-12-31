@@ -1,31 +1,31 @@
 {
   "feminin": {
-    "opuse-1.mp3": "f5b588b1843bb1eb17112b39df6e282e6f0a3db6",
+    "opuse-1.mp3": "c4334c24472f84977b58e712fc2fc41a240eb772",
     "opuse-1-q.mp3": "dc573fbf26165c245d6539acd6cb1d92969e600d",
-    "opuse-2.mp3": "e2ab3452170b559fc0099f14ca14ecb53047d6e0",
+    "opuse-2.mp3": "9d790c1a5f3c78044cb85590dbe4d7d5fbb69cdb",
     "opuse-2-q.mp3": "f21d7f52c2e7286186f40e2ac58c5238d56f7516",
-    "opuse-3.mp3": "c2229de2979dd0c2ce6db85554c4729c48269ebe",
+    "opuse-3.mp3": "d00eb9bc0bbe1f1e5358d21eb84f246cf06db495",
     "opuse-3-q.mp3": "603ebc2b40b4835340f15cc3c9ca788729c13fbb",
-    "opuse-4.mp3": "5e88507c352b964a104e2e60ab275b748e2158cd",
+    "opuse-4.mp3": "a1f56db68f718b77eb8b4e1ae2c5615bf46e5bb3",
     "opuse-4-q.mp3": "e884e75952178042d1b97d99f37143650f6f33f7",
-    "opuse-5.mp3": "5faee1920830db271a34abcbce9f4f1f98bdbb41",
+    "opuse-5.mp3": "9871f97c17a062bb05bdc7b0d2e017a75df1beef",
     "opuse-5-q.mp3": "f855ef5c2c6f11d0c9d2a8ac75efef1bb16e2b2e",
-    "opuse-6.mp3": "ce13ce74155e3edc0fdb5c1bf3ac2bc30960c520",
+    "opuse-6.mp3": "b7a32b78f838c5c35538ef3676836e778c9c7382",
     "opuse-6-q.mp3": "cb4876b102dd775a3fb78e36723f6c70e8e70fa9",
-    "opuse-final.mp3": "6b6760c1fbff5da93cb0ca7d16bd38ee4cefc42b",
-    "obiecte-1.mp3": "3dd02277ea3f6559b7eaba0bab7748b3e2f44486",
+    "opuse-final.mp3": "30d94442baa3d44d62e82f493e5100a3a794d96c",
+    "obiecte-1.mp3": "f9ed728f77cad3f964a03e5f8977a7f2de5a1dd5",
     "obiecte-1-q.mp3": "32af615d133d73a241c8dab78dc3b6346c5c083b",
-    "obiecte-2.mp3": "7ac985789ab2bb37121edee2782f35bd0ec4f170",
+    "obiecte-2.mp3": "6d0037419c7f82f241f19ba1425f79f800efa22a",
     "obiecte-2-q.mp3": "2170dc6361ba4958eea982753c9ae414add2e706",
-    "obiecte-3.mp3": "29ed05498fb25b98b0930410ba45b844676f1e4f",
+    "obiecte-3.mp3": "8d437d25fdb5ac284fed2ea756cae9389512e33f",
     "obiecte-3-q.mp3": "068a43e84ef518c85b6492c15b4609d3b4c1cd77",
-    "obiecte-4.mp3": "66ee94b86f533fdb9a0a18a04d689bea2bc0ba3d",
+    "obiecte-4.mp3": "749f88cc50d830f37f68113c22c8dbb0bd59b26b",
     "obiecte-4-q.mp3": "171900315cc936032ae1b8b11b7404c092d3ecd4",
-    "obiecte-5.mp3": "466bb727871e73fe70045659020a7227fa61b201",
+    "obiecte-5.mp3": "353a41cd332cdf77a84b91a1b32731d54a64911c",
     "obiecte-5-q.mp3": "1a6c2f353e99c51e3cdeaf64a1257eee6f9f698f",
-    "obiecte-6.mp3": "8eb1d1c3f2e3a449c89b319960afe5bb4e9ff984",
+    "obiecte-6.mp3": "b9865376aff6a356dd2b17aaa20542a75da59b32",
     "obiecte-6-q.mp3": "a886ddb2e50a8240ffabb02bba197d9b0c0a2a85",
-    "obiecte-final.mp3": "ba50cdc6d53390bd11d32fdc933ad196ac9bb415",
+    "obiecte-final.mp3": "42f2ff4a35c39e9736d00512c569f8ac04227419",
     "actiuni-1.mp3": "7521ef5c1b10bd75df1c445a1ec4500f9cc11d4a",
     "actiuni-1-q.mp3": "5e2d89f3be7c63b4091b3be255dc2a6f7f145826",
     "actiuni-2.mp3": "af6b4029f64fec3740c8d13a6faef475d658eccb",
@@ -5043,7 +5043,7 @@
       "opuse-1.mp3": [
         [
           0.6,
-          4.09
+          4.62
         ]
       ],
       "opuse-1-q.mp3": [
@@ -5055,7 +5055,7 @@
       "opuse-2.mp3": [
         [
           0.6,
-          4.6
+          4.32
         ]
       ],
       "opuse-2-q.mp3": [
@@ -5067,7 +5067,7 @@
       "opuse-3.mp3": [
         [
           0.6,
-          5.1
+          4.5
         ]
       ],
       "opuse-3-q.mp3": [
@@ -5079,7 +5079,7 @@
       "opuse-4.mp3": [
         [
           0.6,
-          5.27
+          4.4
         ]
       ],
       "opuse-4-q.mp3": [
@@ -5091,7 +5091,7 @@
       "opuse-5.mp3": [
         [
           0.6,
-          5.0
+          4.34
         ]
       ],
       "opuse-5-q.mp3": [
@@ -5103,7 +5103,7 @@
       "opuse-6.mp3": [
         [
           0.6,
-          5.42
+          4.04
         ]
       ],
       "opuse-6-q.mp3": [
@@ -5115,13 +5115,13 @@
       "opuse-final.mp3": [
         [
           0.6,
-          2.97
+          2.84
         ]
       ],
       "obiecte-1.mp3": [
         [
           0.6,
-          2.25
+          2.45
         ]
       ],
       "obiecte-1-q.mp3": [
@@ -5133,7 +5133,7 @@
       "obiecte-2.mp3": [
         [
           0.6,
-          2.2
+          1.97
         ]
       ],
       "obiecte-2-q.mp3": [
@@ -5145,7 +5145,7 @@
       "obiecte-3.mp3": [
         [
           0.6,
-          2.11
+          2.06
         ]
       ],
       "obiecte-3-q.mp3": [
@@ -5157,7 +5157,7 @@
       "obiecte-4.mp3": [
         [
           0.6,
-          2.68
+          2.47
         ]
       ],
       "obiecte-4-q.mp3": [
@@ -5169,7 +5169,7 @@
       "obiecte-5.mp3": [
         [
           0.6,
-          3.05
+          2.22
         ]
       ],
       "obiecte-5-q.mp3": [
@@ -5181,7 +5181,7 @@
       "obiecte-6.mp3": [
         [
           0.6,
-          2.68
+          2.34
         ]
       ],
       "obiecte-6-q.mp3": [
@@ -5193,7 +5193,7 @@
       "obiecte-final.mp3": [
         [
           0.6,
-          2.59
+          2.64
         ]
       ],
       "actiuni-1.mp3": [
@@ -40710,32 +40710,32 @@
   },
   "motor": {
     "feminin": {
-      "opuse-1.mp3": "chirp",
+      "opuse-1.mp3": "gemini",
       "opuse-1-q.mp3": "chirp",
-      "opuse-2.mp3": "chirp",
+      "opuse-2.mp3": "gemini",
       "opuse-2-q.mp3": "chirp",
-      "opuse-3.mp3": "chirp",
+      "opuse-3.mp3": "gemini",
       "opuse-3-q.mp3": "chirp",
-      "opuse-4.mp3": "chirp",
+      "opuse-4.mp3": "gemini",
       "opuse-4-q.mp3": "chirp",
-      "opuse-5.mp3": "chirp",
+      "opuse-5.mp3": "gemini",
       "opuse-5-q.mp3": "chirp",
-      "opuse-6.mp3": "chirp",
+      "opuse-6.mp3": "gemini",
       "opuse-6-q.mp3": "chirp",
-      "opuse-final.mp3": "chirp",
-      "obiecte-1.mp3": "chirp",
+      "opuse-final.mp3": "gemini",
+      "obiecte-1.mp3": "gemini",
       "obiecte-1-q.mp3": "chirp",
-      "obiecte-2.mp3": "chirp",
+      "obiecte-2.mp3": "gemini",
       "obiecte-2-q.mp3": "chirp",
-      "obiecte-3.mp3": "chirp",
+      "obiecte-3.mp3": "gemini",
       "obiecte-3-q.mp3": "chirp",
-      "obiecte-4.mp3": "chirp",
+      "obiecte-4.mp3": "gemini",
       "obiecte-4-q.mp3": "chirp",
-      "obiecte-5.mp3": "chirp",
+      "obiecte-5.mp3": "gemini",
       "obiecte-5-q.mp3": "chirp",
-      "obiecte-6.mp3": "chirp",
+      "obiecte-6.mp3": "gemini",
       "obiecte-6-q.mp3": "chirp",
-      "obiecte-final.mp3": "chirp",
+      "obiecte-final.mp3": "gemini",
       "actiuni-1.mp3": "chirp",
       "actiuni-1-q.mp3": "chirp",
       "actiuni-2.mp3": "chirp",
