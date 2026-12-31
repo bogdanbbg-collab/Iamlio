@@ -214,7 +214,8 @@ test("cine alesese vocea masculină o aude pe cea feminină, iar preferința vec
   // rezerva: vocea browserului, cea feminină în română dacă există
   assert.deepEqual(await p.evaluate(() => {
     const said = [];
-    const fake = { getVoices: () => [{ name: "Emil", lang: "ro-RO" }, { name: "Alina", lang: "ro-RO" }], speak: (u) => said.push(u), addEventListener() {}, cancel() {} };
+    const fake = { getVoices: () => [{ name: "Emil", lang: "ro-RO", localService: true }, { name: "Alina Online", lang: "ro-RO", localService: false },
+      { name: "Alina", lang: "ro-RO", localService: true }], speak: (u) => said.push(u), addEventListener() {}, cancel() {} };
     Object.defineProperty(window, "speechSynthesis", { value: fake, configurable: true });
     window.SpeechSynthesisUtterance = function (text) { this.text = text; };
     Iamlio.speakWithBrowser("Bună!", { speed: 1 });
@@ -227,6 +228,60 @@ test("cine alesese vocea masculină o aude pe cea feminină, iar preferința vec
   await p.click("#play-btn");
   assert.doesNotMatch(await p.getAttribute("#play-btn", "class"), /is-playing/);
   assert.deepEqual(old, []);
+  assert.deepEqual(p.errors, []);
+});
+
+// Confidențialitatea promite că nimic nu pleacă la alții: o voce online a browserului ar trimite textul la firma lui.
+const onlineVoiceOnly = () => {
+  window.__spoken = [];
+  const fake = { getVoices: () => [{ name: "Google română", lang: "ro-RO", localService: false }, { name: "English", lang: "en-US", localService: true }],
+    speak: (u) => window.__spoken.push(u.text), addEventListener() {}, cancel() {} };
+  Object.defineProperty(window, "speechSynthesis", { value: fake, configurable: true });
+  window.SpeechSynthesisUtterance = function (text) { this.text = text; };
+};
+
+test("vocea de rezervă: una online nu primește niciodată textul, iar jocurile știu că replica nu se aude", async () => {
+  const p = await page();
+  await p.addInitScript(onlineVoiceOnly);
+  await p.goto(`${BASE}/jocuri/`);
+  await p.waitForFunction(() => window.Joaca);
+  assert.deepEqual(await p.evaluate(() => {
+    Joaca.addLines("jocuri", { "fara-fisier": "O replică fără fișier." });
+    return [Iamlio.canSpeak(), Iamlio.speakWithBrowser("Bună!", {}), Joaca.silent("fara-fisier"), window.__spoken];
+  }), [false, false, true, []]);
+  assert.equal(await p.evaluate(() => new Promise((resolve) => { Joaca.say("fara-fisier", () => resolve("gata")); })), "gata", "jocul merge mai departe");
+  assert.deepEqual(await p.evaluate(() => window.__spoken), []);
+});
+
+test("fără o voce pe dispozitiv, un fișier sau o listă de voci care nu a venit din prima se mai cere o dată",
+  { skip: !VOICED && "nicio poveste nu are încă voce" }, async () => {
+    for (const lost of ["audio/manifest.json", "audio/feminin/coperta.mp3"]) {
+      const p = await page();
+      await p.addInitScript(onlineVoiceOnly);
+      let asked = 0;
+      await p.route((url) => url.pathname === `/stories/${VOICED.id}/${lost}`, (route) => {
+        asked += 1;
+        return asked === 1 ? route.abort() : route.continue();
+      });
+      await p.goto(`${BASE}/poveste.html?id=${VOICED.id}`);
+      await p.waitForSelector(".sheet.is-current");
+      await p.click("#play-btn");
+      await p.waitForFunction(() => [...document.querySelectorAll("audio")].some((a) => /coperta\.mp3/.test(a.src) && !a.paused && a.currentTime > 0), null, { timeout: 8000 });
+      assert.match(await p.getAttribute("#play-btn", "class"), /is-playing/, lost);
+      assert.deepEqual(await p.evaluate(() => window.__spoken), [], lost);
+      await p.close();
+    }
+  });
+
+test("fără fișiere și fără voce pe dispozitiv: butonul de citire nu rămâne „apăsat”", async () => {
+  const p = await page();
+  await p.addInitScript(onlineVoiceOnly);
+  await p.route("**/manifest.json", (route) => route.fulfill({ status: 404, body: "" }));
+  await p.goto(STORY_URL);
+  await p.waitForSelector(".sheet.is-current");
+  await p.click("#play-btn");
+  await p.waitForFunction(() => !document.getElementById("play-btn").classList.contains("is-playing"));
+  assert.deepEqual(await p.evaluate(() => window.__spoken), []);
   assert.deepEqual(p.errors, []);
 });
 

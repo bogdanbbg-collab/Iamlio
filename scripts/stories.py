@@ -12,6 +12,7 @@ Comenzi:
   template  regenerează sablon/story.json din scripts/canon.py
   optimize  transformă imaginile .png/.jpg în .webp (max 1536×1024) și actualizează story.json
   validate  verifică toate poveștile după REGULI_POVESTI.md
+  personalizate  oprește publicarea dacă repository-ul e public și are povești personalizate
   audio     generează vocea lui Lio (mp3, edge-tts + regie de voce) pentru povești și replicile lui Lio
   verify-audio  verifică faptul că toate fișierele audio există și sunt bune
   index     regenerează public/stories/index.json
@@ -676,7 +677,7 @@ def write_reports(repairs):
         published = not errors
         if errors and ID_PATTERN.match(folder.name):
             with tempfile.TemporaryDirectory() as workdir:
-                found = previous_published(folder.name, workdir)
+                found = previous_published(folder.name, workdir, data)
             if found:
                 notes = notes + [f"pe site rămâne versiunea publicată anterior (commit {found[1][:7]}) până când "
                                  "corectezi problemele de mai sus"]
@@ -771,10 +772,23 @@ def report_text(story_id, title, published, changes, errors, notes, warnings, wh
 MAX_HISTORY = 40  # câte versiuni anterioare ale unei povești se caută în istoricul git
 
 
-def previous_published(story_id, workdir, repo=ROOT):
+def is_personal(data):
+    """Orice urmă a câmpului „personalized”, chiar și scris greșit: la îndoială, povestea se tratează ca a unui copil."""
+    return isinstance(data, dict) and data.get("personalized") is not None
+
+
+def previous_published(story_id, workdir, current=None, repo=ROOT):
     """Cea mai recentă versiune din istoricul git a poveștii care trece verificarea și are vocea completă.
     Întoarce (folder extras, commit) sau None. Așa o poveste deja publicată nu dispare de pe site
-    doar pentru că ultima ei modificare e greșită."""
+    doar pentru că ultima ei modificare e greșită. „current” = story.json de acum (cu „_error”, dacă nu se poate citi).
+
+    O versiune retrasă nu se întoarce: a unei povești personalizate se pune înapoi doar dacă povestea de acum e și ea
+    personalizată și aprobată (dintr-un story.json care nu se poate citi nu se poate ști, deci nu); iar căutarea nu trece
+    de o versiune pusă în verificare („verified”: false), fiindcă ce e înaintea ei e tocmai ce trebuia ascuns."""
+    current = current if isinstance(current, dict) else {}
+    approved = is_personal(current) and current.get("approved") is True
+    if is_personal(current) and not approved:
+        return None
     import io
     import subprocess
     import tarfile
@@ -796,9 +810,13 @@ def previous_published(story_id, workdir, repo=ROOT):
             data = json.loads((folder / "story.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        if validate_story(folder, data)[0]:
+        if not isinstance(data, dict):
             continue
-        if missing_audio(folder / "audio", [name for name, _ in narration_items(data)]):
+        if is_personal(data) and not (approved and data.get("approved") is True):
+            return None
+        if validate_story(folder, data)[0] or missing_audio(folder / "audio", [name for name, _ in narration_items(data)]):
+            if data.get("verified") is False:
+                return None
             continue
         return folder, sha
     return None
@@ -870,25 +888,27 @@ def cmd_stage():
     """build/site = ce se publică: poveștile valide; pentru una invalidă, ultima ei versiune bună (dacă a existat)."""
     import tempfile
 
+    current = {folder.name: data for folder, data in load_stories()}
     invalid = {folder.name for folder, data in load_stories() if validate_story(folder, data)[0]}
     if BUILD_DIR.exists():
         shutil.rmtree(BUILD_DIR)
     def ignore(directory, names):
         skipped = staging_ignore(directory, names)
         if Path(directory) == STORIES_DIR:
-            skipped += [n for n in names if n in invalid]
+            # un folder fără story.json (poveste ștearsă pe jumătate) nu-și lasă imaginile și vocile pe site
+            skipped += [n for n in names if n in invalid or (Path(directory, n).is_dir() and n not in current)]
         return skipped
 
     shutil.copytree(ROOT / "public", BUILD_DIR, ignore=ignore)
     # o poveste pusă în verificare („verified”: false) nu se întoarce pe site nici cu o versiune mai veche:
     # versiunea veche e tocmai cea care trebuia ascunsă (de ex. cu imagini greșite)
-    checking = {folder.name for folder, data in load_stories() if isinstance(data, dict) and data.get("verified") is False}
+    checking = {name for name, data in current.items() if data.get("verified") is False}
     with tempfile.TemporaryDirectory() as workdir:
         for name in sorted(invalid):
             if name in checking:
                 print(f"[în verificare] {name}: nu se publică nicio versiune până la verificarea imaginilor")
                 continue
-            found = previous_published(name, workdir) if ID_PATTERN.match(name) else None
+            found = previous_published(name, workdir, current[name]) if ID_PATTERN.match(name) else None
             if found:
                 shutil.copytree(found[0], BUILD_DIR / "stories" / name,
                                 ignore=lambda d, names, root=found[0]: story_ignore(Path(d), names, Path(root)))
@@ -1173,9 +1193,34 @@ def cmd_validate():
             print(f"    ✗ {message}")
         for message in warnings:
             print(f"    ! {message}")
+        if is_personal(data):
+            print("    ! poveste personalizată: nu face commit cu ea cât timp repository-ul de pe GitHub e public "
+                  "(oricine ar putea-o citi; publicarea se oprește)")
         failed = failed or bool(errors)
     print(f"{len(stories)} povești verificate.")
     return 1 if failed else 0
+
+
+def cmd_personalizate():
+    """Pentru publicare, când repository-ul e public: 1 dacă există vreo poveste personalizată. Jurnalul e și el public, deci
+    se spune doar câte sunt, fără prenume și fără id (id-ul e link-ul secret)."""
+    count = 0
+    for folder in sorted(path for path in STORIES_DIR.iterdir() if path.is_dir()):
+        try:
+            text = (folder / "story.json").read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        try:
+            count += is_personal(json.loads(text))
+        except ValueError:
+            count += '"personalized"' in text  # nu se poate citi, dar pomenește un copil
+    if not count:
+        print("Nicio poveste personalizată în repository.")
+        return 0
+    print(f"::error::Repository-ul e public și conține povești personalizate ({count}): oricine le poate citi. Nu se publică nimic. "
+          "Șterge folderele lor din public/stories/ și rapoartele lor din rapoarte/ (din istoricul git se scot separat) sau fă "
+          "repository-ul privat (GitHub: Settings, Change visibility).")
+    return 1
 
 
 def personal_name(data):
@@ -1842,6 +1887,8 @@ def main():
         return cmd_optimize()
     if command == "validate":
         return cmd_validate()
+    if command == "personalizate":
+        return cmd_personalizate()
     if command == "audio":
         return cmd_audio()
     if command == "verify-audio":

@@ -116,10 +116,6 @@ window.Joaca = (function () {
   function textOf(id) { return (lines[id] && lines[id].text) || (typeof lines[id] === "string" ? lines[id] : ""); }
   function voiceOf(id) { return (lines[id] && lines[id].tts) || textOf(id); }
 
-  function romanianVoice() {
-    return "speechSynthesis" in window && speechSynthesis.getVoices().some(function (v) { return /^ro/i.test(v.lang); });
-  }
-
   function reach(id, failed) {
     if (!!broken[id] === failed) return;
     broken[id] = failed;
@@ -129,7 +125,7 @@ window.Joaca = (function () {
   // Replica nu se poate auzi acum: sunetul e oprit sau blocat, fișierul nu a venit, ori nu are nici fișier, nici o voce a browserului.
   function silent(id) {
     var files = (manifests[folders[id]] || {})[Iamlio.getVoice()];
-    return Efecte.isMuted() || blocked || !!broken[id] || !((files && files[id + ".mp3"]) || romanianVoice());
+    return Efecte.isMuted() || blocked || !!broken[id] || !((files && files[id + ".mp3"]) || Iamlio.canSpeak());
   }
 
   // Bucățile rostite separat („Bat din labe… | ca… | să.”), la fel ca în scripts/lectii.py (parts_of).
@@ -239,7 +235,7 @@ window.Joaca = (function () {
     }
     if (!version) {
       giveUpAfter(14000);
-      if (!lines[id] || !romanianVoice() || !speakParts()) silently(reading);
+      if (!lines[id] || !speakParts()) silently(reading);
       return;
     }
 

@@ -15,8 +15,9 @@ on:
         required: false
         default: ""
 
+# Implicit doar citire; numai jobul „mostre”, care pune mostrele pe ramura lor, primește drept de scriere.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: test-voce
@@ -33,6 +34,8 @@ jobs:
         browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
@@ -50,7 +53,9 @@ jobs:
         run: |
           pip install -r requirements.lock
           npm ci --ignore-scripts --no-audit --no-fund
-          scripts/instaleaza_browser.sh ${{ matrix.browser }}
+          scripts/instaleaza_browser.sh "$BROWSER"
+        env:
+          BROWSER: ${{ matrix.browser }}
       - name: Teste în browser
         run: |
           python scripts/stories.py stage
@@ -74,6 +79,8 @@ jobs:
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
@@ -117,13 +124,28 @@ jobs:
           name: mostre-voce
           path: build/test-voce/
           if-no-files-found: ignore
+
+  # Separat, ca dreptul de scriere să nu-l aibă și pachetele instalate în jobul de mai sus.
+  mostre:
+    needs: test
+    if: always() && needs.test.result != 'skipped' && inputs.pregatire != 'da'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read # ca să ia mostrele de la Artifacts
+    steps:
       - name: Pune mostrele pe ramura mostre-voce
-        if: always() && inputs.pregatire != 'da'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          [ -n "$(ls build/test-voce/*.mp3 2>/dev/null)" ] || exit 0
-          cd build/test-voce
+          gh run download "$GITHUB_RUN_ID" -n mostre-voce -D mostre || { echo "::warning::nu există mostre de pus pe ramură"; exit 0; }
+          [ -n "$(ls mostre/*.mp3 2>/dev/null)" ] || exit 0
+          gh auth setup-git # git cere tokenul de la gh, doar în acest pas
+          cd mostre
           git init -q -b mostre-voce
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -qm "Mostre de voce ($GITHUB_RUN_ID)"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" mostre-voce
+          git push -qf "https://github.com/$GITHUB_REPOSITORY.git" mostre-voce

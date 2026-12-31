@@ -42,6 +42,7 @@ before(async () => {
     ...(PHP ? [`LoadModule php_module "${MODULES}/${PHP}"`, "AddHandler application/x-httpd-php .php"] : []),
     ...(root ? ["User www-data", "Group www-data"] : []),
     `DocumentRoot "${site}"`, "DirectoryIndex index.html index.php", "TypesConfig /etc/mime.types",
+    "SetEnvIf X-Proba-Https 1 HTTPS=on", // aici nu e certificat: antetul ține locul modulului SSL
     `<Directory "${site}">`, "  AllowOverride All", "  Require all granted", "</Directory>",
   ].join("\n");
   writeFileSync(join(dir, "apache.conf"), config);
@@ -111,6 +112,9 @@ test("Apache: vizitele pe http:// sunt trimise pe https://", { skip: SKIP }, asy
   assert.equal(response.headers.location, "https://iamlio.ro/poveste.html?id=x");
   assert.equal((await getWithHost("", { Host: "iamlio.ro", "X-Forwarded-Proto": "https" })).status, 200,
     "în spatele unui proxy HTTPS nu redirecționează la nesfârșit");
+  // un an, dar doar pentru acest nume: subdomeniile hostului (mail, webmail) nu sunt ale noastre de încuiat
+  assert.equal((await getWithHost("", { "X-Proba-Https": "1" })).headers["strict-transport-security"], "max-age=31536000");
+  assert.equal((await getWithHost("", {})).headers["strict-transport-security"], undefined, "pe http:// nu se trimite");
 });
 
 test("Apache: adresa veche /games/ duce la /jocuri/", { skip: SKIP }, async () => {
