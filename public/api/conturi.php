@@ -277,10 +277,19 @@ function limita_retelei($nume, $maxim, $secunde)
 
 // Cererile care pot trimite un mail la o adresă scrisă de oricine. Se numără toate, înainte de a căuta adresa (altfel limita ar
 // spune cine are cont).
-function limita_cererilor_de_mail($nume, $peOra)
+function limita_cererilor_de_mail($nume)
 {
-    limita_retelei($nume, $peOra, 3600);
+    limita_retelei($nume, 60, 3600);
     limita_retelei('mail-cereri', 100, 86400);
+}
+
+// Resetarea are contorul ei: înregistrările altora de pe aceeași rețea nu o opresc. O adresă IPv4 poate fi a unei școli întregi sau a
+// mii de telefoane ale unui operator, deci acolo limita e de trei ori mai largă.
+function limita_resetarilor()
+{
+    $ori = strpos(retea_curenta(), ':') === false ? 3 : 1;
+    limita_retelei('parola-uitata', 60 * $ori, 3600);
+    limita_retelei('mail-cereri-resetare', 100 * $ori, 86400);
 }
 
 // ---------- sesiunea ----------

@@ -128,6 +128,12 @@ class Moduri(Site):
 
 
 class Completat(Site):
+    def test_no_price_on_the_childrens_pages(self):
+        """Pagina accesului spune că paginile copilului nu au prețuri: nici textul pus la publicare pe prima pagină nu are."""
+        for _, new in interfata.read_json(interfata.PLAN / "texte.json"):
+            self.assertNotIn('data-cifra="pret"', new)
+            self.assertNotIn(interfata.PRICE["text"], new)
+
     def test_locurile_de_completat_opresc_pornirea(self):
         if not interfata.blanks():
             self.skipTest("totul e completat")

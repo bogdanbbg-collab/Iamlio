@@ -319,12 +319,15 @@ test("proba a doua oară, după ștergerea contului: nu, nici cu altă scriere a
     await v.plan("porneste");
     return Object.assign(v, { trial: session(v).form.subscription_data.trial_period_days });
   };
+  const known = db("SELECT amprenta FROM probe_folosite").map((m) => m.amprenta); // rândul nou, nu „ultimul”: două pot avea aceeași secundă
   const v = await start("un.parinte+iamlio@gmail.com");
   assert.equal(v.trial, "7");
   stripe.complete(session(v)).livemode = true;
   await send("checkout.session.completed", session(v));
   assert.equal((await v.cont("sterge", { parola: PASSWORD })).status, 200);
-  const [mark] = db("SELECT * FROM probe_folosite ORDER BY timp DESC LIMIT 1");
+  const added = db("SELECT * FROM probe_folosite").filter((m) => !known.includes(m.amprenta));
+  assert.equal(added.length, 1);
+  const [mark] = added;
   assert.match(mark.amprenta, /^[a-f0-9]{64}$/);
   const again = await start("unparinte@googlemail.com");
   assert.equal(again.trial, undefined);
@@ -602,7 +605,7 @@ test("limitele de mailuri: pe fel și numai când pleacă unul; nimeni nu bloche
   const nobody = newEmail();
   const before = db("SELECT COUNT(*) AS n FROM limite")[0].n;
   await visitor(base).cont("parola-uitata", { email: nobody });
-  assert.equal(db("SELECT COUNT(*) AS n FROM limite")[0].n - before, 0, "numai limita rețelei, care exista deja");
+  assert.equal(db("SELECT COUNT(*) AS n FROM limite")[0].n - before, 1, "numai „prima cerere de azi”, ținută minte pentru orice adresă");
 });
 
 test("limita de mailuri pe zi: înregistrarea spune același lucru oricui, restul merge, iar panoul o arată", async () => {
@@ -615,6 +618,11 @@ test("limita de mailuri pe zi: înregistrarea spune același lucru oricui, restu
     assert.deepEqual([res.status, res.data.eroare], [503, "indisponibil"], email);
   }
   assert.deepEqual((await (await admin()).fetch("api/admin.php")).data.conturi.mailuri.limita, ["inregistrare"]);
+  for (const email of [known.email, newEmail()]) {
+    const res = await visitor(base).cont("retrimite", { email });
+    assert.deepEqual([res.status, res.data.eroare], [503, "indisponibil"], `retrimite ${email}`);
+    assert.match(res.data.mesaj, /nu pot trimite mailul/);
+  }
   await known.cont("parola-uitata", { email: known.email });
   assert.ok(await codeFor(known.email, /Parolă nouă/), "celelalte feluri merg");
   // cererea din cont nu depinde de ce fac alții
@@ -622,6 +630,25 @@ test("limita de mailuri pe zi: înregistrarea spune același lucru oricui, restu
   const target = newEmail();
   assert.equal((await known.cont("schimba-email", { parola: PASSWORD, email: target })).status, 200);
   assert.ok(await codeFor(target, /noua adresă/));
+  db("DELETE FROM setari WHERE cheie LIKE 'mail_limita_%'");
+});
+
+test("resetările pe zi: după limită, o rezervă pentru prima cerere a unei adrese, apoi 503 la fel pentru oricine", async () => {
+  const [used, fresh, late] = [await account(), await account(), await account()];
+  const forgot = async (email) => { const r = await visitor(base).cont("parola-uitata", { email }); return [r.status, r.data.eroare]; };
+  const fill = (n) => runPhp(site, `for ($i = 0; $i < ${n}; $i++) { sub_limita('mail-zi', 'resetare', 1, 86400); }`);
+  const [neverA, neverB] = [newEmail(), newEmail()];
+  db("DELETE FROM limite");
+  for (const email of [used.email, neverA]) assert.deepEqual(await forgot(email), [200, undefined]);
+  await fill(400);
+  for (const email of [used.email, neverA]) assert.deepEqual(await forgot(email), [503, "indisponibil"], "a mai cerut azi");
+  const count = smtp.mails.length;
+  for (const email of [fresh.email, neverB]) assert.deepEqual(await forgot(email), [200, undefined], "prima cerere");
+  await until(() => smtp.mails.slice(count).some((m) => m.to === fresh.email && /Parolă nouă/.test(m.subject)), "rezerva chiar trimite");
+  for (const email of [fresh.email, neverB]) assert.deepEqual(await forgot(email), [503, "indisponibil"], "a doua");
+  await fill(100);
+  for (const email of [late.email, newEmail()]) assert.deepEqual(await forgot(email), [503, "indisponibil"], "s-a terminat și rezerva");
+  db("DELETE FROM limite");
   db("DELETE FROM setari WHERE cheie LIKE 'mail_limita_%'");
 });
 
@@ -634,9 +661,18 @@ test("o rețea nu poate consuma limita tuturor, nici cu un /48 întreg de IPv6; 
   assert.deepEqual([v4, v6, mapped], [5, 15, "192.0.2.7"]);
   // 100 de cereri pe zi de pe o rețea, cu sau fără cont la adresa scrisă
   await runPhp(site, `$_SERVER['REMOTE_ADDR'] = '127.0.0.1'; for ($i = 0; $i < 100; $i++) { limita_retelei('mail-cereri', 1000, 86400); }`);
-  for (const f of ["inregistrare", "retrimite", "parola-uitata"]) for (const email of [v.email, newEmail()]) {
-    assert.equal((await visitor(base).cont(f, { email, termeni: true })).status, 429, f);
-  }
+  const all = async (functions, status) => {
+    for (const f of functions) for (const email of [v.email, newEmail()]) assert.equal((await visitor(base).cont(f, { email, termeni: true })).status, status, f);
+  };
+  await all(["inregistrare", "retrimite"], 429);
+  await all(["parola-uitata"], 200); // resetarea are contorul ei, mai larg la IPv4: școli, operatori mobili
+  const resets = (address) => `$_SERVER['REMOTE_ADDR'] = '${address}'; $ok = 0; for ($i = 0; $i < 400; $i++) {
+    if ($i % 50 === 0) { interogare('DELETE FROM limite WHERE cheie = ?', [cheie_limita('parola-uitata', retea_curenta(), 3600)]); }
+    ob_start(); $ok++; limita_resetarilor(); }`;
+  const room = async (address) => Number(/OK(\d+)/.exec(await runPhp(site, `register_shutdown_function(function () { global $ok; while (ob_get_level()) { ob_end_clean(); } echo 'OK' . ($ok - 1); }); ${resets(address)}`))[1]);
+  assert.deepEqual([await room("203.0.113.77"), await room("2001:db8:77:1::1")], [300, 100]);
+  await runPhp(site, `$_SERVER['REMOTE_ADDR'] = '127.0.0.1'; for ($i = 0; $i < 300; $i++) { limita_retelei('mail-cereri-resetare', 1000, 86400); }`);
+  await all(["parola-uitata"], 429);
   assert.equal((await v.cont("schimba-email", { parola: PASSWORD, email: newEmail() })).status, 200, "din cont merge");
   await runPhp(site, `$_SERVER['REMOTE_ADDR'] = '127.0.0.1'; for ($i = 0; $i < 30; $i++) { limita_retelei('retragere', 1000, 3600); }`);
   assert.equal((await visitor(base).plan("retragere", { nume: "X", email: v.email, confirmare: true })).status, 429);
@@ -647,15 +683,58 @@ test("confirmarea unei retrageri nu se pierde: peste limită așteaptă la rând
   const email = newEmail();
   const ask = async () => (await visitor(base).plan("retragere", { nume: "X", email, confirmare: true })).data.numar;
   const numbers = [];
-  for (let i = 0; i < 5; i++) numbers.push(await ask());
   const mails = () => smtp.mails.filter((m) => m.to === email);
-  await until(() => mails().length === 3, "primele trei");
-  await until(() => db("SELECT urmatoarea FROM mailuri WHERE catre = ? AND stare = 'asteapta' AND incercari = 0", [email]).filter((m) => m.urmatoarea > now() + 1000).length === 2, "două așteaptă");
+  const waiting = () => db("SELECT urmatoarea, date FROM mailuri WHERE catre = ? AND stare = 'asteapta' AND incercari = 0", [email]);
+  for (let i = 1; i <= 5; i++) {
+    numbers.push(await ask());
+    await runPhp(site, "fclose(lock_resource('mailuri')); trimite_mailurile();"); // și dacă cererea a găsit coada ocupată
+    if (i <= 3) await until(() => mails().length === i, "primele trei");
+    else await until(() => waiting().length === 1 && waiting()[0].urmatoarea > now() + 1000, "una singură așteaptă");
+  }
+  assert.equal(JSON.parse(waiting()[0].date).cereri.length, 2, "cu ambele numere");
   db("DELETE FROM limite"); // a trecut ora
   db("UPDATE mailuri SET urmatoarea = 0 WHERE catre = ? AND stare = 'asteapta'", [email]);
   await runPhp(site, "trimite_mailurile();");
-  await until(() => mails().length === 5, "toate au plecat");
-  assert.ok(numbers.every((n) => mails().some((m) => m.text.includes(n))));
+  await until(() => mails().length === 4, "a plecat și ultima");
+  assert.ok(numbers.every((n) => mails().some((m) => m.text.includes(n))), "toate numerele");
+  assert.ok(numbers.slice(3).every((n) => mails()[3].text.includes(n)));
+});
+
+test("un mail pus chiar cât altă cerere trimite pleacă îndată, nu la următoarea vizită", async () => {
+  const [first, second] = [newEmail(), newEmail()];
+  db("DELETE FROM mailuri");
+  smtp.onMail = (m) => {
+    if (m.to === first) db("INSERT INTO mailuri (id, catre, sablon, date, stare, urmatoarea, creat) VALUES (?, ?, 'proba-se-termina', '{}', 'asteapta', ?, ?)", [`t${++count_ids}`, second, now(), now()]);
+  };
+  try { await runPhp(site, `pune_mail('${first}', 'proba-se-termina', []); trimite_mailurile();`); } finally { smtp.onMail = null; }
+  assert.ok(smtp.mails.some((m) => m.to === second));
+});
+
+test("coada de mailuri: retragerile cerute în serie nu țin pe loc o resetare", async () => {
+  const v = await account();
+  db("DELETE FROM limite");
+  db("DELETE FROM mailuri");
+  // sute de adrese, plus una care și-a atins limita, toate mai vechi în coadă decât resetarea
+  await runPhp(site, `for ($i = 0; $i < 60; $i++) { pune_confirmarea_retragerii($i < 40 ? "fals$i@exemplu.ro" : 'plin@exemplu.ro', ['creat' => time(), 'id' => "FALS$i"]); }
+    for ($i = 0; $i < 3; $i++) { voie_mail('retragere-publica', 'plin@exemplu.ro'); }
+    for ($i = 0; $i < 12; $i++) { pune_mail("alt$i@exemplu.ro", 'proba-se-termina', []); }
+    interogare("UPDATE mailuri SET urmatoarea = CASE WHEN catre = 'plin@exemplu.ro' THEN 1 WHEN sablon = 'retragere-publica' THEN 2 ELSE 3 END");
+    pune_mail('${v.email}', 'resetare', [], '${v.id}');`);
+  assert.equal(db("SELECT COUNT(*) AS n FROM mailuri WHERE catre = 'plin@exemplu.ro'")[0].n, 1, "o singură confirmare în așteptare pe adresă");
+  const start = smtp.mails.length;
+  await runPhp(site, "trimite_mailurile();");
+  await until(() => smtp.mails.length - start === 13, "o rundă");
+  const sent = smtp.mails.slice(start).map((m) => m.to);
+  assert.equal(sent[0], v.email, "resetarea pleacă prima");
+  assert.equal(sent.filter((to) => to.startsWith("alt")).length, 9);
+  assert.equal(sent.filter((to) => to.startsWith("fals")).length, 3, "cea amânată nu ocupă un loc");
+  // la limita pe zi, retragerile noi rămân la rând, neatinse
+  await runPhp(site, "for ($i = 0; $i < 300; $i++) { sub_limita('mail-zi', 'retragere-publica', 1, 86400); } trimite_mailurile();");
+  assert.equal(db("SELECT COUNT(*) AS n FROM mailuri WHERE sablon = 'retragere-publica' AND stare = 'asteapta' AND incercari = 0")[0].n, 38);
+  assert.equal(db("SELECT COUNT(*) AS n FROM mailuri WHERE sablon = 'retragere-publica' AND urmatoarea = 2")[0].n, 37, "își păstrează rândul");
+  db("DELETE FROM mailuri");
+  db("DELETE FROM limite");
+  db("DELETE FROM setari WHERE cheie LIKE 'mail_limita_%'");
 });
 
 test("un mail cu cod care a așteptat nu mai dă un cod după oprire, parolă nouă sau altă adresă", async () => {

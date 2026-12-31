@@ -5,6 +5,7 @@ require_once __DIR__ . '/conturi.php';
 
 const MAIL_REINCERCARI = [60, 300, 1800, 7200, 21600, 43200]; // după atâtea secunde; apoi se renunță
 const MAIL_PE_RUNDA = 10;
+const RETRAGERI_PE_RUNDA = 3; // confirmările retragerilor cerute fără cont, după toate celelalte
 const COD_CONFIRMARE = 86400;
 const COD_RESETARE = 3600;
 const COD_OPRIRE = 259200; // „nu eu am cerut”, pe adresa veche: 3 zile
@@ -12,7 +13,10 @@ const COD_OPRIRE = 259200; // „nu eu am cerut”, pe adresa veche: 3 zile
 // Mailurile pe care le poate cere oricine, fără cont: [pe oră pentru o adresă, de pe aceeași rețea; pe oră pentru o adresă, de oriunde;
 // pe zi, în total]. Fiecare fel are limitele lui: cine cere multe înregistrări pe adresa cuiva nu îi blochează resetarea parolei.
 // Cererile din cont (schimbarea adresei) au limita contului și nu intră aici.
-const MAILURI_LIMITE = ['inregistrare' => [3, 12, 600], 'resetare' => [3, 12, 400], 'retragere' => [3, 3, 300]];
+const MAILURI_LIMITE = ['inregistrare' => [3, 12, 600], 'resetare' => [3, 12, 400], 'retragere-publica' => [3, 3, 300]];
+// După limita pe zi, atâtea resetări în plus, doar pentru adresele la prima cerere din ziua aceea. La înregistrare nu ar ajuta:
+// cine cere în serie scrie oricum mereu altă adresă.
+const MAILURI_REZERVA = ['resetare' => 100];
 const MAILURI_CU_COD = ['confirmare', 'resetare', 'email-nou', 'email-cerut'];
 
 // „Confirmă” și „ai deja cont” se numără la un loc: altfel limita ar spune cine are cont.
@@ -26,6 +30,22 @@ function plafon_mail_atins($sablon)
     return limita_atinsa('mail-zi', fel_mail($sablon), MAILURI_LIMITE[fel_mail($sablon)][2], 86400);
 }
 
+// Mai e loc azi pentru cererea asta? Se întreabă înainte de a căuta adresa, deci răspunsul nu spune cine are cont: prima cerere a
+// zilei se ține minte pentru orice adresă scrisă în formular.
+function loc_de_mail($fel, $email)
+{
+    $rezerva = MAILURI_REZERVA[$fel] ?? 0;
+    $prima = $rezerva && $email !== '' && sub_limita('mail-prima-' . $fel, $email, 1, 86400);
+    return !limita_atinsa('mail-zi', $fel, MAILURI_LIMITE[$fel][2] + ($prima ? $rezerva : 0), 86400);
+}
+
+function cere_loc_de_mail($fel, $email)
+{
+    if (!loc_de_mail($fel, $email)) {
+        eroare(503, 'indisponibil', 'Sunt prea multe cereri acum și nu pot trimite mailul. Mai încearcă peste câteva ore sau scrie-mi la contact@iamlio.ro.');
+    }
+}
+
 // Se cheamă doar când mailul chiar ar pleca. Limita largă crește doar după cea îngustă: o singură rețea nu o poate umple.
 function voie_mail($sablon, $email)
 {
@@ -34,7 +54,7 @@ function voie_mail($sablon, $email)
     if (!sub_limita('mail-' . $fel, $email . '|' . retea_curenta(), $retea, 3600) || !sub_limita('mail-' . $fel . '-total', $email, $adresa, 3600)) {
         return false;
     }
-    $voie = sub_limita('mail-zi', $fel, $zi, 86400);
+    $voie = sub_limita('mail-zi', $fel, $zi + (MAILURI_REZERVA[$fel] ?? 0), 86400); // rezerva o păzește loc_de_mail()
     if (plafon_mail_atins($fel)) {
         pune_setare('mail_limita_' . $fel, (string) time()); // semnalul din panou
         record_error('server', 'Mail: s-a atins limita pe zi pentru „' . $fel . '” (' . $zi . '); poate cere cineva mailuri în serie', 'mailuri.php', 0);
@@ -81,7 +101,8 @@ function pregateste_mailul($m)
     return tranzactie(function () use ($m) {
         $blocat = pe_mysql() ? ' FOR UPDATE' : '';
         $utilizator = $m['utilizator'] === null ? null : un_rand('SELECT * FROM utilizatori WHERE id = ?' . $blocat, [$m['utilizator']]);
-        if (!un_rand('SELECT id FROM mailuri WHERE id = ?' . $blocat, [$m['id']])) {
+        $rand = un_rand('SELECT date FROM mailuri WHERE id = ?' . $blocat, [$m['id']]);
+        if (!$rand) {
             return null;
         }
         if (in_array($m['sablon'], MAILURI_CU_COD, true) ? !$utilizator || !cod_permis($m, $utilizator)
@@ -89,7 +110,7 @@ function pregateste_mailul($m)
             interogare('DELETE FROM mailuri WHERE id = ?', [$m['id']]);
             return null;
         }
-        return mail_scris($m['sablon'], json_decode($m['date'], true) ?: [], (string) $m['utilizator']);
+        return mail_scris($m['sablon'], json_decode($rand['date'], true) ?: [], (string) $m['utilizator']);
     });
 }
 
@@ -103,6 +124,24 @@ function pune_mail($catre, $sablon, $date = [], $utilizator = null)
         'date' => json_encode($date, JSON_UNESCAPED_UNICODE), 'stare' => 'asteapta', 'urmatoarea' => $acum, 'creat' => $acum]);
 }
 
+// Confirmarea unei retrageri cerute fără cont. Cât una așteaptă la rând pentru aceeași adresă, cererea nouă se scrie în ea: niciun
+// număr nu se pierde, iar cererile în serie nu umplu coada.
+function pune_confirmarea_retragerii($email, $cerere)
+{
+    $noua = ['timp' => (int) $cerere['creat'], 'numar' => $cerere['id']];
+    tranzactie(function () use ($email, $noua) {
+        $m = un_rand("SELECT id, date FROM mailuri WHERE stare = 'asteapta' AND sablon = 'retragere-publica' AND catre = ? AND incercari = 0
+            ORDER BY creat DESC, id LIMIT 1" . (pe_mysql() ? ' FOR UPDATE' : ''), [$email]);
+        $cereri = $m ? json_decode($m['date'], true)['cereri'] : [];
+        if (!$m || count($cereri) >= 100) { // un mail nu crește la nesfârșit
+            pune_mail($email, 'retragere-publica', ['cereri' => [$noua]]);
+            return;
+        }
+        $cereri[] = $noua;
+        interogare('UPDATE mailuri SET date = ? WHERE id = ?', [json_encode(['cereri' => $cereri]), $m['id']]);
+    });
+}
+
 function cod_nou($utilizator, $fel, $valabil, $date = null)
 {
     $cod = bin2hex(random_bytes(32));
@@ -111,40 +150,70 @@ function cod_nou($utilizator, $fel, $valabil, $date = null)
 }
 
 // Trimite ce așteaptă, sub blocare (două cereri nu trimit același mail de două ori).
+// Un mail pus chiar cât altă cerere trimitea nu are cine să-l ia (cererea lui a găsit lacătul ocupat): după ce coada s-a golit, se mai
+// uită cineva o dată, cu lacătul deja liber.
 function trimite_mailurile()
+{
+    for ($runda = 1; $runda <= 5 && runda_de_mailuri($runda === 1); $runda++) {
+        if (!valoare("SELECT COUNT(*) FROM mailuri WHERE stare = 'asteapta' AND sablon <> 'retragere-publica' AND urmatoarea <= ?", [time()])) {
+            return;
+        }
+    }
+}
+
+// Întoarce true dacă a luat tot ce aștepta. O coadă lungă se golește pe rând, la următoarele cereri.
+function runda_de_mailuri($cuRetrageri)
 {
     $lacat = lock_resource('mailuri', false);
     if (!$lacat) {
-        return;
+        return false;
     }
     $acum = time();
-    foreach (randuri('SELECT * FROM mailuri WHERE stare = ? AND urmatoarea <= ? ORDER BY urmatoarea LIMIT ' . MAIL_PE_RUNDA, ['asteapta', $acum]) as $m) {
-        // confirmarea unei retrageri cerute fără cont respectă limitele, dar nu se pierde: așteaptă la rând
-        if ($m['sablon'] === 'retragere' && !empty(json_decode($m['date'], true)['public']) && (int) $m['incercari'] === 0
-            && (plafon_mail_atins('retragere') || !voie_mail('retragere', $m['catre']))) {
+    // întâi cele fără de care cineva nu intră în cont sau nu îl poate apăra, apoi restul
+    $mailuri = randuri("SELECT * FROM mailuri WHERE stare = 'asteapta' AND sablon <> 'retragere-publica' AND urmatoarea <= ?
+        ORDER BY CASE WHEN sablon IN ('resetare', 'email-cerut') THEN 0 WHEN sablon IN ('confirmare', 'ai-deja-cont', 'email-nou') THEN 1 ELSE 2 END, urmatoarea
+        LIMIT " . MAIL_PE_RUNDA, [$acum]);
+    foreach ($mailuri as $m) {
+        trimite_mailul($m, $acum);
+    }
+    // La urmă, câteva confirmări de retragere cerute fără cont. Peste limite nu se pierd: așteaptă la rând, fără să țină locul nimănui.
+    $trimise = 0;
+    $plafon = plafon_mail_atins('retragere-publica') ? ' AND incercari > 0' : '';
+    foreach ($cuRetrageri ? randuri("SELECT * FROM mailuri WHERE stare = 'asteapta' AND sablon = 'retragere-publica' AND urmatoarea <= ?$plafon
+        ORDER BY urmatoarea LIMIT 30", [$acum]) : [] as $m) {
+        if ((int) $m['incercari'] === 0 && !voie_mail('retragere-publica', $m['catre'])) {
             interogare('UPDATE mailuri SET urmatoarea = ? WHERE id = ?', [$acum + 1800, $m['id']]);
             continue;
         }
-        $incercari = (int) $m['incercari'] + 1;
-        // încercarea se notează înainte: dacă serverul se oprește la mijloc, mailul se reia mai târziu, nu la nesfârșit
-        interogare('UPDATE mailuri SET incercari = ?, urmatoarea = ? WHERE id = ?',
-            [$incercari, $acum + MAIL_REINCERCARI[min($incercari, count(MAIL_REINCERCARI)) - 1], $m['id']]);
-        try {
-            $scris = pregateste_mailul($m);
-            if (!$scris) {
-                continue;
-            }
-            livreaza($m['catre'], $scris);
-            interogare("UPDATE mailuri SET stare = 'trimis', date = '{}' WHERE id = ?", [$m['id']]);
-        } catch (Throwable $e) {
-            if ($incercari >= count(MAIL_REINCERCARI)) {
-                interogare("UPDATE mailuri SET stare = 'esuat', date = '{}' WHERE id = ?", [$m['id']]);
-            }
-            // mesajele noastre nu conțin adrese; ale serverului de mail ar putea, deci nu se notează
-            record_error('server', 'mailul „' . $m['sablon'] . '” nu a plecat: ' . ($e instanceof EroareMail ? $e->getMessage() : get_class($e)), 'mailuri.php', 0);
+        trimite_mailul($m, $acum);
+        if (++$trimise >= RETRAGERI_PE_RUNDA) {
+            break;
         }
     }
     fclose($lacat);
+    return count($mailuri) < MAIL_PE_RUNDA;
+}
+
+function trimite_mailul($m, $acum)
+{
+    $incercari = (int) $m['incercari'] + 1;
+    // încercarea se notează înainte: dacă serverul se oprește la mijloc, mailul se reia mai târziu, nu la nesfârșit
+    interogare('UPDATE mailuri SET incercari = ?, urmatoarea = ? WHERE id = ?',
+        [$incercari, $acum + MAIL_REINCERCARI[min($incercari, count(MAIL_REINCERCARI)) - 1], $m['id']]);
+    try {
+        $scris = pregateste_mailul($m);
+        if (!$scris) {
+            return;
+        }
+        livreaza($m['catre'], $scris);
+        interogare("UPDATE mailuri SET stare = 'trimis', date = '{}' WHERE id = ?", [$m['id']]);
+    } catch (Throwable $e) {
+        if ($incercari >= count(MAIL_REINCERCARI)) {
+            interogare("UPDATE mailuri SET stare = 'esuat', date = '{}' WHERE id = ?", [$m['id']]);
+        }
+        // mesajele noastre nu conțin adrese; ale serverului de mail ar putea, deci nu se notează
+        record_error('server', 'mailul „' . $m['sablon'] . '” nu a plecat: ' . ($e instanceof EroareMail ? $e->getMessage() : get_class($e)), 'mailuri.php', 0);
+    }
 }
 
 class EroareMail extends RuntimeException
@@ -281,6 +350,17 @@ function mail_scris($sablon, $d, $utilizator)
                 ['Am înregistrat retragerea din contract pe ' . data_ro($d['timp'] ?? 0) . ', la ora ' . date('H:i', (int) ($d['timp'] ?? 0))
                     . '. Numărul cererii: ' . ($d['numar'] ?? '') . '.',
                     !empty($d['oprit']) ? 'Accesul complet s-a oprit și nu se mai ia nicio plată.' : 'Verific cererea și îți răspund la această adresă.',
+                    'Dacă ai plătit, banii se întorc pe același card, în cel mult 14 zile de la cerere.'],
+                null, 'Păstrează acest mail ca dovadă. Dacă nu ai trimis tu cererea, scrie-mi la contact@iamlio.ro.'];
+        case 'retragere-publica':
+            $cereri = $d['cereri'] ?? [];
+            $una = count($cereri) === 1;
+            $lista = implode('; ', array_map(function ($c) {
+                return $c['numar'] . ', pe ' . data_ro($c['timp']) . ', la ora ' . date('H:i', (int) $c['timp']);
+            }, $cereri));
+            return ['Am primit cererea ta de retragere', $una ? 'Cererea de retragere a fost primită' : 'Cererile de retragere au fost primite',
+                [($una ? 'Am înregistrat retragerea din contract. Numărul cererii, data și ora: ' : 'Am înregistrat ' . count($cereri) . ' cereri de retragere. Numărul, data și ora fiecăreia: ') . $lista . '.',
+                    'Verific și îți răspund la această adresă.',
                     'Dacă ai plătit, banii se întorc pe același card, în cel mult 14 zile de la cerere.'],
                 null, 'Păstrează acest mail ca dovadă. Dacă nu ai trimis tu cererea, scrie-mi la contact@iamlio.ro.'];
         case 'cont-sters':

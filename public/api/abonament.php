@@ -214,7 +214,11 @@ function retragere($utilizator, $nume, $email, $dupa)
         jurnal($utilizator['id'], 'retragere');
     }
     // confirmarea pleacă și la o adresă fără cont: cererea a fost primită oricum. Prea multe deodată așteaptă la rând (trimite_mailurile)
-    pune_mail($email, 'retragere', ['timp' => (int) $cerere['creat'], 'numar' => $cerere['id'], 'oprit' => $oprit, 'public' => !$dinCont]);
+    if ($dinCont) {
+        pune_mail($email, 'retragere', ['timp' => (int) $cerere['creat'], 'numar' => $cerere['id'], 'oprit' => $oprit]);
+    } else {
+        pune_confirmarea_retragerii($email, $cerere);
+    }
     raspunde(200, ['ok' => true, 'numar' => $cerere['id'], 'primit' => data_iso($cerere['creat']), 'oprit' => $oprit], $dupa);
 }
 

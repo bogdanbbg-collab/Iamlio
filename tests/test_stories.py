@@ -1302,6 +1302,11 @@ class VoiceTests(unittest.TestCase):
             with mock.patch.multiple(stories, LIO_AUDIO_DIR=audio[0], STORIES_DIR=root / "stories"):
                 self.assertEqual([stories.staging_ignore(f, ["feminin", "masculin"]) for f in audio], [["masculin"]] * 3)
 
+    def test_local_server_data_is_never_published(self):
+        """Un server pornit local scrie în public/api/data chei și baza de date: din folder pleacă doar ce e în git."""
+        names = [".htaccess", "cheie.txt", "cheie.lock", "conturi.sqlite", "copii"]
+        self.assertEqual(stories.staging_ignore(ROOT / "public" / "api" / "data", names), names[1:])
+
     def test_limits_are_applied(self):
         characters = [{"name": "X", "voice": {"pitch": 40, "rate": 30}}]
         params = voce.segment_params(voce.Segment("Hei!", "entuziasmat", "X"), "feminin", characters)

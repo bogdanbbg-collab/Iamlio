@@ -216,8 +216,10 @@ textele legale citite de un avocat, facturarea stabilită cu contabilul, reposit
 - **Dezvoltare locală**: `php -S` nu citește `.htaccess`, deci cu abonamentul pus se pornește cu `tests/e2e/ruter.php` (altfel serverul refuză) și cu
   `PHP_CLI_SERVER_WORKERS=4` (își trimite singur o cerere).
 - **Limite pe oră**. Mailuri, separat pe fel și numărate doar când pleacă unul: 3 pe adresă de mail și rețea, 12 pe adresă de mail de oriunde („confirmă” și „ai deja
-  cont” la un loc). Pe rețea: înregistrare, retrimitere și resetare câte 60 pe oră, dar 100 pe zi împreună; coduri 300; retragere 30. La IPv6 se numără /64 și,
-  de trei ori mai larg, /48. Pe zi, în total: înregistrare 600, resetare 400, retragere 300; atinsă, apare în panou, iar `inregistrare` dă 503 tuturor.
+  cont” la un loc). Pe rețea: înregistrare și retrimitere câte 60 pe oră, dar 100 pe zi împreună; resetare 60 pe
+  oră și 100 pe zi, de trei ori mai mult la IPv4 (școli, operatori mobili); coduri 300; retragere 30. La IPv6 se numără /64 și,
+  de trei ori mai larg, /48. Pe zi, în total: înregistrare 600, resetare 400, retragere 300; atinsă, apare în panou, iar `inregistrare`,
+  `retrimite` și `parola-uitata` dau 503 tuturor, înainte de căutarea adresei. Resetarea are și o rezervă de 100, pentru adresele la prima cerere din ziua aceea.
   Confirmarea unei retrageri fără cont nu se pierde: așteaptă la rând. Cererile din cont (`schimba-email`: 10 pe zi, `retragere`: 10 pe oră) au doar limita contului.
   Intrare: se numără doar parolele greșite, 10 pe adresă de mail și rețea, 300 pe rețea, 1000 pe adresă de mail de oriunde.
 - **Dispozitiv cunoscut**: cookie `__Host-iamlio-stiut` (HttpOnly, un an, amprente semnate, fără date despre om), pus la intrare, confirmare și resetare. De pe el
@@ -249,3 +251,11 @@ textele legale citite de un avocat, facturarea stabilită cu contabilul, reposit
   Se șterg la 13 luni de la rezolvare; clientul se uită de îndată ce contestația e încheiată și contul șters. Evenimentul e nou: după publicare se apasă
   din nou „Pregătește Stripe” dacă webhook-ul exista deja.
 - `erori.php` taie ce e după `#` și `?` din sursă și pagină (rămâne doar `?id=<poveste>`) și codurile din mesaj.
+
+### După a treia verificare
+
+- **Coada de mailuri**: 10 pe rundă, întâi `resetare` și `email-cerut`, apoi `confirmare`, `ai-deja-cont` și `email-nou`, apoi restul. Confirmările retragerilor
+  cerute fără cont au șablonul lor (`retragere-publica`): cel mult 3 pe rundă, după toate celelalte, și una singură în așteptare pe adresă, cu toate numerele.
+- Un mail pus cât altă cerere trimite pleacă în aceeași treabă: după ce coada s-a golit, se mai verifică o dată.
+- Prima cerere de resetare a zilei se ține minte (amprentă, o zi) pentru orice adresă scrisă, cu sau fără cont, deci rezerva nu spune cine are cont.
+- `stage` nu copiază din `public/api/data/` decât `.htaccess`. Paginile copilului nu au prețuri; poarta oprește și clicul pe rotiță.
