@@ -92,6 +92,9 @@ async function fits(p, label) {
   assert.deepEqual(bad, [], label);
 }
 
+// Firefox amână uneori cu secunde evenimentul „load” după ce fereastra porții e înlocuită cu pagina nouă, deși tot ce a cerut
+// pagina a venit și scripturile au rulat (DOMContentLoaded la ~60 ms). Pagina se verifică apoi după titlul ei.
+const LOADED = { waitUntil: "domcontentloaded" };
 async function passGate(p) {
   await p.fill("#poarta-raspuns", String(new Date().getFullYear() - 35));
   await p.press("#poarta-raspuns", "Enter");
@@ -364,7 +367,7 @@ test("poarta părinților: anul nașterii, tastatură, greșeli, pauză, răspun
   await p.locator(".cont-buton").click();
   p.asked.length = 0;
   await passGate(p);
-  await p.waitForURL(/\/abonament\/$/);
+  await p.waitForURL(/\/abonament\/$/, LOADED);
   await heading(p, "Toată lumea lui Lio");
   const kept = await p.evaluate(() => JSON.stringify(Object.assign({}, localStorage, sessionStorage)));
   assert.ok(!kept.includes(String(year - 35)) && !p.asked.some((u) => u.includes(String(year - 35))), "anul nu se păstrează și nu pleacă");
@@ -395,7 +398,8 @@ test("prețul și contul: nicio legătură din paginile copilului nu ocolește p
   const p = await open("/jocuri/");
   await p.locator(".cont-buton").click();
   await passGate(p);
-  await p.waitForURL(/\/abonament\/$/);
+  await p.waitForURL(/\/abonament\/$/, LOADED);
+  await heading(p, "Toată lumea lui Lio");
   await p.goto(`${on.adresa}/jocuri/`);
   await p.locator(".cont-buton").click();
   await p.locator(".e-poarta").waitFor();
@@ -407,7 +411,7 @@ test("intrarea directă în abonament/, cu contul deschis: spre cont/ se trece p
   await p.locator(".cont-buton").click();
   await p.locator(".e-poarta").waitFor();
   await passGate(p);
-  await p.waitForURL(/\/cont\/$/);
+  await p.waitForURL(/\/cont\/$/, LOADED);
   await heading(p, "Contul tău");
   await closeAll();
   const guest = await open("/abonament/");
@@ -495,7 +499,7 @@ test("bun venit: pe telefoanele mici, ✕ și toate butoanele se văd fără der
     await p.goto(`${on.adresa}/`);
     await p.locator(".e-bun-venit").getByText(label).click();
     await passGate(p);
-    await p.waitForURL(url);
+    await p.waitForURL(url, LOADED);
     await closeAll();
   }
 });
@@ -631,7 +635,7 @@ test("proba: acordul e cerut, butonul spune prețul, pleacă doar spre Stripe; �
   await p.check("[name=incepere]");
   await p.route("https://checkout.stripe.com/**", (r) => r.fulfill({ contentType: "text/html", body: "<h1>Stripe</h1>" }));
   await go.click();
-  await p.waitForURL(/checkout\.stripe\.com/);
+  await p.waitForURL(/checkout\.stripe\.com/, LOADED);
   assert.equal(on.cereri.find((c) => c.f === "porneste").corp.incepere_imediata, true);
 
   await p.goto(`${on.adresa}/cont/?abonare=gata`);
@@ -1058,26 +1062,4 @@ test("mișcare redusă: ferestrele și lacătul stau pe loc", async () => {
   await p.locator(".tile.e-incuiat").first().click();
   assert.deepEqual(await p.locator(".cont-fereastra, .cont-foaie, .incuiat-poza .lacat").evaluateAll((all) => all.map((n) => getComputedStyle(n).animationName)), ["none", "none", "none"]);
   await closeAll();
-});
-
-test("TEMPORAR: poarta în Firefox", async () => {
-  const out = [];
-  for (let i = 0; i < 12; i++) {
-    const p = await open("/jocuri/");
-    const open_ = new Map(), log = [];
-    p.on("request", (r) => open_.set(r, Date.now()));
-    p.on("requestfinished", (r) => open_.delete(r));
-    p.on("requestfailed", (r) => { log.push("FAIL " + r.url().slice(-50) + " " + r.failure()?.errorText); open_.delete(r); });
-    await p.locator(".cont-buton").click();
-    if (i % 3 === 1) await p.waitForTimeout(2500);
-    await passGate(p);
-    let ok = true;
-    try { await p.waitForURL(/\/abonament\/$/, { timeout: 6000 }); } catch { ok = false; }
-    const info = await p.evaluate(() => ({ s: document.readyState, img: [...document.images].filter((m) => !m.complete).map((m) => m.currentSrc.slice(-60) + "/" + m.loading + "/" + m.naturalWidth), media: [...document.querySelectorAll("audio,video")].map((a) => a.src + a.readyState + a.preload), res: performance.getEntriesByType("resource").filter((r) => !r.responseEnd || r.duration > 1000).map((r) => r.name.slice(-50) + " " + Math.round(r.duration)), n: performance.getEntriesByType("navigation").map((n) => [n.type, n.domInteractive, n.domContentLoadedEventEnd, n.domComplete, n.loadEventEnd].join()) }));
-    await p.waitForTimeout(ok ? 0 : 9000);
-    out.push(i + (ok ? " ok " : " BLOCAT ") + JSON.stringify(info) + " apoi " + await p.evaluate(() => document.readyState) + " deschise: " + [...open_.keys()].map((r) => r.url().slice(-50)).join(", ") + " " + log.join(" | "));
-    if (!ok) { const t0 = Date.now(); await p.goto(on.adresa + "/abonament/").catch((e) => out.push("goto " + e.message.slice(0, 80))); out.push("  direct: " + (Date.now() - t0) + " ms"); }
-    await closeAll();
-  }
-  assert.deepEqual(out, []);
 });
