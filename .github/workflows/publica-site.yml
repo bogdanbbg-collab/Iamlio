@@ -24,7 +24,7 @@ env:
   # Pragul revenirii: nu se republică nicio versiune dinaintea acestui commit de pe master, ca să nu se întoarcă pe site un panou
   # de administrare și un api/ cu probleme de securitate deja reparate. Se scrie doar aici. Cum se mută: după ce se publică o
   # reparație de securitate, se pune aici commit-ul întreg (40 de caractere) la care arată primul tag „publicat-…” care o conține.
-  VERSIUNE_MINIMA: 6f2e8f3dc144cb9238568d4d280c7afcf9b4b877
+  VERSIUNE_MINIMA: a22775714ae83a6ccb8c56d91e14c92b2f21323a
 
 jobs:
   # 1. Verificare rapidă (~2 min): teste unitare, sintaxă, poveștile. Spune și dacă s-a schimbat codul site-ului:
