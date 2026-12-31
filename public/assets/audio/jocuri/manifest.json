@@ -118,6 +118,9 @@
     "strada-telefon-gata.mp3": "fff70e09cb43f1f82258f8e033f2af10493aab9a",
     "strada-casti-gata.mp3": "939f26686ef538281db6b7a46f607bd8cfd5e140",
     "strada-parcata-gata.mp3": "f4816516a91ea69fe9601b1d08e9a0c1cf164648",
+    "incuiat-povesti.mp3": "bb8896f695a074c8aee5ab95dd6561b274ffd78e",
+    "incuiat-jocuri.mp3": "659147bd14af616ead834e12253a538bf6896f79",
+    "incuiat-lectii.mp3": "17027dd3c31600fa5187c4f1bca11d5490c482a5",
     "bravo-1.mp3": "5b659cc62af28462a724354d1e6da06863d8621a",
     "bravo-2.mp3": "05f3f759cf37194743723b6f50de72159ab2e50f",
     "bravo-3.mp3": "fa5e3b99daeb04a3c299b90561020085a1a6e3ca",
@@ -879,6 +882,24 @@
           2.69
         ]
       ],
+      "incuiat-povesti.mp3": [
+        [
+          0.6,
+          5.1
+        ]
+      ],
+      "incuiat-jocuri.mp3": [
+        [
+          0.6,
+          3.86
+        ]
+      ],
+      "incuiat-lectii.mp3": [
+        [
+          0.6,
+          4.84
+        ]
+      ],
       "bravo-1.mp3": [
         [
           0.6,
@@ -1301,6 +1322,9 @@
       "strada-telefon-gata.mp3": "chirp",
       "strada-casti-gata.mp3": "chirp",
       "strada-parcata-gata.mp3": "chirp",
+      "incuiat-povesti.mp3": "chirp",
+      "incuiat-jocuri.mp3": "chirp",
+      "incuiat-lectii.mp3": "chirp",
       "bravo-1.mp3": "chirp",
       "bravo-2.mp3": "gemini",
       "bravo-3.mp3": "gemini",
