@@ -1290,6 +1290,8 @@ test("trenul propoziției: fiecare propoziție încape întreagă pe ecran, cu t
       for (const word of words.slice(0, -1)) await p.click(`.tren-vagon[data-cuvant="${word}"]:not(:disabled)`);
       assert.deepEqual(await layoutProblems(p), [], `${size}: ${r.fraza}`);
       assert.equal(await stepsOf(p), 1);
+      // propoziția gata rămâne pe ecran cât e măsurată: pe o mașină lentă, jocul trecea între timp la runda următoare
+      await p.evaluate(() => { const later = window.setTimeout; window.setTimeout = (f, ms, ...rest) => later(f, ms >= 500 ? ms + 10000 : ms, ...rest); });
       await p.click(`.tren-vagon[data-cuvant="${words.at(-1)}"]`);
       assert.equal(await p.$$eval(".tren-loc", (x) => x.map((y) => y.textContent).join(" ").replace(/ ([.?!])$/, "$1")), r.fraza);
       assert.deepEqual(await layoutProblems(p), [], `${size}: ${r.fraza}`);
