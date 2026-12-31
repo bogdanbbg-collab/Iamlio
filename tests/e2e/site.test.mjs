@@ -1816,3 +1816,21 @@ test("prima pagină: peisajul acoperă toată scena oricum s-ar mișca după deg
   }
   await context.close();
 });
+
+test("erorile: o imagine lipsă se raportează; ce se oprește fiindcă omul a plecat din pagină, nu", async () => {
+  const p = await page();
+  const reports = [];
+  await p.route("**/api/erori.php", (route) => { reports.push(route.request().postDataJSON().sursa); return route.fulfill({ json: {} }); });
+  const broken = (name) => p.evaluate((n) => new Promise((done) => {
+    const img = new Image();
+    img.onerror = () => done();
+    img.src = `/${n}.png`;
+    document.body.append(img);
+  }), name);
+  await p.goto(`${BASE}/jocuri/`);
+  await broken("plecare");
+  await p.goto(`${BASE}/povesti/`);
+  await broken("ramane");
+  await p.waitForTimeout(3000);
+  assert.deepEqual(reports.map((s) => s.split("/").pop()), ["ramane.png"]);
+});

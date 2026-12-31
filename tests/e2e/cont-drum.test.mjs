@@ -75,6 +75,7 @@ const opened = async (p) => { await go(p, LOCKED); await p.locator("#book img").
 
 async function register(p, email) {
   await link(p, "/cont/#inregistrare");
+  await p.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => {}))])); // când sosesc literele, rândurile se mai mută
   await p.fill("[name=email]", email);
   await p.check("[name=termeni]");
   await p.press("[name=email]", "Enter");

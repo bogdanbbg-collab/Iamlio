@@ -363,11 +363,18 @@ window.Iamlio = (function () {
       body: JSON.stringify(report) }).then(function (r) { return r.text(); }).catch(function () {});
   }
 
+  // La plecarea din pagină, browserul oprește descărcările neterminate, iar Safari le raportează ca erori. Așteptăm puțin: dacă
+  // pagina s-a închis între timp, raportul nu mai pleacă, iar în panou rămân doar erorile adevărate.
+  function reportIfStaying() {
+    var args = arguments;
+    setTimeout(function () { reportError.apply(null, args); }, 2000);
+  }
+
   window.addEventListener("error", function (event) {
     var target = event.target;
     if (target && target !== window && (target.tagName === "IMG" || target.tagName === "SOURCE" || target.tagName === "SCRIPT" ||
         target.tagName === "LINK")) {
-      reportError(target.tagName === "IMG" ? "imagine" : "alta", "nu s-a încărcat", target.src || target.href || "", 0);
+      reportIfStaying(target.tagName === "IMG" ? "imagine" : "alta", "nu s-a încărcat", target.src || target.href || "", 0);
       return;
     }
     // „Script error.” vine din scripturi de pe alte site-uri (extensii ale browserului): nu ne spune nimic util
@@ -377,7 +384,7 @@ window.Iamlio = (function () {
 
   window.addEventListener("unhandledrejection", function (event) {
     var reason = event.reason;
-    reportError("promisiune", reason && reason.message ? reason.message : String(reason), "", 0);
+    reportIfStaying("promisiune", reason && reason.message ? reason.message : String(reason), "", 0);
   });
 
   return {
