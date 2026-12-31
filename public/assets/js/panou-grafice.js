@@ -102,7 +102,7 @@ window.Grafice = (function () {
       var every = Math.ceil(count / Math.max(2, Math.floor((width - left) / 64)));
       o.etichete.forEach(function (label, i) {
         if ((count - 1 - i) % every) return;
-        svg.append(s("text", { x: x(i), y: height - 6, "text-anchor": i === count - 1 && count > 1 ? "end" : "middle", "class": "g-text" }, label));
+        svg.append(s("text", { x: i ? x(i) : Math.max(x(i), 22), y: height - 6, "text-anchor": i === count - 1 && count > 1 ? "end" : "middle", "class": "g-text" }, label));
       });
       o.serii.slice().reverse().forEach(function (line, back) {
         var index = o.serii.length - 1 - back;
