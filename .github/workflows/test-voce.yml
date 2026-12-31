@@ -11,7 +11,7 @@ on:
         default: ""
 
       doar:
-        description: "la „teste”: doar testele cu acest text în nume (gol = toate; conturi = doar testele conturilor)"
+        description: "la „teste”: doar testele cu acest text în nume (gol = toate; conturi = conturile, panoul și site-ul)"
         required: false
         default: ""
 
@@ -59,7 +59,7 @@ jobs:
       - name: Teste în browser
         run: |
           python scripts/stories.py stage
-          if [ "$NUME" = conturi ]; then node --test --test-concurrency=1 tests/e2e/cont*.test.mjs; exit; fi
+          if [ "$NUME" = conturi ]; then node --test --test-concurrency=1 tests/e2e/cont*.test.mjs tests/e2e/admin.test.mjs tests/e2e/panou-api.test.mjs tests/e2e/site.test.mjs; exit; fi
           node --test --test-concurrency=1 --test-name-pattern="$NUME" tests/e2e/silabe.test.mjs tests/e2e/jocuri.test.mjs
         env:
           BROWSER: ${{ matrix.browser }}
