@@ -359,6 +359,7 @@ test("poarta părinților: anul nașterii, tastatură, greșeli, pauză, răspun
   assert.equal(await p.evaluate(() => window.trecut), undefined, "în pauză nu trece nici răspunsul bun");
   await p.evaluate(() => sessionStorage.removeItem("iamlio-poarta"));
   await p.keyboard.press("Escape");
+  await p.evaluate(() => Cont.still()); // altfel „înapoi”-ul ferestrei oprește deschiderea paginii
   await p.goto(`${on.adresa}/jocuri/`);
   await p.locator(".cont-buton").click();
   p.asked.length = 0;
@@ -528,7 +529,7 @@ test("înregistrare → mail → confirmare la apăsarea butonului; progresul de
   await p.goto(`${on.adresa}/cont/#confirmare=cod-mara`);
   await p.reload();
   await heading(p, "Alege-ți parola");
-  await p.getByText("m***@exemplu.ro").waitFor(); // se vede al cui cont e, înainte de parolă
+  await p.getByText("m•••@e•••.ro").waitFor(); // se vede al cui cont e, înainte de parolă
   assert.equal(on.conturi["mara@exemplu.ro"].confirmat, false, "linkul singur nu confirmă nimic");
   await p.fill("[name=parola]", "parola12345");
   await p.press("[name=parola]", "Enter");
@@ -570,12 +571,17 @@ test("emailul nou se confirmă și schimbarea se poate opri, și fără intrare 
   on.coduri["cod-stop"] = ["opreste-email", NOU];
   for (const [hash, label, text] of [["email-nou=cod-email", "Confirmă emailul", "Emailul e schimbat."], ["opreste-email=cod-stop", "Nu eu am cerut asta", "ți-am trimis un link"]]) {
     const p = await open(`/cont/#${hash}`);
+    await p.getByRole("button", { name: label }).waitFor();
+    await p.getByText(`${NOU[0]}•••@e•••.ro`).waitFor(); // al cui cont e, înainte de apăsare
+    assert.equal(await p.getByText("z•••@e•••.ro").count(), hash.startsWith("email-nou") ? 1 : 0, "și adresa pe care trece");
     await audit(p, hash);
     assert.ok(on.coduri[hash.split("=")[1]], "linkul singur nu face nimic");
     await p.getByRole("button", { name: label }).click();
     await p.getByText(text).waitFor();
     await heading(p, label.startsWith("Nu eu") ? "Contul rămâne al tău" : "Intră în cont");
     assert.ok(!p.url().includes("cod-"));
+    const dead = await open(`/cont/#${hash.split("=")[0]}=folosit`);
+    await heading(dead, "Linkul nu mai merge");
   }
   await closeAll();
 });
@@ -602,7 +608,7 @@ test("intrare greșită, cod expirat, parolă uitată și nouă", async () => {
   await p.locator(".cont-stare", { hasText: "expirat" }).waitFor();
   on.faraDespre = false;
   await p.goto(`${on.adresa}/cont/#parola-noua=alt-cod`);
-  await p.getByText("n***@exemplu.ro").waitFor();
+  await p.getByText("n•••@e•••.ro").waitFor();
   await p.fill("[name=parola]", PASSWORD);
   await p.press("[name=parola]", "Enter");
   await p.getByText("Parola e schimbată. Intră cu ea.").waitFor();
@@ -659,7 +665,7 @@ test("confirmarea unui cont nou când e deschis altul: întâi se iese din el", 
   const p = await open("/cont/#confirmare=cod-altul", { who: ANA });
   await heading(p, "Aici e deschis alt cont");
   const text = await p.locator("main").innerText();
-  assert.ok(text.includes(ANA) && text.includes("a***@exemplu.ro"), text);
+  assert.ok(text.includes(ANA) && text.includes("a•••@e•••.ro"), text);
   assert.equal(await p.locator("[name=parola]").count(), 0);
   await audit(p, "alt cont");
   await p.getByRole("button", { name: "Ieși și continuă" }).click();

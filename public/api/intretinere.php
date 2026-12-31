@@ -7,6 +7,7 @@ require_once __DIR__ . '/stripe-client.php';
 const COPII_BAZA_ZILE = 14;
 const RETRAGERI_TINUTE = 94608000; // 3 ani: dovada că au fost primite
 const ACORDURI_TINUTE = 94608000;  // 3 ani de la ștergerea contului: dovada contractului
+const CONTESTATII_TINUTE = 34214400; // 13 luni de la rezolvare
 const NECONFIRMATE_MAXIM = 3000;
 
 // Ieftin când nu e nimic de făcut: o singură privire la un fișier.
@@ -31,8 +32,8 @@ function intretinere()
         'abonamente' => $deAbonamente ? $acum : (int) $facut['abonamente']]);
     try {
         if (lipsuri_server() === '') {
-            $pasi = array_merge(['trimite_mailurile'], $deAbonamente ? ['verifica_abonamentele'] : [],
-                $deOra ? ['curata_baza'] : [], $deZi ? ['verifica_seiful', 'copiaza_baza'] : []);
+            $pasi = array_merge(['trimite_mailurile'], $deAbonamente ? ['verifica_abonamentele', 'trimite_adresele'] : [],
+                $deOra ? ['verifica_contestatiile', 'curata_baza'] : [], $deZi ? ['verifica_seiful', 'copiaza_baza'] : []);
             foreach ($pasi as $pas) {
                 try {
                     $pas();
@@ -53,6 +54,64 @@ function verifica_seiful()
     }
 }
 
+// Adresa nouă a contului ajunge și la Stripe (acolo se trimit facturile). Dacă nu merge acum, o reia întreținerea.
+function email_in_stripe($id)
+{
+    $u = un_rand('SELECT * FROM utilizatori WHERE id = ? AND email_de_trimis = 1 AND stripe_client IS NOT NULL AND stripe_live = ?', [$id, mod_live()]);
+    if (!$u || problema_stripe() !== '') {
+        return;
+    }
+    try {
+        stripe('POST', 'customers/' . $u['stripe_client'], ['email' => $u['email']]);
+    } catch (EroareStripe $e) {
+        noteaza_eroare($e);
+        if ($e->http < 400 || $e->http >= 500 || in_array($e->http, [401, 403, 409, 429], true)) {
+            return; // trecător: rămâne de trimis
+        }
+    }
+    interogare('UPDATE utilizatori SET email_de_trimis = 0 WHERE id = ? AND email = ?', [$u['id'], $u['email']]); // poate s-a schimbat iar
+}
+
+function trimite_adresele()
+{
+    foreach (randuri('SELECT id FROM utilizatori WHERE email_de_trimis = 1 AND stripe_client IS NOT NULL AND stripe_live = ? LIMIT 10', [mod_live()]) as $u) {
+        if (stripe_in_pauza()) {
+            return;
+        }
+        email_in_stripe($u['id']);
+    }
+}
+
+// Contestațiile încă deschise, o dată pe săptămână: vestea că s-au încheiat se poate pierde, iar termenul de ștergere pornește de la ea.
+function verifica_contestatiile()
+{
+    if (problema_stripe() !== '' || stripe_in_pauza()) {
+        return;
+    }
+    foreach (randuri('SELECT id FROM contestatii WHERE live = ? AND rezolvat IS NULL AND verificat < ? LIMIT 5', [mod_live(), time() - 7 * 86400]) as $c) {
+        interogare('UPDATE contestatii SET verificat = ? WHERE id = ?', [time(), $c['id']]);
+        try {
+            $stare = stripe('GET', 'disputes/' . $c['id'])['status'] ?? '';
+        } catch (EroareStripe $e) {
+            if ($e->http !== 404) {
+                noteaza_eroare($e);
+                return;
+            }
+            $stare = 'lost'; // nu mai există la Stripe
+        }
+        if (in_array($stare, ['won', 'lost', 'warning_closed', 'prevented'], true)) {
+            interogare('UPDATE contestatii SET rezolvat = ? WHERE id = ?', [time(), $c['id']]);
+        }
+    }
+}
+
+// Clientul Stripe al unei contestații încheiate nu mai folosește la nimic după ce contul s-a șters.
+function uita_clientii_contestatiilor()
+{
+    interogare('UPDATE contestatii SET client = NULL WHERE client IS NOT NULL AND rezolvat IS NOT NULL
+        AND NOT EXISTS (SELECT 1 FROM utilizatori u WHERE u.stripe_client = contestatii.client)');
+}
+
 function curata_baza()
 {
     $acum = time();
@@ -63,6 +122,8 @@ function curata_baza()
     interogare("DELETE FROM mailuri WHERE stare <> 'asteapta' AND creat < ?", [$acum - 7 * 86400]);
     interogare('DELETE FROM evenimente_stripe WHERE primit < ?', [$acum - 60 * 86400]);
     interogare('DELETE FROM retrageri WHERE COALESCE(rezolvat, creat) < ?', [$acum - RETRAGERI_TINUTE]);
+    interogare('DELETE FROM contestatii WHERE rezolvat < ?', [$acum - CONTESTATII_TINUTE]);
+    uita_clientii_contestatiilor();
     interogare('DELETE FROM probe_folosite WHERE timp < ?', [$acum - PROBA_TINUTA]);
     interogare('DELETE FROM acorduri WHERE sters < ?', [$acum - ACORDURI_TINUTE]);
     // conturile neconfirmate în 7 zile (cineva a greșit adresa sau s-a răzgândit)
@@ -90,6 +151,7 @@ function sterge_datele($id)
         }
         interogare('UPDATE retrageri SET utilizator = NULL WHERE utilizator = ?', [$id]);
         interogare('DELETE FROM utilizatori WHERE id = ?', [$id]);
+        uita_clientii_contestatiilor();
     });
 }
 

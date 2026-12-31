@@ -344,7 +344,7 @@
     var mine = gone;
     return C.soon(C.api("cont", "cod-despre", { cod: code })).then(function (answer) {
       if (mine !== gone) return null; // între timp s-a deschis alt ecran
-      return { email: answer.ok && answer.data.email_mascat || "", dead: answer.data.eroare === "cod-gresit" };
+      return { email: answer.ok && answer.data.email_mascat || "", next: answer.ok && answer.data.email_nou_mascat || "", dead: answer.data.eroare === "cod-gresit" };
     });
   }
 
@@ -361,7 +361,7 @@
     var inside = C.state().autentificat;
     show("Linkul nu mai merge", [p("", "A expirat sau a fost deja folosit. Merge doar cel din ultimul mail."),
       inside ? p("", link("cont/", "Vezi contul", "pill")) : p("cont-legaturi", "Contul e deja făcut? ", goLink("intrare", "Intră")),
-      !inside && p("cont-legaturi", "Îți trimit alt link: ", another)], "lio-arata");
+      !inside && p("cont-legaturi", "Dacă nu: ", another)], "lio-arata");
   }
 
   // Linkul e pentru un cont nou, dar aici e deschis altul: întâi se iese din el, ca progresul și parola să nu ajungă unde nu trebuie.
@@ -387,10 +387,26 @@
 
   // Emailul nou, confirmat sau oprit: cine apasă poate să nu fie intrat în cont pe acest dispozitiv.
   function newEmail(code) {
-    show("Emailul nou", [p("", "Apasă butonul ca să folosim de acum adresa aceasta."), action("pill", "Confirmă emailul", function () {
+    show("Un moment…", [working()], "lio-arata");
+    about(code).then(function (known) {
+      if (!known) return;
+      if (known.dead) usedEmail(); else changeEmail(code, known);
+    });
+  }
+
+  function usedEmail() { // „cere altul” se face din cont, cu parola
+    show("Linkul nu mai merge", [p("", "A expirat sau a fost deja folosit."),
+      p("cont-legaturi", "Ai confirmat deja? ", goLink("intrare", "Intră cu adresa nouă")), p("cont-legaturi", "Altfel, cere din nou schimbarea, din cont.")], "lio-arata");
+  }
+
+  function changeEmail(code, known) {
+    var was = C.state();
+    show("Emailul nou", [known.email && known.next ? p("", "Contul ", strong(known.email), " trece la adresa ", strong(known.next), ". Apasă butonul ca să confirmi.")
+      : p("", "Apasă butonul ca să folosim de acum adresa aceasta."), action("pill", "Confirmă emailul", function () {
       return C.api("cont", "confirmare", { cod: code });
     }, function () {
       C.refresh().then(function (state) {
+        if (state.autentificat && was.autentificat && state.email === was.email) { enter("Emailul e schimbat, dar pentru alt cont decât cel deschis aici."); return; }
         if (state.autentificat) { enter("Emailul e schimbat."); return; }
         clean("intrare");
         login("Emailul e schimbat. Intră cu adresa nouă.");
@@ -399,7 +415,15 @@
   }
 
   function stopEmail(code) {
-    show("Oprești schimbarea emailului?", [p("", "Cineva a cerut ca acest cont să treacă pe altă adresă. Dacă nu ai fost tu, oprește schimbarea."),
+    show("Un moment…", [working()], "lio-arata");
+    about(code).then(function (known) {
+      if (!known) return;
+      if (known.dead) oldLink(goLink("parola-uitata", "Pune altă parolă")); else stopChange(code, known);
+    });
+  }
+
+  function stopChange(code, known) {
+    show("Oprești schimbarea emailului?", [p("", "Cineva a cerut ca ", known.email ? "contul " : "acest cont", known.email && strong(known.email), " să treacă pe altă adresă. Dacă nu ai fost tu, oprește schimbarea."),
       action("pill", "Nu eu am cerut asta", function () { return C.api("cont", "opreste-email", { cod: code }); }, function () {
         clean("intrare");
         C.refresh().then(function () {
@@ -723,7 +747,7 @@
             }
             if (!answer.ok) { status.textContent = message(answer); return; }
             shut();
-            C.refresh().then(function () {
+            C.still().then(C.refresh).then(function () {
               if (then) { then(); return; }
               clean("intrare");
               login(everywhere ? "Ai ieșit de pe toate dispozitivele." : "Ai ieșit din cont.");

@@ -184,6 +184,16 @@
     setTimeout(function () { if (!opened && !leaving && !stepping && hasStep()) { stepping = true; history.back(); } }, 0);
   }
 
+  // Gata când pasul ferestrei închise a ieșit din istoric: până atunci, o adresă schimbată s-ar pierde la „înapoi”.
+  function still() {
+    var left = 40;
+    return new Promise(function (resolve) {
+      (function look() {
+        if ((stepping || hasStep()) && left-- > 0) setTimeout(look, 25); else resolve();
+      })();
+    });
+  }
+
   function goTo(path) { // pagina nouă ia locul ferestrei, ca „înapoi” să ducă de unde a plecat omul
     leaving = true;
     if (hasStep()) location.replace(path); else location.href = path;
@@ -826,7 +836,7 @@
 
   window.Cont = {
     ready: ready, api: api, el: el, button: button, counted: counted, locked: locked, limited: limited, showLock: showLock, lockPage: lockPage, badge: badge,
-    sheet: sheet, gate: gate, privacy: privacy, refresh: refresh, check: check, soon: function (answer) { return within(answer, WAIT); }, onChange: function (listener) { listeners.push(listener); }, onMenu: onMenu, changed: changed,
+    sheet: sheet, still: still, gate: gate, privacy: privacy, refresh: refresh, check: check, soon: function (answer) { return within(answer, WAIT); }, onChange: function (listener) { listeners.push(listener); }, onMenu: onMenu, changed: changed,
     push: push, merge: merge, collect: collect, conflict: conflict, settle: settle, logout: logout, forget: forget, wipe: wipe, memory: memory, firstSync: firstSync,
     isOn: function () { return on; }, state: function () { return state; }, config: function () { return config; }
   };

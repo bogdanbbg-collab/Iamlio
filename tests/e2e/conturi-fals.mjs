@@ -37,7 +37,7 @@ function parseForm(text) {
 
 export async function fakeStripe(key = "sk_test_fals") {
   const s = { key, requests: [], products: {}, prices: {}, portals: {}, webhooks: {}, customers: {}, sessions: {}, subscriptions: {}, invoices: {},
-    payments: [], refunds: [], replies: {}, charges: {}, down: false, delay: 0, before: null };
+    payments: [], refunds: [], replies: {}, charges: {}, disputes: {}, down: false, delay: 0, before: null };
 
   const fail = (code, error) => { throw { code, body: { error: { type: "invalid_request_error", ...error } } }; };
   const get = (kind, name) => s[kind][name] || fail(404, { code: "resource_missing", message: `No such ${kind}: '${name}'` });
@@ -86,7 +86,7 @@ export async function fakeStripe(key = "sk_test_fals") {
       const made = { id: id("cus"), object: "customer", email: form.email, livemode: false, metadata: form.metadata || {} };
       return s.customers[made.id] = made;
     }
-    if (kind === "charges") return get("charges", name);
+    if (kind === "charges" || kind === "disputes") return get(kind, name);
     if (kind === "checkout") {
       if (method === "GET" && action) return get("sessions", action);
       if (method === "GET") {

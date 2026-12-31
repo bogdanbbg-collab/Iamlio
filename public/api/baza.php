@@ -17,6 +17,7 @@ function migrari()
                 email_confirmat BIGINT NULL, creat BIGINT NOT NULL, acord_versiune VARCHAR(20) NOT NULL, acord_timp BIGINT NOT NULL,
                 stripe_client VARCHAR(80) NULL, stripe_live INT NOT NULL DEFAULT 0, plata_creata BIGINT NULL,
                 stripe_citit BIGINT NOT NULL DEFAULT 0, proba_folosita BIGINT NULL, stare VARCHAR(20) NOT NULL, sters BIGINT NULL,
+                generatie INT NOT NULL DEFAULT 0, cereri_email INT NOT NULL DEFAULT 0, email_de_trimis INT NOT NULL DEFAULT 0,
                 CONSTRAINT u_email UNIQUE (email), CONSTRAINT u_client UNIQUE (stripe_client))',
             'CREATE TABLE IF NOT EXISTS sesiuni (
                 amprenta VARCHAR(64) NOT NULL PRIMARY KEY, utilizator VARCHAR(32) NOT NULL, creat BIGINT NOT NULL,
@@ -37,7 +38,7 @@ function migrari()
             'CREATE TABLE IF NOT EXISTS mailuri (
                 id VARCHAR(32) NOT NULL PRIMARY KEY, utilizator VARCHAR(32) NULL, catre VARCHAR(190) NOT NULL, sablon VARCHAR(40) NOT NULL,
                 date TEXT NOT NULL, stare VARCHAR(12) NOT NULL, incercari INT NOT NULL DEFAULT 0, urmatoarea BIGINT NOT NULL,
-                creat BIGINT NOT NULL)',
+                creat BIGINT NOT NULL, generatie INT NOT NULL DEFAULT 0)',
             'CREATE TABLE IF NOT EXISTS limite (cheie VARCHAR(80) NOT NULL PRIMARY KEY, numar INT NOT NULL, expira BIGINT NOT NULL)',
             'CREATE TABLE IF NOT EXISTS jurnal (
                 id VARCHAR(32) NOT NULL PRIMARY KEY, utilizator VARCHAR(32) NULL, fapt VARCHAR(40) NOT NULL,
@@ -46,16 +47,19 @@ function migrari()
                 id VARCHAR(12) NOT NULL PRIMARY KEY, utilizator VARCHAR(32) NULL, nume VARCHAR(120) NOT NULL, email VARCHAR(190) NOT NULL,
                 live INT NOT NULL, abonamente TEXT NULL, din_cont INT NOT NULL, creat BIGINT NOT NULL,
                 stare VARCHAR(20) NOT NULL, suma INT NULL, rezolvat BIGINT NULL)',
+            'CREATE TABLE IF NOT EXISTS contestatii (
+                id VARCHAR(80) NOT NULL PRIMARY KEY, live INT NOT NULL, client VARCHAR(80) NULL, creat BIGINT NOT NULL,
+                verificat BIGINT NOT NULL, rezolvat BIGINT NULL)',
+            // dovada acordului, după ștergerea unui cont care a avut acces complet: fără adresă, doar cu o amprentă a ei
+            'CREATE TABLE IF NOT EXISTS acorduri (
+                id VARCHAR(32) NOT NULL PRIMARY KEY, amprenta VARCHAR(64) NOT NULL, versiune VARCHAR(20) NOT NULL, timp BIGINT NOT NULL,
+                pornit BIGINT NOT NULL, sters BIGINT NOT NULL)',
             'CREATE TABLE IF NOT EXISTS probe_folosite (amprenta VARCHAR(64) NOT NULL PRIMARY KEY, timp BIGINT NOT NULL)',
         ],
         2 => [
             'INDEX sesiuni utilizator', 'INDEX coduri utilizator', 'INDEX abonamente utilizator', 'INDEX profiluri utilizator',
             'INDEX mailuri urmatoarea', 'INDEX jurnal creat', 'INDEX utilizatori email_confirmat', 'INDEX utilizatori plata_creata', 'INDEX retrageri stare',
-        ],
-        3 => [ // dovada acordului, după ștergerea unui cont care a avut acces complet: fără adresă, doar cu o amprentă a ei
-            'CREATE TABLE IF NOT EXISTS acorduri (
-                id VARCHAR(32) NOT NULL PRIMARY KEY, amprenta VARCHAR(64) NOT NULL, versiune VARCHAR(20) NOT NULL, timp BIGINT NOT NULL,
-                pornit BIGINT NOT NULL, sters BIGINT NOT NULL)',
+            'INDEX utilizatori email_de_trimis',
         ],
     ];
 }
@@ -280,6 +284,12 @@ function cheie_limita($nume, $cine, $secunde)
 function da_inapoi($nume, $cine, $secunde)
 {
     interogare('UPDATE limite SET numar = numar - 1 WHERE cheie = ? AND numar > 0', [cheie_limita($nume, $cine, $secunde)]);
+}
+
+// S-a atins deja? Nu numără nimic.
+function limita_atinsa($nume, $cine, $maxim, $secunde)
+{
+    return (int) valoare('SELECT numar FROM limite WHERE cheie = ?', [cheie_limita($nume, $cine, $secunde)]) >= $maxim;
 }
 
 // Numără o încercare în fereastra de timp și spune dacă mai e voie. În bază stă doar amprenta (IP sau email), nu valoarea.

@@ -72,7 +72,7 @@ if (!$vechi) {
 }
 
 $client = id_stripe($obiect['customer'] ?? '');
-if ($fel === 'charge.dispute.created' && id_stripe($obiect['charge'] ?? '') !== '') { // contestația nu spune clientul, doar plata
+if (strpos($fel, 'charge.dispute.') === 0 && id_stripe($obiect['charge'] ?? '') !== '') { // contestația nu spune clientul, doar plata
     $client = id_stripe(stripe('GET', 'charges/' . id_stripe($obiect['charge']))['customer'] ?? '');
 }
 $utilizator = $client === '' ? null : un_rand('SELECT id FROM utilizatori WHERE stripe_client = ? AND stripe_live = ?', [$client, mod_live()]);
@@ -88,12 +88,30 @@ if ($utilizator) {
     // de verificat de om: nu oprim singuri abonamente pe care nu le recunoaștem
     record_error('server', 'Stripe: abonament activ fără cont pe site, client ' . $client, 'stripe.php', 0);
 }
-if ($fel === 'charge.dispute.created') {
-    $toate = json_decode(setare('dispute_' . mod_live()), true) ?: [];
-    pune_setare('dispute_' . mod_live(), json_encode(array_slice(array_merge([['timp' => time(), 'client' => $client]], $toate), 0, 20)));
+if (strpos($fel, 'charge.dispute.') === 0) {
+    noteaza_contestatia(id_stripe($obiect['id'] ?? ''), $client, $fel === 'charge.dispute.closed');
 }
 interogare('UPDATE evenimente_stripe SET tratat = ? WHERE id = ?', [time(), $id]);
 raspunde(200, ['primit' => true, 'folosit' => (bool) $utilizator], function () { trimite_mailurile(); intretinere(); });
+
+// Vestea că s-a încheiat poate veni prima: „deschisă” nu o mai redeschide.
+function noteaza_contestatia($id, $client, $incheiata)
+{
+    $acum = time();
+    if ($id !== '' && !un_rand('SELECT id FROM contestatii WHERE id = ?', [$id])) {
+        try {
+            adauga('contestatii', ['id' => $id, 'live' => mod_live(), 'client' => $client === '' ? null : $client, 'creat' => $acum, 'verificat' => $acum]);
+        } catch (PDOException $e) {
+            if (!e_dublura($e)) {
+                throw $e;
+            }
+        }
+    }
+    if ($incheiata) {
+        interogare('UPDATE contestatii SET rezolvat = ? WHERE id = ? AND rezolvat IS NULL', [$acum, $id]);
+        uita_clientii_contestatiilor();
+    }
+}
 
 // O plată contestată la bancă: nu se mai ia nicio lună, dar cea plătită rămâne deschisă până la capăt.
 function opreste_reinnoirea($utilizator)

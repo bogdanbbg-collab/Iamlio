@@ -64,10 +64,13 @@ Erori: `{"eroare": "<cod>", "mesaj": "<pentru om>", "camp": "<opțional>"}`.
   deja gata primește mailul „ai deja cont”)
 - `opreste-email` {cod} → {ok}: „nu eu am cerut asta”, din mailul de pe adresa veche (`cont/#opreste-email=<cod>`, 3 zile). Adresa rămâne sau revine
   la cea veche, toate sesiunile se închid, parola nu mai merge, iar pe adresa veche pleacă legătura pentru una nouă
+- `cod-despre` {cod} → {email_mascat: "a•••@d•••.ro", scop: "confirmare"|"parola-noua"|"email-nou"|"opreste-email"} (la `email-nou` și `email_nou_mascat`):
+  al cui cont deschide legătura. Nu folosește codul; unul expirat sau folosit → 400 `cod-gresit`
 - `intrare` {email, parola} · `iesire` · `iesire-peste-tot`
 - `parola-uitata` {email} (răspuns mereu la fel) · `parola-noua` {cod, parola} (închide toate sesiunile)
 - `schimba-parola` {veche, noua} · `schimba-email` {parola, email} (se confirmă pe adresa nouă, mail cu oprire pe cea veche)
-- `progres` GET → {versiune, date} · POST {date} → unirea pe server, întoarce rezultatul unit
+- `progres` GET → {cont, versiune, date} · POST {date, cont?} → unirea pe server, întoarce rezultatul unit. `cont` = semnul din `stare.cont`; dacă nu e
+  al contului deschis → 409 `alt-cont`, nimic scris
 - `date` (GET, descărcarea datelor mele) · `sterge` {parola} (anulează accesul complet în Stripe imediat, șterge tot; facturile rămân la Stripe).
   Cu {parola, retragere: true, nume}: retragerea și ștergerea dintr-un singur pas → {numar, primit}; 409 `termen-depasit` după termen. Dacă Stripe nu
   răspunde: 503 `stripe`, retragerea rămâne înregistrată (aceeași la a doua încercare), iar contul încă nu se șterge
@@ -82,7 +85,7 @@ Erori: `{"eroare": "<cod>", "mesaj": "<pentru om>", "camp": "<opțional>"}`.
 
 `api/stripe.php` — webhook: semnătură HMAC verificată pe corpul brut (toleranță 5 min, mai multe `v1`), fiecare eveniment o singură dată,
 ordinea nu contează (la orice eveniment se citește abonamentul din nou din Stripe). `checkout.session.completed`,
-`customer.subscription.created|updated|deleted|trial_will_end`, `invoice.paid|payment_failed`, `charge.refunded`, `charge.dispute.created`
+`customer.subscription.created|updated|deleted|trial_will_end`, `invoice.paid|payment_failed`, `charge.refunded`, `charge.dispute.created|closed`
 (contestație la bancă: reînnoirea se oprește, accesul plătit rămâne până la capăt, semnal în panou).
 Accesul se dă **numai** din starea citită de pe serverul Stripe, niciodată din adresa de întoarcere. `past_due`: 7 zile de răgaz, cu mail.
 
@@ -212,8 +215,10 @@ textele legale citite de un avocat, facturarea stabilită cu contabilul, reposit
   înainte de urcare, `api/data/admin-info.json` și `citiri.json` de pe site-ul de acum nu trebuie să se vadă.
 - **Dezvoltare locală**: `php -S` nu citește `.htaccess`, deci cu abonamentul pus se pornește cu `tests/e2e/ruter.php` (altfel serverul refuză) și cu
   `PHP_CLI_SERVER_WORKERS=4` (își trimite singur o cerere).
-- **Limite pe oră**. Mailuri, separat pe fel și numărate doar când pleacă unul: 3 pe adresă de mail și rețea, 12 pe adresă de mail de oriunde (6 la „ai deja cont”).
-  Pe zi, în total: confirmare 500, celelalte 200–300; atinsă, apare în panou. Pe rețea: înregistrare, retrimitere și resetare câte 60, coduri 300, retragere 30.
+- **Limite pe oră**. Mailuri, separat pe fel și numărate doar când pleacă unul: 3 pe adresă de mail și rețea, 12 pe adresă de mail de oriunde („confirmă” și „ai deja
+  cont” la un loc). Pe rețea: înregistrare, retrimitere și resetare câte 60 pe oră, dar 100 pe zi împreună; coduri 300; retragere 30. La IPv6 se numără /64 și,
+  de trei ori mai larg, /48. Pe zi, în total: înregistrare 600, resetare 400, retragere 300; atinsă, apare în panou, iar `inregistrare` dă 503 tuturor.
+  Confirmarea unei retrageri fără cont nu se pierde: așteaptă la rând. Cererile din cont (`schimba-email`: 10 pe zi, `retragere`: 10 pe oră) au doar limita contului.
   Intrare: se numără doar parolele greșite, 10 pe adresă de mail și rețea, 300 pe rețea, 1000 pe adresă de mail de oriunde.
 - **Dispozitiv cunoscut**: cookie `__Host-iamlio-stiut` (HttpOnly, un an, amprente semnate, fără date despre om), pus la intrare, confirmare și resetare. De pe el
   contează doar limita lui (10 greșeli pe oră), deci nimeni nu poate bloca intrarea altcuiva.
@@ -231,3 +236,16 @@ textele legale citite de un avocat, facturarea stabilită cu contabilul, reposit
 - **Retragerile** se păstrează 3 ani de la rezolvare. `date` are și `retrageri`, `mailuri`, `proba_folosita`.
 - `abonament` refuză `proba` și `pornit` dacă lipsește `scripts/interfata.py` (testele serverului: `ABONAMENT_TEST=1`).
 - Încercat și pe PHP 7.4, unde SQLite întoarce numerele ca text: `baza.php` le face numere.
+
+### După a doua verificare
+
+- **Mailurile cu cod** (confirmare, resetare, email-nou) poartă `generatie`-a contului de la cerere. Codul se face la trimitere, cu contul blocat, numai dacă
+  generația e aceeași (crește la parolă nouă, „ieși de peste tot”, confirmare, oprire) și, la confirmare și resetare, dacă adresa mailului e și acum a contului.
+- **`email-cerut`** nu ține de generație: intrusul ar opri mailul victimei schimbând parola. Fiecare cerere are un număr (`rang`); `opreste-email` șterge, în
+  aceeași tranzacție, codurile și mailurile de oprire ale cererilor de la acel număr încolo. Cele mai vechi rămân: adresa cea mai veche are ultimul cuvânt.
+- La oprire, adresa înlocuită primește `email-revenit`.
+- **Emailul din Stripe**: `email_de_trimis` rămâne 1 până îl primește Stripe; întreținerea reia la 10 minute.
+- **Contestațiile** (`contestatii`: id, client Stripe, data, rezolvarea): rezolvarea vine prin `charge.dispute.closed` sau, dacă se pierde, dintr-o întrebare pe săptămână.
+  Se șterg la 13 luni de la rezolvare; clientul se uită de îndată ce contestația e încheiată și contul șters. Evenimentul e nou: după publicare se apasă
+  din nou „Pregătește Stripe” dacă webhook-ul exista deja.
+- `erori.php` taie ce e după `#` și `?` din sursă și pagină (rămâne doar `?id=<poveste>`) și codurile din mesaj.

@@ -98,6 +98,12 @@ class Moduri(Site):
                 self.assertEqual(html.count("assets/js/cont.js"), 1, page)
             if "<footer" in html and "Confidențialitate</a>" in html.rpartition("<footer")[2]:
                 self.assertEqual(html.rpartition("<footer")[2].count(">Retrage-te din contract aici</a>"), 1, page)
+                self.assertEqual('abonament/">Acces complet</a>' in html, "assets/js/cont.js" in html, page)  # la preț, doar prin poartă
+        free = json.loads((interfata.PLAN / "gratuit.json").read_text(encoding="utf-8"))
+        technique = self.read("metoda/silabe/index.html")
+        for kind, name in (("lectii", "lectie"), ("jocuri", "joc")):
+            for link in re.findall(rf'\?{name}=[a-z0-9-]+".*?</a>', technique, flags=re.S):
+                self.assertEqual("🔒" in link, link.split("=")[1].split('"')[0] not in free[kind], link)
         self.assertFalse((self.site / interfata.PRIVACY).exists())
         self.assertIn("Stripe", self.read("confidentialitate.html"))
         for name in interfata.IN_SITEMAP:

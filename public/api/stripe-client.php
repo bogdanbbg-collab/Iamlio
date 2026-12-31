@@ -10,7 +10,7 @@ const STRIPE_PRET = 'iamlio_lunar';          // lookup_key
 const STRIPE_PRODUS = 'iamlio_abonament';
 const STRIPE_EVENIMENTE = ['checkout.session.completed', 'customer.subscription.created', 'customer.subscription.updated',
     'customer.subscription.deleted', 'customer.subscription.trial_will_end', 'invoice.paid', 'invoice.payment_failed', 'charge.refunded',
-    'charge.dispute.created'];
+    'charge.dispute.created', 'charge.dispute.closed'];
 const STRIPE_PAUZA = 20; // secunde fără nicio cerere, după una la care Stripe nu a răspuns
 
 // De ce nu se poate lua bani acum ('' = se poate). O cheie adevărată în probă ar lua bani adevărați; una de test, după

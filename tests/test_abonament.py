@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import abonament  # noqa: E402
+import seo  # noqa: E402
 
 PUBLIC = ROOT / "public"
 WORKFLOW = ROOT / ".github/workflows/publica-site.yml"
@@ -101,6 +102,14 @@ class AbonamentTest(unittest.TestCase):
             if path.name not in ("index.json", "comune.json"):
                 kind = path.parent.name
                 self.assertTrue(all(x["id"] in free[kind] for x in json.loads(path.read_text(encoding="utf-8"))[kind]), path.name)
+
+    def test_locked_stories_are_marked_in_categories(self):
+        """În paginile categoriilor (fără cont.js) se vede dinainte ce poveste cere acces complet; la „oprit” nimic."""
+        stories = [{"id": name, "title": name, "cover": "x.webp"} for name in ("una", "alta")]
+        page = seo.category_page("de-culcare", stories, [], "https://iamlio.ro", "1", {"una"})
+        cards = page.split('<li class="card">')[1:]
+        self.assertEqual(["🔒 cu acces complet" in card for card in cards], [False, True])
+        self.assertNotIn("🔒", seo.category_page("de-culcare", stories, [], "https://iamlio.ro", "1"))
 
     def test_free_lessons_keep_everything_they_use(self):
         prepare(self.site, "pornit")

@@ -85,7 +85,8 @@ export async function start(folder, site, { cookie = "iamlio_sesiune" } = {}) {
       if (f === "cod-despre") { // al cui cont e codul, fără să-l folosească; s.faraDespre: un server care nu știe încă
         const found = s.coduri[body.cod];
         if (s.faraDespre) return bad(404, "necunoscut", "Nu există așa ceva.");
-        return found ? [200, { email_mascat: found[1].replace(/^(.).*(?=@)/, "$1***"), scop: found[0] }] : bad(400, "cod-gresit", "Linkul a expirat sau a fost deja folosit.");
+        return found ? [200, { email_mascat: found[1].replace(/^(.).*@(.).*\./, "$1•••@$2•••."), scop: found[0] === "resetare" ? "parola-noua" : found[0],
+          ...(found[0] === "email-nou" ? { email_nou_mascat: "z•••@e•••.ro" } : {}) }] : bad(400, "cod-gresit", "Linkul a expirat sau a fost deja folosit.");
       }
       if (f === "confirmare" || f === "parola-noua") {
         const found = s.coduri[body.cod];

@@ -249,9 +249,38 @@ function retea_curenta()
 function limita_sau_429($nume, $cine, $maxim, $secunde)
 {
     if (!sub_limita($nume, $cine, $maxim, $secunde)) {
-        header('Retry-After: ' . $secunde);
-        eroare(429, 'prea-multe', 'Prea multe încercări. Mai încearcă ' . ($secunde > 3600 ? 'mâine.' : 'peste o oră.'));
+        prea_multe($secunde);
     }
+}
+
+function prea_multe($secunde)
+{
+    header('Retry-After: ' . $secunde);
+    eroare(429, 'prea-multe', 'Prea multe încercări. Mai încearcă ' . ($secunde > 3600 ? 'mâine.' : 'peste o oră.'));
+}
+
+// Limita pe rețea a unei cereri pe care o poate face oricine. La IPv6, cine are un /48 întreg are 65 536 de rețele /64: se numără și
+// împreună.
+function retea_sub_limita($nume, $maxim, $secunde)
+{
+    $adresa = @inet_pton((string) ($_SERVER['REMOTE_ADDR'] ?? ''));
+    return sub_limita($nume, retea_curenta(), $maxim, $secunde)
+        && (strpos(retea_curenta(), '::/64') === false || sub_limita($nume, bin2hex(substr($adresa, 0, 6)) . '::/48', 3 * $maxim, $secunde));
+}
+
+function limita_retelei($nume, $maxim, $secunde)
+{
+    if (!retea_sub_limita($nume, $maxim, $secunde)) {
+        prea_multe($secunde);
+    }
+}
+
+// Cererile care pot trimite un mail la o adresă scrisă de oricine. Se numără toate, înainte de a căuta adresa (altfel limita ar
+// spune cine are cont).
+function limita_cererilor_de_mail($nume, $peOra)
+{
+    limita_retelei($nume, $peOra, 3600);
+    limita_retelei('mail-cereri', 100, 86400);
 }
 
 // ---------- sesiunea ----------

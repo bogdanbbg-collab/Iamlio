@@ -50,9 +50,9 @@ function stare_conturi()
             'limita' => array_values(array_filter(array_keys(MAILURI_LIMITE), function ($fel) use ($acum) {
                 return $acum - (int) setare('mail_limita_' . $fel) < 86400;
             }))];
-        $stare['stripe']['dispute'] = array_values(array_filter(json_decode(setare('dispute_' . $live), true) ?: [], function ($d) use ($acum) {
-            return $acum - (int) $d['timp'] < 60 * 86400;
-        }));
+        $stare['stripe']['dispute'] = array_map(function ($c) { // cele încă deschise
+            return ['timp' => (int) $c['creat'], 'client' => $c['client'] ?? 'client necunoscut'];
+        }, randuri('SELECT creat, client FROM contestatii WHERE live = ? AND rezolvat IS NULL ORDER BY creat DESC LIMIT 20', [$live]));
         $stare['retrageri'] = array_map(function ($r) {
             return ['id' => $r['id'], 'email' => email_ascuns($r['email']), 'din_cont' => (bool) $r['din_cont'], 'creat' => (int) $r['creat'],
                 'stare' => $r['stare'], 'abonament' => $r['abonamente'] !== null, 'suma' => $r['suma'] === null ? null : (int) $r['suma']];

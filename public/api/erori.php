@@ -35,7 +35,11 @@ flock($lock, LOCK_UN);
 
 $type = in_array(text_param($report, 'tip'), TYPES, true) ? $report['tip'] : 'alta';
 $line = isset($report['linie']) && is_int($report['linie']) ? $report['linie'] : 0;
-$page = preg_replace('#\?(?:.*&)?(id=[^&]*).*$|\?.*$#', '?$1', text_param($report, 'pagina')); // doar povestea, fără restul adresei
-record_error($type, without_private_stories($report['mesaj']), without_private_stories(text_param($report, 'sursa')), $line,
-    rtrim(without_private_stories($page), '?'));
+// după # și ? pot sta coduri din mail (cont/#parola-noua=…): se taie; din pagină rămâne doar povestea
+$clean = function ($url) { return preg_split('/[?#]/', $url)[0]; };
+$page = text_param($report, 'pagina');
+$story = preg_match('/^[^#]*[?&](id=[a-z0-9-]+)(?:[&#]|$)/D', $page, $m) ? '?' . $m[1] : '';
+$message = preg_replace('/[?#][^\s"\'<>)]*[a-f0-9]{32,}[^\s"\'<>)]*|[a-f0-9]{64}/i', '…', $report['mesaj']);
+record_error($type, without_private_stories($message), without_private_stories($clean(text_param($report, 'sursa'))), $line,
+    rtrim(without_private_stories($clean($page) . $story), '?'));
 send_json(200, ['primit' => true]);

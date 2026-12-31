@@ -162,7 +162,12 @@ switch ($functie) {
 
     case 'retragere':
         cerere_buna();
-        limita_sau_429('retragere', retea_curenta(), 30, 3600);
+        $utilizator = utilizator_curent();
+        if ($utilizator) {
+            limita_sau_429('retragere-cont', $utilizator['id'], 10, 3600); // ce fac alții pe aceeași rețea nu contează
+        } else {
+            limita_retelei('retragere', 30, 3600);
+        }
         $date = corp_json();
         $nume = clip(camp($date, 'nume', 200), 100);
         $email = email_curat(camp($date, 'email'));
@@ -176,7 +181,6 @@ switch ($functie) {
             eroare(400, 'confirmare', 'Confirmă că vrei să te retragi din contract.', 'confirmare');
         }
         // altă adresă decât a contului deschis: cererea e despre celălalt cont
-        $utilizator = utilizator_curent();
         retragere($utilizator && $utilizator['email'] === $email ? $utilizator : null, $nume, $email, $dupa);
 }
 
@@ -209,10 +213,8 @@ function retragere($utilizator, $nume, $email, $dupa)
         }
         jurnal($utilizator['id'], 'retragere');
     }
-    // confirmarea pleacă și la o adresă fără cont: cererea a fost primită oricum
-    if (voie_mail('retragere', $email)) {
-        pune_mail($email, 'retragere', ['timp' => $cerere['creat'], 'numar' => $cerere['id'], 'oprit' => $oprit]);
-    }
+    // confirmarea pleacă și la o adresă fără cont: cererea a fost primită oricum. Prea multe deodată așteaptă la rând (trimite_mailurile)
+    pune_mail($email, 'retragere', ['timp' => (int) $cerere['creat'], 'numar' => $cerere['id'], 'oprit' => $oprit, 'public' => !$dinCont]);
     raspunde(200, ['ok' => true, 'numar' => $cerere['id'], 'primit' => data_iso($cerere['creat']), 'oprit' => $oprit], $dupa);
 }
 
