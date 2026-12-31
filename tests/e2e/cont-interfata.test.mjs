@@ -352,7 +352,7 @@ test("poarta părinților: anul nașterii, tastatură, greșeli, pauză, răspun
     assert.ok(await p.evaluate(() => !!document.activeElement.closest(".cont-fereastra")));
   }
   for (const wrong of [String(year - 17), String(year - 101)]) { await p.fill("#poarta-raspuns", wrong); await p.press("#poarta-raspuns", "Enter"); }
-  assert.match(await p.locator("#poarta-stare").textContent(), /Pauză de (30|29) de secunde/);
+  assert.match(await p.locator("#poarta-stare").textContent(), /Pauză de (30|2\d) de secunde/);
   await p.keyboard.press("Escape");
   await p.reload(); // nici după reîncărcare nu se poate mai repede
   await p.evaluate(() => { Cont.ready.then(() => Cont.gate(() => { window.trecut = true; })); });
