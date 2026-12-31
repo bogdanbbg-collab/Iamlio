@@ -354,6 +354,7 @@ test("poarta părinților: anul nașterii, tastatură, greșeli, pauză, răspun
   for (const wrong of [String(year - 17), String(year - 101)]) { await p.fill("#poarta-raspuns", wrong); await p.press("#poarta-raspuns", "Enter"); }
   assert.match(await p.locator("#poarta-stare").textContent(), /Pauză de (30|2\d) de secunde/);
   await p.keyboard.press("Escape");
+  await p.evaluate(() => Cont.still());
   await p.reload(); // nici după reîncărcare nu se poate mai repede
   await p.evaluate(() => { Cont.ready.then(() => Cont.gate(() => { window.trecut = true; })); });
   await p.locator("#poarta-stare", { hasText: "Pauză" }).waitFor();
@@ -486,7 +487,7 @@ test("bun venit: la intrarea în meniuri, o dată pe zi, cu cifrele site-ului; f
 });
 
 test("bun venit: pe telefoanele mici, ✕ și toate butoanele se văd fără derulare; cele trei drumuri trec prin poartă", async () => {
-  for (const size of [[320, 568], [390, 664], [844, 390], [568, 320]]) {
+  for (const size of [[320, 568], [390, 664], [844, 390], [667, 375], [740, 360], [568, 320]]) {
     const p = await open("/povesti/", { welcomed: false, size });
     await p.goto(`${on.adresa}/jocuri/`);
     await p.locator(".e-bun-venit").waitFor({ timeout: 6000 });

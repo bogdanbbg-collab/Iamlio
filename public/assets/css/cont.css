@@ -278,8 +278,8 @@
   .e-bun-venit .cont-butoane { margin-top: 8px; }
 }
 @media (max-width: 359px) { .e-bun-venit .bun-venit-lio { display: none; } .e-bun-venit .cont-foaie { font-size: 1.02rem; } }
-/* cele mai mici telefoane culcate: fereastra de bun venit pe trei rânduri */
-@media (orientation: landscape) and (max-height: 360px) {
+/* telefoane culcate: fereastra de bun venit pe trei rânduri */
+@media (orientation: landscape) and (max-height: 430px) {
   .cont-fereastra { padding: 6px; }
   .e-bun-venit .cont-foaie { padding: 8px 16px; font-size: 1rem; line-height: 1.25; }
   .e-bun-venit .bun-venit-lio, .e-bun-venit .cont-eticheta { display: none; }

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       pregatire:
-        description: "teste = doar testele din Firefox și Safari pe ramura aceasta; da = generează vocile care lipsesc pe ramura aceasta (doar Chirp) și le pune la Artifacts, ca să fie ascultate înainte de publicare"
+        description: "teste = doar testele din Chrome, Firefox și Safari pe ramura aceasta; da = generează vocile care lipsesc pe ramura aceasta (doar Chirp) și le pune la Artifacts, ca să fie ascultate înainte de publicare"
         required: false
         default: ""
 
@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [firefox, webkit]
+        browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
