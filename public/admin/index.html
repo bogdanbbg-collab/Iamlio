@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <base href="../">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <title>Panou · Iamlio</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="assets/css/panou.css">
+  <script src="assets/js/panou-qr.js" defer></script>
+  <script src="assets/js/panou-grafice.js" defer></script>
+  <script src="assets/js/panou.js" defer></script>
+</head>
+<body>
+  <a class="sari" href="admin/#continut" id="sari">Sari la conținut</a>
+  <div id="intrare" class="intrare" hidden></div>
+
+  <div id="panou" class="panou" hidden>
+    <aside class="lateral" id="lateral">
+      <a class="marca" href="admin/#azi"><img src="assets/img/icon-192.png" alt="" width="32" height="32"><span>Iamlio <small>Panou</small></span></a>
+      <nav aria-label="Secțiunile panoului" id="meniu"></nav>
+      <div class="lateral-jos">
+        <a href="./" target="_blank" rel="noopener">Deschide site-ul</a>
+        <button type="button" id="iesire">Ieși din panou</button>
+      </div>
+    </aside>
+    <button type="button" class="umbra" id="umbra" aria-label="Închide meniul" hidden></button>
+    <div class="corp">
+      <header class="antet">
+        <h1 id="titlu" tabindex="-1"></h1>
+        <div class="antet-dreapta">
+          <fieldset class="perioada" id="perioada" hidden><legend class="ascuns">Perioada</legend></fieldset>
+          <button type="button" class="buton-icon" id="reincarca" aria-label="Reîncarcă datele" title="Reîncarcă datele"></button>
+        </div>
+      </header>
+      <main id="continut"></main>
+    </div>
+    <nav class="bara-jos" aria-label="Meniu scurt" id="bara-jos"></nav>
+  </div>
+
+  <div id="anunt" class="anunt" role="status" aria-live="polite"></div>
+  <dialog id="dialog" class="dialog" aria-labelledby="dialog-titlu"></dialog>
+  <noscript><p class="intrare">Panoul are nevoie de JavaScript.</p></noscript>
+</body>
+</html>

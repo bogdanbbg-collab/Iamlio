@@ -1,0 +1,9 @@
+# Panoul de administrare: niciodată păstrat de browser sau de proxy, niciodată în căutări, fără stiluri sau scripturi scrise în pagină.
+<IfModule mod_headers.c>
+  Header always set Cache-Control "no-store"
+  Header set Cache-Control "no-store"
+  Header always set X-Robots-Tag "noindex, nofollow"
+  Header always set Referrer-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+</IfModule>

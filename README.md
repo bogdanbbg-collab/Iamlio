@@ -19,8 +19,8 @@ Site cu povești ilustrate pentru copii de 3–7 ani, în limba română. Pagini
 
 Cere-i AI-ului, de exemplu: „Fă o poveste personalizată pentru Ana, 4 ani, despre dinozauri” (textul complet e în
 `PROMPT_POVESTE.md`). Povestea primește un **link secret** și nu apare în bibliotecă și nici în Google.
-**Până o aprobi, nu e publică deloc:** stă pe server într-o zonă protejată și se deschide doar cu parola de
-administrator (secretul `ADMIN_PASSWORD`, vezi mai jos), la adresa `poveste.html?previzualizare=<id>` din
+**Până o aprobi, nu e publică deloc:** stă pe server într-o zonă protejată și se deschide doar după ce intri
+în panoul de administrare (vezi mai jos), la adresa `poveste.html?previzualizare=<id>` din
 `rapoarte/<poveste>.md`. Citește povestea și, dacă e în regulă, spune-i AI-ului „aprobă povestea <id>”. După
 publicare, raportul arată link-ul pentru părinți (`poveste.html?id=<id>`). Fără secretul `ADMIN_PASSWORD`,
 poveștile neaprobate nu se urcă deloc pe host.
@@ -143,12 +143,20 @@ Fără cheie, imaginile lipsă apar în raport ca „de corectat”.
 
 ## Panoul de administrare
 
-`https://iamlio.ro/admin.html`, cu parola din secretul `ADMIN_PASSWORD` (aceeași deschide și previzualizarea
-poveștilor personalizate). Arată: vizitatorii și paginile afișate pe zi, poveștile deschise pe zi și clasamentul
-lor, biblioteca pe categorii, ce e de rezolvat (povești nepublicate, personalizate care așteaptă aprobarea),
-erorile din browserele vizitatorilor și de pe server (ultimele 14 zile) și versiunea publicată.
-Statisticile sunt doar totaluri pe zi, fără cookie-uri pentru vizitatori și fără adrese IP; vizitele tale, cât
-ești autentificat, nu se numără. Sesiunea durează 12 ore; după 10 parole greșite într-o oră, încercările se blochează.
+`https://iamlio.ro/admin/`. Arată traficul, poveștile, jocurile și lecțiile, userii, viteza și erorile, conținutul și setările.
+Tot ce numără sunt totaluri pe zi, fără cookie-uri pentru vizitatori și fără adrese IP; vizitele tale nu se numără.
+
+**Pornirea (o singură dată):**
+1. În GitHub, la secrete, pune `ADMIN_PASSWORD` (parola) și `ADMIN_ACTIVARE` (un cod scris de tine, de cel puțin 12 semne, diferit de
+   parolă). Opțional `ADMIN_EMAIL`: primești un mail când cineva intră de pe un dispozitiv nou sau încearcă de multe ori.
+2. Publică site-ul, apoi deschide `/admin/` și scrie parola și codul de activare.
+3. Scanează codul QR cu o aplicație de coduri (Google Authenticator, Microsoft Authenticator, 1Password…) și scrie codul de 6 cifre.
+4. Păstrează cele 10 coduri de rezervă în alt loc decât telefonul. Se arată o singură dată.
+
+De atunci intri cu parola și codul de pe telefon. Sesiunea se închide după 30 de minute nefolosite sau 12 ore.
+
+**Ai pierdut telefonul?** Intră cu parola și un cod de rezervă, apoi Setări → „Leagă alt telefon”. **Ai pierdut și codurile?** Pune în GitHub un
+`ADMIN_ACTIVARE` nou, publică, și reia de la pasul 2. Contul tău de GitHub e deci cheia de rezervă: protejează-l și pe el în doi pași.
 
 ## Monitorizare
 
@@ -188,6 +196,8 @@ Dacă hostul nu are PHP, site-ul funcționează normal, doar fără contor.
 | `FTP_SERVER_DIR` | `public_html/` (cu `/` la final) | nu (implicit `./`) |
 | `FTP_PORT` | `21` | nu |
 | `ADMIN_PASSWORD` | o parolă lungă, doar a ta | pentru panoul de administrare și previzualizarea poveștilor personalizate |
+| `ADMIN_ACTIVARE` | un cod de cel puțin 12 semne, altul decât parola | pentru panoul de administrare (leagă telefonul) |
+| `ADMIN_EMAIL` | adresa ta de mail | nu (avertizări despre intrările în panou) |
 
 Apoi rulează din nou workflow-ul **Publică site-ul** din tab-ul **Actions** (sau fă orice push).
 

@@ -140,6 +140,56 @@ test("rapoartele false nu ascund erorile adevărate: o cotă pe rețea, iar prim
   assert.equal(Object.values(readData("erori.json").grupuri).filter((g) => g.mesaj.startsWith("fals")).length, 3);
 });
 
+test("„Ți-a plăcut povestea?”: o dată pe zi; părerile greșite sunt refuzate, totalurile nu sunt publice", async () => {
+  forget(); wipe("pareri.json");
+  const vote = (nota, id = STORY.id) => send(`api/parere.php?id=${id}&nota=${nota}`);
+  const first = await vote(3);
+  assert.equal(first.status, 200);
+  assert.equal(first.data.numarat, true);
+  assert.equal((await vote(1)).data.numarat, false, "același vizitator, aceeași zi: nu se mai numără");
+  assert.equal((await vote(7)).status, 400);
+  assert.equal((await vote(3, "nu-exista")).status, 404);
+  assert.equal((await fetch(`${base}/api/parere.php`)).status, 405);
+  const v = await boss();
+  const { data: panel } = await v.fetch("api/admin.php?f=perioada&zile=7");
+  assert.ok(JSON.stringify(panel).includes(STORY.id));
+  assert.equal(readData("pareri.json").totaluri[STORY.id]["3"], 1);
+});
+
+test("rapoartele de erori: cele invalide se refuză; fără linkuri secrete, coduri din mailuri sau alt text din adresă", async () => {
+  forget(); wipe("erori.json");
+  assert.equal((await send("api/erori.php", { body: "nu e json" })).status, 400);
+  assert.equal((await fetch(`${base}/api/erori.php`)).status, 405);
+  const report = async (body) => (await send("api/erori.php", { body })).status;
+  assert.equal(await report({ tip: "js", mesaj: ["listă"] }), 400);
+  assert.equal(await report({ tip: "imagine", mesaj: "nu s-a încărcat stories/ana-k7p2qx/x.webp",
+    sursa: `${base}/api/previzualizare.php?id=ana-k7p2qx&f=x.webp`, pagina: "/poveste.html?x=1&id=ana-k7p2qx&y=2" }), 200);
+  assert.equal(await report({ tip: "audio", mesaj: "voce", sursa: "", pagina: `/poveste.html?x=1&id=${STORY.id}&secret=2` }), 200);
+  // codurile din mailuri stau după #: nu ajung în panou nici din pagină, nici din sursă, nici din mesaj
+  const code = "c0d5".repeat(16);
+  assert.equal(await report({ tip: "js", mesaj: `cod la ${base}/cont/#email-nou=${code} oprit`, sursa: `${base}/cont/#parola-noua=${code}`,
+    pagina: `/cont/#confirmare=${code}` }), 200);
+  assert.equal(await report({ tip: "js", mesaj: "a doua", sursa: `${base}/a.js?cheie=taina`, pagina: `/cont/?id=${STORY.id}#opreste-email=${code}&id=taina` }), 200);
+  for (const url of ["api/citiri.php?id[]=x", "api/parere.php?id[]=x&nota[]=3"]) assert.equal((await send(url)).status, 404, url);
+  const text = readFileSync(data("erori.json"), "utf-8");
+  assert.ok(!text.includes("k7p2qx") && !/secret=|c0d5|taina|10\.0\.0\.1/.test(text), text);
+  assert.ok(JSON.parse(text).grupuri && text.includes(STORY.id));
+  assert.ok(!text.includes("Array"), "fără avertismente PHP");
+});
+
+test("un fișier de date stricat se reface din copie, nu pornește de la zero", async () => {
+  await send("api/vizita.php", { body: { p: "acasa" } });
+  mkdirSync(data("copii"), { recursive: true });
+  writeFileSync(data("copii/citiri-2099-01-01.json"), JSON.stringify({ citiri: { [STORY.id]: 4321 }, zile: {} }));
+  writeFileSync(data("citiri.json"), '{"citiri": {"x": 1');
+  const reads = await (await fetch(`${base}/api/citiri.php`)).json();
+  assert.equal(reads.citiri[STORY.id], 4321);
+  assert.equal(readData("citiri.json").citiri[STORY.id], 4321);
+  assert.ok(readdirSync(data("")).some((name) => name.startsWith("citiri-stricat-")), "fișierul stricat se păstrează");
+  assert.ok(readdirSync(data("copii")).some((f) => f.startsWith("pareri-")), "copie zilnică pentru păreri");
+  wipe("copii/citiri-2099-01-01.json", "citiri.json", ...readdirSync(data("")).filter((f) => f.startsWith("citiri-stricat-")));
+});
+
 test("curățenia zilei: amprentele de ieri, copiile stricate vechi și fișierele panoului vechi dispar; datele adunate rămân", async () => {
   forget();
   for (const f of ["amprente-erori-2020-01-01.json", "sesiuni.json", "autentificare-incercari.json", "previzualizare-incercari.json", "citiri-stricat-2020-01-01.json", "vizite-stricat-2099-01-01.json"]) writeFileSync(data(f), "{}");

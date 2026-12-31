@@ -9,6 +9,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { test } from "./cadere.mjs";
+import { ADMIN, adminAccess, freshCode } from "./panou-fals.mjs";
 import { createHash } from "node:crypto";
 
 const require = createRequire(import.meta.url);
@@ -79,12 +80,8 @@ function addExtraStories(root) {
     Object.assign(story, { id, title: "Ana și steluța", personalized: { for: "Ana" }, approved });
     writeFileSync(file, JSON.stringify(story));
   }
-  const salt = "sare-de-test";
-  writeFileSync(join(root, "api/data/parola.json"),
-    JSON.stringify({ salt, hash: createHash("sha256").update(salt + PREVIEW_PASSWORD).digest("hex") }));
+  adminAccess(root);
 }
-
-const PREVIEW_PASSWORD = "parola-de-test";
 
 // corpul răspunsului se citește complet (altfel fetch din Node poate crăpa)
 async function drain(response) { await response.arrayBuffer(); return response; }
@@ -364,7 +361,7 @@ for (const [name, viewport] of [["telefon", [390, 844]], ["telefon mic", [360, 6
 }
 
 test("securitate: fiecare pagină are politica de conținut (doar fișiere proprii, fără scripturi din pagină)", async () => {
-  for (const url of ["", "povesti/", "jocuri/", "invata/", "poveste.html", "confidentialitate.html", "despre.html", "admin.html", `p/${STORY.id}.html`]) {
+  for (const url of ["", "povesti/", "jocuri/", "invata/", "poveste.html", "confidentialitate.html", "despre.html", "admin/", `p/${STORY.id}.html`]) {
     const html = await (await fetch(`${BASE}/${url}`)).text();
     const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/);
     assert.ok(csp, `${url || "/"}: lipsește politica`);
@@ -1055,13 +1052,14 @@ test("povești personalizate: link secret, în afara bibliotecii, previzualizare
   await p.goto(`${BASE}/poveste.html?id=test-ana-k7p2qx`);
   await p.waitForSelector(".reader-error");
   await p.goto(`${BASE}/poveste.html?previzualizare=test-ana-k7p2qx`);
-  await p.waitForSelector(".preview-login input[type=password]");
-  assert.ok(!(await p.textContent("body")).includes("Ana și steluța"), "fără parolă nu se vede nimic din poveste");
-  await p.fill(".preview-login input", "gresit");
-  await p.click(".preview-login button");
-  await p.waitForSelector("text=Parola nu este corectă");
-  await p.fill(".preview-login input", PREVIEW_PASSWORD);
-  await p.click(".preview-login button");
+  await p.getByRole("link", { name: "Deschide panoul" }).waitFor();
+  assert.ok(!(await p.textContent("body")).includes("Ana și steluța"), "fără panou nu se vede nimic din poveste");
+  await p.goto(`${BASE}/admin/`);
+  await p.fill("[name=parola]", ADMIN);
+  await p.fill("[name=cod]", freshCode(site));
+  await p.keyboard.press("Enter");
+  await p.waitForSelector('#continut[data-pagina="azi"]');
+  await p.goto(`${BASE}/poveste.html?previzualizare=test-ana-k7p2qx`);
   await p.waitForSelector(".preview-banner");
   assert.match(await p.textContent(".preview-banner"), /Ana/);
   assert.equal(await p.getAttribute('meta[name="robots"]', "content"), "noindex, nofollow");

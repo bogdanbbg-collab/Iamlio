@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { ADMIN, cleanup, fakeSmtp, fakeStripe, freePort, prepareSite, sql, startPhp, writeSecrets } from "./conturi-fals.mjs";
+import { freshCode } from "./panou-fals.mjs";
 
 const require = createRequire(import.meta.url);
 const ENGINE = process.env.BROWSER || "chromium";
@@ -32,53 +33,83 @@ async function start(mode) {
   return { base, site };
 }
 
-async function login(base, options) {
+async function login({ base, site }, options) {
   const page = await browser.newPage(options);
-  await page.goto(`${base}/admin.html`);
-  await page.fill("#password", ADMIN);
-  await page.click("#login button");
+  await page.goto(`${base}/admin/`);
+  await page.fill("[name=parola]", ADMIN);
+  await page.fill("[name=cod]", freshCode(site));
+  await page.keyboard.press("Enter");
+  await page.waitForSelector('#continut[data-pagina="azi"]');
+  await page.evaluate(() => { location.hash = "useri"; });
+  await page.waitForSelector('#continut[data-pagina="useri"]');
   return page;
 }
+const card = (page, text) => page.locator(".card", { hasText: text });
 
-test("panoul: la „oprit” secțiunea nu se vede", async () => {
-  const { base } = await start("oprit");
-  const page = await login(base);
-  await page.locator("#usage-title").waitFor();
-  assert.equal(await page.locator("#accounts-card").isVisible(), false);
+test("panoul: la „oprit” secțiunea spune doar că sunt oprite", async () => {
+  const page = await login(await start("oprit"));
+  await page.getByText("Conturile sunt oprite").waitFor();
+  assert.equal(await page.locator("#continut .card").count(), 1);
   await page.close();
 });
 
 test("panoul: proba, „Pregătește Stripe”, mailul de probă și cererile de retragere, pe telefon și fără greșeli de accesibilitate", async () => {
-  const { base, site } = await start("proba");
-  const page = await login(base, { viewport: { width: 390, height: 800 } });
-  const card = page.locator("#accounts-card"), message = page.locator("#accounts-message");
-  await card.getByText("Stripe nu e încă pregătit").waitFor();
-  await card.getByRole("button", { name: "Pregătește Stripe" }).click();
+  const where = await start("proba"), { site } = where;
+  const page = await login(where, { viewport: { width: 390, height: 800 } });
+  const state = card(page, "Conturi și plăți: starea"), message = page.locator("#anunt"), dialog = page.locator("#dialog");
+  await state.getByText("încă nu").waitFor();
+  await state.getByRole("button", { name: "Pregătește Stripe" }).click();
   await message.filter({ hasText: "Stripe" }).waitFor();
-  await card.getByText("Stripe nu e încă pregătit").waitFor({ state: "detached" });
-  await card.getByRole("button", { name: "Intră în proba abonamentului" }).click();
-  await card.getByRole("button", { name: "Ieși din proba abonamentului" }).waitFor();
+  await state.getByText("încă nu").waitFor({ state: "detached" });
+  await state.getByRole("button", { name: "Intră în probă" }).click();
+  await state.getByRole("button", { name: "Ieși din probă" }).waitFor();
   assert.ok((await page.context().cookies()).some((c) => c.name === "iamlio_proba" && c.httpOnly));
-  page.once("dialog", (d) => d.accept("proprietar@exemplu.ro"));
-  await card.getByRole("button", { name: "Trimite un mail de probă" }).click();
+  await state.getByRole("button", { name: "Trimite un mail de probă" }).click();
+  await dialog.getByLabel("Către ce adresă?").fill("proprietar@exemplu.ro");
+  await dialog.getByRole("button", { name: "Trimite" }).click();
   await smtp.wait("proprietar@exemplu.ro", /Mail de probă/);
+  await dialog.waitFor({ state: "hidden" });
   sql(site, "INSERT INTO retrageri (id, nume, email, live, abonamente, din_cont, creat, stare) VALUES ('AB12CD34', '<b>X</b>', 'client@exemplu.ro', 0, NULL, 0, ?, 'noua')", [Math.floor(Date.now() / 1000)]);
   sql(site, "INSERT INTO setari (cheie, valoare) VALUES ('mail_limita_resetare', ?)", [String(Math.floor(Date.now() / 1000))]);
   sql(site, "INSERT INTO contestatii (id, live, client, creat, verificat) VALUES ('dp_x', 0, 'cus_contestat', ?, 0)", [Math.floor(Date.now() / 1000)]);
   await page.reload();
-  await card.getByText("AB12CD34").waitFor();
-  await card.getByText("limita de mailuri (resetare)").waitFor();
-  await card.getByText("cus_contestat").waitFor();
-  assert.ok(!(await card.innerText()).includes("client@exemplu.ro"));
+  const requests = card(page, "Cereri de retragere");
+  await requests.getByText("AB12CD34").waitFor();
+  await state.getByText("Limita de mailuri atinsă").waitFor();
+  await page.getByText("cus_contestat").waitFor();
+  assert.ok(!(await page.innerText("#continut")).includes("client@exemplu.ro"));
   const width = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   assert.ok(width <= 0, `pagina iese din ecran cu ${width}px`);
   await page.evaluate(readFileSync(require.resolve("axe-core/axe.min.js"), "utf-8"));
-  const { violations } = await page.evaluate(() => window.axe.run("#accounts-card"));
-  assert.deepEqual(violations.map((v) => `${v.id}: ${v.nodes[0].html}`), []);
-  if (process.env.CAPTURI) await card.screenshot({ path: `${process.env.CAPTURI}/panou.png` });
-  page.once("dialog", (d) => d.accept());
-  await card.getByRole("button", { name: "Închide cererea" }).click();
-  await card.getByRole("cell", { name: "închisă", exact: true }).waitFor();
+  const { violations } = await page.evaluate(() => window.axe.run("#panou"));
+  assert.deepEqual(violations.filter((v) => v.id !== "region").map((v) => `${v.id}: ${v.nodes[0].html}`), []);
+  if (process.env.CAPTURI) await page.screenshot({ path: `${process.env.CAPTURI}/useri-proba-390.png`, fullPage: true });
+  await page.evaluate(() => { location.hash = "azi"; });
+  await page.getByRole("link", { name: /cerere de retragere așteaptă/ }).click();
+  await requests.getByRole("button", { name: "Închide cererea" }).click();
+  await dialog.getByRole("button", { name: "Închide cererea" }).click();
+  await requests.getByText("închisă", { exact: true }).waitFor();
+  await page.close();
+});
+
+test("panoul: un cont căutat după adresă se vede fără parolă sau progres și se poate șterge doar cu adresa scrisă, parola și un cod", async () => {
+  const where = await start("pornit"), { site } = where, now = Math.floor(Date.now() / 1000);
+  for (let i = 0; i < 40; i++) {
+    sql(site, "INSERT INTO utilizatori (id, email, parola, email_confirmat, creat, acord_versiune, acord_timp, stare) VALUES (?, ?, 'x', ?, ?, '1', 1, 'activ')", [`utilizator-de-test-${i}`.padEnd(32, "x"), `parinte${i}@exemplu.ro`, i % 5 ? now : null, now - i * i * 1800]);
+  }
+  const page = await login(where, { viewport: { width: 1440, height: 900 } });
+  assert.match(await page.locator(".cifra", { hasText: "Conturi confirmate" }).innerText(), /32/);
+  await page.getByLabel("Adresa de mail a contului, întreagă").fill("parinte3@exemplu.ro");
+  await page.getByRole("button", { name: "Caută" }).click();
+  await page.locator(".fisa").getByText("parinte3@exemplu.ro").waitFor();
+  if (process.env.CAPTURI) await page.screenshot({ path: `${process.env.CAPTURI}/useri-pornit-1440.png`, fullPage: true });
+  await page.getByRole("button", { name: "Șterge contul…" }).click();
+  await page.getByLabel(/Scrie adresa contului/).fill("parinte3@exemplu.ro");
+  await page.fill("#dialog [name=parola]", ADMIN);
+  await page.fill("#dialog [name=cod]", freshCode(site));
+  await page.locator("#dialog button[type=submit]").click();
+  await page.getByText("Contul s-a șters").waitFor();
+  assert.equal(sql(site, "SELECT COUNT(*) AS n FROM utilizatori WHERE email = 'parinte3@exemplu.ro'")[0].n, 0);
   await page.close();
 });
 

@@ -102,9 +102,14 @@ confirmă; cercul se repetă până nu mai rămâne nimic grav. Agenții sunt î
   - `404.html` — „Ne-am rătăcit!”, arătată de server la adrese greșite (`ErrorDocument` în `.htaccess`)
   - `assets/lio-replici.json` — ce spune Lio când e atins pe pagina principală
   - `api/citiri.php` — contorul „citită de X ori” (PHP; datele stau în `api/data/citiri.json` pe server)
-  - `admin.html` + `assets/js/admin.js` + `api/admin.php` — panoul de administrare (vizite, citiri, erori, consum și cote; parola
-    `ADMIN_PASSWORD`); `api/vizita.php` și `api/erori.php` primesc vizitele și erorile (doar totaluri, fără date personale)
-  - `api/previzualizare.php` — previzualizarea poveștilor personalizate neaprobate, cu aceeași parolă (`comun.php`: funcții comune)
+  - `admin/index.html` + `assets/js/panou.js`, `panou-grafice.js`, `panou-qr.js` + `assets/css/panou.css` — panoul de administrare, la
+    `/admin/`; serverul lui: `api/admin.php` (rutele), `api/paza.php` (intrarea în doi pași, sesiunile, limitele, jurnalul),
+    `api/admin-cifre.php`, `api/admin-useri.php`; contractul: `planificare/admin/SPEC.md`. Secretele: `ADMIN_PASSWORD` și `ADMIN_ACTIVARE`
+    (fără ele panoul spune doar ce lipsește), opțional `ADMIN_EMAIL`
+  - `assets/js/masurare.js` + `api/masurare.php`, `api/masuratori.php` — ce se numără pentru panou (surse, dispozitive, ore, activități, foi,
+    viteză); `api/vizita.php` și `api/erori.php` primesc vizitele și erorile: doar totaluri pe zi, fără date personale
+  - `api/previzualizare.php` — previzualizarea poveștilor neaprobate, cu sesiunea panoului (`comun.php`: funcții comune)
+  - `api/.htaccess` — din `api/` se pot deschide doar fișierele de pe listă: unul nou, chemat din browser, se adaugă acolo
   - `api/cont.php`, `api/abonament.php`, `api/stripe.php`, `api/continut.php` (și ajutoarele lor: `seif`, `baza`, `conturi`, `stripe-client`, `mailuri`, `progres`,
     `intretinere`, `admin-conturi`) — conturile și abonamentul; contractul: `planificare/conturi/SPEC.md`. Oprite cât timp variabila `ABONAMENT` nu e
     `proba` sau `pornit`
