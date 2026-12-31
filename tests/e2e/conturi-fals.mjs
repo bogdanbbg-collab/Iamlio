@@ -202,7 +202,7 @@ export async function fakeStripe(key = "sk_test_fals") {
 // ---------- serverul de mail ----------
 
 export async function fakeSmtp() {
-  const m = { mails: [], refuse: false };
+  const m = { mails: [], refuse: false, onMail: null };
   const server = net.createServer((socket) => {
     let text = "", data = false, login = 0;
     const say = (line) => socket.write(`${line}\r\n`);
@@ -215,6 +215,7 @@ export async function fakeSmtp() {
           const end = text.indexOf("\r\n.\r\n");
           if (end < 0) return;
           m.mails.push(readMail(text.slice(0, end)));
+          if (m.onMail) m.onMail(m.mails.at(-1));
           text = text.slice(end + 5);
           data = false;
           say("250 primit");

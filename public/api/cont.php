@@ -124,7 +124,7 @@ switch ($functie) {
     // Doar adresa. Parola o alege cine deschide mailul (la `confirmare`): cine scrie adresa altuia nu rămâne cu nimic.
     case 'inregistrare':
         cerere_buna();
-        limita_cererilor_de_mail('inregistrare', 60);
+        limita_cererilor_de_mail('inregistrare');
         $date = corp_json();
         $email = email_curat(camp($date, 'email'));
         if ($email === '') {
@@ -133,7 +133,7 @@ switch ($functie) {
         if (($date['termeni'] ?? null) !== true) {
             eroare(400, 'termeni', 'Ca să faci contul, trebuie să fii de acord cu termenii.', 'termeni');
         }
-        if (plafon_mail_atins('confirmare') || !loc_pentru_inregistrare()) { // înainte de a căuta adresa: răspunsul e la fel pentru oricine
+        if (!loc_de_mail('inregistrare', $email) || !loc_pentru_inregistrare()) { // înainte de a căuta adresa: răspunsul e la fel pentru oricine
             eroare(503, 'indisponibil', 'Sunt prea multe înregistrări acum. Mai încearcă peste câteva ore.');
         }
         $existent = un_rand('SELECT id, email_confirmat FROM utilizatori WHERE email = ?', [$email]);
@@ -159,8 +159,9 @@ switch ($functie) {
 
     case 'retrimite':
         cerere_buna();
-        limita_cererilor_de_mail('retrimite', 60);
+        limita_cererilor_de_mail('retrimite');
         $email = email_curat(camp(corp_json(), 'email'));
+        cere_loc_de_mail('inregistrare', $email);
         $gasit = $email === '' ? null : un_rand('SELECT id, email_confirmat FROM utilizatori WHERE email = ? AND sters IS NULL', [$email]);
         // un cont deja gata nu mai are ce confirma: mailul îi spune cum intră. Răspunsul e la fel pentru oricine
         $fel = $gasit && $gasit['email_confirmat'] !== null ? 'ai-deja-cont' : 'confirmare';
@@ -347,12 +348,13 @@ switch ($functie) {
 
     case 'parola-uitata':
         cerere_buna();
-        limita_cererilor_de_mail('parola-uitata', 60);
+        limita_resetarilor();
         $email = email_curat(camp(corp_json(), 'email'));
+        cere_loc_de_mail('resetare', $email);
         $gasit = $email === '' ? null : un_rand('SELECT id, email_confirmat FROM utilizatori WHERE email = ? AND sters IS NULL', [$email]);
         // o înregistrare neterminată nu are încă parolă: primește din nou linkul de confirmare, unde o alege
         $fel = $gasit && $gasit['email_confirmat'] === null ? 'confirmare' : 'resetare';
-        if ($gasit && voie_mail($fel, $email)) {
+        if ($gasit && voie_mail('resetare', $email)) { // oricare din ele: s-a cerut de aici
             pune_mail($email, $fel, [], $gasit['id']);
         }
         raspuns_neutru($inceput, $dupa);

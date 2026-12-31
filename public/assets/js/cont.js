@@ -371,12 +371,14 @@
     return page === "abonament/" ? state.autentificat : true; // la intrare, parola e poarta
   }
 
-  document.addEventListener("click", function (event) {
+  function toGate(event) {
     var node = event.target.closest && event.target.closest("a[href]");
-    if (!on || !node || event.defaultPrevented || event.button || grown() || !guarded(node)) return;
-    event.preventDefault(); // și cu Ctrl: o filă nouă ar ocoli poarta
+    if (!on || !node || event.defaultPrevented || event.button > 1 || grown() || !guarded(node)) return;
+    event.preventDefault(); // și cu Ctrl sau cu rotița: o filă nouă ar ocoli poarta
     toParents(node.href);
-  });
+  }
+  document.addEventListener("click", toGate);
+  document.addEventListener("auxclick", toGate);
 
   function toParents(path) { gate(function () { goTo(path); }); }
 

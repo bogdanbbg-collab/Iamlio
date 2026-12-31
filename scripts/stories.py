@@ -48,6 +48,7 @@ STORIES_DIR = ROOT / "public" / "stories"
 INDEX_FILE = STORIES_DIR / "index.json"
 LIO_LINES_FILE = ROOT / "public" / "assets" / "lio-replici.json"
 LIO_AUDIO_DIR = ROOT / "public" / "assets" / "audio"
+SERVER_DATA_DIR = ROOT / "public" / "api" / "data"
 GAMES_LINES_FILE = ROOT / "public" / "assets" / "jocuri-replici.json"
 GAMES_AUDIO_DIR = LIO_AUDIO_DIR / "jocuri"
 LESSONS_AUDIO_DIR = LIO_AUDIO_DIR / "invata"
@@ -856,6 +857,9 @@ def staging_ignore(directory, names):
     skipped = [n for n in names if (directory / n).is_symlink()]
     if directory == LIO_AUDIO_DIR or LIO_AUDIO_DIR in directory.parents:
         skipped += [n for n in names if n in voce.RETIRED_VOICES and n not in skipped]
+    if directory == SERVER_DATA_DIR:
+        # ce a scris un server pornit local (chei, baza de date, contoare) nu pleacă de pe calculator; în git e doar .htaccess
+        skipped += [n for n in names if n != ".htaccess" and n not in skipped]
     if STORIES_DIR in directory.parents:
         story_root = STORIES_DIR / directory.relative_to(STORIES_DIR).parts[0]
         skipped += [n for n in story_ignore(directory, names, story_root) if n not in skipped]

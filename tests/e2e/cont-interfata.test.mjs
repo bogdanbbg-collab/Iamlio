@@ -586,6 +586,32 @@ test("emailul nou se confirmă și schimbarea se poate opri, și fără intrare 
   await closeAll();
 });
 
+test("clicul pe rotiță nu deschide prețul sau contul într-o filă nouă", async () => {
+  const p = await open("/jocuri/");
+  const link = p.locator('a[href*="abonament/"], a[href*="cont/"]').first();
+  await link.scrollIntoViewIfNeeded();
+  await link.click({ button: "middle" });
+  await p.locator(".e-poarta").waitFor();
+  await p.waitForTimeout(300);
+  assert.equal(p.context().pages().length, 1);
+  await closeAll();
+});
+
+test("limita de mailuri pe zi (503): mesajul serverului se vede la parola uitată și la confirmare", async () => {
+  const p = await open("/cont/");
+  const text = "Sunt prea multe cereri acum și nu pot trimite mailul.";
+  await p.route(/f=(parola-uitata|retrimite)/, (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ eroare: "indisponibil", mesaj: text }) }));
+  for (const [hash, title] of [["#parola-uitata", "Ai uitat parola?"], ["#retrimite", "Încă un mail de confirmare"]]) {
+    await p.goto(`${on.adresa}/cont/${hash}`);
+    await heading(p, title);
+    await p.fill("[name=email]", NOU);
+    await p.press("[name=email]", "Enter");
+    await p.locator(".cont-stare", { hasText: text }).waitFor();
+    await heading(p, title);
+  }
+  await closeAll();
+});
+
 test("intrare greșită, cod expirat, parolă uitată și nouă", async () => {
   const p = await open("/cont/");
   await heading(p, "Intră în cont");
