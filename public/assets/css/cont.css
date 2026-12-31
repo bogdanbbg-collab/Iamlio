@@ -291,3 +291,9 @@
 }
 /* finalul unei lecții fără „Continuă” (următoarea e încuiată): abțibildul lasă loc butonului „Pentru părinți” */
 @media (orientation: portrait) and (max-height: 760px) { .area-final:not(.are-urmator):has(.buton-parinti) .final-sticker { font-size: min(15vh, 9rem); } }
+
+/* Pe telefon plăcile jocurilor sunt late și scunde: eticheta stă sub desen, nu peste el */
+@media (max-width: 600px) {
+  .tile-scene:has(.e-gratuit) { align-content: center; row-gap: 4px; }
+  .tile-scene .e-gratuit { position: static; }
+}

@@ -262,7 +262,7 @@
   // Unde ajunge omul și cât mai are: 1 emailul, 2 parola, 3 cardul (doar pentru accesul complet).
   function steps(now) {
     var list = el("ol", "pasi");
-    ["emailul", "parola", "cardul, 0 lei azi"].forEach(function (text, i) {
+    ["emailul", "parola", "cardul, 0 lei azi la prima probă"].forEach(function (text, i) {
       var item = el("li", i + 1 < now ? "e-gata" : "", text);
       if (i + 1 === now) item.setAttribute("aria-current", "step");
       list.appendChild(item);

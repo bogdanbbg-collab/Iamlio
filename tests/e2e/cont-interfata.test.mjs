@@ -478,6 +478,7 @@ test("bun venit: la intrarea în meniuri, o dată pe zi, cu cifrele site-ului; f
   assert.ok(!/\blei\b|RON|9,99|zile gratuit|cumpăr|plăt/i.test(text), text);
   await audit(p, "bun venit");
   await p.getByText("Mai târziu").click();
+  await p.evaluate(() => Cont.still()); // pasul ferestrei iese din istoric; o reîncărcare chiar atunci s-ar anula
   await p.reload();
   await p.waitForTimeout(2300);
   assert.equal(await p.locator(".cont-fereastra").count(), 0, "o dată pe zi");
