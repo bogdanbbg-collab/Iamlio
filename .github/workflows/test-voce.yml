@@ -11,7 +11,7 @@ on:
         default: ""
 
       doar:
-        description: "la „teste”: doar testele cu acest text în nume (gol = toate)"
+        description: "la „teste”: doar testele cu acest text în nume (gol = toate; conturi = doar testele conturilor)"
         required: false
         default: ""
 
@@ -54,13 +54,14 @@ jobs:
       - name: Teste în browser
         run: |
           python scripts/stories.py stage
+          if [ "$NUME" = conturi ]; then node --test --test-concurrency=1 tests/e2e/cont*.test.mjs; exit; fi
           node --test --test-concurrency=1 --test-name-pattern="$NUME" tests/e2e/silabe.test.mjs tests/e2e/jocuri.test.mjs
         env:
           BROWSER: ${{ matrix.browser }}
           NUME: ${{ inputs.doar || '.' }}
           LECTII: "0" # fără jucatul tuturor lecțiilor; acela e la publicare
       - name: Lecțiile cu mecanici, jucate cap-coadă
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && inputs.doar != 'conturi' }}
         run: |
           DOAR=$(python -c "import glob, json; print(','.join(x['id'] for f in glob.glob('public/assets/lectii/*-?-?.json') for x in json.load(open(f))['lectii'] if x.get('practica')))")
           DOAR="$DOAR" node --test --test-name-pattern="lecții, " tests/e2e/jocuri.test.mjs
