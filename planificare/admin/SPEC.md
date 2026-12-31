@@ -8,6 +8,7 @@ apoi detaliul.
 - **Copiii nu se urmăresc.** Doar totaluri pe zi; niciun cookie pentru vizitatori, nicio adresă IP păstrată, niciun istoric al unui copil, nimic
   trimis altcuiva. **O singură regulă:** orice număr de vizitatori de la 1 la 4 (total, pe zi, pe oră, pe dispozitiv, pe pagină) se arată ca
   „sub 5”, în panou și în CSV; regula e scrisă și în panou.
+  Mediile și procentele nu dau de gol un număr ascuns: media devine „sub 5”, procentul e o margine („cel puțin”, „cel mult”).
 - Mărimi mărginite: doar id-uri din listele site-ului, limită pe rețea, fișiere care nu cresc fără sfârșit (400 de zile, apoi luni; citirile pe
   povești 120 de zile sau mai puțin dacă fișierul trece de 4 MB, apoi luni, plus totalul fiecărei zile).
 - Merge și cu conturile oprite. Datele vechi (vizite, citiri, păreri) rămân și se citesc.
@@ -53,8 +54,9 @@ apoi detaliul.
 - **Sesiuni pe server**, doar ca amprente: 30 de minute nefolosite, 12 ore în total, listă și „Închide celelalte”. Cookie-uri `__Host-`, HttpOnly,
   Secure, SameSite=Strict. O parolă nouă închide tot.
 - **Limite**, pe oră: 10 greșeli pe rețea, 10 pe un dispozitiv cunoscut, 40 în total (400 cât telefonul nu e legat). Greșelile altora nu îl pot
-  opri pe proprietar: dispozitivul cunoscut are limita lui, iar un cod de rezervă adevărat trece de total; unul ghicit intră în el. Un străin
-  nu află dacă telefonul e legat. Același mesaj la orice greșeală.
+  opri pe proprietar: dispozitivul cunoscut are limita lui, iar un cod de rezervă adevărat trece de total; unul ghicit intră în el. Același
+  mesaj la orice greșeală, iar panoul nu spune dacă telefonul e legat; se poate deduce doar din limita totală (la câte greșeli se oprește), ceea
+  ce nu ajută la intrare. La legare, totalul pornește de la zero.
 - **Acțiunile**: doar POST cu JSON, origine bună și semnul sesiunii; cele din `ACTIUNI_GRAVE` cer din nou parola și un cod nou.
 - **Jurnal** doar cu adăugare, fără IP, parole sau coduri: numai fapte făcute cu o sesiune, cu rezultatul lor („reușit” sau „încercare nereușită”).
   Intrările greșite stau separat (`admin-greseli.json`), un rând pe oră.

@@ -205,3 +205,9 @@ function numar_mic($n)
 {
     return $n > 0 && $n < 5 ? 'sub 5' : $n;
 }
+
+// Pentru procente: un număr ascuns intră în calcul ca 4, ca procentul să nu îl dea de gol (panoul scrie atunci „cel mult” sau „cel puțin”).
+function numar_ascuns($n)
+{
+    return $n > 0 && $n < 5 ? 4 : $n;
+}

@@ -168,7 +168,8 @@ function cifre_perioada($zile)
     };
     $medie = []; // a zilelor întregi, fără azi
     foreach (NUMARATE as $cheie) {
-        $medie[$cheie] = count($serie) > 1 ? round(array_sum(array_column(array_slice($serie, 0, -1), $cheie)) / (count($serie) - 1), 1) : null;
+        $suma = array_sum(array_column(array_slice($serie, 0, -1), $cheie));
+        $medie[$cheie] = count($serie) < 2 ? null : (is_string(numar_mic($suma)) ? numar_mic($suma) : round($suma / (count($serie) - 1), 1));
     }
     $situri = $m['t'] ?? [];
     arsort($situri);
@@ -211,6 +212,7 @@ function povestile($citiri, $m)
         $citite = (int) $foi[0];
         $rand = ['citiri' => numar_mic($citiri[$id] ?? 0), 'deschise' => numar_mic($citite), 'terminate' => numar_mic((int) end($foi)), 'procent' => null, 'oprire' => null, 'foi' => []];
         if ($citite >= PUTINE) {
+            $foi = array_map('numar_ascuns', $foi);
             $rand['procent'] = min(100, (int) round(100 * end($foi) / $citite));
             $rand['foi'] = array_map(function ($n) use ($citite) { return min(100, (int) round(100 * $n / $citite)); }, $foi);
             $pierduti = [0];
@@ -234,7 +236,7 @@ function activitatile($m)
     foreach ($m['a'] ?? [] as $id => $n) {
         list($incepute, $terminate, $greseli, $cu_durata, $secunde) = $n;
         $out[$id] = ['incepute' => numar_mic($incepute), 'terminate' => numar_mic($terminate),
-            'renunta' => $incepute >= PUTINE ? max(0, (int) round(100 * ($incepute - $terminate) / $incepute)) : null,
+            'renunta' => $incepute >= PUTINE ? max(0, (int) round(100 * ($incepute - numar_ascuns($terminate)) / $incepute)) : null,
             'greseli' => $terminate >= PUTINE ? round($greseli / $terminate, 1) : null,
             'minute' => $cu_durata >= PUTINE ? round($secunde / $cu_durata / 60, 1) : null];
     }

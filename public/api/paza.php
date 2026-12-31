@@ -398,6 +398,17 @@ function numara_incercarea($cu_rezerva = false, $in_panou = false)
     };
 }
 
+// La legarea telefonului, limita totală coboară: greșelile strânse sub limita largă de dinainte nu se mai socotesc.
+function uita_totalul()
+{
+    $lacat = lock_resource('admin-incercari');
+    $fisier = data_path('admin-incercari.json');
+    $date = read_json_file($fisier);
+    unset($date['locuri']['total']);
+    write_json_atomic($fisier, $date);
+    fclose($lacat);
+}
+
 // Întârzierea crește cu greșelile, iar de la GRESELI_MAIL pe oră pleacă un mail (cel mult unul la șase ore).
 function dupa_o_greseala($fisier)
 {

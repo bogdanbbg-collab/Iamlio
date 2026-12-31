@@ -347,9 +347,7 @@
           Grafice.lines({ nume: "Cât la sută ajung la fiecare foaie", cand: "Foaia", format: function (v) { return number(v) + "%"; }, etichete: row.foi.map(function (_, i) { return i === 0 ? "copertă" : String(i); }), titluri: row.foi.map(function (_, i) { return sheet(i, last); }), serii: [{ nume: "Ajung aici", valori: row.foi }] })));
         reveal(sheets.firstChild);
       }
-      var read = 0, done = 0;
-      rows.forEach(function (r) { if (r.procent !== null) { read += r.deschise; done += r.deschise * r.procent / 100; } });
-      var percent = read ? Math.round(100 * done / read) : null;
+      var percent = p.acum.povesti > 0 && p.acum.povesti_terminate >= 0 ? Math.min(100, Math.round(100 * p.acum.povesti_terminate / p.acum.povesti)) : null;
       return [
         grid("cifre", versus(p, "Povești deschise", "povesti"), versus(p, "Povești terminate", "povesti_terminate"), tile("Ajung la final", percent === null ? null : percent + "%", h("p.tendinta", null, "din cele deschise")), versus(p, "Contorul public", "citiri")),
         since(p), h("p.nota", null, "„Deschise” și „terminate” se numără din foile văzute: coperta și „Sfârșit”. Contorul public e cel scris pe site, „citită de X ori”: merge de la lansare și numără altfel, deci nu se compară cu ele. " + compared(p)),
@@ -358,7 +356,7 @@
           { t: "Povestea", v: function (r) { return r.titlu; }, c: function (r) { return h("a", { href: "poveste.html?id=" + encodeURIComponent(r.id), target: "_blank", rel: "noopener" }, r.titlu); } },
           { t: "Deschisă", nr: true, v: function (r) { return r.deschise; } },
           { t: "Terminată", nr: true, v: function (r) { return r.terminate; } },
-          { t: "Ajung la final", nr: true, v: function (r) { return r.procent; }, c: function (r) { return r.procent === null ? "–" : r.procent + "%"; } },
+          { t: "Ajung la final", nr: true, v: function (r) { return r.procent; }, c: function (r) { return r.procent === null ? "–" : (r.terminate === "sub 5" ? "cel mult " : "") + r.procent + "%"; } },
           { t: "Cei mai mulți se opresc", v: function (r) { return r.oprire ? r.oprire.procent : null; }, c: function (r) {
             return r.oprire ? h("button.legatura", { type: "button", onclick: function () { open(r); } }, sheet(r.oprire.foaia, r.foi.length - 1) + " (" + r.oprire.procent + "%)") : "–"; } },
           { t: "Părerea copiilor", nr: true, v: function (r) { return r.media; }, c: function (r) { return r.total ? "😍 " + (r.voturi[3] || 0) + "  🙂 " + (r.voturi[2] || 0) + "  😐 " + (r.voturi[1] || 0) : "–"; } },
@@ -370,6 +368,8 @@
   var HARD = { renunta: 40, greseli: 4 }; // de la atâtea, o activitate intră la „prea grele”
   function isHard(r) { return Boolean(r) && (r.renunta >= HARD.renunta || r.greseli >= HARD.greseli); }
 
+  function atLeast(r) { return r.terminate === "sub 5" ? "cel puțin " : ""; } // cele terminate se ascund, deci și procentul e o margine
+
   function viewActivitati() {
     return Promise.all([figures(period), activityNames()]).then(function (all) {
       var p = all[0], rows = all[1].map(function (x) { return Object.assign({ incepute: 0, terminate: 0, renunta: null, greseli: null, minute: null }, p.activitati[x.id], x); });
@@ -380,7 +380,7 @@
         holder.replaceChildren(table("Jocuri și lecții", [
           { t: "Activitatea", v: function (r) { return r.titlu; } }, { t: "Vârsta", v: function (r) { return r.varsta; } },
           { t: "Începută", nr: true, v: function (r) { return r.incepute; } }, { t: "Terminată", nr: true, v: function (r) { return r.terminate; } },
-          { t: "Renunță", nr: true, v: function (r) { return r.renunta; }, c: function (r) { return r.renunta === null ? "–" : r.renunta + "%"; } },
+          { t: "Renunță", nr: true, v: function (r) { return r.renunta; }, c: function (r) { return r.renunta === null ? "–" : atLeast(r) + r.renunta + "%"; } },
           { t: "Greșeli", nr: true, v: function (r) { return r.greseli; } }, { t: "Minute", nr: true, v: function (r) { return r.minute; } }],
         rows.filter(function (r) { return (!kind || r.fel === kind) && (!age || r.varsta === age); }), { sortare: 2, cauta: "Caută un joc sau o lecție", limita: 20 }));
       }
@@ -393,7 +393,7 @@
         since(p), h("p.nota", null, compared(p)),
         grid("doua",
           card("Prea grele", "Renunță " + HARD.renunta + "% sau mai mult, ori sunt în medie " + HARD.greseli + " greșeli sau mai multe.", hard.length ? h("ul.lista", null, hard.slice(0, 8).map(function (r) {
-            return h("li", null, h("b", null, r.titlu), h("span", null, "renunță " + number(r.renunta) + "% · " + number(r.greseli) + " greșeli · " + r.varsta + " ani")); }), hard.length > 8 ? h("li", null, h("span", null, "și încă " + (hard.length - 8) + ": sortează tabelul de mai jos după „Renunță” sau „Greșeli”")) : null) : empty("Niciuna, din cele jucate de cel puțin 5 ori.")),
+            return h("li", null, h("b", null, r.titlu), h("span", null, "renunță " + atLeast(r) + number(r.renunta) + "% · " + number(r.greseli) + " greșeli · " + r.varsta + " ani")); }), hard.length > 8 ? h("li", null, h("span", null, "și încă " + (hard.length - 8) + ": sortează tabelul de mai jos după „Renunță” sau „Greșeli”")) : null) : empty("Niciuna, din cele jucate de cel puțin 5 ori.")),
           card("Nejucate", many(never.length, "activitate", "activități") + " în perioada aleasă.", never.length ? h("details.lista-lunga", null, h("summary", null, "Arată lista"), h("ul.lista", null, never.map(function (r) { return h("li", null, h("b", null, r.titlu), h("span", null, r.fel + " · " + r.varsta + " ani")); }))) : empty("Toate au fost încercate."))),
         card("Pe fiecare nivel și lecție", "Greșelile și minutele sunt medii, pentru cele terminate. " + RULE, h("div.filtre", null,
           pick("Ce", [["", "Toate"], ["Joc", "Jocuri"], ["Lecție", "Lecții"]], function (v) { kind = v; }), pick("Vârsta", [["", "Toate"], ["3-4", "3–4 ani"], ["5-6", "5–6 ani"], ["7-8", "7–8 ani"]], function (v) { age = v; })), holder, csv("activitati"))

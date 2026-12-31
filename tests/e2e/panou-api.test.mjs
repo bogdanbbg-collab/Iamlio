@@ -302,8 +302,12 @@ test("prima intrare: parola și codul de activare, apoi telefonul; codurile de r
   assert.equal((await v.fetch("api/admin.php")).status, 401, "fără telefon nu se vede nimic");
   assert.equal((await v.fetch("api/previzualizare.php?id=x&f=story.json")).status, 401);
   assert.equal((await v.admin("legare", { cod: "000000" })).status, 400);
+  const tries = readData("admin-incercari.json");
+  tries.locuri.total = [Math.floor(Date.now() / 1000), 60];
+  writeFileSync(data("admin-incercari.json"), JSON.stringify(tries));
   const done = await v.admin("legare", { cod: totp(first.data.cheie) });
   assert.equal(done.data.stare, "gata", done.text);
+  assert.equal(readData("admin-incercari.json").locuri.total, undefined, "greșelile de dinainte nu opresc un dispozitiv nou după legare");
   assert.equal(done.data.coduri.length, 10);
   assert.notEqual(v.jar["iamlio-panou"], partial, "cod nou de sesiune după fiecare pas");
   const stored = readFileSync(data("admin-pas2.php"), "utf-8");
@@ -532,7 +536,7 @@ test("perioada: comparația cu perioada dinainte, procentele, p75 și „sub 5�
   const lcp = Array(11).fill(0);
   lcp[1] = 4; lcp[4] = 4; // 4 sub 1 s, 4 între 2 și 2,5 s
   writeFileSync(data(`masurare/zi-${back(1)}.json`), JSON.stringify({ i: { google: 9, ai: 2 }, t: { "mic.ro": 1, "mare.ro": 8 }, o: { 20: 6, 21: 1 }, d: { telefon: 8, tableta: 1 },
-    a: { [`${GAME}-1`]: [10, 6, 9, 5, 600], [`${GAME}-2`]: [3, 1, 9, 1, 9] }, p: { [STORY.id]: [10, 9, 4, 4] }, v: { "acasa|telefon": { l: lcp }, "jocuri|tableta": { l: [2] } } }));
+    a: { [`${GAME}-1`]: [10, 6, 9, 5, 600], [`${GAME}-2`]: [3, 1, 9, 1, 9], [`${GAME}-3`]: [20, 1, 0, 0, 0] }, p: { [STORY.id]: [10, 9, 3, 3] }, v: { "acasa|telefon": { l: lcp }, "jocuri|tableta": { l: [2] } } }));
   const v = await boss();
   const p = (await v.fetch("api/admin.php?f=perioada&zile=7")).data;
   assert.deepEqual([p.acum.vizitatori, p.acum.afisari, p.acum.povesti, p.acum.povesti_terminate, p.acum.citiri], [10, 10, 10, "sub 5", 12]);
@@ -547,10 +551,12 @@ test("perioada: comparația cu perioada dinainte, procentele, p75 și „sub 5�
   assert.equal(p.ore.flat().filter(Boolean).join(), "6,sub 5");
   assert.deepEqual(p.activitati[`${GAME}-1`], { incepute: 10, terminate: 6, renunta: 40, greseli: 1.5, minute: 2 });
   assert.deepEqual(p.activitati[`${GAME}-2`], { incepute: "sub 5", terminate: "sub 5", renunta: null, greseli: null, minute: null });
+  assert.deepEqual([p.medie.vizitatori, p.medie.povesti_terminate], [1.2, "sub 5"], "nici media nu dă de gol un total ascuns");
   const { foi, oprire, procent } = p.povesti[STORY.id];
   assert.deepEqual([foi, oprire, procent], [[100, 90, 40, 40], { foaia: 1, procent: 50 }, 40]);
   assert.deepEqual(p.viteza.map((x) => [x.pagina, x.masuratori, x.lcp]), [["acasa", 8, 2250], ["jocuri", "sub 5", null]]);
   assert.deepEqual([p.viteza_totala.lcp, p.viteza_totala.putine], [2188, ["lcp", "inp", "cls"]], "din câteva măsurători, fără „bun”");
+  assert.deepEqual(p.activitati[`${GAME}-3`], { incepute: 20, terminate: "sub 5", renunta: 80, greseli: null, minute: null }, "nici procentul");
   for (const [zile, n] of [[8, 8], [30, 30], [90, 90], [365, 12]]) {
     const more = (await v.fetch(`api/admin.php?f=perioada&zile=${zile}`)).data;
     assert.equal(more.serie.length, n);

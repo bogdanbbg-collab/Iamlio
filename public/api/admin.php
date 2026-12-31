@@ -167,6 +167,7 @@ function leaga_telefonul($date)
         $d['dispozitive'] = [];
         return $d;
     });
+    uita_totalul();
     intra_de_tot('telefon-legat');
     raspunde(200, ['coduri' => $coduri] + stare_intrare(), 'fa_treburile');
 }
