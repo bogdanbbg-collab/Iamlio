@@ -652,6 +652,21 @@ test("resetările pe zi: după limită, o rezervă pentru prima cerere a unei ad
   db("DELETE FROM setari WHERE cheie LIKE 'mail_limita_%'");
 });
 
+test("„am uitat parola” la o înregistrare neterminată nu consumă resetările pe zi ale celorlalți", async () => {
+  const [email, real] = [newEmail(), await account()];
+  await visitor(base).cont("inregistrare", { email, termeni: true });
+  const left = async () => JSON.parse(await runPhp(site, `$n = 0; while (sub_limita('mail-zi', 'resetare', 500, 86400)) { $n++; } echo json_encode($n);`));
+  db("DELETE FROM limite");
+  const count = smtp.mails.length;
+  await visitor(base).cont("parola-uitata", { email });
+  await until(() => smtp.mails.slice(count).some((m) => m.to === email), "linkul de confirmare vine din nou");
+  assert.equal(await left(), 500);
+  db("DELETE FROM limite");
+  await visitor(base).cont("parola-uitata", { email: real.email });
+  assert.equal(await left(), 499, "o resetare adevărată se numără");
+  db("DELETE FROM limite");
+});
+
 test("o rețea nu poate consuma limita tuturor, nici cu un /48 întreg de IPv6; cererile din cont au limita contului", async () => {
   const v = await account();
   const [v4, v6, mapped] = JSON.parse(await runPhp(site, `$count = function ($address, $n) { $ok = 0; for ($i = 0; $i < $n; $i++) {

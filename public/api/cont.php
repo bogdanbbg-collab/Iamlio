@@ -354,7 +354,8 @@ switch ($functie) {
         $gasit = $email === '' ? null : un_rand('SELECT id, email_confirmat FROM utilizatori WHERE email = ? AND sters IS NULL', [$email]);
         // o înregistrare neterminată nu are încă parolă: primește din nou linkul de confirmare, unde o alege
         $fel = $gasit && $gasit['email_confirmat'] === null ? 'confirmare' : 'resetare';
-        if ($gasit && voie_mail('resetare', $email)) { // oricare din ele: s-a cerut de aici
+        // fiecare la limita lui: altfel înregistrările cu adrese inventate ar consuma resetările tuturor
+        if ($gasit && voie_mail($fel, $email)) {
             pune_mail($email, $fel, [], $gasit['id']);
         }
         raspuns_neutru($inceput, $dupa);
