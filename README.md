@@ -26,6 +26,8 @@ publicare, raportul arată link-ul pentru părinți (`poveste.html?id=<id>`). F�
 poveștile neaprobate nu se urcă deloc pe host.
 Se folosește doar prenumele copilului. Ca să ștergi o poveste personalizată, șterge-i folderul din
 `public/stories/` (sau cere-i AI-ului) — dispare de pe site la următoarea publicare.
+**Cât timp repository-ul de pe GitHub e public, publicarea se oprește singură dacă găsește o poveste personalizată**
+(oricine ar putea-o citi acolo): întâi fă repository-ul privat.
 
 Biblioteca are **categorii** (de culcare, aventuri, animale, prietenie și emoții, învățăm, amuzante), **filtre**
 după durată (scurte / medii / lungi), **favorite** (♡ pe fiecare poveste) și eticheta „Continuă · pagina N” pentru
@@ -89,7 +91,8 @@ Regulile sunt legate de proiect pentru orice AI: `AGENTS.md` (ChatGPT Codex și 
 `sablon/story.json`. Pentru un chat obișnuit care nu citește singur proiectul, copiază textul din
 [`PROMPT_POVESTE.md`](PROMPT_POVESTE.md).
 
-Dacă un fișier audio lipsește totuși pe server, site-ul citește textul cu vocea română a browserului.
+Dacă un fișier audio lipsește totuși pe server, site-ul citește textul cu o voce română instalată pe dispozitiv (niciodată cu
+una online, care ar trimite textul la altă firmă); dacă nu e niciuna, textul rămâne pe ecran.
 
 ## Generarea automată a imaginilor (opțională)
 
@@ -135,11 +138,15 @@ Fără cheie, imaginile lipsă apar în raport ca „de corectat”.
 ## Dacă ceva nu merge după o publicare (revenire)
 
 - **O poveste deja publicată nu dispare** dacă o modificare nouă a ei e greșită: pe site rămâne ultima ei
-  versiune bună (din istoricul git), iar raportul ei spune ce e de corectat.
+  versiune bună (din istoricul git), iar raportul ei spune ce e de corectat. Excepție: ce ai retras (o poveste
+  personalizată neaprobată, una pusă în verificare) nu se întoarce cu o versiune veche.
 - **Revenire la tot site-ul:** fiecare publicare reușită primește un tag `publicat-AAAALLZZ-OOMMSS`
   (lista: tab-ul **Code → Tags**). În **Actions → Publică site-ul → Run workflow**, scrie tag-ul la „versiune”
   și pornește: se republică exact acea versiune, fără să se modifice nimic în repository. Pentru a anula definitiv
   o modificare: **Revert** pe commit-ul cu problema (sau `git revert <commit>` și push).
+  Versiunile dinaintea pragului de securitate (`VERSIUNE_MINIMA`, în `.github/workflows/publica-site.yml`) sunt refuzate,
+  ca să nu readucă un panou de administrare vulnerabil. După o reparație de securitate publicată, pragul se mută acolo la
+  commit-ul primului tag `publicat-…` care o conține.
 
 ## Panoul de administrare
 

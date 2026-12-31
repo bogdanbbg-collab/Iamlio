@@ -413,7 +413,7 @@
     recorded.then(function (files) {
       if (mine !== speech) return;
       var version = (files[voice] || {})[id + ".mp3"];
-      if (!version) { sayWithBrowser(text); return; }
+      if (!version) { Iamlio.speakWithBrowser(text, {}); return; }
       player.src = "assets/audio/jocuri/" + voice + "/" + id + ".mp3?v=" + version.slice(0, 10);
       player.play().catch(function () { /* browserul nu dă voie sunetului înainte de prima atingere: textul e pe ecran */ });
     });
@@ -424,11 +424,6 @@
     if (player) player.pause();
     if (window.Joaca && document.getElementById("ages")) Joaca.stop();
     if ("speechSynthesis" in window) speechSynthesis.cancel();
-  }
-
-  function sayWithBrowser(text) {
-    var speaks = "speechSynthesis" in window && speechSynthesis.getVoices().some(function (v) { return /^ro/i.test(v.lang); });
-    if (speaks) Iamlio.speakWithBrowser(text, {});
   }
 
   function lockPicture() {

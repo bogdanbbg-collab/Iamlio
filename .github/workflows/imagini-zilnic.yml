@@ -22,6 +22,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
@@ -45,7 +47,8 @@ jobs:
               for folder, data in stories.load_stories():
                   # o poveste cu structura stricată nu poate fi completată automat: o arată raportul ei
                   if isinstance(data, dict) and not data.get("_error") and not stories.structure_errors(data):
-                      if imagini.missing(folder, data):
+                      # numele folderului ajunge mai jos într-un pas cu drept de pornire: doar un id adevărat
+                      if stories.ID_PATTERN.fullmatch(folder.name) and imagini.missing(folder, data):
                           lipsa.append(folder.name)
           print("povesti=" + " ".join(lipsa))
           print(f"voci={stories.voices_pending() if os.environ.get('GEMINI_API_KEY') else 0}")
@@ -55,7 +58,9 @@ jobs:
         if: steps.lipsa.outputs.povesti != '' || (steps.lipsa.outputs.voci != '0' && github.event.schedule != '17 4 * * *')
         env:
           GH_TOKEN: ${{ github.token }}
+          POVESTI: ${{ steps.lipsa.outputs.povesti }}
+          VOCI: ${{ steps.lipsa.outputs.voci }}
         run: |
-          echo "Lipsesc imagini la: ${{ steps.lipsa.outputs.povesti }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "Fișiere audio fără vocea Gemini: ${{ steps.lipsa.outputs.voci }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Lipsesc imagini la: $POVESTI" >> "$GITHUB_STEP_SUMMARY"
+          echo "Fișiere audio fără vocea Gemini: $VOCI" >> "$GITHUB_STEP_SUMMARY"
           gh workflow run publica-site.yml --ref master

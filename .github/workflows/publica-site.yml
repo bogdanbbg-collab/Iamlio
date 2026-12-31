@@ -21,6 +21,10 @@ concurrency:
 
 env:
   SITE_URL: https://iamlio.ro
+  # Pragul revenirii: nu se republică nicio versiune dinaintea acestui commit de pe master, ca să nu se întoarcă pe site un panou
+  # de administrare și un api/ cu probleme de securitate deja reparate. Se scrie doar aici. Cum se mută: după ce se publică o
+  # reparație de securitate, se pune aici commit-ul întreg (40 de caractere) la care arată primul tag „publicat-…” care o conține.
+  VERSIUNE_MINIMA: 6f2e8f3dc144cb9238568d4d280c7afcf9b4b877
 
 jobs:
   # 1. Verificare rapidă (~2 min): teste unitare, sintaxă, poveștile. Spune și dacă s-a schimbat codul site-ului:
@@ -38,6 +42,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false # dreptul de scriere îl primesc doar pașii care salvează
+
+      # Înaintea oricărui pas care scrie în jurnal numele poveștilor (jurnalul unui repository public e și el public).
+      - name: Fără povești personalizate cât timp repository-ul e public
+        if: github.event.repository.private != true
+        run: python3 scripts/stories.py personalizate
 
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
@@ -124,7 +133,9 @@ jobs:
         run: |
           pip install -r requirements.lock
           npm ci --ignore-scripts --no-audit --no-fund
-          scripts/instaleaza_browser.sh ${{ matrix.browser }}
+          scripts/instaleaza_browser.sh "$BROWSER"
+        env:
+          BROWSER: ${{ matrix.browser }}
 
       - name: Teste în browser — ${{ matrix.browser }}, ${{ matrix.parte }}
         run: |
@@ -138,8 +149,9 @@ jobs:
             lectii-*) export LECTII="${PARTE#lectii-}"; teste=(--test-name-pattern="^lecții, " tests/e2e/jocuri.test.mjs) ;;
             *) export LECTII=0; mapfile -t teste < <(ls tests/e2e/*.test.mjs | grep -v /silabe.test.mjs); teste=(--test-skip-pattern="^jocuri, " "${teste[@]}") ;;
           esac
-          BROWSER=${{ matrix.browser }} node --test "${teste[@]}"
+          node --test "${teste[@]}"
         env:
+          BROWSER: ${{ matrix.browser }}
           PARTE: ${{ matrix.parte }}
 
       # Capturile de ecran, pentru verificarea vizuală (Actions → rularea → Artifacts).
@@ -162,6 +174,10 @@ jobs:
     runs-on: ubuntu-24.04
     # o rulare blocată (de ex. o instalare care nu se termină) se oprește singură, fără să țină publicările pe loc
     timeout-minutes: 130
+    # Mediul „productie”: GitHub îl face singur la prima rulare, fără nicio regulă. Secretele de la repository merg în continuare;
+    # proprietarul le poate muta pe cele ale serverului în el (Settings → Environments), limitat la ramura master.
+    # Atenție: la un repository privat pe planul gratuit, GitHub ignoră secretele din medii; atunci ele rămân la repository.
+    environment: productie
     permissions:
       contents: write
       actions: read # ca să aștepte rezultatul testelor din browser (jobul „browser”)
@@ -225,7 +241,33 @@ jobs:
           set -e
           sha=$(git rev-parse --verify "${VERSIUNE}^{commit}")
           git merge-base --is-ancestor "$sha" origin/master || { echo "::error::$VERSIUNE nu este o versiune de pe master."; exit 1; }
+          git merge-base --is-ancestor "$VERSIUNE_MINIMA" "$sha" || {
+            echo "::error::$VERSIUNE este dinaintea pragului de securitate (${VERSIUNE_MINIMA:0:7}): ar readuce un panou de administrare și un api/ cu probleme deja reparate. Alege un tag „publicat-…” mai nou; pragul e scris în publica-site.yml, la VERSIUNE_MINIMA."
+            exit 1
+          }
           git checkout -q "$sha"
+          # ce s-a retras între timp nu se întoarce odată cu versiunea veche: poveștile puse în verificare și cele
+          # personalizate care nu mai sunt aprobate (sau au fost șterse) pe master; fără id în jurnal, id-ul e link-ul secret
+          python3 - <<'PY'
+          import json, pathlib, shutil, subprocess
+          def read(text):
+              try:
+                  data = json.loads(text)
+              except ValueError:
+                  return {}
+              return data if isinstance(data, dict) else {}
+          removed = 0
+          for folder in sorted(p for p in pathlib.Path("public/stories").iterdir() if p.is_dir()):
+              story = folder / "story.json"
+              old = read(story.read_text(encoding="utf-8", errors="replace")) if story.is_file() else {}
+              now = read(subprocess.run(["git", "show", f"origin/master:{story.as_posix()}"], capture_output=True).stdout.decode("utf-8", "replace"))
+              personal = old.get("personalized") is not None or now.get("personalized") is not None
+              if now.get("verified") is False or (personal and now.get("approved") is not True):
+                  shutil.rmtree(folder)
+                  removed += 1
+          if removed:
+              print(f"Povești retrase între timp, care nu se republică: {removed}")
+          PY
           echo "Se republică versiunea $VERSIUNE ($sha)."
 
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6

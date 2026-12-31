@@ -116,10 +116,11 @@ window.Iamlio = (function () {
       .catch(function () { return null; });
   }
 
-  // Alege o voce românească din browser, feminină dacă există (rezervă când lipsește mp3-ul).
+  // Alege o voce românească din browser, feminină dacă există (rezervă când lipsește mp3-ul). Doar o voce instalată pe
+  // dispozitiv: una online ar trimite textul la firma browserului, iar noi promitem că nimic nu pleacă la alții.
   function browserVoice() {
     if (!("speechSynthesis" in window)) return null;
-    var voices = speechSynthesis.getVoices().filter(function (v) { return /^ro/i.test(v.lang); });
+    var voices = speechSynthesis.getVoices().filter(function (v) { return /^ro/i.test(v.lang) && v.localService === true; });
     return voices.filter(function (v) { return /alina|ioana|female|femeie/i.test(v.name); })[0] || voices[0] || null;
   }
 
@@ -128,12 +129,16 @@ window.Iamlio = (function () {
     speechSynthesis.addEventListener("voiceschanged", function () { speechSynthesis.getVoices(); });
   }
 
+  function canSpeak() { return !!browserVoice(); }
+
+  // false = nu are cu ce să vorbească (fără o voce românească pe dispozitiv, browserul și-ar alege singur una, poate online):
+  // cine a chemat-o merge mai departe, iar textul rămâne pe ecran.
   function speakWithBrowser(text, handlers) {
-    if (!("speechSynthesis" in window)) return false;
+    var voice = browserVoice();
+    if (!voice) return false;
     var utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "ro-RO";
-    var voice = browserVoice();
-    if (voice) utterance.voice = voice;
+    utterance.voice = voice;
     utterance.rate = 0.9 * (handlers.speed || 1);
     utterance.pitch = 1.1;
     utterance.onstart = handlers.onstart || null;
@@ -400,6 +405,7 @@ window.Iamlio = (function () {
     fetchCounts: fetchCounts,
     fetchWithTimeout: fetchWithTimeout,
     countRead: countRead,
+    canSpeak: canSpeak,
     speakWithBrowser: speakWithBrowser,
     isFavorite: isFavorite,
     toggleFavorite: toggleFavorite,

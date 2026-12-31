@@ -11,6 +11,7 @@
   var TAP_MAX_MOVE = 10;
   var TAP_MAX_MS = 600;
   var PAUSE_BEFORE_TURN_MS = 1200;
+  var RETRY_AUDIO_MS = 1000;
 
   var params = new URLSearchParams(location.search);
   // ?previzualizare=<id>: o poveste personalizată neaprobată, citită prin server, doar cu parola de previzualizare.
@@ -995,7 +996,7 @@
     return digest ? base + "audio/" + voice + "/" + item.audio + "?v=" + String(digest).slice(0, 10) + AUDIO_FIX : "";
   }
 
-  function playCurrent() {
+  function playCurrent(asked) {
     var place = held;
     stopAudio();
     var token = playToken;
@@ -1017,10 +1018,23 @@
         audio.src = url;
       }
       applyAudioSettings();
-      // dacă fișierul lipsește sau nu se poate reda, citește vocea browserului, o singură dată
+      // dacă fișierul lipsește sau nu se poate reda, citește vocea browserului, o singură dată; fără o voce pe dispozitiv,
+      // fișierul se mai cere o dată (poate a căzut doar o clipă internetul), ca pagina să nu rămână mută
       var fellBack = false;
+      var retried = false, waiting = false;
       var fallback = function () {
-        if (fellBack || token !== playToken) return;
+        if (fellBack || waiting || token !== playToken) return;
+        if (!retried && !Iamlio.canSpeak()) {
+          retried = waiting = true;
+          setTimeout(function () {
+            waiting = false;
+            if (token !== playToken) return;
+            audio.src = url;
+            applyAudioSettings();
+            audio.play().catch(fallback);
+          }, RETRY_AUDIO_MS);
+          return;
+        }
         fellBack = true;
         timedUrl = "";
         speak(item.speech, token);
@@ -1042,6 +1056,9 @@
         autoStarting = false;
         fallback();
       });
+    } else if (voicesLost && asked !== true) {
+      // lista vocilor nu a ajuns la deschiderea cărții (nu că n-ar exista): se mai cere o dată
+      loadVoices().then(function () { if (token === playToken) playCurrent(true); });
     } else {
       speak(item.speech, token);
     }
@@ -1352,6 +1369,10 @@
   // Redă un fișier al poveștii sau al lui Lio; dacă lipsește, citește textul cu vocea browserului.
   var quizToken = 0; // o replică întreruptă (altă întrebare, dialog închis) nu mai pornește continuarea ei
   function sayQuiz(url, text, then) {
+    function aloud() {
+      // fără voce pe dispozitiv, textul e pe ecran, iar replica următoare vine oricum
+      if (!Iamlio.speakWithBrowser(text, { speed: speed, onend: done }) && done) setTimeout(done, 900);
+    }
     var token = ++quizToken;
     var finished = false;
     var done = then ? function () {
@@ -1367,9 +1388,9 @@
       quizAudio.playbackRate = speed;
       quizAudio.volume = bedtime ? BEDTIME_VOLUME : 1;
       quizAudio.onended = done || null;
-      quizAudio.play().catch(function () { Iamlio.speakWithBrowser(text, { speed: speed, onend: done }); });
+      quizAudio.play().catch(aloud);
     } else {
-      Iamlio.speakWithBrowser(text, { speed: speed, onend: done });
+      aloud();
     }
   }
 
@@ -1525,12 +1546,22 @@
     return;
   }
 
+  var voicesLost = false; // lista vocilor nu a venit din cauza internetului sau a serverului
+  function loadVoices() {
+    return Iamlio.fetchWithTimeout(base + "audio/manifest.json", { cache: "no-cache" }, 10000)
+      .then(function (res) {
+        if (res.status >= 500) throw new Error(res.status);
+        voicesLost = false;
+        return res.ok ? res.json() : null;
+      })
+      .catch(function () { voicesLost = true; return null; })
+      .then(function (list) { manifest = list; });
+  }
+
   // Cartea pornește abia după ce se știe și ce fișiere audio există: altfel prima apăsare pe Lio ar putea
   // citi cu vocea browserului, deși vocea înregistrată există.
   function load() {
-    var voices = Iamlio.fetchWithTimeout(base + "audio/manifest.json", { cache: "no-cache" }, 10000)
-      .then(function (res) { return res.ok ? res.json() : null; })
-      .catch(function () { return null; });
+    var voices = loadVoices();
     var found = false;
     var text = Iamlio.fetchWithTimeout(base + "story.json", { cache: "no-cache" }, 15000)
       .then(function (res) {
@@ -1548,7 +1579,6 @@
       });
     Promise.all([text, voices])
       .then(function (both) {
-        manifest = both[1];
         start(both[0]);
       })
       .catch(function (error) {

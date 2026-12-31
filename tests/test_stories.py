@@ -384,6 +384,29 @@ class PersonalizedTests(StoryCase):
             self.assertFalse(other.exists(), "fără parolă, povestea neaprobată nu se urcă deloc")
             self.assertFalse((build / "api/data/previzualizare/bob-q9w3zz").exists())
 
+    def output(self, command):
+        import contextlib
+        import io
+
+        with mock.patch.object(stories, "STORIES_DIR", self.tmp), contextlib.redirect_stdout(io.StringIO()) as out:
+            code = command()
+        return code, out.getvalue()
+
+    def test_public_repository_refuses_personal_stories_without_naming_them(self):
+        self.assertEqual(self.output(stories.cmd_personalizate)[0], 0)
+        self.assertNotIn("personalizată", self.output(stories.cmd_validate)[1])
+        self.make_personal("Ana")
+        whole = json.dumps(self.data, ensure_ascii=False)
+        for text in (whole, whole[:-2], whole.replace('{"for": "Ana"}', '"Ana"')):  # și una scrisă greșit
+            (self.folder / "story.json").write_text(text, encoding="utf-8")
+            code, said = self.output(stories.cmd_personalizate)
+            self.assertEqual(code, 1)
+            self.assertIn("::error::", said)
+            for secret in ("Ana", self.folder.name, "k7p2qx", self.data["title"]):
+                self.assertNotIn(secret, said)
+        (self.folder / "story.json").write_text(whole, encoding="utf-8")
+        self.assertIn("nu face commit cu ea cât timp repository-ul de pe GitHub e public", self.output(stories.cmd_validate)[1])
+
     def test_new_personalized_story_gets_secret_id(self):
         with tempfile.TemporaryDirectory() as tmp:
             original = stories.STORIES_DIR
@@ -1142,6 +1165,59 @@ class PreviousVersionTests(unittest.TestCase):
             self.assertEqual(found[1], good)
             kept = json.loads((found[0] / "story.json").read_text(encoding="utf-8"))
             self.assertEqual(len(kept["pages"]), len(demo_data()["pages"]))
+
+    def personal(self, **changes):
+        data = demo_data()
+        data.update({"personalized": {"for": "Lio"}, "id": "poveste-test-k7p2qx", **changes})
+        return data
+
+    def staged(self, *versions):
+        """Pregătește site-ul (cmd_stage adevărat, fără partea de site) dintr-un repository cu versiunile date, în ordine.
+        Întoarce povestea publicată sau None."""
+        with tempfile.TemporaryDirectory() as tmp:
+            self.repo = Path(tmp) / "repo"
+            folder = self.repo / "public" / "stories" / "poveste-test-k7p2qx"
+            shutil.copytree(DEMO, folder)
+            shutil.copytree(DEMO / "images", folder.with_name("stearsa-pe-jumatate") / "images")
+            self.git("init", "-q")
+            for version in versions:
+                text = version if isinstance(version, str) else json.dumps(version, ensure_ascii=False)
+                (folder / "story.json").write_text(text, encoding="utf-8")
+                self.git("add", "-A")
+                self.git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "versiune")
+            search = stories.previous_published
+            with mock.patch.multiple(stories, ROOT=self.repo, STORIES_DIR=folder.parent, BUILD_DIR=Path(tmp) / "site",
+                                     previous_published=lambda *args: search(*args, repo=self.repo), missing_audio=lambda *args: [],
+                                     index_entry=lambda folder, data: {"id": data["id"], "published": "", "created": "", "title": ""}, interfata=None, lectii=mock.Mock(),
+                                     seo=mock.Mock(), add_asset_versions=mock.Mock(), add_image_versions=mock.Mock(),
+                                     image_versions=mock.Mock(), html_files=mock.Mock(), write_admin_info=mock.Mock(),
+                                     version_story_assets=mock.Mock(), stage_previews=mock.Mock(), cmd_abonament=lambda site: 0):
+                stories.cmd_stage()
+            story = Path(tmp) / "site" / "stories" / "poveste-test-k7p2qx"
+            self.assertFalse(story.with_name("stearsa-pe-jumatate").exists(), "un folder fără story.json nu lasă imagini pe site")
+            return json.loads((story / "story.json").read_text(encoding="utf-8")) if story.exists() else None
+
+    def test_a_withdrawn_personal_story_never_comes_back(self):
+        approved, short = self.personal(approved=True), demo_data()["pages"][:2]
+        self.assertIsNotNone(self.staged(approved, self.personal(approved=True, pages=short)),
+                             "aprobată și acum: o greșeală nu o scoate de pe site")
+        for label, now in {"neaprobată": self.personal(approved=False, pages=short),
+                           "fără câmpul approved": self.personal(pages=short),
+                           "approved scris greșit": self.personal(approved="false"),
+                           "personalized scris greșit": self.personal(approved=False, personalized="Lio"),
+                           "nu mai e a unui copil": {**demo_data(), "id": "poveste-test-k7p2qx", "pages": short}}.items():
+            self.assertIsNone(self.staged(approved, now), label)
+
+    def test_an_unreadable_story_does_not_bring_back_a_personal_or_hidden_one(self):
+        ordinary = {**demo_data(), "id": "poveste-test-k7p2qx"}
+        self.assertIsNotNone(self.staged(ordinary, "{ nu e json"), "o poveste obișnuită rămâne pe site")
+        approved = self.personal(approved=True)
+        self.assertIsNone(self.staged(approved, "{ nu e json"))
+        self.assertIsNone(self.staged(approved, "[]"))
+        self.assertIsNone(self.staged(approved, self.personal(approved=False, pages=[]), "{ nu e json"))
+        self.assertIsNone(self.staged(ordinary, approved, "{ nu e json"), "căutarea nu trece de versiunea personalizată")
+        self.assertIsNone(self.staged(ordinary, {**ordinary, "verified": False, "pages": ordinary["pages"][:2]}, "{ nu e json"),
+                          "căutarea nu trece de o versiune pusă în verificare")
 
     def test_never_published_story_has_no_previous_version(self):
         with tempfile.TemporaryDirectory() as tmp:
