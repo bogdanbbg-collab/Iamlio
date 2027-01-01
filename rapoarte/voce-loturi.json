@@ -26,32 +26,26 @@
     },
     "053526ee5f7ada2576c1011986f84429f7dbb04c": {
       "fisier": "jocuri/feminin/face-rata.mp3",
-      "incercari": 1,
-      "zi": "2026-12-26",
-      "motiv": "se aude „Da, rața face mac,”"
+      "incercari": 2,
+      "zi": "2027-01-01",
+      "motiv": "se aude „Da, rața face mac”"
     },
     "d5d9783dcce40185ac5e0ee275e3fb4f7479ce3c": {
       "fisier": "jocuri/feminin/face-cocos.mp3",
-      "incercari": 1,
-      "zi": "2026-12-26",
+      "incercari": 2,
+      "zi": "2027-01-01",
       "motiv": "se aude „mac. Da, cocoșul face cucurigu.”"
-    },
-    "4ccb6dc25fd772a5d4c0e998e3b3ab62039094ad": {
-      "fisier": "jocuri/feminin/face-porc.mp3",
-      "incercari": 1,
-      "zi": "2026-12-26",
-      "motiv": "se aude „Da, porcul face groh,”"
     },
     "7bed6e1b14ba894be0eb267f5f0d235fb0bf64bc": {
       "fisier": "jocuri/feminin/face-broasca.mp3",
-      "incercari": 1,
-      "zi": "2026-12-26",
-      "motiv": "se aude „groh. Da, broasca face oac,”"
+      "incercari": 2,
+      "zi": "2027-01-01",
+      "motiv": "se aude „Da, broasca face oac”"
     },
     "fa37bbb4569c47a895cc70d4c9dd7302e546fa51": {
       "fisier": "jocuri/feminin/face-albina.mp3",
-      "incercari": 1,
-      "zi": "2026-12-26",
+      "incercari": 2,
+      "zi": "2027-01-01",
       "motiv": "se aude „oac. Da, albina face bzzz.”"
     },
     "fc935214897bcb2c3ee3ec2fc572f6b5a4fc7cf0": {
@@ -80,54 +74,180 @@
     },
     "46a7f6c177b58f2228f8034442dff8a1a7822c2d": {
       "fisier": "jocuri/feminin/alege-nivelul.mp3",
-      "incercari": 1,
-      "zi": "2026-12-31",
-      "motiv": "se aude „Alege ușor, mai greu sau greu de”"
+      "incercari": 2,
+      "zi": "2027-01-01",
+      "motiv": "se aude „Alege: ușor, mai greu sau greu de”"
     },
     "67c322290f7de45488a5270c17a900c3c3ffb9d4": {
       "fisier": "jocuri/feminin/vreau-biscuite.mp3",
-      "incercari": 1,
-      "zi": "2026-12-31",
+      "incercari": 2,
+      "zi": "2027-01-01",
       "motiv": "se aude „tot. Mi-e foame. Vreau un biscuit.”"
-    },
-    "2103acadd4397bddc45cb4afbfaf00a1e334e28b": {
-      "fisier": "jocuri/feminin/numar-17.mp3",
-      "incercari": 1,
-      "zi": "2026-12-31",
-      "motiv": "se aude „Șaisprezece.”"
-    },
-    "37be75032f16f459fbc5287f9c0e9601e6f11226": {
-      "fisier": "jocuri/feminin/numar-21.mp3",
-      "incercari": 1,
-      "zi": "2026-12-31",
-      "motiv": "se aude „Douăzeci și”"
-    },
-    "25f677e48c94c2048313dc9c3f5c38c29aa198ef": {
-      "fisier": "jocuri/feminin/numar-24.mp3",
-      "incercari": 1,
-      "zi": "2026-12-31",
-      "motiv": "se aude „unu. Douăzeci și patru.”"
-    },
-    "23f70f39ca5a929104e4fccf4f1762a6bcf2063c": {
-      "fisier": "jocuri/feminin/numar-28.mp3",
-      "incercari": 1,
-      "zi": "2026-12-31",
-      "motiv": "se aude „Douăzeci și”"
     },
     "a29018e362797f8a9b2b79b5fe1726bd5fc6daa6": {
       "fisier": "jocuri/feminin/numar-30.mp3",
-      "incercari": 1,
-      "zi": "2026-12-31",
-      "motiv": "se aude „opt. Treizeci.”"
+      "incercari": 2,
+      "zi": "2027-01-01",
+      "motiv": "se aude „”"
     },
     "8f9b76cd038367ee979167eee9211426d4215ea5": {
       "fisier": "jocuri/feminin/strada-trece.mp3",
+      "incercari": 2,
+      "zi": "2027-01-01",
+      "motiv": "se aude „30 Mașina a trecut. Bine c-am așteptat. Ne uităm iar.”"
+    },
+    "144b50a9023b4f02ce635b2baafaecb3a3fe0624": {
+      "fisier": "invata/feminin/raspund-propozitie-p3-d.mp3",
       "incercari": 1,
-      "zi": "2026-12-31",
-      "motiv": "se aude „Mașina a trecut. Bine c-am așteptat. Ne uităm iar.”"
+      "zi": "2027-01-01",
+      "motiv": "durată nepotrivită (1.2 s față de ~3.9 s)"
+    },
+    "40777bffa485dae254e1a4997431c01e219d8866": {
+      "fisier": "invata/feminin/raspund-propozitie-p1-d.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „Vaca miroase o floare.”"
+    },
+    "20b042ab838d342f7c7af1540f328f7806c0994c": {
+      "fisier": "invata/feminin/raspund-propozitie-p2-d.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „Hapciu! Broasca are o pălărie. Ce elegantă”"
+    },
+    "fc162c7fa6df234e87126a0e6d47b50113d02d38": {
+      "fisier": "invata/feminin/raspund-propozitie-p4-d.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „e. Sper să-mi capă. Șoarecele conduce mașina. Ti-tit!”"
+    },
+    "0aa38224ef4237ef6fc708b73f830c53109aa1f5": {
+      "fisier": "invata/feminin/citesc-doua-p3-d.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „Os. Hai să-l ducem cățelului.”"
+    },
+    "e67c7f8697f3c0a6342a3a6e3ec0764e27aec637": {
+      "fisier": "invata/feminin/citesc-doua-p4-d.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „Ou! L-ai citit fără să-l spargi. La.”"
+    },
+    "17655a5afd7dd7567c4396c42245b7ea83972538": {
+      "fisier": "invata/feminin/citesc-silabe-1-d.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „La ca la lalea. Ra.”"
+    },
+    "d13425923ee2d16baae0d3750eb7d49a7ec5c1f9": {
+      "fisier": "invata/feminin/citesc-silabe-2-d.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „Ra ca la rachetă. Pa.”"
+    },
+    "e5af1f881e32f53321146d798a18c3271170f6fa": {
+      "fisier": "invata/feminin/citesc-silabe-3-d.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „Pa ca la papagal. Me.”"
+    },
+    "1ac9ce3ac7e4cb3d43dd395e7d6adf1bbcca7dfc": {
+      "fisier": "invata/feminin/tacere-2.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „Vrei să mai auzi o dată? Atinge-l pe Leo.”"
+    },
+    "e409fab06489bae2dc66d74fb480257ad78b7252": {
+      "fisier": "invata/feminin/ajutor-2.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „Ascultă-mă pe mine o dată, apoi încerci”"
+    },
+    "81f902825baba20628d9e8a3113f905d19728c04": {
+      "fisier": "invata/feminin/silabe-una-10-g.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „iar. Spune cuvântul rar și bate cu mine. De câte ori ai bătut?”"
+    },
+    "785d6b8565f9695e55f2f4a95635e0a3aaa816a3": {
+      "fisier": "invata/feminin/citesc-silabe-p5-d.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „Pi, pi ca la pisică. Nas, cu el miros eu clătitele.”"
+    },
+    "3289cacdbed3521b6712ac8286b122545e46596b": {
+      "fisier": "invata/feminin/citesc-trei-p1-d.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „Rac, ai citit și ultima literă.”"
+    },
+    "7af1b09265b0ad021cddb5946e1bfc76aaab9b15": {
+      "fisier": "invata/feminin/citesc-trei-p2-d.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „Lup, lupul a luat trenul.”"
+    },
+    "e65f028508ecec7b19dfb47b1b579c1d4af4639f": {
+      "fisier": "invata/feminin/citesc-trei-p3-d.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „Leu, mă bucur că m-ai recunoscut.”"
+    },
+    "bc476ee2bc7c225ca31e2d579f3b1b2ac62e413f": {
+      "fisier": "invata/feminin/citesc-trei-p4-d.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „Pod, trenul a trecut cu bine.”"
+    },
+    "89e58630f1708af4db18bad0c53d9dfbf85bb8bb": {
+      "fisier": "invata/feminin/citesc-trei-p5-d.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „To și bă, tobă, bum,”"
+    },
+    "a5bdbba34a350dae4162417f74497f1d5beb02ad": {
+      "fisier": "invata/feminin/citesc-mama-1-d.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „bum. Va și că, vacă, mu.”"
+    },
+    "75b43758308b066ecea7dd61a20532c7605b4646": {
+      "fisier": "invata/feminin/citesc-mama-2-d.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „Pa și ră, pară. Ce dulce”"
+    },
+    "896ab502d3dc6ed328e7050a2a6a6ccfb5302648": {
+      "fisier": "invata/feminin/citesc-mama-3-d.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „e. Mi și a, mia.”"
+    },
+    "154b29c0355a47f26585fe8328a8c69b4465c4d5": {
+      "fisier": "invata/feminin/citesc-mama-4-d.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „Me și”"
+    },
+    "58302f97b4e7a3e00cf00b62a3f99906b86b6b68": {
+      "fisier": "invata/feminin/citesc-mama-5-d.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „re, mere. Două mere roșii.”"
+    },
+    "784500b5de54169bb3af51a8d520fda29fdf4412": {
+      "fisier": "invata/feminin/citesc-mama-p1-d.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „Mama, ma și încă o dată”"
+    },
+    "7648ce835ba126be36d82b1d68fefc30a9932342": {
+      "fisier": "invata/feminin/citesc-mama-p2-d.mp3",
+      "incercari": 1,
+      "zi": "2027-01-01",
+      "motiv": "se aude „ma. Lună. Noapte bună, trenule.”"
     }
   },
   "respinse": {
-    "2026-12-31": 0
+    "2027-01-01": 2
   }
 }

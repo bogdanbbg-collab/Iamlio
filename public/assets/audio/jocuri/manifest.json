@@ -64,14 +64,14 @@
     "numar-14.mp3": "818d991d73ee5bf43e2c8ec94294eaa8f1d025a4",
     "numar-15.mp3": "5d4444b2dfff3210e57ec1dda9e3a828feb465d7",
     "numar-16.mp3": "2ab0affa4ad27a5f4895a491f407f0b368606a70",
-    "numar-17.mp3": "56dd79b60387918df022629a883cbcb1818c6d48",
+    "numar-17.mp3": "2103acadd4397bddc45cb4afbfaf00a1e334e28b",
     "numar-18.mp3": "11064f3cc9c4d489d8643bfe60517e8bb45b36b8",
     "numar-19.mp3": "27cdc1a4d1c642947373b65d887e219e2d38cdc3",
     "numar-20.mp3": "f481ab3d98bba1df49a204ba77ab653016466d06",
-    "numar-21.mp3": "d1de3c62db536496cfd33a361b2dedd4bb3b6879",
-    "numar-24.mp3": "43a627a973be3b493ff8714542981f155b9d8bbb",
+    "numar-21.mp3": "37be75032f16f459fbc5287f9c0e9601e6f11226",
+    "numar-24.mp3": "25f677e48c94c2048313dc9c3f5c38c29aa198ef",
     "numar-27.mp3": "29cd40166b5e628add91622755dfb3417e40f1c2",
-    "numar-28.mp3": "10a86bd9f4f08316d9ec89300f49c116ae079659",
+    "numar-28.mp3": "23f70f39ca5a929104e4fccf4f1762a6bcf2063c",
     "numar-30.mp3": "ee69a954d7498fd7d4ba59bdb7d5a9210acde775",
     "numar-32.mp3": "20daf418d7a0b3af69492de847d0a87f7227f4af",
     "numar-35.mp3": "1570c79411f3eee1d53112abfd6459469f81bc9c",
@@ -135,7 +135,7 @@
     "face-oaie.mp3": "adf2a49487b0a879b273610cdab129b19fe0bf0d",
     "face-rata.mp3": "4313038b25a4542988c45f1d6cc5a8fca2a02cad",
     "face-cocos.mp3": "a87d2db9ce9b937a607928cf3fb2af72d557df87",
-    "face-porc.mp3": "d358cfc7be251c84b75f6115e62bcf76d57a447d",
+    "face-porc.mp3": "4ccb6dc25fd772a5d4c0e998e3b3ab62039094ad",
     "face-broasca.mp3": "2682204e3e88060d2f9e3a3e149beb7519f6c2b5",
     "face-albina.mp3": "e2c7b9b7cba373d526035ad5df932b15c18c55f2",
     "face-bufnita.mp3": "9eb45eec08aef420846f8c8e38527a166d03651b",
@@ -154,23 +154,23 @@
     "final-1.mp3": "e226eec2a00e656432c8951e7476eb11ed0f657a",
     "final-2.mp3": "d81a1dfec2101a0de3559647f63cf6d485559f31",
     "abtibild.mp3": "93cd2ba91ba078886be8222e875c0d4be4f3950d",
-    "strada-gata.mp3": "65d0739770f22be0dd50d4bf1a459b38d1c46ee6",
+    "strada-gata.mp3": "cdfc2a2a8807b4f3df826d67e6bb38e3ce52e43d",
     "incearca-1.mp3": "d7fc2461cbd6df38ce8a8ec55120c7037a7053cc",
     "incearca-2.mp3": "e20f634da2052b816b28ce50a709e971016f81f3",
     "incearca-3.mp3": "eadff62709c908d1bef274eb5125851d0f236b65",
-    "strada-rabdare.mp3": "488c52db0bbd168de55fbcbf7c4abdede7498ddf",
-    "strada-nu-mana.mp3": "25105324c3e6c94393710d73f8007f015e8aa89f",
-    "strada-nu-stau.mp3": "6ac04d57f9c2c401107a71d719b9b8025c392427",
-    "strada-nu-uitat.mp3": "1383fedb39dd2590cceed29e1b186685c56dda07",
-    "strada-nu-dreapta.mp3": "8d68766a9042be7029a04903f31fd4d840a2c6f7",
-    "strada-nu-vine.mp3": "35a0074805f59d1f5b13822d3e88e3118a5c1e5f",
-    "strada-nu-incet.mp3": "7c1ece35d9ee1d19fde4b70111eb3990f6ffa3d1",
-    "strada-nu-rosu.mp3": "4e15d8098d615d9490f15b97a58e178a18d62625",
-    "strada-nu-clipeste.mp3": "83818c93696e29aa94170c0c4103af05223e1084",
-    "strada-nu-minge.mp3": "bef1acf7a25efb0f9cdc2104c0ef6a71bc1c28a6",
-    "strada-nu-telefon.mp3": "322e184605ed1cb8449b6ec9c76bdd38aabd9498",
-    "strada-nu-casti.mp3": "62d2f00a905ae56583a35fe6721e91e286e65d5a",
-    "strada-nu-parcata.mp3": "415cdd31a872d3387342c871b700002d1344f0d2"
+    "strada-rabdare.mp3": "2b8cc3daba440ea3d42ab746dc73085c270c817e",
+    "strada-nu-mana.mp3": "e73b6f2f0665c7e9ca7b551508f5dbc4b7541ca6",
+    "strada-nu-stau.mp3": "a08d649033680b0759ba8f34d433fdbbc67dbb7a",
+    "strada-nu-uitat.mp3": "156734866c45b82eabb4357b2fb081c60cd16057",
+    "strada-nu-dreapta.mp3": "a38d36d4f2ec7be9bae9f52b9ff86229d0e24aa9",
+    "strada-nu-vine.mp3": "cee7db862169a8672879593d534afc73fc160507",
+    "strada-nu-incet.mp3": "4b7fee1b2f34a349cfcd0aa37dccc4d166c7a5ff",
+    "strada-nu-rosu.mp3": "dbfceeafbd7403827999deeacc9c2aadcc59a871",
+    "strada-nu-clipeste.mp3": "25f1a20acf6424b1d503738dfb37327d1da16116",
+    "strada-nu-minge.mp3": "69282ec279c4b35f573b614dbb428056a9bf5035",
+    "strada-nu-telefon.mp3": "fa9016e480faa0a4644105f923705d6cef130c01",
+    "strada-nu-casti.mp3": "c84562e7c79ba679364a4eb9b398dba30a52eea0",
+    "strada-nu-parcata.mp3": "aceff68a950792523b82a5cb1a4306dff0fd36f4"
   },
   "timing": {
     "feminin": {
@@ -561,7 +561,7 @@
       "numar-17.mp3": [
         [
           0.6,
-          2.12
+          1.79
         ]
       ],
       "numar-18.mp3": [
@@ -585,13 +585,13 @@
       "numar-21.mp3": [
         [
           0.6,
-          2.13
+          1.87
         ]
       ],
       "numar-24.mp3": [
         [
           0.6,
-          2.28
+          2.22
         ]
       ],
       "numar-27.mp3": [
@@ -603,7 +603,7 @@
       "numar-28.mp3": [
         [
           0.6,
-          1.94
+          2.05
         ]
       ],
       "numar-30.mp3": [
@@ -987,7 +987,7 @@
       "face-porc.mp3": [
         [
           0.6,
-          3.49
+          3.39
         ]
       ],
       "face-broasca.mp3": [
@@ -1101,7 +1101,7 @@
       "strada-gata.mp3": [
         [
           0.6,
-          3.29
+          3.0
         ]
       ],
       "incearca-1.mp3": [
@@ -1125,79 +1125,79 @@
       "strada-rabdare.mp3": [
         [
           0.6,
-          4.76
+          3.57
         ]
       ],
       "strada-nu-mana.mp3": [
         [
           0.6,
-          2.95
+          2.46
         ]
       ],
       "strada-nu-stau.mp3": [
         [
           0.6,
-          4.06
+          3.33
         ]
       ],
       "strada-nu-uitat.mp3": [
         [
           0.6,
-          4.54
+          5.32
         ]
       ],
       "strada-nu-dreapta.mp3": [
         [
           0.6,
-          5.28
+          3.65
         ]
       ],
       "strada-nu-vine.mp3": [
         [
           0.6,
-          3.73
+          2.43
         ]
       ],
       "strada-nu-incet.mp3": [
         [
           0.6,
-          5.24
+          4.03
         ]
       ],
       "strada-nu-rosu.mp3": [
         [
           0.6,
-          3.91
+          2.8
         ]
       ],
       "strada-nu-clipeste.mp3": [
         [
           0.6,
-          4.37
+          3.22
         ]
       ],
       "strada-nu-minge.mp3": [
         [
           0.6,
-          4.59
+          3.64
         ]
       ],
       "strada-nu-telefon.mp3": [
         [
           0.6,
-          4.35
+          3.77
         ]
       ],
       "strada-nu-casti.mp3": [
         [
           0.6,
-          4.93
+          4.27
         ]
       ],
       "strada-nu-parcata.mp3": [
         [
           0.6,
-          6.28
+          4.82
         ]
       ]
     }
@@ -1268,14 +1268,14 @@
       "numar-14.mp3": "gemini",
       "numar-15.mp3": "gemini",
       "numar-16.mp3": "gemini",
-      "numar-17.mp3": "chirp",
+      "numar-17.mp3": "gemini",
       "numar-18.mp3": "gemini",
       "numar-19.mp3": "gemini",
       "numar-20.mp3": "gemini",
-      "numar-21.mp3": "chirp",
-      "numar-24.mp3": "chirp",
+      "numar-21.mp3": "gemini",
+      "numar-24.mp3": "gemini",
       "numar-27.mp3": "gemini",
-      "numar-28.mp3": "chirp",
+      "numar-28.mp3": "gemini",
       "numar-30.mp3": "chirp",
       "numar-32.mp3": "gemini",
       "numar-35.mp3": "gemini",
@@ -1339,7 +1339,7 @@
       "face-oaie.mp3": "gemini",
       "face-rata.mp3": "chirp",
       "face-cocos.mp3": "chirp",
-      "face-porc.mp3": "chirp",
+      "face-porc.mp3": "gemini",
       "face-broasca.mp3": "chirp",
       "face-albina.mp3": "chirp",
       "face-bufnita.mp3": "gemini",
@@ -1358,23 +1358,23 @@
       "final-1.mp3": "gemini",
       "final-2.mp3": "gemini",
       "abtibild.mp3": "gemini",
-      "strada-gata.mp3": "chirp",
+      "strada-gata.mp3": "gemini",
       "incearca-1.mp3": "gemini",
       "incearca-2.mp3": "gemini",
       "incearca-3.mp3": "gemini",
-      "strada-rabdare.mp3": "chirp",
-      "strada-nu-mana.mp3": "chirp",
-      "strada-nu-stau.mp3": "chirp",
-      "strada-nu-uitat.mp3": "chirp",
-      "strada-nu-dreapta.mp3": "chirp",
-      "strada-nu-vine.mp3": "chirp",
-      "strada-nu-incet.mp3": "chirp",
-      "strada-nu-rosu.mp3": "chirp",
-      "strada-nu-clipeste.mp3": "chirp",
-      "strada-nu-minge.mp3": "chirp",
-      "strada-nu-telefon.mp3": "chirp",
-      "strada-nu-casti.mp3": "chirp",
-      "strada-nu-parcata.mp3": "chirp"
+      "strada-rabdare.mp3": "gemini",
+      "strada-nu-mana.mp3": "gemini",
+      "strada-nu-stau.mp3": "gemini",
+      "strada-nu-uitat.mp3": "gemini",
+      "strada-nu-dreapta.mp3": "gemini",
+      "strada-nu-vine.mp3": "gemini",
+      "strada-nu-incet.mp3": "gemini",
+      "strada-nu-rosu.mp3": "gemini",
+      "strada-nu-clipeste.mp3": "gemini",
+      "strada-nu-minge.mp3": "gemini",
+      "strada-nu-telefon.mp3": "gemini",
+      "strada-nu-casti.mp3": "gemini",
+      "strada-nu-parcata.mp3": "gemini"
     }
   }
 }
